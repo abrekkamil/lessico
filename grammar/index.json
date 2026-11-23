@@ -11,10 +11,17 @@
       "title_target": "Il genere dei nomi",
       "title_en": "Noun gender",
       "estimated_minutes": 15,
+      "prerequisite_ids": [],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.nouns.gender.json"
+      "file": "it/it.a1.nouns.gender.json",
+      "reading": {
+        "pos": [
+          "noun"
+        ],
+        "min": 6
+      }
     },
     {
       "id": "it.a1.articles.indefinite",
@@ -25,10 +32,24 @@
       "title_target": "Gli articoli indeterminativi",
       "title_en": "Indefinite articles",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.nouns.gender"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.articles.indefinite.json"
+      "file": "it/it.a1.articles.indefinite.json",
+      "reading": {
+        "words": [
+          "un",
+          "uno",
+          "una"
+        ],
+        "prefixes": [
+          "un'"
+        ],
+        "min": 2
+      }
     },
     {
       "id": "it.a1.articles.definite_singular",
@@ -39,10 +60,24 @@
       "title_target": "Gli articoli determinativi singolari",
       "title_en": "Singular definite articles",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.nouns.gender"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.articles.definite_singular.json"
+      "file": "it/it.a1.articles.definite_singular.json",
+      "reading": {
+        "words": [
+          "il",
+          "lo",
+          "la"
+        ],
+        "prefixes": [
+          "l'"
+        ],
+        "min": 3
+      }
     },
     {
       "id": "it.a1.nouns.plural",
@@ -53,10 +88,24 @@
       "title_target": "Il plurale regolare dei nomi",
       "title_en": "Regular noun plurals",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.nouns.gender"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.nouns.plural.json"
+      "file": "it/it.a1.nouns.plural.json",
+      "reading": {
+        "pos": [
+          "noun"
+        ],
+        "inflected": true,
+        "form_endings": [
+          "i",
+          "e"
+        ],
+        "min": 2
+      }
     },
     {
       "id": "it.a1.articles.definite_plural",
@@ -67,10 +116,22 @@
       "title_target": "Gli articoli determinativi plurali",
       "title_en": "Plural definite articles",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.articles.definite_singular",
+        "it.a1.nouns.plural"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.articles.definite_plural.json"
+      "file": "it/it.a1.articles.definite_plural.json",
+      "reading": {
+        "words": [
+          "i",
+          "gli",
+          "le"
+        ],
+        "min": 2
+      }
     },
     {
       "id": "it.a1.adjectives.agreement",
@@ -81,10 +142,19 @@
       "title_target": "La concordanza degli aggettivi",
       "title_en": "Basic adjective agreement",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.nouns.plural"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.adjectives.agreement.json"
+      "file": "it/it.a1.adjectives.agreement.json",
+      "reading": {
+        "pos": [
+          "adjective"
+        ],
+        "min": 3
+      }
     },
     {
       "id": "it.a1.subjects.pro_drop",
@@ -95,10 +165,23 @@
       "title_target": "I pronomi personali soggetto e la loro omissione",
       "title_en": "Subject pronouns and natural omission",
       "estimated_minutes": 15,
+      "prerequisite_ids": [],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.subjects.pro_drop.json"
+      "file": "it/it.a1.subjects.pro_drop.json",
+      "reading": {
+        "words": [
+          "io",
+          "tu",
+          "lui",
+          "lei",
+          "noi",
+          "voi",
+          "loro"
+        ],
+        "min": 2
+      }
     },
     {
       "id": "it.a1.essere.forms",
@@ -109,10 +192,23 @@
       "title_target": "Il presente indicativo del verbo essere",
       "title_en": "Present forms of essere",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.subjects.pro_drop"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.essere.forms.json"
+      "file": "it/it.a1.essere.forms.json",
+      "reading": {
+        "words": [
+          "sono",
+          "sei",
+          "è",
+          "siamo",
+          "siete"
+        ],
+        "min": 3
+      }
     },
     {
       "id": "it.a1.essere.uses",
@@ -123,10 +219,24 @@
       "title_target": "Identità, provenienza e descrizione con essere",
       "title_en": "Identity, origin and description with essere",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.adjectives.agreement",
+        "it.a1.essere.forms"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.essere.uses.json"
+      "file": "it/it.a1.essere.uses.json",
+      "reading": {
+        "phrases": [
+          "è di",
+          "sono di",
+          "sei di",
+          "siamo di",
+          "siete di"
+        ],
+        "min": 1
+      }
     },
     {
       "id": "it.a1.avere.forms_uses",
@@ -137,10 +247,24 @@
       "title_target": "Il presente e gli usi di base di avere",
       "title_en": "Present forms and basic uses of avere",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.subjects.pro_drop"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.avere.forms_uses.json"
+      "file": "it/it.a1.avere.forms_uses.json",
+      "reading": {
+        "words": [
+          "ho",
+          "hai",
+          "ha",
+          "abbiamo",
+          "avete",
+          "hanno"
+        ],
+        "min": 2
+      }
     },
     {
       "id": "it.a1.negation.non",
@@ -151,10 +275,20 @@
       "title_target": "La negazione di base con non",
       "title_en": "Basic negation with non",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.essere.forms",
+        "it.a1.avere.forms_uses"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.negation.non.json"
+      "file": "it/it.a1.negation.non.json",
+      "reading": {
+        "words": [
+          "non"
+        ],
+        "min": 2
+      }
     },
     {
       "id": "it.a1.questions.basic",
@@ -165,10 +299,31 @@
       "title_target": "Le domande di base",
       "title_en": "Basic questions",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.subjects.pro_drop",
+        "it.a1.essere.forms",
+        "it.a1.avere.forms_uses"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.questions.basic.json"
+      "file": "it/it.a1.questions.basic.json",
+      "reading": {
+        "words": [
+          "chi",
+          "dove",
+          "quando",
+          "come",
+          "perché",
+          "quanto",
+          "quanta",
+          "quanti",
+          "quante",
+          "cosa"
+        ],
+        "question": true,
+        "min": 1
+      }
     },
     {
       "id": "it.a1.exists.ce_ci_sono",
@@ -179,10 +334,23 @@
       "title_target": "C’è e ci sono",
       "title_en": "C’è and ci sono",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.essere.forms",
+        "it.a1.nouns.plural"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.exists.ce_ci_sono.json"
+      "file": "it/it.a1.exists.ce_ci_sono.json",
+      "reading": {
+        "words": [
+          "c'è"
+        ],
+        "phrases": [
+          "ci sono"
+        ],
+        "min": 1
+      }
     },
     {
       "id": "it.a1.present.are",
@@ -193,10 +361,23 @@
       "title_target": "Verbi regolari in -are al presente",
       "title_en": "Regular -are verbs in the present",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.subjects.pro_drop"
+      ],
       "status": "ready",
       "exercise_count": 23,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.present.are.json"
+      "file": "it/it.a1.present.are.json",
+      "reading": {
+        "pos": [
+          "verb"
+        ],
+        "lemma_endings": [
+          "are"
+        ],
+        "inflected": true,
+        "min": 2
+      }
     },
     {
       "id": "it.a1.present.ire",
@@ -207,10 +388,23 @@
       "title_target": "Verbi regolari in -ire al presente",
       "title_en": "Regular -ire verbs in the present",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.present.are"
+      ],
       "status": "ready",
       "exercise_count": 24,
       "scored_exercise_count": 20,
-      "file": "it/it.a1.present.ire.json"
+      "file": "it/it.a1.present.ire.json",
+      "reading": {
+        "pos": [
+          "verb"
+        ],
+        "lemma_endings": [
+          "ire"
+        ],
+        "inflected": true,
+        "min": 1
+      }
     },
     {
       "id": "it.a1.present.isc",
@@ -221,6 +415,9 @@
       "title_target": "Verbi in -isc- al presente",
       "title_en": "-isc verbs in the present",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.present.ire"
+      ],
       "status": "ready",
       "exercise_count": 24,
       "scored_exercise_count": 20,
@@ -235,6 +432,12 @@
       "title_target": "Potere, volere e dovere con l'infinito",
       "title_en": "Potere, volere and dovere with an infinitive",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.present.are",
+        "it.a1.present.ere",
+        "it.a1.present.ire",
+        "it.a1.present.isc"
+      ],
       "status": "ready",
       "exercise_count": 24,
       "scored_exercise_count": 20,
@@ -249,6 +452,9 @@
       "title_target": "Preposizioni semplici di luogo e tempo",
       "title_en": "Simple prepositions for place and time",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.exists.ce_ci_sono"
+      ],
       "status": "ready",
       "exercise_count": 24,
       "scored_exercise_count": 20,
@@ -263,6 +469,10 @@
       "title_target": "Aggettivi possessivi di base",
       "title_en": "Basic possessive adjectives",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.articles.definite_plural",
+        "it.a1.adjectives.agreement"
+      ],
       "status": "ready",
       "exercise_count": 24,
       "scored_exercise_count": 20,
@@ -277,10 +487,14 @@
       "title_target": "Türkçe Ünlüler ve Büyük–Küçük Harfler",
       "title_en": "Turkish vowels and casing",
       "estimated_minutes": 15,
+      "prerequisite_ids": [],
       "status": "ready",
       "exercise_count": 22,
       "scored_exercise_count": 20,
-      "file": "tr/tr.a1.sounds.vowels.json"
+      "file": "tr/tr.a1.sounds.vowels.json",
+      "reading": {
+        "first": 4
+      }
     },
     {
       "id": "tr.a1.harmony.major",
@@ -291,10 +505,20 @@
       "title_target": "İki Yönlü Ünlü Uyumu",
       "title_en": "Two-way vowel harmony",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.sounds.vowels"
+      ],
       "status": "ready",
       "exercise_count": 22,
       "scored_exercise_count": 20,
-      "file": "tr/tr.a1.harmony.major.json"
+      "file": "tr/tr.a1.harmony.major.json",
+      "reading": {
+        "infixes": [
+          "lar",
+          "ler"
+        ],
+        "min": 3
+      }
     },
     {
       "id": "tr.a1.harmony.minor",
@@ -305,10 +529,26 @@
       "title_target": "Dört Yönlü Ünlü Uyumu",
       "title_en": "Four-way vowel harmony",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.harmony.major"
+      ],
       "status": "ready",
       "exercise_count": 22,
       "scored_exercise_count": 20,
-      "file": "tr/tr.a1.harmony.minor.json"
+      "file": "tr/tr.a1.harmony.minor.json",
+      "reading": {
+        "pos": [
+          "noun"
+        ],
+        "inflected": true,
+        "form_endings": [
+          "ım",
+          "im",
+          "um",
+          "üm"
+        ],
+        "min": 1
+      }
     },
     {
       "id": "tr.a1.plural",
@@ -319,10 +559,20 @@
       "title_target": "Çoğul Eki: -lar ve -ler",
       "title_en": "Plural -lar and -ler",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.harmony.major"
+      ],
       "status": "ready",
       "exercise_count": 22,
       "scored_exercise_count": 20,
-      "file": "tr/tr.a1.plural.json"
+      "file": "tr/tr.a1.plural.json",
+      "reading": {
+        "infixes": [
+          "lar",
+          "ler"
+        ],
+        "min": 3
+      }
     },
     {
       "id": "tr.a1.plural.after_numerals",
@@ -333,6 +583,9 @@
       "title_target": "Sayılardan Sonra İsimlerin Tekil Kullanımı",
       "title_en": "Nouns after numbers",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.plural"
+      ],
       "status": "ready",
       "exercise_count": 22,
       "scored_exercise_count": 20,
@@ -347,6 +600,10 @@
       "title_target": "Tekil Kişi Zamirleri ve İsim Cümleleri",
       "title_en": "Singular pronouns and nominal sentences",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.harmony.major",
+        "tr.a1.harmony.minor"
+      ],
       "status": "ready",
       "exercise_count": 22,
       "scored_exercise_count": 20,
@@ -361,6 +618,9 @@
       "title_target": "Bu, Şu ve O ile İşaret Etme",
       "title_en": "Bu, şu and o",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.pronouns.personal"
+      ],
       "status": "ready",
       "exercise_count": 22,
       "scored_exercise_count": 20,
@@ -375,6 +635,10 @@
       "title_target": "Çoğul İsim Cümleleri ve Saygılı “Siz”",
       "title_en": "Plural nominal sentences and polite siz",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.pronouns.personal",
+        "tr.a1.plural"
+      ],
       "status": "ready",
       "exercise_count": 22,
       "scored_exercise_count": 20,
@@ -389,6 +653,9 @@
       "title_target": "Temel Cümle Dizilişi",
       "title_en": "Basic sentence order",
       "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.nominal.affirmative"
+      ],
       "status": "ready",
       "exercise_count": 22,
       "scored_exercise_count": 20,

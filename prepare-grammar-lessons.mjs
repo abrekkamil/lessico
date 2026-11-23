@@ -1,10 +1,21 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const readJson = async file => JSON.parse(await readFile(file, "utf8"));
 const clone = value => JSON.parse(JSON.stringify(value));
+let publishedTopics = new Map();
+try {
+  let published;
+  try { published = await readJson(path.join(root, "grammar", "index.json")); }
+  catch (_) {
+    published = JSON.parse(execFileSync("git", ["show", "origin/main:grammar/index.json"],
+      { cwd: root, encoding: "utf8" }));
+  }
+  publishedTopics = new Map((published.topics || []).map(topic => [topic.id, topic]));
+} catch (_) {}
 
 function speakableColumn(header) {
   const value = String(header || "");
@@ -115,6 +126,7 @@ const index = {
 };
 for (const lesson of lessons) {
   const file = `${lesson.topic.id}.json`;
+  const published = publishedTopics.get(lesson.topic.id);
   await writeFile(path.join(root, "grammar", lesson.language, file),
     `${JSON.stringify(lesson, null, 2)}\n`, "utf8");
   index.topics.push({
@@ -126,10 +138,12 @@ for (const lesson of lessons) {
     title_target: lesson.topic.title_target,
     title_en: lesson.topic.title_en,
     estimated_minutes: lesson.topic.estimated_minutes,
+    prerequisite_ids: lesson.topic.prerequisite_ids || [],
     status: lesson.status,
     exercise_count: (lesson.exercises || []).length,
     scored_exercise_count: (lesson.exercises || []).filter(exercise => exercise.scored).length,
     file: `${lesson.language}/${file}`,
+    ...(published?.reading ? { reading: published.reading } : {}),
   });
 }
 await writeFile(path.join(root, "grammar", "index.json"), `${JSON.stringify(index, null, 2)}\n`, "utf8");

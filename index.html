@@ -335,7 +335,13 @@
   .chart i.on { background:linear-gradient(180deg,var(--primary-2),var(--primary)); }
   .chart span { font-size:10.5px; font-weight:700; color:var(--faint); }
   .chart .today span { color:var(--primary-text); }
-  .boxes { display:grid; grid-template-columns:repeat(auto-fit,minmax(52px,1fr)); gap:6px; margin-top:12px; }
+  /* every box of a level on one row: seven flashcard boxes, six in Level 2 */
+  .boxes { display:grid; grid-template-columns:repeat(var(--n,6),minmax(0,1fr)); gap:6px; margin-top:12px; }
+  @media (max-width:420px) {
+    .boxes { gap:4px; }
+    .boxes b { font-size:17px !important; }
+    .boxes span { font-size:10px !important; }
+  }
   .boxes button { min-width:0; min-height:0; text-align:center; padding:10px 2px 8px; border:0;
     border-radius:12px; background:var(--surface2); box-shadow:none; flex-direction:column; gap:0; }
   .boxes button:hover { background:var(--primary-soft); }
@@ -440,6 +446,16 @@
   .grammar-feedback.bad { color:var(--bad); background:var(--bad-soft); }
   .grammar-feedback.hint { color:var(--primary-text); background:var(--primary-soft); }
   .grammar-answer { margin-top:14px; }
+  /* the question a lesson asks in English, under its instruction */
+  .grammar-ask { margin:8px 0 4px; font-size:15.5px; font-weight:650; line-height:1.45; }
+  /* links between a text and its grammar */
+  .grammar-links { margin-top:14px; }
+  .grammar-links .label { font-size:12.5px; font-weight:800; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--primary-text); margin-bottom:6px; }
+  .grammar-links .recall button.learned { color:var(--good); }
+  .grammar-links .recall button svg { width:14px; height:14px; }
+  .grammar-example .target mark { background:var(--primary-soft); color:var(--primary-text);
+    border-radius:5px; padding:0 3px; }
   .grammar-answer textarea { min-height:112px; }
   .grammar-rubric { margin-top:14px; padding:14px; border-radius:14px; background:var(--surface2); }
   .grammar-rubric b { display:block; margin-bottom:6px; }
@@ -1826,7 +1842,8 @@ function sayAnswer(text) {
    their examples and notes, the example sentences, the explanations and the
    usual phrases, each with a button to hear it. Opened from the card once a
    word has been answered, and from the Words tab. */
-function wordSheet(card) {
+function wordSheet(card, extra) {
+  fillCoverage();
   const before = primaryButton;
   const veil = el("div", "veil");
   const box = el("div", "sheet details");
@@ -1899,10 +1916,19 @@ function wordSheet(card) {
     if (!refs.length) {
       box.appendChild(el("div", "line", '<div class="txt muted">Not covered by a reading text yet.</div>'));
     } else {
-      for (const ref of refs) {
-        const kind = ref.match === "mapped" ? "lemma mapped" : "exact wording";
-        box.appendChild(el("div", "line", `<div class="txt"><div class="it">${esc(ref.title || ref.id)}</div>` +
-          `<div class="en">${esc([ref.level, ref.id, kind].filter(Boolean).join(" · "))}</div></div>`));
+      // a common word is in dozens of texts: the first few, and the rest on request
+      const SHOWN = 5;
+      const refLine = ref => el("div", "line", `<div class="txt"><div class="it">${esc(ref.title || ref.id)}</div>` +
+        `<div class="en">${esc([ref.level, ref.id, ref.match === "mapped" ? "lemma mapped" : "exact wording"]
+          .filter(Boolean).join(" · "))}</div></div>`);
+      refs.slice(0, SHOWN).forEach(ref => box.appendChild(refLine(ref)));
+      if (refs.length > SHOWN) {
+        const all = button(`Show all ${refs.length} texts`, "soft small", () => {
+          const rest = refs.slice(SHOWN).map(refLine);
+          all.replaceWith(...rest);
+        });
+        all.style.margin = "0 2px 8px";
+        box.appendChild(all);
       }
     }
   }
@@ -1911,6 +1937,7 @@ function wordSheet(card) {
     section("Common phrases");
     for (const phrase of phrases) box.appendChild(line(phrase, "", "", mark(phrase)));
   }
+  if (extra) box.appendChild(extra);       // e.g. the words inside a tapped phrase
 
   const s = stageOf(card);
   const when = s.stage < 4 && !card.suspended ? dueText(card.due) : "";
@@ -1997,6 +2024,23 @@ function readingTextRefs(card) {
     ? card.reading_texts.filter(ref => ref && ref.id)
     : [];
 }
+/* The desktop's coverage index only knows the desktop's words, so a word
+   added from a text on a phone read "not in texts". Such words get the same
+   kind of entry from the texts on this phone. Returns how many it filled. */
+function fillCoverage() {
+  const book = books[speechLang()];
+  if (!book || !state.cards.some(c => !c.manual && Array.isArray(c.reading_texts))) return 0;
+  let filled = 0;
+  for (const card of state.cards) {
+    if (!card.manual || Array.isArray(card.reading_texts) || !isReadingWord(card)) continue;
+    const key = wordKey(card.w);
+    card.reading_texts = book.texts
+      .filter(t => Object.values(t.words || {}).some(lemma => wordKey(lemma) === key))
+      .map(t => ({ id: t.id, title: t.title, level: t.level, match: "mapped" }));
+    filled++;
+  }
+  return filled;
+}
 function readingWords() {
   const words = reading().words;
   return state.cards.filter(isReadingWord)
@@ -2068,7 +2112,69 @@ function occurrence(book, t, lemma) {
     const hit = lookupToken(book, t, m.text);
     if (hit.lemma === lemma) return { book, t, sentence, sentenceEn, at: m.index, token: m.text, ...hit };
   }
+  // a word the text only uses inside a phrase it explains ("cevap" in
+  // "cevap veriyor", "ti chiami" in "come ti chiami") is found there instead
+  for (const para of t.p) for (const [sentence, sentenceEn] of para) for (const m of pieces(book, t, sentence)) {
+    if (!m.text.includes(" ")) continue;
+    for (const span of innerSpans(m.text)) {
+      const hit = lookupToken(book, t, span.text);
+      if (hit.lemma === lemma)
+        return { book, t, sentence, sentenceEn, at: m.index + span.index, token: span.text, ...hit };
+    }
+  }
   return null;
+}
+/* The shorter stretches inside a phrase, longest first: its single words
+   and any smaller phrase, joined by single spaces as pieces() joins them. */
+function innerSpans(text) {
+  const words = [...text.matchAll(WORD_RE)];
+  const end = k => words[k].index + words[k][0].length;
+  const out = [];
+  for (let size = words.length - 1; size >= 1; size--)
+    for (let i = 0; i + size <= words.length; i++) {
+      const j = i + size - 1;
+      let joined = true;
+      for (let k = i + 1; k <= j && joined; k++) joined = text.slice(end(k - 1), words[k].index) === " ";
+      if (joined) out.push({ index: words[i].index, text: text.slice(words[i].index, end(j)) });
+    }
+  return out;
+}
+/* The words inside a tapped phrase that the text also explains on their
+   own. A phrase is tapped as one, so these could never be tapped alone;
+   the phrase's sheet lists them instead, each ready to add. */
+function phraseParts(ctx) {
+  const { book, t } = ctx;
+  if (!ctx.lemma || !(ctx.base || "").includes(" ")) return [];
+  const out = [], seen = new Set([ctx.lemma]);
+  for (const span of innerSpans(ctx.token || "")) {
+    const hit = lookupToken(book, t, span.text);
+    if (!hit.lemma || seen.has(hit.lemma) || !book.dict[hit.lemma]) continue;
+    seen.add(hit.lemma);
+    out.push({ book, t, sentence: ctx.sentence, sentenceEn: ctx.sentenceEn,
+               at: ctx.at + span.index, token: span.text, ...hit });
+  }
+  return out;
+}
+function partsBlock(parts) {
+  if (!parts || !parts.length) return null;
+  const wrap = el("div", "parts");
+  wrap.appendChild(el("div", "label", "Words in this phrase"));
+  for (const part of parts) {
+    const entry = part.book.dict[part.lemma];
+    const row = el("div", "line");
+    row.appendChild(el("div", "txt", `<div class="it">${esc(dictWord(part.book, part.lemma))}</div>` +
+      `<div class="en">${esc(entry[0])}</div>`));
+    const card = findCard(part.lemma);
+    const action = card
+      ? button("In my words", "small soft", () => wordSheet(card))
+      : button(icon("plus") + "Add", "small soft", () => {
+          addFromText(part, part.lemma, entry[0], entry[1], entry[2]);
+          action.replaceWith(el("span", "badge", `${icon("check")}Added`));
+        });
+    row.appendChild(action);
+    wrap.appendChild(row);
+  }
+  return wrap;
 }
 
 /* ------------------------------------------------- words before the text
@@ -2147,6 +2253,8 @@ function learnFirst(book, t, words) {
       row.appendChild(el("span", "chip-word", esc(x.card ? wordText(x.card) : dictWord(book, x.lemma))));
     chips.appendChild(row);
   }
+  // its grammar can be looked at while the words are being met
+  grammarInText(book, t).then(node => { if (node && intro.isConnected) intro.appendChild(node); });
   // the same count the session will have once the missing words are in
   const deck = Math.min(words.unseen.length + words.due.length,
                         Math.max(sessionSize(), target - words.seen));
@@ -2267,6 +2375,9 @@ function readText(book, t) {
     line.appendChild(button("Review them first", "small soft", () => start({ learn: { book, t } })));
     before.appendChild(line);
   }
+  // the grammar this text uses most, each a tap away; the lessons load
+  // after the text, so the chips arrive a moment later
+  grammarInText(book, t).then(node => { if (node && before.isConnected) before.appendChild(node); });
   const key = el("div", "key",
     '<span><i class="k-new">new</i>key word</span><span><i class="k-old">met</i>from before</span>' +
     '<span><i class="k-mine">word</i>in your words</span><span>Tap any word</span>');
@@ -2365,14 +2476,15 @@ function tapWord(book, t, span) {
   const hit = lookupToken(book, t, token);
   const ctx = { book, t, token, sentence, sentenceEn, at: Number(span.dataset.a), ...hit };
   const card = findCard(hit.lemma || hit.base);
+  const parts = phraseParts(ctx);
   // a word from an earlier text is a chance to check it stuck, once per reading
   if (hit.lemma && !t.fresh.includes(hit.lemma) && !(hit.lemma in readSession.recall))
-    return recallSheet(ctx, card);
-  if (card) return wordSheet(card);
-  addWordSheet(ctx);
+    return recallSheet(ctx, card, parts);
+  if (card) return wordSheet(card, partsBlock(parts));
+  addWordSheet(ctx, parts);
 }
 
-function recallSheet(ctx, card) {
+function recallSheet(ctx, card, parts) {
   const { book, lemma } = ctx;
   const first = book.firstIn[lemma];
   const meaning = el("div", "gloss hidden", esc(book.dict[lemma][0]));
@@ -2385,6 +2497,9 @@ function recallSheet(ctx, card) {
   const reveal = button("Show the meaning", "primary", () => {
     meaning.classList.remove("hidden");
     s.box.querySelector(".line").replaceWith(sentenceLine(ctx, true));
+    // its words only now, so they do not give the meaning away
+    const inside = partsBlock(parts);
+    if (inside) s.box.insertBefore(inside, s.actions);
     s.actions.innerHTML = "";
     const yes = button(icon("check") + "I remembered it", "primary", () => {
       readSession.recall[lemma] = true;
@@ -2404,7 +2519,7 @@ function recallSheet(ctx, card) {
   s.primary(reveal);
 }
 
-function addWordSheet(ctx) {
+function addWordSheet(ctx, parts) {
   const { book, t, lemma } = ctx;
   const entry = lemma && book.dict[lemma];
   if (entry) {
@@ -2413,7 +2528,8 @@ function addWordSheet(ctx) {
       el("div", "tags", esc([entry[1], t.fresh.includes(lemma) ? "new in this text" : ""]
         .filter(Boolean).join(" · "))),
       el("div", "gloss", esc(entry[0])),
-      sentenceLine(ctx, true)
+      sentenceLine(ctx, true),
+      partsBlock(parts)
     ]);
     const add = button(icon("plus") + "Add to my words", "primary", () => {
       s.close();
@@ -2528,8 +2644,12 @@ function askQuestion(book, t, list, i) {
   }
   // Keep every question in the language being learned. Its English helper is
   // available on request, but never gives the translation away on first view.
+  // A word question's English is its instruction ("What does it mean here?"),
+  // not a translation, so it stays in view.
   const englishText = String(q.en || "").trim();
-  if (englishText) {
+  if (englishText && q.t === "vocab") {
+    card.appendChild(el("div", "muted qen", esc(englishText)));
+  } else if (englishText) {
     const english = el("div", "muted qen hidden", esc(englishText));
     card.appendChild(english);
     const show_ = button("Show English", "small soft", () => {
@@ -3147,15 +3267,21 @@ const NO_MARKERS = { pulled_to: "", pushed_to: "", reviews_to: "", reviews_sent:
 async function cloudRequest(method, path, body, cfg) {
   cfg = cfg || cloudSettings();
   if (!cfg.url || !cfg.key) throw new Error("Sync is not set up yet.");
-  const response = await fetch(`${cfg.url.replace(/\/$/, "")}/rest/v1/${path}`, {
-    method,
-    headers: {
-      apikey: cfg.key, Authorization: `Bearer ${cfg.key}`,
-      "Content-Type": "application/json", Accept: "application/json",
-      ...(method === "POST" ? { Prefer: "resolution=merge-duplicates,return=minimal" } : {})
-    },
-    body: body === undefined ? undefined : JSON.stringify(body)
-  });
+  let response;
+  try {
+    response = await fetch(`${cfg.url.replace(/\/$/, "")}/rest/v1/${path}`, {
+      method,
+      headers: {
+        apikey: cfg.key, Authorization: `Bearer ${cfg.key}`,
+        "Content-Type": "application/json", Accept: "application/json",
+        ...(method === "POST" ? { Prefer: "resolution=merge-duplicates,return=minimal" } : {})
+      },
+      body: body === undefined ? undefined : JSON.stringify(body)
+    });
+  } catch (e) {
+    // the request never reached the database: no signal, or a wrong address
+    throw offlineError();
+  }
   if (!response.ok) {
     const text = await response.text();
     let code = "";
@@ -3172,7 +3298,19 @@ async function cloudRequest(method, path, body, cfg) {
     throw error;
   }
   const text = await response.text();
-  return text ? JSON.parse(text) : [];
+  if (!text) return [];
+  try { return JSON.parse(text); }
+  catch (e) {
+    // a page instead of data: a Wi-Fi login page, or an old offline copy answering
+    throw offlineError();
+  }
+}
+function offlineError() {
+  const error = new Error(navigator.onLine === false
+    ? "No connection. Your answers are kept on this phone and sync next time."
+    : "The database could not be reached. Check the connection or the Project URL.");
+  error.offline = true;
+  return error;
 }
 
 /* ------------------------------------------------------- reading changes
@@ -3488,6 +3626,11 @@ async function syncReading(target, cfg) {
   for (const [id, d] of Object.entries(r.done)) add("text:" + id, d.at, d);
   for (const [k, w] of Object.entries(r.words))
     add("word:" + k, w.at, { ...w, card: cardData(index.get(k)) || undefined });
+  // grammar progress travels the same way, one row per topic: the record
+  // with the later last_studied wins on every device
+  const grammarTopics = (target.grammar && target.grammar.topics) || {};
+  for (const [id, g] of Object.entries(grammarTopics))
+    if (g && g.last_studied) add("grammar:" + id, g.last_studied, g);
 
   const pulled = await pullChanged(cfg, "reading", "item,updated_at,state", "updated_at",
                                    "reading_seq", "reading_to", "", "item");
@@ -3503,6 +3646,15 @@ async function syncReading(target, cfg) {
       if (!mine || (st.at || "") > (mine.at || "")) {
         r.done[id] = { score: st.score, total: st.total, at: st.at || row.updated_at,
                        ...(Array.isArray(st.answers) ? { answers: st.answers } : {}) };
+        took++;
+      }
+    } else if (kind === "grammar") {
+      if (!id || ["__proto__", "constructor", "prototype"].includes(id) || typeof st !== "object") continue;
+      if (!target.grammar) target.grammar = { version: 1, topics: {} };
+      if (!target.grammar.topics) target.grammar.topics = {};
+      const mine = target.grammar.topics[id];
+      if (!mine || (st.last_studied || "") > (mine.last_studied || "")) {
+        target.grammar.topics[id] = { ...st };
         took++;
       }
     } else if (kind === "word") {
@@ -3532,8 +3684,11 @@ async function syncReading(target, cfg) {
   }
   // a finished text that just came in newer than this device's copy is not
   // sent back over itself
-  const send = out.filter(row => !row.item.startsWith("text:") ||
-    (r.done[row.item.slice(5)] || {}).at === row.state.at);
+  const send = out.filter(row =>
+    row.item.startsWith("text:") ? (r.done[row.item.slice(5)] || {}).at === row.state.at
+    : row.item.startsWith("grammar:")
+      ? ((target.grammar.topics || {})[row.item.slice(8)] || {}).last_studied === row.state.last_studied
+    : true);
   for (let i = 0; i < send.length; i += 300)
     await cloudRequest("POST", "reading", send.slice(i, i + 300), cfg);
   target.cloud = { ...target.cloud, reading_sent: sentTo, reading_to: latest, reading_seq: pulled.seq };
@@ -3617,7 +3772,7 @@ async function autoSync(reason) {
   try {
     const summary = await cloudSync(true);
     flash(summary);
-  } catch (e) { flash("Sync failed: " + e.message); }
+  } catch (e) { flash(e.offline ? "Offline: answers will sync next time." : "Sync failed: " + e.message); }
 }
 
 let flashTimer = null;
@@ -3676,6 +3831,7 @@ function selectFrom(values, onPick) {
 function wordsScreen(options) {
   options = options || {};
   chrome(false);
+  fillCoverage();
   let query = "", stageFilter = options.stage || "", boxFilter = options.box || "",
       cefrFilter = "", dueFilter = "", sourceFilter = "", coverageFilter = "", limit = 150;
   if (!stageFilter && boxFilter) stageFilter = boxFilter.startsWith("flash:") ? "1" : "2";
@@ -3793,6 +3949,8 @@ function wordsScreen(options) {
   }
   paint();
   show([pageHead("Words"), searchBox, filters, note, list, more], tabBar("words"));
+  // the texts may not be loaded yet on a fresh start
+  if (!books[speechLang()]) loadBook().then(() => { if (fillCoverage() && list.isConnected) paint(); });
 }
 
 function progressScreen() {
@@ -3829,6 +3987,7 @@ function progressScreen() {
   flashBoxes.appendChild(el("div", "muted",
     "Each box is practised in both directions. Tap a box to see every word in it."));
   const flashGrid = el("div", "boxes");
+  flashGrid.style.setProperty("--n", 7);
   for (let i = 1; i <= 7; i++) {
     const count = state.cards.filter(card => stageOf(card).stage === 1 && stageOf(card).box === i).length;
     const cell = button(`<b>${count}</b><span>Box ${i}</span>`, "", () => wordsScreen({ box: `flash:${i}` }));
@@ -3843,6 +4002,7 @@ function progressScreen() {
   boxes.appendChild(el("div", "muted",
     "Boxes 1–2 write meanings and words, 3–4 fill sentence gaps, 5–6 translate whole sentences."));
   const grid = el("div", "boxes");
+  grid.style.setProperty("--n", LEVEL2_TOP);
   for (let i = 1; i <= LEVEL2_TOP; i++) {
     const count = state.cards.filter(card => stageOf(card).stage === 2 && stageOf(card).box === i).length;
     const cell = button(`<b>${count}</b><span>Box ${i}</span>`, "", () => wordsScreen({ box: `level2:${i}` }));
@@ -4135,9 +4295,169 @@ function grammarSpeakableColumn(table, index) {
     return false;
   return /italian|turkish|example|form|phrase|sentence|article|preposition|infinitive|singular|plural|affirmative|negative|question|pronoun|noun|demonstrative|adjective|uppercase|lowercase|letters?|checked|practice|parlare|sentire|potere|volere|dovere|essere|avere|^ben|^sen|^o$/i.test(header);
 }
+/* --------------------------------------------------- grammar in the texts
+   Each topic in grammar/index.json says how it shows up in a text: its
+   words and phrases ("c'è", "ci sono"), or the kind of word the text glosses
+   (verbs in -are, used in a conjugated form). From that a text knows which
+   topics it uses most, and a topic knows the texts that use it, with a few
+   of their sentences as examples. These are links to follow, not gates. */
+const foldApos = s => s.replace(/[’‘ʼ]/gu, "'");
+function grammarHits(book, t, spec) {
+  const lang = book.lang;
+  const low = s => foldApos(s.toLocaleLowerCase(lang));
+  const words = new Set((spec.words || []).map(low));
+  const prefixes = (spec.prefixes || []).map(low);
+  const phrases = (spec.phrases || []).map(p => low(p).split(" "));
+  const infixes = spec.infixes || [];
+  const pos = spec.pos || [];
+  const hits = [];                       // [paragraph, sentence, start, end]
+  t.p.forEach((para, i) => para.forEach(([sentence], j) => {
+    const toks = [...sentence.matchAll(WORD_RE)].map(m => ({ at: m.index, text: m[0], low: low(m[0]) }));
+    const end = tok => tok.at + tok.text.length;
+    // a question word counts in a question: the next . ! or ? after it is a ?
+    // («Come stai?» chiede Anna.)
+    const asks = at => { const stop = /[.!?]/u.exec(sentence.slice(at)); return !!stop && stop[0] === "?"; };
+    toks.forEach((tok, k) => {
+      if ((words.has(tok.low) || prefixes.some(p => tok.low.startsWith(p) && tok.low.length > p.length) ||
+           infixes.some(x => tok.low.length > x.length + 2 && tok.low.slice(2).includes(x))) &&
+          (!spec.question || asks(tok.at)))
+        return hits.push([i, j, tok.at, end(tok)]);
+      for (const phrase of phrases) {
+        if (phrase.length < 2 || k + phrase.length > toks.length) continue;
+        let same = true;
+        for (let n = 0; n < phrase.length && same; n++)
+          same = toks[k + n].low === phrase[n] &&
+                 (n === 0 || sentence.slice(end(toks[k + n - 1]), toks[k + n].at) === " ");
+        if (same) hits.push([i, j, tok.at, end(toks[k + phrase.length - 1])]);
+      }
+    });
+    if (pos.length) for (const m of pieces(book, t, sentence)) {
+      const hit = lookupToken(book, t, m.text);
+      if (!hit.lemma) continue;
+      const kinds = String((book.dict[hit.lemma] || [])[1] || "").toLowerCase().split(/\s*[\/,]\s*/u);
+      if (!pos.some(p => kinds.includes(p))) continue;
+      const lemma = low(hit.lemma), form = low(hit.base);
+      if (spec.lemma_endings && !spec.lemma_endings.some(e => lemma.endsWith(e))) continue;
+      if (spec.inflected && form === lemma) continue;
+      if (spec.form_endings && !spec.form_endings.some(e => form.endsWith(e))) continue;
+      hits.push([i, j, m.index + hit.off, m.index + hit.off + hit.len]);
+    }
+  }));
+  return hits;
+}
+/* Worked out once per language and kept with its texts. */
+function grammarLinks(book, index) {
+  if (book.grammarLinks && book.grammarLinks.index === index) return book.grammarLinks;
+  const byTopic = new Map(), byText = new Map();
+  for (const entry of (index.topics || []).filter(e => e.language === book.lang && e.status === "ready")) {
+    const spec = entry.reading || {}, min = spec.min || 2;
+    const rows = spec.first
+      ? book.texts.filter(t => t.level === entry.cefr).slice(0, spec.first).map(t => ({ t, count: 0, hits: [] }))
+      : book.texts.map(t => { const hits = grammarHits(book, t, spec); return { t, count: hits.length, hits }; })
+          .filter(row => row.count >= min);
+    byTopic.set(entry.id, rows);
+    for (const row of rows) {
+      if (!byText.has(row.t.id)) byText.set(row.t.id, []);
+      // how strongly the text uses the topic, against what counts as using it
+      byText.get(row.t.id).push({ entry, weight: spec.first ? 0.5 : row.count / min });
+    }
+  }
+  book.grammarLinks = { index, byTopic, byText };
+  return book.grammarLinks;
+}
+// where a grammar topic opened from a text goes back to
+let grammarBackTo = null;
+/* The few grammar topics a text uses most, as chips that open the topic. */
+async function grammarInText(book, t) {
+  let index;
+  try { index = await loadGrammarIndex(); } catch { return null; }
+  const found = (grammarLinks(book, index).byText.get(t.id) || [])
+    .slice().sort((a, b) => b.weight - a.weight || a.entry.sequence - b.entry.sequence)
+    .slice(0, 4).sort((a, b) => a.entry.sequence - b.entry.sequence);
+  if (!found.length) return null;
+  const wrap = el("div", "grammar-links");
+  wrap.appendChild(el("div", "label", "Grammar in this text"));
+  const row = el("div", "recall");
+  for (const { entry } of found) {
+    const learned = grammarProgressOf(entry.id)?.completed_at;
+    const chip = button((learned ? icon("check") : "") + esc(entry.title_target), learned ? "learned" : "", () => {
+      grammarBackTo = () => openText(book, t);
+      grammarTopicScreen(entry);
+    });
+    chip.title = `${entry.title_en}${learned ? " · learned" : ""}`;
+    row.appendChild(chip);
+  }
+  wrap.appendChild(row);
+  return wrap;
+}
+/* A sentence with the topic's words marked. */
+function markedSentence(sentence, ranges) {
+  let html = "", at = 0;
+  for (const [a, b] of ranges.slice().sort((x, y) => x[0] - y[0])) {
+    if (a < at) continue;
+    html += esc(sentence.slice(at, a)) + `<mark>${esc(sentence.slice(a, b))}</mark>`;
+    at = b;
+  }
+  return html + esc(sentence.slice(at));
+}
+/* The texts that use a topic, and some of their sentences. */
+function grammarReadingNodes(book, entry) {
+  const rows = (book.grammarLinks && book.grammarLinks.byTopic.get(entry.id)) || [];
+  if (!rows.length) return [];
+  const nodes = [sectionHead("In your reading texts")];
+  const index = cardIndex();
+  const list = el("div", "list");
+  for (const { t, count } of rows.slice(0, 6)) {
+    const words = textWords(book, t, index);
+    const done = reading().done[t.id];
+    const colour = (LEVELS.find(([l]) => l === t.level) || [, , "var(--s1)"])[2];
+    list.appendChild(listItem({
+      lead: `<span class="lvl" style="--c:${colour}">${t.level}</span>`,
+      title: esc(t.title),
+      detail: esc(t.title_en) + (count ? ` · uses it ${count} time${count === 1 ? "" : "s"}` : ""),
+      end: done ? `<span class="badge" style="--c:var(--good)">${icon("check")}read</span>`
+        : textOpen(t, words) ? icon("chevron")
+        : `<span class="badge" style="--c:var(--muted)">${icon("lock")}${Math.round(100 * words.share)}%</span>`,
+      onTap: () => openText(book, t)
+    }));
+  }
+  nodes.push(list);
+  if (rows.length > 6)
+    nodes.push(el("div", "muted read-note", `<span>${rows.length - 6} more texts use it too.</span>`));
+  // a real sentence from each of the first texts, the topic marked in it
+  const samples = [];
+  for (const { t, hits } of rows) {
+    if (!hits.length) continue;
+    const [i, j] = hits[0];
+    const [sentence, english] = t.p[i][j];
+    samples.push({ t, sentence, english, ranges: hits.filter(h => h[0] === i && h[1] === j).map(h => [h[2], h[3]]) });
+    if (samples.length === 4) break;
+  }
+  if (samples.length) {
+    nodes.push(sectionHead("From the texts"));
+    const box = el("div", "list");
+    for (const sample of samples) {
+      const row = el("div", "item grammar-example");
+      const body = el("div", "body");
+      body.append(el("div", "target", markedSentence(sample.sentence, sample.ranges)),
+                  el("div", "note", esc(`${sample.t.title} · ${sample.t.level}`)));
+      const translation = el("div", "grammar-translation hidden", esc(sample.english || ""));
+      body.appendChild(translation);
+      const actions = el("div", "row");
+      const audio = sayButton(sample.sentence); if (audio) actions.appendChild(audio);
+      const reveal = button("English", "soft small", () => {
+        const hidden = translation.classList.toggle("hidden");
+        reveal.textContent = hidden ? "English" : "Hide";
+      });
+      actions.appendChild(reveal); row.append(body, actions); box.appendChild(row);
+    }
+    nodes.push(box);
+  }
+  return nodes;
+}
 
 async function grammarScreen() {
-  grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
+  grammarRun = null; quitTo = null; grammarBackTo = null; chrome(false); setProgress("", 0);
   const lang = speechLang();
   const loading = el("div", "card muted", "Loading grammar lessons…");
   show([pageHead("Grammar", "Small topics, studied in order and reviewed over time."), loading],
@@ -4189,8 +4509,13 @@ async function grammarScreen() {
       onTap: () => grammarTopicScreen(entry)
     }));
   }
-  nodes.push(list, el("div", "guide-note", `${icon("info")}<span>Grammar progress is saved on this ` +
-    "device with the open language collection. It is not sent to the database during this first test.</span>"));
+  const cfg = cloudSettings();
+  nodes.push(list, el("div", "guide-note", `${icon("info")}<span>` + (cfg.url && cfg.reading_missing
+    ? "Grammar progress stays on this device until supabase-upgrade.sql has been run in Supabase; " +
+      "then it syncs with your other devices, like reading."
+    : cfg.url ? "Grammar progress syncs with your other devices along with reading."
+    : "Grammar progress is saved with this collection on this device. Set up sync to share it.") +
+    "</span>"));
   show(nodes, tabBar("grammar"));
 }
 
@@ -4198,14 +4523,14 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
   let topic = suppliedTopic;
   if (!topic) {
-    show([pageHead(entry.title_target, "Loading lesson…")], [button("Back", "back", grammarScreen)]);
+    show([pageHead(entry.title_target, "Loading lesson…")], [button("Back", "back", grammarBackTo || grammarScreen)]);
     const view = screenVersion;
     try { topic = await loadGrammarTopic(entry); }
     catch (error) {
       if (view !== screenVersion) return;
       return show([pageHead(entry.title_target),
         el("div", "card muted", esc(error.message || "The lesson could not be opened."))],
-        [button("Back", "back", grammarScreen), button("Try again", "primary grow", () => grammarTopicScreen(entry))]);
+        [button("Back", "back", grammarBackTo || grammarScreen), button("Try again", "primary grow", () => grammarTopicScreen(entry))]);
     }
     if (view !== screenVersion) return;
   }
@@ -4319,7 +4644,18 @@ async function grammarTopicScreen(entry, suppliedTopic) {
     actions.appendChild(reveal); row.append(body, actions); examples.appendChild(row);
   }
   nodes.push(examples);
-  show(nodes, [button("Back", "back", grammarScreen),
+  // the topic in the reading texts, when this language's texts are here
+  const view = screenVersion;
+  const book = await loadBook();
+  if (view !== screenVersion) return;
+  if (book && book.lang === entry.language) {
+    try {
+      grammarLinks(book, await loadGrammarIndex());
+      nodes.push(...grammarReadingNodes(book, entry));
+    } catch { /* the lesson works without its links */ }
+    if (view !== screenVersion) return;
+  }
+  show(nodes, [button("Back", "back", grammarBackTo || grammarScreen),
     button(icon("play") + (progress ? "Practise again" : "Start practice"), "primary grow",
       () => grammarStart(entry, topic))]);
 }
@@ -4411,10 +4747,11 @@ function grammarChoiceQuestion(exercise) {
   show([pageHead(grammarRun.topic.topic.title_target, "Practice"), card], [hintButton]);
 }
 function grammarNormalize(value, rules) {
-  let out = String(value || "");
+  rules = rules || grammarRun?.topic?.answer_normalization || null;
   const unicode = rules?.unicode || "NFC";
+  let out = String(value || "");
   try { out = out.normalize(unicode); } catch (_) { out = out.normalize("NFC"); }
-  out = out.replace(/[‘’ʼ`]/gu, "'");
+  out = out.replace(/[‘’ʼ`´]/gu, "'");
   if (!rules || rules.trim !== false) out = out.trim();
   if (rules && rules.ignore_terminal_punctuation) out = out.replace(/[.!?…]+$/u, "").trim();
   if (!rules || rules.case_sensitive === false) {
@@ -4430,7 +4767,14 @@ function grammarTypedQuestion(exercise) {
   const card = grammarQuestionCard(exercise);
   const answer = el("div", "grammar-answer");
   const input = el("input");
-  input.placeholder = exercise.answer_placeholder_en || "Type your answer";
+  // the lesson's typed answers, when they are a small set ("maschile or
+  // femminile"), say what is expected; otherwise a plain prompt
+  const answers = [...new Set(grammarRun.topic.exercises
+    .filter(item => item.type !== "multiple_choice" && item.type !== "guided_production" &&
+                    item.scoring_mode !== "self_check")
+    .flatMap(item => item.accepted_answers || []))];
+  input.placeholder = exercise.answer_placeholder_en || exercise.placeholder_en ||
+    (answers.length >= 2 && answers.length <= 3 ? `Type ${answers.join(" or ")}` : "Type your answer");
   input.setAttribute("aria-label", exercise.answer_placeholder_en || exercise.prompt_en || "Type your answer");
   input.autocapitalize = "none"; input.spellcheck = false;
   answer.appendChild(input); card.appendChild(answer);
@@ -4465,10 +4809,15 @@ function grammarTypedQuestion(exercise) {
       return grammarFooter([button("Next", "primary grow", () =>
         grammarAdvance({ scored: true, correct: false }))]);
     }
-    hintAt = grammarHint(exercise, feedback, hintAt);
+    // the next hint, if the exercise has one; an exercise with none just says
+    // how many tries are left, rather than repeating the last message
+    const hints = exercise.hint_steps || [];
+    const hint = hints[Math.min(hintAt, hints.length - 1)];
+    if (hint) hintAt = Math.min(hintAt + 1, hints.length);
     feedback.className = "grammar-feedback bad";
-    feedback.textContent = `Not quite — try again. ${feedback.textContent || ""} ` +
+    feedback.textContent = `Not quite — try again.${hint ? ` Hint: ${hint}` : ""} ` +
       `${3 - attempts} ${3 - attempts === 1 ? "try" : "tries"} left.`;
+    feedback.classList.remove("hidden");
     input.focus({ preventScroll:true });
   });
   input.addEventListener("keydown", event => {
@@ -4548,6 +4897,7 @@ function grammarSummary() {
     progress.next_due = todayStr();
   }
   save();
+  autoSync("grammar lesson");            // so the other devices see it too
   setProgress("", 1); chrome(false); quitTo = null; grammarRun = null;
 
   const head = el("div", "center");
@@ -4663,7 +5013,8 @@ function infoScreen() {
     ["words", "var(--s1)", "Word details", "Open a word to see the exact reading titles that contain it. Use Not in reading texts to find gaps for future texts."]
   ]) readingLists.appendChild(listItem({ lead: icobox(name, colour), title, detail }));
   nodes.push(readingLists);
-  nodes.push(el("div", "guide-note", `${icon("info")}<span>Italian and English are aligned sentence by sentence. ` +
+  nodes.push(el("div", "guide-note", `${icon("info")}<span>${esc(hasCollection ? languageName(speechLang()) + " texts" : "Texts")} ` +
+    `and their English are aligned sentence by sentence. ` +
     "English under paragraphs and questions stays hidden until you ask for it. Finishing a text saves its score and answers.</span>"));
 
   nodes.push(sectionHead("Find words by box"));
@@ -4703,7 +5054,10 @@ const topicName = v => {
    first reading text that uses it. */
 function levelOf(card, book) {
   if (card.cefr) return card.cefr;
-  if (!book) return "";
+  // only a word made on the phone borrows a level from the texts: the A1
+  // texts now use nearly every word, so for the desktop's words the first
+  // text that uses one says little about its level
+  if (!book || !card.manual) return "";
   if (!book.levelOf) {
     book.levelOf = new Map();
     for (const [lemma, t] of Object.entries(book.firstIn)) book.levelOf.set(wordKey(lemma), t.level);
@@ -5093,9 +5447,9 @@ function cloudScreen() {
   }));
   if (cfg.url && cfg.reading_missing)
     status.appendChild(listItem({
-      lead: icobox("read", "var(--warn)"), title: "Reading stays on this phone for now",
+      lead: icobox("read", "var(--warn)"), title: "Reading and grammar stay on this phone for now",
       detail: "The database has no reading table yet. Run supabase-upgrade.sql once in " +
-        "Supabase\u2019s SQL editor, and finished texts and reading words sync too."
+        "Supabase\u2019s SQL editor, and finished texts, reading words and grammar progress sync too."
     }));
 
   const conn = el("div", "card");
@@ -5202,7 +5556,14 @@ function cloudScreen() {
           "collection name; switch between them from the home screen.");
       await importFile(payload, true);     // quiet: the report comes below
       flash("Words loaded, catching up\u2026");
-      await cloudSync(true);               // markers were cleared by the import
+      try {
+        await cloudSync(true);             // markers were cleared by the import
+      } catch (e) {
+        // the words are here already; only the catching up failed
+        notify(`${state.cards.length} words loaded. Catching up with the latest answers did not ` +
+               `finish (${e.message}) It will happen on the next sync.`, "Words loaded");
+        return home();
+      }
       const c = counts();
       notify(`Snapshot uploaded: ${(payload.exported_at || "?").replace("T", " ")}\n` +
              `Rows seen in the database: ${lastSync.seen}\n` +
@@ -5450,7 +5811,7 @@ function setup() {
   const perks = el("div", "list perks");
   for (const [name, colour, head, text] of [
     ["ladder", "var(--s2)", "A ladder for every word",
-     "Sort, flashcards, meanings, gaps, translation and writing, one rung at a time."],
+     "Sort, flashcards, meaning writing, gaps, translation and free writing, one rung at a time."],
     ["wifi", "var(--s1)", "Works with no signal",
      "Study on a walk. Everything lives on the phone."],
     ["sync", "var(--s4)", "In step with the desktop",

@@ -84,12 +84,14 @@ private. Do not commit the key to the public GitHub repository. Type it into
 the phone directly, where it is stored only in the phone's own database.
 
 If a sync fails, nothing is lost. The devices simply diverge until the next
-one, and per-card merging sorts it out then.
+one, and per-card merging sorts it out then. With no signal the app says so
+plainly and tries again next time. The offline copy holds only the app's own
+files and texts, never answers from the database.
 
 **Recommended upgrade.** Run `supabase-upgrade.sql` from this repository
 once, in the same SQL editor. It does two things. It adds the `reading`
-table, so finished texts, their answers and the words added while reading
-reach your other phones (see Reading below); until then reading stays on the
+table, so finished texts, their answers, the words added while reading and
+grammar progress reach your other phones (see Reading below); until then reading stays on the
 phone it happened on, and the Sync tab says so. And it fixes a gap in how
 changes are found. Each sync only asks for what changed since the
 last one, and without this the "since" is measured by when a card was
@@ -172,8 +174,10 @@ When a collection includes the generated `reading_texts` index, the Words tab
 also shows how many reading texts contain each word and can filter to **In
 reading texts** or **Not in reading texts**. Word details list the text title,
 ID, level and whether the match was an explicit lemma mapping or exact visible
-wording. This makes the uncovered vocabulary list usable as the plan for new
-reading texts.
+wording: the first five, and the rest a tap away. This makes the uncovered
+vocabulary list usable as the plan for new reading texts. A word added from a
+text on the phone is not in the desktop's index yet, so it takes the same kind
+of entry from the texts on the phone.
 
 The speaker buttons say the word or sentence aloud with the phone's own
 voices. That costs nothing, needs no key and works offline. Next to a word's
@@ -239,7 +243,9 @@ have 40 A2 texts, a little longer and
 with past tenses, some in short series that follow one story over two or
 three texts. The same people come back from text to text, so their words do
 too. A phrase the text explains as one, such as *öğleden sonra* or *fare la
-spesa*, is tapped and added as one.
+spesa*, is tapped and added as one. Its sheet also lists the words inside it
+that the text explains on their own (*öğle*, *sonra*), each ready to add, and
+the word check after a text finds such a word inside its phrase.
 The method follows exam-style reading books such as METU's *Reader at Work*:
 - **Before you read**, a question gets you thinking about the topic.
 - **Recycled words:** the words you met in earlier texts come back. They are
@@ -271,6 +277,36 @@ With `supabase-upgrade.sql` run, reading syncs like the cards: each finished
 text with its score and every answer, and each reading word, which another
 phone makes into a card if it has never had it. If both phones read the same
 text, the later result wins.
+
+## Grammar
+
+The **Grammar** tab has short A1 lessons, in order. Italian has 19 published topics: noun
+gender, the articles, regular plurals, adjective agreement, subject pronouns,
+*essere* and its uses, *avere*, negation with *non*, basic questions, *c'è*
+and *ci sono*, regular *-are* and *-ire* verbs, *-isc* verbs, modal verbs,
+simple prepositions and possessives. Topic 15, regular *-ere* verbs, is the
+remaining gap in the Italian sequence. Turkish has 9: the vowels and capital
+letters (I/ı, İ/i), two-way and four-way vowel harmony, plurals, nouns after
+numbers, personal and demonstrative pronouns, nominal sentences and basic
+word order. Each lesson explains the rule with tables, a short
+dialogue and examples you can hear, then asks about twenty scored questions
+and a few short writing self-checks. A lesson is learned at 80% with its
+writing checks done, and comes back for review after 1, 3, 7, 14, 30 and 60
+days. Answers accept either apostrophe (*c'è* or *c’è*).
+
+Grammar and reading are linked, not gated. A text shows the grammar it uses
+most under **Grammar in this text**, one tap from the lesson, and Back
+returns to the text. A lesson lists the reading texts that use it, closed
+ones with their lock, and a few of their sentences with the grammar marked.
+Grammar progress travels with reading through the `reading` table, so every
+device shows the same lessons learned and due.
+
+Lessons live in `grammar/<language>/<topic id>.json` and are listed in
+`grammar/index.json`. Each entry's `reading` field says how the topic shows up
+in a text: its words or phrases (`"words": ["c'è"]`, `"phrases": ["ci sono"]`),
+or the kind of word the text glosses (`"pos": ["verb"]`,
+`"lemma_endings": ["are"]`), and `min`, how many a text needs to count. A new
+topic needs an entry there to appear.
 
 ## What the phone does and does not do
 

@@ -57,6 +57,7 @@
 
   /* ------------------------------------------------------------ frame */
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  button, input, textarea, select { touch-action:manipulation; }
   html,body { margin:0; height:100%; background:var(--bg); color:var(--text);
     font-family:var(--font); font-size:16px; -webkit-font-smoothing:antialiased;
     -webkit-text-size-adjust:100%; }
@@ -399,6 +400,10 @@
   .grammar-table th { color:var(--muted); background:var(--surface2); font-size:12px;
     text-transform:uppercase; letter-spacing:.04em; }
   .grammar-table td:first-child { color:var(--primary-text); font-family:var(--mono); font-weight:750; }
+  .grammar-spoken-cell { display:flex; align-items:center; justify-content:space-between; gap:9px; }
+  .grammar-spoken-cell > span { min-width:0; overflow-wrap:anywhere; }
+  .grammar-spoken-cell .say { width:32px; height:32px; }
+  .grammar-spoken-cell .say svg { width:17px; height:17px; }
   .grammar-context .setting { margin-bottom:12px; }
   .grammar-dialogue { display:flex; flex-direction:column; gap:9px; }
   .grammar-line { display:grid; grid-template-columns:minmax(48px,auto) 1fr auto; gap:10px;
@@ -419,6 +424,9 @@
     line-height:1.5; }
   .grammar-question .prompt { margin:8px 0 6px; font-family:var(--display);
     font-size:clamp(29px,8vw,38px); font-weight:800; line-height:1.2; overflow-wrap:anywhere; }
+  .grammar-audio-row { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .grammar-audio-row > :first-child { min-width:0; flex:1; }
+  .grammar-audio-row .say { margin-top:5px; }
   .grammar-question .instruction { color:var(--muted); line-height:1.5; }
   .grammar-options { display:grid; gap:9px; margin-top:16px; }
   .grammar-options button { width:100%; justify-content:flex-start; text-align:left; }
@@ -435,6 +443,8 @@
   .grammar-answer textarea { min-height:112px; }
   .grammar-rubric { margin-top:14px; padding:14px; border-radius:14px; background:var(--surface2); }
   .grammar-rubric b { display:block; margin-bottom:6px; }
+  .grammar-rubric .target { margin-top:12px; color:var(--primary-text); font-size:16px;
+    font-weight:700; line-height:1.5; }
   .grammar-result-score { font-family:var(--display); font-size:46px; font-weight:850;
     letter-spacing:-.04em; color:var(--primary-text); }
   @media (max-width:420px) {
@@ -598,12 +608,16 @@
      is pinned to the bottom edge of what is left, so nothing above it (a long
      sentence, four meanings) can push it under the keyboard. */
   input, textarea { scroll-margin:12px 0 64px; }
+  @media (pointer:coarse) {
+    input:not([type=checkbox]), textarea, select { font-size:16px; }
+  }
   body.typing #top { padding-top:4px; padding-bottom:2px; }
   body.typing #quit, body.typing #sound { width:34px; height:34px; border-radius:11px; }
   body.typing #sound svg { width:18px; height:18px; }
   body.typing #main { padding-top:4px; padding-bottom:10px; }
   body.typing #main .eyebrow { display:none; }
   body.typing #main .face { min-height:0; padding:12px 14px 10px; margin-bottom:8px; border-radius:20px; }
+  body.session.typing #main > .face { position:sticky; top:0; z-index:2; }
   body.typing #main .face::before { height:4px; }
   body.typing #main .face > .says { top:8px; right:8px; gap:6px; }
   body.typing #main .face:has(> .says) { min-height:82px; }
@@ -1449,11 +1463,13 @@ function home() {
                      : book ? "Every text read" : "Short texts from A1 to B2, with questions",
     end: icon("chevron"), onTap: () => readScreen() }));
   const grammarLang = speechLang();
-  const grammarProgress = grammarLang === "it" ? grammarProgressOf("it.a1.nouns.gender") : null;
+  const grammarTopics = (grammarData.index?.topics || [])
+    .filter(topic => topic.language === grammarLang && topic.status === "ready");
+  const grammarDone = grammarTopics.filter(topic => grammarProgressOf(topic.id)?.completed_at).length;
   more.appendChild(listItem({ lead: icobox("grammar", "var(--primary)"), title: "Grammar",
-    detail: grammarLang === "it"
-      ? (grammarProgress ? grammarProgressDetail(grammarProgress) : "Italian A1 · Noun gender is ready")
-      : grammarLang === "tr" ? "Turkish lessons are being prepared" : "Small lessons from easy to hard",
+    detail: grammarTopics.length
+      ? `${languageName(grammarLang)} A1 · ${grammarDone} of ${grammarTopics.length} lessons learned`
+      : `${languageName(grammarLang) || "Language"} lessons from easy to hard`,
     end: icon("chevron"), onTap: grammarScreen }));
   // playing with any words, which never moves a card
   const free = el("div", "list free");
@@ -4095,6 +4111,31 @@ function grammarTranslationPanel(lines, label = "Show English") {
   return wrap;
 }
 
+function grammarSpeechText(value) {
+  const source = String(value || "");
+  if (/[_＿]/u.test(source) || !/[\p{L}\p{N}]/u.test(source)) return "";
+  return source
+    .replace(/[«»]/gu, "")
+    .replace(/\s*[→⇒]\s*/gu, ", ")
+    .replace(/\s+/gu, " ")
+    .trim();
+}
+function grammarAudioRow(value, textClass) {
+  const row = el("div", "grammar-audio-row");
+  row.appendChild(el("div", textClass, esc(value)));
+  const audio = sayButton(grammarSpeechText(value));
+  if (audio) row.appendChild(audio);
+  return row;
+}
+function grammarSpeakableColumn(table, index) {
+  const header = String((table.columns || [])[index] || "");
+  if (Array.isArray(table.speak_columns))
+    return table.speak_columns.some(column => column === index || column === header);
+  if (/english|meaning|gender|\bperson\b|\bgroup\b|purpose|\bjob\b|\bwhy\b|\bwhen\b|asks|signal|initial|beginning|^number$|^(?:final|last).*vowel|vowel choice|remove|stem$/i.test(header))
+    return false;
+  return /italian|turkish|example|form|phrase|sentence|article|preposition|infinitive|singular|plural|affirmative|negative|question|pronoun|noun|demonstrative|adjective|uppercase|lowercase|letters?|checked|practice|parlare|sentire|potere|volere|dovere|essere|avere|^ben|^sen|^o$/i.test(header);
+}
+
 async function grammarScreen() {
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
   const lang = speechLang();
@@ -4214,7 +4255,17 @@ async function grammarTopicScreen(entry, suppliedTopic) {
     const body = el("tbody");
     for (const row of table.rows || []) {
       const tr = el("tr");
-      for (const cell of row) tr.appendChild(el("td", "", esc(cell)));
+      row.forEach((cell, index) => {
+        const td = el("td");
+        if (grammarSpeakableColumn(table, index)) {
+          const spoken = el("div", "grammar-spoken-cell");
+          spoken.appendChild(el("span", "", esc(cell)));
+          const audio = sayButton(grammarSpeechText(cell));
+          if (audio) spoken.appendChild(audio);
+          td.appendChild(spoken);
+        } else td.innerHTML = esc(cell);
+        tr.appendChild(td);
+      });
       body.appendChild(tr);
     }
     grid.appendChild(body); wrap.appendChild(grid); card.appendChild(wrap); nodes.push(card);
@@ -4234,7 +4285,9 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   nodes.push(sectionHead("In context"));
   for (const context of topic.contexts || []) {
     const card = el("div", "card grammar-context");
-    card.append(el("h2", "", context.type === "dialogue" ? "Classroom dialogue" : "Vocabulary note"),
+    const contextLabel = ({ dialogue: "Dialogue", message: "Message", narrative: "Short text",
+      situation: "Situation", note: "Language note" })[context.type] || "In context";
+    card.append(el("h2", "", contextLabel),
       el("div", "muted setting", esc(context.setting_en)));
     const dialogue = el("div", "grammar-dialogue");
     for (const line of context.lines || []) {
@@ -4287,12 +4340,18 @@ function grammarFooter(buttons) {
 function grammarQuestionCard(exercise) {
   const card = el("div", "card grammar-question");
   card.appendChild(el("div", "grammar-stage", esc(exercise.stage)));
-  card.appendChild(el("div", "instruction", esc(exercise.instruction_en)));
-  if (exercise.context_target) card.appendChild(el("div", "context", esc(exercise.context_target)));
-  const prompt = el("div", "prompt", esc(exercise.prompt_target));
-  card.appendChild(prompt);
-  const spoken = (/«([^»]+)»/.exec(exercise.prompt_target || "") || [])[1];
-  if (spoken) { const audio = sayButton(spoken); if (audio) card.appendChild(audio); }
+  if (exercise.instruction_target)
+    card.appendChild(grammarAudioRow(exercise.instruction_target, "instruction"));
+  else if (exercise.instruction_en)
+    card.appendChild(el("div", "instruction", esc(exercise.instruction_en)));
+  if (exercise.context_target)
+    card.appendChild(grammarAudioRow(exercise.context_target, "context"));
+  if (exercise.prompt_target)
+    card.appendChild(grammarAudioRow(exercise.prompt_target, "prompt"));
+  const english = [];
+  if (exercise.instruction_target && exercise.instruction_en) english.push(exercise.instruction_en);
+  if (exercise.prompt_en) english.push(exercise.prompt_en);
+  if (english.length) card.appendChild(grammarTranslationPanel(english, "Show English"));
   return card;
 }
 function grammarHint(exercise, feedback, at) {
@@ -4353,16 +4412,26 @@ function grammarChoiceQuestion(exercise) {
 }
 function grammarNormalize(value, rules) {
   let out = String(value || "");
+  const unicode = rules?.unicode || "NFC";
+  try { out = out.normalize(unicode); } catch (_) { out = out.normalize("NFC"); }
+  out = out.replace(/[‘’ʼ`]/gu, "'");
   if (!rules || rules.trim !== false) out = out.trim();
-  if (rules && rules.ignore_terminal_punctuation) out = out.replace(/[.!?]+$/u, "").trim();
-  if (!rules || rules.case_sensitive === false) out = out.toLocaleLowerCase("it");
+  if (rules && rules.ignore_terminal_punctuation) out = out.replace(/[.!?…]+$/u, "").trim();
+  if (!rules || rules.case_sensitive === false) {
+    const language = grammarRun?.topic?.language || grammarRun?.entry?.language || speechLang();
+    const locale = rules?.locale || (language === "tr" ? "tr-TR" : language === "it" ? "it-IT" : undefined);
+    out = out.toLocaleLowerCase(locale);
+  }
+  if (rules?.accent_sensitive === false)
+    out = out.normalize("NFD").replace(/\p{M}+/gu, "").normalize("NFC");
   return out.replace(/\s+/gu, " ");
 }
 function grammarTypedQuestion(exercise) {
   const card = grammarQuestionCard(exercise);
   const answer = el("div", "grammar-answer");
   const input = el("input");
-  input.placeholder = "Type maschile or femminile";
+  input.placeholder = exercise.answer_placeholder_en || "Type your answer";
+  input.setAttribute("aria-label", exercise.answer_placeholder_en || exercise.prompt_en || "Type your answer");
   input.autocapitalize = "none"; input.spellcheck = false;
   answer.appendChild(input); card.appendChild(answer);
   const feedback = el("div", "grammar-feedback hidden"); card.appendChild(feedback);
@@ -4400,7 +4469,7 @@ function grammarTypedQuestion(exercise) {
     feedback.className = "grammar-feedback bad";
     feedback.textContent = `Not quite — try again. ${feedback.textContent || ""} ` +
       `${3 - attempts} ${3 - attempts === 1 ? "try" : "tries"} left.`;
-    input.select();
+    input.focus({ preventScroll:true });
   });
   input.addEventListener("keydown", event => {
     if (event.key === "Enter") { event.preventDefault(); check.click(); }
@@ -4412,7 +4481,8 @@ function grammarProductionQuestion(exercise) {
   const card = grammarQuestionCard(exercise);
   const answer = el("div", "grammar-answer");
   const input = el("textarea");
-  input.placeholder = "Write your answer before checking the model";
+  input.placeholder = exercise.answer_placeholder_en || "Write your answer before checking the model";
+  input.setAttribute("aria-label", exercise.answer_placeholder_en || exercise.prompt_en || "Write your answer");
   input.spellcheck = false; answer.appendChild(input); card.appendChild(answer);
   const feedback = el("div", "grammar-feedback hidden"); card.appendChild(feedback);
   let hintAt = 0, aided = false, revealed = false;
@@ -4429,8 +4499,11 @@ function grammarProductionQuestion(exercise) {
     const rubric = el("div", "grammar-rubric");
     rubric.append(el("b", "", "Model and checklist"),
       el("div", "muted", esc(exercise.explanation_en || "Compare both noun labels.")));
+    const model = exercise.model_answer_target || exercise.rubric?.example_response || exercise.rubric?.model_answer;
+    if (model) rubric.appendChild(grammarAudioRow(model, "target"));
     const list = el("ul", "grammar-notes");
-    for (const item of (exercise.rubric?.criteria_en || [])) list.appendChild(el("li", "", esc(item)));
+    for (const item of (exercise.rubric?.criteria_en || exercise.rubric?.criteria || []))
+      list.appendChild(el("li", "", esc(item)));
     rubric.appendChild(list); card.appendChild(rubric);
     feedback.classList.add("hidden");
     grammarFooter([

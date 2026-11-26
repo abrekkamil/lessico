@@ -231,6 +231,27 @@ A word's level is the reviewed CEFR level stored in its collection. When a
 manually added word has no level yet, the first reading text that uses it can
 provide one.
 
+## Sentence building
+
+**Build sentences**, beside Free practice on the home screen, starts with the
+English meaning and asks the learner to tap reviewed target-language pieces
+into a natural order. A placed piece can be returned to the bank, and the
+round has Undo, Reset and progressive hints. After checking, the complete
+sentence and its grammar note are shown with normal and slow pronunciation.
+
+**Form + order** withholds one reviewed verb form: the learner types the form
+of the displayed lemma and then decides where it belongs. The feedback checks
+the form and the order separately. Italian currently has 61 such reviewed
+verb-form sentences. Turkish has 40 ordering sentences; its form mode becomes
+available automatically when Turkish verb topics declare reviewed paradigms.
+
+The generated source is `grammar/sentence-practice.json`: 212 short A1
+sentence pairs derived only from the published grammar examples (172 Italian,
+40 Turkish). `prepare-sentence-practice.mjs` validates and rebuilds it, and is
+also run by `prepare-grammar-lessons.mjs`. Sentence rounds do not move word
+boxes, change due dates or write review rows, because one sentence tests
+several words and a grammar rule at once.
+
 ## Reading
 
 The **Read** tab has short texts from A1 to B2 in Italian and Turkish, from

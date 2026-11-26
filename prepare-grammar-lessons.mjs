@@ -148,6 +148,10 @@ for (const lesson of lessons) {
 }
 await writeFile(path.join(root, "grammar", "index.json"), `${JSON.stringify(index, null, 2)}\n`, "utf8");
 
+// Sentence practice is derived from the reviewed examples, so regenerating
+// grammar can never leave its ordering and verb-form games out of date.
+await import("./prepare-sentence-practice.mjs");
+
 const totals = Object.fromEntries(["it", "tr"].map(language => [language,
   index.topics.filter(topic => topic.language === language).length]));
 console.log(JSON.stringify({ status: "prepared", total: lessons.length, ...totals }, null, 2));

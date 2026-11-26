@@ -618,6 +618,41 @@
   .chip-head { margin:4px 4px 0; font-size:13px; font-weight:700; color:var(--muted); }
   .chip-head + .recall { margin-bottom:14px; }
 
+  /* ---------------------------------------------------- sentence builder */
+  .sentence-board { display:flex; flex-direction:column; gap:12px; margin:4px 0 8px; }
+  .sentence-zone { min-height:78px; padding:12px; border:2px dashed var(--border-strong);
+    border-radius:var(--radius); background:var(--surface); display:flex; flex-wrap:wrap;
+    align-content:flex-start; align-items:center; gap:8px; }
+  .sentence-zone.answering { border-style:solid; border-color:var(--primary);
+    background:var(--primary-soft); }
+  .sentence-zone .empty { width:100%; align-self:center; color:var(--faint); text-align:center;
+    font-size:14px; font-weight:650; }
+  .sentence-bank { min-height:64px; padding:10px; border-radius:var(--radius);
+    background:var(--surface2); display:flex; flex-wrap:wrap; align-content:flex-start;
+    align-items:center; gap:8px; }
+  .sentence-tile { min-height:44px; width:auto; padding:9px 13px; border-radius:12px;
+    background:var(--surface); border:1px solid var(--border-strong); box-shadow:var(--shadow-sm);
+    font-size:16px; font-weight:700; line-height:1.2; }
+  .sentence-tile.form { border-style:dashed; color:var(--primary-text); }
+  .sentence-tile:disabled { opacity:1; cursor:default; }
+  .sentence-terminal { font-size:23px; font-weight:800; color:var(--muted); margin-left:-4px; }
+  .sentence-tools { display:flex; align-items:center; gap:8px; min-height:38px; }
+  .sentence-tools button { min-height:36px; padding:6px 11px; font-size:13.5px; }
+  .sentence-tools .count { margin-left:auto; color:var(--faint); font-size:13px; font-weight:650; }
+  .sentence-form-cue { margin:2px 4px -2px; color:var(--muted); font-size:14px; line-height:1.45; }
+  .sentence-form-cue b { color:var(--primary-text); }
+  .sentence-result { display:flex; align-items:center; gap:10px; margin-top:10px;
+    padding:12px 14px; border-radius:var(--radius-sm); background:var(--surface2); }
+  .sentence-result .text { flex:1; min-width:0; font-size:17px; font-weight:700; line-height:1.45; }
+  .sentence-result .say { flex:none; }
+  .sentence-result .says { flex-direction:row; }
+  .sentence-mode-note { margin:-8px 4px 14px; color:var(--faint); font-size:13.5px;
+    line-height:1.45; }
+  @media (max-width:420px) {
+    .sentence-zone, .sentence-bank { padding:9px; gap:6px; }
+    .sentence-tile { padding:8px 11px; font-size:15.5px; }
+  }
+
   /* ------------------------------------------------------------ typing
      With the phone's keyboard up there is about half a screen left, so the
      page tightens and the buttons share one row. In a session the answer box
@@ -1492,6 +1527,9 @@ function home() {
   free.appendChild(listItem({ lead: icobox("play", "var(--k-gaps)"), title: "Free practice",
     detail: "Any words, by level, kind or topic. Your boxes stay as they are.",
     end: icon("chevron"), onTap: practiceScreen }));
+  free.appendChild(listItem({ lead: icobox("write", "var(--k-translate)"), title: "Build sentences",
+    detail: "Put words in order, then practise the correct verb form.",
+    end: icon("chevron"), onTap: sentencePracticeScreen }));
   more.appendChild(listItem({ lead: icobox("plus"), title: "Add a word",
     detail: "Something you met today", end: icon("chevron"), onTap: addWordScreen }));
   const cfg = cloudSettings();
@@ -1803,7 +1841,7 @@ let autoSay = true;
 /* Choices kept for this device, whichever language is open: whether words
    are said by themselves, how many words a session has, the voice picked for
    each language and the last free-practice set-up. */
-let prefs = { autoSay: true, size: 30, voices: {}, practice: {} };
+let prefs = { autoSay: true, size: 30, voices: {}, practice: {}, sentences: {} };
 function savePrefs() { idbSet("prefs", { ...prefs, autoSay }).catch(() => {}); }
 const SESSION_SIZES = [10, 20, 30, 50];
 const sessionSize = () => SESSION_SIZES.includes(prefs.size) ? prefs.size : 30;
@@ -5034,8 +5072,344 @@ function infoScreen() {
   const free = el("div", "guide-note", `${icon("play")}<span><b>Free practice is safe to repeat.</b> ` +
     "Flip, Choose and Type do not move a card, change a due date or count as a review. Graded sessions from Home do.</span>");
   nodes.push(free);
+  nodes.push(el("div", "guide-note", `${icon("write")}<span><b>Build sentences starts from meaning.</b> ` +
+    "Put reviewed target-language words in order. Where a reviewed verb paradigm is available, Form + order also asks for the conjugated form. " +
+    "You get three tries, hints and pronunciation; word boxes and due dates stay unchanged.</span>"));
 
   show(nodes, [button("Back", "back", hasCollection ? home : setup)]);
+}
+
+/* ------------------------------------------------------ sentence practice
+   A sentence tests several words and a grammar rule at once, so this lives
+   beside Free practice instead of moving any one word's box. Its source is
+   generated from reviewed grammar examples: the English clue, target line
+   and (where declared) exact verb form all come from the same checked item. */
+let sentencePracticeData = null, sentenceRound = null;
+const SENTENCE_ROUND_SIZE = 10;
+
+async function loadSentencePracticeData() {
+  if (sentencePracticeData) return sentencePracticeData;
+  const response = await fetch("grammar/sentence-practice.json");
+  if (!response.ok) throw new Error("Sentence practice could not be loaded.");
+  const data = await response.json();
+  if (data.schema_version !== "lessico-sentence-practice-v1" || !Array.isArray(data.items))
+    throw new Error("Sentence practice has an unsupported format.");
+  sentencePracticeData = data;
+  return data;
+}
+
+function sentenceFormKey(value, language) {
+  const locale = language === "tr" ? "tr-TR" : "it-IT";
+  return String(value || "").normalize("NFC").replace(/[’‘ʼ]/gu, "'")
+    .toLocaleLowerCase(locale).replace(/[.!?…]+$/u, "").trim().replace(/\s+/gu, " ");
+}
+
+async function sentencePracticeScreen() {
+  chrome(false); setProgress("", 0); sentenceRound = null; quitTo = null;
+  let data;
+  try { data = await loadSentencePracticeData(); }
+  catch (error) { notify(error.message, "Could not open sentence practice"); return home(); }
+  const language = speechLang();
+  const all = data.items.filter(item => item.language === language);
+  if (!all.length) {
+    notify(`There are no reviewed ${languageName(language)} sentence exercises yet.`,
+      "No sentences yet");
+    return home();
+  }
+
+  const availableForms = all.filter(item => item.form).length;
+  const p = { mode: availableForms ? "mixed" : "order", topic: "",
+              ...(prefs.sentences || {}) };
+  if (!availableForms && p.mode !== "order") p.mode = "order";
+  const topicMap = new Map();
+  for (const item of all) if (!topicMap.has(item.topic_id))
+    topicMap.set(item.topic_id, item.topic_title_en || item.topic_title_target || item.topic_id);
+  const topicOptions = [...topicMap].sort((a, b) => a[1].localeCompare(b[1]));
+  if (p.topic && !topicMap.has(p.topic)) p.topic = "";
+  const remember = () => { prefs.sentences = { ...p }; savePrefs(); };
+  const matching = () => all.filter(item => (!p.topic || item.topic_id === p.topic) &&
+    (p.mode === "form" ? !!item.form : true));
+
+  const filters = el("div", "filters");
+  if (topicOptions.length > 1) {
+    const select = selectFrom([["", "Any grammar topic"], ...topicOptions], value => {
+      p.topic = value; remember(); paint();
+    });
+    select.value = p.topic; filters.appendChild(select);
+  }
+  const modes = el("div", "segment");
+  const modeRows = [
+    ["order", "Put in order", "Every word is supplied. Tap the pieces to make the sentence."],
+    ["form", "Form + order", "Type the correct verb form, then place it in the sentence."],
+    ["mixed", "Mixed", "A round with both ordering and verb-form questions."],
+  ];
+  const modeButtons = modeRows.map(([id, label]) => {
+    const control = button(label, "", () => { p.mode = id; remember(); paint(); });
+    if (!availableForms && id !== "order") control.disabled = true;
+    modes.appendChild(control);
+    return control;
+  });
+  const note = el("div", "muted");
+  note.style.margin = "0 4px 4px";
+  const about = el("div", "sentence-mode-note");
+  const go = button("Start", "primary grow", () => startSentenceRound(matching(), p.mode));
+
+  function paint() {
+    const rows = matching();
+    modeRows.forEach(([id], index) => modeButtons[index].classList.toggle("on", p.mode === id));
+    const count = Math.min(SENTENCE_ROUND_SIZE, rows.length);
+    note.textContent = rows.length
+      ? `${rows.length} reviewed sentence${rows.length === 1 ? "" : "s"} match. ` +
+        `This round uses ${count}.`
+      : "No sentences match. Choose another topic or mode.";
+    about.textContent = modeRows.find(([id]) => id === p.mode)[2] +
+      (availableForms ? ` ${availableForms} reviewed verb-form sentences are available.`
+        : " Verb-form practice will appear when this language has reviewed verb paradigms.");
+    go.disabled = !rows.length;
+    go.textContent = rows.length ? `Build ${count} sentences` : "Start";
+  }
+  paint();
+  show([pageHead("Build sentences",
+          "Start from the meaning, build the target-language sentence, and listen after checking. " +
+          "This practice does not move word boxes or change review dates."),
+        filters, note, sectionHead("Challenge"), modes, about],
+       [button("Back", "back", home), go]);
+}
+
+function makeSentenceTasks(pool, mode) {
+  const total = Math.min(SENTENCE_ROUND_SIZE, pool.length);
+  if (mode === "form")
+    return shuffle(pool.filter(item => item.form)).slice(0, total)
+      .map(item => ({ ...item, challenge: "form" }));
+  if (mode === "mixed") {
+    const forms = shuffle(pool.filter(item => item.form));
+    const formCount = Math.min(forms.length, Math.max(1, Math.floor(total / 2)));
+    const chosenForms = forms.slice(0, formCount);
+    const used = new Set(chosenForms.map(item => item.id));
+    const others = shuffle(pool.filter(item => !used.has(item.id))).slice(0, total - formCount);
+    return shuffle([
+      ...chosenForms.map(item => ({ ...item, challenge: "form" })),
+      ...others.map(item => ({ ...item, challenge: "order" })),
+    ]);
+  }
+  return shuffle(pool).slice(0, total).map(item => ({ ...item, challenge: "order" }));
+}
+
+function startSentenceTasks(tasks, mode, pool) {
+  sentenceRound = { list: tasks, mode, pool, i: 0, right: 0, missed: [] };
+  quitTo = sentencePracticeScreen;
+  chrome(true);
+  sentenceNext();
+}
+function startSentenceRound(pool, mode) {
+  startSentenceTasks(makeSentenceTasks(pool, mode), mode, pool);
+}
+function sentenceNext() {
+  if (!sentenceRound) return;
+  if (sentenceRound.i >= sentenceRound.list.length) return sentenceSummary();
+  const task = sentenceRound.list[sentenceRound.i];
+  setProgress(`${sentenceRound.i + 1} of ${sentenceRound.list.length}`,
+    sentenceRound.i / sentenceRound.list.length);
+  sentenceQuestion(task);
+}
+function sentenceScore(task, right) {
+  if (right) sentenceRound.right++;
+  else sentenceRound.missed.push(task);
+  sentenceRound.i++;
+  sentenceNext();
+}
+
+function sentenceQuestion(task) {
+  const formMode = task.challenge === "form" && task.form;
+  const canonical = task.pieces.map((text, index) => ({
+    id: `${task.id}.piece.${index + 1}`, text, index, form: !!formMode && index === task.form.piece_index,
+  }));
+  let bank = shuffle(canonical), placed = [], history = [], attempts = 0;
+  let aided = false, done = false;
+  if (bank.length > 1 && bank.every((piece, index) => piece.index === index))
+    [bank[0], bank[1]] = [bank[1], bank[0]];
+  const initialBank = bank.slice();
+
+  const meta = metaLine(`Sentence practice · ${formMode ? "form + order" : "put in order"}`);
+  const prompt = el("div", "prompt", esc(task.meaning_en));
+  const sub = el("div", "sub", esc(`${task.cefr} · ${task.topic_title_en || "Grammar example"}`));
+  const face = faceCard([prompt, sub], "text compact");
+  const instruction = el("div", "instruction", formMode
+    ? `Type the correct form of <b>${esc(task.form.lemma)}</b>, then use every piece.`
+    : "Tap every piece to build the target-language sentence.");
+  const formCue = formMode ? el("div", "sentence-form-cue",
+    `Correct form of <b>${esc(task.form.lemma)}</b>`) : null;
+  const formInput = formMode ? el("input") : null;
+  if (formInput) {
+    formInput.placeholder = `type the form of ${task.form.lemma}`;
+    formInput.setAttribute("aria-label", `Correct form of ${task.form.lemma}`);
+    formInput.autocapitalize = "none"; formInput.autocomplete = "off";
+    formInput.autocorrect = "off"; formInput.spellcheck = false; formInput.enterKeyHint = "go";
+  }
+  const board = el("div", "sentence-board");
+  const tray = el("div", "sentence-zone");
+  tray.setAttribute("role", "group"); tray.setAttribute("aria-label", "Your sentence");
+  const tools = el("div", "sentence-tools");
+  const bankBox = el("div", "sentence-bank");
+  bankBox.setAttribute("role", "group"); bankBox.setAttribute("aria-label", "Word bank");
+  const feedback = el("div", "feedback left");
+  feedback.setAttribute("aria-live", "polite");
+  const check = button("Check", "primary grow", checkAnswer);
+  const hint = button("Hint", "", showHint);
+  const undo = button("Undo", "ghost", undoMove);
+  const reset = button("Reset", "ghost", resetPieces);
+  const pieceCount = el("span", "count");
+  tools.append(undo, reset, pieceCount);
+  board.append(tray, tools, bankBox);
+
+  function snapshot() { history.push({ bank: bank.slice(), placed: placed.slice() }); }
+  function pieceLabel(piece) {
+    if (!piece.form) return piece.text;
+    const value = formInput.value.trim();
+    const punctuation = (piece.text.match(/[,;:]$/u) || [""])[0];
+    return `${task.form.lemma} → ${value || "…"}${punctuation}`;
+  }
+  function movePiece(piece, fromTray) {
+    if (done) return;
+    snapshot();
+    if (fromTray) {
+      placed = placed.filter(item => item.id !== piece.id); bank.push(piece);
+    } else {
+      bank = bank.filter(item => item.id !== piece.id); placed.push(piece);
+    }
+    render();
+    requestAnimationFrame(() => {
+      const moved = board.querySelector(`[data-piece-id="${CSS.escape(piece.id)}"]`);
+      if (moved) moved.focus({ preventScroll: true });
+    });
+  }
+  function tile(piece, fromTray) {
+    const control = button(esc(pieceLabel(piece)), "sentence-tile" + (piece.form ? " form" : ""),
+      () => movePiece(piece, fromTray));
+    control.type = "button"; control.disabled = done;
+    control.dataset.pieceId = piece.id;
+    control.setAttribute("aria-label", `${pieceLabel(piece)}. Tap to ${fromTray ? "return it to the word bank" : "add it to your sentence"}.`);
+    return control;
+  }
+  function render() {
+    tray.innerHTML = ""; bankBox.innerHTML = "";
+    if (!placed.length) tray.appendChild(el("div", "empty", "Your sentence appears here"));
+    else {
+      placed.forEach(piece => tray.appendChild(tile(piece, true)));
+      if (placed.length === canonical.length && task.terminal)
+        tray.appendChild(el("span", "sentence-terminal", esc(task.terminal)));
+    }
+    bank.forEach(piece => bankBox.appendChild(tile(piece, false)));
+    if (!bank.length) bankBox.appendChild(el("div", "empty", "Every piece is in your sentence"));
+    tray.classList.toggle("answering", !!placed.length);
+    undo.disabled = done || !history.length; reset.disabled = done || !placed.length;
+    pieceCount.textContent = `${placed.length} of ${canonical.length}`;
+    check.disabled = done || placed.length !== canonical.length ||
+      (!!formInput && !formInput.value.trim());
+  }
+  function undoMove() {
+    if (done || !history.length) return;
+    const before = history.pop(); bank = before.bank; placed = before.placed; render();
+  }
+  function resetPieces() {
+    if (done || !placed.length) return;
+    snapshot(); bank = initialBank.slice(); placed = []; render();
+  }
+  function orderCorrect() {
+    return placed.length === canonical.length && placed.every((piece, index) =>
+      sentenceFormKey(piece.text, task.language) === sentenceFormKey(canonical[index].text, task.language));
+  }
+  function formCorrect() {
+    return !formInput || sentenceFormKey(formInput.value, task.language) ===
+      sentenceFormKey(task.form.surface, task.language);
+  }
+  function showHint() {
+    if (done) return;
+    aided = true;
+    if (formInput && !formCorrect()) {
+      const chars = Array.from(task.form.surface);
+      feedback.textContent = `The form starts with “${chars[0]}” and has ${chars.length} ` +
+        `${chars.length === 1 ? "character" : "characters"}.`;
+    } else {
+      feedback.textContent = `The sentence starts with “${canonical[0].text}”.`;
+    }
+  }
+  function checkAnswer() {
+    if (done || check.disabled) return;
+    const goodOrder = orderCorrect(), goodForm = formCorrect();
+    if (goodOrder && goodForm) return settle(true);
+    attempts++;
+    if (attempts >= 3) return settle(false);
+    const left = 3 - attempts;
+    if (goodOrder && !goodForm)
+      feedback.textContent = `The word order is right. Check the form of ${task.form.lemma}. ${left} ${left === 1 ? "try" : "tries"} left.`;
+    else if (!goodOrder && goodForm && formInput)
+      feedback.textContent = `The verb form is right. Move the pieces into a more natural order. ${left} ${left === 1 ? "try" : "tries"} left.`;
+    else
+      feedback.textContent = `Not quite. Check ${formInput ? "the verb form and " : ""}the word order. ` +
+        `${left} ${left === 1 ? "try" : "tries"} left.`;
+    if (attempts === 2) feedback.textContent += ` It starts with “${canonical[0].text}”.`;
+  }
+  function settle(right) {
+    done = true;
+    if (!right) {
+      placed = canonical.slice(); bank = [];
+      if (formInput) formInput.value = task.form.surface;
+    }
+    if (formInput) formInput.disabled = true;
+    render();
+    feedback.innerHTML = right
+      ? `<b class="good">Correct.</b>${attempts || aided ? " You worked it out." : " First try."}`
+      : `<b class="bad">Not this time.</b> Here is the reviewed sentence.`;
+    const result = el("div", "sentence-result");
+    result.appendChild(el("div", "text", esc(task.target) +
+      (task.note_en ? `<div class="muted" style="font-size:13.5px;font-weight:500;margin-top:3px">${esc(task.note_en)}</div>` : "")));
+    const audio = sayPair(task.target);
+    if (audio) result.appendChild(audio);
+    main.appendChild(result);
+    if (autoSay) say(task.target, audio && audio.firstElementChild, { auto: true });
+    foot.innerHTML = "";
+    foot.appendChild(button("Next", "primary grow", () => sentenceScore(task, right)));
+    primaryButton = foot.querySelector("button.primary");
+  }
+
+  if (formInput) {
+    formInput.addEventListener("input", render);
+    formInput.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !check.disabled) { event.preventDefault(); checkAnswer(); }
+    });
+  }
+  const nodes = [meta, face, instruction];
+  if (formCue) nodes.push(formCue, formInput);
+  nodes.push(board, feedback);
+  show(nodes, [hint, check]);
+  render();
+}
+
+function sentenceSummary() {
+  const done = sentenceRound;
+  sentenceRound = null; quitTo = null;
+  setProgress("", 1); chrome(false);
+  const head = el("div", "center");
+  head.appendChild(el("div", "done-mark", icon("write")));
+  head.appendChild(el("h1", "", "Sentences built"));
+  head.appendChild(el("div", "muted", `${done.right} of ${done.list.length} completed before the answer was shown. ` +
+    "Word boxes and review dates were not changed."));
+  const nodes = [head];
+  if (done.missed.length) {
+    nodes.push(sectionHead("Try again"));
+    const list = el("div", "list");
+    for (const task of done.missed)
+      list.appendChild(listItem({ title: esc(task.target), detail: esc(task.meaning_en) }));
+    nodes.push(list);
+  }
+  show(nodes, [
+    button("Menu", "back", sentencePracticeScreen),
+    done.missed.length ? button(`Again with the ${done.missed.length} missed`, "",
+      () => startSentenceTasks(shuffle(done.missed), done.mode, done.pool)) : null,
+    button(icon("turn") + "New round", "primary grow",
+      () => startSentenceRound(done.pool, done.mode)),
+  ]);
 }
 
 /* ----------------------------------------------------------- free practice
@@ -5844,9 +6218,9 @@ function setup() {
 
 quitBtn.addEventListener("click", () => {
   if (speech) speech.cancel();
-  if (!play) save();                 // free practice changes nothing to save
+  if (!play && !sentenceRound) save(); // the two free-practice modes change nothing to save
   const to = quitTo || home;
-  quitTo = null; play = null;
+  quitTo = null; play = null; sentenceRound = null;
   to();
 });
 soundBtn.addEventListener("mousedown", event => {
@@ -5864,7 +6238,8 @@ soundBtn.addEventListener("mousedown", event => {
   const known = state && state.cloud;
   const kept = await idbGet("prefs");
   if (kept) prefs = { ...prefs, ...kept, voices: { ...(kept.voices || {}) },
-                      practice: { ...(kept.practice || {}) } };
+                      practice: { ...(kept.practice || {}) },
+                      sentences: { ...(kept.sentences || {}) } };
   autoSay = prefs.autoSay !== false;
   paintSound();
   connection = (await idbGet("connection")) ||

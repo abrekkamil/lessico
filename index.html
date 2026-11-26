@@ -5084,17 +5084,17 @@ function infoScreen() {
    beside Free practice instead of moving any one word's box. Its source is
    generated from reviewed grammar examples: the English clue, target line
    and (where declared) exact verb form all come from the same checked item. */
-let sentencePracticeData = null, sentenceRound = null;
+let sentenceRound = null;
 const SENTENCE_ROUND_SIZE = 10;
 
 async function loadSentencePracticeData() {
-  if (sentencePracticeData) return sentencePracticeData;
-  const response = await fetch("grammar/sentence-practice.json");
+  // Bypass a stale HTTP copy after reviewed exercises are republished. The
+  // service worker still supplies the versioned request when the app is offline.
+  const response = await fetch("grammar/sentence-practice.json?v=2", { cache: "no-store" });
   if (!response.ok) throw new Error("Sentence practice could not be loaded.");
   const data = await response.json();
   if (data.schema_version !== "lessico-sentence-practice-v1" || !Array.isArray(data.items))
     throw new Error("Sentence practice has an unsupported format.");
-  sentencePracticeData = data;
   return data;
 }
 

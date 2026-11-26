@@ -29,6 +29,17 @@ const seen = new Set();
 
 for (const entry of (index.topics || []).filter(topic => topic.status === "ready")) {
   const lesson = await readJson(path.join(root, "grammar", entry.file));
+  const verbForms = new Map();
+  for (const verb of lesson.verb_application?.verbs || []) {
+    for (const declared of verb.forms || []) {
+      if (!verb.id || !verb.lemma || !declared.form_key || !declared.surface) continue;
+      verbForms.set(`${verb.id}\u0000${declared.form_key}`, {
+        lemma: verb.lemma,
+        surface: declared.surface,
+        accepted_alternatives: (declared.accepted_alternatives || []).filter(Boolean),
+      });
+    }
+  }
   for (const example of lesson.examples || []) {
     const target = String(example.target || "").trim();
     const meaning = String(example.translation_en || "").trim();
@@ -45,19 +56,21 @@ for (const entry of (index.topics || []).filter(topic => topic.status === "ready
     seen.add(key);
 
     let form = null;
-    const surface = String(example.focus_surface || "").trim();
     const verbIds = Array.isArray(example.verb_ids) ? example.verb_ids.filter(Boolean) : [];
     const formKeys = Array.isArray(example.form_keys) ? example.form_keys.filter(Boolean) : [];
-    const surfaceWords = words(surface);
-    if (verbIds.length === 1 && formKeys.length === 1 && surfaceWords.length === 1) {
+    const declared = verbIds.length === 1 && formKeys.length === 1
+      ? verbForms.get(`${verbIds[0]}\u0000${formKeys[0]}`) : null;
+    const surfaceWords = words(declared?.surface);
+    if (declared && surfaceWords.length === 1) {
       const matches = pieces.flatMap((piece, pieceIndex) =>
-        fold(barePiece(piece), entry.language) === fold(surface, entry.language) ? [pieceIndex] : []);
-      const lemma = String(verbIds[0]).replace(/^[^:]+:/u, "").trim();
-      if (matches.length === 1 && lemma) {
+        fold(barePiece(piece), entry.language) === fold(declared.surface, entry.language)
+          ? [pieceIndex] : []);
+      if (matches.length === 1) {
         form = {
           piece_index: matches[0],
-          lemma,
-          surface: surfaceWords[0],
+          lemma: declared.lemma,
+          surface: barePiece(pieces[matches[0]]),
+          accepted_answers: [declared.surface, ...declared.accepted_alternatives],
           verb_id: verbIds[0],
           form_key: formKeys[0],
         };

@@ -241,7 +241,7 @@ sentence and its grammar note are shown with normal and slow pronunciation.
 
 **Form + order** withholds one reviewed verb form: the learner types the form
 of the displayed lemma and then decides where it belongs. The feedback checks
-the form and the order separately. Italian currently has 61 such reviewed
+the form and the order separately. Italian currently has 83 such reviewed
 verb-form sentences. Turkish has 40 ordering sentences; its form mode becomes
 available automatically when Turkish verb topics declare reviewed paradigms.
 

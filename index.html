@@ -5320,8 +5320,10 @@ function sentenceQuestion(task) {
       sentenceFormKey(piece.text, task.language) === sentenceFormKey(canonical[index].text, task.language));
   }
   function formCorrect() {
-    return !formInput || sentenceFormKey(formInput.value, task.language) ===
-      sentenceFormKey(task.form.surface, task.language);
+    const accepted = task.form?.accepted_answers?.length
+      ? task.form.accepted_answers : [task.form?.surface];
+    return !formInput || accepted.some(answer =>
+      sentenceFormKey(formInput.value, task.language) === sentenceFormKey(answer, task.language));
   }
   function showHint() {
     if (done) return;

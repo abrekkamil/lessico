@@ -4317,7 +4317,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 6;
+const GRAMMAR_ASSET_VERSION = 7;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, topics: new Map() };
 let grammarRun = null;
@@ -4984,22 +4984,36 @@ function grammarFooter(buttons) {
   foot.classList.remove("tabs");
   primaryButton = foot.querySelector("button.primary");
 }
+// A one-word target "instruction" such as "Kelime" or "Doğru cevap" names
+// the field rather than the task, so the English instruction is shown.
+const GRAMMAR_LABELS = new Set(["cevap", "doğru cevap", "doğru kelime", "doğru soru", "kelime", "soru",
+  "cümle", "yeni cümle", "risposta", "risposta corretta", "parola", "domanda", "frase", "nuova frase"]);
+function grammarIsLabel(text) {
+  const value = String(text || "").trim().replace(/[.!:]+$/u, "").toLowerCase();
+  return !!value && (!/\s/u.test(value) || GRAMMAR_LABELS.has(value));
+}
 function grammarQuestionCard(exercise) {
   const card = el("div", "card grammar-question");
-  if (exercise.instruction_target)
-    card.appendChild(grammarAudioRow(exercise.instruction_target, "instruction"));
-  else if (exercise.instruction_en)
-    card.appendChild(el("div", "instruction", esc(exercise.instruction_en)));
+  const instructionTarget = grammarIsLabel(exercise.instruction_target) ? "" : exercise.instruction_target;
+  // Without a target instruction the specific English question is the task,
+  // so it is shown instead of a generic English instruction.
+  const instructionEn = !instructionTarget && exercise.instruction_target && exercise.prompt_en
+    ? exercise.prompt_en : exercise.instruction_en;
+  const promptEn = instructionEn === exercise.prompt_en ? "" : exercise.prompt_en;
+  if (instructionTarget)
+    card.appendChild(grammarAudioRow(instructionTarget, "instruction"));
+  else if (instructionEn)
+    card.appendChild(el("div", "instruction", esc(instructionEn)));
   if (exercise.context_target)
     card.appendChild(grammarAudioRow(exercise.context_target, "context"));
   if (exercise.prompt_target)
     card.appendChild(grammarAudioRow(exercise.prompt_target, "prompt"));
   const english = [];
-  if (exercise.instruction_target && exercise.instruction_en) english.push(exercise.instruction_en);
-  if (exercise.prompt_en) {
-    if (!exercise.prompt_target && !exercise.context_target && !exercise.instruction_target)
-      card.appendChild(el("div", "prompt", esc(exercise.prompt_en)));
-    else english.push(exercise.prompt_en);
+  if (instructionTarget && instructionEn) english.push(instructionEn);
+  if (promptEn) {
+    if (!exercise.prompt_target && !exercise.context_target && !instructionTarget)
+      card.appendChild(el("div", "prompt", esc(promptEn)));
+    else english.push(promptEn);
   }
   if (english.length) card.appendChild(grammarTranslationPanel(english, "Show English"));
   return card;

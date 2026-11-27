@@ -339,6 +339,12 @@ example's own `build_steps`.
 The final test uses the exercises not referenced by the guided steps.
 Run `node prepare-grammar-lessons.mjs <reviewed-lesson.json>` to add or update
 an explicitly selected lesson, then run `node validate-grammar-production.mjs`.
+The drafts are the source of truth: fix a lesson in its draft, raise the
+draft's `content_version` above the published one, and prepare it. A draft
+that differs from its published lesson without a newer version is refused,
+so an old draft cannot undo later fixes; `--replace` overrides that on
+purpose. The validator also rejects a one-word or label `instruction_target`
+such as "Kelime" or "Doğru cevap": the instruction must say what to do.
 Each index entry's `reading` field says how the topic shows up
 in a text: its words or phrases (`"words": ["c'è"]`, `"phrases": ["ci sono"]`),
 or the kind of word the text glosses (`"pos": ["verb"]`,

@@ -88,13 +88,28 @@ function prepare(source) {
   return data;
 }
 
+// Compares lessons regardless of key order.
+const canonical = value => JSON.stringify(value, (key, item) =>
+  item && typeof item === "object" && !Array.isArray(item)
+    ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+    : item);
+function compareVersions(a, b) {
+  const parts = version => String(version || "0").split(".").map(part => Number.parseInt(part, 10) || 0);
+  const [x, y] = [parts(a), parts(b)];
+  for (let i = 0; i < Math.max(x.length, y.length); i++)
+    if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
+  return 0;
+}
+
+const replace = process.argv.includes("--replace");
 const lessonsById = new Map();
 for (const entry of publishedTopics.values()) {
   const lesson = await readJson(path.join(root, "grammar", entry.file));
   lessonsById.set(entry.id, lesson);
 }
 const selected = new Map();
-for (const file of process.argv.slice(2)) {
+const stale = [];
+for (const file of process.argv.slice(2).filter(arg => arg !== "--replace")) {
   const source = await readJson(path.resolve(file));
   const id = source.topic?.id;
   if (!id || !/^(it|tr)\.[\w.]+$/u.test(id) || !id.startsWith(source.language + ".") ||
@@ -106,9 +121,21 @@ for (const file of process.argv.slice(2)) {
   const existing = lessonsById.get(id);
   if (!prepared.learning_steps && existing?.learning_steps)
     prepared.learning_steps = existing.learning_steps;
+  // A draft that changes a published lesson must carry a newer version, so
+  // an old draft can never silently undo fixes made after it was written.
+  if (existing && canonical(prepared) !== canonical(existing) &&
+      compareVersions(prepared.content_version, existing.content_version) <= 0)
+    stale.push(`  ${id}: draft ${prepared.content_version}, published ${existing.content_version} (${file})`);
   selected.set(id, prepared);
   lessonsById.set(id, prepared);
 }
+if (stale.length && !replace)
+  throw new Error([
+    "These drafts differ from the published lessons but are not newer:",
+    ...stale,
+    "Make the fix in the draft and raise its content_version above the published one,",
+    "or add --replace to overwrite the published lesson with the draft on purpose.",
+  ].join("\n"));
 const lessons = [...lessonsById.values()];
 lessons.sort((a, b) => a.language.localeCompare(b.language) || a.topic.sequence - b.topic.sequence);
 

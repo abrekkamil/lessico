@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.1",
+  "content_version": "1.0.2",
   "status": "ready",
   "mode": "topic_pack",
   "language": "it",
@@ -1255,7 +1255,8 @@
       "prompt_en": "",
       "options": [],
       "accepted_answers": [
-        "per"
+        "per",
+        "da"
       ],
       "normalization": {
         "trim": true,
@@ -1269,7 +1270,7 @@
       ],
       "feedback_correct_en": "Correct.",
       "feedback_wrong_en": "Choose the simple preposition that matches the meaning.",
-      "explanation_en": "Per introduces the stated duration.",
+      "explanation_en": "Both fit. Per gives a planned length of stay (I'm in Rome for two days); da says how long it has lasted so far (I've been in Rome for two days).",
       "skill_ids": [
         "it.a1.prepositions.simple.per"
       ],
@@ -1296,7 +1297,7 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the missing simple preposition.",
+      "instruction_en": "Write the preposition that says where you come from.",
       "context_target": "",
       "prompt_target": "Vengo ___ Roma.",
       "prompt_en": "",
@@ -1496,7 +1497,10 @@
       "prompt_en": "",
       "options": [],
       "accepted_answers": [
-        "Anna va a scuola con Marco"
+        "Anna va a scuola con Marco",
+        "Marco va a scuola con Anna",
+        "Anna va con Marco a scuola",
+        "Marco va con Anna a scuola"
       ],
       "normalization": {
         "trim": true,
@@ -1505,12 +1509,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Keep Anna as the subject.",
-        "Use con before the person accompanying her."
+        "Use one subject and one verb: va.",
+        "Use con before the person who goes along."
       ],
       "feedback_correct_en": "Correct.",
-      "feedback_wrong_en": "Use con Marco at the end of the sentence.",
-      "explanation_en": "Con expresses company: Anna va a scuola con Marco.",
+      "feedback_wrong_en": "Keep one subject and one verb, and put con before the other person.",
+      "explanation_en": "Con expresses company: Anna va a scuola con Marco, or Marco va a scuola con Anna.",
       "skill_ids": [
         "it.a1.prepositions.simple.con"
       ],
@@ -1819,10 +1823,10 @@
         },
         {
           "id": "it.a1.prepositions.simple.q20.option.02",
-          "text": "da",
+          "text": "a",
           "correct": false,
           "error_type": "wrong_preposition",
-          "explanation_en": "This preposition does not fit the basic meaning tested here."
+          "explanation_en": "A does not express how long a stay lasts."
         },
         {
           "id": "it.a1.prepositions.simple.q20.option.03",

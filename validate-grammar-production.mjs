@@ -18,6 +18,15 @@ if (buildFile.schema_version !== "lessico-grammar-builds-v1" || !buildFile.examp
   fail("example-builds.json", "invalid example build format");
 const checkedBuilds = new Set();
 
+// "Kelime" or "Doğru cevap" names the field instead of saying what to do;
+// the learner then has to open the English to find the task.
+const LABELS = new Set(["cevap", "doğru cevap", "doğru kelime", "doğru soru", "kelime", "soru", "cümle",
+  "yeni cümle", "risposta", "risposta corretta", "parola", "domanda", "frase", "nuova frase"]);
+function isLabel(text) {
+  const value = String(text || "").trim().replace(/[.!:]+$/u, "").toLowerCase();
+  return !!value && (!/\s/u.test(value) || LABELS.has(value));
+}
+
 function idsIn(value, ids = []) {
   if (Array.isArray(value)) value.forEach(item => idsIn(item, ids));
   else if (value && typeof value === "object") {
@@ -78,6 +87,8 @@ for (const entry of index.topics || []) {
     if (!Array.isArray(exercise.hint_steps) || exercise.hint_steps.filter(Boolean).length < 2)
       fail(label, `${id} needs two progressive hints`);
     if (!exercise.instruction_target && !exercise.instruction_en) fail(label, `${id} has no instruction`);
+    if (isLabel(exercise.instruction_target))
+      fail(label, `${id} instruction_target "${exercise.instruction_target}" is a label, not an instruction`);
     if (exercise.type === "multiple_choice") {
       const correct = (exercise.options || []).filter(option => option.correct);
       if (correct.length !== 1 || !exercise.scored) fail(label, `${id} has an invalid choice answer key`);

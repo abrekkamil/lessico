@@ -1,21 +1,12 @@
-import { readFile, readdir, writeFile } from "node:fs/promises";
-import { execFileSync } from "node:child_process";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const readJson = async file => JSON.parse(await readFile(file, "utf8"));
 const clone = value => JSON.parse(JSON.stringify(value));
-let publishedTopics = new Map();
-try {
-  let published;
-  try { published = await readJson(path.join(root, "grammar", "index.json")); }
-  catch (_) {
-    published = JSON.parse(execFileSync("git", ["show", "origin/main:grammar/index.json"],
-      { cwd: root, encoding: "utf8" }));
-  }
-  publishedTopics = new Map((published.topics || []).map(topic => [topic.id, topic]));
-} catch (_) {}
+const published = await readJson(path.join(root, "grammar", "index.json"));
+const publishedTopics = new Map(published.topics.map(topic => [topic.id, topic]));
 
 function speakableColumn(header) {
   const value = String(header || "");
@@ -97,38 +88,41 @@ function prepare(source) {
   return data;
 }
 
-const lessons = [];
-const firstItalian = await readJson(path.join(root, "grammar", "it", "it.a1.nouns.gender.json"));
-lessons.push(prepare(firstItalian));
-
-for (const language of ["it", "tr"]) {
-  const drafts = path.join(root, "grammar", language, "Drafts");
-  for (const file of (await readdir(drafts)).filter(name => name.endsWith(".json")).sort()) {
-    const source = await readJson(path.join(drafts, file));
-    if (source.language !== language || source.status !== "ready") continue;
-    if (source.topic?.id === firstItalian.topic.id) continue;
-    lessons.push(prepare(source));
-  }
+const lessonsById = new Map();
+for (const entry of publishedTopics.values()) {
+  const lesson = await readJson(path.join(root, "grammar", entry.file));
+  lessonsById.set(entry.id, lesson);
 }
-
-const seen = new Set();
-for (const lesson of lessons) {
-  if (!lesson.topic?.id || seen.has(lesson.topic.id))
-    throw new Error(`Missing or duplicate topic ID: ${lesson.topic?.id || "(missing)"}`);
-  seen.add(lesson.topic.id);
+const selected = new Map();
+for (const file of process.argv.slice(2)) {
+  const source = await readJson(path.resolve(file));
+  const id = source.topic?.id;
+  if (!id || !/^(it|tr)\.[\w.]+$/u.test(id) || !id.startsWith(source.language + ".") ||
+      source.schema_version !== "lessico-grammar-v1" || source.status !== "ready" || selected.has(id))
+    throw new Error(`Invalid, unready or duplicate lesson: ${file}`);
+  // Keep the reviewed steps attached to an existing lesson unless the
+  // replacement supplies its own. The production validator checks the IDs.
+  const prepared = prepare(source);
+  const existing = lessonsById.get(id);
+  if (!prepared.learning_steps && existing?.learning_steps)
+    prepared.learning_steps = existing.learning_steps;
+  selected.set(id, prepared);
+  lessonsById.set(id, prepared);
 }
+const lessons = [...lessonsById.values()];
 lessons.sort((a, b) => a.language.localeCompare(b.language) || a.topic.sequence - b.topic.sequence);
 
 const index = {
-  schema_version: "lessico-grammar-index-v1",
-  content_version: "2026-11-23",
+  ...published,
+  content_version: selected.size ? new Date().toISOString().slice(0, 10) : published.content_version,
   topics: [],
 };
 for (const lesson of lessons) {
   const file = `${lesson.topic.id}.json`;
   const published = publishedTopics.get(lesson.topic.id);
-  await writeFile(path.join(root, "grammar", lesson.language, file),
-    `${JSON.stringify(lesson, null, 2)}\n`, "utf8");
+  if (selected.has(lesson.topic.id))
+    await writeFile(path.join(root, "grammar", lesson.language, file),
+      `${JSON.stringify(lesson, null, 2)}\n`, "utf8");
   index.topics.push({
     id: lesson.topic.id,
     language: lesson.language,

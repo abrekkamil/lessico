@@ -1,0 +1,2189 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.1.0",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "topic": {
+    "id": "tr.a1.questions.mi_nominal",
+    "cefr": "A1",
+    "sequence": 12,
+    "module_id": "tr.a1.questions",
+    "title_target": "İsim Cümlelerinde mı, mi, mu, mü ile Sorular",
+    "title_en": "Nominal questions",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "tr.a1.harmony.minor",
+      "tr.a1.nominal.affirmative"
+    ],
+    "learning_objectives": [
+      "Understand and use nominal questions."
+    ],
+    "scope_included": [
+      "use separately written mı, mi, mu or mü with correct personal-ending placement"
+    ],
+    "scope_excluded": [
+      "verbal tense questions"
+    ],
+    "new_terms": [],
+    "reading_links": [
+      {
+        "title": "Türk Dil Kurumu — Soru Eki mı, mi, mu, mü’nün Yazılışı",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/soru-eki-mi-mi-mu-munun-yazilisi/"
+      },
+      {
+        "title": "Karadeniz Teknik Üniversitesi Türk Dili Bölümü — Yazım Kuralları",
+        "url": "https://ktu.edu.tr/turkdili/bahar-donemi-ders-icerikleri"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "tr.a1.questions.mi_nominal.recognise_particle",
+      "description_en": "Recognise yes/no nominal questions and the separate question particle.",
+      "capability": "recognition",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.choose_harmony",
+      "description_en": "Choose mı, mi, mu or mü according to the final vowel of the nominal predicate.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.person_endings",
+      "description_en": "Attach first- and second-person endings to the question particle, using y before vowel-initial endings.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.ask_in_context",
+      "description_en": "Ask short present-time yes/no questions about people, objects and descriptions.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.transform",
+      "description_en": "Turn an affirmative nominal statement into a correctly spelt yes/no question.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Make a yes/no question about a noun or adjective predicate with a separate question particle: mı, mi, mu or mü. Choose it from the final vowel of the preceding predicate: a/ı → mı, e/i → mi, o/u → mu, ö/ü → mü. For ben, sen, biz and siz, the person ending joins the question particle, never the noun or adjective: öğrenci miyim, öğrenci misin, öğrenci miyiz, öğrenci misiniz. A linking y appears before vowel-initial first-person endings. Third-person singular normally needs no ending: O doktor mu? Keep a space before the particle and use a question mark. This lesson concerns present-time nominal questions, not verb-tense questions.",
+    "rule_blocks": [
+      {
+        "id": "tr.a1.questions.mi_nominal.rule.01",
+        "heading_en": "Choose the question particle by the predicate’s last vowel",
+        "explanation_en": "Use a separate mı, mi, mu or mü after the noun or adjective being questioned. Look at the final vowel of that predicate, rather than the subject. No person ending is required for an ordinary third-person singular question.",
+        "pattern": "last a/ı → mı: hazır mı? | last e/i → mi: yeni mi? | last o/u → mu: doktor mu? | last ö/ü → mü: süt mü?",
+        "usage_notes_en": [
+          "The four particle forms are written as separate words: Bu süt mü?",
+          "With a multiword predicate, the particle follows the word being questioned: Bu çorba sıcak mı?"
+        ],
+        "common_errors_en": [
+          "Bu süt mu? is wrong: süt ends with the front rounded vowel ü, so use mü.",
+          "Bu araba yeni mı? is wrong: the predicate yeni ends with i, so use mi."
+        ],
+        "example_ids": [
+          "tr.a1.questions.mi_nominal.example.03",
+          "tr.a1.questions.mi_nominal.example.04",
+          "tr.a1.questions.mi_nominal.example.08",
+          "tr.a1.questions.mi_nominal.example.09"
+        ]
+      },
+      {
+        "id": "tr.a1.questions.mi_nominal.rule.02",
+        "heading_en": "Put personal endings on the question particle",
+        "explanation_en": "Personal endings belong to the particle: misin (sen), misiniz (siz), miyim (ben), miyiz (biz). First-person vowel-initial endings require y after the vowel of mı/mi/mu/mü. For third-person singular o, there is normally no added person ending.",
+        "pattern": "Ben öğrenci miyim? | Sen öğrenci misin? | O öğrenci mi? | Biz öğrenci miyiz? | Siz öğrenci misiniz?",
+        "usage_notes_en": [
+          "For polite singular siz, use the siz ending, as in Siz öğretmen misiniz?",
+          "The whole string miyim or misin is one written word, but is preceded by a space after the predicate."
+        ],
+        "common_errors_en": [
+          "Sen öğrencisin mi? places the person ending on the affirmative predicate; standard nominal questions use Sen öğrenci misin?",
+          "Ben hasta mım? omits the linking y and first-person ending; write Ben hasta mıyım?",
+          "Siz öğretmen mi siniz? incorrectly separates the suffix from the particle; write Siz öğretmen misiniz?"
+        ],
+        "example_ids": [
+          "tr.a1.questions.mi_nominal.example.01",
+          "tr.a1.questions.mi_nominal.example.02",
+          "tr.a1.questions.mi_nominal.example.05",
+          "tr.a1.questions.mi_nominal.example.06",
+          "tr.a1.questions.mi_nominal.example.07",
+          "tr.a1.questions.mi_nominal.example.10"
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a1.questions.mi_nominal.table.01",
+        "title_en": "Four-way harmony for question particles",
+        "columns": [
+          "Last vowel of predicate",
+          "Separate particle",
+          "Question example"
+        ],
+        "rows": [
+          [
+            "a, ı",
+            "mı",
+            "Bu çanta mı?"
+          ],
+          [
+            "e, i",
+            "mi",
+            "Bu ev mi?"
+          ],
+          [
+            "o, u",
+            "mu",
+            "O doktor mu?"
+          ],
+          [
+            "ö, ü",
+            "mü",
+            "Bu süt mü?"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "tr.a1.questions.mi_nominal.table.02",
+        "title_en": "Personal endings attach to the question particle (using öğrenci)",
+        "columns": [
+          "Subject",
+          "Present-time nominal question",
+          "How it is formed"
+        ],
+        "rows": [
+          [
+            "ben",
+            "Ben öğrenci miyim?",
+            "mi + y + im"
+          ],
+          [
+            "sen",
+            "Sen öğrenci misin?",
+            "mi + sin"
+          ],
+          [
+            "o",
+            "O öğrenci mi?",
+            "mi (no overt personal ending)"
+          ],
+          [
+            "biz",
+            "Biz öğrenci miyiz?",
+            "mi + y + iz"
+          ],
+          [
+            "siz",
+            "Siz öğrenci misiniz?",
+            "mi + siniz"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a1.questions.mi_nominal.context.01",
+      "type": "dialogue",
+      "setting_en": "At a school welcome desk, a teacher checks that a new student is ready.",
+      "lines": [
+        {
+          "speaker": "Ayşe",
+          "target": "Merhaba. Siz öğretmen misiniz?",
+          "translation_en": "Hello. Are you a teacher?"
+        },
+        {
+          "speaker": "Mehmet",
+          "target": "Evet, öğretmenim. Sen öğrenci misin?",
+          "translation_en": "Yes, I am. Are you a student?"
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Evet, öğrenciyim.",
+          "translation_en": "Yes, I am a student."
+        },
+        {
+          "speaker": "Mehmet",
+          "target": "Hazır mısın?",
+          "translation_en": "Are you ready?"
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Evet, hazırım.",
+          "translation_en": "Yes, I'm ready."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "merhaba",
+          "siz",
+          "öğretmen",
+          "evet",
+          "sen",
+          "öğrenci",
+          "hazır"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi",
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.context.02",
+      "type": "dialogue",
+      "setting_en": "At a café, a customer confirms the drinks and asks about their temperature.",
+      "lines": [
+        {
+          "speaker": "Zeynep",
+          "target": "Bu çay mı?",
+          "translation_en": "Is this tea?"
+        },
+        {
+          "speaker": "Can",
+          "target": "Hayır, bu kahve.",
+          "translation_en": "No, this is coffee."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Şu süt mü?",
+          "translation_en": "Is that milk?"
+        },
+        {
+          "speaker": "Can",
+          "target": "Evet, süt.",
+          "translation_en": "Yes, it is milk."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Bu kahve sıcak mı?",
+          "translation_en": "Is this coffee hot?"
+        },
+        {
+          "speaker": "Can",
+          "target": "Evet, sıcak.",
+          "translation_en": "Yes, it is hot."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "çay",
+          "hayır",
+          "kahve",
+          "şu",
+          "süt",
+          "evet",
+          "sıcak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı",
+          "mü"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a1.questions.mi_nominal.example.01",
+      "target": "Sen öğrenci misin?",
+      "translation_en": "Are you a student?",
+      "note_en": "After öğrenci (last vowel i), use separate mi plus -sin: misin.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.recognise_particle",
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.person_endings"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sen",
+          "öğrenci"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.example.02",
+      "target": "Ben hasta mıyım?",
+      "translation_en": "Am I ill?",
+      "note_en": "After hasta (last vowel a), use mı; first-person -ım follows a linking y: mıyım.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.person_endings"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ben",
+          "hasta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.example.03",
+      "target": "O doktor mu?",
+      "translation_en": "Is he or she a doctor?",
+      "note_en": "After doktor (last vowel o), use separate mu; ordinary third-person singular has no personal ending.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.recognise_particle",
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "o",
+          "doktor"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mu"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.example.04",
+      "target": "Bu süt mü?",
+      "translation_en": "Is this milk?",
+      "note_en": "After süt (last vowel ü), use separate mü.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.recognise_particle",
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "süt"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mü"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.example.05",
+      "target": "Biz hazır mıyız?",
+      "translation_en": "Are we ready?",
+      "note_en": "After hazır (last vowel ı), use mı + y + ız: mıyız.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.person_endings"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "biz",
+          "hazır"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.example.06",
+      "target": "Siz öğretmen misiniz?",
+      "translation_en": "Are you a teacher?",
+      "note_en": "For polite singular siz, use the same misiniz ending as for plural siz.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "siz",
+          "öğretmen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.example.07",
+      "target": "Sen Türk müsün?",
+      "translation_en": "Are you Turkish?",
+      "note_en": "After Türk (last vowel ü), use mü + sün: müsün.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.person_endings"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sen",
+          "Türk"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mü"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.example.08",
+      "target": "Bu çorba sıcak mı?",
+      "translation_en": "Is this soup hot?",
+      "note_en": "The question particle follows the predicate sıcak, whose last vowel is a.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "çorba",
+          "sıcak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.example.09",
+      "target": "Bu araba yeni mi?",
+      "translation_en": "Is this car new?",
+      "note_en": "The last vowel of the predicate yeni is i, so choose mi.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.recognise_particle",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "araba",
+          "yeni"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.example.10",
+      "target": "Sen yorgun musun?",
+      "translation_en": "Are you tired?",
+      "note_en": "After yorgun (last vowel u), use mu + sun: musun.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.person_endings"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sen",
+          "yorgun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mu"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.01",
+      "type": "multiple_choice",
+      "stage": "notice",
+      "difficulty": 1,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the separate particle.",
+      "context_target": "O doktor",
+      "prompt_target": "O doktor ___?",
+      "prompt_en": "Complete “Is he or she a doctor?”",
+      "options": [
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.01.option.01",
+          "text": "mı",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mı follows final a or ı."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.01.option.02",
+          "text": "mi",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mi follows final e or i."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.01.option.03",
+          "text": "mu",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct harmony, spelling and subject agreement."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.01.option.04",
+          "text": "mü",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mü follows final ö or ü."
+        }
+      ],
+      "accepted_answers": [
+        "mu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check the final vowel in doktor.",
+        "That vowel is o."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "doktor ends with o, so the question particle is mu.",
+      "explanation_en": "O doktor mu? means “Is he or she a doctor?”",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "doğru",
+          "cevap",
+          "o",
+          "doktor"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı",
+          "mi",
+          "mu",
+          "mü"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.02",
+      "type": "multiple_choice",
+      "stage": "notice",
+      "difficulty": 1,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the separate particle.",
+      "context_target": "Bu süt",
+      "prompt_target": "Bu süt ___?",
+      "prompt_en": "Complete “Is this milk?”",
+      "options": [
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.02.option.01",
+          "text": "mü",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct harmony, spelling and subject agreement."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.02.option.02",
+          "text": "mı",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mı follows a/ı."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.02.option.03",
+          "text": "mu",
+          "correct": false,
+          "error_type": "missing_diaeresis",
+          "explanation_en": "mu follows o/u, not ü."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.02.option.04",
+          "text": "mi",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mi follows e/i."
+        }
+      ],
+      "accepted_answers": [
+        "mü"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel of süt.",
+        "The last vowel has two dots."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "After ü, choose mü.",
+      "explanation_en": "Bu süt mü? uses mü.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "doğru",
+          "cevap",
+          "bu",
+          "süt"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mü",
+          "mı",
+          "mu",
+          "mi"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.03",
+      "type": "multiple_choice",
+      "stage": "notice",
+      "difficulty": 1,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the separate particle.",
+      "context_target": "Bu ev",
+      "prompt_target": "Bu ev ___?",
+      "prompt_en": "Complete “Is this a house?”",
+      "options": [
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.03.option.01",
+          "text": "mu",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mu follows o/u."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.03.option.02",
+          "text": "mı",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mı follows a/ı."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.03.option.03",
+          "text": "mü",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mü follows ö/ü."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.03.option.04",
+          "text": "mi",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct harmony, spelling and subject agreement."
+        }
+      ],
+      "accepted_answers": [
+        "mi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Find the final vowel in ev.",
+        "Its vowel is e."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "After e, choose mi.",
+      "explanation_en": "Bu ev mi? uses mi.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "doğru",
+          "cevap",
+          "bu",
+          "ev"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mu",
+          "mı",
+          "mü",
+          "mi"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.04",
+      "type": "multiple_choice",
+      "stage": "notice",
+      "difficulty": 1,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the separate particle.",
+      "context_target": "Bu çanta",
+      "prompt_target": "Bu çanta ___?",
+      "prompt_en": "Complete “Is this a bag?”",
+      "options": [
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.04.option.01",
+          "text": "mi",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mi follows e/i."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.04.option.02",
+          "text": "mı",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct harmony, spelling and subject agreement."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.04.option.03",
+          "text": "mu",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mu follows o/u."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.04.option.04",
+          "text": "mü",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mü follows ö/ü."
+        }
+      ],
+      "accepted_answers": [
+        "mı"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the final vowel of çanta.",
+        "The final vowel is a."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "After a, choose mı.",
+      "explanation_en": "Bu çanta mı? uses mı.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "doğru",
+          "cevap",
+          "bu",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi",
+          "mı",
+          "mu",
+          "mü"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_target": "Soru",
+      "instruction_en": "Type the single missing question-particle word.",
+      "context_target": "Sen öğrenci",
+      "prompt_target": "Sen öğrenci ____?",
+      "prompt_en": "Ask one student: “Are you a student?” Supply only the missing word.",
+      "options": [],
+      "accepted_answers": [
+        "misin"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The final vowel of öğrenci is front and unrounded.",
+        "The sen ending is -sin, added directly to the particle."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "For sen after öğrenci, use misin as one word, after a space.",
+      "explanation_en": "Sen öğrenci misin? is the correct question.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "sen",
+          "öğrenci"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.06",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_target": "Soru",
+      "instruction_en": "Type the single missing question-particle word.",
+      "context_target": "Sen hazır",
+      "prompt_target": "Sen hazır ____?",
+      "prompt_en": "Ask “Are you ready?” using sen. Supply the missing word.",
+      "options": [],
+      "accepted_answers": [
+        "mısın"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The final vowel of hazır is dotless ı.",
+        "The sen ending is -sın."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "After hazır with sen, write mısın, not misin.",
+      "explanation_en": "Sen hazır mısın? is the correct question.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "sen",
+          "hazır"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 2,
+      "instruction_target": "Soru",
+      "instruction_en": "Type the single missing question-particle word.",
+      "context_target": "Ben hasta",
+      "prompt_target": "Ben hasta ____?",
+      "prompt_en": "Ask “Am I ill?” Supply the missing word.",
+      "options": [],
+      "accepted_answers": [
+        "mıyım"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The predicate hasta ends with a.",
+        "The ben ending needs a linking y after the particle."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Ben hasta mıyım? requires mı + y + ım.",
+      "explanation_en": "mıyım is the first-person form after final a or ı.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "ben",
+          "hasta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.08",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 2,
+      "instruction_target": "Soru",
+      "instruction_en": "Type the single missing question-particle word.",
+      "context_target": "Biz hazır",
+      "prompt_target": "Biz hazır ____?",
+      "prompt_en": "Ask “Are we ready?” Supply the missing word.",
+      "options": [],
+      "accepted_answers": [
+        "mıyız"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The final vowel in hazır is ı.",
+        "After mı, first-person plural takes a linking y."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Biz hazır mıyız? uses mıyız, not mısınız.",
+      "explanation_en": "mıyız marks first-person plural.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "biz",
+          "hazır"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.09",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 2,
+      "instruction_target": "Soru",
+      "instruction_en": "Type the single missing question-particle word.",
+      "context_target": "Siz Türk",
+      "prompt_target": "Siz Türk ____?",
+      "prompt_en": "Politely ask one person “Are you Turkish?” Supply the missing word.",
+      "options": [],
+      "accepted_answers": [
+        "müsünüz"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Türk contains the vowel ü.",
+        "Siz takes -sünüz after mü."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Use müsünüz for siz after Türk.",
+      "explanation_en": "Siz Türk müsünüz? uses the polite siz form.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "siz",
+          "Türk"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mü"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.10",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 2,
+      "instruction_target": "Soru",
+      "instruction_en": "Type the single missing question-particle word.",
+      "context_target": "Siz doktor",
+      "prompt_target": "Siz doktor ____?",
+      "prompt_en": "Politely ask “Are you a doctor?” Supply the missing word.",
+      "options": [],
+      "accepted_answers": [
+        "musunuz"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The final vowel of doktor is o.",
+        "After mu, the siz ending is -sunuz."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Use musunuz after doktor with siz.",
+      "explanation_en": "Siz doktor musunuz? uses the correct polite-person ending.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "siz",
+          "doktor"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mu"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.11",
+      "type": "multiple_choice",
+      "stage": "contextual",
+      "difficulty": 2,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the missing word.",
+      "context_target": "Kafe: elma",
+      "prompt_target": "Bu elma tatlı ___?",
+      "prompt_en": "At a café, ask whether this apple is sweet.",
+      "options": [
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.11.option.01",
+          "text": "mi",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mi follows e/i, not a."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.11.option.02",
+          "text": "mu",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mu follows o/u."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.11.option.03",
+          "text": "mü",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mü follows ö/ü."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.11.option.04",
+          "text": "mı",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct harmony, spelling and subject agreement."
+        }
+      ],
+      "accepted_answers": [
+        "mı"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The adjective tatlı controls the harmony.",
+        "Its final vowel is dotless ı."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Choose mı after tatlı.",
+      "explanation_en": "Bu elma tatlı mı? asks whether the apple is sweet.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "doğru",
+          "cevap",
+          "kafe",
+          "elma",
+          "bu",
+          "tatlı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi",
+          "mu",
+          "mü",
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.12",
+      "type": "multiple_choice",
+      "stage": "contextual",
+      "difficulty": 2,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the missing word.",
+      "context_target": "Okul: siz",
+      "prompt_target": "Siz öğrenci ___?",
+      "prompt_en": "At school, politely ask one person “Are you a student?”",
+      "options": [
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.12.option.01",
+          "text": "misin",
+          "correct": false,
+          "error_type": "wrong_person",
+          "explanation_en": "misin is informal singular sen."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.12.option.02",
+          "text": "misiniz",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct harmony, spelling and subject agreement."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.12.option.03",
+          "text": "mısınız",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mısınız follows a/ı, not i."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.12.option.04",
+          "text": "miyiz",
+          "correct": false,
+          "error_type": "wrong_person",
+          "explanation_en": "miyiz is first-person plural biz."
+        }
+      ],
+      "accepted_answers": [
+        "misiniz"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Siz uses the polite/plural second-person ending.",
+        "The last vowel in öğrenci is i."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Use misiniz after öğrenci with siz.",
+      "explanation_en": "Siz öğrenci misiniz? is polite and agrees with siz.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "doğru",
+          "cevap",
+          "okul",
+          "siz",
+          "öğrenci"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi",
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.13",
+      "type": "multiple_choice",
+      "stage": "contextual",
+      "difficulty": 2,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the missing particle.",
+      "context_target": "Alışveriş: gözlük",
+      "prompt_target": "Şu gözlük ucuz ___?",
+      "prompt_en": "In a shop, ask whether that pair of glasses is cheap.",
+      "options": [
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.13.option.01",
+          "text": "mu",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct harmony, spelling and subject agreement."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.13.option.02",
+          "text": "mü",
+          "correct": false,
+          "error_type": "wrong_predicate",
+          "explanation_en": "mü would match ü in gözlük, not final u in ucuz."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.13.option.03",
+          "text": "mı",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mı follows a/ı."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.13.option.04",
+          "text": "mi",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "mi follows e/i."
+        }
+      ],
+      "accepted_answers": [
+        "mu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Harmony follows ucuz, not gözlük.",
+        "The final vowel of ucuz is u."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Use mu after the predicate ucuz.",
+      "explanation_en": "Şu gözlük ucuz mu? uses the last vowel of ucuz.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "doğru",
+          "cevap",
+          "alışveriş",
+          "gözlük",
+          "şu",
+          "ucuz"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mu",
+          "mü",
+          "mı",
+          "mi"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.14",
+      "type": "multiple_choice",
+      "stage": "contextual",
+      "difficulty": 2,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the missing word.",
+      "context_target": "Aile: sen",
+      "prompt_target": "Sen yorgun ___?",
+      "prompt_en": "At home, ask a sibling informally “Are you tired?”",
+      "options": [
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.14.option.01",
+          "text": "müsün",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "müsün follows ö/ü."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.14.option.02",
+          "text": "muyum",
+          "correct": false,
+          "error_type": "wrong_person",
+          "explanation_en": "muyum is the ben form."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.14.option.03",
+          "text": "musun",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct harmony, spelling and subject agreement."
+        },
+        {
+          "id": "tr.a1.questions.mi_nominal.exercise.14.option.04",
+          "text": "musunuz",
+          "correct": false,
+          "error_type": "wrong_person",
+          "explanation_en": "musunuz is the siz form."
+        }
+      ],
+      "accepted_answers": [
+        "musun"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "This is a second-person singular question.",
+        "The adjective ends in a word whose final vowel is u."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Use musun after yorgun with sen.",
+      "explanation_en": "Sen yorgun musun? is the correct question.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "doğru",
+          "cevap",
+          "aile",
+          "sen",
+          "yorgun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mü",
+          "mu"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.15",
+      "type": "transform",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_target": "Soru",
+      "instruction_en": "Turn the statement into one yes/no question, keeping the written subject Sen. Type the full question.",
+      "context_target": "Sen öğretmensin.",
+      "prompt_target": "Sen öğretmensin.",
+      "prompt_en": "Change “You are a teacher” into “Are you a teacher?” using Sen.",
+      "options": [],
+      "accepted_answers": [
+        "Sen öğretmen misin?"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Move the second-person ending away from the noun.",
+        "The question particle after öğretmen is mi."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Do not write Sen öğretmensin mi? in this standard pattern.",
+      "explanation_en": "Sen öğretmen misin? has the person ending on misin.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.transform",
+        "tr.a1.questions.mi_nominal.person_endings"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "sen",
+          "öğretmen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the complete answer"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.16",
+      "type": "transform",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_target": "Soru",
+      "instruction_en": "Turn the statement into one yes/no question, keeping the written subject Biz. Type the full question.",
+      "context_target": "Biz mutluyuz.",
+      "prompt_target": "Biz mutluyuz.",
+      "prompt_en": "Change “We are happy” into “Are we happy?” using Biz.",
+      "options": [],
+      "accepted_answers": [
+        "Biz mutlu muyuz?"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Take the affirmative person ending off mutlu.",
+        "Final u takes mu, and biz requires a linking y."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "The question is Biz mutlu muyuz?, not Biz mutluyuz mu?",
+      "explanation_en": "Biz mutlu muyuz? has mu + y + uz.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.transform",
+        "tr.a1.questions.mi_nominal.person_endings"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "biz",
+          "mutlu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mu"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the complete answer"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_target": "Soru",
+      "instruction_en": "Type only the missing question particle.",
+      "context_target": "Alışveriş: gömlek",
+      "prompt_target": "Şu gömlek pahalı ___?",
+      "prompt_en": "Ask in a shop “Is that shirt expensive?”",
+      "options": [],
+      "accepted_answers": [
+        "mı"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the vowel of the final adjective, not of gömlek.",
+        "The last vowel in pahalı is ı."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Use mı because pahalı ends with dotless ı.",
+      "explanation_en": "Şu gömlek pahalı mı? uses mı.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "alışveriş",
+          "gömlek",
+          "şu",
+          "pahalı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 3,
+      "instruction_target": "Soru",
+      "instruction_en": "Type the missing question-particle word.",
+      "context_target": "Siz aç",
+      "prompt_target": "Siz aç ___?",
+      "prompt_en": "Politely ask one person “Are you hungry?” Type the missing word.",
+      "options": [],
+      "accepted_answers": [
+        "mısınız"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Find the vowel in aç.",
+        "Add the siz ending -sınız to mı."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Use mı after aç and attach -sınız for siz.",
+      "explanation_en": "Siz aç mısınız? uses mı with the polite or plural ending -sınız.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "siz",
+          "aç"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.19",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 3,
+      "instruction_target": "Soru",
+      "instruction_en": "Type the missing question-particle word.",
+      "context_target": "Ben güçlü",
+      "prompt_target": "Ben güçlü ___?",
+      "prompt_en": "Ask “Am I strong?” Supply only the missing word.",
+      "options": [],
+      "accepted_answers": [
+        "müyüm"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The last vowel of güçlü is ü.",
+        "Ben requires y between the question particle and its ending."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Use müyüm after güçlü for ben.",
+      "explanation_en": "Ben güçlü müyüm? uses mü + y + üm.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.person_endings",
+        "tr.a1.questions.mi_nominal.choose_harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "ben",
+          "güçlü"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mü"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.20",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_target": "Soru",
+      "instruction_en": "Type only the missing question particle.",
+      "context_target": "Bu kalem kırmızı",
+      "prompt_target": "Bu kalem kırmızı ___?",
+      "prompt_en": "Ask “Is this pen red?”",
+      "options": [],
+      "accepted_answers": [
+        "mı"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the final vowel of the adjective kırmızı.",
+        "The final vowel is dotless ı."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Choose mı after kırmızı.",
+      "explanation_en": "Bu kalem kırmızı mı? is the correct question.",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "bu",
+          "kalem",
+          "kırmızı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_target": "Soru",
+      "instruction_en": "Write three different yes/no questions using reviewed Turkish words for objects, food or people. Include at least two different question particles. Check them yourself.",
+      "context_target": "Kafe, okul, aile",
+      "prompt_target": "Bu süt mü?",
+      "prompt_en": "Make your own questions; the displayed sentence is only an example.",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Place the question particle after the word or description being checked.",
+        "Try questions with final vowel a/ı and ö/ü."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Check each question against the harmony and spacing rules.",
+      "explanation_en": "Sample possibilities: Bu çay mı? O doktor mu? Bu süt mü?",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.transform",
+        "tr.a1.questions.mi_nominal.choose_harmony",
+        "tr.a1.questions.mi_nominal.ask_in_context"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "rubric": {
+        "criteria_en": [
+          "Write three comprehensible present-time yes/no questions about nouns or adjectives.",
+          "Use at least two different question-particle variants correctly.",
+          "Write a space before mı, mi, mu or mü (or its person-marked form).",
+          "Use the correct question mark and standard word order; natural null subjects are acceptable."
+        ]
+      },
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "kafe",
+          "okul",
+          "aile",
+          "bu",
+          "süt"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mü"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "model_answer_target": "Bu çay mı? O doktor mu? Bu süt mü?"
+    },
+    {
+      "id": "tr.a1.questions.mi_nominal.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_target": "Soru",
+      "instruction_en": "Rewrite each affirmative sentence as a yes/no question, keeping the indicated pronouns. Then self-check.",
+      "context_target": "Sen açsın. Biz hazırız. Siz yorgunsunuz.",
+      "prompt_target": "Sen açsın. Biz hazırız. Siz yorgunsunuz.",
+      "prompt_en": "Turn the three statements into questions without looking at the form table.",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Remove the affirmative ending from each adjective.",
+        "Choose mısın, mıyız and musunuz according to each adjective and pronoun."
+      ],
+      "feedback_correct_en": "Correct. The question particle and personal ending are placed correctly.",
+      "feedback_wrong_en": "Check that the adjective is no longer inflected and the person ending is on the question particle.",
+      "explanation_en": "Model questions: Sen aç mısın? Biz hazır mıyız? Siz yorgun musunuz?",
+      "skill_ids": [
+        "tr.a1.questions.mi_nominal.transform",
+        "tr.a1.questions.mi_nominal.person_endings"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "rubric": {
+        "criteria_en": [
+          "Sen aç mısın? has mı + sın after aç.",
+          "Biz hazır mıyız? has mı + y + ız after hazır.",
+          "Siz yorgun musunuz? has mu + sunuz after yorgun.",
+          "The particle word is separated from the adjective in all three questions."
+        ]
+      },
+      "vocabulary": {
+        "vocab_lemmas": [
+          "soru",
+          "sen",
+          "aç",
+          "biz",
+          "hazır",
+          "siz",
+          "yorgun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "model_answer_target": "Sen aç mısın? Biz hazır mıyız? Siz yorgun musunuz?"
+    }
+  ],
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "notice",
+      "controlled",
+      "contextual",
+      "production",
+      "transfer"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1"
+    ],
+    "used_headwords": [
+      "Türk",
+      "aile",
+      "alışveriş",
+      "araba",
+      "aç",
+      "ben",
+      "biz",
+      "bu",
+      "cevap",
+      "doktor",
+      "doğru",
+      "elma",
+      "ev",
+      "evet",
+      "gömlek",
+      "gözlük",
+      "güçlü",
+      "hasta",
+      "hayır",
+      "hazır",
+      "kafe",
+      "kahve",
+      "kalem",
+      "kırmızı",
+      "merhaba",
+      "mutlu",
+      "o",
+      "okul",
+      "pahalı",
+      "sen",
+      "siz",
+      "soru",
+      "süt",
+      "sıcak",
+      "tatlı",
+      "ucuz",
+      "yeni",
+      "yorgun",
+      "çanta",
+      "çay",
+      "çorba",
+      "öğrenci",
+      "öğretmen",
+      "şu"
+    ],
+    "target_headwords": [
+      "Türk",
+      "aile",
+      "alışveriş",
+      "araba",
+      "aç",
+      "ben",
+      "biz",
+      "bu",
+      "cevap",
+      "doktor",
+      "doğru",
+      "elma",
+      "ev",
+      "evet",
+      "gömlek",
+      "gözlük",
+      "güçlü",
+      "hasta",
+      "hayır",
+      "hazır",
+      "kafe",
+      "kahve",
+      "kalem",
+      "kırmızı",
+      "merhaba",
+      "mutlu",
+      "o",
+      "okul",
+      "pahalı",
+      "sen",
+      "siz",
+      "soru",
+      "süt",
+      "sıcak",
+      "tatlı",
+      "ucuz",
+      "yeni",
+      "yorgun",
+      "çanta",
+      "çay",
+      "çorba",
+      "öğrenci",
+      "öğretmen",
+      "şu"
+    ],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ayşe",
+      "Can",
+      "Mehmet",
+      "Zeynep"
+    ],
+    "grammar_only_tokens": [
+      "mi",
+      "mu",
+      "mü",
+      "mı"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": [],
+    "note": "Reviewed A1 words only. mı/mi/mu/mü and forms carrying a personal ending are grammatical question particles, not lexical headwords. Option distractors are deliberately incorrect forms in context."
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A1",
+    "maximum_sentence_length_observed": 5,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": [],
+    "note": "Present-time nominal yes/no questions only. No verbal tense questions, case teaching, or question-word forms."
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "turkish_casing_and_diacritic_check": "pass",
+    "harmony_check": "pass",
+    "suffix_order_check": "pass",
+    "stem_change_check": "not_applicable_no_stem_change",
+    "question_particle_check": "pass",
+    "apostrophe_check": "not_applicable_no_proper_name_suffixes",
+    "conjugation_form_check": "not_applicable_no_lexical_verbs",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2
+    },
+    "authoritative_sources_consulted": [
+      {
+        "publisher": "Türk Dil Kurumu",
+        "title": "Soru Eki mı, mi, mu, mü’nün Yazılışı",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/soru-eki-mi-mi-mu-munun-yazilisi/",
+        "verified_rule": "Question particle written separately from preceding word, suffixes attached after the particle, harmony from preceding word."
+      },
+      {
+        "publisher": "Karadeniz Teknik Üniversitesi Türk Dili Bölümü",
+        "title": "Bahar Dönemi Ders İçerikleri — Yazım Kuralları",
+        "url": "https://ktu.edu.tr/turkdili/bahar-donemi-ders-icerikleri",
+        "verified_rule": "Question particle remains separate and following personal suffixes are attached to it."
+      }
+    ],
+    "requires_human_review": [],
+    "notes": [
+      "Correct vowel choice and endings checked against the explicit twenty-item answer map.",
+      "Turkish-locale casing and diacritic distinctions must be applied by the website answer checker.",
+      "All self-check production responses are unscored.",
+      "No completed-topic progress has been modified in the source request.",
+      "The polite transfer question uses the regular predicate aç. Meşgul has exceptional front harmony and is reserved for a later lesson."
+    ]
+  },
+  "learning_steps": [
+    {
+      "title_en": "Ask a simple yes-or-no question",
+      "explanation_en": "Write the question word after the noun or adjective with a space. Use mı after a or ı, mi after e or i, mu after o or u, and mü after ö or ü in these regular examples.",
+      "example_ids": [
+        "tr.a1.questions.mi_nominal.example.03",
+        "tr.a1.questions.mi_nominal.example.04"
+      ],
+      "exercise_ids": [
+        "tr.a1.questions.mi_nominal.exercise.03",
+        "tr.a1.questions.mi_nominal.exercise.04"
+      ]
+    },
+    {
+      "title_en": "Ask someone directly",
+      "explanation_en": "Use the sen ending -sın, -sin, -sun or -sün on the question word. For polite or plural siz, the corresponding endings are -sınız, -siniz, -sunuz and -sünüz.",
+      "example_ids": [
+        "tr.a1.questions.mi_nominal.example.01",
+        "tr.a1.questions.mi_nominal.example.06"
+      ],
+      "exercise_ids": [
+        "tr.a1.questions.mi_nominal.exercise.06",
+        "tr.a1.questions.mi_nominal.exercise.09"
+      ]
+    },
+    {
+      "title_en": "Ask about yourself or your group",
+      "explanation_en": "With ben and biz, add a linking y before the personal ending. For example, mı + y + ım makes mıyım and mı + y + ız makes mıyız.",
+      "example_ids": [
+        "tr.a1.questions.mi_nominal.example.02",
+        "tr.a1.questions.mi_nominal.example.05"
+      ],
+      "exercise_ids": [
+        "tr.a1.questions.mi_nominal.exercise.16"
+      ]
+    }
+  ]
+}

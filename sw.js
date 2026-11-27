@@ -1,20 +1,22 @@
 // Cache the shell so the app opens with no signal. The collection itself
 // lives in IndexedDB, not here.
-const CACHE = 'lessico-v16';
+const CACHE = 'lessico-v17';
+const GRAMMAR_ASSET_VERSION = 3;
+const grammarAsset = file => `./grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg',
-               './reading/it.json', './reading/tr.json', './grammar/index.json',
-               './grammar/sentence-practice.json?v=2'];
+               './reading/it.json', './reading/tr.json', grammarAsset('index.json'),
+               grammarAsset('learning-steps.json'), grammarAsset('sentence-practice.json')];
 
 // every grammar lesson the index lists comes too, so a lesson opens offline
 // even before it was first opened; one that fails to load does not stop the rest
 async function precache() {
   const cache = await caches.open(CACHE);
-  await cache.addAll(SHELL);
+  await cache.addAll(SHELL.map(file => new Request(file, { cache: 'reload' })));
   try {
-    const index = await (await cache.match('./grammar/index.json')).json();
+    const index = await (await cache.match(grammarAsset('index.json'))).json();
     await Promise.all((index.topics || [])
       .filter(topic => topic.status === 'ready' && topic.file)
-      .map(topic => cache.add('./grammar/' + topic.file).catch(() => {})));
+      .map(topic => cache.add(new Request(grammarAsset(topic.file), { cache: 'reload' })).catch(() => {})));
   } catch (e) { /* the lessons load when first opened instead */ }
 }
 

@@ -241,13 +241,13 @@ sentence and its grammar note are shown with normal and slow pronunciation.
 
 **Form + order** withholds one reviewed verb form: the learner types the form
 of the displayed lemma and then decides where it belongs. The feedback checks
-the form and the order separately. Italian currently has 83 such reviewed
-verb-form sentences. Turkish has 40 ordering sentences; its form mode becomes
-available automatically when Turkish verb topics declare reviewed paradigms.
+the form and the order separately. Italian has 83 reviewed verb-form
+sentences. Turkish has 24 for the present continuous with *-yor*. Feedback
+helps the learner identify the tense and person ending.
 
-The generated source is `grammar/sentence-practice.json`: 212 short A1
+The generated source is `grammar/sentence-practice.json`: 283 short A1
 sentence pairs derived only from the published grammar examples (172 Italian,
-40 Turkish). `prepare-sentence-practice.mjs` validates and rebuilds it, and is
+111 Turkish). `prepare-sentence-practice.mjs` validates and rebuilds it, and is
 also run by `prepare-grammar-lessons.mjs`. Sentence rounds do not move word
 boxes, change due dates or write review rows, because one sentence tests
 several words and a grammar rule at once.
@@ -306,24 +306,32 @@ gender, the articles, regular plurals, adjective agreement, subject pronouns,
 *essere* and its uses, *avere*, negation with *non*, basic questions, *c'è*
 and *ci sono*, regular *-are* and *-ire* verbs, *-isc* verbs, modal verbs,
 simple prepositions and possessives. Topic 15, regular *-ere* verbs, is the
-remaining gap in the Italian sequence. Turkish has 9: the vowels and capital
+remaining gap in the Italian sequence. Turkish has 15 topics, starting with vowels and capital
 letters (I/ı, İ/i), two-way and four-way vowel harmony, plurals, nouns after
 numbers, personal and demonstrative pronouns, nominal sentences and basic
-word order. Each lesson explains the rule with tables, a short
-dialogue and examples you can hear, then asks about twenty scored questions
-and a few short writing self-checks. A lesson is learned at 80% with its
-writing checks done, and comes back for review after 1, 3, 7, 14, 30 and 60
-days. Answers accept either apostrophe (*c'è* or *c’è*).
+word order. It continues with adjective–noun phrases, *değil*, nominal
+yes/no questions, *kim/ne/hangi*, the locative, and the present continuous
+with *-yor*. Each guided step has a rule, two examples with audio and a few
+questions with hints and feedback. The final test uses separate questions
+and shows corrections afterward. A lesson is learned at 80% with its
+required writing checks done, and comes back for review after 1, 3, 7, 14,
+30 and 60 days. Completed step bookmarks are stored on the current device.
+Tables, dialogues and additional examples are in **Lesson reference**.
 
 Grammar and reading are linked, not gated. A text shows the grammar it uses
 most under **Grammar in this text**, one tap from the lesson, and Back
-returns to the text. A lesson lists the reading texts that use it, closed
+returns to the text. The lesson reference lists the reading texts that use it, closed
 ones with their lock, and a few of their sentences with the grammar marked.
 Grammar progress travels with reading through the `reading` table, so every
 device shows the same lessons learned and due.
 
 Lessons live in `grammar/<language>/<topic id>.json` and are listed in
-`grammar/index.json`. Each entry's `reading` field says how the topic shows up
+`grammar/index.json`. Guided steps reference example and exercise IDs
+through the lesson's `learning_steps` or `grammar/learning-steps.json`.
+The final test uses the exercises not referenced by the guided steps.
+Run `node prepare-grammar-lessons.mjs <reviewed-lesson.json>` to add or update
+an explicitly selected lesson, then run `node validate-grammar-production.mjs`.
+Each index entry's `reading` field says how the topic shows up
 in a text: its words or phrases (`"words": ["c'è"]`, `"phrases": ["ci sono"]`),
 or the kind of word the text glosses (`"pos": ["verb"]`,
 `"lemma_endings": ["are"]`), and `min`, how many a text needs to count. A new

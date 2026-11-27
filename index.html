@@ -421,11 +421,10 @@
   .grammar-example .target { font-size:16px; font-weight:650; line-height:1.45; }
   .grammar-example .note { color:var(--faint); font-size:13px; margin-top:3px; line-height:1.4; }
   .grammar-example .row { margin-top:10px; align-items:center; }
-  .grammar-cta { background:linear-gradient(145deg,var(--primary-soft),transparent 78%); }
-  .grammar-cta .row { margin-top:14px; }
-  .grammar-stage { display:inline-flex; align-items:center; gap:6px; margin:2px 0 10px;
-    padding:4px 9px; border-radius:99px; color:var(--primary-text); background:var(--primary-soft);
-    font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; }
+  .grammar-step-copy { font-size:1rem; line-height:1.55; }
+  .grammar-step-actions { flex-wrap:wrap; }
+  .grammar-test-review > summary { cursor:pointer; font-weight:700; }
+  .grammar-test-review .prompt { margin-top:14px; }
   .grammar-question .context { margin:4px 0 10px; color:var(--muted); font-size:15px;
     line-height:1.5; }
   .grammar-question .prompt { margin:8px 0 6px; font-family:var(--display);
@@ -436,6 +435,8 @@
   .grammar-question .instruction { color:var(--muted); line-height:1.5; }
   .grammar-options { display:grid; gap:9px; margin-top:16px; }
   .grammar-options button { width:100%; justify-content:flex-start; text-align:left; }
+  .grammar-options button[aria-pressed="true"] { color:var(--primary-text);
+    border-color:var(--primary); background:var(--primary-soft); }
   .grammar-options button.correct-choice { color:var(--good); border-color:var(--good);
     background:var(--good-soft); }
   .grammar-options button.wrong-choice { color:var(--bad); border-color:var(--bad);
@@ -1317,6 +1318,7 @@ document.addEventListener("keydown", event => {
     (node.tagName === "INPUT" || node.tagName === "TEXTAREA");
   if (typing && node.tagName === "TEXTAREA" && !event.ctrlKey && !event.metaKey) return;
   if (typing && node.tagName === "INPUT") return;      // its own handler fires
+  if (node?.closest("button:not(:disabled), a[href], select, summary")) return;
   if (primaryButton && document.contains(primaryButton)) {
     event.preventDefault();
     primaryButton.click();
@@ -4231,25 +4233,37 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const grammarData = { index: null, topics: new Map() };
+const GRAMMAR_ASSET_VERSION = 3;
+const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
+const grammarData = { index: null, steps: null, topics: new Map() };
 let grammarRun = null;
 
 async function loadGrammarIndex() {
   if (grammarData.index) return grammarData.index;
-  const response = await fetch("grammar/index.json");
+  const response = await fetch(grammarAsset("index.json"), { cache: "no-store" });
   if (!response.ok) throw new Error("The grammar index could not be loaded.");
   grammarData.index = await response.json();
   return grammarData.index;
 }
 async function loadGrammarTopic(entry) {
   if (grammarData.topics.has(entry.id)) return grammarData.topics.get(entry.id);
-  const response = await fetch(`grammar/${entry.file}`);
+  const response = await fetch(grammarAsset(entry.file), { cache: "no-store" });
   if (!response.ok) throw new Error("This grammar lesson could not be loaded.");
   const topic = await response.json();
   if (!topic.topic || topic.topic.id !== entry.id || topic.status !== "ready")
     throw new Error("This grammar lesson is not ready yet.");
   grammarData.topics.set(entry.id, topic);
   return topic;
+}
+async function loadGrammarSteps() {
+  if (grammarData.steps) return grammarData.steps;
+  const response = await fetch(grammarAsset("learning-steps.json"), { cache: "no-store" });
+  if (!response.ok) throw new Error("The guided lesson steps could not be loaded.");
+  const data = await response.json();
+  if (data.schema_version !== "lessico-grammar-steps-v1" || !data.topics)
+    throw new Error("The guided lesson steps could not be read.");
+  grammarData.steps = data.topics;
+  return data.topics;
 }
 function grammarProgressOf(topicId) {
   return state && state.grammar && state.grammar.topics
@@ -4559,19 +4573,102 @@ async function grammarScreen() {
 
 async function grammarTopicScreen(entry, suppliedTopic) {
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
+  show([pageHead(entry.title_target, "Loading lesson…")], [button("Back", "back", grammarBackTo || grammarScreen)]);
+  const view = screenVersion;
   let topic = suppliedTopic;
-  if (!topic) {
-    show([pageHead(entry.title_target, "Loading lesson…")], [button("Back", "back", grammarBackTo || grammarScreen)]);
-    const view = screenVersion;
-    try { topic = await loadGrammarTopic(entry); }
-    catch (error) {
-      if (view !== screenVersion) return;
-      return show([pageHead(entry.title_target),
-        el("div", "card muted", esc(error.message || "The lesson could not be opened."))],
-        [button("Back", "back", grammarBackTo || grammarScreen), button("Try again", "primary grow", () => grammarTopicScreen(entry))]);
-    }
+  let plans;
+  try {
+    [topic, plans] = await Promise.all([
+      topic || loadGrammarTopic(entry),
+      topic?.learning_steps ? null : loadGrammarSteps().catch(() => null),
+    ]);
+  } catch (error) {
     if (view !== screenVersion) return;
+    return show([pageHead(entry.title_target),
+      el("div", "card muted", esc(error.message || "The lesson could not be opened."))],
+      [button("Back", "back", grammarBackTo || grammarScreen), button("Try again", "primary grow", () => grammarTopicScreen(entry))]);
   }
+  if (view !== screenVersion) return;
+  const examples = new Map(topic.examples.map(example => [example.id, example]));
+  const exercises = new Map(topic.exercises.map(exercise => [exercise.id, exercise]));
+  const steps = (topic.learning_steps || plans?.[entry.id] || []).map(step => ({
+    title: step.title_en,
+    explanation: step.explanation_en,
+    examples: step.example_ids.map(id => examples.get(id)).filter(Boolean),
+    exercises: step.exercise_ids.map(id => exercises.get(id)).filter(Boolean),
+  })).filter(step => step.examples.length === 2 && step.exercises.length > 0);
+  const guidedIds = new Set(steps.flatMap(step => step.exercises.map(exercise => exercise.id)));
+  const plan = {
+    entry, topic, steps,
+    test: topic.exercises.filter(exercise => !guidedIds.has(exercise.id)),
+  };
+  const done = grammarStepsDone(entry);
+  const next = steps.findIndex(step => !done.includes(step.exercises[0].id));
+  const progress = grammarProgressOf(entry.id);
+  const nodes = [pageHead(topic.topic.title_target, topic.topic.title_en)];
+  if (progress) nodes.push(el("div", "muted", esc(grammarProgressDetail(progress))));
+  if (steps.length) {
+    const list = el("div", "list");
+    steps.forEach((step, index) => {
+      const complete = done.includes(step.exercises[0].id);
+      list.appendChild(listItem({
+        lead: icobox(complete ? "check" : "grammar", complete ? "var(--s4)" : "var(--primary)"),
+        title: esc(step.title), detail: `Step ${index + 1} of ${steps.length}`,
+        end: icon("chevron"), onTap: () => grammarStepScreen(plan, index),
+      }));
+    });
+    nodes.push(list);
+  } else {
+    nodes.push(el("div", "card muted", "The guided steps are unavailable. You can open the lesson reference or take the test."));
+  }
+  const actions = el("div", "row grammar-step-actions");
+  actions.append(button("Lesson reference", "soft", () => grammarReferenceScreen(entry, topic)));
+  if (next >= 0) actions.append(button("Final test", "soft", () => grammarFinalScreen(plan)));
+  nodes.push(actions);
+  show(nodes, [button("Back", "back", grammarBackTo || grammarScreen),
+    next < 0 ? button("Final test", "primary grow", () => grammarFinalScreen(plan))
+      : button(next === 0 ? "Start lesson" : "Continue lesson", "primary grow", () => grammarStepScreen(plan, next))]);
+}
+
+function grammarStepsDone(entry) {
+  return prefs.grammarSteps?.[stateKey(state)]?.[entry.id] || [];
+}
+function grammarStepScreen(plan, index) {
+  grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
+  const step = plan.steps[index];
+  const explanation = el("div", "card grammar-step-copy", esc(step.explanation));
+  const examples = el("div", "list");
+  for (const example of step.examples) {
+    const row = el("div", "item grammar-example");
+    const body = el("div", "body");
+    body.append(el("div", "target", esc(example.target)),
+      el("div", "muted", esc(example.translation_en)));
+    row.appendChild(body);
+    const audio = sayButton(example.target);
+    if (audio) row.appendChild(audio);
+    examples.appendChild(row);
+  }
+  show([pageHead(step.title, `Step ${index + 1} of ${plan.steps.length}`), explanation, examples],
+    [button("Lesson", "back", () => grammarTopicScreen(plan.entry, plan.topic)),
+      button("Practise this step", "primary grow", () => grammarStart(plan, index))]);
+}
+function grammarFinalScreen(plan) {
+  grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
+  const count = plan.test.filter(exercise => exercise.scored).length;
+  const writing = plan.test.length - count;
+  const needed = Math.round(100 * (plan.topic.mastery.required_score || .8));
+  const productionNeeded = plan.topic.mastery.minimum_unaided_production_items || 0;
+  const writingGoal = productionNeeded
+    ? ` and ${productionNeeded} matching writing self-check${productionNeeded === 1 ? "" : "s"}` : "";
+  show([pageHead("Final test", plan.topic.topic.title_en),
+    el("div", "card grammar-step-copy",
+      `${count} scored questions${writing ? ` and ${writing} writing self-check${writing === 1 ? "" : "s"}` : ""}. ` +
+      `You have one attempt per question. Aim for ${needed}%${writingGoal} to mark the lesson learned.`)],
+    [button("Lesson", "back", () => grammarTopicScreen(plan.entry, plan.topic)),
+      button("Start test", "primary grow", () => grammarStart(plan))]);
+}
+
+async function grammarReferenceScreen(entry, topic) {
   const progress = grammarProgressOf(entry.id);
   const hero = el("div", "grammar-hero");
   hero.innerHTML = `<span class="badge">${esc(topic.topic.cefr)} · Topic ${topic.topic.sequence}</span>` +
@@ -4634,17 +4731,6 @@ async function grammarTopicScreen(entry, suppliedTopic) {
     grid.appendChild(body); wrap.appendChild(grid); card.appendChild(wrap); nodes.push(card);
   }
 
-  nodes.push(sectionHead("Practice"));
-  const cta = el("div", "card grammar-cta");
-  cta.append(el("h2", "", progress?.completed_at ? "Review this lesson" : "Check what you learned"),
-    el("div", "muted", `${topic.exercises.filter(exercise => exercise.scored).length} automatically scored questions and ` +
-      `${topic.exercises.filter(exercise => !exercise.scored).length} short self-checks. ` +
-      "Wrong answers get another try and progressive hints."));
-  const ctaRow = el("div", "row");
-  ctaRow.appendChild(button(icon("play") + (progress ? "Practise again" : "Start practice"),
-    "primary grow", () => grammarStart(entry, topic)));
-  cta.appendChild(ctaRow); nodes.push(cta);
-
   nodes.push(sectionHead("In context"));
   for (const context of topic.contexts || []) {
     const card = el("div", "card grammar-context");
@@ -4683,25 +4769,27 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   }
   nodes.push(examples);
   // the topic in the reading texts, when this language's texts are here
+  const back = button("Back to lesson", "back", () => grammarTopicScreen(entry, topic));
+  show(nodes, [back]);
   const view = screenVersion;
   const book = await loadBook();
   if (view !== screenVersion) return;
   if (book && book.lang === entry.language) {
     try {
       grammarLinks(book, await loadGrammarIndex());
-      nodes.push(...grammarReadingNodes(book, entry));
+      if (view === screenVersion) main.append(...grammarReadingNodes(book, entry));
     } catch { /* the lesson works without its links */ }
-    if (view !== screenVersion) return;
   }
-  show(nodes, [button("Back", "back", grammarBackTo || grammarScreen),
-    button(icon("play") + (progress ? "Practise again" : "Start practice"), "primary grow",
-      () => grammarStart(entry, topic))]);
 }
 
-function grammarStart(entry, topic) {
+function grammarStart(plan, stepIndex = null) {
   play = null; filter = null;
-  grammarRun = { entry, topic, items: topic.exercises.slice(), index: 0, results: [] };
-  quitTo = () => grammarTopicScreen(entry, topic);
+  const isTest = stepIndex === null;
+  const items = isTest
+    ? [...plan.test.filter(exercise => exercise.scored), ...plan.test.filter(exercise => !exercise.scored)]
+    : plan.steps[stepIndex].exercises;
+  grammarRun = { plan, entry: plan.entry, topic: plan.topic, stepIndex, isTest, items, index: 0, results: [] };
+  quitTo = isTest ? () => grammarFinalScreen(plan) : () => grammarStepScreen(plan, stepIndex);
   chrome(true);
   grammarNext();
 }
@@ -4713,7 +4801,6 @@ function grammarFooter(buttons) {
 }
 function grammarQuestionCard(exercise) {
   const card = el("div", "card grammar-question");
-  card.appendChild(el("div", "grammar-stage", esc(exercise.stage)));
   if (exercise.instruction_target)
     card.appendChild(grammarAudioRow(exercise.instruction_target, "instruction"));
   else if (exercise.instruction_en)
@@ -4724,7 +4811,11 @@ function grammarQuestionCard(exercise) {
     card.appendChild(grammarAudioRow(exercise.prompt_target, "prompt"));
   const english = [];
   if (exercise.instruction_target && exercise.instruction_en) english.push(exercise.instruction_en);
-  if (exercise.prompt_en) english.push(exercise.prompt_en);
+  if (exercise.prompt_en) {
+    if (!exercise.prompt_target && !exercise.context_target && !exercise.instruction_target)
+      card.appendChild(el("div", "prompt", esc(exercise.prompt_en)));
+    else english.push(exercise.prompt_en);
+  }
   if (english.length) card.appendChild(grammarTranslationPanel(english, "Show English"));
   return card;
 }
@@ -4743,7 +4834,9 @@ function grammarAdvance(result) {
   grammarNext();
 }
 function grammarNext() {
-  if (!grammarRun || grammarRun.index >= grammarRun.items.length) return grammarSummary();
+  if (!grammarRun) return;
+  if (grammarRun.index >= grammarRun.items.length)
+    return grammarRun.isTest ? grammarSummary() : grammarStepSummary();
   const exercise = grammarRun.items[grammarRun.index];
   setProgress(`${grammarRun.index + 1} of ${grammarRun.items.length}`,
     grammarRun.index / grammarRun.items.length);
@@ -4752,8 +4845,35 @@ function grammarNext() {
     return grammarProductionQuestion(exercise);
   return grammarTypedQuestion(exercise);
 }
+function grammarQuestionHead() {
+  const { topic, plan, isTest, stepIndex } = grammarRun;
+  return isTest ? pageHead("Final test", topic.topic.title_en)
+    : pageHead(plan.steps[stepIndex].title, `Step ${stepIndex + 1} practice`);
+}
+function grammarTestChoice(exercise, card) {
+  const options = el("div", "grammar-options");
+  let selected;
+  const submit = button("Submit answer", "primary grow", () => {
+    if (selected) grammarAdvance({ scored: true, correct: selected.correct, answer: selected.text });
+  });
+  submit.disabled = true;
+  for (const option of shuffle(exercise.options)) {
+    const choice = button(esc(option.text), "", () => {
+      selected = option;
+      for (const control of options.children) {
+        control.setAttribute("aria-pressed", String(control === choice));
+      }
+      submit.disabled = false;
+    });
+    choice.setAttribute("aria-pressed", "false");
+    options.appendChild(choice);
+  }
+  card.appendChild(options);
+  show([grammarQuestionHead(), card], [submit]);
+}
 function grammarChoiceQuestion(exercise) {
   const card = grammarQuestionCard(exercise);
+  if (grammarRun.isTest) return grammarTestChoice(exercise, card);
   const options = el("div", "grammar-options");
   const feedback = el("div", "grammar-feedback hidden");
   let attempts = 0, hintAt = 0, aided = false, answered = false;
@@ -4782,7 +4902,8 @@ function grammarChoiceQuestion(exercise) {
     options.appendChild(choice);
   }
   card.append(options, feedback);
-  show([pageHead(grammarRun.topic.topic.title_target, "Practice"), card], [hintButton]);
+  feedback.setAttribute("aria-live", "polite");
+  show([grammarQuestionHead(), card], [hintButton]);
 }
 function grammarNormalize(value, rules) {
   rules = rules || grammarRun?.topic?.answer_normalization || null;
@@ -4817,17 +4938,23 @@ function grammarTypedQuestion(exercise) {
   input.autocapitalize = "none"; input.spellcheck = false;
   answer.appendChild(input); card.appendChild(answer);
   const feedback = el("div", "grammar-feedback hidden"); card.appendChild(feedback);
+  feedback.setAttribute("aria-live", "polite");
   let attempts = 0, hintAt = 0, aided = false, answered = false;
   const accepted = (exercise.accepted_answers || []).map(value => grammarNormalize(value, exercise.normalization));
   const hintButton = button("Hint", "ghost", () => {
     if (answered) return; aided = true; hintAt = grammarHint(exercise, feedback, hintAt);
   });
-  const check = button("Check", "primary grow", () => {
+  const isTest = grammarRun.isTest;
+  const check = button(isTest ? "Submit answer" : "Check", "primary grow", () => {
     if (answered) return;
     const typed = grammarNormalize(input.value, exercise.normalization);
     if (!typed) {
       feedback.className = "grammar-feedback hint";
       feedback.textContent = "Write an answer first."; feedback.classList.remove("hidden"); return;
+    }
+    if (isTest) {
+      answered = true;
+      return grammarAdvance({ scored: true, correct: accepted.includes(typed), answer: input.value.trim() });
     }
     if (accepted.includes(typed)) {
       answered = true; input.disabled = true;
@@ -4859,10 +4986,10 @@ function grammarTypedQuestion(exercise) {
     input.focus({ preventScroll:true });
   });
   input.addEventListener("keydown", event => {
-    if (event.key === "Enter") { event.preventDefault(); check.click(); }
+    if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); check.click(); }
   });
-  show([pageHead(grammarRun.topic.topic.title_target, "Practice"), card], [hintButton, check]);
-  setTimeout(() => input.focus(), 60);
+  show([grammarQuestionHead(), card], [isTest ? null : hintButton, check]);
+  if (!touchScreen) input.focus({ preventScroll: true });
 }
 function grammarProductionQuestion(exercise) {
   const card = grammarQuestionCard(exercise);
@@ -4885,7 +5012,7 @@ function grammarProductionQuestion(exercise) {
     revealed = true; input.disabled = true;
     const rubric = el("div", "grammar-rubric");
     rubric.append(el("b", "", "Model and checklist"),
-      el("div", "muted", esc(exercise.explanation_en || "Compare both noun labels.")));
+      el("div", "muted", esc(exercise.explanation_en || "Compare your answer with the model.")));
     const model = exercise.model_answer_target || exercise.rubric?.example_response || exercise.rubric?.model_answer;
     if (model) rubric.appendChild(grammarAudioRow(model, "target"));
     const list = el("ul", "grammar-notes");
@@ -4899,8 +5026,27 @@ function grammarProductionQuestion(exercise) {
         grammarAdvance({ scored: false, self_correct: true, unaided: !aided }))
     ]);
   });
-  show([pageHead(grammarRun.topic.topic.title_target, "Write and check"), card], [hintButton, reveal]);
-  setTimeout(() => input.focus(), 60);
+  show([grammarQuestionHead(), card], [grammarRun.isTest ? null : hintButton, reveal]);
+  if (!touchScreen) input.focus({ preventScroll: true });
+}
+function grammarStepSummary() {
+  const { plan, stepIndex, results } = grammarRun;
+  const step = plan.steps[stepIndex];
+  const collection = stateKey(state);
+  const bookmarks = prefs.grammarSteps ||= {};
+  const topics = bookmarks[collection] ||= {};
+  topics[plan.entry.id] = [...new Set([...grammarStepsDone(plan.entry), step.exercises[0].id])];
+  savePrefs();
+  grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
+  const firstTry = results.filter(result => result.correct).length;
+  const nextStep = stepIndex + 1;
+  const hasNext = nextStep < plan.steps.length;
+  show([pageHead("Step complete", step.title),
+    el("div", "card grammar-step-copy", `${firstTry} of ${results.length} correct on the first try.`),
+    button("Review this step", "soft", () => grammarStepScreen(plan, stepIndex))],
+    [button("Lesson", "back", () => grammarTopicScreen(plan.entry, plan.topic)),
+      hasNext ? button("Next step", "primary grow", () => grammarStepScreen(plan, nextStep))
+        : button("Final test", "primary grow", () => grammarFinalScreen(plan))]);
 }
 function grammarSummary() {
   const run = grammarRun;
@@ -4942,20 +5088,37 @@ function grammarSummary() {
   head.appendChild(el("div", "done-mark", icon(mastered ? "check" : "grammar")));
   head.appendChild(el("h1", "", mastered ? "Lesson learned" : "One more round will help"));
   head.appendChild(el("div", "grammar-result-score", `${score}%`));
+  const writingGoal = productionNeeded ? ` and ${productionNeeded} matching writing self-check${productionNeeded === 1 ? "" : "s"}` : "";
   head.appendChild(el("div", "muted", mastered
     ? `Next review ${dueText(progress.next_due)}.`
-    : `Aim for ${needed}% and ${productionNeeded} unaided writing self-checks.`));
+    : `Aim for ${needed}%${writingGoal}.`));
   const stats = el("div", "stats"); stats.style.marginTop = "20px";
   for (const [name, value, label, colour] of [
     ["check", `${correct}/${scored.length}`, "right first try", "var(--s4)"],
-    ["write", `${production}/${productionNeeded}`, "writing checks", "var(--s3)"],
+    ...(productionNeeded ? [["write", `${production}/${productionNeeded}`, "writing checks", "var(--s3)"]] : []),
     ["star", `${progress.best_score}%`, "best score", "var(--primary)"],
     ["turn", progress.attempts, progress.attempts === 1 ? "attempt" : "attempts", "var(--s1)"]
   ]) stats.appendChild(el("div", "stat", `${icobox(name, colour)}<b>${value}</b><span>${label}</span>`));
-  show([head, stats], [
+  const missed = scored.filter(result => !result.correct);
+  let review;
+  if (missed.length) {
+    const exercises = new Map(run.items.map(exercise => [exercise.id, exercise]));
+    review = el("details", "card grammar-test-review");
+    review.appendChild(el("summary", "", `Review ${missed.length} missed answer${missed.length === 1 ? "" : "s"}`));
+    for (const result of missed) {
+      const exercise = exercises.get(result.id);
+      review.append(el("h3", "prompt", esc([exercise.prompt_target, exercise.prompt_en].filter(Boolean).join(" · ")
+        || exercise.instruction_en || exercise.instruction_target)),
+        el("div", "muted", `Your answer: ${esc(result.answer)}`));
+      const solution = (exercise.accepted_answers || []).join(" / ");
+      review.append(grammarAudioRow(solution, "target"));
+      if (exercise.explanation_en) review.append(el("div", "muted", esc(exercise.explanation_en)));
+    }
+  }
+  show([head, stats, review], [
     button("Grammar", "back", grammarScreen),
     button("Review lesson", "", () => grammarTopicScreen(run.entry, run.topic)),
-    button("Practise again", "primary grow", () => grammarStart(run.entry, run.topic))
+    button("Retake test", "primary grow", () => grammarFinalScreen(run.plan))
   ]);
 }
 
@@ -5090,7 +5253,7 @@ const SENTENCE_ROUND_SIZE = 10;
 async function loadSentencePracticeData() {
   // Bypass a stale HTTP copy after reviewed exercises are republished. The
   // service worker still supplies the versioned request when the app is offline.
-  const response = await fetch("grammar/sentence-practice.json?v=2", { cache: "no-store" });
+  const response = await fetch(grammarAsset("sentence-practice.json"), { cache: "no-store" });
   if (!response.ok) throw new Error("Sentence practice could not be loaded.");
   const data = await response.json();
   if (data.schema_version !== "lessico-sentence-practice-v1" || !Array.isArray(data.items))
@@ -5102,6 +5265,22 @@ function sentenceFormKey(value, language) {
   const locale = language === "tr" ? "tr-TR" : "it-IT";
   return String(value || "").normalize("NFC").replace(/[’‘ʼ]/gu, "'")
     .toLocaleLowerCase(locale).replace(/[.!?…]+$/u, "").trim().replace(/\s+/gu, " ");
+}
+
+function turkishProgressiveHint(task, answer) {
+  const match = /^indicative\.present_progressive\.(\d(?:sg|pl))\.(affirmative|negative)$/u
+    .exec(task.form?.form_key || "");
+  if (task.language !== "tr" || !match) return "";
+  const typed = sentenceFormKey(answer, "tr");
+  if (!typed.includes("yor")) return "Use the -yor form for this prompt.";
+  const [subject, ending] = {
+    "1sg": ["ben (I)", "um"], "2sg": ["sen (you)", "sun"], "3sg": ["o (he, she, it)", ""],
+    "1pl": ["biz (we)", "uz"], "2pl": ["siz (you)", "sunuz"], "3pl": ["onlar (they)", "lar"],
+  }[match[1]] || [];
+  if (subject && !typed.endsWith("yor" + ending))
+    return ending ? `For ${subject}, add -${ending} after -yor.` : `For ${subject}, end the form at -yor.`;
+  if (match[2] === "negative") return "Check the negative suffix before -yor and its vowel.";
+  return "Check the verb stem and the vowel before -yor.";
 }
 
 async function sentencePracticeScreen() {
@@ -5234,8 +5413,11 @@ function sentenceQuestion(task) {
   const prompt = el("div", "prompt", esc(task.meaning_en));
   const sub = el("div", "sub", esc(`${task.cefr} · ${task.topic_title_en || "Grammar example"}`));
   const face = faceCard([prompt, sub], "text compact");
+  const explicitPlural = formMode && task.language === "tr" &&
+    task.form.form_key.startsWith("indicative.present_progressive.3pl.");
   const instruction = el("div", "instruction", formMode
-    ? `Type the correct form of <b>${esc(task.form.lemma)}</b>, then use every piece.`
+    ? `Type the correct form of <b>${esc(task.form.lemma)}</b>, then use every piece.` +
+      (explicitPlural ? " Include the plural ending -lar." : "")
     : "Tap every piece to build the target-language sentence.");
   const formCue = formMode ? el("div", "sentence-form-cue",
     `Correct form of <b>${esc(task.form.lemma)}</b>`) : null;
@@ -5325,15 +5507,19 @@ function sentenceQuestion(task) {
     return !formInput || accepted.some(answer =>
       sentenceFormKey(formInput.value, task.language) === sentenceFormKey(answer, task.language));
   }
+  function firstPieceHint() {
+    return canonical[0].form ? "The verb goes first." : `It starts with “${canonical[0].text}”.`;
+  }
   function showHint() {
     if (done) return;
     aided = true;
     if (formInput && !formCorrect()) {
       const chars = Array.from(task.form.surface);
-      feedback.textContent = `The form starts with “${chars[0]}” and has ${chars.length} ` +
+      const cue = turkishProgressiveHint(task, formInput.value);
+      feedback.textContent = (cue ? cue + " " : "") + `The form starts with “${chars[0]}” and has ${chars.length} ` +
         `${chars.length === 1 ? "character" : "characters"}.`;
     } else {
-      feedback.textContent = `The sentence starts with “${canonical[0].text}”.`;
+      feedback.textContent = firstPieceHint();
     }
   }
   function checkAnswer() {
@@ -5350,7 +5536,11 @@ function sentenceQuestion(task) {
     else
       feedback.textContent = `Not quite. Check ${formInput ? "the verb form and " : ""}the word order. ` +
         `${left} ${left === 1 ? "try" : "tries"} left.`;
-    if (attempts === 2) feedback.textContent += ` It starts with “${canonical[0].text}”.`;
+    if (!goodForm) {
+      const cue = turkishProgressiveHint(task, formInput.value);
+      if (cue) feedback.textContent += " " + cue;
+    }
+    if (attempts === 2 && !goodOrder) feedback.textContent += " " + firstPieceHint();
   }
   function settle(right) {
     done = true;

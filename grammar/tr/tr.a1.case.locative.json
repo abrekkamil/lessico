@@ -1,0 +1,2093 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.1.0",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "topic": {
+    "id": "tr.a1.case.locative",
+    "cefr": "A1",
+    "sequence": 14,
+    "module_id": "tr.a1.case",
+    "title_target": "Bulunma Hâli: -de/-da/-te/-ta",
+    "title_en": "Locative case",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "tr.a1.harmony.major",
+      "tr.a1.nominal.affirmative"
+    ],
+    "learning_objectives": [
+      "Understand and use locative case."
+    ],
+    "scope_included": [
+      "express location with -de, -da, -te or -ta in short nominal-predicate location statements"
+    ],
+    "scope_excluded": [
+      "discourse de, var/yok patterns and the ablative"
+    ],
+    "new_terms": [],
+    "reading_links": [
+      {
+        "title": "Türk Dil Kurumu: Bulunma Durumu Eki -da/-de/-ta/-te",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/bulunma-durumu-eki-da-de-ta-tenin-yazilisi/"
+      },
+      {
+        "title": "Türk Dil Kurumu: Ünsüz Uyumu",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/unsuz-uyumu/"
+      },
+      {
+        "title": "Türk Dil Kurumu: Kesme İşareti",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/noktalama-isaretleri-aciklamalar/"
+      },
+      {
+        "title": "Karadeniz Technical University: Turkish grammar course material",
+        "url": "https://ktu.edu.tr/turkdili/guzdonemidersicerikleri"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "tr.a1.case.locative.recognise",
+      "description_en": "Recognise a short location statement with the locative case.",
+      "capability": "recognition",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.locative.harmony",
+      "description_en": "Choose -da/-ta after a back vowel and -de/-te after a front vowel.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.locative.consonant",
+      "description_en": "Choose -ta/-te rather than -da/-de after a voiceless final consonant.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.locative.attached",
+      "description_en": "Write the locative suffix attached to a common noun, with an apostrophe after a proper place name.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.locative.context",
+      "description_en": "Interpret and complete short location statements in everyday contexts.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.locative.produce",
+      "description_en": "Produce short affirmative nominal location statements with accurate locative endings.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "To say where a person or thing is, attach a locative ending directly to a noun. The last vowel selects a or e: back vowels a, ı, o, u take a; front vowels e, i, ö, ü take e. After a voiceless final consonant (ç, f, h, k, p, s, ş, t), use t instead of d. Thus: okulda, evde, parkta, markette. After a proper place name, separate the case suffix with an apostrophe: Ankara'da. Here we use these forms in short affirmative location statements.",
+    "rule_blocks": [
+      {
+        "id": "tr.a1.case.locative.rule.01",
+        "heading_en": "Location with a suffix",
+        "explanation_en": "The locative ending means “in”, “at” or “on”, depending on the noun and context. It attaches to the location noun; no separate Turkish preposition is needed.",
+        "pattern": "location noun + -DA → evde, okulda, masada",
+        "usage_notes_en": [
+          "Put the location expression after the person or object in a short nominal sentence.",
+          "After the last back vowel choose a; after the last front vowel choose e."
+        ],
+        "common_errors_en": [
+          "Writing ev de for “at home” separates a suffix that must be attached.",
+          "Writing masade uses the front-vowel form even though masa ends in back vowel a."
+        ],
+        "example_ids": [
+          "tr.a1.case.locative.example.01",
+          "tr.a1.case.locative.example.02",
+          "tr.a1.case.locative.example.03",
+          "tr.a1.case.locative.example.04"
+        ]
+      },
+      {
+        "id": "tr.a1.case.locative.rule.02",
+        "heading_en": "Choose d or t",
+        "explanation_en": "The final consonant also matters. After a voiceless consonant (ç, f, h, k, p, s, ş, t), the suffix starts with t; otherwise it starts with d. Combine this with vowel harmony to get all four surface endings.",
+        "pattern": "-da: okulda | -de: evde | -ta: parkta | -te: markette",
+        "usage_notes_en": [
+          "Final k in park gives parkta, not parkda.",
+          "Final f in sınıf gives sınıfta.",
+          "Final t in market gives markette."
+        ],
+        "common_errors_en": [
+          "Parkda is wrong: k is voiceless, so choose t.",
+          "Markette is correct, but marketde is wrong: final t requires t."
+        ],
+        "example_ids": [
+          "tr.a1.case.locative.example.05",
+          "tr.a1.case.locative.example.06",
+          "tr.a1.case.locative.example.07",
+          "tr.a1.case.locative.example.08"
+        ]
+      },
+      {
+        "id": "tr.a1.case.locative.rule.03",
+        "heading_en": "Place names and apostrophes",
+        "explanation_en": "With proper place names, use the same vowel and consonant rules but separate the locative case ending with an apostrophe. Ordinary nouns do not use that apostrophe.",
+        "pattern": "Ankara + -DA → Ankara'da | İzmir + -DA → İzmir'de | okul + -DA → okulda",
+        "usage_notes_en": [
+          "Write Ankara'da, not Ankarada, in the locative case.",
+          "Write İzmir'de, with the correct dotted capital İ and apostrophe."
+        ],
+        "common_errors_en": [
+          "Ankarada omits the apostrophe required after the proper name.",
+          "İzmir'da has the wrong vowel; use İzmir'de."
+        ],
+        "example_ids": [
+          "tr.a1.case.locative.example.09",
+          "tr.a1.case.locative.example.10"
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a1.case.locative.table.endings",
+        "title_en": "Four locative endings",
+        "columns": [
+          "Ending",
+          "Last vowel",
+          "Final consonant",
+          "Examples"
+        ],
+        "rows": [
+          [
+            "-da",
+            "Back (a, ı, o, u)",
+            "Vowel or non-voiceless consonant",
+            "okulda, masada"
+          ],
+          [
+            "-de",
+            "Front (e, i, ö, ü)",
+            "Vowel or non-voiceless consonant",
+            "evde, bahçede"
+          ],
+          [
+            "-ta",
+            "Back (a, ı, o, u)",
+            "Voiceless consonant",
+            "parkta, sınıfta"
+          ],
+          [
+            "-te",
+            "Front (e, i, ö, ü)",
+            "Voiceless consonant",
+            "markette, otobüste"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "tr.a1.case.locative.table.apostrophes",
+        "title_en": "Common nouns versus place names",
+        "columns": [
+          "Base word",
+          "Correct locative",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "okul",
+            "okulda",
+            "at school"
+          ],
+          [
+            "şehir",
+            "şehirde",
+            "in the city"
+          ],
+          [
+            "Ankara",
+            "Ankara'da",
+            "in Ankara"
+          ],
+          [
+            "İzmir",
+            "İzmir'de",
+            "in İzmir"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a1.case.locative.context.01",
+      "type": "dialogue",
+      "setting_en": "At school, two classmates check where a person and a book are.",
+      "lines": [
+        {
+          "speaker": "Ayşe",
+          "target": "Mehmet okulda.",
+          "translation_en": "Mehmet is at school."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Evet, Mehmet sınıfta.",
+          "translation_en": "Yes, Mehmet is in the classroom."
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Kitap masada.",
+          "translation_en": "The book is on the table."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Hayır, kitap çantada.",
+          "translation_en": "No, the book is in the bag."
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Tamam.",
+          "translation_en": "All right."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "evet",
+          "hayır",
+          "kitap",
+          "masa",
+          "okul",
+          "sınıf",
+          "tamam",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.context.02",
+      "type": "note",
+      "setting_en": "A traveller writes a short location update about a hotel stay.",
+      "lines": [
+        {
+          "speaker": "Can",
+          "target": "Mehmet Ankara'da.",
+          "translation_en": "Mehmet is in Ankara."
+        },
+        {
+          "speaker": "Can",
+          "target": "Otel şehirde.",
+          "translation_en": "The hotel is in the city."
+        },
+        {
+          "speaker": "Can",
+          "target": "Çanta odada.",
+          "translation_en": "The bag is in the room."
+        },
+        {
+          "speaker": "Can",
+          "target": "Telefon masada.",
+          "translation_en": "The phone is on the table."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "Ankara",
+          "masa",
+          "oda",
+          "otel",
+          "telefon",
+          "çanta",
+          "şehir"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a1.case.locative.example.01",
+      "target": "Mehmet evde.",
+      "translation_en": "Mehmet is at home.",
+      "note_en": "After front vowel e and the consonant v, use -de.",
+      "skill_ids": [
+        "tr.a1.case.locative.recognise",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.example.02",
+      "target": "Ayşe okulda.",
+      "translation_en": "Ayşe is at school.",
+      "note_en": "The last vowel u is back; l is voiced, so use -da.",
+      "skill_ids": [
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "okul"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.example.03",
+      "target": "Kitap masada.",
+      "translation_en": "The book is on the table.",
+      "note_en": "After a final vowel a, the ending is -da.",
+      "skill_ids": [
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kitap",
+          "masa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.example.04",
+      "target": "Çanta odada.",
+      "translation_en": "The bag is in the room.",
+      "note_en": "After the final vowel a of oda, use -da.",
+      "skill_ids": [
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "oda",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.example.05",
+      "target": "Zeynep parkta.",
+      "translation_en": "Zeynep is in the park.",
+      "note_en": "Final k is voiceless; the last vowel a is back, so use -ta.",
+      "skill_ids": [
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "park"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.example.06",
+      "target": "Öğretmen sınıfta.",
+      "translation_en": "The teacher is in the classroom.",
+      "note_en": "Final f is voiceless; the last vowel ı is back, so use -ta.",
+      "skill_ids": [
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sınıf",
+          "öğretmen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.example.07",
+      "target": "Can markette.",
+      "translation_en": "Can is at the market.",
+      "note_en": "Final t is voiceless; the last vowel e is front, so use -te.",
+      "skill_ids": [
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "market"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.example.08",
+      "target": "Öğrenci otobüste.",
+      "translation_en": "The student is on the bus.",
+      "note_en": "Final s is voiceless; the last vowel ü is front, so use -te.",
+      "skill_ids": [
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "otobüs",
+          "öğrenci"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.example.09",
+      "target": "Mehmet Ankara'da.",
+      "translation_en": "Mehmet is in Ankara.",
+      "note_en": "Proper place names use an apostrophe before the case suffix.",
+      "skill_ids": [
+        "tr.a1.case.locative.attached",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "Ankara"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.example.10",
+      "target": "Ayşe İzmir'de.",
+      "translation_en": "Ayşe is in İzmir.",
+      "note_en": "İzmir has a front vowel and a voiced final consonant; write İzmir'de.",
+      "skill_ids": [
+        "tr.a1.case.locative.attached",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "İzmir"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.example.11",
+      "target": "Can Eskişehir'de.",
+      "translation_en": "Can is in Eskişehir.",
+      "note_en": "The last vowel of Eskişehir is i. Use -de and an apostrophe.",
+      "skill_ids": [
+        "tr.a1.case.locative.attached",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "Eskişehir"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a1.case.locative.exercise.01",
+      "type": "multiple_choice",
+      "stage": "notice",
+      "difficulty": 1,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the correct written location form.",
+      "context_target": "Kitap masada.",
+      "prompt_target": "masa",
+      "prompt_en": "Which form means “on the table”?",
+      "options": [
+        {
+          "id": "tr.a1.case.locative.exercise.01.option.01",
+          "text": "masada",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct form for this location."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.01.option.02",
+          "text": "masade",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Masa has back vowel a, so use -da."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.01.option.03",
+          "text": "masata",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Masa ends in a vowel, so choose d, not t."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.01.option.04",
+          "text": "masa",
+          "correct": false,
+          "error_type": "missing_locative",
+          "explanation_en": "Masa alone does not express “on the table”."
+        }
+      ],
+      "accepted_answers": [
+        "masada"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The location is a surface, not just an object.",
+        "The final vowel is a, so the ending includes a."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Attach -da to masa: masada.",
+      "explanation_en": "Masa ends in a vowel and takes -da: masada.",
+      "skill_ids": [
+        "tr.a1.case.locative.recognise",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "kitap",
+          "masa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.02",
+      "type": "multiple_choice",
+      "stage": "notice",
+      "difficulty": 1,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the correct written location form.",
+      "context_target": "Can parkta.",
+      "prompt_target": "park",
+      "prompt_en": "Which form correctly means “in the park”?",
+      "options": [
+        {
+          "id": "tr.a1.case.locative.exercise.02.option.01",
+          "text": "parkda",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "After k, use t, not d."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.02.option.02",
+          "text": "parkta",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct form for this location."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.02.option.03",
+          "text": "parkte",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Park has back vowel a; use a, not e."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.02.option.04",
+          "text": "parkde",
+          "correct": false,
+          "error_type": "wrong_consonant_and_harmony",
+          "explanation_en": "Both t and a are needed after park."
+        }
+      ],
+      "accepted_answers": [
+        "parkta"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think about the last consonant of park.",
+        "The word ends in voiceless k and has back vowel a."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "After k use t, and after a use a: parkta.",
+      "explanation_en": "Park + locative is parkta.",
+      "skill_ids": [
+        "tr.a1.case.locative.recognise",
+        "tr.a1.case.locative.consonant"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "park"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.03",
+      "type": "multiple_choice",
+      "stage": "notice",
+      "difficulty": 1,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the correct written location form.",
+      "context_target": "Öğretmen sınıfta.",
+      "prompt_target": "sınıf",
+      "prompt_en": "Which form means “in the classroom”?",
+      "options": [
+        {
+          "id": "tr.a1.case.locative.exercise.03.option.01",
+          "text": "sınıfda",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "The final f is voiceless; choose t."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.03.option.02",
+          "text": "sınıfte",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The last vowel ı is back, not front."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.03.option.03",
+          "text": "sınıfta",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct form for this location."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.03.option.04",
+          "text": "sınıf",
+          "correct": false,
+          "error_type": "missing_locative",
+          "explanation_en": "Sınıf alone means “classroom”, not “in the classroom”."
+        }
+      ],
+      "accepted_answers": [
+        "sınıfta"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel and consonant of sınıf.",
+        "Dotless ı is a back vowel and f is voiceless."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "The correct form is sınıfta, not sınıfda or sınıfte.",
+      "explanation_en": "Sınıf + -ta = sınıfta.",
+      "skill_ids": [
+        "tr.a1.case.locative.recognise",
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "sınıf",
+          "öğretmen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.04",
+      "type": "multiple_choice",
+      "stage": "notice",
+      "difficulty": 1,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the correct written location form.",
+      "context_target": "Otel şehirde.",
+      "prompt_target": "şehir",
+      "prompt_en": "Which form means “in the city”?",
+      "options": [
+        {
+          "id": "tr.a1.case.locative.exercise.04.option.01",
+          "text": "şehirda",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Şehir ends with front vowel i; use e."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.04.option.02",
+          "text": "şehirte",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Final r takes d, not t."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.04.option.03",
+          "text": "şehir",
+          "correct": false,
+          "error_type": "missing_locative",
+          "explanation_en": "Şehir alone means “city” without a location ending."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.04.option.04",
+          "text": "şehirde",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct form for this location."
+        }
+      ],
+      "accepted_answers": [
+        "şehirde"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The last vowel of şehir is i.",
+        "Front vowel i takes e, and final r takes d."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Write şehirde: -de after the last front vowel i and final r.",
+      "explanation_en": "Şehir + -de = şehirde.",
+      "skill_ids": [
+        "tr.a1.case.locative.recognise",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "otel",
+          "şehir"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "ev",
+      "prompt_target": "Ev: ___",
+      "prompt_en": "Write “at home” using ev. Type the whole locative word.",
+      "options": [],
+      "accepted_answers": [
+        "evde"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel in ev.",
+        "e is a front vowel; choose -de."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "The word ends in v and contains front vowel e: evde.",
+      "explanation_en": "ev + -de → evde.",
+      "skill_ids": [
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.06",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "okul",
+      "prompt_target": "Okul: ___",
+      "prompt_en": "Write “at school” using okul. Type the whole locative word.",
+      "options": [],
+      "accepted_answers": [
+        "okulda"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The last vowel of okul is u.",
+        "u is back and l takes d; use -da."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Use okulda, not okulde.",
+      "explanation_en": "okul + -da → okulda.",
+      "skill_ids": [
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "okul"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "park",
+      "prompt_target": "Park: ___",
+      "prompt_en": "Write “in the park” using park. Type the whole locative word.",
+      "options": [],
+      "accepted_answers": [
+        "parkta"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check the last consonant of park.",
+        "k is voiceless; a is back, so use -ta."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "The correct form is parkta, not parkda.",
+      "explanation_en": "park + -ta → parkta.",
+      "skill_ids": [
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "park"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.08",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "market",
+      "prompt_target": "Market: ___",
+      "prompt_en": "Write “at the market” using market. Type the whole locative word.",
+      "options": [],
+      "accepted_answers": [
+        "markette"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check the final consonant and last vowel.",
+        "Final t needs t; last vowel e needs e."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Use markette with double written t: the stem ends in t and the suffix starts with t.",
+      "explanation_en": "market + -te → markette.",
+      "skill_ids": [
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "market"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.09",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "bahçe",
+      "prompt_target": "Bahçe: ___",
+      "prompt_en": "Write “in the garden” using bahçe. Type the whole locative word.",
+      "options": [],
+      "accepted_answers": [
+        "bahçede"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Bahçe ends in a vowel.",
+        "The last vowel e is front, so use -de."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Write bahçede, with d after the final vowel e.",
+      "explanation_en": "bahçe + -de → bahçede.",
+      "skill_ids": [
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bahçe",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.10",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "kapı",
+      "prompt_target": "Kapı: ___",
+      "prompt_en": "Write “at the door” using kapı. Type the whole locative word.",
+      "options": [],
+      "accepted_answers": [
+        "kapıda"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The final vowel has no dot.",
+        "Dotless ı is back, so use -da."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Write kapıda, not kapıde.",
+      "explanation_en": "kapı + -da → kapıda.",
+      "skill_ids": [
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kapı",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.11",
+      "type": "fill_gap",
+      "stage": "contextual",
+      "difficulty": 1,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "Kitap, çanta",
+      "prompt_target": "Kitap ____.",
+      "prompt_en": "Complete “The book is in the bag.” Use the locative form of çanta.",
+      "options": [],
+      "accepted_answers": [
+        "çantada"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The location is a bag.",
+        "Çanta ends in a, and the suffix attaches directly."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Çanta ends in a vowel with back vowel a: çantada.",
+      "explanation_en": "Kitap çantada. means “The book is in the bag.”",
+      "skill_ids": [
+        "tr.a1.case.locative.context",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "kitap",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.12",
+      "type": "fill_gap",
+      "stage": "contextual",
+      "difficulty": 1,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "Öğretmen, sınıf",
+      "prompt_target": "Öğretmen ____.",
+      "prompt_en": "Complete “The teacher is in the classroom.” Use the locative form of sınıf.",
+      "options": [],
+      "accepted_answers": [
+        "sınıfta"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The location noun ends in a voiceless consonant.",
+        "Sınıf ends in f and has back vowel ı."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Use sınıfta, with -ta after final f.",
+      "explanation_en": "Öğretmen sınıfta. means “The teacher is in the classroom.”",
+      "skill_ids": [
+        "tr.a1.case.locative.context",
+        "tr.a1.case.locative.consonant"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "sınıf",
+          "öğretmen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.13",
+      "type": "multiple_choice",
+      "stage": "contextual",
+      "difficulty": 1,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the correct written location form.",
+      "context_target": "Can, otobüs",
+      "prompt_target": "Can ____.",
+      "prompt_en": "Can is on the bus. Choose the correct locative form of otobüs.",
+      "options": [
+        {
+          "id": "tr.a1.case.locative.exercise.13.option.01",
+          "text": "otobüsde",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Final s is voiceless; use t."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.13.option.02",
+          "text": "otobüsda",
+          "correct": false,
+          "error_type": "wrong_harmony_and_consonant",
+          "explanation_en": "Use front vowel e and t after s."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.13.option.03",
+          "text": "otobüste",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct form for this location."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.13.option.04",
+          "text": "otobüsta",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The last vowel ü is front; use e."
+        }
+      ],
+      "accepted_answers": [
+        "otobüste"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check the final s.",
+        "s takes t and ü takes e."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Write otobüste; ü is a front vowel and s is voiceless.",
+      "explanation_en": "Can otobüste. means “Can is on the bus.”",
+      "skill_ids": [
+        "tr.a1.case.locative.context",
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "otobüs"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.14",
+      "type": "multiple_choice",
+      "stage": "contextual",
+      "difficulty": 1,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the correct written location form.",
+      "context_target": "Çanta, otel",
+      "prompt_target": "Çanta ____.",
+      "prompt_en": "The bag is at the hotel. Choose the correct locative form of otel.",
+      "options": [
+        {
+          "id": "tr.a1.case.locative.exercise.14.option.01",
+          "text": "otelda",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Otel has front vowel e; use e."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.14.option.02",
+          "text": "otelde",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct form for this location."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.14.option.03",
+          "text": "otel",
+          "correct": false,
+          "error_type": "missing_locative",
+          "explanation_en": "Otel without a suffix does not mean “at the hotel”."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.14.option.04",
+          "text": "otelte",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Final l takes d, not t."
+        }
+      ],
+      "accepted_answers": [
+        "otelde"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The noun ends in l.",
+        "Its last vowel e is front, and l takes d."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Write otelde, not otelda or otelte.",
+      "explanation_en": "Çanta otelde. means “The bag is at the hotel.”",
+      "skill_ids": [
+        "tr.a1.case.locative.context",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "otel",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.15",
+      "type": "fill_gap",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "Ankara",
+      "prompt_target": "Mehmet ____.",
+      "prompt_en": "Complete “Mehmet is in Ankara.” Enter the fully written location form of Ankara.",
+      "options": [],
+      "accepted_answers": [
+        "Ankara'da"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true,
+        "apostrophe_equivalent": true
+      },
+      "hint_steps": [
+        "This is a proper place name.",
+        "The last vowel a is back; write the suffix after an apostrophe."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Use Ankara'da with an apostrophe; Ankarada is not standard here.",
+      "explanation_en": "Ankara + -da → Ankara'da, after the proper name.",
+      "skill_ids": [
+        "tr.a1.case.locative.attached",
+        "tr.a1.case.locative.produce"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "Ankara",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.16",
+      "type": "fill_gap",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "İzmir",
+      "prompt_target": "Can ____.",
+      "prompt_en": "Complete “Can is in İzmir.” Enter the fully written location form of İzmir.",
+      "options": [],
+      "accepted_answers": [
+        "İzmir'de"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true,
+        "apostrophe_equivalent": true
+      },
+      "hint_steps": [
+        "This is a proper place name.",
+        "The last vowel i is front, so use -de after an apostrophe."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Use İzmir'de, with front-vowel -de and the apostrophe.",
+      "explanation_en": "İzmir + -de → İzmir'de, after the proper name.",
+      "skill_ids": [
+        "tr.a1.case.locative.attached",
+        "tr.a1.case.locative.produce"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "İzmir"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "tren",
+      "prompt_target": "Zeynep ____.",
+      "prompt_en": "Zeynep is on the train. Type the complete locative form of tren.",
+      "options": [],
+      "accepted_answers": [
+        "trende"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The location is a train; use the noun tren.",
+        "The final n takes d, and front vowel e takes -de."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "The correct form is trende, not trente or trenda.",
+      "explanation_en": "Zeynep trende. means “Zeynep is on the train.”",
+      "skill_ids": [
+        "tr.a1.case.locative.context",
+        "tr.a1.case.locative.harmony",
+        "tr.a1.case.locative.produce"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "tren"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_target": "Kelime",
+      "instruction_en": "Type the complete Turkish location form, including any required apostrophe.",
+      "context_target": "ofis",
+      "prompt_target": "Telefon ____.",
+      "prompt_en": "The phone is in the office. Type the complete locative form of ofis.",
+      "options": [],
+      "accepted_answers": [
+        "ofiste"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Office is ofis, ending in s.",
+        "Final s is voiceless; last vowel i is front."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Use ofiste: after final s, the ending is -te.",
+      "explanation_en": "Telefon ofiste. means “The phone is in the office.”",
+      "skill_ids": [
+        "tr.a1.case.locative.context",
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.produce"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "ofis",
+          "telefon"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the requested word or phrase"
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.19",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the correct written location form.",
+      "context_target": "mutfak",
+      "prompt_target": "Mehmet ____.",
+      "prompt_en": "Mehmet is in the kitchen. Choose the correct locative form of mutfak.",
+      "options": [
+        {
+          "id": "tr.a1.case.locative.exercise.19.option.01",
+          "text": "mutfakta",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct form for this location."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.19.option.02",
+          "text": "mutfakda",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Final k is voiceless; use t."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.19.option.03",
+          "text": "mutfakte",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The last vowel a is back; use a."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.19.option.04",
+          "text": "mutfakde",
+          "correct": false,
+          "error_type": "wrong_both",
+          "explanation_en": "After k choose t and after back a choose a."
+        }
+      ],
+      "accepted_answers": [
+        "mutfakta"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The final consonant is k.",
+        "k takes t and the last vowel a requires a."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Use mutfakta; the other forms fail harmony or consonant assimilation.",
+      "explanation_en": "Mehmet mutfakta. means “Mehmet is in the kitchen.”",
+      "skill_ids": [
+        "tr.a1.case.locative.context",
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "mutfak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.20",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_target": "Doğru cevap",
+      "instruction_en": "Choose the correct written location form.",
+      "context_target": "sokak",
+      "prompt_target": "Bu araba ____.",
+      "prompt_en": "This car is on the street. Choose the correct locative form of sokak.",
+      "options": [
+        {
+          "id": "tr.a1.case.locative.exercise.20.option.01",
+          "text": "sokakda",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Final k requires t."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.20.option.02",
+          "text": "sokakde",
+          "correct": false,
+          "error_type": "wrong_both",
+          "explanation_en": "The last vowel a is back; final k is voiceless."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.20.option.03",
+          "text": "sokakte",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Back vowel a requires a, not e."
+        },
+        {
+          "id": "tr.a1.case.locative.exercise.20.option.04",
+          "text": "sokakta",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Correct form for this location."
+        }
+      ],
+      "accepted_answers": [
+        "sokakta"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check the final consonant of sokak.",
+        "k is voiceless and a is a back vowel."
+      ],
+      "feedback_correct_en": "Correct: the locative ending matches the last vowel, final consonant and spelling context.",
+      "feedback_wrong_en": "Use sokakta; -ta is required by k and back vowel a.",
+      "explanation_en": "Bu araba sokakta. means “This car is on the street.”",
+      "skill_ids": [
+        "tr.a1.case.locative.context",
+        "tr.a1.case.locative.consonant",
+        "tr.a1.case.locative.harmony"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "araba",
+          "bu",
+          "cevap",
+          "doğru",
+          "sokak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_target": "Kelime",
+      "instruction_en": "Write your own short Turkish location statements and check them against the criteria.",
+      "context_target": "ev, park",
+      "prompt_target": "Ayşe, ev; Can, park",
+      "prompt_en": "Write two short nominal sentences: Ayşe is at home, and Can is in the park. Use the correct location form in each sentence.",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think about the last vowel of each place.",
+        "Park ends in voiceless k, so its suffix begins with t."
+      ],
+      "feedback_correct_en": "Compare your sentences against all the criteria.",
+      "feedback_wrong_en": "Compare your work with the model forms and correct any suffix or apostrophe error.",
+      "explanation_en": "Model: Ayşe evde. Can parkta.",
+      "skill_ids": [
+        "tr.a1.case.locative.produce",
+        "tr.a1.case.locative.harmony",
+        "tr.a1.case.locative.consonant"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "kelime",
+          "park"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "rubric": {
+        "criteria_en": [
+          "Each sentence has the named person followed by a correct locative location.",
+          "Use evde and parkta, keeping the suffixes attached.",
+          "Use a full stop and preserve Turkish letter forms."
+        ]
+      },
+      "model_answer_target": "Ayşe evde. Can parkta."
+    },
+    {
+      "id": "tr.a1.case.locative.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_target": "Kelime",
+      "instruction_en": "Write your own short Turkish location statements and check them against the criteria.",
+      "context_target": "İzmir, kitap, masa",
+      "prompt_target": "Zeynep, İzmir; kitap, masa",
+      "prompt_en": "Write two short location statements from memory: Zeynep is in İzmir, and the book is on the table. Use the required apostrophe only after the city name.",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One location is a proper name, one is an ordinary noun.",
+        "Use an apostrophe after İzmir, but not after masa."
+      ],
+      "feedback_correct_en": "Compare your sentences against all the criteria.",
+      "feedback_wrong_en": "Compare your work with the model forms and correct any suffix or apostrophe error.",
+      "explanation_en": "Model: Zeynep İzmir'de. Kitap masada.",
+      "skill_ids": [
+        "tr.a1.case.locative.produce",
+        "tr.a1.case.locative.harmony",
+        "tr.a1.case.locative.consonant"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "kitap",
+          "masa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "rubric": {
+        "criteria_en": [
+          "One statement locates Zeynep in İzmir; the other locates a book on a table.",
+          "The place name is written İzmir'de; the ordinary noun is written masada.",
+          "Both location statements are affirmative and grammatically complete."
+        ]
+      },
+      "model_answer_target": "Zeynep İzmir'de. Kitap masada."
+    }
+  ],
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "notice",
+      "controlled",
+      "contextual",
+      "production",
+      "transfer"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1"
+    ],
+    "used_headwords": [
+      "Ankara",
+      "araba",
+      "bahçe",
+      "bu",
+      "cevap",
+      "doğru",
+      "ev",
+      "evet",
+      "hayır",
+      "kapı",
+      "kelime",
+      "kitap",
+      "market",
+      "masa",
+      "mutfak",
+      "oda",
+      "ofis",
+      "okul",
+      "otel",
+      "otobüs",
+      "park",
+      "sokak",
+      "sınıf",
+      "tamam",
+      "telefon",
+      "tren",
+      "çanta",
+      "öğrenci",
+      "öğretmen",
+      "İzmir",
+      "şehir"
+    ],
+    "target_headwords": [
+      "Ankara",
+      "araba",
+      "bahçe",
+      "bu",
+      "cevap",
+      "doğru",
+      "ev",
+      "evet",
+      "hayır",
+      "kapı",
+      "kelime",
+      "kitap",
+      "market",
+      "masa",
+      "mutfak",
+      "oda",
+      "ofis",
+      "okul",
+      "otel",
+      "otobüs",
+      "park",
+      "sokak",
+      "sınıf",
+      "tamam",
+      "telefon",
+      "tren",
+      "çanta",
+      "öğrenci",
+      "öğretmen",
+      "İzmir",
+      "şehir"
+    ],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ankara",
+      "Ayşe",
+      "Can",
+      "Mehmet",
+      "Zeynep",
+      "İzmir",
+      "Eskişehir"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": [],
+    "note": "All learner-facing lexical items are reviewed A1 lemmas; suffixes are grammar, inflected surfaces map to dictionary headwords. Incorrect forms in distractors are deliberate learner errors."
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A1",
+    "maximum_sentence_length_observed": 3,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": [],
+    "note": "Affirmative location statements with attached locative suffix; no var/yok, ablative, or discourse de."
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "turkish_casing_and_diacritic_check": "pass",
+    "harmony_check": "pass",
+    "suffix_order_check": "pass",
+    "stem_change_check": "not_applicable_no_stem_changes",
+    "question_particle_check": "not_applicable_no_question_particle",
+    "apostrophe_check": "pass",
+    "conjugation_form_check": "not_applicable",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 11,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "locative_form_tests": 12,
+      "unaided_production_self_checks": 2
+    },
+    "authoritative_sources_consulted": [
+      {
+        "publisher": "Türk Dil Kurumu",
+        "title": "Bulunma Durumu Eki -da/-de/-ta/-te’nin Yazılışı",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/bulunma-durumu-eki-da-de-ta-tenin-yazilisi/",
+        "verified_rule": "The locative ending is written attached to its word."
+      },
+      {
+        "publisher": "Türk Dil Kurumu",
+        "title": "Ünsüz Uyumu",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/unsuz-uyumu/",
+        "verified_rule": "Words ending in voiceless consonants take a corresponding voiceless suffix initial, including t."
+      },
+      {
+        "publisher": "Türk Dil Kurumu",
+        "title": "Noktalama İşaretleri / Kesme İşareti",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/noktalama-isaretleri-aciklamalar/",
+        "verified_rule": "Proper names separate case endings with an apostrophe."
+      },
+      {
+        "publisher": "Karadeniz Technical University",
+        "title": "Güz dönemi ders içerikleri",
+        "url": "https://ktu.edu.tr/turkdili/guzdonemidersicerikleri",
+        "verified_rule": "Locative case marks the location associated with a predicate."
+      }
+    ],
+    "requires_human_review": [],
+    "notes": [
+      "Twenty scored questions include twelve typed inflection forms and four new transfer scenarios.",
+      "All correct choices and typed answers use attested regular forms; all distractor spellings are intentionally incorrect.",
+      "Unscored open productions allow natural variations while requiring the target locative."
+    ]
+  },
+  "learning_steps": [
+    {
+      "title_en": "Say where someone is",
+      "explanation_en": "Attach -da or -de to the place word. With a last vowel of a, ı, o or u, use a. With e, i, ö or ü, use e. The ending can mean in, at or on.",
+      "example_ids": [
+        "tr.a1.case.locative.example.01",
+        "tr.a1.case.locative.example.02"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.locative.exercise.04",
+        "tr.a1.case.locative.exercise.09"
+      ]
+    },
+    {
+      "title_en": "Choose d or t",
+      "explanation_en": "After a final ç, f, h, k, p, s, ş or t, use t. Combine that choice with a or e to get -ta or -te. Read the last consonant and the last vowel separately.",
+      "example_ids": [
+        "tr.a1.case.locative.example.05",
+        "tr.a1.case.locative.example.07"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.locative.exercise.03",
+        "tr.a1.case.locative.exercise.13"
+      ]
+    },
+    {
+      "title_en": "Write a city name with an apostrophe",
+      "explanation_en": "With a city name, keep the same rules for the suffix and put an apostrophe before it. Keep the suffix attached directly to ordinary nouns.",
+      "example_ids": [
+        "tr.a1.case.locative.example.09",
+        "tr.a1.case.locative.example.11"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.locative.exercise.16"
+      ]
+    }
+  ]
+}

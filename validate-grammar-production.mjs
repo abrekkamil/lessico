@@ -5,11 +5,14 @@ import { fileURLToPath } from "node:url";
 const root = path.dirname(fileURLToPath(import.meta.url));
 const readJson = async file => JSON.parse(await readFile(file, "utf8"));
 const index = await readJson(path.join(root, "grammar", "index.json"));
+const stepFile = await readJson(path.join(root, "grammar", "learning-steps.json"));
 const errors = [];
 const warnings = [];
 const fail = (topic, message) => errors.push(`${topic}: ${message}`);
 const warn = (topic, message) => warnings.push(`${topic}: ${message}`);
 const topicIds = new Set();
+if (stepFile.schema_version !== "lessico-grammar-steps-v1" || !stepFile.topics)
+  fail("learning-steps.json", "invalid learning step format");
 
 function idsIn(value, ids = []) {
   if (Array.isArray(value)) value.forEach(item => idsIn(item, ids));
@@ -85,7 +88,33 @@ for (const entry of index.topics || []) {
     if (exercise.scored && exercise.type !== "multiple_choice" && !exercise.answer_placeholder_en)
       warn(label, `${id} uses the generic answer placeholder`);
   }
+
+  const steps = lesson.learning_steps || stepFile.topics?.[entry.id] || [];
+  if (steps.length < 2) fail(label, "needs at least two guided steps");
+  const exercises = new Map((lesson.exercises || []).map(exercise => [exercise.id, exercise]));
+  const guided = new Set();
+  for (const step of steps) {
+    if (!step.title_en?.trim() || !step.explanation_en?.trim())
+      fail(label, "a guided step needs a title and explanation");
+    if (step.example_ids?.length !== 2 || new Set(step.example_ids).size !== 2 ||
+        !step.example_ids.every(id => examples.has(id)))
+      fail(label, `"${step.title_en}" needs two distinct example IDs`);
+    if (!step.exercise_ids?.length) fail(label, `"${step.title_en}" needs practice questions`);
+    for (const id of step.exercise_ids || []) {
+      if (!exercises.get(id)?.scored || guided.has(id))
+        fail(label, `"${step.title_en}" has invalid or repeated scored practice question ${id}`);
+      guided.add(id);
+    }
+  }
+  const final = (lesson.exercises || []).filter(exercise => !guided.has(exercise.id));
+  if (final.filter(exercise => exercise.scored).length < 5)
+    fail(label, "needs at least five scored questions reserved for the final");
+  if (final.filter(exercise => exercise.scoring_mode === "self_check").length <
+      (lesson.mastery?.minimum_unaided_production_items || 0))
+    fail(label, "does not reserve enough writing questions for the existing mastery target");
 }
+for (const id of Object.keys(stepFile.topics || {}))
+  if (!topicIds.has(id)) fail(id, "guided steps have no indexed topic");
 
 for (const language of ["it", "tr"]) {
   const sequences = (index.topics || []).filter(topic => topic.language === language)

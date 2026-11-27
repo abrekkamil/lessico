@@ -423,6 +423,15 @@
   .grammar-example .row { margin-top:10px; align-items:center; }
   .grammar-step-copy { font-size:1rem; line-height:1.55; }
   .grammar-step-actions { flex-wrap:wrap; }
+  .grammar-lesson-options { margin-top:16px; }
+  .grammar-lesson-options > summary { color:var(--muted); cursor:pointer; }
+  .grammar-lesson-options .row { margin-top:10px; }
+  .grammar-worked-example .target { font-size:clamp(24px,6vw,34px); font-weight:750;
+    line-height:1.3; overflow-wrap:anywhere; }
+  .grammar-worked-example .translation { margin-top:6px; color:var(--muted); }
+  .grammar-worked-example .note { margin-top:12px; }
+  .grammar-parts { margin:14px 0 0; padding:12px; border-radius:12px; color:var(--primary-text);
+    background:var(--primary-soft); font-family:var(--mono); font-weight:700; overflow-wrap:anywhere; }
   .grammar-test-review > summary { cursor:pointer; font-weight:700; }
   .grammar-test-review .prompt { margin-top:14px; }
   .grammar-question .context { margin:4px 0 10px; color:var(--muted); font-size:15px;
@@ -4233,7 +4242,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 3;
+const GRAMMAR_ASSET_VERSION = 4;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, topics: new Map() };
 let grammarRun = null;
@@ -4596,61 +4605,73 @@ async function grammarTopicScreen(entry, suppliedTopic) {
     explanation: step.explanation_en,
     examples: step.example_ids.map(id => examples.get(id)).filter(Boolean),
     exercises: step.exercise_ids.map(id => exercises.get(id)).filter(Boolean),
-  })).filter(step => step.examples.length === 2 && step.exercises.length > 0);
+  })).filter(step => step.examples.length > 0 && step.exercises.length > 0);
   const guidedIds = new Set(steps.flatMap(step => step.exercises.map(exercise => exercise.id)));
   const plan = {
     entry, topic, steps,
     test: topic.exercises.filter(exercise => !guidedIds.has(exercise.id)),
   };
-  const done = grammarStepsDone(entry);
+  const done = grammarStepsDone(plan);
   const next = steps.findIndex(step => !done.includes(step.exercises[0].id));
   const progress = grammarProgressOf(entry.id);
-  const nodes = [pageHead(topic.topic.title_target, topic.topic.title_en)];
-  if (progress) nodes.push(el("div", "muted", esc(grammarProgressDetail(progress))));
-  if (steps.length) {
-    const list = el("div", "list");
-    steps.forEach((step, index) => {
-      const complete = done.includes(step.exercises[0].id);
-      list.appendChild(listItem({
-        lead: icobox(complete ? "check" : "grammar", complete ? "var(--s4)" : "var(--primary)"),
-        title: esc(step.title), detail: `Step ${index + 1} of ${steps.length}`,
-        end: icon("chevron"), onTap: () => grammarStepScreen(plan, index),
-      }));
-    });
-    nodes.push(list);
-  } else {
-    nodes.push(el("div", "card muted", "The guided steps are unavailable. You can open the lesson reference or take the test."));
-  }
+  const objectives = grammarObjectives(topic);
+  if (!steps.length)
+    objectives.appendChild(el("div", "muted", "The guided steps are unavailable. You can open the lesson reference or take the test."));
+  const options = el("details", "grammar-lesson-options");
+  options.appendChild(el("summary", "", "Lesson options"));
   const actions = el("div", "row grammar-step-actions");
   actions.append(button("Lesson reference", "soft", () => grammarReferenceScreen(entry, topic)));
-  if (next >= 0) actions.append(button("Final test", "soft", () => grammarFinalScreen(plan)));
-  nodes.push(actions);
-  show(nodes, [button("Back", "back", grammarBackTo || grammarScreen),
+  if (steps.length && done.length)
+    actions.append(button("Review from step 1", "soft", () => grammarStepScreen(plan, 0)));
+  if (progress?.completed_at && next >= 0)
+    actions.append(button("Retake final test", "soft", () => grammarFinalScreen(plan)));
+  options.appendChild(actions); objectives.appendChild(options);
+  show([grammarLessonHero(topic, progress), objectives], [button("Back", "back", grammarBackTo || grammarScreen),
     next < 0 ? button("Final test", "primary grow", () => grammarFinalScreen(plan))
       : button(next === 0 ? "Start lesson" : "Continue lesson", "primary grow", () => grammarStepScreen(plan, next))]);
 }
 
-function grammarStepsDone(entry) {
-  return prefs.grammarSteps?.[stateKey(state)]?.[entry.id] || [];
+function grammarStepBookmarkKey(plan) {
+  const version = plan.topic.learning_steps_version;
+  return version ? `${plan.entry.id}@${version}` : plan.entry.id;
 }
-function grammarStepScreen(plan, index) {
+function grammarStepsDone(plan) {
+  return prefs.grammarSteps?.[stateKey(state)]?.[grammarStepBookmarkKey(plan)] || [];
+}
+function grammarStepScreen(plan, index, exampleIndex = -1) {
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
   const step = plan.steps[index];
-  const explanation = el("div", "card grammar-step-copy", esc(step.explanation));
-  const examples = el("div", "list");
-  for (const example of step.examples) {
-    const row = el("div", "item grammar-example");
-    const body = el("div", "body");
-    body.append(el("div", "target", esc(example.target)),
-      el("div", "muted", esc(example.translation_en)));
-    row.appendChild(body);
-    const audio = sayButton(example.target);
-    if (audio) row.appendChild(audio);
-    examples.appendChild(row);
+  const example = step.examples[exampleIndex];
+  const stepLabel = `Step ${index + 1} of ${plan.steps.length}`;
+  const heading = example
+    ? pageHead(step.examples.length === 1 ? "Worked example" : `Example ${exampleIndex + 1} of ${step.examples.length}`, stepLabel)
+    : pageHead(index === 0 ? "The idea" : esc(step.title), stepLabel);
+  let card;
+  if (example) {
+    card = el("div", "card grammar-worked-example");
+    card.append(grammarAudioRow(example.target, "target"),
+      el("div", "translation", esc(example.translation_en)));
+    if (example.parts_target?.length)
+      card.appendChild(el("div", "grammar-parts", esc(example.parts_target.join(" + "))));
+    if (example.note_en)
+      card.appendChild(el("div", "note grammar-step-copy", esc(example.note_en)));
+  } else {
+    card = el("div", "card grammar-step-copy");
+    if (index === 0) card.appendChild(el("h2", "", esc(step.title)));
+    card.appendChild(el("div", "", esc(step.explanation)));
   }
-  show([pageHead(step.title, `Step ${index + 1} of ${plan.steps.length}`), explanation, examples],
-    [button("Lesson", "back", () => grammarTopicScreen(plan.entry, plan.topic)),
-      button("Practise this step", "primary grow", () => grammarStart(plan, index))]);
+  const nextExample = exampleIndex + 1;
+  const back = example ? () => grammarStepScreen(plan, index, exampleIndex - 1)
+    : () => grammarTopicScreen(plan.entry, plan.topic);
+  const next = nextExample < step.examples.length
+    ? button(example ? "Next example" : "See example", "primary grow", () => grammarStepScreen(plan, index, nextExample))
+    : button("Start practice", "primary grow", () => grammarStart(plan, index));
+  show([heading, card], [button(example ? "Back" : "Lesson", "back", back), next]);
+  const title = heading.querySelector("h1");
+  if (title) {
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }
 }
 function grammarFinalScreen(plan) {
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
@@ -4668,23 +4689,27 @@ function grammarFinalScreen(plan) {
       button("Start test", "primary grow", () => grammarStart(plan))]);
 }
 
-async function grammarReferenceScreen(entry, topic) {
-  const progress = grammarProgressOf(entry.id);
+function grammarLessonHero(topic, progress) {
   const hero = el("div", "grammar-hero");
   hero.innerHTML = `<span class="badge">${esc(topic.topic.cefr)} · Topic ${topic.topic.sequence}</span>` +
     `<h1>${esc(topic.topic.title_target)}</h1><div class="subtitle">${esc(topic.topic.title_en)}</div>` +
     `<div class="grammar-meta"><span class="badge">${topic.topic.estimated_minutes} minutes</span>` +
     `<span class="badge">${topic.exercises.length} exercises</span>` +
     (progress ? `<span class="badge">${esc(grammarProgressDetail(progress))}</span>` : "") + "</div>";
-  const nodes = [hero];
-
+  return hero;
+}
+function grammarObjectives(topic) {
   const objectives = el("div", "card grammar-objectives");
   objectives.appendChild(el("h2", "", "What you will learn"));
   const objectiveList = el("ul");
   for (const objective of topic.topic.learning_objectives || [])
     objectiveList.appendChild(el("li", "", esc(objective)));
   objectives.appendChild(objectiveList);
-  nodes.push(objectives, sectionHead("The idea"));
+  return objectives;
+}
+
+async function grammarReferenceScreen(entry, topic) {
+  const nodes = [pageHead("Lesson reference", esc(topic.topic.title_target)), sectionHead("The idea")];
 
   const overview = el("div", "card");
   overview.appendChild(el("div", "muted", esc(topic.lesson.short_explanation_en)));
@@ -4789,7 +4814,8 @@ function grammarStart(plan, stepIndex = null) {
     ? [...plan.test.filter(exercise => exercise.scored), ...plan.test.filter(exercise => !exercise.scored)]
     : plan.steps[stepIndex].exercises;
   grammarRun = { plan, entry: plan.entry, topic: plan.topic, stepIndex, isTest, items, index: 0, results: [] };
-  quitTo = isTest ? () => grammarFinalScreen(plan) : () => grammarStepScreen(plan, stepIndex);
+  quitTo = isTest ? () => grammarFinalScreen(plan)
+    : () => grammarStepScreen(plan, stepIndex, plan.steps[stepIndex].examples.length - 1);
   chrome(true);
   grammarNext();
 }
@@ -5035,7 +5061,7 @@ function grammarStepSummary() {
   const collection = stateKey(state);
   const bookmarks = prefs.grammarSteps ||= {};
   const topics = bookmarks[collection] ||= {};
-  topics[plan.entry.id] = [...new Set([...grammarStepsDone(plan.entry), step.exercises[0].id])];
+  topics[grammarStepBookmarkKey(plan)] = [...new Set([...grammarStepsDone(plan), step.exercises[0].id])];
   savePrefs();
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
   const firstTry = results.filter(result => result.correct).length;

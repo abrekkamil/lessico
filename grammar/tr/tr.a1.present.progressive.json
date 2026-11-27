@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.1",
+  "content_version": "1.1.0",
   "status": "ready",
   "mode": "topic_pack",
   "language": "tr",
@@ -20,8 +20,8 @@
       "tr.a1.case.locative"
     ],
     "learning_objectives": [
-      "Build present-continuous forms for all six persons.",
-      "Choose the vowel before -yor and recognize common stem changes.",
+      "Build “I’m doing something” forms and choose the vowel before -yor.",
+      "Change the person ending and handle common stem changes.",
       "Form negatives and distinguish the present continuous from the aorist in an everyday example."
     ],
     "scope_included": [
@@ -76,13 +76,48 @@
       "critical": true
     }
   ],
+  "learning_steps_version": 2,
   "learning_steps": [
     {
-      "title_en": "I am coming and you are coming",
-      "explanation_en": "Use -iyor here for something happening now. Remove -mek from gelmek to get gel-. Add -iyor and then -um for ben (I) or -sun for sen (you). Gelirim is a different form, called the aorist. It can mean “I come” as a habit or “I’ll come” as a promise.",
+      "title_en": "Say what you are doing now",
+      "explanation_en": "Use -yor for an action happening now. Take off -mek or -mak to find the stem. If the stem ends in a consonant, put a vowel before -yor. Start with i after a stem whose last vowel is e or i. For “I”, add -um after -yor: u follows the o in -yor and m marks “I”.",
       "example_ids": [
-        "tr.a1.present.progressive.ex01",
-        "tr.a1.present.progressive.ex02"
+        "tr.a1.present.progressive.ex01"
+      ],
+      "exercise_ids": [
+        "tr.a1.present.progressive.q07",
+        "tr.a1.present.progressive.q21"
+      ]
+    },
+    {
+      "title_en": "Use dotless ı after a or ı",
+      "explanation_en": "Look at the last vowel of a consonant-ending stem. When it is a or dotless ı, put dotless ı before -yor. In çalış-, the last vowel is ı. Keep the ending -um for “I”: its u still follows the o in -yor.",
+      "example_ids": [
+        "tr.a1.present.progressive.ex26"
+      ],
+      "exercise_ids": [
+        "tr.a1.present.progressive.q22",
+        "tr.a1.present.progressive.q23"
+      ]
+    },
+    {
+      "title_en": "Use u and ü before -yor",
+      "explanation_en": "After o or u in a consonant-ending stem, put u before -yor. After ö or ü, put ü before -yor. The “I” ending is still -um in both forms.",
+      "example_ids": [
+        "tr.a1.present.progressive.ex27",
+        "tr.a1.present.progressive.ex28"
+      ],
+      "exercise_ids": [
+        "tr.a1.present.progressive.q24",
+        "tr.a1.present.progressive.q25"
+      ]
+    },
+    {
+      "title_en": "Say “you are coming” and recognize a habit",
+      "explanation_en": "For informal “you” (sen), put -sun after -yor. Geliyorsun means “you’re coming”. Gelirim is the aorist and can describe a habit, like coming every Sunday.",
+      "example_ids": [
+        "tr.a1.present.progressive.ex02",
+        "tr.a1.present.progressive.ex24"
       ],
       "exercise_ids": [
         "tr.a1.present.progressive.q01",
@@ -114,18 +149,6 @@
       ]
     },
     {
-      "title_en": "Choose the vowel before -yor",
-      "explanation_en": "With a consonant-ending stem, look at its last vowel. After a or ı, use -ıyor. After e or i, use -iyor. After o or u, use -uyor. After ö or ü, use -üyor. The o in -yor and the person endings after it stay the same.",
-      "example_ids": [
-        "tr.a1.present.progressive.ex08",
-        "tr.a1.present.progressive.ex10"
-      ],
-      "exercise_ids": [
-        "tr.a1.present.progressive.q07",
-        "tr.a1.present.progressive.q08"
-      ]
-    },
-    {
       "title_en": "Handle common stem changes",
       "explanation_en": "For many stems ending in a or e, the last vowel changes before -yor. Başla- becomes başlı-, and söyle- becomes söylü-. A stem ending in a high vowel already has the vowel it needs, as in oku- + -yor. Learn gidiyor from gitmek and yiyor from yemek as special forms.",
       "example_ids": [
@@ -139,7 +162,7 @@
     },
     {
       "title_en": "Say what isn’t happening",
-      "explanation_en": "Add -m before the vowel and -yor to make a negative form. Geliyorum becomes gelmiyorum. Çalışıyorsun becomes çalışmıyorsun. Keep the same person ending. With gitmek the negative keeps the t, as in gitmiyor.",
+      "explanation_en": "The negative marker -ma/-me becomes m plus a vowel that follows vowel harmony before -yor. Keep the person ending after -yor. In gelmiyorum, the first m marks negation and the last m marks “I”. With gitmek, the negative keeps the t, as in gitmiyor.",
       "example_ids": [
         "tr.a1.present.progressive.ex15",
         "tr.a1.present.progressive.ex16"
@@ -151,13 +174,13 @@
     }
   ],
   "lesson": {
-    "short_explanation_en": "Use the Turkish present continuous to talk about a current action. A form such as geliyorum includes the stem gel-, the progressive -iyor and the person ending -um. Turkish also uses -yor for some routines and plans, depending on context.",
+    "short_explanation_en": "The present continuous often describes what is happening now. In geliyorum, gel- is the stem, i is the vowel before the fixed -yor, and -um is the “I” ending. The u fits the o in -yor and m marks “I”. Turkish also uses this form for some routines and plans.",
     "rule_blocks": [
       {
         "id": "tr.a1.present.progressive.rule01",
         "heading_en": "I am coming and you are coming",
-        "explanation_en": "Use -iyor here for something happening now. Remove -mek from gelmek to get gel-. Add -iyor and then -um for ben (I) or -sun for sen (you). Gelirim is a different form, called the aorist. It can mean “I come” as a habit or “I’ll come” as a promise.",
-        "pattern": "gel- + -iyor + -um → geliyorum | gel- + -iyor + -sun → geliyorsun",
+        "explanation_en": "Remove -mek from gelmek to get gel-. The stem ends in a consonant and its last vowel is e, so put i before the fixed -yor. For ben (I), u follows the o in -yor and m marks “I”. The whole person ending is -um. For sen (informal you), the ending is -sun. Gelirim is the aorist and can describe a habit or express a promise.",
+        "pattern": "gel + i + yor + u + m → geliyorum | gel + i + yor + sun → geliyorsun",
         "example_ids": [
           "tr.a1.present.progressive.ex01",
           "tr.a1.present.progressive.ex02"
@@ -186,8 +209,8 @@
       {
         "id": "tr.a1.present.progressive.rule04",
         "heading_en": "Choose the vowel before -yor",
-        "explanation_en": "With a consonant-ending stem, look at its last vowel. After a or ı, use -ıyor. After e or i, use -iyor. After o or u, use -uyor. After ö or ü, use -üyor. The o in -yor and the person endings after it stay the same.",
-        "pattern": "yaz-ıyor | iç-iyor | koş-uyor | yüz-üyor",
+        "explanation_en": "After a consonant-ending stem, use its last vowel to choose the linking vowel before -yor. After a or ı use ı, after e or i use i, after o or u use u, and after ö or ü use ü. The o in -yor stays fixed and sets the vowel in the “I” ending -um.",
+        "pattern": "yaz + ı + yor | iç + i + yor | koş + u + yor | yüz + ü + yor",
         "example_ids": [
           "tr.a1.present.progressive.ex08",
           "tr.a1.present.progressive.ex10"
@@ -206,8 +229,8 @@
       {
         "id": "tr.a1.present.progressive.rule06",
         "heading_en": "Say what isn’t happening",
-        "explanation_en": "Add -m before the vowel and -yor to make a negative form. Geliyorum becomes gelmiyorum. Çalışıyorsun becomes çalışmıyorsun. Keep the same person ending. With gitmek the negative keeps the t, as in gitmiyor.",
-        "pattern": "gel-m-iyor-um | çalış-m-ıyor-sun",
+        "explanation_en": "The vowel of the negative marker -ma/-me becomes ı, i, u or ü before -yor according to vowel harmony. The m before -yor is part of the negative marker. Keep the person ending after -yor. With gitmek the negative keeps the t, as in gitmiyor.",
+        "pattern": "gel + m + i + yor + u + m → gelmiyorum | çalış + m + ı + yor + sun → çalışmıyorsun",
         "example_ids": [
           "tr.a1.present.progressive.ex15",
           "tr.a1.present.progressive.ex16"
@@ -273,28 +296,28 @@
         "title_en": "The four vowels before -yor",
         "columns": [
           "Last vowel in the stem",
-          "Progressive suffix",
+          "Vowel before -yor",
           "Example"
         ],
         "rows": [
           [
             "a, ı",
-            "-ıyor",
+            "ı",
             "yazıyor"
           ],
           [
             "e, i",
-            "-iyor",
+            "i",
             "içiyor"
           ],
           [
             "o, u",
-            "-uyor",
+            "u",
             "koşuyor"
           ],
           [
             "ö, ü",
-            "-üyor",
+            "ü",
             "yüzüyor"
           ]
         ],
@@ -386,7 +409,14 @@
       "target": "Ben geliyorum.",
       "translation_en": "I’m coming.",
       "focus_surface": "geliyorum",
-      "note_en": "Gel- + -iyor + -um gives geliyorum. The ending -um matches ben.",
+      "parts_target": [
+        "gel",
+        "i",
+        "yor",
+        "u",
+        "m"
+      ],
+      "note_en": "Gel- means “come”. Its e selects i before -yor. After -yor, the u fits the o and the m marks “I”.",
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.first_person"
@@ -551,7 +581,7 @@
       "target": "Şimdi su içiyorum.",
       "translation_en": "I’m drinking water now.",
       "focus_surface": "içiyorum",
-      "note_en": "The stem iç- has i, so use -iyor.",
+      "note_en": "The stem iç- has i, so put i before the fixed -yor.",
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.harmony"
@@ -579,7 +609,7 @@
       "target": "Türkçe yazıyorum.",
       "translation_en": "I’m writing in Turkish.",
       "focus_surface": "yazıyorum",
-      "note_en": "The stem yaz- has a, so choose -ıyor. The -um ending gives “I.”",
+      "note_en": "The stem yaz- has a, so put dotless ı before -yor. The ending -um marks “I”.",
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.harmony"
@@ -1045,7 +1075,7 @@
       "target": "Şimdi geliyorum.",
       "translation_en": "I’m coming now.",
       "focus_surface": "geliyorum",
-      "note_en": "Şimdi means “now.” Add -um after -iyor for “I.”",
+      "note_en": "Şimdi means “now”. The e in gel- selects i before -yor. The ending -um marks “I”.",
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.first_person"
@@ -1061,6 +1091,111 @@
         "vocab_lemmas": [
           "şimdi",
           "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.present.progressive.ex26",
+      "target": "Şimdi çalışıyorum.",
+      "translation_en": "I’m working now.",
+      "focus_surface": "çalışıyorum",
+      "parts_target": [
+        "çalış",
+        "ı",
+        "yor",
+        "u",
+        "m"
+      ],
+      "note_en": "Çalış- has dotless ı as its last vowel. Use dotless ı before -yor. The final -um marks “I”.",
+      "register": "neutral",
+      "skill_ids": [
+        "tr.a1.present.progressive.harmony",
+        "tr.a1.present.progressive.first_person"
+      ],
+      "verb_ids": [
+        "tr:çalışmak"
+      ],
+      "form_keys": [
+        "indicative.present_progressive.1sg.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şimdi",
+          "çalışmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.present.progressive.ex27",
+      "target": "Parkta koşuyorum.",
+      "translation_en": "I’m running in the park.",
+      "focus_surface": "koşuyorum",
+      "parts_target": [
+        "koş",
+        "u",
+        "yor",
+        "u",
+        "m"
+      ],
+      "note_en": "Koş- ends in a consonant and its last vowel is o, so the vowel before -yor is u.",
+      "register": "neutral",
+      "skill_ids": [
+        "tr.a1.present.progressive.harmony",
+        "tr.a1.present.progressive.first_person"
+      ],
+      "verb_ids": [
+        "tr:koşmak"
+      ],
+      "form_keys": [
+        "indicative.present_progressive.1sg.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "park",
+          "koşmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.present.progressive.ex28",
+      "target": "Denizde yüzüyorum.",
+      "translation_en": "I’m swimming in the sea.",
+      "focus_surface": "yüzüyorum",
+      "parts_target": [
+        "yüz",
+        "ü",
+        "yor",
+        "u",
+        "m"
+      ],
+      "note_en": "Yüz- has ü before -yor. The vowel after -yor is u, from the o in -yor.",
+      "register": "neutral",
+      "skill_ids": [
+        "tr.a1.present.progressive.harmony",
+        "tr.a1.present.progressive.first_person"
+      ],
+      "verb_ids": [
+        "tr:yüzmek"
+      ],
+      "form_keys": [
+        "indicative.present_progressive.1sg.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "deniz",
+          "yüzmek"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
@@ -1392,7 +1527,7 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write içmek in the present continuous. The subject is ben (I).",
+      "instruction_en": "Use the stem iç- and write the whole -yor form for ben (I).",
       "prompt_target": "Şimdi kahve ___.",
       "prompt_en": "I’m drinking coffee now.",
       "options": [],
@@ -1409,13 +1544,14 @@
       },
       "hint_steps": [
         "Find the vowel in iç-.",
-        "Build the verb with -iyor and the “I” ending -um."
+        "Put i before -yor and -um after it."
       ],
-      "feedback_correct_en": "The i in iç- selects -iyor. Add -um for “I.”",
-      "feedback_wrong_en": "The i in iç- selects -iyor. Add -um for “I.”",
-      "explanation_en": "The i in iç- selects -iyor. Add -um for “I.”",
+      "feedback_correct_en": "iç + i + yor + u + m → içiyorum. The i in iç- selects i before -yor, and -um marks “I”.",
+      "feedback_wrong_en": "iç + i + yor + u + m → içiyorum. The i in iç- selects i before -yor, and -um marks “I”.",
+      "explanation_en": "iç + i + yor + u + m → içiyorum. The i in iç- selects i before -yor, and -um marks “I”.",
       "skill_ids": [
-        "tr.a1.present.progressive.harmony"
+        "tr.a1.present.progressive.harmony",
+        "tr.a1.present.progressive.first_person"
       ],
       "verb_ids": [
         "tr:içmek"
@@ -2107,6 +2243,256 @@
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
       }
+    },
+    {
+      "id": "tr.a1.present.progressive.q21",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Use the stem öğren- and write the whole -yor form for ben (I).",
+      "prompt_target": "Türkçe ___.",
+      "prompt_en": "I’m learning Turkish.",
+      "options": [],
+      "accepted_answers": [
+        "öğreniyorum"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel, e, in öğren-.",
+        "Put i before -yor and -um after it."
+      ],
+      "feedback_correct_en": "öğren + i + yor + u + m → öğreniyorum. The e in öğren- selects i before -yor. The o in -yor is followed by -um for “I”.",
+      "feedback_wrong_en": "öğren + i + yor + u + m → öğreniyorum. The e in öğren- selects i before -yor. The o in -yor is followed by -um for “I”.",
+      "explanation_en": "öğren + i + yor + u + m → öğreniyorum. The e in öğren- selects i before -yor. The o in -yor is followed by -um for “I”.",
+      "skill_ids": [
+        "tr.a1.present.progressive.harmony",
+        "tr.a1.present.progressive.first_person"
+      ],
+      "verb_ids": [
+        "tr:öğrenmek"
+      ],
+      "form_keys": [
+        "indicative.present_progressive.1sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type just the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "Türkçe",
+          "öğrenmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.present.progressive.q22",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Use the stem yaz- and write the whole -yor form for ben (I).",
+      "prompt_target": "Şimdi ___.",
+      "prompt_en": "I’m writing now.",
+      "options": [],
+      "accepted_answers": [
+        "yazıyorum"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel, a, in yaz-.",
+        "Put ı before -yor and -um after it."
+      ],
+      "feedback_correct_en": "yaz + ı + yor + u + m → yazıyorum. The a in yaz- selects ı before -yor. The o in -yor is followed by -um for “I”.",
+      "feedback_wrong_en": "yaz + ı + yor + u + m → yazıyorum. The a in yaz- selects ı before -yor. The o in -yor is followed by -um for “I”.",
+      "explanation_en": "yaz + ı + yor + u + m → yazıyorum. The a in yaz- selects ı before -yor. The o in -yor is followed by -um for “I”.",
+      "skill_ids": [
+        "tr.a1.present.progressive.harmony",
+        "tr.a1.present.progressive.first_person"
+      ],
+      "verb_ids": [
+        "tr:yazmak"
+      ],
+      "form_keys": [
+        "indicative.present_progressive.1sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type just the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şimdi",
+          "yazmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.present.progressive.q23",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Use the stem bak- and write the whole -yor form for ben (I).",
+      "prompt_target": "Şimdi ___.",
+      "prompt_en": "I’m looking now.",
+      "options": [],
+      "accepted_answers": [
+        "bakıyorum"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel, a, in bak-.",
+        "Put ı before -yor and -um after it."
+      ],
+      "feedback_correct_en": "bak + ı + yor + u + m → bakıyorum. The a in bak- selects ı before -yor. The o in -yor is followed by -um for “I”.",
+      "feedback_wrong_en": "bak + ı + yor + u + m → bakıyorum. The a in bak- selects ı before -yor. The o in -yor is followed by -um for “I”.",
+      "explanation_en": "bak + ı + yor + u + m → bakıyorum. The a in bak- selects ı before -yor. The o in -yor is followed by -um for “I”.",
+      "skill_ids": [
+        "tr.a1.present.progressive.harmony",
+        "tr.a1.present.progressive.first_person"
+      ],
+      "verb_ids": [
+        "tr:bakmak"
+      ],
+      "form_keys": [
+        "indicative.present_progressive.1sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type just the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şimdi",
+          "bakmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.present.progressive.q24",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Use the stem otur- and write the whole -yor form for ben (I).",
+      "prompt_target": "Burada ___.",
+      "prompt_en": "I’m sitting here.",
+      "options": [],
+      "accepted_answers": [
+        "oturuyorum"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel, u, in otur-.",
+        "Put u before -yor and -um after it."
+      ],
+      "feedback_correct_en": "otur + u + yor + u + m → oturuyorum. The u in otur- selects u before -yor. The o in -yor is followed by -um for “I”.",
+      "feedback_wrong_en": "otur + u + yor + u + m → oturuyorum. The u in otur- selects u before -yor. The o in -yor is followed by -um for “I”.",
+      "explanation_en": "otur + u + yor + u + m → oturuyorum. The u in otur- selects u before -yor. The o in -yor is followed by -um for “I”.",
+      "skill_ids": [
+        "tr.a1.present.progressive.harmony",
+        "tr.a1.present.progressive.first_person"
+      ],
+      "verb_ids": [
+        "tr:oturmak"
+      ],
+      "form_keys": [
+        "indicative.present_progressive.1sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type just the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "burada",
+          "oturmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.present.progressive.q25",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Use the stem gül- and write the whole -yor form for ben (I).",
+      "prompt_target": "Şimdi ___.",
+      "prompt_en": "I’m laughing now.",
+      "options": [],
+      "accepted_answers": [
+        "gülüyorum"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel, ü, in gül-.",
+        "Put ü before -yor and -um after it."
+      ],
+      "feedback_correct_en": "gül + ü + yor + u + m → gülüyorum. The ü in gül- selects ü before -yor. The o in -yor is followed by -um for “I”.",
+      "feedback_wrong_en": "gül + ü + yor + u + m → gülüyorum. The ü in gül- selects ü before -yor. The o in -yor is followed by -um for “I”.",
+      "explanation_en": "gül + ü + yor + u + m → gülüyorum. The ü in gül- selects ü before -yor. The o in -yor is followed by -um for “I”.",
+      "skill_ids": [
+        "tr.a1.present.progressive.harmony",
+        "tr.a1.present.progressive.first_person"
+      ],
+      "verb_ids": [
+        "tr:gülmek"
+      ],
+      "form_keys": [
+        "indicative.present_progressive.1sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type just the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şimdi",
+          "gülmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
     }
   ],
   "verb_application": {
@@ -2596,7 +2982,8 @@
         ],
         "exercise_ids": [
           "tr.a1.present.progressive.q04",
-          "tr.a1.present.progressive.q16"
+          "tr.a1.present.progressive.q16",
+          "tr.a1.present.progressive.q24"
         ]
       },
       {
@@ -2908,7 +3295,9 @@
             }
           }
         ],
-        "exercise_ids": []
+        "exercise_ids": [
+          "tr.a1.present.progressive.q21"
+        ]
       },
       {
         "id": "tr:içmek",
@@ -3220,7 +3609,8 @@
           }
         ],
         "exercise_ids": [
-          "tr.a1.present.progressive.q15"
+          "tr.a1.present.progressive.q15",
+          "tr.a1.present.progressive.q22"
         ]
       },
       {
@@ -4312,6 +4702,318 @@
           }
         ],
         "exercise_ids": []
+      },
+      {
+        "id": "tr:bakmak",
+        "lemma": "bakmak",
+        "meaning_en": "to look",
+        "regularity": "regular",
+        "conjugation_class": "consonant-ending stem",
+        "forms": [
+          {
+            "form_key": "indicative.present_progressive.1sg.affirmative",
+            "surface": "bakıyorum",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 1,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.2sg.affirmative",
+            "surface": "bakıyorsun",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 2,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.3sg.affirmative",
+            "surface": "bakıyor",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 3,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.1pl.affirmative",
+            "surface": "bakıyoruz",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 1,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.2pl.affirmative",
+            "surface": "bakıyorsunuz",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 2,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.3pl.affirmative",
+            "surface": "bakıyorlar",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 3,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.1sg.negative",
+            "surface": "bakmıyorum",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 1,
+              "number": "singular",
+              "polarity": "negative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.2sg.negative",
+            "surface": "bakmıyorsun",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 2,
+              "number": "singular",
+              "polarity": "negative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.3sg.negative",
+            "surface": "bakmıyor",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 3,
+              "number": "singular",
+              "polarity": "negative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.1pl.negative",
+            "surface": "bakmıyoruz",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 1,
+              "number": "plural",
+              "polarity": "negative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.2pl.negative",
+            "surface": "bakmıyorsunuz",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 2,
+              "number": "plural",
+              "polarity": "negative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.3pl.negative",
+            "surface": "bakmıyorlar",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 3,
+              "number": "plural",
+              "polarity": "negative"
+            }
+          }
+        ],
+        "exercise_ids": [
+          "tr.a1.present.progressive.q23"
+        ]
+      },
+      {
+        "id": "tr:gülmek",
+        "lemma": "gülmek",
+        "meaning_en": "to laugh",
+        "regularity": "regular",
+        "conjugation_class": "consonant-ending stem",
+        "forms": [
+          {
+            "form_key": "indicative.present_progressive.1sg.affirmative",
+            "surface": "gülüyorum",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 1,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.2sg.affirmative",
+            "surface": "gülüyorsun",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 2,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.3sg.affirmative",
+            "surface": "gülüyor",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 3,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.1pl.affirmative",
+            "surface": "gülüyoruz",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 1,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.2pl.affirmative",
+            "surface": "gülüyorsunuz",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 2,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.3pl.affirmative",
+            "surface": "gülüyorlar",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 3,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.1sg.negative",
+            "surface": "gülmüyorum",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 1,
+              "number": "singular",
+              "polarity": "negative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.2sg.negative",
+            "surface": "gülmüyorsun",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 2,
+              "number": "singular",
+              "polarity": "negative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.3sg.negative",
+            "surface": "gülmüyor",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 3,
+              "number": "singular",
+              "polarity": "negative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.1pl.negative",
+            "surface": "gülmüyoruz",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 1,
+              "number": "plural",
+              "polarity": "negative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.2pl.negative",
+            "surface": "gülmüyorsunuz",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 2,
+              "number": "plural",
+              "polarity": "negative"
+            }
+          },
+          {
+            "form_key": "indicative.present_progressive.3pl.negative",
+            "surface": "gülmüyorlar",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present_progressive",
+              "person": 3,
+              "number": "plural",
+              "polarity": "negative"
+            }
+          }
+        ],
+        "exercise_ids": [
+          "tr.a1.present.progressive.q25"
+        ]
       }
     ]
   },
@@ -4352,6 +5054,7 @@
     "used_headwords": [
       "akşam",
       "bahçe",
+      "bakmak",
       "başlamak",
       "beklemek",
       "ben",
@@ -4371,6 +5074,7 @@
       "gazete",
       "gelmek",
       "gitmek",
+      "gülmek",
       "her",
       "içmek",
       "kahve",
@@ -4414,7 +5118,9 @@
       "söylemek",
       "gitmek",
       "yemek",
-      "dinlemek"
+      "dinlemek",
+      "bakmak",
+      "gülmek"
     ],
     "introduced_terms": [],
     "proper_names": [

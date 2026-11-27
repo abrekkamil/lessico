@@ -96,9 +96,9 @@ for (const entry of index.topics || []) {
   for (const step of steps) {
     if (!step.title_en?.trim() || !step.explanation_en?.trim())
       fail(label, "a guided step needs a title and explanation");
-    if (step.example_ids?.length !== 2 || new Set(step.example_ids).size !== 2 ||
+    if (!step.example_ids?.length || new Set(step.example_ids).size !== step.example_ids.length ||
         !step.example_ids.every(id => examples.has(id)))
-      fail(label, `"${step.title_en}" needs two distinct example IDs`);
+      fail(label, `"${step.title_en}" needs one or more distinct example IDs`);
     if (!step.exercise_ids?.length) fail(label, `"${step.title_en}" needs practice questions`);
     for (const id of step.exercise_ids || []) {
       if (!exercises.get(id)?.scored || guided.has(id))

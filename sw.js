@@ -1,7 +1,7 @@
 // Cache the shell so the app opens with no signal. The collection itself
 // lives in IndexedDB, not here.
-const CACHE = 'lessico-v17';
-const GRAMMAR_ASSET_VERSION = 3;
+const CACHE = 'lessico-v18';
+const GRAMMAR_ASSET_VERSION = 4;
 const grammarAsset = file => `./grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg',
                './reading/it.json', './reading/tr.json', grammarAsset('index.json'),
@@ -42,7 +42,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   event.respondWith(
-    fetch(request)
+    fetch(request, request.mode === 'navigate' ? { cache: 'no-cache' } : undefined)
       .then(response => {
         if (response.ok) {
           const copy = response.clone();

@@ -242,12 +242,12 @@ sentence and its grammar note are shown with normal and slow pronunciation.
 **Form + order** withholds one reviewed verb form: the learner types the form
 of the displayed lemma and then decides where it belongs. The feedback checks
 the form and the order separately. Italian has 83 reviewed verb-form
-sentences. Turkish has 24 for the present continuous with *-yor*. Feedback
+sentences. Turkish has 27 for the present continuous with *-yor*. Feedback
 helps the learner identify the tense and person ending.
 
-The generated source is `grammar/sentence-practice.json`: 283 short A1
+The generated source is `grammar/sentence-practice.json`: 286 short A1
 sentence pairs derived only from the published grammar examples (172 Italian,
-111 Turkish). `prepare-sentence-practice.mjs` validates and rebuilds it, and is
+114 Turkish). `prepare-sentence-practice.mjs` validates and rebuilds it, and is
 also run by `prepare-grammar-lessons.mjs`. Sentence rounds do not move word
 boxes, change due dates or write review rows, because one sentence tests
 several words and a grammar rule at once.
@@ -311,12 +311,14 @@ letters (I/ı, İ/i), two-way and four-way vowel harmony, plurals, nouns after
 numbers, personal and demonstrative pronouns, nominal sentences and basic
 word order. It continues with adjective–noun phrases, *değil*, nominal
 yes/no questions, *kim/ne/hangi*, the locative, and the present continuous
-with *-yor*. Each guided step has a rule, two examples with audio and a few
-questions with hints and feedback. The final test uses separate questions
-and shows corrections afterward. A lesson is learned at 80% with its
+with *-yor*. A lesson opens with its title and learning goals. The guided
+steps show a rule, worked examples with audio, then questions with hints and
+feedback. Each screen shows one explanation, example or question. The final
+test uses separate questions and shows corrections afterward. A lesson is
+learned at 80% with its
 required writing checks done, and comes back for review after 1, 3, 7, 14,
 30 and 60 days. Completed step bookmarks are stored on the current device.
-Tables, dialogues and additional examples are in **Lesson reference**.
+Tables, dialogues and additional examples are in **Lesson options → Lesson reference**.
 
 Grammar and reading are linked, not gated. A text shows the grammar it uses
 most under **Grammar in this text**, one tap from the lesson, and Back

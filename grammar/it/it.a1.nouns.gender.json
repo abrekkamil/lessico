@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.1",
+  "content_version": "1.1.0",
   "status": "ready",
   "mode": "topic_pack",
   "language": "it",
@@ -16,7 +16,8 @@
     "estimated_minutes": 15,
     "prerequisite_ids": [],
     "learning_objectives": [
-      "Recognize the grammatical gender of common singular nouns and use dictionary gender information."
+      "Recognize common noun-gender patterns and familiar exceptions.",
+      "Use m. and f. in dictionary entries, including for words ending in -e."
     ],
     "scope_included": [
       "common masculine and feminine endings",
@@ -62,9 +63,9 @@
       "critical": true
     },
     {
-      "id": "it.a1.nouns.gender.production",
-      "description_en": "Record and correct a noun’s grammatical gender in a new context.",
-      "capability": "production",
+      "id": "it.a1.nouns.gender.dictionary",
+      "description_en": "Read masculine and feminine labels on dictionary entries and vocabulary notes.",
+      "capability": "contextual",
       "critical": true
     }
   ],
@@ -566,30 +567,37 @@
     {
       "id": "it.a1.nouns.gender.q01",
       "type": "multiple_choice",
-      "stage": "notice",
+      "stage": "contextual",
       "difficulty": 1,
-      "instruction_en": "Choose the grammatical gender of the Italian noun.",
+      "instruction_en": "What does the dictionary label tell you about this noun?",
       "context_target": "",
-      "prompt_target": "«libro»",
-      "prompt_en": "Select maschile or femminile.",
+      "prompt_target": "bicchiere (m.)",
+      "prompt_en": "",
       "options": [
         {
           "id": "it.a1.nouns.gender.q01.option.01",
-          "text": "maschile",
+          "text": "It is masculine.",
           "correct": true,
           "error_type": "",
-          "explanation_en": "Correct: libro is maschile."
+          "explanation_en": "In a dictionary, m. stands for maschile. Bicchiere is masculine even though it ends in -e."
         },
         {
           "id": "it.a1.nouns.gender.q01.option.02",
-          "text": "femminile",
+          "text": "It is feminine.",
           "correct": false,
           "error_type": "noun_gender_confusion",
-          "explanation_en": "This noun is not feminine; check its recorded gender."
+          "explanation_en": "The dictionary label gives the gender. The final -e does not."
+        },
+        {
+          "id": "it.a1.nouns.gender.q01.option.03",
+          "text": "Its gender is unspecified.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "The dictionary label gives the gender. The final -e does not."
         }
       ],
       "accepted_answers": [
-        "maschile"
+        "It is masculine."
       ],
       "normalization": {
         "trim": true,
@@ -598,14 +606,15 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Look at the ending, then consider whether this noun is an exception.",
-        "If the ending does not decide the gender, recall the noun-and-gender pair."
+        "Read the abbreviation after the noun.",
+        "The label m. starts the Italian word maschile."
       ],
-      "feedback_correct_en": "Correct: libro is maschile.",
-      "feedback_wrong_en": "Check the recorded gender of libro, not only its last letter.",
-      "explanation_en": "libro is maschile.",
+      "feedback_correct_en": "In a dictionary, m. stands for maschile. Bicchiere is masculine even though it ends in -e.",
+      "feedback_wrong_en": "The dictionary label gives the gender. The final -e does not.",
+      "explanation_en": "In a dictionary, m. stands for maschile. Bicchiere is masculine even though it ends in -e.",
       "skill_ids": [
-        "it.a1.nouns.gender.regular"
+        "it.a1.nouns.gender.dictionary",
+        "it.a1.nouns.gender.e_endings"
       ],
       "verb_ids": [],
       "form_keys": [],
@@ -613,13 +622,12 @@
       "scored": true,
       "vocabulary": {
         "vocab_lemmas": [
-          "libro"
+          "bicchiere"
         ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "m."
         ],
-        "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
       }
     },
@@ -628,24 +636,24 @@
       "type": "multiple_choice",
       "stage": "notice",
       "difficulty": 1,
-      "instruction_en": "Choose the grammatical gender of the Italian noun.",
+      "instruction_en": "Choose the gender of this noun.",
       "context_target": "",
-      "prompt_target": "«sedia»",
-      "prompt_en": "Select maschile or femminile.",
+      "prompt_target": "sedia",
+      "prompt_en": "",
       "options": [
         {
           "id": "it.a1.nouns.gender.q02.option.01",
           "text": "maschile",
           "correct": false,
           "error_type": "noun_gender_confusion",
-          "explanation_en": "This noun is not masculine; check its recorded gender."
+          "explanation_en": "Sedia follows the common -a pattern."
         },
         {
           "id": "it.a1.nouns.gender.q02.option.02",
           "text": "femminile",
           "correct": true,
           "error_type": "",
-          "explanation_en": "Correct: sedia is femminile."
+          "explanation_en": "Sedia is feminine. It follows the common -a pattern."
         }
       ],
       "accepted_answers": [
@@ -658,12 +666,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Look at the ending, then consider whether this noun is an exception.",
-        "If the ending does not decide the gender, recall the noun-and-gender pair."
+        "Look at the last letter.",
+        "This noun follows the usual pattern for -a."
       ],
-      "feedback_correct_en": "Correct: sedia is femminile.",
-      "feedback_wrong_en": "Check the recorded gender of sedia, not only its last letter.",
-      "explanation_en": "sedia is femminile.",
+      "feedback_correct_en": "Sedia is feminine. It follows the common -a pattern.",
+      "feedback_wrong_en": "Sedia follows the common -a pattern.",
+      "explanation_en": "Sedia is feminine. It follows the common -a pattern.",
       "skill_ids": [
         "it.a1.nouns.gender.regular"
       ],
@@ -687,29 +695,36 @@
       "id": "it.a1.nouns.gender.q03",
       "type": "multiple_choice",
       "stage": "controlled",
-      "difficulty": 1,
-      "instruction_en": "Choose the grammatical gender of the Italian noun.",
+      "difficulty": 2,
+      "instruction_en": "Which of these nouns ending in -e is masculine?",
       "context_target": "",
-      "prompt_target": "«cane»",
-      "prompt_en": "Select maschile or femminile.",
+      "prompt_target": "cane · chiave · notte",
+      "prompt_en": "",
       "options": [
         {
           "id": "it.a1.nouns.gender.q03.option.01",
-          "text": "maschile",
+          "text": "cane",
           "correct": true,
           "error_type": "",
-          "explanation_en": "Correct: cane is maschile."
+          "explanation_en": "Cane is masculine. Chiave and notte are feminine, even though they also end in -e."
         },
         {
           "id": "it.a1.nouns.gender.q03.option.02",
-          "text": "femminile",
+          "text": "chiave",
           "correct": false,
           "error_type": "noun_gender_confusion",
-          "explanation_en": "This noun is not feminine; check its recorded gender."
+          "explanation_en": "Remember the recorded gender for each noun. Chiave and notte are feminine."
+        },
+        {
+          "id": "it.a1.nouns.gender.q03.option.03",
+          "text": "notte",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Remember the recorded gender for each noun. Chiave and notte are feminine."
         }
       ],
       "accepted_answers": [
-        "maschile"
+        "cane"
       ],
       "normalization": {
         "trim": true,
@@ -718,12 +733,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Look at the ending, then consider whether this noun is an exception.",
-        "If the ending does not decide the gender, recall the noun-and-gender pair."
+        "All three words have the same ending, so the ending alone cannot help.",
+        "Chiave and notte have the feminine label."
       ],
-      "feedback_correct_en": "Correct: cane is maschile.",
-      "feedback_wrong_en": "Check the recorded gender of cane, not only its last letter.",
-      "explanation_en": "cane is maschile.",
+      "feedback_correct_en": "Cane is masculine. Chiave and notte are feminine, even though they also end in -e.",
+      "feedback_wrong_en": "Remember the recorded gender for each noun. Chiave and notte are feminine.",
+      "explanation_en": "Cane is masculine. Chiave and notte are feminine, even though they also end in -e.",
       "skill_ids": [
         "it.a1.nouns.gender.e_endings"
       ],
@@ -733,12 +748,11 @@
       "scored": true,
       "vocabulary": {
         "vocab_lemmas": [
-          "cane"
+          "cane",
+          "chiave",
+          "notte"
         ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
+        "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
       }
@@ -748,452 +762,24 @@
       "type": "multiple_choice",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Choose the grammatical gender of the Italian noun.",
+      "instruction_en": "Choose the gender of this noun.",
       "context_target": "",
-      "prompt_target": "«donna»",
-      "prompt_en": "Select maschile or femminile.",
+      "prompt_target": "scuola",
+      "prompt_en": "",
       "options": [
         {
           "id": "it.a1.nouns.gender.q04.option.01",
-          "text": "maschile",
-          "correct": false,
-          "error_type": "noun_gender_confusion",
-          "explanation_en": "This noun is not masculine; check its recorded gender."
+          "text": "femminile",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Scuola is feminine. Its final -a follows the common pattern."
         },
         {
           "id": "it.a1.nouns.gender.q04.option.02",
-          "text": "femminile",
-          "correct": true,
-          "error_type": "",
-          "explanation_en": "Correct: donna is femminile."
-        }
-      ],
-      "accepted_answers": [
-        "femminile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Look at the ending, then consider whether this noun is an exception.",
-        "If the ending does not decide the gender, recall the noun-and-gender pair."
-      ],
-      "feedback_correct_en": "Correct: donna is femminile.",
-      "feedback_wrong_en": "Check the recorded gender of donna, not only its last letter.",
-      "explanation_en": "donna is femminile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.regular"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "choice",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "donna"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "it.a1.nouns.gender.q05",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 2,
-      "instruction_en": "Write exactly maschile or femminile. Do not write an article.",
-      "context_target": "",
-      "prompt_target": "«tavolo» → ____",
-      "prompt_en": "Identify the grammatical gender of tavolo.",
-      "options": [],
-      "accepted_answers": [
-        "maschile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Think about the noun’s gender, not the object’s meaning.",
-        "Use the usual ending rule unless this is a checked exception."
-      ],
-      "feedback_correct_en": "Correct: tavolo is maschile.",
-      "feedback_wrong_en": "tavolo is maschile; learn the noun and label together.",
-      "explanation_en": "The correct gender of tavolo is maschile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.regular"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "tavolo"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "it.a1.nouns.gender.q06",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 2,
-      "instruction_en": "Write exactly maschile or femminile. Do not write an article.",
-      "context_target": "",
-      "prompt_target": "«borsa» → ____",
-      "prompt_en": "Identify the grammatical gender of borsa.",
-      "options": [],
-      "accepted_answers": [
-        "femminile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Think about the noun’s gender, not the object’s meaning.",
-        "Use the usual ending rule unless this is a checked exception."
-      ],
-      "feedback_correct_en": "Correct: borsa is femminile.",
-      "feedback_wrong_en": "borsa is femminile; learn the noun and label together.",
-      "explanation_en": "The correct gender of borsa is femminile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.regular"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "borsa"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "it.a1.nouns.gender.q07",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 2,
-      "instruction_en": "Write exactly maschile or femminile. Do not write an article.",
-      "context_target": "",
-      "prompt_target": "«cuore» → ____",
-      "prompt_en": "Identify the grammatical gender of cuore.",
-      "options": [],
-      "accepted_answers": [
-        "maschile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Think about the noun’s gender, not the object’s meaning.",
-        "Use the usual ending rule unless this is a checked exception."
-      ],
-      "feedback_correct_en": "Correct: cuore is maschile.",
-      "feedback_wrong_en": "cuore is maschile; learn the noun and label together.",
-      "explanation_en": "The correct gender of cuore is maschile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.e_endings"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "cuore"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "it.a1.nouns.gender.q08",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 2,
-      "instruction_en": "Write exactly maschile or femminile. Do not write an article.",
-      "context_target": "",
-      "prompt_target": "«notte» → ____",
-      "prompt_en": "Identify the grammatical gender of notte.",
-      "options": [],
-      "accepted_answers": [
-        "femminile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Think about the noun’s gender, not the object’s meaning.",
-        "Use the usual ending rule unless this is a checked exception."
-      ],
-      "feedback_correct_en": "Correct: notte is femminile.",
-      "feedback_wrong_en": "notte is femminile; learn the noun and label together.",
-      "explanation_en": "The correct gender of notte is femminile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.e_endings"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "notte"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "it.a1.nouns.gender.q09",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 2,
-      "instruction_en": "Write exactly maschile or femminile. Do not write an article.",
-      "context_target": "",
-      "prompt_target": "«problema» → ____",
-      "prompt_en": "Identify the grammatical gender of problema.",
-      "options": [],
-      "accepted_answers": [
-        "maschile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Think about the noun’s gender, not the object’s meaning.",
-        "Use the usual ending rule unless this is a checked exception."
-      ],
-      "feedback_correct_en": "Correct: problema is maschile.",
-      "feedback_wrong_en": "problema is maschile; learn the noun and label together.",
-      "explanation_en": "The correct gender of problema is maschile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.exceptions"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "problema"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "it.a1.nouns.gender.q10",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 2,
-      "instruction_en": "Write exactly maschile or femminile. Do not write an article.",
-      "context_target": "",
-      "prompt_target": "«mano» → ____",
-      "prompt_en": "Identify the grammatical gender of mano.",
-      "options": [],
-      "accepted_answers": [
-        "femminile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Think about the noun’s gender, not the object’s meaning.",
-        "Use the usual ending rule unless this is a checked exception."
-      ],
-      "feedback_correct_en": "Correct: mano is femminile.",
-      "feedback_wrong_en": "mano is femminile; learn the noun and label together.",
-      "explanation_en": "The correct gender of mano is femminile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.exceptions"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "mano"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "it.a1.nouns.gender.q11",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 2,
-      "instruction_en": "Write exactly maschile or femminile. Do not write an article.",
-      "context_target": "",
-      "prompt_target": "«foto» → ____",
-      "prompt_en": "Identify the grammatical gender of foto.",
-      "options": [],
-      "accepted_answers": [
-        "femminile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Think about the noun’s gender, not the object’s meaning.",
-        "Use the usual ending rule unless this is a checked exception."
-      ],
-      "feedback_correct_en": "Correct: foto is femminile.",
-      "feedback_wrong_en": "foto is femminile; learn the noun and label together.",
-      "explanation_en": "The correct gender of foto is femminile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.exceptions"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "foto"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "it.a1.nouns.gender.q12",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 2,
-      "instruction_en": "Write exactly maschile or femminile. Do not write an article.",
-      "context_target": "",
-      "prompt_target": "«museo» → ____",
-      "prompt_en": "Identify the grammatical gender of museo.",
-      "options": [],
-      "accepted_answers": [
-        "maschile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Think about the noun’s gender, not the object’s meaning.",
-        "Use the usual ending rule unless this is a checked exception."
-      ],
-      "feedback_correct_en": "Correct: museo is maschile.",
-      "feedback_wrong_en": "museo is maschile; learn the noun and label together.",
-      "explanation_en": "The correct gender of museo is maschile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.regular"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "museo"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "it.a1.nouns.gender.q13",
-      "type": "multiple_choice",
-      "stage": "contextual",
-      "difficulty": 2,
-      "instruction_en": "In a home vocabulary list, choose the gender for the word.",
-      "context_target": "Casa: porta, finestra, camera.",
-      "prompt_target": "«porta»",
-      "prompt_en": "Select maschile or femminile.",
-      "options": [
-        {
-          "id": "it.a1.nouns.gender.q13.option.01",
-          "text": "femminile",
-          "correct": true,
-          "error_type": "",
-          "explanation_en": "Correct: porta is femminile."
-        },
-        {
-          "id": "it.a1.nouns.gender.q13.option.02",
           "text": "maschile",
           "correct": false,
           "error_type": "noun_gender_confusion",
-          "explanation_en": "This noun is not masculine; check its recorded gender."
+          "explanation_en": "Scuola follows the common -a pattern."
         }
       ],
       "accepted_answers": [
@@ -1206,177 +792,18 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Look at the ending, then consider whether this noun is an exception.",
-        "If the ending does not decide the gender, recall the noun-and-gender pair."
+        "Look at the final letter.",
+        "Scuola follows the common pattern for -a."
       ],
-      "feedback_correct_en": "Correct: porta is femminile.",
-      "feedback_wrong_en": "Check the recorded gender of porta, not only its last letter.",
-      "explanation_en": "porta is femminile.",
+      "feedback_correct_en": "Scuola is feminine. Its final -a follows the common pattern.",
+      "feedback_wrong_en": "Scuola follows the common -a pattern.",
+      "explanation_en": "Scuola is feminine. Its final -a follows the common pattern.",
       "skill_ids": [
         "it.a1.nouns.gender.regular"
       ],
       "verb_ids": [],
       "form_keys": [],
       "scoring_mode": "choice",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "porta",
-          "casa",
-          "finestra",
-          "camera"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "it.a1.nouns.gender.q14",
-      "type": "multiple_choice",
-      "stage": "contextual",
-      "difficulty": 2,
-      "instruction_en": "In a food vocabulary list, choose the noun’s grammatical gender.",
-      "context_target": "Cucina: pane, piatto, tazza.",
-      "prompt_target": "«pane»",
-      "prompt_en": "Select maschile or femminile.",
-      "options": [
-        {
-          "id": "it.a1.nouns.gender.q14.option.01",
-          "text": "femminile",
-          "correct": false,
-          "error_type": "noun_gender_confusion",
-          "explanation_en": "This noun is not feminine; check its recorded gender."
-        },
-        {
-          "id": "it.a1.nouns.gender.q14.option.02",
-          "text": "maschile",
-          "correct": true,
-          "error_type": "",
-          "explanation_en": "Correct: pane is maschile."
-        }
-      ],
-      "accepted_answers": [
-        "maschile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Look at the ending, then consider whether this noun is an exception.",
-        "If the ending does not decide the gender, recall the noun-and-gender pair."
-      ],
-      "feedback_correct_en": "Correct: pane is maschile.",
-      "feedback_wrong_en": "Check the recorded gender of pane, not only its last letter.",
-      "explanation_en": "pane is maschile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.e_endings"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "choice",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "pane",
-          "cucina",
-          "piatto",
-          "tazza"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "it.a1.nouns.gender.q15",
-      "type": "transform",
-      "stage": "controlled",
-      "difficulty": 3,
-      "instruction_en": "Replace the incorrect label with the correct one. Write only the new label.",
-      "context_target": "",
-      "prompt_target": "«zaino» → femminile",
-      "prompt_en": "Supply the correct gender label.",
-      "options": [],
-      "accepted_answers": [
-        "maschile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "The given label is wrong; recall this noun’s dictionary gender.",
-        "Write one of the two gender labels from the lesson."
-      ],
-      "feedback_correct_en": "Correct: the noun zaino is masculine (maschile).",
-      "feedback_wrong_en": "The noun zaino is masculine (maschile).",
-      "explanation_en": "The noun zaino has masculine grammatical gender (maschile).",
-      "skill_ids": [
-        "it.a1.nouns.gender.regular",
-        "it.a1.nouns.gender.production"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "zaino"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the complete answer"
-    },
-    {
-      "id": "it.a1.nouns.gender.q16",
-      "type": "error_correction",
-      "stage": "controlled",
-      "difficulty": 3,
-      "instruction_en": "Correct the erroneous gender label by writing only the correct label.",
-      "context_target": "",
-      "prompt_target": "«scuola» → maschile",
-      "prompt_en": "Supply the correct gender label.",
-      "options": [],
-      "accepted_answers": [
-        "femminile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "The given label is wrong; recall this noun’s dictionary gender.",
-        "Write one of the two gender labels from the lesson."
-      ],
-      "feedback_correct_en": "Correct: the noun scuola is feminine (femminile).",
-      "feedback_wrong_en": "The noun scuola is feminine (femminile).",
-      "explanation_en": "The noun scuola has feminine grammatical gender (femminile).",
-      "skill_ids": [
-        "it.a1.nouns.gender.regular",
-        "it.a1.nouns.gender.production"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
       "scored": true,
       "vocabulary": {
         "vocab_lemmas": [
@@ -1388,87 +815,35 @@
         ],
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the corrected form"
-    },
-    {
-      "id": "it.a1.nouns.gender.q17",
-      "type": "guided_production",
-      "stage": "production",
-      "difficulty": 4,
-      "instruction_en": "Write the gender of each noun in a brief vocabulary note.",
-      "context_target": "",
-      "prompt_target": "«mela»; «bicchiere»",
-      "prompt_en": "Write your own answer, then compare with the criteria.",
-      "options": [],
-      "accepted_answers": [],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Choose a noun and recall whether its gender is regular or exceptional.",
-        "Write one gender label next to each requested noun."
-      ],
-      "feedback_correct_en": "Your labels are consistent with the reference noun genders.",
-      "feedback_wrong_en": "Check each noun and use maschile or femminile accurately.",
-      "explanation_en": "mela is femminile; bicchiere is maschile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.production"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "self_check",
-      "scored": false,
-      "rubric": {
-        "criteria_en": [
-          "mela is femminile; bicchiere is maschile.",
-          "Use the exact labels maschile and femminile.",
-          "Do not add articles or plural forms."
-        ]
-      },
-      "vocabulary": {
-        "vocab_lemmas": [
-          "mela",
-          "bicchiere"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
       }
     },
     {
-      "id": "it.a1.nouns.gender.q18",
+      "id": "it.a1.nouns.gender.q05",
       "type": "multiple_choice",
-      "stage": "transfer",
-      "difficulty": 3,
-      "instruction_en": "Unseen transfer: identify the gender of this noun without using an article.",
+      "stage": "contextual",
+      "difficulty": 1,
+      "instruction_en": "Which noun is marked masculine in this vocabulary list?",
       "context_target": "",
-      "prompt_target": "«ombrello»",
-      "prompt_en": "Select maschile or femminile.",
+      "prompt_target": "tavolo (m.) · borsa (f.)",
+      "prompt_en": "",
       "options": [
         {
-          "id": "it.a1.nouns.gender.q18.option.01",
-          "text": "maschile",
-          "correct": true,
-          "error_type": "",
-          "explanation_en": "Correct: ombrello is maschile."
-        },
-        {
-          "id": "it.a1.nouns.gender.q18.option.02",
-          "text": "femminile",
+          "id": "it.a1.nouns.gender.q05.option.01",
+          "text": "borsa",
           "correct": false,
           "error_type": "noun_gender_confusion",
-          "explanation_en": "This noun is not feminine; check its recorded gender."
+          "explanation_en": "Read the label after each noun. Borsa is marked f."
+        },
+        {
+          "id": "it.a1.nouns.gender.q05.option.02",
+          "text": "tavolo",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Tavolo has m., which stands for maschile. Borsa has f., short for femminile."
         }
       ],
       "accepted_answers": [
-        "maschile"
+        "tavolo"
       ],
       "normalization": {
         "trim": true,
@@ -1477,13 +852,14 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Look at the ending, then consider whether this noun is an exception.",
-        "If the ending does not decide the gender, recall the noun-and-gender pair."
+        "Look at the letter in parentheses after each noun.",
+        "The masculine label is abbreviated m."
       ],
-      "feedback_correct_en": "Correct: ombrello is maschile.",
-      "feedback_wrong_en": "Check the recorded gender of ombrello, not only its last letter.",
-      "explanation_en": "ombrello is maschile.",
+      "feedback_correct_en": "Tavolo has m., which stands for maschile. Borsa has f., short for femminile.",
+      "feedback_wrong_en": "Read the label after each noun. Borsa is marked f.",
+      "explanation_en": "Tavolo has m., which stands for maschile. Borsa has f., short for femminile.",
       "skill_ids": [
+        "it.a1.nouns.gender.dictionary",
         "it.a1.nouns.gender.regular"
       ],
       "verb_ids": [],
@@ -1492,39 +868,308 @@
       "scored": true,
       "vocabulary": {
         "vocab_lemmas": [
-          "ombrello"
+          "tavolo",
+          "borsa"
         ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "m.",
+          "f."
         ],
-        "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
       }
     },
     {
-      "id": "it.a1.nouns.gender.q19",
+      "id": "it.a1.nouns.gender.q06",
       "type": "multiple_choice",
       "stage": "transfer",
-      "difficulty": 3,
-      "instruction_en": "Unseen transfer: identify the gender of this noun without using an article.",
+      "difficulty": 2,
+      "instruction_en": "Choose the vocabulary note with both nouns correctly labelled.",
       "context_target": "",
-      "prompt_target": "«fontana»",
-      "prompt_en": "Select maschile or femminile.",
+      "prompt_target": "zaino · mela",
+      "prompt_en": "",
       "options": [
         {
-          "id": "it.a1.nouns.gender.q19.option.01",
+          "id": "it.a1.nouns.gender.q06.option.01",
+          "text": "zaino (m.) · mela (m.)",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "At least one noun has the wrong label. Check each noun separately."
+        },
+        {
+          "id": "it.a1.nouns.gender.q06.option.02",
+          "text": "zaino (f.) · mela (m.)",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "At least one noun has the wrong label. Check each noun separately."
+        },
+        {
+          "id": "it.a1.nouns.gender.q06.option.03",
+          "text": "zaino (m.) · mela (f.)",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Zaino is masculine and mela is feminine. Both follow the usual patterns for their endings."
+        }
+      ],
+      "accepted_answers": [
+        "zaino (m.) · mela (f.)"
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check both labels before choosing.",
+        "Zaino follows the usual masculine pattern for nouns ending in -o."
+      ],
+      "feedback_correct_en": "Zaino is masculine and mela is feminine. Both follow the usual patterns for their endings.",
+      "feedback_wrong_en": "At least one noun has the wrong label. Check each noun separately.",
+      "explanation_en": "Zaino is masculine and mela is feminine. Both follow the usual patterns for their endings.",
+      "skill_ids": [
+        "it.a1.nouns.gender.regular",
+        "it.a1.nouns.gender.dictionary"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "zaino",
+          "mela"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "m.",
+          "f."
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q07",
+      "type": "multiple_choice",
+      "stage": "contextual",
+      "difficulty": 2,
+      "instruction_en": "What do these two nouns show about the ending -e?",
+      "context_target": "",
+      "prompt_target": "cuore (m.) · stazione (f.)",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q07.option.01",
+          "text": "Both nouns are masculine.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "The two nouns share the last letter, but their dictionary labels differ."
+        },
+        {
+          "id": "it.a1.nouns.gender.q07.option.02",
+          "text": "One is masculine and one is feminine.",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Cuore is masculine and stazione is feminine. The same ending can occur in both genders."
+        },
+        {
+          "id": "it.a1.nouns.gender.q07.option.03",
+          "text": "Both nouns are feminine.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "The two nouns share the last letter, but their dictionary labels differ."
+        }
+      ],
+      "accepted_answers": [
+        "One is masculine and one is feminine."
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Read the label after each word.",
+        "m. is masculine and f. is feminine."
+      ],
+      "feedback_correct_en": "Cuore is masculine and stazione is feminine. The same ending can occur in both genders.",
+      "feedback_wrong_en": "The two nouns share the last letter, but their dictionary labels differ.",
+      "explanation_en": "Cuore is masculine and stazione is feminine. The same ending can occur in both genders.",
+      "skill_ids": [
+        "it.a1.nouns.gender.e_endings",
+        "it.a1.nouns.gender.dictionary"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cuore",
+          "stazione"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "m.",
+          "f."
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 2,
+      "instruction_en": "Which statement about these words is correct?",
+      "context_target": "",
+      "prompt_target": "fiore (m.) · notte (f.)",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q08.option.01",
+          "text": "Only masculine nouns end in -e.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Read both labels before drawing a rule about -e."
+        },
+        {
+          "id": "it.a1.nouns.gender.q08.option.02",
+          "text": "Only feminine nouns end in -e.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Read both labels before drawing a rule about -e."
+        },
+        {
+          "id": "it.a1.nouns.gender.q08.option.03",
+          "text": "Nouns ending in -e can have either gender.",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Fiore is masculine and notte is feminine. Learn the gender along with each noun in -e."
+        }
+      ],
+      "accepted_answers": [
+        "Nouns ending in -e can have either gender."
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Compare both the endings and the labels.",
+        "The two labels are different even though both words end in -e."
+      ],
+      "feedback_correct_en": "Fiore is masculine and notte is feminine. Learn the gender along with each noun in -e.",
+      "feedback_wrong_en": "Read both labels before drawing a rule about -e.",
+      "explanation_en": "Fiore is masculine and notte is feminine. Learn the gender along with each noun in -e.",
+      "skill_ids": [
+        "it.a1.nouns.gender.e_endings",
+        "it.a1.nouns.gender.dictionary"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "fiore",
+          "notte"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "m.",
+          "f."
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q09",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 2,
+      "instruction_en": "Pick the correct dictionary label for this exception.",
+      "context_target": "",
+      "prompt_target": "problema",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q09.option.01",
+          "text": "problema (f.)",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Problema is a taught exception to the usual -a pattern."
+        },
+        {
+          "id": "it.a1.nouns.gender.q09.option.02",
+          "text": "problema (m.)",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Problema is masculine even though it ends in -a."
+        }
+      ],
+      "accepted_answers": [
+        "problema (m.)"
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "This is one of the lesson's exceptions.",
+        "The usual guess for final -a is reversed here."
+      ],
+      "feedback_correct_en": "Problema is masculine even though it ends in -a.",
+      "feedback_wrong_en": "Problema is a taught exception to the usual -a pattern.",
+      "explanation_en": "Problema is masculine even though it ends in -a.",
+      "skill_ids": [
+        "it.a1.nouns.gender.exceptions",
+        "it.a1.nouns.gender.dictionary"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "problema"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "m.",
+          "f."
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q10",
+      "type": "multiple_choice",
+      "stage": "contextual",
+      "difficulty": 2,
+      "instruction_en": "Choose the gender of this noun.",
+      "context_target": "",
+      "prompt_target": "mano",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q10.option.01",
           "text": "maschile",
           "correct": false,
           "error_type": "noun_gender_confusion",
-          "explanation_en": "This noun is not masculine; check its recorded gender."
+          "explanation_en": "Mano is one of the feminine exceptions in -o."
         },
         {
-          "id": "it.a1.nouns.gender.q19.option.02",
+          "id": "it.a1.nouns.gender.q10.option.02",
           "text": "femminile",
           "correct": true,
           "error_type": "",
-          "explanation_en": "Correct: fontana is femminile."
+          "explanation_en": "Mano is feminine despite its final -o."
         }
       ],
       "accepted_answers": [
@@ -1537,234 +1182,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Look at the ending, then consider whether this noun is an exception.",
-        "If the ending does not decide the gender, recall the noun-and-gender pair."
+        "Recall the lesson's familiar exception ending in -o.",
+        "Mano does not follow the usual -o pattern."
       ],
-      "feedback_correct_en": "Correct: fontana is femminile.",
-      "feedback_wrong_en": "Check the recorded gender of fontana, not only its last letter.",
-      "explanation_en": "fontana is femminile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.regular"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "choice",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "fontana"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "it.a1.nouns.gender.q20",
-      "type": "guided_production",
-      "stage": "transfer",
-      "difficulty": 4,
-      "instruction_en": "Unseen transfer: make two noun–gender pairs in Italian.",
-      "context_target": "",
-      "prompt_target": "«parco»; «spiaggia»",
-      "prompt_en": "Write your own answer, then compare with the criteria.",
-      "options": [],
-      "accepted_answers": [],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Choose a noun and recall whether its gender is regular or exceptional.",
-        "Write one gender label next to each requested noun."
-      ],
-      "feedback_correct_en": "Your labels are consistent with the reference noun genders.",
-      "feedback_wrong_en": "Check each noun and use maschile or femminile accurately.",
-      "explanation_en": "parco is maschile; spiaggia is femminile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.production"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "self_check",
-      "scored": false,
-      "rubric": {
-        "criteria_en": [
-          "parco is maschile; spiaggia is femminile.",
-          "Use the exact labels maschile and femminile.",
-          "Do not add articles or plural forms."
-        ]
-      },
-      "vocabulary": {
-        "vocab_lemmas": [
-          "parco",
-          "spiaggia"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "it.a1.nouns.gender.q21",
-      "type": "guided_production",
-      "stage": "transfer",
-      "difficulty": 4,
-      "instruction_en": "Unseen transfer: write the gender of both nouns in -e and say in English why the ending alone is not enough.",
-      "context_target": "",
-      "prompt_target": "«stazione»; «dente»",
-      "prompt_en": "Write your own answer, then compare with the criteria.",
-      "options": [],
-      "accepted_answers": [],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Choose a noun and recall whether its gender is regular or exceptional.",
-        "Write one gender label next to each requested noun."
-      ],
-      "feedback_correct_en": "Your labels are consistent with the reference noun genders.",
-      "feedback_wrong_en": "Check each noun and use maschile or femminile accurately.",
-      "explanation_en": "stazione is femminile; dente is maschile; -e does not uniquely identify noun gender.",
-      "skill_ids": [
-        "it.a1.nouns.gender.e_endings"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "self_check",
-      "scored": false,
-      "rubric": {
-        "criteria_en": [
-          "stazione is femminile; dente is maschile; -e does not uniquely identify noun gender.",
-          "Use the exact labels maschile and femminile.",
-          "Do not add articles or plural forms."
-        ]
-      },
-      "vocabulary": {
-        "vocab_lemmas": [
-          "stazione",
-          "dente"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "it.a1.nouns.gender.q22",
-      "type": "multiple_choice",
-      "stage": "review",
-      "difficulty": 3,
-      "instruction_en": "Delayed mixed review: select the noun’s gender.",
-      "context_target": "",
-      "prompt_target": "«nome»",
-      "prompt_en": "Select maschile or femminile.",
-      "options": [
-        {
-          "id": "it.a1.nouns.gender.q22.option.01",
-          "text": "maschile",
-          "correct": true,
-          "error_type": "",
-          "explanation_en": "Correct: nome is maschile."
-        },
-        {
-          "id": "it.a1.nouns.gender.q22.option.02",
-          "text": "femminile",
-          "correct": false,
-          "error_type": "noun_gender_confusion",
-          "explanation_en": "This noun is not feminine; check its recorded gender."
-        }
-      ],
-      "accepted_answers": [
-        "maschile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Look at the ending, then consider whether this noun is an exception.",
-        "If the ending does not decide the gender, recall the noun-and-gender pair."
-      ],
-      "feedback_correct_en": "Correct: nome is maschile.",
-      "feedback_wrong_en": "Check the recorded gender of nome, not only its last letter.",
-      "explanation_en": "nome is maschile.",
-      "skill_ids": [
-        "it.a1.nouns.gender.e_endings"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "choice",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "nome"
-        ],
-        "out_of_list_lemmas": [
-          "femminile",
-          "maschile"
-        ],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "it.a1.nouns.gender.q23",
-      "type": "multiple_choice",
-      "stage": "review",
-      "difficulty": 3,
-      "instruction_en": "Delayed mixed review: select the noun’s gender.",
-      "context_target": "",
-      "prompt_target": "«radio»",
-      "prompt_en": "Select maschile or femminile.",
-      "options": [
-        {
-          "id": "it.a1.nouns.gender.q23.option.01",
-          "text": "maschile",
-          "correct": false,
-          "error_type": "noun_gender_confusion",
-          "explanation_en": "This noun is not masculine; check its recorded gender."
-        },
-        {
-          "id": "it.a1.nouns.gender.q23.option.02",
-          "text": "femminile",
-          "correct": true,
-          "error_type": "",
-          "explanation_en": "Correct: radio is femminile."
-        }
-      ],
-      "accepted_answers": [
-        "femminile"
-      ],
-      "normalization": {
-        "trim": true,
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Look at the ending, then consider whether this noun is an exception.",
-        "If the ending does not decide the gender, recall the noun-and-gender pair."
-      ],
-      "feedback_correct_en": "Correct: radio is femminile.",
-      "feedback_wrong_en": "Check the recorded gender of radio, not only its last letter.",
-      "explanation_en": "radio is femminile.",
+      "feedback_correct_en": "Mano is feminine despite its final -o.",
+      "feedback_wrong_en": "Mano is one of the feminine exceptions in -o.",
+      "explanation_en": "Mano is feminine despite its final -o.",
       "skill_ids": [
         "it.a1.nouns.gender.exceptions"
       ],
@@ -1774,12 +1197,540 @@
       "scored": true,
       "vocabulary": {
         "vocab_lemmas": [
-          "radio"
+          "mano"
         ],
         "out_of_list_lemmas": [
           "femminile",
           "maschile"
         ],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q11",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Which noun ending in -o is feminine?",
+      "context_target": "",
+      "prompt_target": "foto · libro",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q11.option.01",
+          "text": "foto",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Foto is feminine. Libro follows the usual masculine pattern for -o."
+        },
+        {
+          "id": "it.a1.nouns.gender.q11.option.02",
+          "text": "libro",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Libro is masculine. Foto is a feminine exception."
+        }
+      ],
+      "accepted_answers": [
+        "foto"
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One word follows the common pattern and the other is an exception.",
+        "Libro is a typical masculine noun ending in -o."
+      ],
+      "feedback_correct_en": "Foto is feminine. Libro follows the usual masculine pattern for -o.",
+      "feedback_wrong_en": "Libro is masculine. Foto is a feminine exception.",
+      "explanation_en": "Foto is feminine. Libro follows the usual masculine pattern for -o.",
+      "skill_ids": [
+        "it.a1.nouns.gender.exceptions",
+        "it.a1.nouns.gender.regular"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "foto",
+          "libro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q12",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "You meet an unfamiliar singular noun ending in -e. How can you find its gender?",
+      "context_target": "",
+      "prompt_target": "",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q12.option.01",
+          "text": "Count the syllables.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Use the recorded gender. Neither the syllable count nor -e is enough."
+        },
+        {
+          "id": "it.a1.nouns.gender.q12.option.02",
+          "text": "Read its dictionary gender label.",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "A dictionary records the noun's gender. The ending -e, or the length of the word, cannot determine it."
+        },
+        {
+          "id": "it.a1.nouns.gender.q12.option.03",
+          "text": "Choose feminine because it ends in -e.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Use the recorded gender. Neither the syllable count nor -e is enough."
+        }
+      ],
+      "accepted_answers": [
+        "Read its dictionary gender label."
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The ending alone cannot determine the gender.",
+        "Look for a label such as m. or f."
+      ],
+      "feedback_correct_en": "A dictionary records the noun's gender. The ending -e, or the length of the word, cannot determine it.",
+      "feedback_wrong_en": "Use the recorded gender. Neither the syllable count nor -e is enough.",
+      "explanation_en": "A dictionary records the noun's gender. The ending -e, or the length of the word, cannot determine it.",
+      "skill_ids": [
+        "it.a1.nouns.gender.e_endings",
+        "it.a1.nouns.gender.dictionary"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q13",
+      "type": "multiple_choice",
+      "stage": "contextual",
+      "difficulty": 1,
+      "instruction_en": "Which word belongs in the feminine group?",
+      "context_target": "",
+      "prompt_target": "porta · ombrello · letto",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q13.option.01",
+          "text": "ombrello",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Read all three words. The feminine noun follows the usual -a pattern."
+        },
+        {
+          "id": "it.a1.nouns.gender.q13.option.02",
+          "text": "letto",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Read all three words. The feminine noun follows the usual -a pattern."
+        },
+        {
+          "id": "it.a1.nouns.gender.q13.option.03",
+          "text": "porta",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Porta is feminine. Ombrello and letto are masculine."
+        }
+      ],
+      "accepted_answers": [
+        "porta"
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the ends of the three words.",
+        "Two follow the usual -o pattern and one follows the usual -a pattern."
+      ],
+      "feedback_correct_en": "Porta is feminine. Ombrello and letto are masculine.",
+      "feedback_wrong_en": "Read all three words. The feminine noun follows the usual -a pattern.",
+      "explanation_en": "Porta is feminine. Ombrello and letto are masculine.",
+      "skill_ids": [
+        "it.a1.nouns.gender.regular"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "porta",
+          "ombrello",
+          "letto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q14",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Which word has the same gender as pane?",
+      "context_target": "",
+      "prompt_target": "pane (m.)",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q14.option.01",
+          "text": "tazza",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Match the gender of pane, not just the endings of the options."
+        },
+        {
+          "id": "it.a1.nouns.gender.q14.option.02",
+          "text": "dente",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Dente and pane are masculine. Tazza and fontana are feminine."
+        },
+        {
+          "id": "it.a1.nouns.gender.q14.option.03",
+          "text": "fontana",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Match the gender of pane, not just the endings of the options."
+        }
+      ],
+      "accepted_answers": [
+        "dente"
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Start with the label given for pane.",
+        "Match the dictionary gender of pane with the recorded gender of each option."
+      ],
+      "feedback_correct_en": "Dente and pane are masculine. Tazza and fontana are feminine.",
+      "feedback_wrong_en": "Match the gender of pane, not just the endings of the options.",
+      "explanation_en": "Dente and pane are masculine. Tazza and fontana are feminine.",
+      "skill_ids": [
+        "it.a1.nouns.gender.e_endings",
+        "it.a1.nouns.gender.regular",
+        "it.a1.nouns.gender.dictionary"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "pane",
+          "tazza",
+          "dente",
+          "fontana"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "m."
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q15",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Which English note reads both dictionary labels correctly?",
+      "context_target": "",
+      "prompt_target": "parco (m.) · spiaggia (f.)",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q15.option.01",
+          "text": "Parco is masculine. Spiaggia is feminine.",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "The m. beside parco means masculine. The f. beside spiaggia means feminine."
+        },
+        {
+          "id": "it.a1.nouns.gender.q15.option.02",
+          "text": "Parco is feminine. Spiaggia is masculine.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Match each noun to the label printed beside it."
+        },
+        {
+          "id": "it.a1.nouns.gender.q15.option.03",
+          "text": "Both words are masculine.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Match each noun to the label printed beside it."
+        }
+      ],
+      "accepted_answers": [
+        "Parco is masculine. Spiaggia is feminine."
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Read the abbreviation beside each word.",
+        "m. stands for maschile and f. stands for femminile."
+      ],
+      "feedback_correct_en": "The m. beside parco means masculine. The f. beside spiaggia means feminine.",
+      "feedback_wrong_en": "Match each noun to the label printed beside it.",
+      "explanation_en": "The m. beside parco means masculine. The f. beside spiaggia means feminine.",
+      "skill_ids": [
+        "it.a1.nouns.gender.dictionary"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "parco",
+          "spiaggia"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "m.",
+          "f."
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q16",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Which is the best rule for common singular nouns?",
+      "context_target": "",
+      "prompt_target": "",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q16.option.01",
+          "text": "All nouns ending in -o are masculine and all nouns ending in -a are feminine.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "The ending gives a clue. Exceptions mean the rule cannot be absolute."
+        },
+        {
+          "id": "it.a1.nouns.gender.q16.option.02",
+          "text": "Nouns ending in -e are always feminine.",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "The ending gives a clue. Exceptions mean the rule cannot be absolute."
+        },
+        {
+          "id": "it.a1.nouns.gender.q16.option.03",
+          "text": "Final -o often suggests masculine and final -a often suggests feminine.",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "The -o and -a endings give a useful clue, but common exceptions exist. Nouns in -e can have either gender."
+        }
+      ],
+      "accepted_answers": [
+        "Final -o often suggests masculine and final -a often suggests feminine."
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Remember the difference between an ending pattern and a rule without exceptions.",
+        "Think of problema and mano."
+      ],
+      "feedback_correct_en": "The -o and -a endings give a useful clue, but common exceptions exist. Nouns in -e can have either gender.",
+      "feedback_wrong_en": "The ending gives a clue. Exceptions mean the rule cannot be absolute.",
+      "explanation_en": "The -o and -a endings give a useful clue, but common exceptions exist. Nouns in -e can have either gender.",
+      "skill_ids": [
+        "it.a1.nouns.gender.regular",
+        "it.a1.nouns.gender.e_endings",
+        "it.a1.nouns.gender.exceptions"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Which noun breaks the usual pattern for words ending in -a?",
+      "context_target": "",
+      "prompt_target": "problema · casa · donna",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q17.option.01",
+          "text": "problema",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Problema is masculine. Casa and donna are feminine and follow the usual pattern."
+        },
+        {
+          "id": "it.a1.nouns.gender.q17.option.02",
+          "text": "casa",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Two words follow the common feminine -a pattern. Choose the exception."
+        },
+        {
+          "id": "it.a1.nouns.gender.q17.option.03",
+          "text": "donna",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Two words follow the common feminine -a pattern. Choose the exception."
+        }
+      ],
+      "accepted_answers": [
+        "problema"
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Most familiar nouns ending in -a here are feminine.",
+        "Look for the one noun whose dictionary label is m."
+      ],
+      "feedback_correct_en": "Problema is masculine. Casa and donna are feminine and follow the usual pattern.",
+      "feedback_wrong_en": "Two words follow the common feminine -a pattern. Choose the exception.",
+      "explanation_en": "Problema is masculine. Casa and donna are feminine and follow the usual pattern.",
+      "skill_ids": [
+        "it.a1.nouns.gender.exceptions",
+        "it.a1.nouns.gender.regular"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "problema",
+          "casa",
+          "donna"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.nouns.gender.q18",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Which pair contains two feminine nouns ending in -o?",
+      "context_target": "",
+      "prompt_target": "",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a1.nouns.gender.q18.option.01",
+          "text": "gatto · libro",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Recall the exceptions from the lesson. The other pairs follow the usual -o pattern."
+        },
+        {
+          "id": "it.a1.nouns.gender.q18.option.02",
+          "text": "foto · mano",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Foto and mano are both feminine. The other pairs are masculine."
+        },
+        {
+          "id": "it.a1.nouns.gender.q18.option.03",
+          "text": "parco · museo",
+          "correct": false,
+          "error_type": "noun_gender_confusion",
+          "explanation_en": "Recall the exceptions from the lesson. The other pairs follow the usual -o pattern."
+        }
+      ],
+      "accepted_answers": [
+        "foto · mano"
+      ],
+      "normalization": {
+        "trim": true,
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Recall the two familiar exceptions in -o.",
+        "One is a picture and the other is a body part."
+      ],
+      "feedback_correct_en": "Foto and mano are both feminine. The other pairs are masculine.",
+      "feedback_wrong_en": "Recall the exceptions from the lesson. The other pairs follow the usual -o pattern.",
+      "explanation_en": "Foto and mano are both feminine. The other pairs are masculine.",
+      "skill_ids": [
+        "it.a1.nouns.gender.exceptions",
+        "it.a1.nouns.gender.regular"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gatto",
+          "libro",
+          "foto",
+          "mano",
+          "parco",
+          "museo"
+        ],
+        "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
       }
@@ -1793,12 +1744,11 @@
   "mastery": {
     "minimum_scored_items": 12,
     "required_score": 0.8,
-    "minimum_unaided_production_items": 2,
+    "minimum_unaided_production_items": 0,
     "required_stages": [
       "notice",
       "controlled",
       "contextual",
-      "production",
       "transfer"
     ],
     "review_intervals_days": [
@@ -1808,8 +1758,7 @@
       14,
       30,
       60
-    ],
-    "production_evaluation": "self_check"
+    ]
   },
   "vocabulary_audit": {
     "manifest_id": "it-reviewed-9d35be468e23",
@@ -1838,7 +1787,6 @@
       "mano",
       "mela",
       "museo",
-      "nome",
       "non",
       "notte",
       "o",
@@ -1848,7 +1796,6 @@
       "piatto",
       "porta",
       "problema",
-      "radio",
       "ragazza",
       "ragazzo",
       "scuola",
@@ -1927,10 +1874,11 @@
     "counts": {
       "contexts": 2,
       "examples": 10,
-      "exercise_bank": 23,
-      "scored_exercises": 20,
-      "transfer_exercises": 4,
-      "noun_gender_form_tests": 8
+      "exercise_bank": 18,
+      "scored_exercises": 18,
+      "transfer_exercises": 7,
+      "guided_scored_exercises": 6,
+      "final_scored_exercises": 12
     }
   }
 }

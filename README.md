@@ -314,6 +314,10 @@ yes/no questions, *kim/ne/hangi*, the locative, and the present continuous
 with *-yor*. A lesson opens with its title and learning goals. The guided
 steps pair a short rule with a replayable build and one worked example with
 audio. The practice questions appear one at a time with hints and feedback.
+Choose a question format that tests the skill. Noun gender uses choices to
+check classification and dictionary labels. Verb conjugation can ask for
+the form itself. Italian and Turkish writing fields offer clickable letters
+and a Shift key to enter uppercase letters.
 The final test uses separate questions and shows corrections afterward. A
 lesson is learned at 80% with its
 required writing checks done, and comes back for review after 1, 3, 7, 14,

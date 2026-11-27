@@ -683,6 +683,13 @@
      is pinned to the bottom edge of what is left, so nothing above it (a long
      sentence, four meanings) can push it under the keyboard. */
   input, textarea { scroll-margin:12px 0 64px; }
+  .answer-entry { min-width:0; scroll-margin:12px 0 64px; }
+  .accent-keys { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .accent-keys button { min-width:36px; min-height:38px; padding:5px 8px;
+    border-radius:9px; font-size:1rem; line-height:1; }
+  .accent-keys button.accent-shift { font-size:.83rem; color:var(--muted); }
+  .accent-keys button[aria-pressed="true"] { background:var(--primary-soft); color:var(--primary-text); }
+  .answer-entry:has(> :is(input,textarea):is(:disabled,:read-only)) > .accent-keys { display:none; }
   @media (pointer:coarse) {
     input:not([type=checkbox]), textarea, select { font-size:16px; }
   }
@@ -709,9 +716,13 @@
   body.typing #main .instruction { margin:4px 2px 6px; font-size:15px; }
   body.typing #main .shape { padding:6px; margin-bottom:8px; font-size:19px; }
   body.session.typing #main > input:not([type=checkbox]),
-  body.session.typing #main > textarea { position:sticky; bottom:0; z-index:1; }
-  body.session.typing #main > input:not([type=checkbox]) { min-height:48px; padding:11px 14px; }
-  body.session.typing #main > textarea { height:calc(2.9em + 23px); min-height:0; padding:10px 14px; }
+  body.session.typing #main > textarea,
+  body.session.typing #main > .answer-entry { position:sticky; bottom:0; z-index:1; }
+  body.session.typing #main > input:not([type=checkbox]),
+  body.session.typing #main > .answer-entry > input { min-height:48px; padding:11px 14px; }
+  body.session.typing #main > textarea,
+  body.session.typing #main > .answer-entry > textarea { height:calc(2.9em + 23px); min-height:0; padding:10px 14px; }
+  body.session.typing #main > .answer-entry > .accent-keys { background:var(--bg); }
   body.typing #main .feedback { margin-top:6px; font-size:14px; line-height:1.45; }
   body.typing #main .page-head { margin:4px 2px 10px; }
   body.typing #foot { padding-top:6px; padding-bottom:6px; gap:8px; }
@@ -1357,6 +1368,52 @@ function show(nodes, buttons) {
   primaryButton = foot.querySelector("button.primary");
   main.scrollTop = 0;
 }
+const ANSWER_LETTERS = { it: "àèéìòù", tr: "çğıiöşüâîû" };
+function answerWithLetters(field, language = speechLang()) {
+  const letters = ANSWER_LETTERS[language];
+  if (!letters) return field;
+  const locale = language === "tr" ? "tr-TR" : "it-IT";
+  const entry = el("div", "answer-entry");
+  const keys = el("div", "accent-keys");
+  keys.setAttribute("role", "group");
+  keys.setAttribute("aria-label", `${languageName(language)} letters`);
+  // Preserve the caret and keep the on-screen keyboard open when a key is tapped.
+  keys.addEventListener("pointerdown", event => {
+    if (event.button === 0 && document.activeElement === field && event.target.closest("button"))
+      event.preventDefault();
+  });
+  let uppercase = false;
+  const keyLetter = letter => uppercase ? letter.toLocaleUpperCase(locale) : letter;
+  const buttons = Array.from(letters, letter => {
+    const key = button(letter, "soft", () => {
+      if (field.disabled || field.readOnly) return;
+      const start = field.selectionStart ?? field.value.length;
+      const end = field.selectionEnd ?? start;
+      field.focus({ preventScroll: true });
+      field.setRangeText(keyLetter(letter), start, end, "end");
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      if (uppercase) setUppercase(false);
+    });
+    key.type = "button";
+    key.lang = language;
+    key.setAttribute("aria-label", `Insert ${letter}`);
+    return [letter, key];
+  });
+  const shift = button("Shift", "soft accent-shift", () => setUppercase(!uppercase));
+  shift.type = "button";
+  shift.setAttribute("aria-pressed", "false");
+  function setUppercase(active) {
+    uppercase = active;
+    shift.setAttribute("aria-pressed", String(active));
+    for (const [letter, key] of buttons) {
+      key.textContent = keyLetter(letter);
+      key.setAttribute("aria-label", `Insert ${key.textContent}`);
+    }
+  }
+  keys.append(...buttons.map(([, key]) => key), shift);
+  entry.append(field, keys);
+  return entry;
+}
 /* ------------------------------------------------------------ keyboard
    On a phone the keyboard covers half the screen. While it is up the page is
    sized to what is left, the layout tightens (body.typing) and the box being
@@ -1389,15 +1446,16 @@ function fitKeyboard() {
 function keepInView() {
   const field = document.activeElement;
   if (!document.body.classList.contains("typing") || !isField(field)) return;
-  if (field.parentNode === main && document.body.classList.contains("session")) {
-    const after = field.nextElementSibling;
+  const entry = field.closest(".answer-entry") || field;
+  if (entry.parentNode === main && document.body.classList.contains("session")) {
+    const after = entry.nextElementSibling;
     if (after && after.textContent.trim()) after.scrollIntoView({ block: "nearest" });
     // but never at the cost of the word or sentence being asked about
     const face = main.querySelector(".face");
     const hidden = face ? main.getBoundingClientRect().top - face.getBoundingClientRect().top : 0;
     if (hidden > 0) main.scrollTop -= hidden;
   } else {
-    field.scrollIntoView({ block: "nearest" });
+    entry.scrollIntoView({ block: "nearest" });
   }
 }
 if (viewport) viewport.addEventListener("resize", fitKeyboard);
@@ -3094,7 +3152,7 @@ function viewReverse(card) {
     ? button("Tip", "ghost", () => {
         feedback.innerHTML = `<i>${esc(card.explain_native || "")}</i><br>${esc(card.explain || "")}`;
       }) : null;
-  show([meta, faceCard([prompt, sub], "compact"), shape, input, feedback], [
+  show([meta, faceCard([prompt, sub], "compact"), shape, answerWithLetters(input), feedback], [
     tip, button("Show a letter", "", showLetter),
     button("Show the answer", "ghost", () => { gaveUp = true;
       shape.textContent = card.w; shape.classList.remove("hidden");
@@ -3190,7 +3248,7 @@ function viewCloze(card, blind) {
     shape.classList.remove("hidden");
   }
   input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
-  show([meta, faceCard([sentence, translation], "text"), instruction, shape, input, feedback], [
+  show([meta, faceCard([sentence, translation], "text"), instruction, shape, answerWithLetters(input), feedback], [
     button("Show a letter", "", showLetter),
     button("Check", "primary grow", check)
   ]);
@@ -3221,6 +3279,7 @@ function viewTranslate(card, intoNative) {
     if (!given) return;
     done = true;
     editor.blur();
+    if (intoNative) editor.readOnly = true;
     const want = contentWords(target), got = contentWords(given);
     const missing = [...want].filter(w => ![...got].some(g =>
       g === w || g.startsWith(w.slice(0, Math.max(4, w.length - 2)))));
@@ -3247,7 +3306,8 @@ function viewTranslate(card, intoNative) {
   }
   // the sentence can be heard when it is the one in the language
   const face = faceCard([source], "text");
-  show([meta, intoNative ? face : withSay(face, row.it), instruction, editor, report], [
+  show([meta, intoNative ? face : withSay(face, row.it), instruction,
+        intoNative ? answerWithLetters(editor) : editor, report], [
     button("Show a word", "", () => {
       const words = target.split(" ");
       hints++;
@@ -3274,6 +3334,7 @@ function viewProduce(card) {
     if (!text) return;
     done = true;
     editor.blur();
+    editor.readOnly = true;
     const has = usesWord(text, card.w);
     report.innerHTML = has
       ? '<span class="good">The word is there.</span> Does it say what you meant?'
@@ -3301,7 +3362,7 @@ function viewProduce(card) {
     report.innerHTML += `<br><span class="accent">${esc(message)}</span>`;
     finish(card, message, ok, card.stage === 4 ? "level" : null);
   }
-  show([meta, withSay(faceCard([prompt, sub], "compact"), wordText(card)), editor, report],
+  show([meta, withSay(faceCard([prompt, sub], "compact"), wordText(card)), answerWithLetters(editor), report],
        [button("Check", "primary grow", check)]);
   sayAuto(wordText(card));
 }
@@ -4256,7 +4317,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 5;
+const GRAMMAR_ASSET_VERSION = 6;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, topics: new Map() };
 let grammarRun = null;
@@ -5060,7 +5121,7 @@ function grammarTypedQuestion(exercise) {
     (answers.length >= 2 && answers.length <= 3 ? `Type ${answers.join(" or ")}` : "Type your answer");
   input.setAttribute("aria-label", exercise.answer_placeholder_en || exercise.prompt_en || "Type your answer");
   input.autocapitalize = "none"; input.spellcheck = false;
-  answer.appendChild(input); card.appendChild(answer);
+  answer.appendChild(answerWithLetters(input, grammarRun.topic.language)); card.appendChild(answer);
   const feedback = el("div", "grammar-feedback hidden"); card.appendChild(feedback);
   feedback.setAttribute("aria-live", "polite");
   let attempts = 0, hintAt = 0, aided = false, answered = false;
@@ -5121,7 +5182,8 @@ function grammarProductionQuestion(exercise) {
   const input = el("textarea");
   input.placeholder = exercise.answer_placeholder_en || "Write your answer before checking the model";
   input.setAttribute("aria-label", exercise.answer_placeholder_en || exercise.prompt_en || "Write your answer");
-  input.spellcheck = false; answer.appendChild(input); card.appendChild(answer);
+  input.spellcheck = false;
+  answer.appendChild(answerWithLetters(input, grammarRun.topic.language)); card.appendChild(answer);
   const feedback = el("div", "grammar-feedback hidden"); card.appendChild(feedback);
   let hintAt = 0, aided = false, revealed = false;
   const hintButton = button("Hint", "ghost", () => {
@@ -5696,7 +5758,7 @@ function sentenceQuestion(task) {
     });
   }
   const nodes = [meta, face, instruction];
-  if (formCue) nodes.push(formCue, formInput);
+  if (formCue) nodes.push(formCue, answerWithLetters(formInput, task.language));
   nodes.push(board, feedback);
   show(nodes, [hint, check]);
   render();
@@ -5938,7 +6000,7 @@ function playType(card) {
   }
   input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check(); } });
   show([playMeta("type the word"), faceCard([prompt, el("div", "sub", esc(card.pos || ""))], "compact"),
-        input, feedback], [
+        answerWithLetters(input), feedback], [
     button("Show it", "ghost", () => { if (right === null) { input.value = ""; right = false;
       input.disabled = true;
       feedback.innerHTML = `The word is <b>${withArticle(card)}</b>.` +

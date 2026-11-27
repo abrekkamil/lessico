@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.1",
+  "content_version": "1.0.2",
   "status": "ready",
   "mode": "topic_pack",
   "language": "tr",
@@ -593,11 +593,11 @@
       "type": "multiple_choice",
       "stage": "notice",
       "difficulty": 1,
-      "instruction_target": "Çantanın rengini, isimden önce belirten sözcüğü seçin.",
+      "instruction_target": "Şapkanın rengini, isimden önce belirten sözcüğü seçin.",
       "instruction_en": "Choose the answer that fits the stated meaning or neutral-order task.",
-      "context_target": "Çanta",
-      "prompt_target": "Şu kırmızı çanta pahalı.",
-      "prompt_en": "Which word states the colour of çanta before the noun?",
+      "context_target": "Şapka",
+      "prompt_target": "Şu yeşil şapka pahalı.",
+      "prompt_en": "Which word states the colour of şapka before the noun?",
       "options": [
         {
           "id": "tr.a1.word_order.basic.exercise.02.option.01",
@@ -608,14 +608,14 @@
         },
         {
           "id": "tr.a1.word_order.basic.exercise.02.option.02",
-          "text": "çanta",
+          "text": "şapka",
           "correct": false,
           "error_type": "position_or_meaning_mismatch",
-          "explanation_en": "Çanta is the noun, not a colour."
+          "explanation_en": "Şapka is the noun, not a colour."
         },
         {
           "id": "tr.a1.word_order.basic.exercise.02.option.03",
-          "text": "kırmızı",
+          "text": "yeşil",
           "correct": true,
           "error_type": null,
           "explanation_en": "Kırmızı is the pre-noun colour modifier."
@@ -629,7 +629,7 @@
         }
       ],
       "accepted_answers": [
-        "kırmızı"
+        "yeşil"
       ],
       "normalization": {
         "trim": true,
@@ -640,12 +640,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Look between şu and çanta.",
-        "It is the colour word directly before çanta."
+        "Look between şu and şapka.",
+        "It is the colour word directly before şapka."
       ],
       "feedback_correct_en": "Correct. The adjective or predicate is in the intended position.",
-      "feedback_wrong_en": "Kırmızı is the pre-noun colour adjective; pahalı is the final predicate.",
-      "explanation_en": "In şu kırmızı çanta pahalı, kırmızı modifies çanta.",
+      "feedback_wrong_en": "Yeşil is the pre-noun colour adjective; pahalı is the final predicate.",
+      "explanation_en": "In şu yeşil şapka pahalı, yeşil modifies şapka.",
       "skill_ids": [
         "tr.a1.word_order.basic.modifier_before_noun"
       ],
@@ -657,9 +657,9 @@
         "vocab_lemmas": [
           "doğru",
           "cevap",
-          "çanta",
+          "şapka",
           "şu",
-          "kırmızı",
+          "yeşil",
           "pahalı"
         ],
         "out_of_list_lemmas": [],

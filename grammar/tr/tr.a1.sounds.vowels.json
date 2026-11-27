@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.1",
+  "content_version": "1.0.2",
   "status": "ready",
   "mode": "topic_pack",
   "language": "tr",
@@ -487,11 +487,9 @@
       "type": "multiple_choice",
       "stage": "notice",
       "difficulty": 1,
-      "instruction_target": "Büyük I harfinin küçük karşılığını seçin.",
-      "instruction_en": "Choose the correct answer.",
-      "context_target": "Alfabe",
+      "instruction_en": "Which lowercase letter pairs with capital I?",
+      "context_target": "",
       "prompt_target": "I",
-      "prompt_en": "Which lowercase letter pairs with capital I?",
       "options": [
         {
           "id": "tr.a1.sounds.vowels.exercise.01.option.01",
@@ -563,11 +561,9 @@
       "type": "multiple_choice",
       "stage": "notice",
       "difficulty": 1,
-      "instruction_target": "Küçük i harfinin büyük karşılığını seçin.",
-      "instruction_en": "Choose the correct answer.",
-      "context_target": "Alfabe",
+      "instruction_en": "Which uppercase letter pairs with lowercase i?",
+      "context_target": "",
       "prompt_target": "i",
-      "prompt_en": "Which uppercase letter pairs with lowercase i?",
       "options": [
         {
           "id": "tr.a1.sounds.vowels.exercise.02.option.01",
@@ -639,11 +635,9 @@
       "type": "multiple_choice",
       "stage": "notice",
       "difficulty": 1,
-      "instruction_target": "Kalın ünlüyü seçin.",
-      "instruction_en": "Choose the correct answer.",
-      "context_target": "Alfabe",
+      "instruction_en": "Which option is a back vowel?",
+      "context_target": "",
       "prompt_target": "a / e / ö / ü",
-      "prompt_en": "Which option is a back vowel?",
       "options": [
         {
           "id": "tr.a1.sounds.vowels.exercise.03.option.01",
@@ -715,11 +709,9 @@
       "type": "multiple_choice",
       "stage": "notice",
       "difficulty": 1,
-      "instruction_target": "İnce ünlüyü seçin.",
-      "instruction_en": "Choose the correct answer.",
-      "context_target": "Alfabe",
+      "instruction_en": "Which option is a front vowel?",
+      "context_target": "",
       "prompt_target": "o / u / a / ü",
-      "prompt_en": "Which option is a front vowel?",
       "options": [
         {
           "id": "tr.a1.sounds.vowels.exercise.04.option.01",
@@ -791,11 +783,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_target": "“araba” kelimesinde üç kez geçen ünlüyü yazın.",
-      "instruction_en": "Type the vowel.",
-      "context_target": "Kelime",
-      "prompt_target": "araba",
-      "prompt_en": "Which vowel occurs three times in araba? Type the vowel.",
+      "instruction_en": "Which vowel appears twice in masa? Type the vowel.",
+      "context_target": "",
+      "prompt_target": "masa",
       "options": [],
       "accepted_answers": [
         "a"
@@ -810,11 +800,11 @@
       },
       "hint_steps": [
         "Look at every vowel in the word.",
-        "The repeated vowel is the first letter."
+        "Both vowels are the same back vowel."
       ],
       "feedback_correct_en": "Correct. You identified the vowel.",
-      "feedback_wrong_en": "Read araba letter by letter: a-r-a-b-a. The repeated vowel is a.",
-      "explanation_en": "araba contains a three times.",
+      "feedback_wrong_en": "Read masa letter by letter: m-a-s-a. The repeated vowel is a.",
+      "explanation_en": "masa contains a twice.",
       "skill_ids": [
         "tr.a1.sounds.vowels.recognition",
         "tr.a1.sounds.vowels.vowel_writing"
@@ -840,11 +830,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_target": "“ekmek” kelimesinde iki kez geçen ünlüyü yazın.",
-      "instruction_en": "Type the vowel.",
-      "context_target": "Kelime",
-      "prompt_target": "ekmek",
-      "prompt_en": "Which vowel appears twice in ekmek?",
+      "instruction_en": "Which vowel appears twice in defter?",
+      "context_target": "",
+      "prompt_target": "defter",
       "options": [],
       "accepted_answers": [
         "e"
@@ -859,11 +847,11 @@
       },
       "hint_steps": [
         "Find the two syllables.",
-        "The first and fourth letters match."
+        "Both vowels are the same front vowel."
       ],
       "feedback_correct_en": "Correct. You identified the vowel.",
-      "feedback_wrong_en": "In ekmek, the first and fourth letters are e. Keep the same vowel.",
-      "explanation_en": "ekmek has two e vowels.",
+      "feedback_wrong_en": "In defter, both syllables have e. Keep the same vowel.",
+      "explanation_en": "defter has two e vowels.",
       "skill_ids": [
         "tr.a1.sounds.vowels.recognition",
         "tr.a1.sounds.vowels.vowel_writing"
@@ -889,11 +877,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_target": "“ışık” kelimesinde tekrarlanan ünlüyü yazın.",
-      "instruction_en": "Type the vowel.",
-      "context_target": "Kelime",
+      "instruction_en": "Which vowel is repeated in ışık?",
+      "context_target": "",
       "prompt_target": "ışık",
-      "prompt_en": "Which vowel is repeated in ışık?",
       "options": [],
       "accepted_answers": [
         "ı"
@@ -938,11 +924,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_target": "“inek” kelimesinin ilk ünlüsünü yazın.",
-      "instruction_en": "Type the vowel.",
-      "context_target": "Kelime",
+      "instruction_en": "What is the first vowel in inek?",
+      "context_target": "",
       "prompt_target": "inek",
-      "prompt_en": "What is the first vowel in inek?",
       "options": [],
       "accepted_answers": [
         "i"
@@ -987,11 +971,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_target": "“okul” kelimesinin ilk ünlüsünü yazın.",
-      "instruction_en": "Type the vowel.",
-      "context_target": "Kelime",
-      "prompt_target": "okul",
-      "prompt_en": "What is the first vowel in okul?",
+      "instruction_en": "What is the first vowel in otobüs?",
+      "context_target": "",
+      "prompt_target": "otobüs",
       "options": [],
       "accepted_answers": [
         "o"
@@ -1006,11 +988,11 @@
       },
       "hint_steps": [
         "Read the first syllable.",
-        "The first vowel is rounded and is not u."
+        "The first vowel is rounded and back."
       ],
       "feedback_correct_en": "Correct. You identified the vowel.",
-      "feedback_wrong_en": "okul begins with o; its second vowel is u.",
-      "explanation_en": "okul starts with o and also contains u.",
+      "feedback_wrong_en": "otobüs begins with o; its last vowel is ü.",
+      "explanation_en": "otobüs starts with o, then o again and ü.",
       "skill_ids": [
         "tr.a1.sounds.vowels.recognition",
         "tr.a1.sounds.vowels.vowel_writing"
@@ -1036,11 +1018,9 @@
       "type": "multiple_choice",
       "stage": "contextual",
       "difficulty": 1,
-      "instruction_target": "“göz” kelimesindeki ünlüyü seçin.",
-      "instruction_en": "Choose the correct answer.",
-      "context_target": "Kelime",
+      "instruction_en": "Which vowel appears in göz?",
+      "context_target": "",
       "prompt_target": "göz",
-      "prompt_en": "Which vowel appears in göz?",
       "options": [
         {
           "id": "tr.a1.sounds.vowels.exercise.10.option.01",
@@ -1113,11 +1093,9 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 1,
-      "instruction_target": "“su” kelimesindeki ünlüyü yazın.",
-      "instruction_en": "Type the vowel.",
-      "context_target": "Alışveriş: süt, su, üzüm.",
-      "prompt_target": "su",
-      "prompt_en": "In the shopping note, which vowel does su contain?",
+      "instruction_en": "In the shopping note, which vowel does muz contain?",
+      "context_target": "Alışveriş: muz, üzüm.",
+      "prompt_target": "muz",
       "options": [],
       "accepted_answers": [
         "u"
@@ -1131,12 +1109,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Look only at the middle item.",
+        "Look only at the first item.",
         "The word has one back vowel."
       ],
       "feedback_correct_en": "Correct. You identified the vowel.",
-      "feedback_wrong_en": "su contains u. The two dots belong to ü, as in süt.",
-      "explanation_en": "The only vowel in su is u.",
+      "feedback_wrong_en": "muz contains u. The two dots belong to ü, as in üzüm.",
+      "explanation_en": "The only vowel in muz is u.",
       "skill_ids": [
         "tr.a1.sounds.vowels.recognition",
         "tr.a1.sounds.vowels.vowel_writing"
@@ -1164,18 +1142,16 @@
       "type": "multiple_choice",
       "stage": "contextual",
       "difficulty": 1,
-      "instruction_target": "“süt” kelimesindeki ünlüyü seçin.",
-      "instruction_en": "Choose the correct answer.",
-      "context_target": "Alışveriş: süt, su, üzüm.",
-      "prompt_target": "süt",
-      "prompt_en": "Which vowel appears in süt?",
+      "instruction_en": "Which vowel appears in üzüm?",
+      "context_target": "Alışveriş: muz, üzüm.",
+      "prompt_target": "üzüm",
       "options": [
         {
           "id": "tr.a1.sounds.vowels.exercise.12.option.01",
           "text": "u",
           "correct": false,
           "error_type": "diacritic_error",
-          "explanation_en": "u is the undotted vowel in su, not süt."
+          "explanation_en": "u is the undotted vowel in muz, not üzüm."
         },
         {
           "id": "tr.a1.sounds.vowels.exercise.12.option.02",
@@ -1189,14 +1165,14 @@
           "text": "ö",
           "correct": false,
           "error_type": "wrong_front_vowel",
-          "explanation_en": "ö is front but not the vowel in süt."
+          "explanation_en": "ö is front but not the vowel in üzüm."
         },
         {
           "id": "tr.a1.sounds.vowels.exercise.12.option.04",
           "text": "ı",
           "correct": false,
           "error_type": "wrong_back_vowel",
-          "explanation_en": "ı is dotless, but not present in süt."
+          "explanation_en": "ı is dotless, but not present in üzüm."
         }
       ],
       "accepted_answers": [
@@ -1211,12 +1187,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Compare the shopping words su and süt.",
-        "The milk word has two dots above its vowel."
+        "Compare the shopping words muz and üzüm.",
+        "The grape word has two dots above its vowels."
       ],
       "feedback_correct_en": "Correct. You identified the vowel.",
-      "feedback_wrong_en": "süt contains ü. Do not confuse it with the u of su.",
-      "explanation_en": "süt has the front vowel ü.",
+      "feedback_wrong_en": "üzüm contains ü. Do not confuse it with the u of muz.",
+      "explanation_en": "üzüm has the front vowel ü twice.",
       "skill_ids": [
         "tr.a1.sounds.vowels.recognition"
       ],
@@ -1243,11 +1219,9 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 1,
-      "instruction_target": "“kapı” kelimesinin son ünlüsünü yazın.",
-      "instruction_en": "Type the vowel.",
-      "context_target": "Kelime",
-      "prompt_target": "kapı",
-      "prompt_en": "Type the final vowel in kapı.",
+      "instruction_en": "Type the last vowel in kadın.",
+      "context_target": "",
+      "prompt_target": "kadın",
       "options": [],
       "accepted_answers": [
         "ı"
@@ -1261,12 +1235,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Look at the ending.",
-        "The final vowel has no dot."
+        "Look at the last syllable.",
+        "The last vowel has no dot."
       ],
       "feedback_correct_en": "Correct. You identified the vowel.",
-      "feedback_wrong_en": "The final vowel of kapı is dotless ı, not dotted i.",
-      "explanation_en": "kapı ends in dotless ı.",
+      "feedback_wrong_en": "The last vowel of kadın is dotless ı, not dotted i.",
+      "explanation_en": "kadın has a, then dotless ı.",
       "skill_ids": [
         "tr.a1.sounds.vowels.recognition",
         "tr.a1.sounds.vowels.vowel_writing"
@@ -1292,11 +1266,9 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 1,
-      "instruction_target": "“şehir” kelimesinin ilk ünlüsünü yazın.",
-      "instruction_en": "Type the vowel.",
-      "context_target": "Kelime",
-      "prompt_target": "şehir",
-      "prompt_en": "Type the first vowel in şehir.",
+      "instruction_en": "Type the first vowel in deniz.",
+      "context_target": "",
+      "prompt_target": "deniz",
       "options": [],
       "accepted_answers": [
         "e"
@@ -1311,11 +1283,11 @@
       },
       "hint_steps": [
         "Read the word from the start.",
-        "The first vowel appears after ş."
+        "The first vowel comes after d."
       ],
       "feedback_correct_en": "Correct. You identified the vowel.",
-      "feedback_wrong_en": "şehir contains e first and i second. Read from the beginning.",
-      "explanation_en": "şehir contains e followed by i; both are front vowels.",
+      "feedback_wrong_en": "deniz contains e first and i second. Read from the beginning.",
+      "explanation_en": "deniz contains e followed by i; both are front vowels.",
       "skill_ids": [
         "tr.a1.sounds.vowels.recognition",
         "tr.a1.sounds.vowels.vowel_writing"
@@ -1341,11 +1313,9 @@
       "type": "fill_gap",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "Boşluktaki ünlüyü yazın. İpucu: İnekten gelir ve beyazdır.",
-      "instruction_en": "Type the missing vowel.",
+      "instruction_en": "Complete the Turkish word for “milk” by supplying only its missing vowel.",
       "context_target": "Alışveriş",
       "prompt_target": "s_t",
-      "prompt_en": "Complete the Turkish word for “milk” by supplying only its missing vowel.",
       "options": [],
       "accepted_answers": [
         "ü"
@@ -1389,11 +1359,9 @@
       "type": "fill_gap",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "Boşluktaki ünlüyü yazın. İpucu: Lambadan gelir.",
-      "instruction_en": "Type the missing vowel.",
-      "context_target": "Kelime",
+      "instruction_en": "Complete the Turkish word for “light” by supplying only its missing vowel.",
+      "context_target": "",
       "prompt_target": "ış_k",
-      "prompt_en": "Complete the Turkish word for “light” by supplying only its missing vowel.",
       "options": [],
       "accepted_answers": [
         "ı"
@@ -1437,11 +1405,9 @@
       "type": "multiple_choice",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_target": "“iş” kelimesinin ilk ünlüsünün büyük harfini seçin.",
-      "instruction_en": "Choose the correct answer.",
+      "instruction_en": "On a spelling card for “work”, which uppercase letter corresponds to its first vowel?",
       "context_target": "iş",
       "prompt_target": "iş",
-      "prompt_en": "On a spelling card for “work”, which uppercase letter corresponds to its first vowel?",
       "options": [
         {
           "id": "tr.a1.sounds.vowels.exercise.17.option.01",
@@ -1513,11 +1479,9 @@
       "type": "multiple_choice",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_target": "“ıslak” kelimesinin ilk ünlüsünün büyük harfini seçin.",
-      "instruction_en": "Choose the correct answer.",
+      "instruction_en": "On a spelling card for “wet”, which uppercase letter corresponds to its first vowel?",
       "context_target": "ıslak",
       "prompt_target": "ıslak",
-      "prompt_en": "On a spelling card for “wet”, which uppercase letter corresponds to its first vowel?",
       "options": [
         {
           "id": "tr.a1.sounds.vowels.exercise.18.option.01",
@@ -1589,11 +1553,9 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_target": "“kız” kelimesindeki ünlüyü yazın.",
-      "instruction_en": "Type the vowel.",
-      "context_target": "Kelime",
+      "instruction_en": "Which vowel appears in kız? Type it.",
+      "context_target": "",
       "prompt_target": "kız",
-      "prompt_en": "Which vowel appears in kız? Type it.",
       "options": [],
       "accepted_answers": [
         "ı"
@@ -1638,11 +1600,9 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_target": "“göl” kelimesindeki ünlüyü yazın.",
-      "instruction_en": "Type the vowel.",
-      "context_target": "Kelime",
+      "instruction_en": "Which vowel appears in göl? Type it.",
+      "context_target": "",
       "prompt_target": "göl",
-      "prompt_en": "Which vowel appears in göl? Type it.",
       "options": [],
       "accepted_answers": [
         "ö"
@@ -1687,11 +1647,9 @@
       "type": "guided_production",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "Sekiz ünlüyü kalın ve ince olmak üzere iki gruba ayırın.",
-      "instruction_en": "Write the two groups from memory; check your work yourself.",
-      "context_target": "Alfabe",
+      "instruction_en": "Without looking at the table, sort all eight Turkish vowels into back and front groups. Check your own grouping afterwards.",
+      "context_target": "",
       "prompt_target": "a, e, ı, i, o, ö, u, ü",
-      "prompt_en": "Without looking at the table, sort all eight Turkish vowels into back and front groups. Check your own grouping afterwards.",
       "options": [],
       "accepted_answers": [],
       "normalization": {
@@ -1739,11 +1697,9 @@
       "type": "guided_production",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "Biri ı, diğeri i harfini içeren iki A1 kelimesi yazın; gerekiyorsa ilk harfi büyütün.",
-      "instruction_en": "Write two familiar Turkish words without help; self-check.",
-      "context_target": "Alfabe",
+      "instruction_en": "From memory, write two different familiar A1 words: one containing dotless ı and one containing dotted i. Then capitalise their first letter if it is a vowel. Self-check both words.",
+      "context_target": "",
       "prompt_target": "ı / i",
-      "prompt_en": "From memory, write two different familiar A1 words: one containing dotless ı and one containing dotted i. Then capitalise their first letter if it is a vowel. Self-check both words.",
       "options": [],
       "accepted_answers": [],
       "normalization": {

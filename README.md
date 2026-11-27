@@ -328,8 +328,11 @@ Grammar and reading are linked, not gated. A text shows the grammar it uses
 most under **Grammar in this text**, one tap from the lesson, and Back
 returns to the text. The lesson reference lists the reading texts that use it, closed
 ones with their lock, and a few of their sentences with the grammar marked.
+The lesson cover and the test result also list a few texts that use the
+topic under **Read it in context**, the ones you can open first.
 Grammar progress travels with reading through the `reading` table, so every
-device shows the same lessons learned and due.
+device shows the same lessons learned and due, and continues a lesson from
+the last finished step.
 
 Lessons live in `grammar/<language>/<topic id>.json` and are listed in
 `grammar/index.json`. Guided steps reference example and exercise IDs

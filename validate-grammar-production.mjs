@@ -44,6 +44,8 @@ for (const entry of index.topics || []) {
   try { lesson = await readJson(path.join(root, "grammar", entry.file)); }
   catch (error) { fail(label, `cannot read ${entry.file}: ${error.message}`); continue; }
 
+  if (!entry.reading || !Object.keys(entry.reading).length)
+    warn(label, "has no reading rule in index.json, so no reading text links to it");
   if (lesson.schema_version !== "lessico-grammar-v1") fail(label, "wrong lesson schema");
   if (lesson.status !== "ready") fail(label, "lesson is not ready");
   if (lesson.topic?.id !== entry.id) fail(label, "index/lesson ID mismatch");

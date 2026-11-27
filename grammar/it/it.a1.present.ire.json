@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.1",
+  "content_version": "1.0.2",
   "status": "ready",
   "mode": "topic_pack",
   "language": "it",
@@ -1512,13 +1512,13 @@
       "type": "transform",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Change the subject from Marco to Anna e Marco and change the verb form.",
+      "instruction_en": "Change the subject from Luca to Luca e Sara and change the verb form.",
       "context_target": "",
-      "prompt_target": "Marco parte domani.",
+      "prompt_target": "Luca dorme molto.",
       "prompt_en": "",
       "options": [],
       "accepted_answers": [
-        "Anna e Marco partono domani"
+        "Luca e Sara dormono molto"
       ],
       "normalization": {
         "trim": true,
@@ -1531,8 +1531,8 @@
         "For loro, the non-isc -ire ending is -ono."
       ],
       "feedback_correct_en": "Correct.",
-      "feedback_wrong_en": "Change parte to the third-person plural form.",
-      "explanation_en": "Anna e Marco corresponds to loro, so parte becomes partono.",
+      "feedback_wrong_en": "Change dorme to the third-person plural form.",
+      "explanation_en": "Luca e Sara corresponds to loro, so dorme becomes dormono.",
       "skill_ids": [
         "it.a1.present.ire.forms",
         "it.a1.present.ire.use"

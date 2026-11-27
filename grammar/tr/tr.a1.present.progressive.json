@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.1.0",
+  "content_version": "1.1.1",
   "status": "ready",
   "mode": "topic_pack",
   "language": "tr",
@@ -22,13 +22,12 @@
     "learning_objectives": [
       "Build “I’m doing something” forms and choose the vowel before -yor.",
       "Change the person ending and handle common stem changes.",
-      "Form negatives and distinguish the present continuous from the aorist in an everyday example."
+      "Form negatives of the present continuous."
     ],
     "scope_included": [
       "affirmative and negative -yor forms",
       "person endings",
-      "common stem changes",
-      "single aorist contrast"
+      "common stem changes"
     ],
     "scope_excluded": [
       "question forms",
@@ -113,11 +112,10 @@
       ]
     },
     {
-      "title_en": "Say “you are coming” and recognize a habit",
-      "explanation_en": "For informal “you” (sen), put -sun after -yor. Geliyorsun means “you’re coming”. Gelirim is the aorist and can describe a habit, like coming every Sunday.",
+      "title_en": "Say “you are coming”",
+      "explanation_en": "For informal “you” (sen), put -sun after -yor. Geliyorsun means “you’re coming”.",
       "example_ids": [
-        "tr.a1.present.progressive.ex02",
-        "tr.a1.present.progressive.ex24"
+        "tr.a1.present.progressive.ex02"
       ],
       "exercise_ids": [
         "tr.a1.present.progressive.q01",
@@ -179,7 +177,7 @@
       {
         "id": "tr.a1.present.progressive.rule01",
         "heading_en": "I am coming and you are coming",
-        "explanation_en": "Remove -mek from gelmek to get gel-. The stem ends in a consonant and its last vowel is e, so put i before the fixed -yor. For ben (I), u follows the o in -yor and m marks “I”. The whole person ending is -um. For sen (informal you), the ending is -sun. Gelirim is the aorist and can describe a habit or express a promise.",
+        "explanation_en": "Remove -mek from gelmek to get gel-. The stem ends in a consonant and its last vowel is e, so put i before the fixed -yor. For ben (I), u follows the o in -yor and m marks “I”. The whole person ending is -um. For sen (informal you), the ending is -sun.",
         "pattern": "gel + i + yor + u + m → geliyorum | gel + i + yor + sun → geliyorsun",
         "example_ids": [
           "tr.a1.present.progressive.ex01",
@@ -418,11 +416,42 @@
       ],
       "note_en": "The last vowel in gel is e, so put i before yor. After yor, its o gives the vowel u, and m marks “I”.",
       "build_steps": [
-        { "parts": ["gelmek"], "label_en": "Start with gelmek, “to come”." },
-        { "parts": ["gel"], "label_en": "Remove -mek to find the stem." },
-        { "parts": ["gel", "i", "yor"], "label_en": "After e or i in the stem, use i before yor. Gel has e." },
-        { "parts": ["gel", "i", "yor", "u", "m"], "label_en": "The o in yor gives u. The m marks “I”." },
-        { "parts": ["geliyorum"], "label_en": "Join the pieces to write geliyorum." }
+        {
+          "parts": [
+            "gelmek"
+          ],
+          "label_en": "Start with gelmek, “to come”."
+        },
+        {
+          "parts": [
+            "gel"
+          ],
+          "label_en": "Remove -mek to find the stem."
+        },
+        {
+          "parts": [
+            "gel",
+            "i",
+            "yor"
+          ],
+          "label_en": "After e or i in the stem, use i before yor. Gel has e."
+        },
+        {
+          "parts": [
+            "gel",
+            "i",
+            "yor",
+            "u",
+            "m"
+          ],
+          "label_en": "The o in yor gives u. The m marks “I”."
+        },
+        {
+          "parts": [
+            "geliyorum"
+          ],
+          "label_en": "Join the pieces to write geliyorum."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -452,11 +481,41 @@
       "focus_surface": "geliyorsun",
       "note_en": "The e in gel gives i before yor. Add -sun for informal “you” (sen).",
       "build_steps": [
-        { "parts": ["gelmek"], "label_en": "Start with gelmek, “to come”." },
-        { "parts": ["gel"], "label_en": "Remove -mek to find the stem." },
-        { "parts": ["gel", "i", "yor"], "label_en": "The last vowel is e, so place i before yor." },
-        { "parts": ["gel", "i", "yor", "sun"], "label_en": "Add -sun for informal “you” (sen)." },
-        { "parts": ["geliyorsun"], "label_en": "Join the pieces to write geliyorsun." }
+        {
+          "parts": [
+            "gelmek"
+          ],
+          "label_en": "Start with gelmek, “to come”."
+        },
+        {
+          "parts": [
+            "gel"
+          ],
+          "label_en": "Remove -mek to find the stem."
+        },
+        {
+          "parts": [
+            "gel",
+            "i",
+            "yor"
+          ],
+          "label_en": "The last vowel is e, so place i before yor."
+        },
+        {
+          "parts": [
+            "gel",
+            "i",
+            "yor",
+            "sun"
+          ],
+          "label_en": "Add -sun for informal “you” (sen)."
+        },
+        {
+          "parts": [
+            "geliyorsun"
+          ],
+          "label_en": "Join the pieces to write geliyorsun."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -486,10 +545,32 @@
       "focus_surface": "çalışıyor",
       "note_en": "The last vowel in çalış is dotless ı, so put ı before yor. Ayşe is one other person, so end with yor.",
       "build_steps": [
-        { "parts": ["çalışmak"], "label_en": "Start with çalışmak, “to work”." },
-        { "parts": ["çalış"], "label_en": "Remove -mak to find the stem." },
-        { "parts": ["çalış", "ı", "yor"], "label_en": "The last vowel is dotless ı. Put ı before yor." },
-        { "parts": ["çalışıyor"], "label_en": "Ayşe is one other person, so end with yor." }
+        {
+          "parts": [
+            "çalışmak"
+          ],
+          "label_en": "Start with çalışmak, “to work”."
+        },
+        {
+          "parts": [
+            "çalış"
+          ],
+          "label_en": "Remove -mak to find the stem."
+        },
+        {
+          "parts": [
+            "çalış",
+            "ı",
+            "yor"
+          ],
+          "label_en": "The last vowel is dotless ı. Put ı before yor."
+        },
+        {
+          "parts": [
+            "çalışıyor"
+          ],
+          "label_en": "Ayşe is one other person, so end with yor."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -519,11 +600,41 @@
       "focus_surface": "oturuyoruz",
       "note_en": "The last vowel in otur is u, so put u before yor. Add -uz for “we” (biz).",
       "build_steps": [
-        { "parts": ["oturmak"], "label_en": "Start with oturmak, “to sit”." },
-        { "parts": ["otur"], "label_en": "Remove -mak. The last vowel is u." },
-        { "parts": ["otur", "u", "yor"], "label_en": "Place u before yor." },
-        { "parts": ["otur", "u", "yor", "uz"], "label_en": "Add -uz for “we” (biz)." },
-        { "parts": ["oturuyoruz"], "label_en": "Join the pieces to write oturuyoruz." }
+        {
+          "parts": [
+            "oturmak"
+          ],
+          "label_en": "Start with oturmak, “to sit”."
+        },
+        {
+          "parts": [
+            "otur"
+          ],
+          "label_en": "Remove -mak. The last vowel is u."
+        },
+        {
+          "parts": [
+            "otur",
+            "u",
+            "yor"
+          ],
+          "label_en": "Place u before yor."
+        },
+        {
+          "parts": [
+            "otur",
+            "u",
+            "yor",
+            "uz"
+          ],
+          "label_en": "Add -uz for “we” (biz)."
+        },
+        {
+          "parts": [
+            "oturuyoruz"
+          ],
+          "label_en": "Join the pieces to write oturuyoruz."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -554,11 +665,39 @@
       "focus_surface": "okuyorsunuz",
       "note_en": "Oku already ends in u, so attach yor directly. Add -sunuz for polite or plural “you” (siz).",
       "build_steps": [
-        { "parts": ["okumak"], "label_en": "Start with okumak, “to read”." },
-        { "parts": ["oku"], "label_en": "Remove -mak. The stem already ends in u." },
-        { "parts": ["oku", "yor"], "label_en": "Attach yor directly to oku." },
-        { "parts": ["oku", "yor", "sunuz"], "label_en": "Add -sunuz for polite or plural “you” (siz)." },
-        { "parts": ["okuyorsunuz"], "label_en": "Join the pieces to write okuyorsunuz." }
+        {
+          "parts": [
+            "okumak"
+          ],
+          "label_en": "Start with okumak, “to read”."
+        },
+        {
+          "parts": [
+            "oku"
+          ],
+          "label_en": "Remove -mak. The stem already ends in u."
+        },
+        {
+          "parts": [
+            "oku",
+            "yor"
+          ],
+          "label_en": "Attach yor directly to oku."
+        },
+        {
+          "parts": [
+            "oku",
+            "yor",
+            "sunuz"
+          ],
+          "label_en": "Add -sunuz for polite or plural “you” (siz)."
+        },
+        {
+          "parts": [
+            "okuyorsunuz"
+          ],
+          "label_en": "Join the pieces to write okuyorsunuz."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -589,11 +728,41 @@
       "focus_surface": "öğreniyorlar",
       "note_en": "The last vowel in öğren is e, so put i before yor. This example includes -lar to mark “they” (onlar).",
       "build_steps": [
-        { "parts": ["öğrenmek"], "label_en": "Start with öğrenmek, “to learn”." },
-        { "parts": ["öğren"], "label_en": "Remove -mek. The last vowel is e." },
-        { "parts": ["öğren", "i", "yor"], "label_en": "Place i before yor." },
-        { "parts": ["öğren", "i", "yor", "lar"], "label_en": "This example adds -lar to mark “they” (onlar)." },
-        { "parts": ["öğreniyorlar"], "label_en": "Join the pieces to write öğreniyorlar." }
+        {
+          "parts": [
+            "öğrenmek"
+          ],
+          "label_en": "Start with öğrenmek, “to learn”."
+        },
+        {
+          "parts": [
+            "öğren"
+          ],
+          "label_en": "Remove -mek. The last vowel is e."
+        },
+        {
+          "parts": [
+            "öğren",
+            "i",
+            "yor"
+          ],
+          "label_en": "Place i before yor."
+        },
+        {
+          "parts": [
+            "öğren",
+            "i",
+            "yor",
+            "lar"
+          ],
+          "label_en": "This example adds -lar to mark “they” (onlar)."
+        },
+        {
+          "parts": [
+            "öğreniyorlar"
+          ],
+          "label_en": "Join the pieces to write öğreniyorlar."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -735,10 +904,32 @@
       "focus_surface": "başlıyor",
       "note_en": "The final a in başla changes to ı before yor. The subject is the film, so there is no extra ending.",
       "build_steps": [
-        { "parts": ["başlamak"], "label_en": "Start with başlamak, “to start”." },
-        { "parts": ["başla"], "label_en": "Remove -mak. The stem ends in a." },
-        { "parts": ["başl", "ı", "yor"], "label_en": "The final a changes to ı before yor." },
-        { "parts": ["başlıyor"], "label_en": "The film is one thing, so end with yor." }
+        {
+          "parts": [
+            "başlamak"
+          ],
+          "label_en": "Start with başlamak, “to start”."
+        },
+        {
+          "parts": [
+            "başla"
+          ],
+          "label_en": "Remove -mak. The stem ends in a."
+        },
+        {
+          "parts": [
+            "başl",
+            "ı",
+            "yor"
+          ],
+          "label_en": "The final a changes to ı before yor."
+        },
+        {
+          "parts": [
+            "başlıyor"
+          ],
+          "label_en": "The film is one thing, so end with yor."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -769,10 +960,32 @@
       "focus_surface": "söylüyor",
       "note_en": "The final e in söyle changes to ü before yor, following the earlier ö. Şarkı söylemek means “to sing a song”.",
       "build_steps": [
-        { "parts": ["söylemek"], "label_en": "Şarkı söylemek means “to sing a song”." },
-        { "parts": ["söyle"], "label_en": "Remove -mek. Find the final e and the earlier ö." },
-        { "parts": ["söyl", "ü", "yor"], "label_en": "Here the final e changes to ü before yor." },
-        { "parts": ["söylüyor"], "label_en": "Ayşe is one other person, so end with yor." }
+        {
+          "parts": [
+            "söylemek"
+          ],
+          "label_en": "Şarkı söylemek means “to sing a song”."
+        },
+        {
+          "parts": [
+            "söyle"
+          ],
+          "label_en": "Remove -mek. Find the final e and the earlier ö."
+        },
+        {
+          "parts": [
+            "söyl",
+            "ü",
+            "yor"
+          ],
+          "label_en": "Here the final e changes to ü before yor."
+        },
+        {
+          "parts": [
+            "söylüyor"
+          ],
+          "label_en": "Ayşe is one other person, so end with yor."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -856,12 +1069,51 @@
       "focus_surface": "gelmiyorum",
       "note_en": "In gel + m + i + yor + u + m, the first m marks the negative. The e of -me changes to i before yor. The final m marks “I”.",
       "build_steps": [
-        { "parts": ["gelmek"], "label_en": "Start with gelmek, “to come”." },
-        { "parts": ["gel"], "label_en": "Remove -mek to find the stem." },
-        { "parts": ["gel", "me"], "label_en": "Add the negative marker -me after gel." },
-        { "parts": ["gel", "m", "i", "yor"], "label_en": "The e in -me changes to i before yor. The first m marks the negative." },
-        { "parts": ["gel", "m", "i", "yor", "u", "m"], "label_en": "The o in yor gives u. The final m marks “I”." },
-        { "parts": ["gelmiyorum"], "label_en": "Join the pieces to write gelmiyorum." }
+        {
+          "parts": [
+            "gelmek"
+          ],
+          "label_en": "Start with gelmek, “to come”."
+        },
+        {
+          "parts": [
+            "gel"
+          ],
+          "label_en": "Remove -mek to find the stem."
+        },
+        {
+          "parts": [
+            "gel",
+            "me"
+          ],
+          "label_en": "Add the negative marker -me after gel."
+        },
+        {
+          "parts": [
+            "gel",
+            "m",
+            "i",
+            "yor"
+          ],
+          "label_en": "The e in -me changes to i before yor. The first m marks the negative."
+        },
+        {
+          "parts": [
+            "gel",
+            "m",
+            "i",
+            "yor",
+            "u",
+            "m"
+          ],
+          "label_en": "The o in yor gives u. The final m marks “I”."
+        },
+        {
+          "parts": [
+            "gelmiyorum"
+          ],
+          "label_en": "Join the pieces to write gelmiyorum."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -892,12 +1144,50 @@
       "focus_surface": "çalışmıyorsun",
       "note_en": "Build çalış + m + ı + yor + sun. The a of the negative -ma changes to ı before yor. The ending -sun marks informal “you”.",
       "build_steps": [
-        { "parts": ["çalışmak"], "label_en": "Start with çalışmak, “to work”." },
-        { "parts": ["çalış"], "label_en": "Remove -mak to find the stem." },
-        { "parts": ["çalış", "ma"], "label_en": "Add the negative marker -ma after çalış." },
-        { "parts": ["çalış", "m", "ı", "yor"], "label_en": "The a in -ma changes to dotless ı before yor." },
-        { "parts": ["çalış", "m", "ı", "yor", "sun"], "label_en": "Add -sun for informal “you” (sen)." },
-        { "parts": ["çalışmıyorsun"], "label_en": "Join the pieces to write çalışmıyorsun." }
+        {
+          "parts": [
+            "çalışmak"
+          ],
+          "label_en": "Start with çalışmak, “to work”."
+        },
+        {
+          "parts": [
+            "çalış"
+          ],
+          "label_en": "Remove -mak to find the stem."
+        },
+        {
+          "parts": [
+            "çalış",
+            "ma"
+          ],
+          "label_en": "Add the negative marker -ma after çalış."
+        },
+        {
+          "parts": [
+            "çalış",
+            "m",
+            "ı",
+            "yor"
+          ],
+          "label_en": "The a in -ma changes to dotless ı before yor."
+        },
+        {
+          "parts": [
+            "çalış",
+            "m",
+            "ı",
+            "yor",
+            "sun"
+          ],
+          "label_en": "Add -sun for informal “you” (sen)."
+        },
+        {
+          "parts": [
+            "çalışmıyorsun"
+          ],
+          "label_en": "Join the pieces to write çalışmıyorsun."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -1116,37 +1406,6 @@
       }
     },
     {
-      "id": "tr.a1.present.progressive.ex24",
-      "target": "Her pazar gelirim.",
-      "translation_en": "I come every Sunday.",
-      "focus_surface": "gelirim",
-      "note_en": "The verb gelmek takes -ir in the aorist. Add -im for “I”. Here, her pazar (“every Sunday”) describes a habit.",
-      "build_steps": [
-        { "parts": ["gelmek"], "label_en": "Start with gelmek, “to come”." },
-        { "parts": ["gel"], "label_en": "Remove -mek to find the stem." },
-        { "parts": ["gel", "ir"], "label_en": "This verb takes -ir in the aorist." },
-        { "parts": ["gel", "ir", "im"], "label_en": "Add -im for “I”." },
-        { "parts": ["gelirim"], "label_en": "Her pazar, “every Sunday”, describes a habit here." }
-      ],
-      "register": "neutral",
-      "skill_ids": [
-        "tr.a1.present.progressive.first_person"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "translation_hidden_by_default": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "her",
-          "pazar",
-          "gelmek"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
       "id": "tr.a1.present.progressive.ex25",
       "target": "Şimdi geliyorum.",
       "translation_en": "I’m coming now.",
@@ -1187,11 +1446,42 @@
       ],
       "note_en": "The last vowel in çalış is dotless ı, so put ı before yor. The o in yor still gives u, and m marks “I”.",
       "build_steps": [
-        { "parts": ["çalışmak"], "label_en": "Start with çalışmak, “to work”." },
-        { "parts": ["çalış"], "label_en": "Remove -mak. The last vowel is dotless ı." },
-        { "parts": ["çalış", "ı", "yor"], "label_en": "Place dotless ı before yor." },
-        { "parts": ["çalış", "ı", "yor", "u", "m"], "label_en": "The o in yor gives u. The m marks “I”." },
-        { "parts": ["çalışıyorum"], "label_en": "Join the pieces to write çalışıyorum." }
+        {
+          "parts": [
+            "çalışmak"
+          ],
+          "label_en": "Start with çalışmak, “to work”."
+        },
+        {
+          "parts": [
+            "çalış"
+          ],
+          "label_en": "Remove -mak. The last vowel is dotless ı."
+        },
+        {
+          "parts": [
+            "çalış",
+            "ı",
+            "yor"
+          ],
+          "label_en": "Place dotless ı before yor."
+        },
+        {
+          "parts": [
+            "çalış",
+            "ı",
+            "yor",
+            "u",
+            "m"
+          ],
+          "label_en": "The o in yor gives u. The m marks “I”."
+        },
+        {
+          "parts": [
+            "çalışıyorum"
+          ],
+          "label_en": "Join the pieces to write çalışıyorum."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -1229,11 +1519,42 @@
       ],
       "note_en": "The o in koş gives u before yor. The o in yor gives another u after it, followed by m for “I”.",
       "build_steps": [
-        { "parts": ["koşmak"], "label_en": "Start with koşmak, “to run”." },
-        { "parts": ["koş"], "label_en": "Remove -mak. The last vowel is o." },
-        { "parts": ["koş", "u", "yor"], "label_en": "The o in koş gives u before yor." },
-        { "parts": ["koş", "u", "yor", "u", "m"], "label_en": "The o in yor gives the second u. The m marks “I”." },
-        { "parts": ["koşuyorum"], "label_en": "Join the pieces to write koşuyorum." }
+        {
+          "parts": [
+            "koşmak"
+          ],
+          "label_en": "Start with koşmak, “to run”."
+        },
+        {
+          "parts": [
+            "koş"
+          ],
+          "label_en": "Remove -mak. The last vowel is o."
+        },
+        {
+          "parts": [
+            "koş",
+            "u",
+            "yor"
+          ],
+          "label_en": "The o in koş gives u before yor."
+        },
+        {
+          "parts": [
+            "koş",
+            "u",
+            "yor",
+            "u",
+            "m"
+          ],
+          "label_en": "The o in yor gives the second u. The m marks “I”."
+        },
+        {
+          "parts": [
+            "koşuyorum"
+          ],
+          "label_en": "Join the pieces to write koşuyorum."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -1271,11 +1592,42 @@
       ],
       "note_en": "The ü in yüz gives ü before yor. The o in yor gives u after it, followed by m for “I”.",
       "build_steps": [
-        { "parts": ["yüzmek"], "label_en": "Start with yüzmek, “to swim”." },
-        { "parts": ["yüz"], "label_en": "Remove -mek. The last vowel is ü." },
-        { "parts": ["yüz", "ü", "yor"], "label_en": "The ü in yüz gives ü before yor." },
-        { "parts": ["yüz", "ü", "yor", "u", "m"], "label_en": "The o in yor gives u after it. The m marks “I”." },
-        { "parts": ["yüzüyorum"], "label_en": "Join the pieces to write yüzüyorum." }
+        {
+          "parts": [
+            "yüzmek"
+          ],
+          "label_en": "Start with yüzmek, “to swim”."
+        },
+        {
+          "parts": [
+            "yüz"
+          ],
+          "label_en": "Remove -mek. The last vowel is ü."
+        },
+        {
+          "parts": [
+            "yüz",
+            "ü",
+            "yor"
+          ],
+          "label_en": "The ü in yüz gives ü before yor."
+        },
+        {
+          "parts": [
+            "yüz",
+            "ü",
+            "yor",
+            "u",
+            "m"
+          ],
+          "label_en": "The o in yor gives u after it. The m marks “I”."
+        },
+        {
+          "parts": [
+            "yüzüyorum"
+          ],
+          "label_en": "Join the pieces to write yüzüyorum."
+        }
       ],
       "register": "neutral",
       "skill_ids": [
@@ -1326,10 +1678,10 @@
         },
         {
           "id": "tr.a1.present.progressive.q01.option.03",
-          "text": "gelirim",
+          "text": "gelyorum",
           "correct": false,
           "error_type": "wrong_aspect",
-          "explanation_en": "Gelirim is the aorist. This action is in progress, so choose the form with yor."
+          "explanation_en": "A stem ending in a consonant needs a vowel before yor: gel + i + yor."
         }
       ],
       "accepted_answers": [
@@ -1939,10 +2291,10 @@
         },
         {
           "id": "tr.a1.present.progressive.q13.option.02",
-          "text": "gelirim",
+          "text": "geliyorsunuz",
           "correct": false,
           "error_type": "wrong_aspect_and_person",
-          "explanation_en": "Gelirim is first-person aorist. This sentence needs the ongoing form for “you.”"
+          "explanation_en": "Geliyorsunuz is for siz. Ayşe is one friend, so use sen: geliyorsun."
         },
         {
           "id": "tr.a1.present.progressive.q13.option.03",
@@ -5234,7 +5586,7 @@
     "target_cefr": "A1",
     "maximum_sentence_length_observed": 5,
     "scope_violations": [],
-    "note": "The aorist appears only in a meaning contrast and as a distractor. The learner produces affirmative and negative -yor forms."
+    "note": "The learner produces affirmative and negative -yor forms."
   },
   "quality_audit": {
     "status": "pass",

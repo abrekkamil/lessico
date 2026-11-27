@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.2",
+  "content_version": "1.0.3",
   "status": "ready",
   "mode": "topic_pack",
   "language": "tr",
@@ -511,11 +511,9 @@
       "type": "multiple_choice",
       "stage": "notice",
       "difficulty": 1,
-      "instruction_target": "Tam olarak iki kitabı anlatan doğru Türkçe söz öbeğini seçin.",
-      "instruction_en": "Choose the correctly written counting phrase.",
+      "instruction_en": "Which option says exactly “two books” in Turkish?",
       "context_target": "Sınıf",
       "prompt_target": "kitap",
-      "prompt_en": "Which option says exactly “two books” in Turkish?",
       "options": [
         {
           "id": "tr.a1.plural.after_numerals.exercise.01.option.01",
@@ -590,41 +588,41 @@
       "type": "multiple_choice",
       "stage": "notice",
       "difficulty": 1,
-      "instruction_en": "Which phrase means exactly “three pens” in Turkish?",
-      "context_target": "Sınıf",
-      "prompt_target": "kalem",
+      "instruction_en": "Which phrase means exactly “three bags” in Turkish?",
+      "context_target": "",
+      "prompt_target": "çanta",
       "options": [
         {
           "id": "tr.a1.plural.after_numerals.exercise.02.option.01",
-          "text": "üç kalemler",
+          "text": "üç çantalar",
           "correct": false,
           "error_type": "extra_plural",
           "explanation_en": "A count noun remains bare after üç."
         },
         {
           "id": "tr.a1.plural.after_numerals.exercise.02.option.02",
-          "text": "üç kalem",
+          "text": "üç çanta",
           "correct": true,
           "error_type": null,
-          "explanation_en": "The cardinal üç is followed by singular kalem."
+          "explanation_en": "The cardinal üç is followed by singular çanta."
         },
         {
           "id": "tr.a1.plural.after_numerals.exercise.02.option.03",
-          "text": "kalemler",
+          "text": "çantalar",
           "correct": false,
           "error_type": "missing_number",
-          "explanation_en": "This means pens without an exact quantity."
+          "explanation_en": "This means bags without an exact quantity."
         },
         {
           "id": "tr.a1.plural.after_numerals.exercise.02.option.04",
-          "text": "üç kalemlar",
+          "text": "üç çantaler",
           "correct": false,
           "error_type": "extra_plural_wrong_harmony",
           "explanation_en": "This adds an unnecessary and incorrectly harmonised suffix."
         }
       ],
       "accepted_answers": [
-        "üç kalem"
+        "üç çanta"
       ],
       "normalization": {
         "trim": true,
@@ -636,11 +634,11 @@
       },
       "hint_steps": [
         "The word for “three” is needed.",
-        "Use the singular kalem immediately after üç."
+        "Use the singular çanta immediately after üç."
       ],
       "feedback_correct_en": "Correct. The number is followed by the singular count noun.",
-      "feedback_wrong_en": "Say üç kalem, not üç kalemler: Turkish does not double-mark an exact count.",
-      "explanation_en": "üç kalem is three pens.",
+      "feedback_wrong_en": "Say üç çanta, not üç çantalar: Turkish does not double-mark an exact count.",
+      "explanation_en": "üç çanta is three bags.",
       "skill_ids": [
         "tr.a1.plural.after_numerals.recognise_number_noun",
         "tr.a1.plural.after_numerals.choose_singular"
@@ -653,7 +651,7 @@
         "vocab_lemmas": [
           "sınıf",
           "üç",
-          "kalem",
+          "çanta",
           "kelime",
           "doğru"
         ],
@@ -744,11 +742,9 @@
       "type": "multiple_choice",
       "stage": "notice",
       "difficulty": 1,
-      "instruction_target": "Tam olarak beş çocuğu anlatan doğru Türkçe söz öbeğini seçin.",
-      "instruction_en": "Choose the correctly written counting phrase.",
+      "instruction_en": "Which phrase means exactly “five children”?",
       "context_target": "Aile",
       "prompt_target": "çocuk",
-      "prompt_en": "Which phrase means exactly “five children”?",
       "options": [
         {
           "id": "tr.a1.plural.after_numerals.exercise.04.option.01",
@@ -1400,11 +1396,9 @@
       "type": "translate_to_target",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "Beş sayısını verilen isimle birlikte yazın.",
-      "instruction_en": "Translate the exact number-and-noun phrase into Turkish.",
+      "instruction_en": "Translate exactly “five tickets” into Turkish.",
       "context_target": "Bilet",
       "prompt_target": "bilet",
-      "prompt_en": "Translate exactly “five tickets” into Turkish.",
       "options": [],
       "accepted_answers": [
         "beş bilet"
@@ -1496,11 +1490,9 @@
       "type": "translate_to_target",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_target": "Sekiz sayısını verilen isimle birlikte yazın.",
-      "instruction_en": "Translate the exact number-and-noun phrase into Turkish.",
-      "context_target": "Kelime",
+      "instruction_en": "Without a model, translate “eight chairs” into Turkish.",
+      "context_target": "",
       "prompt_target": "sandalye",
-      "prompt_en": "Without a model, translate “eight chairs” into Turkish.",
       "options": [],
       "accepted_answers": [
         "sekiz sandalye"
@@ -1545,11 +1537,9 @@
       "type": "translate_to_target",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_target": "Dokuz sayısını verilen isimle birlikte yazın.",
-      "instruction_en": "Translate the exact number-and-noun phrase into Turkish.",
-      "context_target": "Kelime",
+      "instruction_en": "Without a model, translate “nine students” into Turkish.",
+      "context_target": "",
       "prompt_target": "öğrenci",
-      "prompt_en": "Without a model, translate “nine students” into Turkish.",
       "options": [],
       "accepted_answers": [
         "dokuz öğrenci"
@@ -1670,11 +1660,9 @@
       "type": "translate_to_target",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_target": "Yirmi sayısını verilen isimle birlikte yazın.",
-      "instruction_en": "Translate the exact number-and-noun phrase into Turkish.",
-      "context_target": "Kelime",
+      "instruction_en": "Without a model, translate “twenty windows” into Turkish.",
+      "context_target": "",
       "prompt_target": "pencere",
-      "prompt_en": "Without a model, translate “twenty windows” into Turkish.",
       "options": [],
       "accepted_answers": [
         "yirmi pencere"
@@ -1719,11 +1707,9 @@
       "type": "guided_production",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "İki kitap, üç kalem, dört defter ve beş çocuk için dört doğru sayı + isim söz öbeği yazın.",
-      "instruction_en": "Write independently and self-check.",
+      "instruction_en": "Without copying the examples, write four correct Turkish counting phrases for two books, three pens, four notebooks and five children. Check each complete phrase.",
       "context_target": "Sınıf",
       "prompt_target": "kitap / kalem / defter / çocuk",
-      "prompt_en": "Without copying the examples, write four correct Turkish counting phrases for two books, three pens, four notebooks and five children. Check each complete phrase.",
       "options": [],
       "accepted_answers": [],
       "normalization": {
@@ -1781,11 +1767,9 @@
       "type": "guided_production",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "Bir pazar siparişi için üç farklı sayı + isim söz öbeği ve sayı kullanmadan bir çoğul isim yazın.",
-      "instruction_en": "Write independently and self-check.",
+      "instruction_en": "Imagine a market order. Write three original number-plus-noun phrases using three of the listed fruits and vegetables, with any different numerals from two to ten. Then write the ordinary plural of one of those nouns without a numeral. Check the contrast.",
       "context_target": "Market",
       "prompt_target": "elma / armut / domates / muz",
-      "prompt_en": "Imagine a market order. Write three original number-plus-noun phrases using three of the listed fruits and vegetables, with any different numerals from two to ten. Then write the ordinary plural of one of those nouns without a numeral. Check the contrast.",
       "options": [],
       "accepted_answers": [],
       "normalization": {

@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.1",
+  "content_version": "1.0.2",
   "status": "ready",
   "mode": "topic_pack",
   "language": "tr",
@@ -934,14 +934,14 @@
       "type": "transform",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_target": "Artık yanında durduğunuz araba için yalnızca ilk sözcüğü değiştirin.",
+      "instruction_target": "Artık yanında durduğunuz bisiklet için yalnızca ilk sözcüğü değiştirin.",
       "instruction_en": "Rewrite the full sentence for the changed pointing situation.",
-      "context_target": "Araba",
-      "prompt_target": "O araba pahalı.",
-      "prompt_en": "Now you are standing beside that same car. Change only the first word to the ordinary near-speaker demonstrative.",
+      "context_target": "Bisiklet",
+      "prompt_target": "O bisiklet pahalı.",
+      "prompt_en": "Now you are standing beside that same bike. Change only the first word to the ordinary near-speaker demonstrative.",
       "options": [],
       "accepted_answers": [
-        "Bu araba pahalı."
+        "Bu bisiklet pahalı."
       ],
       "normalization": {
         "trim": true,
@@ -952,11 +952,11 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "The car is now close to you.",
+        "The bike is now close to you.",
         "Use the two-letter near-speaker word."
       ],
       "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "For a car beside you, write “Bu araba pahalı.” rather than “O araba pahalı.”",
+      "feedback_wrong_en": "For a bike beside you, write “Bu bisiklet pahalı.” rather than “O bisiklet pahalı.”",
       "explanation_en": "Only the demonstrative changes when the referent becomes near.",
       "skill_ids": [
         "tr.a1.pronouns.demonstratives.identify_near",
@@ -970,7 +970,7 @@
       "vocabulary": {
         "vocab_lemmas": [
           "cümle",
-          "araba",
+          "bisiklet",
           "o",
           "pahalı",
           "bu"
@@ -1285,14 +1285,14 @@
       "type": "transform",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "Artık elinizde olan elma için yalnızca ilk sözcüğü değiştirin.",
+      "instruction_target": "Artık elinizde olan armut için yalnızca ilk sözcüğü değiştirin.",
       "instruction_en": "Rewrite the full sentence for the changed pointing situation.",
-      "context_target": "Elma",
-      "prompt_target": "Şu elma kırmızı.",
-      "prompt_en": "The same apple is now in your hand rather than an object you are pointing out. Replace only Şu with the ordinary near-speaker demonstrative.",
+      "context_target": "Armut",
+      "prompt_target": "Şu armut sarı.",
+      "prompt_en": "The same pear is now in your hand rather than an object you are pointing out. Replace only Şu with the ordinary near-speaker demonstrative.",
       "options": [],
       "accepted_answers": [
-        "Bu elma kırmızı."
+        "Bu armut sarı."
       ],
       "normalization": {
         "trim": true,
@@ -1303,12 +1303,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Keep elma kırmızı unchanged.",
+        "Keep armut sarı unchanged.",
         "Use the word beginning with b."
       ],
       "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "For the apple in your hand, write Bu elma kırmızı.",
-      "explanation_en": "Bu elma kırmızı. means “This apple is red.”",
+      "feedback_wrong_en": "For the pear in your hand, write Bu armut sarı.",
+      "explanation_en": "Bu armut sarı. means “This pear is yellow.”",
       "skill_ids": [
         "tr.a1.pronouns.demonstratives.identify_near",
         "tr.a1.pronouns.demonstratives.before_noun",
@@ -1321,9 +1321,9 @@
       "vocabulary": {
         "vocab_lemmas": [
           "cümle",
-          "elma",
+          "armut",
           "şu",
-          "kırmızı",
+          "sarı",
           "bu"
         ],
         "out_of_list_lemmas": [],
@@ -1388,14 +1388,14 @@
       "type": "transform",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "Artık sizden uzakta olan kitap için yalnızca ilk sözcüğü değiştirin.",
+      "instruction_target": "Artık sizden uzakta olan ceket için yalnızca ilk sözcüğü değiştirin.",
       "instruction_en": "Rewrite the full sentence for the changed pointing situation.",
-      "context_target": "Kitap",
-      "prompt_target": "Bu kitap yeni.",
-      "prompt_en": "You move away from the same book until it is far from you and your listener. Use the ordinary far-away demonstrative; change only the first word.",
+      "context_target": "Ceket",
+      "prompt_target": "Bu ceket yeni.",
+      "prompt_en": "You move away from the same jacket until it is far from you and your listener. Use the ordinary far-away demonstrative; change only the first word.",
       "options": [],
       "accepted_answers": [
-        "O kitap yeni."
+        "O ceket yeni."
       ],
       "normalization": {
         "trim": true,
@@ -1410,8 +1410,8 @@
         "The new word has one letter."
       ],
       "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "At a distance, the same sentence becomes O kitap yeni.",
-      "explanation_en": "O kitap yeni. identifies a distant book and describes it as new.",
+      "feedback_wrong_en": "At a distance, the same sentence becomes O ceket yeni.",
+      "explanation_en": "O ceket yeni. identifies a distant jacket and describes it as new.",
       "skill_ids": [
         "tr.a1.pronouns.demonstratives.identify_distant",
         "tr.a1.pronouns.demonstratives.before_noun",
@@ -1424,7 +1424,7 @@
       "vocabulary": {
         "vocab_lemmas": [
           "cümle",
-          "kitap",
+          "ceket",
           "bu",
           "yeni",
           "o"

@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.1",
+  "content_version": "1.0.2",
   "status": "ready",
   "mode": "topic_pack",
   "language": "it",
@@ -1386,7 +1386,7 @@
       "difficulty": 2,
       "instruction_en": "Write only the affirmative present indicative form of essere: first person singular (io).",
       "context_target": "",
-      "prompt_target": "Io ___ qui.",
+      "prompt_target": "Io ___ a casa.",
       "prompt_en": "Supply the form that agrees with io.",
       "options": [],
       "accepted_answers": [
@@ -1483,9 +1483,9 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "A mother asks Anna whether she and Marco are at school. Write the appropriate present form of essere only.",
-      "context_target": "Anna e Marco sono a scuola. La mamma parla con Anna.",
-      "prompt_target": "___ a scuola?",
+      "instruction_en": "A teacher asks Luca and Sara whether they are in class. Write the appropriate present form of essere only.",
+      "context_target": "Luca e Sara sono in classe. L'insegnante parla con loro.",
+      "prompt_target": "___ in classe?",
       "prompt_en": "",
       "options": [],
       "accepted_answers": [
@@ -1498,12 +1498,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "The question addresses Anna and Marco together, not just Anna.",
+        "The question addresses Luca and Sara together.",
         "Use the voi form of essere."
       ],
       "feedback_correct_en": "Correct: siete.",
-      "feedback_wrong_en": "Expected: siete. The mother addresses Anna and Marco as a group: voi → siete.",
-      "explanation_en": "The mother addresses Anna and Marco as a group: voi → siete.",
+      "feedback_wrong_en": "Expected: siete. The teacher addresses Luca and Sara as a group: voi → siete.",
+      "explanation_en": "The teacher addresses Luca and Sara as a group: voi → siete.",
       "skill_ids": [
         "it.a1.essere.forms.context"
       ],

@@ -3777,10 +3777,12 @@ async function syncReading(target, cfg) {
       if (!target.grammar) target.grammar = { version: 1, topics: {} };
       if (!target.grammar.topics) target.grammar.topics = {};
       const mine = target.grammar.topics[id];
+      // the newer record wins, but steps finished on either device are kept
+      const steps = mergeStepsDone(mine && mine.steps_done, st.steps_done);
       if (!mine || (st.last_studied || "") > (mine.last_studied || "")) {
-        target.grammar.topics[id] = { ...st };
+        target.grammar.topics[id] = { ...st, ...(steps ? { steps_done: steps } : {}) };
         took++;
-      }
+      } else if (steps) mine.steps_done = steps;
     } else if (kind === "word") {
       if (!r.words[id]) { r.words[id] = { text: st.text || "", at: st.at || row.updated_at }; took++; }
       const card = index.get(id);
@@ -4317,7 +4319,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 8;
+const GRAMMAR_ASSET_VERSION = 10;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, topics: new Map() };
 let grammarRun = null;
@@ -4385,8 +4387,10 @@ function mergeGrammarProgress(local, incoming) {
     for (const [id, record] of Object.entries(source.topics)) {
       if (!id || ["__proto__", "constructor", "prototype"].includes(id) || !object(record)) continue;
       const mine = topics[id];
+      const steps = mergeStepsDone(mine && mine.steps_done, record.steps_done);
       if (!newerOnly || !mine || (record.last_studied || "") > (mine.last_studied || ""))
-        topics[id] = { ...record };
+        topics[id] = { ...record, ...(steps ? { steps_done: steps } : {}) };
+      else if (steps) mine.steps_done = steps;
     }
   };
   take(local, false);
@@ -4545,6 +4549,39 @@ function markedSentence(sentence, ranges) {
   }
   return html + esc(sentence.slice(at));
 }
+/* One reading text that uses a topic, as a row that opens it. */
+function grammarTextRow(book, t, count, index) {
+  const words = textWords(book, t, index);
+  const done = reading().done[t.id];
+  const colour = (LEVELS.find(([l]) => l === t.level) || [, , "var(--s1)"])[2];
+  return listItem({
+    lead: `<span class="lvl" style="--c:${colour}">${t.level}</span>`,
+    title: esc(t.title),
+    detail: esc(t.title_en) + (count ? ` · uses it ${count} time${count === 1 ? "" : "s"}` : ""),
+    end: done ? `<span class="badge" style="--c:var(--good)">${icon("check")}read</span>`
+      : textOpen(t, words) ? icon("chevron")
+      : `<span class="badge" style="--c:var(--muted)">${icon("lock")}${Math.round(100 * words.share)}%</span>`,
+    onTap: () => openText(book, t)
+  });
+}
+/* On the lesson cover and after the test: a few texts that use the topic,
+   the ones the learner can open and has not read first. */
+async function grammarAppendContextTexts(entry, view, limit = 3) {
+  try {
+    const book = await loadBook();
+    if (view !== screenVersion || !book || book.lang !== entry.language) return;
+    grammarLinks(book, await loadGrammarIndex());
+    if (view !== screenVersion) return;
+    const rows = (book.grammarLinks && book.grammarLinks.byTopic.get(entry.id)) || [];
+    if (!rows.length) return;
+    const index = cardIndex();
+    const rank = ({ t }) => reading().done[t.id] ? 1 : textOpen(t, textWords(book, t, index)) ? 0 : 2;
+    const list = el("div", "list");
+    for (const { t, count } of [...rows].sort((a, b) => rank(a) - rank(b)).slice(0, limit))
+      list.appendChild(grammarTextRow(book, t, count, index));
+    main.append(sectionHead("Read it in context"), list);
+  } catch { /* the lesson works without its links */ }
+}
 /* The texts that use a topic, and some of their sentences. */
 function grammarReadingNodes(book, entry) {
   const rows = (book.grammarLinks && book.grammarLinks.byTopic.get(entry.id)) || [];
@@ -4552,20 +4589,8 @@ function grammarReadingNodes(book, entry) {
   const nodes = [sectionHead("In your reading texts")];
   const index = cardIndex();
   const list = el("div", "list");
-  for (const { t, count } of rows.slice(0, 6)) {
-    const words = textWords(book, t, index);
-    const done = reading().done[t.id];
-    const colour = (LEVELS.find(([l]) => l === t.level) || [, , "var(--s1)"])[2];
-    list.appendChild(listItem({
-      lead: `<span class="lvl" style="--c:${colour}">${t.level}</span>`,
-      title: esc(t.title),
-      detail: esc(t.title_en) + (count ? ` · uses it ${count} time${count === 1 ? "" : "s"}` : ""),
-      end: done ? `<span class="badge" style="--c:var(--good)">${icon("check")}read</span>`
-        : textOpen(t, words) ? icon("chevron")
-        : `<span class="badge" style="--c:var(--muted)">${icon("lock")}${Math.round(100 * words.share)}%</span>`,
-      onTap: () => openText(book, t)
-    }));
-  }
+  for (const { t, count } of rows.slice(0, 6))
+    list.appendChild(grammarTextRow(book, t, count, index));
   nodes.push(list);
   if (rows.length > 6)
     nodes.push(el("div", "muted read-note", `<span>${rows.length - 6} more texts use it too.</span>`));
@@ -4714,14 +4739,34 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   show([grammarLessonHero(topic, progress), objectives], [button("Back", "back", grammarBackTo || grammarScreen),
     next < 0 ? button("Final test", "primary grow", () => grammarFinalScreen(plan))
       : button(next === 0 ? "Start lesson" : "Continue lesson", "primary grow", () => grammarStepScreen(plan, next))]);
+  grammarAppendContextTexts(entry, screenVersion);
 }
 
 function grammarStepBookmarkKey(plan) {
   const version = plan.topic.learning_steps_version;
   return version ? `${plan.entry.id}@${version}` : plan.entry.id;
 }
+// Finished steps are kept in the lesson's progress record, which syncs, as
+// well as in this device's settings, where earlier versions kept them.
 function grammarStepsDone(plan) {
-  return prefs.grammarSteps?.[stateKey(state)]?.[grammarStepBookmarkKey(plan)] || [];
+  const key = grammarStepBookmarkKey(plan);
+  const local = prefs.grammarSteps?.[stateKey(state)]?.[key] || [];
+  const synced = grammarProgressOf(plan.entry.id)?.steps_done?.[key] || [];
+  return [...new Set([...local, ...synced])];
+}
+// Two devices' finished steps for one lesson, combined.
+function mergeStepsDone(a, b) {
+  const object = value => value && typeof value === "object" && !Array.isArray(value);
+  if (!object(a) && !object(b)) return null;
+  const out = {};
+  for (const source of [a, b]) {
+    if (!object(source)) continue;
+    for (const [key, ids] of Object.entries(source)) {
+      if (["__proto__", "constructor", "prototype"].includes(key) || !Array.isArray(ids)) continue;
+      out[key] = [...new Set([...(out[key] || []), ...ids.filter(id => typeof id === "string")])];
+    }
+  }
+  return out;
 }
 function grammarExampleBuild(frames) {
   const panel = el("section", "card grammar-build");
@@ -5140,6 +5185,15 @@ function grammarTypedQuestion(exercise) {
   feedback.setAttribute("aria-live", "polite");
   let attempts = 0, hintAt = 0, aided = false, answered = false;
   const accepted = (exercise.accepted_answers || []).map(value => grammarNormalize(value, exercise.normalization));
+  // Typing the whole sentence ("Ben doktorum.") for a one-gap prompt
+  // ("Ben _____.") counts the same as typing only the missing words.
+  const unpunctuated = value => value.replace(/[.!?…]+$/u, "").trim();
+  const gaps = (exercise.prompt_target || "").match(/_{2,}/gu) || [];
+  const sentences = gaps.length === 1
+    ? (exercise.accepted_answers || []).map(value => unpunctuated(grammarNormalize(
+        exercise.prompt_target.replace(/_{2,}/u, value), exercise.normalization)))
+    : [];
+  const isAccepted = typed => accepted.includes(typed) || sentences.includes(unpunctuated(typed));
   const hintButton = button("Hint", "ghost", () => {
     if (answered) return; aided = true; hintAt = grammarHint(exercise, feedback, hintAt);
   });
@@ -5153,9 +5207,9 @@ function grammarTypedQuestion(exercise) {
     }
     if (isTest) {
       answered = true;
-      return grammarAdvance({ scored: true, correct: accepted.includes(typed), answer: input.value.trim() });
+      return grammarAdvance({ scored: true, correct: isAccepted(typed), answer: input.value.trim() });
     }
-    if (accepted.includes(typed)) {
+    if (isAccepted(typed)) {
       answered = true; input.disabled = true;
       feedback.className = "grammar-feedback good";
       feedback.textContent = exercise.feedback_correct_en || "Correct.";
@@ -5235,8 +5289,16 @@ function grammarStepSummary() {
   const collection = stateKey(state);
   const bookmarks = prefs.grammarSteps ||= {};
   const topics = bookmarks[collection] ||= {};
-  topics[grammarStepBookmarkKey(plan)] = [...new Set([...grammarStepsDone(plan), step.exercises[0].id])];
+  const key = grammarStepBookmarkKey(plan);
+  const done = [...new Set([...grammarStepsDone(plan), step.exercises[0].id])];
+  topics[key] = done;
   savePrefs();
+  // the same in the synced record, so another device continues from here
+  const progress = grammarProgressRecord(plan.entry.id);
+  progress.steps_done = { ...(progress.steps_done || {}), [key]: done };
+  progress.last_studied = nowStr();
+  save();
+  autoSync("grammar step");
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
   const firstTry = results.filter(result => result.correct).length;
   const nextStep = stepIndex + 1;
@@ -5320,6 +5382,7 @@ function grammarSummary() {
     button("Review lesson", "", () => grammarTopicScreen(run.entry, run.topic)),
     button("Retake test", "primary grow", () => grammarFinalScreen(run.plan))
   ]);
+  grammarAppendContextTexts(run.entry, screenVersion);
 }
 
 /* --------------------------------------------------------------- guide

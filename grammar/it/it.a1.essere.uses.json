@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.1",
+  "content_version": "1.0.2",
   "status": "ready",
   "mode": "topic_pack",
   "language": "it",
@@ -1228,7 +1228,7 @@
       "difficulty": 2,
       "instruction_en": "Write only the affirmative present of essere: third person singular (lei).",
       "context_target": "",
-      "prompt_target": "Anna ___ studentessa.",
+      "prompt_target": "Giulia ___ insegnante.",
       "prompt_en": "",
       "options": [],
       "accepted_answers": [
@@ -1245,8 +1245,8 @@
         "Use the accented third-person singular form."
       ],
       "feedback_correct_en": "Correct: è.",
-      "feedback_wrong_en": "Expected: è. Anna is third-person singular: è with a grave accent.",
-      "explanation_en": "Anna is third-person singular: è with a grave accent.",
+      "feedback_wrong_en": "Expected: è. Giulia is third-person singular: è with a grave accent.",
+      "explanation_en": "Giulia is third-person singular: è with a grave accent.",
       "skill_ids": [
         "it.a1.essere.uses.profession"
       ],
@@ -1260,7 +1260,7 @@
       "scored": true,
       "vocabulary": {
         "vocab_lemmas": [
-          "studentessa",
+          "insegnante",
           "essere"
         ],
         "out_of_list_lemmas": [],
@@ -1675,13 +1675,13 @@
       "type": "transform",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Rewrite this sentence about Anna instead of Marco; keep the nationality but adjust its ending.",
+      "instruction_en": "Rewrite this sentence about Giulia instead of Paolo; keep the nationality but adjust its ending.",
       "context_target": "",
-      "prompt_target": "Marco è italiano.",
+      "prompt_target": "Paolo è spagnolo.",
       "prompt_en": "",
       "options": [],
       "accepted_answers": [
-        "Anna è italiana."
+        "Giulia è spagnola."
       ],
       "normalization": {
         "trim": true,
@@ -1690,12 +1690,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Anna is feminine singular.",
-        "Keep è, and change the ending of italiano to feminine singular."
+        "Giulia is feminine singular.",
+        "Keep è, and change the ending of spagnolo to feminine singular."
       ],
-      "feedback_correct_en": "Correct: Anna è italiana.",
-      "feedback_wrong_en": "Expected: Anna è italiana. Changing Marco to Anna requires the feminine nationality adjective italiana; è remains third-person singular.",
-      "explanation_en": "Changing Marco to Anna requires the feminine nationality adjective italiana; è remains third-person singular.",
+      "feedback_correct_en": "Correct: Giulia è spagnola.",
+      "feedback_wrong_en": "Expected: Giulia è spagnola. Changing Paolo to Giulia requires the feminine nationality adjective spagnola; è remains third-person singular.",
+      "explanation_en": "Changing Paolo to Giulia requires the feminine nationality adjective spagnola; è remains third-person singular.",
       "skill_ids": [
         "it.a1.essere.uses.description"
       ],
@@ -1710,7 +1710,7 @@
       "vocabulary": {
         "vocab_lemmas": [
           "essere",
-          "italiano"
+          "spagnolo"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],

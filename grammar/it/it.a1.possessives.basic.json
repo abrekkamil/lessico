@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.1",
+  "content_version": "1.0.2",
   "status": "ready",
   "mode": "topic_pack",
   "language": "it",
@@ -1524,11 +1524,11 @@
       "difficulty": 2,
       "instruction_en": "Change the possessed noun from singular to plural and adjust the article and possessive.",
       "context_target": "",
-      "prompt_target": "Il mio libro è qui.",
+      "prompt_target": "Il mio quaderno è qui.",
       "prompt_en": "",
       "options": [],
       "accepted_answers": [
-        "I miei libri sono qui"
+        "I miei quaderni sono qui"
       ],
       "normalization": {
         "trim": true,
@@ -1537,12 +1537,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Libri is masculine plural.",
+        "Quaderni is masculine plural.",
         "Change il mio to i miei and make essere plural."
       ],
       "feedback_correct_en": "Correct.",
       "feedback_wrong_en": "Make the article, possessive, noun and verb plural.",
-      "explanation_en": "Il mio libro becomes i miei libri; è becomes sono.",
+      "explanation_en": "Il mio quaderno becomes i miei quaderni; è becomes sono.",
       "skill_ids": [
         "it.a1.possessives.basic.agreement",
         "it.a1.possessives.basic.article"
@@ -1557,7 +1557,7 @@
         "vocab_lemmas": [
           "il",
           "mio",
-          "libro",
+          "quaderno",
           "essere",
           "qui"
         ],

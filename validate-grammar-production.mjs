@@ -6,6 +6,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const readJson = async file => JSON.parse(await readFile(file, "utf8"));
 const index = await readJson(path.join(root, "grammar", "index.json"));
 const stepFile = await readJson(path.join(root, "grammar", "learning-steps.json"));
+const buildFile = await readJson(path.join(root, "grammar", "example-builds.json"));
 const errors = [];
 const warnings = [];
 const fail = (topic, message) => errors.push(`${topic}: ${message}`);
@@ -13,6 +14,9 @@ const warn = (topic, message) => warnings.push(`${topic}: ${message}`);
 const topicIds = new Set();
 if (stepFile.schema_version !== "lessico-grammar-steps-v1" || !stepFile.topics)
   fail("learning-steps.json", "invalid learning step format");
+if (buildFile.schema_version !== "lessico-grammar-builds-v1" || !buildFile.examples)
+  fail("example-builds.json", "invalid example build format");
+const checkedBuilds = new Set();
 
 function idsIn(value, ids = []) {
   if (Array.isArray(value)) value.forEach(item => idsIn(item, ids));
@@ -92,6 +96,7 @@ for (const entry of index.topics || []) {
   const steps = lesson.learning_steps || stepFile.topics?.[entry.id] || [];
   if (steps.length < 2) fail(label, "needs at least two guided steps");
   const exercises = new Map((lesson.exercises || []).map(exercise => [exercise.id, exercise]));
+  const examplesById = new Map((lesson.examples || []).map(example => [example.id, example]));
   const guided = new Set();
   for (const step of steps) {
     if (!step.title_en?.trim() || !step.explanation_en?.trim())
@@ -99,6 +104,16 @@ for (const entry of index.topics || []) {
     if (!step.example_ids?.length || new Set(step.example_ids).size !== step.example_ids.length ||
         !step.example_ids.every(id => examples.has(id)))
       fail(label, `"${step.title_en}" needs one or more distinct example IDs`);
+    for (const id of step.example_ids || []) {
+      if (checkedBuilds.has(id)) continue;
+      checkedBuilds.add(id);
+      const frames = examplesById.get(id)?.build_steps || buildFile.examples?.[id];
+      const nonempty = value => typeof value === "string" && !!value.trim();
+      if (!Array.isArray(frames) || frames.length < 2 || !frames.every(frame =>
+        nonempty(frame?.label_en) && Array.isArray(frame.parts) && frame.parts.length &&
+        frame.parts.every(nonempty)))
+        fail(label, `${id} needs at least two captioned example build frames`);
+    }
     if (!step.exercise_ids?.length) fail(label, `"${step.title_en}" needs practice questions`);
     for (const id of step.exercise_ids || []) {
       if (!exercises.get(id)?.scored || guided.has(id))

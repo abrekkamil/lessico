@@ -432,6 +432,20 @@
   .grammar-worked-example .note { margin-top:12px; }
   .grammar-parts { margin:14px 0 0; padding:12px; border-radius:12px; color:var(--primary-text);
     background:var(--primary-soft); font-family:var(--mono); font-weight:700; overflow-wrap:anywhere; }
+  .grammar-build { border-color:var(--primary); }
+  .grammar-build h2 { margin-bottom:0; }
+  .grammar-build-count { color:var(--muted); font-size:.875rem; font-variant-numeric:tabular-nums; }
+  .grammar-build-pieces { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-height:2.5rem;
+    margin:12px 0 8px; }
+  .grammar-build-part { display:inline-flex; align-items:center; gap:6px; min-width:0; }
+  .grammar-build-piece { padding:4px 8px; border-radius:8px; color:var(--primary-text);
+    background:var(--primary-soft); font-family:var(--mono); font-size:clamp(1.1rem,4vw,1.4rem);
+    font-weight:750; line-height:1.4; overflow-wrap:anywhere; min-width:0; }
+  .grammar-build-piece.enter { animation:grammar-build-in .25s ease-out both; }
+  @keyframes grammar-build-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+  .grammar-build-caption { min-height:3em; }
+  .grammar-build-controls { flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .grammar-build-controls button { flex:1 1 auto; padding:8px 10px; min-height:44px; font-size:.875rem; }
   .grammar-test-review > summary { cursor:pointer; font-weight:700; }
   .grammar-test-review .prompt { margin-top:14px; }
   .grammar-question .context { margin:4px 0 10px; color:var(--muted); font-size:15px;
@@ -4242,9 +4256,9 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 4;
+const GRAMMAR_ASSET_VERSION = 5;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
-const grammarData = { index: null, steps: null, topics: new Map() };
+const grammarData = { index: null, steps: null, builds: null, topics: new Map() };
 let grammarRun = null;
 
 async function loadGrammarIndex() {
@@ -4273,6 +4287,15 @@ async function loadGrammarSteps() {
     throw new Error("The guided lesson steps could not be read.");
   grammarData.steps = data.topics;
   return data.topics;
+}
+async function loadGrammarBuilds() {
+  if (grammarData.builds) return grammarData.builds;
+  const response = await fetch(grammarAsset("example-builds.json"), { cache: "no-store" });
+  if (!response.ok) return null;
+  const data = await response.json();
+  if (data.schema_version !== "lessico-grammar-builds-v1" || !data.examples) return null;
+  grammarData.builds = data.examples;
+  return data.examples;
 }
 function grammarProgressOf(topicId) {
   return state && state.grammar && state.grammar.topics
@@ -4585,11 +4608,12 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   show([pageHead(entry.title_target, "Loading lesson…")], [button("Back", "back", grammarBackTo || grammarScreen)]);
   const view = screenVersion;
   let topic = suppliedTopic;
-  let plans;
+  let plans, builds;
   try {
-    [topic, plans] = await Promise.all([
+    [topic, plans, builds] = await Promise.all([
       topic || loadGrammarTopic(entry),
       topic?.learning_steps ? null : loadGrammarSteps().catch(() => null),
+      loadGrammarBuilds().catch(() => null),
     ]);
   } catch (error) {
     if (view !== screenVersion) return;
@@ -4608,7 +4632,7 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   })).filter(step => step.examples.length > 0 && step.exercises.length > 0);
   const guidedIds = new Set(steps.flatMap(step => step.exercises.map(exercise => exercise.id)));
   const plan = {
-    entry, topic, steps,
+    entry, topic, steps, builds,
     test: topic.exercises.filter(exercise => !guidedIds.has(exercise.id)),
   };
   const done = grammarStepsDone(plan);
@@ -4638,35 +4662,109 @@ function grammarStepBookmarkKey(plan) {
 function grammarStepsDone(plan) {
   return prefs.grammarSteps?.[stateKey(state)]?.[grammarStepBookmarkKey(plan)] || [];
 }
-function grammarStepScreen(plan, index, exampleIndex = -1) {
+function grammarExampleBuild(frames) {
+  const panel = el("section", "card grammar-build");
+  const count = el("span", "grammar-build-count");
+  const top = el("div", "row");
+  const title = el("h2", "grow", "See it in steps");
+  title.id = "grammar-build-title";
+  panel.setAttribute("aria-labelledby", title.id);
+  top.append(title, count);
+  const frame = el("div");
+  const pieces = el("div", "grammar-build-pieces");
+  const caption = el("div", "grammar-build-caption grammar-step-copy");
+  frame.append(pieces, caption);
+  const controls = el("div", "row grammar-build-controls");
+  let current = 0, timer = null;
+
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+  }
+  function paint(announce = false) {
+    const step = frames[current];
+    frame.setAttribute("aria-live", announce ? "polite" : "off");
+    frame.setAttribute("aria-atomic", "true");
+    const previousParts = frames[current - 1]?.parts || [];
+    pieces.replaceChildren(...step.parts.map((part, index) => {
+      const group = el("span", "grammar-build-part");
+      if (index) group.appendChild(el("span", "muted", "+"));
+      const changed = timer !== null && part !== previousParts[index];
+      group.appendChild(el("span", "grammar-build-piece" + (changed ? " enter" : ""), esc(part)));
+      return group;
+    }));
+    caption.textContent = step.label_en;
+    count.textContent = `${current + 1} of ${frames.length}`;
+    previous.disabled = current === 0;
+    next.disabled = current === frames.length - 1;
+    play.textContent = timer !== null ? "Pause"
+      : current === frames.length - 1 ? "Replay" : "Play";
+  }
+  function advance() {
+    if (!panel.isConnected) return stop();
+    current++;
+    if (current === frames.length - 1) stop();
+    else queueNext();
+    paint();
+  }
+  function queueNext() {
+    const words = frames[current].label_en.trim().split(/\s+/u).length;
+    timer = setTimeout(advance, Math.min(4600, 2400 + words * 90));
+  }
+  function start() {
+    if (current === frames.length - 1) current = 0;
+    queueNext();
+    paint();
+  }
+  function move(offset) {
+    stop();
+    current += offset;
+    paint(true);
+  }
+  const previous = button("Previous part", "soft", () => move(-1));
+  const play = button("Play", "soft", () => {
+    if (timer === null) return start();
+    stop();
+    paint();
+  });
+  const next = button("Next part", "soft", () => move(1));
+  controls.append(previous, play, next);
+  panel.append(top, frame, controls);
+  paint();
+  // Play once on opening. The controls remain available at every frame.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) start();
+  return panel;
+}
+
+function grammarStepScreen(plan, index, exampleIndex = 0) {
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
   const step = plan.steps[index];
   const example = step.examples[exampleIndex];
   const stepLabel = `Step ${index + 1} of ${plan.steps.length}`;
-  const heading = example
-    ? pageHead(step.examples.length === 1 ? "Worked example" : `Example ${exampleIndex + 1} of ${step.examples.length}`, stepLabel)
-    : pageHead(index === 0 ? "The idea" : esc(step.title), stepLabel);
-  let card;
-  if (example) {
-    card = el("div", "card grammar-worked-example");
-    card.append(grammarAudioRow(example.target, "target"),
-      el("div", "translation", esc(example.translation_en)));
-    if (example.parts_target?.length)
-      card.appendChild(el("div", "grammar-parts", esc(example.parts_target.join(" + "))));
-    if (example.note_en)
-      card.appendChild(el("div", "note grammar-step-copy", esc(example.note_en)));
-  } else {
-    card = el("div", "card grammar-step-copy");
-    if (index === 0) card.appendChild(el("h2", "", esc(step.title)));
-    card.appendChild(el("div", "", esc(step.explanation)));
-  }
+  const heading = pageHead(index === 0 ? "The idea" : esc(step.title), stepLabel);
+  const idea = el("div", "card grammar-step-copy");
+  if (index === 0) idea.appendChild(el("h2", "", esc(step.title)));
+  idea.appendChild(el("div", "", esc(step.explanation)));
+
+  const frames = example.build_steps || plan.builds?.[example.id];
+  const build = frames?.length > 1 ? grammarExampleBuild(frames) : null;
+  const card = el("div", "card grammar-worked-example");
+  const exampleLabel = step.examples.length === 1 ? "Worked example"
+    : `Worked example ${exampleIndex + 1} of ${step.examples.length}`;
+  card.append(el("h2", "", exampleLabel),
+    grammarAudioRow(example.target, "target"),
+    el("div", "translation", esc(example.translation_en)));
+  if (!build && example.parts_target?.length)
+    card.appendChild(el("div", "grammar-parts", esc(example.parts_target.join(" + "))));
+  if (example.note_en)
+    card.appendChild(el("div", "note grammar-step-copy", esc(example.note_en)));
   const nextExample = exampleIndex + 1;
-  const back = example ? () => grammarStepScreen(plan, index, exampleIndex - 1)
+  const back = exampleIndex > 0 ? () => grammarStepScreen(plan, index, exampleIndex - 1)
     : () => grammarTopicScreen(plan.entry, plan.topic);
   const next = nextExample < step.examples.length
-    ? button(example ? "Next example" : "See example", "primary grow", () => grammarStepScreen(plan, index, nextExample))
+    ? button("Next example", "primary grow", () => grammarStepScreen(plan, index, nextExample))
     : button("Start practice", "primary grow", () => grammarStart(plan, index));
-  show([heading, card], [button(example ? "Back" : "Lesson", "back", back), next]);
+  show([heading, idea, build, card], [button(exampleIndex > 0 ? "Back" : "Lesson", "back", back), next]);
   const title = heading.querySelector("h1");
   if (title) {
     title.tabIndex = -1;

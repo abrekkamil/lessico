@@ -312,10 +312,10 @@ numbers, personal and demonstrative pronouns, nominal sentences and basic
 word order. It continues with adjective–noun phrases, *değil*, nominal
 yes/no questions, *kim/ne/hangi*, the locative, and the present continuous
 with *-yor*. A lesson opens with its title and learning goals. The guided
-steps show a rule, worked examples with audio, then questions with hints and
-feedback. Each screen shows one explanation, example or question. The final
-test uses separate questions and shows corrections afterward. A lesson is
-learned at 80% with its
+steps pair a short rule with a replayable build and one worked example with
+audio. The practice questions appear one at a time with hints and feedback.
+The final test uses separate questions and shows corrections afterward. A
+lesson is learned at 80% with its
 required writing checks done, and comes back for review after 1, 3, 7, 14,
 30 and 60 days. Completed step bookmarks are stored on the current device.
 Tables, dialogues and additional examples are in **Lesson options → Lesson reference**.
@@ -330,6 +330,8 @@ device shows the same lessons learned and due.
 Lessons live in `grammar/<language>/<topic id>.json` and are listed in
 `grammar/index.json`. Guided steps reference example and exercise IDs
 through the lesson's `learning_steps` or `grammar/learning-steps.json`.
+Example builds are captioned frames in `grammar/example-builds.json` or the
+example's own `build_steps`.
 The final test uses the exercises not referenced by the guided steps.
 Run `node prepare-grammar-lessons.mjs <reviewed-lesson.json>` to add or update
 an explicitly selected lesson, then run `node validate-grammar-production.mjs`.

@@ -80,7 +80,7 @@
   "learning_steps": [
     {
       "title_en": "Say what you are doing now",
-      "explanation_en": "Use -yor for an action happening now. Take off -mek or -mak to find the stem. If the stem ends in a consonant, put a vowel before -yor. Start with i after a stem whose last vowel is e or i. For “I”, add -um after -yor: u follows the o in -yor and m marks “I”.",
+      "explanation_en": "Use -yor for an action happening now. Watch how gelmek becomes geliyorum and how the final m marks “I”.",
       "example_ids": [
         "tr.a1.present.progressive.ex01"
       ],
@@ -162,7 +162,7 @@
     },
     {
       "title_en": "Say what isn’t happening",
-      "explanation_en": "The negative marker -ma/-me becomes m plus a vowel that follows vowel harmony before -yor. Keep the person ending after -yor. In gelmiyorum, the first m marks negation and the last m marks “I”. With gitmek, the negative keeps the t, as in gitmiyor.",
+      "explanation_en": "To say something is not happening, start with the negative marker -ma or -me. Watch its vowel change before yor while the person ending stays the same.",
       "example_ids": [
         "tr.a1.present.progressive.ex15",
         "tr.a1.present.progressive.ex16"
@@ -416,7 +416,14 @@
         "u",
         "m"
       ],
-      "note_en": "Gel- means “come”. Its e selects i before -yor. After -yor, the u fits the o and the m marks “I”.",
+      "note_en": "The last vowel in gel is e, so put i before yor. After yor, its o gives the vowel u, and m marks “I”.",
+      "build_steps": [
+        { "parts": ["gelmek"], "label_en": "Start with gelmek, “to come”." },
+        { "parts": ["gel"], "label_en": "Remove -mek to find the stem." },
+        { "parts": ["gel", "i", "yor"], "label_en": "After e or i in the stem, use i before yor. Gel has e." },
+        { "parts": ["gel", "i", "yor", "u", "m"], "label_en": "The o in yor gives u. The m marks “I”." },
+        { "parts": ["geliyorum"], "label_en": "Join the pieces to write geliyorum." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.first_person"
@@ -443,7 +450,14 @@
       "target": "Sen geliyorsun.",
       "translation_en": "You’re coming.",
       "focus_surface": "geliyorsun",
-      "note_en": "-sun matches sen, one person you speak to informally.",
+      "note_en": "The e in gel gives i before yor. Add -sun for informal “you” (sen).",
+      "build_steps": [
+        { "parts": ["gelmek"], "label_en": "Start with gelmek, “to come”." },
+        { "parts": ["gel"], "label_en": "Remove -mek to find the stem." },
+        { "parts": ["gel", "i", "yor"], "label_en": "The last vowel is e, so place i before yor." },
+        { "parts": ["gel", "i", "yor", "sun"], "label_en": "Add -sun for informal “you” (sen)." },
+        { "parts": ["geliyorsun"], "label_en": "Join the pieces to write geliyorsun." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.first_person"
@@ -470,7 +484,13 @@
       "target": "Ayşe evde çalışıyor.",
       "translation_en": "Ayşe is working at home.",
       "focus_surface": "çalışıyor",
-      "note_en": "Ayşe is one other person. Çalışıyor takes no personal ending after -yor.",
+      "note_en": "The last vowel in çalış is dotless ı, so put ı before yor. Ayşe is one other person, so end with yor.",
+      "build_steps": [
+        { "parts": ["çalışmak"], "label_en": "Start with çalışmak, “to work”." },
+        { "parts": ["çalış"], "label_en": "Remove -mak to find the stem." },
+        { "parts": ["çalış", "ı", "yor"], "label_en": "The last vowel is dotless ı. Put ı before yor." },
+        { "parts": ["çalışıyor"], "label_en": "Ayşe is one other person, so end with yor." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.third_and_we"
@@ -497,7 +517,14 @@
       "target": "Biz parkta oturuyoruz.",
       "translation_en": "We’re sitting in the park.",
       "focus_surface": "oturuyoruz",
-      "note_en": "Add -uz after -yor for biz.",
+      "note_en": "The last vowel in otur is u, so put u before yor. Add -uz for “we” (biz).",
+      "build_steps": [
+        { "parts": ["oturmak"], "label_en": "Start with oturmak, “to sit”." },
+        { "parts": ["otur"], "label_en": "Remove -mak. The last vowel is u." },
+        { "parts": ["otur", "u", "yor"], "label_en": "Place u before yor." },
+        { "parts": ["otur", "u", "yor", "uz"], "label_en": "Add -uz for “we” (biz)." },
+        { "parts": ["oturuyoruz"], "label_en": "Join the pieces to write oturuyoruz." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.third_and_we"
@@ -525,7 +552,14 @@
       "target": "Siz kitap okuyorsunuz.",
       "translation_en": "You’re reading a book.",
       "focus_surface": "okuyorsunuz",
-      "note_en": "Use -sunuz for siz, either plural or polite singular.",
+      "note_en": "Oku already ends in u, so attach yor directly. Add -sunuz for polite or plural “you” (siz).",
+      "build_steps": [
+        { "parts": ["okumak"], "label_en": "Start with okumak, “to read”." },
+        { "parts": ["oku"], "label_en": "Remove -mak. The stem already ends in u." },
+        { "parts": ["oku", "yor"], "label_en": "Attach yor directly to oku." },
+        { "parts": ["oku", "yor", "sunuz"], "label_en": "Add -sunuz for polite or plural “you” (siz)." },
+        { "parts": ["okuyorsunuz"], "label_en": "Join the pieces to write okuyorsunuz." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.plural"
@@ -553,7 +587,14 @@
       "target": "Onlar Türkçe öğreniyorlar.",
       "translation_en": "They’re learning Turkish.",
       "focus_surface": "öğreniyorlar",
-      "note_en": "-lar is the explicit third-person plural ending after -yor.",
+      "note_en": "The last vowel in öğren is e, so put i before yor. This example includes -lar to mark “they” (onlar).",
+      "build_steps": [
+        { "parts": ["öğrenmek"], "label_en": "Start with öğrenmek, “to learn”." },
+        { "parts": ["öğren"], "label_en": "Remove -mek. The last vowel is e." },
+        { "parts": ["öğren", "i", "yor"], "label_en": "Place i before yor." },
+        { "parts": ["öğren", "i", "yor", "lar"], "label_en": "This example adds -lar to mark “they” (onlar)." },
+        { "parts": ["öğreniyorlar"], "label_en": "Join the pieces to write öğreniyorlar." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.plural"
@@ -636,7 +677,7 @@
       "target": "Çocuklar parkta koşuyorlar.",
       "translation_en": "The children are running in the park.",
       "focus_surface": "koşuyorlar",
-      "note_en": "The stem koş- has o, so choose -uyor. This sentence uses the explicit plural ending -lar.",
+      "note_en": "The o in koş gives u before yor. This sentence includes the plural ending -lar.",
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.harmony"
@@ -664,7 +705,7 @@
       "target": "Çocuklar denizde yüzüyorlar.",
       "translation_en": "The children are swimming in the sea.",
       "focus_surface": "yüzüyorlar",
-      "note_en": "The stem yüz- has ü, so choose -üyor.",
+      "note_en": "The ü in yüz gives ü before yor.",
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.harmony"
@@ -692,7 +733,13 @@
       "target": "Film şimdi başlıyor.",
       "translation_en": "The film is starting now.",
       "focus_surface": "başlıyor",
-      "note_en": "The final a of başla- becomes ı before -yor, giving başlıyor.",
+      "note_en": "The final a in başla changes to ı before yor. The subject is the film, so there is no extra ending.",
+      "build_steps": [
+        { "parts": ["başlamak"], "label_en": "Start with başlamak, “to start”." },
+        { "parts": ["başla"], "label_en": "Remove -mak. The stem ends in a." },
+        { "parts": ["başl", "ı", "yor"], "label_en": "The final a changes to ı before yor." },
+        { "parts": ["başlıyor"], "label_en": "The film is one thing, so end with yor." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.stems"
@@ -720,7 +767,13 @@
       "target": "Ayşe şarkı söylüyor.",
       "translation_en": "Ayşe is singing a song.",
       "focus_surface": "söylüyor",
-      "note_en": "The final e of söyle- becomes ü here, giving söylüyor. Şarkı söylemek means “to sing a song.”",
+      "note_en": "The final e in söyle changes to ü before yor, following the earlier ö. Şarkı söylemek means “to sing a song”.",
+      "build_steps": [
+        { "parts": ["söylemek"], "label_en": "Şarkı söylemek means “to sing a song”." },
+        { "parts": ["söyle"], "label_en": "Remove -mek. Find the final e and the earlier ö." },
+        { "parts": ["söyl", "ü", "yor"], "label_en": "Here the final e changes to ü before yor." },
+        { "parts": ["söylüyor"], "label_en": "Ayşe is one other person, so end with yor." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.stems"
@@ -801,7 +854,15 @@
       "target": "Bu akşam gelmiyorum.",
       "translation_en": "I’m not coming this evening.",
       "focus_surface": "gelmiyorum",
-      "note_en": "The negative is gel-m-iyor-um. The time phrase refers to a plan this evening.",
+      "note_en": "In gel + m + i + yor + u + m, the first m marks the negative. The e of -me changes to i before yor. The final m marks “I”.",
+      "build_steps": [
+        { "parts": ["gelmek"], "label_en": "Start with gelmek, “to come”." },
+        { "parts": ["gel"], "label_en": "Remove -mek to find the stem." },
+        { "parts": ["gel", "me"], "label_en": "Add the negative marker -me after gel." },
+        { "parts": ["gel", "m", "i", "yor"], "label_en": "The e in -me changes to i before yor. The first m marks the negative." },
+        { "parts": ["gel", "m", "i", "yor", "u", "m"], "label_en": "The o in yor gives u. The final m marks “I”." },
+        { "parts": ["gelmiyorum"], "label_en": "Join the pieces to write gelmiyorum." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.negative"
@@ -829,7 +890,15 @@
       "target": "Bugün çalışmıyorsun.",
       "translation_en": "You aren’t working today.",
       "focus_surface": "çalışmıyorsun",
-      "note_en": "Çalış- + -mıyor + -sun gives çalışmıyorsun.",
+      "note_en": "Build çalış + m + ı + yor + sun. The a of the negative -ma changes to ı before yor. The ending -sun marks informal “you”.",
+      "build_steps": [
+        { "parts": ["çalışmak"], "label_en": "Start with çalışmak, “to work”." },
+        { "parts": ["çalış"], "label_en": "Remove -mak to find the stem." },
+        { "parts": ["çalış", "ma"], "label_en": "Add the negative marker -ma after çalış." },
+        { "parts": ["çalış", "m", "ı", "yor"], "label_en": "The a in -ma changes to dotless ı before yor." },
+        { "parts": ["çalış", "m", "ı", "yor", "sun"], "label_en": "Add -sun for informal “you” (sen)." },
+        { "parts": ["çalışmıyorsun"], "label_en": "Join the pieces to write çalışmıyorsun." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.negative"
@@ -856,7 +925,7 @@
       "target": "Çocuklar bugün yüzmüyorlar.",
       "translation_en": "The children aren’t swimming today.",
       "focus_surface": "yüzmüyorlar",
-      "note_en": "Yüz- + -müyor + -lar gives yüzmüyorlar.",
+      "note_en": "Build yüz + m + ü + yor + lar. The negative -me changes to m + ü before yor.",
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.negative"
@@ -884,7 +953,7 @@
       "target": "Şimdi kahve içmiyoruz.",
       "translation_en": "We aren’t drinking coffee right now.",
       "focus_surface": "içmiyoruz",
-      "note_en": "İç- + -miyor + -uz gives içmiyoruz.",
+      "note_en": "Build iç + m + i + yor + uz. The negative -me changes to m + i before yor. The ending -uz marks “we”.",
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.negative"
@@ -940,7 +1009,7 @@
       "target": "Evde Türkçe öğreniyoruz.",
       "translation_en": "We’re learning Turkish at home.",
       "focus_surface": "öğreniyoruz",
-      "note_en": "Use -iyor with öğren- and -uz for “we.”",
+      "note_en": "The e in öğren gives i before yor. Add -uz for “we”.",
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.third_and_we"
@@ -1024,7 +1093,7 @@
       "target": "Şimdi çalışmıyorum.",
       "translation_en": "I’m not working right now.",
       "focus_surface": "çalışmıyorum",
-      "note_en": "Use -mıyor after çalış- and -um for “I.”",
+      "note_en": "Build çalış + m + ı + yor + u + m. The first m marks the negative. The final m marks “I”.",
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.negative"
@@ -1051,7 +1120,14 @@
       "target": "Her pazar gelirim.",
       "translation_en": "I come every Sunday.",
       "focus_surface": "gelirim",
-      "note_en": "Gelirim is the aorist form. This sentence presents coming as a habit. The -yor form can also express routines in everyday Turkish when a time expression makes the repetition clear.",
+      "note_en": "The verb gelmek takes -ir in the aorist. Add -im for “I”. Here, her pazar (“every Sunday”) describes a habit.",
+      "build_steps": [
+        { "parts": ["gelmek"], "label_en": "Start with gelmek, “to come”." },
+        { "parts": ["gel"], "label_en": "Remove -mek to find the stem." },
+        { "parts": ["gel", "ir"], "label_en": "This verb takes -ir in the aorist." },
+        { "parts": ["gel", "ir", "im"], "label_en": "Add -im for “I”." },
+        { "parts": ["gelirim"], "label_en": "Her pazar, “every Sunday”, describes a habit here." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.first_person"
@@ -1109,7 +1185,14 @@
         "u",
         "m"
       ],
-      "note_en": "Çalış- has dotless ı as its last vowel. Use dotless ı before -yor. The final -um marks “I”.",
+      "note_en": "The last vowel in çalış is dotless ı, so put ı before yor. The o in yor still gives u, and m marks “I”.",
+      "build_steps": [
+        { "parts": ["çalışmak"], "label_en": "Start with çalışmak, “to work”." },
+        { "parts": ["çalış"], "label_en": "Remove -mak. The last vowel is dotless ı." },
+        { "parts": ["çalış", "ı", "yor"], "label_en": "Place dotless ı before yor." },
+        { "parts": ["çalış", "ı", "yor", "u", "m"], "label_en": "The o in yor gives u. The m marks “I”." },
+        { "parts": ["çalışıyorum"], "label_en": "Join the pieces to write çalışıyorum." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.harmony",
@@ -1144,7 +1227,14 @@
         "u",
         "m"
       ],
-      "note_en": "Koş- ends in a consonant and its last vowel is o, so the vowel before -yor is u.",
+      "note_en": "The o in koş gives u before yor. The o in yor gives another u after it, followed by m for “I”.",
+      "build_steps": [
+        { "parts": ["koşmak"], "label_en": "Start with koşmak, “to run”." },
+        { "parts": ["koş"], "label_en": "Remove -mak. The last vowel is o." },
+        { "parts": ["koş", "u", "yor"], "label_en": "The o in koş gives u before yor." },
+        { "parts": ["koş", "u", "yor", "u", "m"], "label_en": "The o in yor gives the second u. The m marks “I”." },
+        { "parts": ["koşuyorum"], "label_en": "Join the pieces to write koşuyorum." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.harmony",
@@ -1179,7 +1269,14 @@
         "u",
         "m"
       ],
-      "note_en": "Yüz- has ü before -yor. The vowel after -yor is u, from the o in -yor.",
+      "note_en": "The ü in yüz gives ü before yor. The o in yor gives u after it, followed by m for “I”.",
+      "build_steps": [
+        { "parts": ["yüzmek"], "label_en": "Start with yüzmek, “to swim”." },
+        { "parts": ["yüz"], "label_en": "Remove -mek. The last vowel is ü." },
+        { "parts": ["yüz", "ü", "yor"], "label_en": "The ü in yüz gives ü before yor." },
+        { "parts": ["yüz", "ü", "yor", "u", "m"], "label_en": "The o in yor gives u after it. The m marks “I”." },
+        { "parts": ["yüzüyorum"], "label_en": "Join the pieces to write yüzüyorum." }
+      ],
       "register": "neutral",
       "skill_ids": [
         "tr.a1.present.progressive.harmony",
@@ -1218,7 +1315,7 @@
           "text": "geliyorum",
           "correct": true,
           "error_type": "",
-          "explanation_en": "Gel- + -iyor + -um gives geliyorum, which matches “I’m coming.”"
+          "explanation_en": "gel + i + yor + u + m → geliyorum, “I’m coming”. The i goes before yor. The final m marks “I”."
         },
         {
           "id": "tr.a1.present.progressive.q01.option.02",
@@ -1232,7 +1329,7 @@
           "text": "gelirim",
           "correct": false,
           "error_type": "wrong_aspect",
-          "explanation_en": "Gelirim is the aorist. Here the action is in progress, so use a form with -iyor."
+          "explanation_en": "Gelirim is the aorist. This action is in progress, so choose the form with yor."
         }
       ],
       "accepted_answers": [
@@ -1247,12 +1344,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Use the form with -iyor for an action in progress here.",
+        "Use the form with yor for an action in progress here.",
         "Ben (I) takes -um after -yor."
       ],
-      "feedback_correct_en": "Gel- + -iyor + -um gives geliyorum, which matches “I’m coming.”",
-      "feedback_wrong_en": "Gel- + -iyor + -um gives geliyorum, which matches “I’m coming.”",
-      "explanation_en": "Gel- + -iyor + -um gives geliyorum, which matches “I’m coming.”",
+      "feedback_correct_en": "gel + i + yor + u + m → geliyorum, “I’m coming”. The i goes before yor. The final m marks “I”.",
+      "feedback_wrong_en": "gel + i + yor + u + m → geliyorum, “I’m coming”. The i goes before yor. The final m marks “I”.",
+      "explanation_en": "gel + i + yor + u + m → geliyorum, “I’m coming”. The i goes before yor. The final m marks “I”.",
       "skill_ids": [
         "tr.a1.present.progressive.first_person"
       ],
@@ -1295,11 +1392,11 @@
       },
       "hint_steps": [
         "You are speaking to one person informally.",
-        "Start with geliyor- and add -sun."
+        "Put i before yor, then add -sun."
       ],
-      "feedback_correct_en": "Gel- + -iyor + -sun gives geliyorsun for sen.",
-      "feedback_wrong_en": "Gel- + -iyor + -sun gives geliyorsun for sen.",
-      "explanation_en": "Gel- + -iyor + -sun gives geliyorsun for sen.",
+      "feedback_correct_en": "gel + i + yor + sun → geliyorsun. The ending -sun matches sen.",
+      "feedback_wrong_en": "gel + i + yor + sun → geliyorsun. The ending -sun matches sen.",
+      "explanation_en": "gel + i + yor + sun → geliyorsun. The ending -sun matches sen.",
       "skill_ids": [
         "tr.a1.present.progressive.first_person"
       ],
@@ -1345,11 +1442,11 @@
       },
       "hint_steps": [
         "Mehmet is one other person.",
-        "Use -ıyor without a personal ending."
+        "Put dotless ı before yor. Stop at yor."
       ],
-      "feedback_correct_en": "Çalış- takes -ıyor. Mehmet is third person singular, so the form ends in -yor.",
-      "feedback_wrong_en": "Çalış- takes -ıyor. Mehmet is third person singular, so the form ends in -yor.",
-      "explanation_en": "Çalış- takes -ıyor. Mehmet is third person singular, so the form ends in -yor.",
+      "feedback_correct_en": "çalış + ı + yor → çalışıyor. Mehmet is one other person, so yor is the last piece.",
+      "feedback_wrong_en": "çalış + ı + yor → çalışıyor. Mehmet is one other person, so yor is the last piece.",
+      "explanation_en": "çalış + ı + yor → çalışıyor. Mehmet is one other person, so yor is the last piece.",
       "skill_ids": [
         "tr.a1.present.progressive.third_and_we"
       ],
@@ -1394,11 +1491,11 @@
       },
       "hint_steps": [
         "Match the ending to biz (we).",
-        "Use oturuyor- plus -uz."
+        "Place u before yor. Finish with -uz for biz."
       ],
-      "feedback_correct_en": "Otur- + -uyor + -uz gives oturuyoruz for biz.",
-      "feedback_wrong_en": "Otur- + -uyor + -uz gives oturuyoruz for biz.",
-      "explanation_en": "Otur- + -uyor + -uz gives oturuyoruz for biz.",
+      "feedback_correct_en": "otur + u + yor + uz → oturuyoruz. The ending -uz marks “we”.",
+      "feedback_wrong_en": "otur + u + yor + uz → oturuyoruz. The ending -uz marks “we”.",
+      "explanation_en": "otur + u + yor + uz → oturuyoruz. The ending -uz marks “we”.",
       "skill_ids": [
         "tr.a1.present.progressive.third_and_we"
       ],
@@ -1444,11 +1541,11 @@
       },
       "hint_steps": [
         "Siz uses the formal or plural second-person ending.",
-        "Add -sunuz to okuyor-."
+        "Attach yor directly to oku, then add -sunuz."
       ],
-      "feedback_correct_en": "Oku- already ends in u. Add -yor and then -sunuz for siz.",
-      "feedback_wrong_en": "Oku- already ends in u. Add -yor and then -sunuz for siz.",
-      "explanation_en": "Oku- already ends in u. Add -yor and then -sunuz for siz.",
+      "feedback_correct_en": "oku + yor + sunuz → okuyorsunuz. Oku ends in u, so yor can attach directly.",
+      "feedback_wrong_en": "oku + yor + sunuz → okuyorsunuz. Oku ends in u, so yor can attach directly.",
+      "explanation_en": "oku + yor + sunuz → okuyorsunuz. Oku ends in u, so yor can attach directly.",
       "skill_ids": [
         "tr.a1.present.progressive.plural"
       ],
@@ -1494,11 +1591,11 @@
       },
       "hint_steps": [
         "The prompt requests the explicit third-person plural ending.",
-        "The base is koşuyor- and the ending is -lar."
+        "Put u before yor. Include -lar after it."
       ],
-      "feedback_correct_en": "Koş- + -uyor + -lar gives koşuyorlar. This prompt asks you to include -lar.",
-      "feedback_wrong_en": "Koş- + -uyor + -lar gives koşuyorlar. This prompt asks you to include -lar.",
-      "explanation_en": "Koş- + -uyor + -lar gives koşuyorlar. This prompt asks you to include -lar.",
+      "feedback_correct_en": "koş + u + yor + lar → koşuyorlar. This prompt asks you to include -lar.",
+      "feedback_wrong_en": "koş + u + yor + lar → koşuyorlar. This prompt asks you to include -lar.",
+      "explanation_en": "koş + u + yor + lar → koşuyorlar. This prompt asks you to include -lar.",
       "skill_ids": [
         "tr.a1.present.progressive.plural"
       ],
@@ -1595,11 +1692,11 @@
       },
       "hint_steps": [
         "Find the vowel in yüz-.",
-        "Start yüz- and use -üyor by itself for “she.”"
+        "Put ü before yor. Stop at yor for “she”."
       ],
-      "feedback_correct_en": "The ü in yüz- selects -üyor, giving yüzüyor with no ending for o.",
-      "feedback_wrong_en": "The ü in yüz- selects -üyor, giving yüzüyor with no ending for o.",
-      "explanation_en": "The ü in yüz- selects -üyor, giving yüzüyor with no ending for o.",
+      "feedback_correct_en": "yüz + ü + yor → yüzüyor. There is no extra ending after yor for o.",
+      "feedback_wrong_en": "yüz + ü + yor → yüzüyor. There is no extra ending after yor for o.",
+      "explanation_en": "yüz + ü + yor → yüzüyor. There is no extra ending after yor for o.",
       "skill_ids": [
         "tr.a1.present.progressive.harmony"
       ],
@@ -1645,11 +1742,11 @@
       },
       "hint_steps": [
         "The last vowel of başla- changes before -yor.",
-        "Write başlı- and add -yor."
+        "Change the final a to dotless ı and add yor."
       ],
-      "feedback_correct_en": "Before -yor, the final a of başla- becomes ı. The lesson is the third-person singular subject, giving başlıyor.",
-      "feedback_wrong_en": "Before -yor, the final a of başla- becomes ı. The lesson is the third-person singular subject, giving başlıyor.",
-      "explanation_en": "Before -yor, the final a of başla- becomes ı. The lesson is the third-person singular subject, giving başlıyor.",
+      "feedback_correct_en": "başl + ı + yor → başlıyor. The final a of başla changes to ı. The lesson is one thing, so stop at yor.",
+      "feedback_wrong_en": "başl + ı + yor → başlıyor. The final a of başla changes to ı. The lesson is one thing, so stop at yor.",
+      "explanation_en": "başl + ı + yor → başlıyor. The final a of başla changes to ı. The lesson is one thing, so stop at yor.",
       "skill_ids": [
         "tr.a1.present.progressive.stems"
       ],
@@ -1694,12 +1791,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "The stem changes before the affirmative -iyor suffix.",
-        "Use gidiyor- with -sun."
+        "In the positive form, git changes to gid before the vowel.",
+        "Put i before yor. Finish with -sun for sen."
       ],
-      "feedback_correct_en": "In the affirmative progressive, gitmek uses gid-. Add -iyor and -sun for sen.",
-      "feedback_wrong_en": "In the affirmative progressive, gitmek uses gid-. Add -iyor and -sun for sen.",
-      "explanation_en": "In the affirmative progressive, gitmek uses gid-. Add -iyor and -sun for sen.",
+      "feedback_correct_en": "gid + i + yor + sun → gidiyorsun. The positive form uses gid. The ending -sun marks informal “you”.",
+      "feedback_wrong_en": "gid + i + yor + sun → gidiyorsun. The positive form uses gid. The ending -sun marks informal “you”.",
+      "explanation_en": "gid + i + yor + sun → gidiyorsun. The positive form uses gid. The ending -sun marks informal “you”.",
       "skill_ids": [
         "tr.a1.present.progressive.stems"
       ],
@@ -1744,12 +1841,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Add the negative m before -iyor.",
-        "Use gelmiyor- and the “we” ending -uz."
+        "Use the negative -me. Its e changes to i before yor.",
+        "Keep the negative m before i and add -uz after yor."
       ],
-      "feedback_correct_en": "Gel- + -miyor + -uz gives gelmiyoruz.",
-      "feedback_wrong_en": "Gel- + -miyor + -uz gives gelmiyoruz.",
-      "explanation_en": "Gel- + -miyor + -uz gives gelmiyoruz.",
+      "feedback_correct_en": "gel + m + i + yor + uz → gelmiyoruz. The negative -me changes to m + i before yor. The ending -uz means “we”.",
+      "feedback_wrong_en": "gel + m + i + yor + uz → gelmiyoruz. The negative -me changes to m + i before yor. The ending -uz means “we”.",
+      "explanation_en": "gel + m + i + yor + uz → gelmiyoruz. The negative -me changes to m + i before yor. The ending -uz means “we”.",
       "skill_ids": [
         "tr.a1.present.progressive.negative"
       ],
@@ -1795,12 +1892,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Put m between çalış- and the -ıyor ending.",
-        "The negative third-person singular form ends in -mıyor."
+        "Add the negative -ma. Its a changes to ı before yor.",
+        "After çalış, use m + ı + yor. Stop at yor for o."
       ],
-      "feedback_correct_en": "Çalış- takes -mıyor in the negative. There is no extra ending after -yor for o.",
-      "feedback_wrong_en": "Çalış- takes -mıyor in the negative. There is no extra ending after -yor for o.",
-      "explanation_en": "Çalış- takes -mıyor in the negative. There is no extra ending after -yor for o.",
+      "feedback_correct_en": "çalış + m + ı + yor → çalışmıyor. The a of negative -ma changes to ı, and the form ends at yor for o.",
+      "feedback_wrong_en": "çalış + m + ı + yor → çalışmıyor. The a of negative -ma changes to ı, and the form ends at yor for o.",
+      "explanation_en": "çalış + m + ı + yor → çalışmıyor. The a of negative -ma changes to ı, and the form ends at yor for o.",
       "skill_ids": [
         "tr.a1.present.progressive.negative"
       ],
@@ -1852,7 +1949,7 @@
           "text": "geliyorsun",
           "correct": true,
           "error_type": "",
-          "explanation_en": "Geliyorsun uses -iyor for the ongoing action and -sun because the subject is sen."
+          "explanation_en": "gel + i + yor + sun → geliyorsun. The ending -sun matches sen."
         }
       ],
       "accepted_answers": [
@@ -1867,12 +1964,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Use -iyor for the ongoing action.",
+        "Choose the form with yor for the ongoing action.",
         "You need the ending for sen."
       ],
-      "feedback_correct_en": "Geliyorsun uses -iyor for the ongoing action and -sun because the subject is sen.",
-      "feedback_wrong_en": "Geliyorsun uses -iyor for the ongoing action and -sun because the subject is sen.",
-      "explanation_en": "Geliyorsun uses -iyor for the ongoing action and -sun because the subject is sen.",
+      "feedback_correct_en": "gel + i + yor + sun → geliyorsun. The ending -sun matches sen.",
+      "feedback_wrong_en": "gel + i + yor + sun → geliyorsun. The ending -sun matches sen.",
+      "explanation_en": "gel + i + yor + sun → geliyorsun. The ending -sun matches sen.",
       "skill_ids": [
         "tr.a1.present.progressive.first_person"
       ],
@@ -1915,11 +2012,11 @@
       },
       "hint_steps": [
         "Can is one other person.",
-        "Use -iyor directly after iç-."
+        "Put i between iç and yor. Stop at yor."
       ],
-      "feedback_correct_en": "İç- + -iyor gives içiyor. A single person named Can takes no extra ending.",
-      "feedback_wrong_en": "İç- + -iyor gives içiyor. A single person named Can takes no extra ending.",
-      "explanation_en": "İç- + -iyor gives içiyor. A single person named Can takes no extra ending.",
+      "feedback_correct_en": "iç + i + yor → içiyor. Can is one other person, so stop at yor.",
+      "feedback_wrong_en": "iç + i + yor → içiyor. Can is one other person, so stop at yor.",
+      "explanation_en": "iç + i + yor → içiyor. Can is one other person, so stop at yor.",
       "skill_ids": [
         "tr.a1.present.progressive.third_and_we"
       ],
@@ -1964,11 +2061,11 @@
       },
       "hint_steps": [
         "Check the vowel in yaz-.",
-        "Use yazıyor- with -uz."
+        "Put ı before yor. Add -uz for “we”."
       ],
-      "feedback_correct_en": "The a in yaz- selects -ıyor. Add -uz for “we.”",
-      "feedback_wrong_en": "The a in yaz- selects -ıyor. Add -uz for “we.”",
-      "explanation_en": "The a in yaz- selects -ıyor. Add -uz for “we.”",
+      "feedback_correct_en": "yaz + ı + yor + uz → yazıyoruz. The a in yaz gives ı before yor. The ending -uz marks “we”.",
+      "feedback_wrong_en": "yaz + ı + yor + uz → yazıyoruz. The a in yaz gives ı before yor. The ending -uz marks “we”.",
+      "explanation_en": "yaz + ı + yor + uz → yazıyoruz. The a in yaz gives ı before yor. The ending -uz marks “we”.",
       "skill_ids": [
         "tr.a1.present.progressive.harmony"
       ],
@@ -2014,11 +2111,11 @@
       },
       "hint_steps": [
         "The last vowel of otur- is u.",
-        "Use oturuyor- with -sunuz."
+        "Put u before yor. Add -sunuz for siz."
       ],
-      "feedback_correct_en": "Otur- takes -uyor. Siz takes -sunuz after it.",
-      "feedback_wrong_en": "Otur- takes -uyor. Siz takes -sunuz after it.",
-      "explanation_en": "Otur- takes -uyor. Siz takes -sunuz after it.",
+      "feedback_correct_en": "otur + u + yor + sunuz → oturuyorsunuz. The last vowel in otur gives u before yor. The ending -sunuz marks siz.",
+      "feedback_wrong_en": "otur + u + yor + sunuz → oturuyorsunuz. The last vowel in otur gives u before yor. The ending -sunuz marks siz.",
+      "explanation_en": "otur + u + yor + sunuz → oturuyorsunuz. The last vowel in otur gives u before yor. The ending -sunuz marks siz.",
       "skill_ids": [
         "tr.a1.present.progressive.plural"
       ],
@@ -2064,11 +2161,11 @@
       },
       "hint_steps": [
         "Two named people are the subject.",
-        "Use yüzüyor- with the requested -lar."
+        "Put ü before yor. Add the requested -lar."
       ],
-      "feedback_correct_en": "The ü in yüz- selects -üyor. Add the requested ending -lar for these two people.",
-      "feedback_wrong_en": "The ü in yüz- selects -üyor. Add the requested ending -lar for these two people.",
-      "explanation_en": "The ü in yüz- selects -üyor. Add the requested ending -lar for these two people.",
+      "feedback_correct_en": "yüz + ü + yor + lar → yüzüyorlar. The ü in yüz gives ü before yor. This question asks for -lar.",
+      "feedback_wrong_en": "yüz + ü + yor + lar → yüzüyorlar. The ü in yüz gives ü before yor. This question asks for -lar.",
+      "explanation_en": "yüz + ü + yor + lar → yüzüyorlar. The ü in yüz gives ü before yor. This question asks for -lar.",
       "skill_ids": [
         "tr.a1.present.progressive.plural"
       ],
@@ -2114,11 +2211,11 @@
       },
       "hint_steps": [
         "The e in söyle- changes before -yor.",
-        "Use söylüyor- and add -uz."
+        "Change the final e to ü before yor. Add -uz for “we”."
       ],
-      "feedback_correct_en": "Söyle- becomes söylü- before -yor. The “we” ending -uz gives söylüyoruz.",
-      "feedback_wrong_en": "Söyle- becomes söylü- before -yor. The “we” ending -uz gives söylüyoruz.",
-      "explanation_en": "Söyle- becomes söylü- before -yor. The “we” ending -uz gives söylüyoruz.",
+      "feedback_correct_en": "söyl + ü + yor + uz → söylüyoruz. The final e of söyle changes to ü before yor. The ending -uz marks “we”.",
+      "feedback_wrong_en": "söyl + ü + yor + uz → söylüyoruz. The final e of söyle changes to ü before yor. The ending -uz marks “we”.",
+      "explanation_en": "söyl + ü + yor + uz → söylüyoruz. The final e of söyle changes to ü before yor. The ending -uz marks “we”.",
       "skill_ids": [
         "tr.a1.present.progressive.stems"
       ],
@@ -2164,11 +2261,11 @@
       },
       "hint_steps": [
         "Keep the t in the negative stem.",
-        "Use gitmiyor- and add -um."
+        "The e of negative -me becomes i before yor. Add u + m for “I”."
       ],
-      "feedback_correct_en": "The stem remains git- before the negative m. Git- + -miyor + -um gives gitmiyorum.",
-      "feedback_wrong_en": "The stem remains git- before the negative m. Git- + -miyor + -um gives gitmiyorum.",
-      "explanation_en": "The stem remains git- before the negative m. Git- + -miyor + -um gives gitmiyorum.",
+      "feedback_correct_en": "git + m + i + yor + u + m → gitmiyorum. Keep t before the negative m. The final m marks “I”.",
+      "feedback_wrong_en": "git + m + i + yor + u + m → gitmiyorum. Keep t before the negative m. The final m marks “I”.",
+      "explanation_en": "git + m + i + yor + u + m → gitmiyorum. Keep t before the negative m. The final m marks “I”.",
       "skill_ids": [
         "tr.a1.present.progressive.negative"
       ],
@@ -2215,11 +2312,11 @@
       },
       "hint_steps": [
         "Keep oku- and include the negative m.",
-        "Use okumuyor- and add -sun."
+        "The a of negative -ma becomes u before yor. Add -sun for sen."
       ],
-      "feedback_correct_en": "Oku- takes -muyor for the negative. Add -sun for sen.",
-      "feedback_wrong_en": "Oku- takes -muyor for the negative. Add -sun for sen.",
-      "explanation_en": "Oku- takes -muyor for the negative. Add -sun for sen.",
+      "feedback_correct_en": "oku + m + u + yor + sun → okumuyorsun. The a of negative -ma changes to u before yor. The ending -sun marks sen.",
+      "feedback_wrong_en": "oku + m + u + yor + sun → okumuyorsun. The a of negative -ma changes to u before yor. The ending -sun marks sen.",
+      "explanation_en": "oku + m + u + yor + sun → okumuyorsun. The a of negative -ma changes to u before yor. The ending -sun marks sen.",
       "skill_ids": [
         "tr.a1.present.progressive.negative"
       ],

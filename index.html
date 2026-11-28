@@ -2717,9 +2717,9 @@ function addWordSheet(ctx, parts) {
     if (!options.length)
       return found.replaceChildren(el("div", "muted", "No meaning found online. Write it yourself below."));
     const guessed = options.every(option => option.guess);
-    found.replaceChildren(el("div", "label", guessed ? "Not found as written. Closest words" : "Meanings from Wiktionary"));
+    found.replaceChildren(el("div", "label", guessed ? "Not found as written. Likely dictionary forms" : "Meanings from Wiktionary"));
     if (guessed) found.appendChild(el("div", "muted wiki-note",
-      "These are shorter words found inside it. Check one fits before you use it."));
+      "Found by taking its endings off. Check the one that fits the line before you use it."));
     for (const option of options) {
       const row = el("div", "line");
       row.appendChild(el("div", "txt", `<div class="it">${esc(option.word)}` +
@@ -2799,25 +2799,115 @@ function wikiDefinition(html) {
 }
 const shortMeaning = (text, limit = 90) =>
   text.length <= limit ? text : text.slice(0, limit).replace(/[ ,;:]+\S*$/u, "") + "…";
-/* A word Wiktionary has no page for, often a Turkish word with several
-   suffixes (sevgilim, kalbim), is tried without its last letters, up to
-   four (five in Turkish). What that finds is only a guess, so it is marked as one and not
+/* Turkish endings, written with I for the four-way vowel (ı i u ü) and A
+   for the two-way one (a e), so each stands for all its harmonic spellings.
+   Verb endings say the stem is a verb, to be looked up with -mak/-mek. */
+const TR_NOUN_ENDINGS = ["lAr", "lArI", "lArIn", "lArA", "lArdA", "lArdAn", "lArImIz", "lArInIz", "lArIm", "lArIn",
+  "Im", "In", "I", "sI", "ImIz", "InIz", "nIn", "dA", "tA", "dAn", "tAn", "A", "yA", "nA", "yI", "nI",
+  "lA", "ylA", "ki", "dAki", "tAki", "nDAn", "dIr", "tIr", "yIm", "sIn", "yIz", "sInIz", "ndA", "ndAn",
+  // after a vowel: sevgili-m, anne-n, kapı-mız
+  "m", "n", "mIz", "nIz"];
+const TR_VERB_ENDINGS = ["Iyor", "yor", "yorum", "yorsun", "yoruz", "yorsunuz", "yorlar", "yordu", "yordum", "yorduk",
+  "dI", "tI", "dIm", "tIm", "dIn", "tIn", "dIk", "tIk", "dInIz", "tInIz", "dIlAr", "tIlAr",
+  "mIş", "mIşIm", "mIşsIn", "mIşlAr", "AcAk", "yAcAk", "AcAğIm", "yAcAğIm", "AcAklAr", "yAcAklAr",
+  "Inca", "yInca", "ArAk", "yArAk", "ken", "yken", "mA", "mAz", "mAdAn", "IncA", "yIncA",
+  "Ir", "Ar", "mAk", "mAlI", "Abil", "yAbil", "sA", "ysA", "mAyAn", "An", "yAn", "Ip", "yIp", "mIyor",
+  // the aorist after a vowel: oku-r
+  "r"];
+function harmonyForms(pattern) {
+  const out = new Set();
+  for (const high of ["ı", "i", "u", "ü"]) {
+    const low = high === "ı" || high === "u" ? "a" : "e";
+    out.add(pattern.replace(/I/gu, high).replace(/A/gu, low).replace(/D/gu, "d"));
+    out.add(pattern.replace(/I/gu, high).replace(/A/gu, low).replace(/D/gu, "t"));
+  }
+  return [...out];
+}
+const TR_ENDINGS = [
+  ...TR_NOUN_ENDINGS.flatMap(pattern => harmonyForms(pattern).map(ending => ({ ending, verb: false }))),
+  ...TR_VERB_ENDINGS.flatMap(pattern => harmonyForms(pattern).map(ending => ({ ending, verb: true })))]
+  .sort((a, b) => b.ending.length - a.ending.length);
+const TR_VOWEL = /[aeıioöuü]/u;
+const lastVowelOf = word => [...word].reverse().find(c => TR_VOWEL.test(c)) || "a";
+const isFront = word => /[eiöü]/u.test(lastVowelOf(word));
+/* The dictionary forms a stem may come from, closest first: as it is; with
+   a softened last consonant made hard again (ayrılığ → ayrılık, kitab →
+   kitap); with a dropped vowel put back (ağz → ağız); and after a verb
+   ending, as a verb (gül → gülmek), with a narrowed vowel undone
+   (başlı → başlamak). */
+function turkishBaseForms(stem, verb) {
+  const forms = [];
+  const hard = { ğ: "k", b: "p", c: "ç", d: "t" }[stem.slice(-1)];
+  const nouns = [stem];
+  if (hard) nouns.push(stem.slice(0, -1) + hard);
+  if (/[^aeıioöuü]{2}$/u.test(stem)) {
+    const high = { a: "ı", ı: "ı", o: "u", u: "u", e: "i", i: "i", ö: "ü", ü: "ü" }[lastVowelOf(stem.slice(0, -1))];
+    nouns.push(stem.slice(0, -1) + high + stem.slice(-1));
+  }
+  const verbs = [stem + (isFront(stem) ? "mek" : "mak")];
+  if (/[ıiuü]$/u.test(stem)) {
+    const widened = stem.slice(0, -1) + (isFront(stem) ? "e" : "a");
+    verbs.push(widened + (isFront(widened) ? "mek" : "mak"));
+  }
+  if (hard) verbs.push(stem.slice(0, -1) + hard + (isFront(stem) ? "mek" : "mak"));
+  // verb forms only after a verb ending, which keeps the lookups few
+  forms.push(...(verb ? [...verbs, ...nouns] : nouns));
+  return [...new Set(forms)].filter(form => form.length >= 2);
+}
+/* The stems a Turkish word may have, with up to four endings taken off. A
+   word can often be split more than one way (sevgili-m or sevgil-im), so
+   every ending that fits is tried, and the stems come back longest first:
+   the fewer letters taken off, the likelier. ayrılığı → ayrılığ;
+   kutlayarak → kutla (a verb); sevinirdik → sevinir → sevin (a verb). */
+function turkishStems(word) {
+  const found = new Map();          // stem → came through a verb ending
+  let level = [{ stem: word, verb: false }];
+  for (let pass = 0; pass < 4 && level.length; pass++) {
+    const next = [];
+    for (const { stem, verb } of level)
+      for (const { ending, verb: verbal } of TR_ENDINGS) {
+        if (!stem.endsWith(ending) || stem.length - ending.length < 2) continue;
+        const shorter = stem.slice(0, -ending.length);
+        const isVerb = verb || verbal;
+        if (found.has(shorter)) { if (isVerb) found.set(shorter, true); continue; }
+        found.set(shorter, isVerb);
+        next.push({ stem: shorter, verb: isVerb });
+      }
+    level = next;
+  }
+  return [...found].map(([stem, verb]) => ({ stem, verb }))
+    .sort((a, b) => b.stem.length - a.stem.length).slice(0, 8);
+}
+/* A word Wiktionary has no page for is looked up without its endings. In
+   Turkish the endings themselves are taken off, with their spelling
+   changes undone; in Italian the last letters are dropped, up to four.
+   What that finds is only a likely form, so it is marked as one and not
    filled in for the reader. */
 async function wiktionaryMeanings(word, lang) {
   const exact = await wiktionaryExact(word, lang);
   if (exact.length || !word) return exact;
-  // a Turkish stem is also tried as a verb: gülünce → gül + mek
-  const frontVowel = stem => /[eiöü]/u.test([...stem].reverse().find(c => /[aeıioöuü]/u.test(c)) || "a");
   const out = [], seen = new Set();
-  // Turkish piles suffixes on (sevin-ir-di-k), so it may lose one more letter
-  const most = lang === "tr" ? 5 : 4;
-  for (let cut = 1; cut <= most && word.length - cut >= 3; cut++) {
-    const stem = word.slice(0, -cut);
-    const tries = [stem];
-    if (lang === "tr") tries.unshift(stem + (frontVowel(stem) ? "mek" : "mak"));
-    for (const options of await Promise.all(tries.map(form => wiktionaryExact(form, lang))))
-      for (const option of options)
-        if (!seen.has(option.word)) { seen.add(option.word); out.push({ ...option, guess: true }); }
+  const take = options => options.forEach(option => {
+    if (!seen.has(option.word)) { seen.add(option.word); out.push({ ...option, guess: true }); }
+  });
+  if (lang === "tr") {
+    const low = word.toLocaleLowerCase("tr-TR");
+    // two-letter roots (ev, su) are real but match too much by chance, so
+    // they are tried only when nothing longer is found
+    const stems = turkishStems(low);
+    for (const group of [stems.filter(s => s.stem.length >= 3), stems.filter(s => s.stem.length < 3)]) {
+      let checked = 0;
+      for (const { stem, verb } of group) {
+        for (const options of await Promise.all(turkishBaseForms(stem, verb).map(form => wiktionaryExact(form, lang))))
+          take(options);
+        if (out.length >= 2 || ++checked >= 10) break;
+      }
+      if (out.length) break;
+    }
+    if (out.length) return out.slice(0, 4);
+  }
+  for (let cut = 1; cut <= 4 && word.length - cut >= 3; cut++) {
+    take(await wiktionaryExact(word.slice(0, -cut), lang));
     if (out.length >= 3) break;
   }
   return out.slice(0, 4);

@@ -1,0 +1,2316 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "topic": {
+    "id": "tr.a1.questions.wh_place",
+    "cefr": "A1",
+    "sequence": 24,
+    "module_id": "tr.a1.questions",
+    "title_en": "Nerede, nereye and nereden questions",
+    "prerequisite_ids": [
+      "tr.a1.case.locative",
+      "tr.a1.case.dative",
+      "tr.a1.case.ablative"
+    ],
+    "scope_included": [
+      "ask and answer short questions about location, direction and source without adding an unnecessary question particle"
+    ],
+    "scope_excluded": [
+      "embedded questions and metaphorical case uses"
+    ],
+    "title_target": "Nerede, Nereye ve Nereden Soruları",
+    "estimated_minutes": 15,
+    "learning_objectives": [
+      "Ask where someone or something is, is going or is coming from.",
+      "Match the question word to the case ending in a short answer.",
+      "Ask for a place without adding the yes/no question particle."
+    ],
+    "new_terms": [],
+    "reading_links": [
+      {
+        "title": "Question Words in Turkish",
+        "url": "https://settemilalingue.com/en/languages/tr/grammar/question-words"
+      },
+      {
+        "title": "Question Words and Their Use",
+        "url": "https://elon.io/grammar/turkish/questions/wh-questions"
+      },
+      {
+        "title": "Turkish course information package",
+        "url": "https://akademikpaket.iku.edu.tr/TR/ects_bolum.php?ders_id=7194&ects_detay&f=11&m=1&p=15&r=0"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "tr.a1.questions.wh_place.location",
+      "description_en": "Ask about a location with nerede",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.questions.wh_place.destination",
+      "description_en": "Ask about a destination with nereye",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.questions.wh_place.source",
+      "description_en": "Ask about a starting point with nereden",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.questions.wh_place.information_question",
+      "description_en": "Ask for information, not yes or no",
+      "capability": "contextual",
+      "critical": true
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a1.questions.wh_place.example.01",
+      "target": "Kitap nerede?",
+      "translation_en": "Where is the book?",
+      "note_en": "The book is at a location. Replace masada with nerede; the short answer is Masada. (On the table.)",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.location"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kitap",
+          "masa",
+          "nerede"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "nere"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Kitap masada."
+          ],
+          "label_en": "Start with a statement containing the place."
+        },
+        {
+          "parts": [
+            "nere",
+            "de"
+          ],
+          "label_en": "Add the locative ending -de to the question-word base."
+        },
+        {
+          "parts": [
+            "nerede"
+          ],
+          "label_en": "Write the question word as one word."
+        },
+        {
+          "parts": [
+            "Kitap",
+            "nerede"
+          ],
+          "label_en": "Replace masada with nerede; keep the other words."
+        },
+        {
+          "parts": [
+            "Kitap nerede?"
+          ],
+          "label_en": "Finish the information question with a question mark."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.questions.wh_place.example.02",
+      "target": "Öğrenci nerede?",
+      "translation_en": "Where is the student?",
+      "note_en": "The student is at school, so use the location question nerede. The short answer is Okulda. (At school.)",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.location"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "nerede",
+          "okul",
+          "öğrenci"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "nere"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Öğrenci okulda."
+          ],
+          "label_en": "Start with a statement containing the place."
+        },
+        {
+          "parts": [
+            "nere",
+            "de"
+          ],
+          "label_en": "Add the locative ending -de to the question-word base."
+        },
+        {
+          "parts": [
+            "nerede"
+          ],
+          "label_en": "Write the question word as one word."
+        },
+        {
+          "parts": [
+            "Öğrenci",
+            "nerede"
+          ],
+          "label_en": "Replace okulda with nerede; keep the other words."
+        },
+        {
+          "parts": [
+            "Öğrenci nerede?"
+          ],
+          "label_en": "Finish the information question with a question mark."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.questions.wh_place.example.03",
+      "target": "Nereye gidiyorsun?",
+      "translation_en": "Where are you going?",
+      "note_en": "Eve is a destination; replace it with nereye. The answer Eve. means Home.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.destination"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "gitmek",
+          "nereye"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "nere"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Eve gidiyorsun."
+          ],
+          "label_en": "Start with a statement containing the place."
+        },
+        {
+          "parts": [
+            "nere",
+            "y",
+            "e"
+          ],
+          "label_en": "Add buffer y and the dative ending -e."
+        },
+        {
+          "parts": [
+            "nereye"
+          ],
+          "label_en": "Write the question word as one word."
+        },
+        {
+          "parts": [
+            "Nereye",
+            "gidiyorsun"
+          ],
+          "label_en": "Replace Eve with nereye; keep the other words."
+        },
+        {
+          "parts": [
+            "Nereye gidiyorsun?"
+          ],
+          "label_en": "Finish the information question with a question mark."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.questions.wh_place.example.04",
+      "target": "Nereye gidiyoruz?",
+      "translation_en": "Where are we going?",
+      "note_en": "Hastaneye is a destination with the buffer y; nereye also contains y. The short answer Hastaneye. means To the hospital.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.destination"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "hastane",
+          "nereye"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "nere"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Hastaneye gidiyoruz."
+          ],
+          "label_en": "Start with a statement containing the place."
+        },
+        {
+          "parts": [
+            "nere",
+            "y",
+            "e"
+          ],
+          "label_en": "Add buffer y and the dative ending -e."
+        },
+        {
+          "parts": [
+            "nereye"
+          ],
+          "label_en": "Write the question word as one word."
+        },
+        {
+          "parts": [
+            "Nereye",
+            "gidiyoruz"
+          ],
+          "label_en": "Replace Hastaneye with nereye; keep the other words."
+        },
+        {
+          "parts": [
+            "Nereye gidiyoruz?"
+          ],
+          "label_en": "Finish the information question with a question mark."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.questions.wh_place.example.05",
+      "target": "Nereden geliyorsun?",
+      "translation_en": "Where are you coming from?",
+      "note_en": "Parktan is a starting point, so replace it with nereden. The short answer Parktan. means From the park.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gelmek",
+          "nereden",
+          "park"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "nere"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Parktan geliyorsun."
+          ],
+          "label_en": "Start with a statement containing the place."
+        },
+        {
+          "parts": [
+            "nere",
+            "den"
+          ],
+          "label_en": "Add the ablative ending -den."
+        },
+        {
+          "parts": [
+            "nereden"
+          ],
+          "label_en": "Write the question word as one word."
+        },
+        {
+          "parts": [
+            "Nereden",
+            "geliyorsun"
+          ],
+          "label_en": "Replace Parktan with nereden; keep the other words."
+        },
+        {
+          "parts": [
+            "Nereden geliyorsun?"
+          ],
+          "label_en": "Finish the information question with a question mark."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.questions.wh_place.example.06",
+      "target": "Nereden çıkıyor?",
+      "translation_en": "Where is he/she coming out of?",
+      "note_en": "Marketten marks the place someone is leaving. Ask with nereden; Marketten. means From the shop.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "market",
+          "nereden",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "nere"
+        ],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Marketten çıkıyor."
+          ],
+          "label_en": "Start with a statement containing the place."
+        },
+        {
+          "parts": [
+            "nere",
+            "den"
+          ],
+          "label_en": "Add the ablative ending -den."
+        },
+        {
+          "parts": [
+            "nereden"
+          ],
+          "label_en": "Write the question word as one word."
+        },
+        {
+          "parts": [
+            "Nereden",
+            "çıkıyor"
+          ],
+          "label_en": "Replace Marketten with nereden; keep the other words."
+        },
+        {
+          "parts": [
+            "Nereden çıkıyor?"
+          ],
+          "label_en": "Finish the information question with a question mark."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.questions.wh_place.example.07",
+      "target": "Telefon nerede?",
+      "translation_en": "Where is the phone?",
+      "note_en": "Ask for the location with nerede, not a yes/no particle. Çantada. means In the bag.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.information_question"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "nerede",
+          "telefon",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Telefon çantada."
+          ],
+          "label_en": "Start with a statement containing the place."
+        },
+        {
+          "parts": [
+            "nerede"
+          ],
+          "label_en": "Choose the information question word; no yes/no particle is needed."
+        },
+        {
+          "parts": [
+            "Telefon",
+            "nerede"
+          ],
+          "label_en": "Replace çantada with nerede; keep the other words."
+        },
+        {
+          "parts": [
+            "Telefon nerede?"
+          ],
+          "label_en": "Finish the information question with a question mark."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.questions.wh_place.example.08",
+      "target": "Nereye gidiyor?",
+      "translation_en": "Where is he/she going?",
+      "note_en": "Ask for a destination with nereye, without a question particle. Müzeye. means To the museum.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.information_question"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "müze",
+          "nereye"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Müzeye gidiyor."
+          ],
+          "label_en": "Start with a statement containing the place."
+        },
+        {
+          "parts": [
+            "nereye"
+          ],
+          "label_en": "Choose the information question word; no yes/no particle is needed."
+        },
+        {
+          "parts": [
+            "Nereye",
+            "gidiyor"
+          ],
+          "label_en": "Replace Müzeye with nereye; keep the other words."
+        },
+        {
+          "parts": [
+            "Nereye gidiyor?"
+          ],
+          "label_en": "Finish the information question with a question mark."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a1.questions.wh_place.exercise.01",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "The key is on the chair. Choose the word asking where the key is.",
+      "context_target": "Anahtar sandalyede.",
+      "prompt_target": "Anahtar ___?",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.01.option.01",
+          "text": "nereye",
+          "correct": false,
+          "error_type": "wrong_question_word",
+          "explanation_en": "Nereye asks for a destination, not a fixed location or a source."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.01.option.02",
+          "text": "nereden",
+          "correct": false,
+          "error_type": "wrong_question_word",
+          "explanation_en": "Nereden asks for a source, not a fixed location or a destination."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.01.option.03",
+          "text": "nerede",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The key is at a location, so nerede asks for the locative answer sandalyede."
+        }
+      ],
+      "accepted_answers": [
+        "nerede"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is the question about a location, a destination or a source?",
+        "The answer ends in -de."
+      ],
+      "feedback_correct_en": "The key is at a location, so nerede asks for the locative answer sandalyede.",
+      "feedback_wrong_en": "The key is at a location, so nerede asks for the locative answer sandalyede.",
+      "explanation_en": "The key is at a location, so nerede asks for the locative answer sandalyede.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.location"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anahtar",
+          "cevap",
+          "doğru",
+          "nerede",
+          "nereden",
+          "nereye",
+          "sandalye"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.02",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "The child is in the garden. Type only the missing question word.",
+      "context_target": "Çocuk bahçede.",
+      "prompt_target": "Çocuk ___?",
+      "options": [],
+      "accepted_answers": [
+        "nerede"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is the question about a location, a destination or a source?",
+        "Use the question word ending in -de."
+      ],
+      "feedback_correct_en": "Bahçede marks a location, so ask nerede.",
+      "feedback_wrong_en": "Bahçede marks a location, so ask nerede.",
+      "explanation_en": "Bahçede marks a location, so ask nerede.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.location"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bahçe",
+          "kelime",
+          "nerede",
+          "çocuk"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.03",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Mum is going to the cinema. Choose the word asking for her destination.",
+      "context_target": "Anne sinemaya gidiyor.",
+      "prompt_target": "Anne ___ gidiyor?",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.03.option.01",
+          "text": "nerede",
+          "correct": false,
+          "error_type": "wrong_question_word",
+          "explanation_en": "Nerede asks about a location, not movement towards or away from it."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.03.option.02",
+          "text": "nereye",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Sinemaya is a destination in the dative, so ask nereye."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.03.option.03",
+          "text": "nereden",
+          "correct": false,
+          "error_type": "wrong_question_word",
+          "explanation_en": "Nereden asks for a source, not a fixed location or a destination."
+        }
+      ],
+      "accepted_answers": [
+        "nereye"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the destination rather than the current location.",
+        "Look for the question word containing y + e."
+      ],
+      "feedback_correct_en": "Sinemaya is a destination in the dative, so ask nereye.",
+      "feedback_wrong_en": "Sinemaya is a destination in the dative, so ask nereye.",
+      "explanation_en": "Sinemaya is a destination in the dative, so ask nereye.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.destination"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anne",
+          "cevap",
+          "doğru",
+          "gitmek",
+          "nerede",
+          "nereden",
+          "nereye",
+          "sinema"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.04",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "You are going to the café. Type only the missing destination question word.",
+      "context_target": "Kafeye gidiyorsunuz.",
+      "prompt_target": "___ gidiyorsunuz?",
+      "options": [],
+      "accepted_answers": [
+        "nereye"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the destination rather than the current location.",
+        "Use the form ending in -ye."
+      ],
+      "feedback_correct_en": "Kafeye marks a destination, so use nereye.",
+      "feedback_wrong_en": "Kafeye marks a destination, so use nereye.",
+      "explanation_en": "Kafeye marks a destination, so use nereye.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.destination"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "kafe",
+          "kelime",
+          "nereye"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.05",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "They are coming from the hotel. Choose the word asking about the starting point.",
+      "context_target": "Otelden geliyorlar.",
+      "prompt_target": "___ geliyorlar?",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.05.option.01",
+          "text": "nereden",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Otelden is the starting point. Ask nereden."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.05.option.02",
+          "text": "nerede",
+          "correct": false,
+          "error_type": "wrong_question_word",
+          "explanation_en": "Nerede asks about a location, not movement towards or away from it."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.05.option.03",
+          "text": "nereye",
+          "correct": false,
+          "error_type": "wrong_question_word",
+          "explanation_en": "Nereye asks for a destination, not a fixed location or a source."
+        }
+      ],
+      "accepted_answers": [
+        "nereden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point rather than the destination.",
+        "The answer has the ablative ending -den."
+      ],
+      "feedback_correct_en": "Otelden is the starting point. Ask nereden.",
+      "feedback_wrong_en": "Otelden is the starting point. Ask nereden.",
+      "explanation_en": "Otelden is the starting point. Ask nereden.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gelmek",
+          "nerede",
+          "nereden",
+          "nereye",
+          "otel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.06",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "You are leaving the bank. Type only the missing question word.",
+      "context_target": "Bankadan çıkıyorsun.",
+      "prompt_target": "___ çıkıyorsun?",
+      "options": [],
+      "accepted_answers": [
+        "nereden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point rather than the destination.",
+        "Use the question word ending in -den."
+      ],
+      "feedback_correct_en": "Bankadan marks a place you are leaving, so ask nereden.",
+      "feedback_wrong_en": "Bankadan marks a place you are leaving, so ask nereden.",
+      "explanation_en": "Bankadan marks a place you are leaving, so ask nereden.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "banka",
+          "kelime",
+          "nereden",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.07",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "The teacher is in the classroom. Choose the question “Where is the teacher?”",
+      "context_target": "Öğretmen sınıfta.",
+      "prompt_target": "___",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.07.option.01",
+          "text": "Öğretmen nerede?",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Nerede asks for the location. No yes/no particle is needed."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.07.option.02",
+          "text": "Öğretmen nerede mi?",
+          "correct": false,
+          "error_type": "unnecessary_particle",
+          "explanation_en": "The question word already asks for information; remove the added yes/no particle."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.07.option.03",
+          "text": "Öğretmen sınıfta mı?",
+          "correct": false,
+          "error_type": "yes_no_question",
+          "explanation_en": "This asks for a yes/no confirmation of a named place, not for the unknown place."
+        }
+      ],
+      "accepted_answers": [
+        "Öğretmen nerede?"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Decide whether the question asks for a place or for yes/no confirmation.",
+        "Use nerede by itself."
+      ],
+      "feedback_correct_en": "Nerede asks for the location. No yes/no particle is needed.",
+      "feedback_wrong_en": "Nerede asks for the location. No yes/no particle is needed.",
+      "explanation_en": "Nerede asks for the location. No yes/no particle is needed.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.information_question"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "nerede",
+          "sınıf",
+          "öğretmen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi",
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Choose the ordinary information question “Where are they going?”",
+      "context_target": "Onlar restorana gidiyorlar.",
+      "prompt_target": "___",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.08.option.01",
+          "text": "Onlar nereye gidiyorlar mı?",
+          "correct": false,
+          "error_type": "unnecessary_particle",
+          "explanation_en": "The question word already asks for information; remove the added yes/no particle."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.08.option.02",
+          "text": "Onlar restorana gidiyorlar mı?",
+          "correct": false,
+          "error_type": "yes_no_question",
+          "explanation_en": "This asks for a yes/no confirmation of a named place, not for the unknown place."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.08.option.03",
+          "text": "Onlar nereye gidiyorlar?",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Nereye asks for the destination; do not add mı."
+        }
+      ],
+      "accepted_answers": [
+        "Onlar nereye gidiyorlar?"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Decide whether the question asks for a place or for yes/no confirmation.",
+        "Keep onlar and gidiyorlar; replace restorana with nereye."
+      ],
+      "feedback_correct_en": "Nereye asks for the destination; do not add mı.",
+      "feedback_wrong_en": "Nereye asks for the destination; do not add mı.",
+      "explanation_en": "Nereye asks for the destination; do not add mı.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.information_question"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gitmek",
+          "nereye",
+          "onlar",
+          "restoran"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "The glasses are in the kitchen. Type the missing question word.",
+      "context_target": "Gözlük mutfakta.",
+      "prompt_target": "Gözlük ___?",
+      "options": [],
+      "accepted_answers": [
+        "nerede"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is the question about a location, a destination or a source?",
+        "The question word itself ends in -de."
+      ],
+      "feedback_correct_en": "Mutfakta describes a location, so nerede is correct even though the answer ends in -ta.",
+      "feedback_wrong_en": "Mutfakta describes a location, so nerede is correct even though the answer ends in -ta.",
+      "explanation_en": "Mutfakta describes a location, so nerede is correct even though the answer ends in -ta.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.location"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gözlük",
+          "kelime",
+          "mutfak",
+          "nerede"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.10",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Answer “In the room” using oda. Type only the inflected noun.",
+      "context_target": "Cüzdan nerede?",
+      "prompt_target": "___",
+      "options": [],
+      "accepted_answers": [
+        "odada"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is the question about a location, a destination or a source?",
+        "Choose the locative ending -da."
+      ],
+      "feedback_correct_en": "Nerede asks for a location. Oda ends in a, so add -da directly: odada.",
+      "feedback_wrong_en": "Nerede asks for a location. Oda ends in a, so add -da directly: odada.",
+      "explanation_en": "Nerede asks for a location. Oda ends in a, so add -da directly: odada.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.location"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cüzdan",
+          "kelime",
+          "nerede",
+          "oda"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.11",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Choose the answer “At the pharmacy”.",
+      "context_target": "Doktor nerede?",
+      "prompt_target": "___",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.11.option.01",
+          "text": "eczane",
+          "correct": false,
+          "error_type": "missing_case",
+          "explanation_en": "The place noun needs the locative ending to answer nerede."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.11.option.02",
+          "text": "eczanede",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Nerede asks for a location. Eczanede has the locative ending -de."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.11.option.03",
+          "text": "eczaneye",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This ending marks a destination rather than the requested location or source."
+        }
+      ],
+      "accepted_answers": [
+        "eczanede"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is the question about a location, a destination or a source?",
+        "Eczane ends in e; use -de."
+      ],
+      "feedback_correct_en": "Nerede asks for a location. Eczanede has the locative ending -de.",
+      "feedback_wrong_en": "Nerede asks for a location. Eczanede has the locative ending -de.",
+      "explanation_en": "Nerede asks for a location. Eczanede has the locative ending -de.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.location"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doktor",
+          "doğru",
+          "eczane",
+          "nerede"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.12",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete the question “Where am I going?” using the question word matching the destination. Type only that word.",
+      "context_target": "Kütüphaneye gidiyorum.",
+      "prompt_target": "___ gidiyorum?",
+      "options": [],
+      "accepted_answers": [
+        "nereye"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the destination rather than the current location.",
+        "Use the form ending in -ye."
+      ],
+      "feedback_correct_en": "Kütüphaneye describes a destination, so ask nereye.",
+      "feedback_wrong_en": "Kütüphaneye describes a destination, so ask nereye.",
+      "explanation_en": "Kütüphaneye describes a destination, so ask nereye.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.destination"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "kelime",
+          "kütüphane",
+          "nereye"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Answer “To the university” using üniversite. Type only the inflected noun.",
+      "context_target": "Siz nereye gidiyorsunuz?",
+      "prompt_target": "___",
+      "options": [],
+      "accepted_answers": [
+        "üniversiteye"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the destination rather than the current location.",
+        "The noun ends in e; add -ye."
+      ],
+      "feedback_correct_en": "Nereye asks for a destination. Add buffer y and -e to üniversite.",
+      "feedback_wrong_en": "Nereye asks for a destination. Add buffer y and -e to üniversite.",
+      "explanation_en": "Nereye asks for a destination. Add buffer y and -e to üniversite.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.destination"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "kelime",
+          "nereye",
+          "siz",
+          "üniversite"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Choose the answer “To the beach”.",
+      "context_target": "Çocuk nereye gidiyor?",
+      "prompt_target": "___",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.14.option.01",
+          "text": "plajda",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This ending marks a fixed location rather than the requested destination or source."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.14.option.02",
+          "text": "plajdan",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This ending marks a starting point rather than the requested location or destination."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.14.option.03",
+          "text": "plaja",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Nereye asks for a destination. Plaj takes dative -a."
+        }
+      ],
+      "accepted_answers": [
+        "plaja"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the destination rather than the current location.",
+        "The last vowel in plaj is a."
+      ],
+      "feedback_correct_en": "Nereye asks for a destination. Plaj takes dative -a.",
+      "feedback_wrong_en": "Nereye asks for a destination. Plaj takes dative -a.",
+      "explanation_en": "Nereye asks for a destination. Plaj takes dative -a.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.destination"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gitmek",
+          "nereye",
+          "plaj",
+          "çocuk"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.15",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "You are coming from the shop. Type the missing question word.",
+      "context_target": "Mağazadan geliyorsunuz.",
+      "prompt_target": "___ geliyorsunuz?",
+      "options": [],
+      "accepted_answers": [
+        "nereden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point rather than the destination.",
+        "The question word ends in -den."
+      ],
+      "feedback_correct_en": "Mağazadan describes the source, so ask nereden.",
+      "feedback_wrong_en": "Mağazadan describes the source, so ask nereden.",
+      "explanation_en": "Mağazadan describes the source, so ask nereden.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gelmek",
+          "kelime",
+          "mağaza",
+          "nereden"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Answer “From the station” using istasyon. Type only the inflected noun.",
+      "context_target": "O nereden geliyor?",
+      "prompt_target": "___",
+      "options": [],
+      "accepted_answers": [
+        "istasyondan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point rather than the destination.",
+        "The ending has d, a and n."
+      ],
+      "feedback_correct_en": "Nereden asks for a starting point. The last vowel of istasyon is o; add -dan.",
+      "feedback_wrong_en": "Nereden asks for a starting point. The last vowel of istasyon is o; add -dan.",
+      "explanation_en": "Nereden asks for a starting point. The last vowel of istasyon is o; add -dan.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gelmek",
+          "istasyon",
+          "kelime",
+          "nereden",
+          "o"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Choose the answer “From the bakery”.",
+      "context_target": "Nereden çıkıyorsunuz?",
+      "prompt_target": "___",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.17.option.01",
+          "text": "fırında",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This ending marks a fixed location rather than the requested destination or source."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.17.option.02",
+          "text": "fırından",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Nereden asks for a source. Fırın takes -dan."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.17.option.03",
+          "text": "fırına",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This ending marks a destination rather than the requested location or source."
+        }
+      ],
+      "accepted_answers": [
+        "fırından"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point rather than the destination.",
+        "Use the ending with final n."
+      ],
+      "feedback_correct_en": "Nereden asks for a source. Fırın takes -dan.",
+      "feedback_wrong_en": "Nereden asks for a source. Fırın takes -dan.",
+      "explanation_en": "Nereden asks for a source. Fırın takes -dan.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "fırın",
+          "nereden",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.18",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Choose the ordinary question “Where is Dad?”",
+      "context_target": "Baba işte.",
+      "prompt_target": "___",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.18.option.01",
+          "text": "Baba işte mi?",
+          "correct": false,
+          "error_type": "yes_no_question",
+          "explanation_en": "This asks for a yes/no confirmation of a named place, not for the unknown place."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.18.option.02",
+          "text": "Baba nerede?",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Nerede already asks for information. Do not add mi."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.18.option.03",
+          "text": "Baba nerede mi?",
+          "correct": false,
+          "error_type": "unnecessary_particle",
+          "explanation_en": "The question word already asks for information; remove the added yes/no particle."
+        }
+      ],
+      "accepted_answers": [
+        "Baba nerede?"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Decide whether the question asks for a place or for yes/no confirmation.",
+        "Use the question word alone."
+      ],
+      "feedback_correct_en": "Nerede already asks for information. Do not add mi.",
+      "feedback_wrong_en": "Nerede already asks for information. Do not add mi.",
+      "explanation_en": "Nerede already asks for information. Do not add mi.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.information_question"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "baba",
+          "cevap",
+          "doğru",
+          "iş",
+          "nerede"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.19",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Choose the ordinary question “Where are the children going?”",
+      "context_target": "Çocuklar köye gidiyor.",
+      "prompt_target": "___",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.19.option.01",
+          "text": "Çocuklar köye gidiyor mu?",
+          "correct": false,
+          "error_type": "yes_no_question",
+          "explanation_en": "This asks for a yes/no confirmation of a named place, not for the unknown place."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.19.option.02",
+          "text": "Çocuklar nereye gidiyor mu?",
+          "correct": false,
+          "error_type": "unnecessary_particle",
+          "explanation_en": "The question word already asks for information; remove the added yes/no particle."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.19.option.03",
+          "text": "Çocuklar nereye gidiyor?",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Nereye asks for a destination; no mu is needed."
+        }
+      ],
+      "accepted_answers": [
+        "Çocuklar nereye gidiyor?"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Decide whether the question asks for a place or for yes/no confirmation.",
+        "Replace köye with nereye, keeping çocuklar and gidiyor."
+      ],
+      "feedback_correct_en": "Nereye asks for a destination; no mu is needed.",
+      "feedback_wrong_en": "Nereye asks for a destination; no mu is needed.",
+      "explanation_en": "Nereye asks for a destination; no mu is needed.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.information_question"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gitmek",
+          "köy",
+          "nereye",
+          "çocuk"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mu"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.20",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Choose the ordinary question “Where are they coming out of?”",
+      "context_target": "Salondan çıkıyorlar.",
+      "prompt_target": "___",
+      "options": [
+        {
+          "id": "tr.a1.questions.wh_place.exercise.20.option.01",
+          "text": "Nereden çıkıyorlar?",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Nereden asks for the place they are leaving. No mı is needed."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.20.option.02",
+          "text": "Salondan çıkıyorlar mı?",
+          "correct": false,
+          "error_type": "yes_no_question",
+          "explanation_en": "This asks for a yes/no confirmation of a named place, not for the unknown place."
+        },
+        {
+          "id": "tr.a1.questions.wh_place.exercise.20.option.03",
+          "text": "Nereden çıkıyorlar mı?",
+          "correct": false,
+          "error_type": "unnecessary_particle",
+          "explanation_en": "The question word already asks for information; remove the added yes/no particle."
+        }
+      ],
+      "accepted_answers": [
+        "Nereden çıkıyorlar?"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Decide whether the question asks for a place or for yes/no confirmation.",
+        "Replace salondan with nereden."
+      ],
+      "feedback_correct_en": "Nereden asks for the place they are leaving. No mı is needed.",
+      "feedback_wrong_en": "Nereden asks for the place they are leaving. No mı is needed.",
+      "explanation_en": "Nereden asks for the place they are leaving. No mı is needed.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.information_question"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "nereden",
+          "salon",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mı"
+        ],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 3,
+      "instruction_en": "Write three short questions to a friend: one with nerede, one with nereye and one with nereden.",
+      "context_target": "",
+      "prompt_target": "nerede? / nereye? / nereden?",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Match each question word to its verb.",
+        "Information questions need no mu."
+      ],
+      "feedback_correct_en": "Compare your answer with the checklist.",
+      "feedback_wrong_en": "Check each point of the checklist.",
+      "explanation_en": "A possible answer: Anahtar nerede? Nereye gidiyorsunuz? Nereden çıkıyorsun?",
+      "model_answer_target": "Anahtar nerede? Nereye gidiyorsunuz? Nereden çıkıyorsun?",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.location",
+        "tr.a1.questions.wh_place.destination"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "rubric": {
+        "criteria_en": [
+          "Uses nerede, nereye and nereden once each.",
+          "Nerede asks about a place, nereye about going, nereden about coming or leaving.",
+          "Adds no question particle such as mu."
+        ]
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 3,
+      "instruction_en": "Answer each question with one word: Cüzdan nerede? Nereye gidiyorsunuz? Nereden geliyorlar?",
+      "context_target": "",
+      "prompt_target": "Cüzdan nerede? / Nereye gidiyorsunuz? / Nereden geliyorlar?",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Each answer is one place word with an ending.",
+        "Location -da, destination -a, source -dan."
+      ],
+      "feedback_correct_en": "Compare your answer with the checklist.",
+      "feedback_wrong_en": "Check each point of the checklist.",
+      "explanation_en": "A possible answer: Çantada. Markete. Okuldan.",
+      "model_answer_target": "Çantada. Markete. Okuldan.",
+      "skill_ids": [
+        "tr.a1.questions.wh_place.location",
+        "tr.a1.questions.wh_place.destination"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "rubric": {
+        "criteria_en": [
+          "Answers nerede with the locative (-da/-de/-ta/-te).",
+          "Answers nereye with the dative (-(y)a/-(y)e).",
+          "Answers nereden with the ablative (-dan/-den/-tan/-ten)."
+        ]
+      }
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Turkish distinguishes where, where to and where from. Choose nerede, nereye or nereden and match it to the locative, dative or ablative answer. No yes/no particle is needed in ordinary information questions.",
+    "learning_steps": [
+      {
+        "id": "tr.a1.questions.wh_place.step.01",
+        "title_en": "Ask about a location with nerede",
+        "explanation_en": "Use nerede to ask where someone or something is. It contains the locative ending -de. Replace the location in a statement with nerede; answer with a locative form.",
+        "example_ids": [
+          "tr.a1.questions.wh_place.example.01",
+          "tr.a1.questions.wh_place.example.02"
+        ],
+        "exercise_ids": [
+          "tr.a1.questions.wh_place.exercise.01",
+          "tr.a1.questions.wh_place.exercise.02"
+        ]
+      },
+      {
+        "id": "tr.a1.questions.wh_place.step.02",
+        "title_en": "Ask about a destination with nereye",
+        "explanation_en": "Use nereye to ask about a destination. The form is nere + y + e: the buffer y separates the vowels. Replace a destination with nereye and answer with a dative form.",
+        "example_ids": [
+          "tr.a1.questions.wh_place.example.03",
+          "tr.a1.questions.wh_place.example.04"
+        ],
+        "exercise_ids": [
+          "tr.a1.questions.wh_place.exercise.03",
+          "tr.a1.questions.wh_place.exercise.04"
+        ]
+      },
+      {
+        "id": "tr.a1.questions.wh_place.step.03",
+        "title_en": "Ask about a starting point with nereden",
+        "explanation_en": "Use nereden to ask where someone or something comes from. It contains the ablative ending -den. Replace the starting point with nereden; answer with an ablative form.",
+        "example_ids": [
+          "tr.a1.questions.wh_place.example.05",
+          "tr.a1.questions.wh_place.example.06"
+        ],
+        "exercise_ids": [
+          "tr.a1.questions.wh_place.exercise.05",
+          "tr.a1.questions.wh_place.exercise.06"
+        ]
+      },
+      {
+        "id": "tr.a1.questions.wh_place.step.04",
+        "title_en": "Ask for information, not yes or no",
+        "explanation_en": "Nerede, nereye and nereden already ask for information. Do not add mı, mi, mu or mü to these ordinary place questions. Keep the verb or subject and replace the unknown place with the appropriate question word.",
+        "example_ids": [
+          "tr.a1.questions.wh_place.example.07",
+          "tr.a1.questions.wh_place.example.08"
+        ],
+        "exercise_ids": [
+          "tr.a1.questions.wh_place.exercise.07",
+          "tr.a1.questions.wh_place.exercise.08"
+        ]
+      }
+    ],
+    "rule_blocks": [
+      {
+        "id": "tr.a1.questions.wh_place.rule.01",
+        "heading_en": "Ask about a location with nerede",
+        "explanation_en": "Use nerede to ask where someone or something is. It contains the locative ending -de. Replace the location in a statement with nerede; answer with a locative form.",
+        "pattern": "nere + de",
+        "usage_notes_en": [
+          "Use the case in the answer that matches the meaning of the question."
+        ],
+        "common_errors_en": [
+          "Do not use nereye for a fixed location."
+        ],
+        "example_ids": [
+          "tr.a1.questions.wh_place.example.01",
+          "tr.a1.questions.wh_place.example.02"
+        ]
+      },
+      {
+        "id": "tr.a1.questions.wh_place.rule.02",
+        "heading_en": "Ask about a destination with nereye",
+        "explanation_en": "Use nereye to ask about a destination. The form is nere + y + e: the buffer y separates the vowels. Replace a destination with nereye and answer with a dative form.",
+        "pattern": "nere + y + e",
+        "usage_notes_en": [
+          "Use the case in the answer that matches the meaning of the question."
+        ],
+        "common_errors_en": [
+          "Do not use nerede for a destination."
+        ],
+        "example_ids": [
+          "tr.a1.questions.wh_place.example.03",
+          "tr.a1.questions.wh_place.example.04"
+        ]
+      },
+      {
+        "id": "tr.a1.questions.wh_place.rule.03",
+        "heading_en": "Ask about a starting point with nereden",
+        "explanation_en": "Use nereden to ask where someone or something comes from. It contains the ablative ending -den. Replace the starting point with nereden; answer with an ablative form.",
+        "pattern": "nere + den",
+        "usage_notes_en": [
+          "Use the case in the answer that matches the meaning of the question."
+        ],
+        "common_errors_en": [
+          "Do not use nereye for a starting point."
+        ],
+        "example_ids": [
+          "tr.a1.questions.wh_place.example.05",
+          "tr.a1.questions.wh_place.example.06"
+        ]
+      },
+      {
+        "id": "tr.a1.questions.wh_place.rule.04",
+        "heading_en": "Ask for information, not yes or no",
+        "explanation_en": "Nerede, nereye and nereden already ask for information. Do not add mı, mi, mu or mü to these ordinary place questions. Keep the verb or subject and replace the unknown place with the appropriate question word.",
+        "pattern": "question word + predicate (no yes/no particle)",
+        "usage_notes_en": [
+          "Use the case in the answer that matches the meaning of the question."
+        ],
+        "common_errors_en": [
+          "Do not add a yes/no particle to ordinary place questions."
+        ],
+        "example_ids": [
+          "tr.a1.questions.wh_place.example.07",
+          "tr.a1.questions.wh_place.example.08"
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a1.questions.wh_place.table.01",
+        "title_en": "Three place questions",
+        "columns": [
+          "Question word",
+          "Meaning",
+          "Case in answer",
+          "Example answer"
+        ],
+        "rows": [
+          [
+            "nerede",
+            "where (location)",
+            "locative",
+            "evde"
+          ],
+          [
+            "nereye",
+            "where to (destination)",
+            "dative",
+            "eve"
+          ],
+          [
+            "nereden",
+            "where from (source)",
+            "ablative",
+            "evden"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          3
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a1.questions.wh_place.context.01",
+      "type": "dialogue",
+      "setting_en": "Two friends talk about a trip.",
+      "lines": [
+        {
+          "speaker": "Ayşe",
+          "target": "Nereye gidiyorsun?",
+          "translation_en": "Where are you going?"
+        },
+        {
+          "speaker": "Mehmet",
+          "target": "Parka gidiyorum.",
+          "translation_en": "I’m going to the park."
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Nereden geliyorsun?",
+          "translation_en": "Where are you coming from?"
+        },
+        {
+          "speaker": "Mehmet",
+          "target": "Okuldan geliyorum.",
+          "translation_en": "I’m coming from school."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gelmek",
+          "gitmek",
+          "nereden",
+          "nereye",
+          "okul",
+          "park"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place.context.02",
+      "type": "dialogue",
+      "setting_en": "Two friends are looking for a bag.",
+      "lines": [
+        {
+          "speaker": "Can",
+          "target": "Çanta nerede?",
+          "translation_en": "Where is the bag?"
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Masada.",
+          "translation_en": "On the table."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "masa",
+          "nerede",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1"
+    ],
+    "used_headwords": [
+      "anahtar",
+      "anne",
+      "baba",
+      "bahçe",
+      "banka",
+      "cevap",
+      "cüzdan",
+      "doktor",
+      "doğru",
+      "eczane",
+      "ev",
+      "fırın",
+      "gelmek",
+      "gitmek",
+      "gözlük",
+      "hastane",
+      "istasyon",
+      "iş",
+      "kafe",
+      "kelime",
+      "kitap",
+      "köy",
+      "kütüphane",
+      "market",
+      "masa",
+      "mağaza",
+      "mutfak",
+      "müze",
+      "nerede",
+      "nereden",
+      "nereye",
+      "o",
+      "oda",
+      "okul",
+      "onlar",
+      "otel",
+      "park",
+      "plaj",
+      "restoran",
+      "salon",
+      "sandalye",
+      "sinema",
+      "siz",
+      "sınıf",
+      "telefon",
+      "çanta",
+      "çocuk",
+      "çıkmak",
+      "öğrenci",
+      "öğretmen",
+      "üniversite"
+    ],
+    "target_headwords": [
+      "anahtar",
+      "anne",
+      "baba",
+      "bahçe",
+      "banka",
+      "cevap",
+      "cüzdan",
+      "doktor",
+      "doğru",
+      "eczane",
+      "ev",
+      "fırın",
+      "gelmek",
+      "gitmek",
+      "gözlük",
+      "hastane",
+      "istasyon",
+      "iş",
+      "kafe",
+      "kelime",
+      "kitap",
+      "köy",
+      "kütüphane",
+      "market",
+      "masa",
+      "mağaza",
+      "mutfak",
+      "müze",
+      "nerede",
+      "nereden",
+      "nereye",
+      "o",
+      "oda",
+      "okul",
+      "onlar",
+      "otel",
+      "park",
+      "plaj",
+      "restoran",
+      "salon",
+      "sandalye",
+      "sinema",
+      "siz",
+      "sınıf",
+      "telefon",
+      "çanta",
+      "çocuk",
+      "çıkmak",
+      "öğrenci",
+      "öğretmen",
+      "üniversite"
+    ],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ayşe",
+      "Mehmet",
+      "Can",
+      "Zeynep"
+    ],
+    "grammar_only_tokens": [
+      "mi",
+      "mu",
+      "mı",
+      "nere"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": [],
+    "note": "Question words nerede, nereye and nereden are reviewed A1 headwords. Nere is a grammatical bound base in animations, not a standalone learner vocabulary item. The question particles in distractors are prerequisite grammar."
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A1",
+    "maximum_sentence_length_observed": 4,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": [],
+    "note": "Basic place questions and case-marked answers only; no embedded questions or metaphorical uses. Present-continuous forms are supplied, not assessed."
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "turkish_casing_and_diacritic_check": "pass",
+    "harmony_check": "pass",
+    "suffix_order_check": "pass",
+    "stem_change_check": "pass",
+    "question_particle_check": "pass",
+    "apostrophe_check": "not_applicable",
+    "conjugation_form_check": "pass_checked_context_forms_only",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass_guided_format",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 8,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4
+    },
+    "authoritative_sources_consulted": [
+      {
+        "publisher": "Settemila Lingue",
+        "title": "Question Words in Turkish",
+        "url": "https://settemilalingue.com/en/languages/tr/grammar/question-words",
+        "verified_rule": "Nerede asks location, nereye asks destination and nereden asks source."
+      },
+      {
+        "publisher": "Elon.io",
+        "title": "Question Words and Their Use",
+        "url": "https://elon.io/grammar/turkish/questions/wh-questions",
+        "verified_rule": "Use the case-marked question word and omit the yes/no particle in ordinary information questions."
+      },
+      {
+        "publisher": "İstanbul Kültür University",
+        "title": "Turkish course information package",
+        "url": "https://akademikpaket.iku.edu.tr/TR/ects_bolum.php?ders_id=7194&ects_detay&f=11&m=1&p=15&r=0",
+        "verified_rule": "Course includes the ablative, nerede/nereden, and the nereye question."
+      }
+    ],
+    "requires_human_review": [],
+    "notes": [
+      "Guided format follows Topic 23; live Lessico renderer compatibility has not been tested.",
+      "Eight guided items are linked to steps; twelve remaining scored items form the final test.",
+      "No unscored items in the final test; the current guided lesson flow takes precedence.",
+      "Verbs are supplied as context, not assessed, as specified by the curriculum.",
+      "Sources checked through retrieved web excerpts."
+    ]
+  },
+  "learning_steps": [
+    {
+      "title_en": "Where is it? nerede",
+      "explanation_en": "Nerede asks for a location. The answer has the locative ending: Masada.",
+      "example_ids": [
+        "tr.a1.questions.wh_place.example.01",
+        "tr.a1.questions.wh_place.example.07"
+      ],
+      "exercise_ids": [
+        "tr.a1.questions.wh_place.exercise.01",
+        "tr.a1.questions.wh_place.exercise.02"
+      ]
+    },
+    {
+      "title_en": "Where to? nereye",
+      "explanation_en": "Nereye asks for a destination. The answer has the dative ending: Eve.",
+      "example_ids": [
+        "tr.a1.questions.wh_place.example.03",
+        "tr.a1.questions.wh_place.example.08"
+      ],
+      "exercise_ids": [
+        "tr.a1.questions.wh_place.exercise.03",
+        "tr.a1.questions.wh_place.exercise.04"
+      ]
+    },
+    {
+      "title_en": "Where from? nereden",
+      "explanation_en": "Nereden asks for a starting point. The answer has the ablative ending: Parktan.",
+      "example_ids": [
+        "tr.a1.questions.wh_place.example.05",
+        "tr.a1.questions.wh_place.example.06"
+      ],
+      "exercise_ids": [
+        "tr.a1.questions.wh_place.exercise.05",
+        "tr.a1.questions.wh_place.exercise.06"
+      ]
+    }
+  ]
+}

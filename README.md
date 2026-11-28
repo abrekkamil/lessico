@@ -351,8 +351,11 @@ such as "Kelime" or "Doğru cevap": the instruction must say what to do.
 Each index entry's `reading` field says how the topic shows up
 in a text: its words or phrases (`"words": ["c'è"]`, `"phrases": ["ci sono"]`),
 or the kind of word the text glosses (`"pos": ["verb"]`,
-`"lemma_endings": ["are"]`), and `min`, how many a text needs to count. A new
-topic needs an entry there to appear.
+`"lemma_endings": ["are"]`), and `min`, how many a text needs to count. With
+`pos`, `"suffixes": ["a", "e", "ya", "ye"]` counts a word only when it is its
+dictionary form plus exactly one of those endings (a final p, ç, t or k may
+soften, as in kitabı), which keeps case endings apart. A new topic needs an
+entry there to appear; the validator warns when one is missing.
 
 ## What the phone does and does not do
 

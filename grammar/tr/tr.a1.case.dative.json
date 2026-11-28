@@ -1,0 +1,2172 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "topic": {
+    "id": "tr.a1.case.dative",
+    "cefr": "A1",
+    "sequence": 22,
+    "module_id": "tr.a1.case",
+    "title_en": "Dative case",
+    "prerequisite_ids": [
+      "tr.a1.harmony.major",
+      "tr.a1.present_continuous.persons"
+    ],
+    "scope_included": [
+      "express basic direction and recipient with -(y)e or -(y)a in checked verb frames"
+    ],
+    "scope_excluded": [
+      "a broad verb-government inventory"
+    ],
+    "title_target": "Yönelme Hâli",
+    "estimated_minutes": 15,
+    "learning_objectives": [
+      "Use the dative to say where someone is going and who receives something.",
+      "Choose -a or -e and insert y after a vowel.",
+      "Use common noun stems that change before the dative ending."
+    ],
+    "new_terms": [],
+    "reading_links": [
+      {
+        "title": "Case",
+        "url": "https://turkunlp.org/docs/tr/feat/Case.html"
+      },
+      {
+        "title": "Turkish Dative Case: Rules and Examples",
+        "url": "https://www.easyturkishgrammar.com/post/turkish-dative-case"
+      },
+      {
+        "title": "Ünsüzlerin Nitelikleri",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/unsuzlerin-nitelikleri/"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "tr.a1.case.dative.direction",
+      "description_en": "Use the dative ending on the destination with gitmek (to go). For a noun ending in a consonant, add -a after a, ı, o, u, or -e after e, i, ö, ü.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.dative.recipient",
+      "description_en": "With vermek (to give), the person receiving something takes the dative ending. The same -a/-e rule applies. The thing being given can be a bare noun when it is unspecified.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.dative.buffer",
+      "description_en": "When an ordinary noun ends in a vowel, insert y before -a or -e. Choose the ending from the last vowel, just as before.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.dative.softening",
+      "description_en": "Some nouns change their final consonant before a vowel ending: for example, çocuk becomes çocuğ- and mutfak becomes mutfağ-. Then add the usual dative vowel. Learn these checked forms; not all nouns ending in k (or p, ç, t) change.",
+      "capability": "controlled",
+      "critical": true
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a1.case.dative.example.01",
+      "target": "Okula gidiyorum.",
+      "translation_en": "I’m going to school.",
+      "note_en": "The last vowel in okul is u, so choose -a. Write okula as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.direction"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "build_steps": [
+        {
+          "parts": [
+            "okul"
+          ],
+          "label_en": "Start with okul, the base noun."
+        },
+        {
+          "parts": [
+            "okul",
+            "a"
+          ],
+          "label_en": "The last vowel is u, so add -a."
+        },
+        {
+          "parts": [
+            "okula"
+          ],
+          "label_en": "Join the noun and ending without spaces."
+        },
+        {
+          "parts": [
+            "Okula",
+            "gidiyorum"
+          ],
+          "label_en": "Place the dative phrase before the verb."
+        },
+        {
+          "parts": [
+            "Okula gidiyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ],
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "okul"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.example.02",
+      "target": "Eve gidiyorum.",
+      "translation_en": "I’m going home.",
+      "note_en": "The last vowel in ev is e, so choose -e. Write eve as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.direction"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "build_steps": [
+        {
+          "parts": [
+            "ev"
+          ],
+          "label_en": "Start with ev, the base noun."
+        },
+        {
+          "parts": [
+            "ev",
+            "e"
+          ],
+          "label_en": "The last vowel is e, so add -e."
+        },
+        {
+          "parts": [
+            "eve"
+          ],
+          "label_en": "Join the noun and ending without spaces."
+        },
+        {
+          "parts": [
+            "Eve",
+            "gidiyorum"
+          ],
+          "label_en": "Place the dative phrase before the verb."
+        },
+        {
+          "parts": [
+            "Eve gidiyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ],
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.example.03",
+      "target": "Öğretmene kitap veriyorum.",
+      "translation_en": "I’m giving the teacher a book.",
+      "note_en": "The last vowel in öğretmen is e, so choose -e. Write öğretmene as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.recipient"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "build_steps": [
+        {
+          "parts": [
+            "öğretmen"
+          ],
+          "label_en": "Start with öğretmen, the base noun."
+        },
+        {
+          "parts": [
+            "öğretmen",
+            "e"
+          ],
+          "label_en": "The last vowel is e, so add -e."
+        },
+        {
+          "parts": [
+            "öğretmene"
+          ],
+          "label_en": "Join the noun and ending without spaces."
+        },
+        {
+          "parts": [
+            "Öğretmene",
+            "kitap",
+            "veriyorum"
+          ],
+          "label_en": "Place the dative phrase before the verb."
+        },
+        {
+          "parts": [
+            "Öğretmene kitap veriyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ],
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kitap",
+          "vermek",
+          "öğretmen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.example.04",
+      "target": "Doktora su veriyorum.",
+      "translation_en": "I’m giving the doctor some water.",
+      "note_en": "The last vowel in doktor is o, so choose -a. Write doktora as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.recipient"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "build_steps": [
+        {
+          "parts": [
+            "doktor"
+          ],
+          "label_en": "Start with doktor, the base noun."
+        },
+        {
+          "parts": [
+            "doktor",
+            "a"
+          ],
+          "label_en": "The last vowel is o, so add -a."
+        },
+        {
+          "parts": [
+            "doktora"
+          ],
+          "label_en": "Join the noun and ending without spaces."
+        },
+        {
+          "parts": [
+            "Doktora",
+            "su",
+            "veriyorum"
+          ],
+          "label_en": "Place the dative phrase before the verb."
+        },
+        {
+          "parts": [
+            "Doktora su veriyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ],
+      "vocabulary": {
+        "vocab_lemmas": [
+          "doktor",
+          "su",
+          "vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.example.05",
+      "target": "Masaya su koyuyorum.",
+      "translation_en": "I’m putting water on the table.",
+      "note_en": "The last vowel in masa is a, so choose -a. Insert y because the noun ends in a vowel. Write masaya as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.buffer"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "build_steps": [
+        {
+          "parts": [
+            "masa"
+          ],
+          "label_en": "Start with masa, the base noun."
+        },
+        {
+          "parts": [
+            "masa",
+            "y",
+            "a"
+          ],
+          "label_en": "Insert y after the final vowel. The last vowel is a, so add -a."
+        },
+        {
+          "parts": [
+            "masaya"
+          ],
+          "label_en": "Join the noun and ending without spaces."
+        },
+        {
+          "parts": [
+            "Masaya",
+            "su",
+            "koyuyorum"
+          ],
+          "label_en": "Place the dative phrase before the verb."
+        },
+        {
+          "parts": [
+            "Masaya su koyuyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ],
+      "vocabulary": {
+        "vocab_lemmas": [
+          "koymak",
+          "masa",
+          "su"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.example.06",
+      "target": "Sandalyeye oturuyorum.",
+      "translation_en": "I’m sitting down on the chair.",
+      "note_en": "The last vowel in sandalye is e, so choose -e. Insert y because the noun ends in a vowel. Write sandalyeye as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.buffer"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "build_steps": [
+        {
+          "parts": [
+            "sandalye"
+          ],
+          "label_en": "Start with sandalye, the base noun."
+        },
+        {
+          "parts": [
+            "sandalye",
+            "y",
+            "e"
+          ],
+          "label_en": "Insert y after the final vowel. The last vowel is e, so add -e."
+        },
+        {
+          "parts": [
+            "sandalyeye"
+          ],
+          "label_en": "Join the noun and ending without spaces."
+        },
+        {
+          "parts": [
+            "Sandalyeye",
+            "oturuyorum"
+          ],
+          "label_en": "Place the dative phrase before the verb."
+        },
+        {
+          "parts": [
+            "Sandalyeye oturuyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ],
+      "vocabulary": {
+        "vocab_lemmas": [
+          "oturmak",
+          "sandalye"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.example.07",
+      "target": "Çocuğa süt veriyorum.",
+      "translation_en": "I’m giving the child some milk.",
+      "note_en": "çocuk changes to çocuğ- before the vowel ending. The last vowel in çocuk is u, so choose -a. Write çocuğa as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.softening"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "build_steps": [
+        {
+          "parts": [
+            "çocuk"
+          ],
+          "label_en": "Start with çocuk, the base noun."
+        },
+        {
+          "parts": [
+            "çocuğ"
+          ],
+          "label_en": "Change final k to ğ before the vowel ending."
+        },
+        {
+          "parts": [
+            "çocuğ",
+            "a"
+          ],
+          "label_en": "The last vowel is u, so add -a."
+        },
+        {
+          "parts": [
+            "çocuğa"
+          ],
+          "label_en": "Join the noun and ending without spaces."
+        },
+        {
+          "parts": [
+            "Çocuğa",
+            "süt",
+            "veriyorum"
+          ],
+          "label_en": "Place the dative phrase before the verb."
+        },
+        {
+          "parts": [
+            "Çocuğa süt veriyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ],
+      "vocabulary": {
+        "vocab_lemmas": [
+          "süt",
+          "vermek",
+          "çocuk"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.example.08",
+      "target": "Mutfağa gidiyorum.",
+      "translation_en": "I’m going to the kitchen.",
+      "note_en": "mutfak changes to mutfağ- before the vowel ending. The last vowel in mutfak is a, so choose -a. Write mutfağa as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.softening"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "build_steps": [
+        {
+          "parts": [
+            "mutfak"
+          ],
+          "label_en": "Start with mutfak, the base noun."
+        },
+        {
+          "parts": [
+            "mutfağ"
+          ],
+          "label_en": "Change final k to ğ before the vowel ending."
+        },
+        {
+          "parts": [
+            "mutfağ",
+            "a"
+          ],
+          "label_en": "The last vowel is a, so add -a."
+        },
+        {
+          "parts": [
+            "mutfağa"
+          ],
+          "label_en": "Join the noun and ending without spaces."
+        },
+        {
+          "parts": [
+            "Mutfağa",
+            "gidiyorum"
+          ],
+          "label_en": "Place the dative phrase before the verb."
+        },
+        {
+          "parts": [
+            "Mutfağa gidiyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ],
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "mutfak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a1.case.dative.exercise.01",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m going to the park.” using park.",
+      "context_target": "park",
+      "prompt_target": "___ gidiyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.dative.exercise.01.option.01",
+          "text": "parke",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The last vowel is a; choose -a, not -e."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.01.option.02",
+          "text": "park",
+          "correct": false,
+          "error_type": "missing_dative",
+          "explanation_en": "The destination or recipient needs a dative ending."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.01.option.03",
+          "text": "parkya",
+          "correct": false,
+          "error_type": "unnecessary_buffer",
+          "explanation_en": "The noun ends in a consonant, so no y is needed."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.01.option.04",
+          "text": "parka",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in park is a, so choose -a. Write parka as one word."
+        }
+      ],
+      "accepted_answers": [
+        "parka"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel of the destination.",
+        "The last vowel is a and the noun ends in a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in park is a, so choose -a. Write parka as one word.",
+      "feedback_wrong_en": "Do not use the locative ending for a destination. The last vowel in park is a, so choose -a. Write parka as one word.",
+      "explanation_en": "The last vowel in park is a, so choose -a. Write parka as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.direction"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gitmek",
+          "park"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.02",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m going to the supermarket.” using market.",
+      "context_target": "market",
+      "prompt_target": "___ gidiyorum.",
+      "options": [],
+      "accepted_answers": [
+        "markete"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel of the destination.",
+        "The last vowel is e and the noun ends in a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in market is e, so choose -e. Write markete as one word.",
+      "feedback_wrong_en": "Do not use the locative ending for a destination. The last vowel in market is e, so choose -e. Write markete as one word.",
+      "explanation_en": "The last vowel in market is e, so choose -e. Write markete as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.direction"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "kelime",
+          "market"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.03",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m giving a pen to a friend.” using arkadaş.",
+      "context_target": "arkadaş",
+      "prompt_target": "___ kalem veriyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.dative.exercise.03.option.01",
+          "text": "arkadaşya",
+          "correct": false,
+          "error_type": "unnecessary_buffer",
+          "explanation_en": "The noun ends in a consonant, so no y is needed."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.03.option.02",
+          "text": "arkadaşa",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in arkadaş is a, so choose -a. Write arkadaşa as one word."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.03.option.03",
+          "text": "arkadaşe",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The last vowel is a; choose -a, not -e."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.03.option.04",
+          "text": "arkadaş",
+          "correct": false,
+          "error_type": "missing_dative",
+          "explanation_en": "The destination or recipient needs a dative ending."
+        }
+      ],
+      "accepted_answers": [
+        "arkadaşa"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the person receiving the thing.",
+        "The last vowel is a and the noun ends in a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in arkadaş is a, so choose -a. Write arkadaşa as one word.",
+      "feedback_wrong_en": "Do not put the dative ending on the thing being given instead of the recipient. The last vowel in arkadaş is a, so choose -a. Write arkadaşa as one word.",
+      "explanation_en": "The last vowel in arkadaş is a, so choose -a. Write arkadaşa as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.recipient"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "arkadaş",
+          "cevap",
+          "doğru",
+          "kalem",
+          "vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.04",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m giving a gift to a sibling.” using kardeş.",
+      "context_target": "kardeş",
+      "prompt_target": "___ hediye veriyorum.",
+      "options": [],
+      "accepted_answers": [
+        "kardeşe"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the person receiving the thing.",
+        "The last vowel is e and the noun ends in a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in kardeş is e, so choose -e. Write kardeşe as one word.",
+      "feedback_wrong_en": "Do not put the dative ending on the thing being given instead of the recipient. The last vowel in kardeş is e, so choose -e. Write kardeşe as one word.",
+      "explanation_en": "The last vowel in kardeş is e, so choose -e. Write kardeşe as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.recipient"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "hediye",
+          "kardeş",
+          "kelime",
+          "vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.05",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m going to the bank.” using banka.",
+      "context_target": "banka",
+      "prompt_target": "___ gidiyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.dative.exercise.05.option.01",
+          "text": "bankaye",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The last vowel is a; choose -a, not -e."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.05.option.02",
+          "text": "banka",
+          "correct": false,
+          "error_type": "missing_dative",
+          "explanation_en": "The destination or recipient needs a dative ending."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.05.option.03",
+          "text": "bankaa",
+          "correct": false,
+          "error_type": "missing_buffer",
+          "explanation_en": "Insert y between the noun-final vowel and the dative vowel."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.05.option.04",
+          "text": "bankaya",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in banka is a, so choose -a. Insert y because the noun ends in a vowel. Write bankaya as one word."
+        }
+      ],
+      "accepted_answers": [
+        "bankaya"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check whether the noun ends in a vowel.",
+        "The last vowel is a and the noun ends in a vowel."
+      ],
+      "feedback_correct_en": "The last vowel in banka is a, so choose -a. Insert y because the noun ends in a vowel. Write bankaya as one word.",
+      "feedback_wrong_en": "Do not put two vowels together at the boundary or omit y. The last vowel in banka is a, so choose -a. Insert y because the noun ends in a vowel. Write bankaya as one word.",
+      "explanation_en": "The last vowel in banka is a, so choose -a. Insert y because the noun ends in a vowel. Write bankaya as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.buffer"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "banka",
+          "cevap",
+          "doğru",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.06",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m going to the hospital.” using hastane.",
+      "context_target": "hastane",
+      "prompt_target": "___ gidiyorum.",
+      "options": [],
+      "accepted_answers": [
+        "hastaneye"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check whether the noun ends in a vowel.",
+        "The last vowel is e and the noun ends in a vowel."
+      ],
+      "feedback_correct_en": "The last vowel in hastane is e, so choose -e. Insert y because the noun ends in a vowel. Write hastaneye as one word.",
+      "feedback_wrong_en": "Do not put two vowels together at the boundary or omit y. The last vowel in hastane is e, so choose -e. Insert y because the noun ends in a vowel. Write hastaneye as one word.",
+      "explanation_en": "The last vowel in hastane is e, so choose -e. Insert y because the noun ends in a vowel. Write hastaneye as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.buffer"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "hastane",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.07",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m sitting down on the bed.” using yatak.",
+      "context_target": "yatak",
+      "prompt_target": "___ oturuyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.dative.exercise.07.option.01",
+          "text": "yataka",
+          "correct": false,
+          "error_type": "stem_change",
+          "explanation_en": "Use the changed stem yatağ- before this vowel ending."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.07.option.02",
+          "text": "yatağa",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "yatak changes to yatağ- before the vowel ending. The last vowel in yatak is a, so choose -a. Write yatağa as one word."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.07.option.03",
+          "text": "yatağe",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The last vowel is a; choose -a, not -e."
+        },
+        {
+          "id": "tr.a1.case.dative.exercise.07.option.04",
+          "text": "yatak",
+          "correct": false,
+          "error_type": "missing_dative",
+          "explanation_en": "The destination or recipient needs a dative ending."
+        }
+      ],
+      "accepted_answers": [
+        "yatağa"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Recall the checked changed stem before adding the ending.",
+        "Use the stem yatağ- instead of yatak."
+      ],
+      "feedback_correct_en": "yatak changes to yatağ- before the vowel ending. The last vowel in yatak is a, so choose -a. Write yatağa as one word.",
+      "feedback_wrong_en": "Do not assume that every final k changes; park stays park. yatak changes to yatağ- before the vowel ending. The last vowel in yatak is a, so choose -a. Write yatağa as one word.",
+      "explanation_en": "yatak changes to yatağ- before the vowel ending. The last vowel in yatak is a, so choose -a. Write yatağa as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.softening"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "oturmak",
+          "yatak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.08",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m sitting down in the armchair.” using koltuk.",
+      "context_target": "koltuk",
+      "prompt_target": "___ oturuyorum.",
+      "options": [],
+      "accepted_answers": [
+        "koltuğa"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Recall the checked changed stem before adding the ending.",
+        "Use the stem koltuğ- instead of koltuk."
+      ],
+      "feedback_correct_en": "koltuk changes to koltuğ- before the vowel ending. The last vowel in koltuk is u, so choose -a. Write koltuğa as one word.",
+      "feedback_wrong_en": "Do not assume that every final k changes; park stays park. koltuk changes to koltuğ- before the vowel ending. The last vowel in koltuk is u, so choose -a. Write koltuğa as one word.",
+      "explanation_en": "koltuk changes to koltuğ- before the vowel ending. The last vowel in koltuk is u, so choose -a. Write koltuğa as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.softening"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "koltuk",
+          "oturmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m going to the living room.” using salon.",
+      "context_target": "salon",
+      "prompt_target": "___ gidiyorum.",
+      "options": [],
+      "accepted_answers": [
+        "salona"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel of the destination.",
+        "The last vowel is o and the noun ends in a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in salon is o, so choose -a. Write salona as one word.",
+      "feedback_wrong_en": "Do not use the locative ending for a destination. The last vowel in salon is o, so choose -a. Write salona as one word.",
+      "explanation_en": "The last vowel in salon is o, so choose -a. Write salona as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.direction"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "kelime",
+          "salon"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.10",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m going to the hotel.” using otel.",
+      "context_target": "otel",
+      "prompt_target": "___ gidiyorum.",
+      "options": [],
+      "accepted_answers": [
+        "otele"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel of the destination.",
+        "The last vowel is e and the noun ends in a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in otel is e, so choose -e. Write otele as one word.",
+      "feedback_wrong_en": "Do not use the locative ending for a destination. The last vowel in otel is e, so choose -e. Write otele as one word.",
+      "explanation_en": "The last vowel in otel is e, so choose -e. Write otele as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.direction"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "kelime",
+          "otel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.11",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m going to the village.” using köy.",
+      "context_target": "köy",
+      "prompt_target": "___ gidiyorum.",
+      "options": [],
+      "accepted_answers": [
+        "köye"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last vowel of the destination.",
+        "The last vowel is ö and the noun ends in a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in köy is ö, so choose -e. Write köye as one word.",
+      "feedback_wrong_en": "Do not use the locative ending for a destination. The last vowel in köy is ö, so choose -e. Write köye as one word.",
+      "explanation_en": "The last vowel in köy is ö, so choose -e. Write köye as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.direction"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "kelime",
+          "köy"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.12",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m giving the woman a ticket.” using kadın.",
+      "context_target": "kadın",
+      "prompt_target": "___ bilet veriyorum.",
+      "options": [],
+      "accepted_answers": [
+        "kadına"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the person receiving the thing.",
+        "The last vowel is ı and the noun ends in a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in kadın is ı, so choose -a. Write kadına as one word.",
+      "feedback_wrong_en": "Do not put the dative ending on the thing being given instead of the recipient. The last vowel in kadın is ı, so choose -a. Write kadına as one word.",
+      "explanation_en": "The last vowel in kadın is ı, so choose -a. Write kadına as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.recipient"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bilet",
+          "kadın",
+          "kelime",
+          "vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m giving the guest some tea.” using misafir.",
+      "context_target": "misafir",
+      "prompt_target": "___ çay veriyorum.",
+      "options": [],
+      "accepted_answers": [
+        "misafire"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the person receiving the thing.",
+        "The last vowel is i and the noun ends in a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in misafir is i, so choose -e. Write misafire as one word.",
+      "feedback_wrong_en": "Do not put the dative ending on the thing being given instead of the recipient. The last vowel in misafir is i, so choose -e. Write misafire as one word.",
+      "explanation_en": "The last vowel in misafir is i, so choose -e. Write misafire as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.recipient"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "misafir",
+          "vermek",
+          "çay"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.14",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m giving the man some money.” using adam.",
+      "context_target": "adam",
+      "prompt_target": "___ para veriyorum.",
+      "options": [],
+      "accepted_answers": [
+        "adama"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the person receiving the thing.",
+        "The last vowel is a and the noun ends in a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in adam is a, so choose -a. Write adama as one word.",
+      "feedback_wrong_en": "Do not put the dative ending on the thing being given instead of the recipient. The last vowel in adam is a, so choose -a. Write adama as one word.",
+      "explanation_en": "The last vowel in adam is a, so choose -a. Write adama as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.recipient"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "adam",
+          "kelime",
+          "para",
+          "vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.15",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m going to the cinema.” using sinema.",
+      "context_target": "sinema",
+      "prompt_target": "___ gidiyorum.",
+      "options": [],
+      "accepted_answers": [
+        "sinemaya"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check whether the noun ends in a vowel.",
+        "The last vowel is a and the noun ends in a vowel."
+      ],
+      "feedback_correct_en": "The last vowel in sinema is a, so choose -a. Insert y because the noun ends in a vowel. Write sinemaya as one word.",
+      "feedback_wrong_en": "Do not put two vowels together at the boundary or omit y. The last vowel in sinema is a, so choose -a. Insert y because the noun ends in a vowel. Write sinemaya as one word.",
+      "explanation_en": "The last vowel in sinema is a, so choose -a. Insert y because the noun ends in a vowel. Write sinemaya as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.buffer"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "kelime",
+          "sinema"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m going to the café.” using kafe.",
+      "context_target": "kafe",
+      "prompt_target": "___ gidiyorum.",
+      "options": [],
+      "accepted_answers": [
+        "kafeye"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check whether the noun ends in a vowel.",
+        "The last vowel is e and the noun ends in a vowel."
+      ],
+      "feedback_correct_en": "The last vowel in kafe is e, so choose -e. Insert y because the noun ends in a vowel. Write kafeye as one word.",
+      "feedback_wrong_en": "Do not put two vowels together at the boundary or omit y. The last vowel in kafe is e, so choose -e. Insert y because the noun ends in a vowel. Write kafeye as one word.",
+      "explanation_en": "The last vowel in kafe is e, so choose -e. Insert y because the noun ends in a vowel. Write kafeye as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.buffer"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "kafe",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m going to the garden.” using bahçe.",
+      "context_target": "bahçe",
+      "prompt_target": "___ gidiyorum.",
+      "options": [],
+      "accepted_answers": [
+        "bahçeye"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Check whether the noun ends in a vowel.",
+        "The last vowel is e and the noun ends in a vowel."
+      ],
+      "feedback_correct_en": "The last vowel in bahçe is e, so choose -e. Insert y because the noun ends in a vowel. Write bahçeye as one word.",
+      "feedback_wrong_en": "Do not put two vowels together at the boundary or omit y. The last vowel in bahçe is e, so choose -e. Insert y because the noun ends in a vowel. Write bahçeye as one word.",
+      "explanation_en": "The last vowel in bahçe is e, so choose -e. Insert y because the noun ends in a vowel. Write bahçeye as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.buffer"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bahçe",
+          "gitmek",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.18",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m going to the bus stop.” using durak.",
+      "context_target": "durak",
+      "prompt_target": "___ gidiyorum.",
+      "options": [],
+      "accepted_answers": [
+        "durağa"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Recall the checked changed stem before adding the ending.",
+        "Use the stem durağ- instead of durak."
+      ],
+      "feedback_correct_en": "durak changes to durağ- before the vowel ending. The last vowel in durak is a, so choose -a. Write durağa as one word.",
+      "feedback_wrong_en": "Do not assume that every final k changes; park stays park. durak changes to durağ- before the vowel ending. The last vowel in durak is a, so choose -a. Write durağa as one word.",
+      "explanation_en": "durak changes to durağ- before the vowel ending. The last vowel in durak is a, so choose -a. Write durağa as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.softening"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "durak",
+          "gitmek",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.19",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m giving the baby a toy.” using bebek.",
+      "context_target": "bebek",
+      "prompt_target": "___ oyuncak veriyorum.",
+      "options": [],
+      "accepted_answers": [
+        "bebeğe"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Recall the checked changed stem before adding the ending.",
+        "Use the stem bebeğ- instead of bebek."
+      ],
+      "feedback_correct_en": "bebek changes to bebeğ- before the vowel ending. The last vowel in bebek is e, so choose -e. Write bebeğe as one word.",
+      "feedback_wrong_en": "Do not assume that every final k changes; park stays park. bebek changes to bebeğ- before the vowel ending. The last vowel in bebek is e, so choose -e. Write bebeğe as one word.",
+      "explanation_en": "bebek changes to bebeğ- before the vowel ending. The last vowel in bebek is e, so choose -e. Write bebeğe as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.softening"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bebek",
+          "kelime",
+          "oyuncak",
+          "vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.20",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m going out onto the street.” using sokak.",
+      "context_target": "sokak",
+      "prompt_target": "___ çıkıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "sokağa"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Recall the checked changed stem before adding the ending.",
+        "Use the stem sokağ- instead of sokak."
+      ],
+      "feedback_correct_en": "sokak changes to sokağ- before the vowel ending. The last vowel in sokak is a, so choose -a. Write sokağa as one word.",
+      "feedback_wrong_en": "Do not assume that every final k changes; park stays park. sokak changes to sokağ- before the vowel ending. The last vowel in sokak is a, so choose -a. Write sokağa as one word.",
+      "explanation_en": "sokak changes to sokağ- before the vowel ending. The last vowel in sokak is a, so choose -a. Write sokağa as one word.",
+      "skill_ids": [
+        "tr.a1.case.dative.softening"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "sokak",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 3,
+      "instruction_en": "Write two sentences: one about where you are going today and one about who you are giving something to.",
+      "context_target": "",
+      "prompt_target": "Bugün ... / ... veriyorum",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Pick a place and a person.",
+        "Add -a or -e by harmony; after a vowel, add y first."
+      ],
+      "feedback_correct_en": "Compare your answer with the checklist.",
+      "feedback_wrong_en": "Check each point of the checklist.",
+      "explanation_en": "A possible answer: Bugün markete gidiyorum. Öğretmene defter veriyorum.",
+      "model_answer_target": "Bugün markete gidiyorum. Öğretmene defter veriyorum.",
+      "skill_ids": [
+        "tr.a1.case.dative.direction",
+        "tr.a1.case.dative.recipient"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "rubric": {
+        "criteria_en": [
+          "Uses the dative -(y)a/-(y)e for the place you are going to.",
+          "Uses the dative for the person who receives something.",
+          "Each verb has a correct -yor form."
+        ]
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.exercise.22",
+      "type": "translate_to_target",
+      "stage": "production",
+      "difficulty": 3,
+      "instruction_en": "Translate into Turkish: “I’m giving the cat some water.”",
+      "context_target": "",
+      "prompt_target": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Kedi ends in a vowel.",
+        "Its last vowel is i, so the ending is -ye."
+      ],
+      "feedback_correct_en": "Compare your answer with the checklist.",
+      "feedback_wrong_en": "Check each point of the checklist.",
+      "explanation_en": "A possible answer: Kediye su veriyorum.",
+      "model_answer_target": "Kediye su veriyorum.",
+      "skill_ids": [
+        "tr.a1.case.dative.direction",
+        "tr.a1.case.dative.recipient"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "rubric": {
+        "criteria_en": [
+          "Uses kediye: kedi + y + e.",
+          "Uses su veriyorum."
+        ]
+      }
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "The dative case marks a destination or a recipient. Add -a/-e, or -ya/-ye after a vowel. Some noun stems change before the suffix.",
+    "learning_steps": [
+      {
+        "id": "tr.a1.case.dative.step.01",
+        "title_en": "Say where you are going",
+        "explanation_en": "Use the dative ending on the destination with gitmek (to go). For a noun ending in a consonant, add -a after a, ı, o, u, or -e after e, i, ö, ü.",
+        "example_ids": [
+          "tr.a1.case.dative.example.01",
+          "tr.a1.case.dative.example.02"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.dative.exercise.01",
+          "tr.a1.case.dative.exercise.02"
+        ]
+      },
+      {
+        "id": "tr.a1.case.dative.step.02",
+        "title_en": "Say who receives something",
+        "explanation_en": "With vermek (to give), the person receiving something takes the dative ending. The same -a/-e rule applies. The thing being given can be a bare noun when it is unspecified.",
+        "example_ids": [
+          "tr.a1.case.dative.example.03",
+          "tr.a1.case.dative.example.04"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.dative.exercise.03",
+          "tr.a1.case.dative.exercise.04"
+        ]
+      },
+      {
+        "id": "tr.a1.case.dative.step.03",
+        "title_en": "Add y after a vowel",
+        "explanation_en": "When an ordinary noun ends in a vowel, insert y before -a or -e. Choose the ending from the last vowel, just as before.",
+        "example_ids": [
+          "tr.a1.case.dative.example.05",
+          "tr.a1.case.dative.example.06"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.dative.exercise.05",
+          "tr.a1.case.dative.exercise.06"
+        ]
+      },
+      {
+        "id": "tr.a1.case.dative.step.04",
+        "title_en": "Notice a changing final consonant",
+        "explanation_en": "Some nouns change their final consonant before a vowel ending: for example, çocuk becomes çocuğ- and mutfak becomes mutfağ-. Then add the usual dative vowel. Learn these checked forms; not all nouns ending in k (or p, ç, t) change.",
+        "example_ids": [
+          "tr.a1.case.dative.example.07",
+          "tr.a1.case.dative.example.08"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.dative.exercise.07",
+          "tr.a1.case.dative.exercise.08"
+        ]
+      }
+    ],
+    "rule_blocks": [
+      {
+        "id": "tr.a1.case.dative.rule.01",
+        "heading_en": "Say where you are going",
+        "explanation_en": "Use the dative ending on the destination with gitmek (to go). For a noun ending in a consonant, add -a after a, ı, o, u, or -e after e, i, ö, ü.",
+        "pattern": "destination + a/e + gitmek",
+        "usage_notes_en": [
+          "This lesson uses ordinary unpossessed nouns and checked verb frames."
+        ],
+        "common_errors_en": [
+          "Do not use the locative ending for a destination."
+        ],
+        "example_ids": [
+          "tr.a1.case.dative.example.01",
+          "tr.a1.case.dative.example.02"
+        ]
+      },
+      {
+        "id": "tr.a1.case.dative.rule.02",
+        "heading_en": "Say who receives something",
+        "explanation_en": "With vermek (to give), the person receiving something takes the dative ending. The same -a/-e rule applies. The thing being given can be a bare noun when it is unspecified.",
+        "pattern": "recipient + a/e + thing + vermek",
+        "usage_notes_en": [
+          "This lesson uses ordinary unpossessed nouns and checked verb frames."
+        ],
+        "common_errors_en": [
+          "Do not put the dative ending on the thing being given instead of the recipient."
+        ],
+        "example_ids": [
+          "tr.a1.case.dative.example.03",
+          "tr.a1.case.dative.example.04"
+        ]
+      },
+      {
+        "id": "tr.a1.case.dative.rule.03",
+        "heading_en": "Add y after a vowel",
+        "explanation_en": "When an ordinary noun ends in a vowel, insert y before -a or -e. Choose the ending from the last vowel, just as before.",
+        "pattern": "vowel-ending noun + y + a/e",
+        "usage_notes_en": [
+          "This lesson uses ordinary unpossessed nouns and checked verb frames."
+        ],
+        "common_errors_en": [
+          "Do not put two vowels together at the boundary or omit y."
+        ],
+        "example_ids": [
+          "tr.a1.case.dative.example.05",
+          "tr.a1.case.dative.example.06"
+        ]
+      },
+      {
+        "id": "tr.a1.case.dative.rule.04",
+        "heading_en": "Notice a changing final consonant",
+        "explanation_en": "Some nouns change their final consonant before a vowel ending: for example, çocuk becomes çocuğ- and mutfak becomes mutfağ-. Then add the usual dative vowel. Learn these checked forms; not all nouns ending in k (or p, ç, t) change.",
+        "pattern": "checked changed stem + a/e",
+        "usage_notes_en": [
+          "This lesson uses ordinary unpossessed nouns and checked verb frames."
+        ],
+        "common_errors_en": [
+          "Do not assume that every final k changes; park stays park."
+        ],
+        "example_ids": [
+          "tr.a1.case.dative.example.07",
+          "tr.a1.case.dative.example.08"
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a1.case.dative.table.01",
+        "title_en": "Dative endings",
+        "columns": [
+          "Last vowel",
+          "Consonant-ending noun",
+          "Vowel-ending noun"
+        ],
+        "rows": [
+          [
+            "a, ı, o, u",
+            "-a",
+            "-ya"
+          ],
+          [
+            "e, i, ö, ü",
+            "-e",
+            "-ye"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "tr.a1.case.dative.table.02",
+        "title_en": "Examples of changed and unchanged stems",
+        "columns": [
+          "Noun",
+          "Dative"
+        ],
+        "rows": [
+          [
+            "çocuk",
+            "çocuğa"
+          ],
+          [
+            "mutfak",
+            "mutfağa"
+          ],
+          [
+            "bebek",
+            "bebeğe"
+          ],
+          [
+            "park",
+            "parka"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a1.case.dative.context.01",
+      "type": "dialogue",
+      "setting_en": "Two friends are talking about their plans.",
+      "lines": [
+        {
+          "speaker": "Ayşe",
+          "target": "Okula gidiyor musun?",
+          "translation_en": "Are you going to school?"
+        },
+        {
+          "speaker": "Mehmet",
+          "target": "Evet, okula gidiyorum.",
+          "translation_en": "Yes, I’m going to school."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "evet",
+          "gitmek",
+          "okul"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.dative.context.02",
+      "type": "dialogue",
+      "setting_en": "Someone is serving coffee to a neighbour.",
+      "lines": [
+        {
+          "speaker": "Can",
+          "target": "Komşuya kahve veriyor musun?",
+          "translation_en": "Are you giving the neighbour some coffee?"
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Evet, komşuya kahve veriyorum.",
+          "translation_en": "Yes, I’m giving the neighbour some coffee."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "evet",
+          "kahve",
+          "komşu",
+          "vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1"
+    ],
+    "used_headwords": [
+      "adam",
+      "arkadaş",
+      "bahçe",
+      "banka",
+      "bebek",
+      "bilet",
+      "cevap",
+      "doktor",
+      "doğru",
+      "durak",
+      "ev",
+      "evet",
+      "gitmek",
+      "hastane",
+      "hediye",
+      "kadın",
+      "kafe",
+      "kahve",
+      "kalem",
+      "kardeş",
+      "kelime",
+      "kitap",
+      "koltuk",
+      "komşu",
+      "koymak",
+      "köy",
+      "market",
+      "masa",
+      "misafir",
+      "mutfak",
+      "okul",
+      "otel",
+      "oturmak",
+      "oyuncak",
+      "para",
+      "park",
+      "salon",
+      "sandalye",
+      "sinema",
+      "sokak",
+      "su",
+      "süt",
+      "vermek",
+      "yatak",
+      "çay",
+      "çocuk",
+      "çıkmak",
+      "öğretmen"
+    ],
+    "target_headwords": [
+      "adam",
+      "arkadaş",
+      "bahçe",
+      "banka",
+      "bebek",
+      "bilet",
+      "cevap",
+      "doktor",
+      "doğru",
+      "durak",
+      "ev",
+      "evet",
+      "gitmek",
+      "hastane",
+      "hediye",
+      "kadın",
+      "kafe",
+      "kahve",
+      "kalem",
+      "kardeş",
+      "kelime",
+      "kitap",
+      "koltuk",
+      "komşu",
+      "koymak",
+      "köy",
+      "market",
+      "masa",
+      "misafir",
+      "mutfak",
+      "okul",
+      "otel",
+      "oturmak",
+      "oyuncak",
+      "para",
+      "park",
+      "salon",
+      "sandalye",
+      "sinema",
+      "sokak",
+      "su",
+      "süt",
+      "vermek",
+      "yatak",
+      "çay",
+      "çocuk",
+      "çıkmak",
+      "öğretmen"
+    ],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ayşe",
+      "Can",
+      "Mehmet"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": [],
+    "note": "All lexical annotations are dictionary headwords in the reviewed A1 manifest. Case endings and the question particle are grammar."
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A1",
+    "maximum_sentence_length_observed": 4,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": [],
+    "note": "Direction and recipient in checked frames; no advanced government, pronoun-specific changes or possessive case stacking."
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "turkish_casing_and_diacritic_check": "pass",
+    "harmony_check": "pass",
+    "suffix_order_check": "pass",
+    "stem_change_check": "pass",
+    "question_particle_check": "pass_prerequisite_context_only",
+    "apostrophe_check": "not_applicable",
+    "conjugation_form_check": "pass_checked_context_forms_only",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass_guided_format",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 8,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4
+    },
+    "authoritative_sources_consulted": [
+      {
+        "publisher": "Turkish NLP / Universal Dependencies",
+        "title": "Case",
+        "url": "https://turkunlp.org/docs/tr/feat/Case.html",
+        "verified_rule": "The dative has the variants a/e/ya/ye and prototypically indicates direction."
+      },
+      {
+        "publisher": "Easy Turkish Grammar",
+        "title": "Turkish Dative Case: Rules and Examples",
+        "url": "https://www.easyturkishgrammar.com/post/turkish-dative-case",
+        "verified_rule": "The dative marks a recipient or destination; buffer y appears after a vowel in ordinary nouns."
+      },
+      {
+        "publisher": "Türk Dil Kurumu",
+        "title": "Ünsüzlerin Nitelikleri",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/unsuzlerin-nitelikleri/",
+        "verified_rule": "Many nouns ending in p, ç, t, k soften before a vowel-initial suffix; exceptions exist."
+      }
+    ],
+    "requires_human_review": [],
+    "notes": [
+      "Follows the guided Topic 21 structure. Current published renderer compatibility has not been tested.",
+      "Only scored questions are included outside learning steps, so the app can construct a clean final test.",
+      "The curriculum marks verb_application false; conjugated verbs are supplied as context, not tested.",
+      "Final-test nouns differ from worked-example and guided-practice nouns."
+    ]
+  },
+  "learning_steps": [
+    {
+      "title_en": "Going somewhere: -a or -e",
+      "explanation_en": "To say where you are going, add -a after a, ı, o or u and -e after e, i, ö or ü.",
+      "example_ids": [
+        "tr.a1.case.dative.example.01",
+        "tr.a1.case.dative.example.02"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.dative.exercise.01",
+        "tr.a1.case.dative.exercise.02"
+      ]
+    },
+    {
+      "title_en": "Giving to someone",
+      "explanation_en": "The person who receives something takes the same ending: öğretmene, doktora.",
+      "example_ids": [
+        "tr.a1.case.dative.example.03",
+        "tr.a1.case.dative.example.04"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.dative.exercise.03",
+        "tr.a1.case.dative.exercise.04"
+      ]
+    },
+    {
+      "title_en": "After a vowel, add y",
+      "explanation_en": "When the noun ends in a vowel, put y before -a or -e: masaya, sandalyeye.",
+      "example_ids": [
+        "tr.a1.case.dative.example.05",
+        "tr.a1.case.dative.example.06"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.dative.exercise.05",
+        "tr.a1.case.dative.exercise.06"
+      ]
+    },
+    {
+      "title_en": "k becomes ğ",
+      "explanation_en": "Many nouns ending in k change it to ğ before the ending: çocuğa, mutfağa.",
+      "example_ids": [
+        "tr.a1.case.dative.example.07",
+        "tr.a1.case.dative.example.08"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.dative.exercise.07",
+        "tr.a1.case.dative.exercise.08"
+      ]
+    }
+  ]
+}

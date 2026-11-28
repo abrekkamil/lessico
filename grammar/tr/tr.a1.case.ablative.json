@@ -1,0 +1,2210 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "topic": {
+    "id": "tr.a1.case.ablative",
+    "cefr": "A1",
+    "sequence": 23,
+    "module_id": "tr.a1.case",
+    "title_en": "Ablative case",
+    "prerequisite_ids": [
+      "tr.a1.harmony.major",
+      "tr.a1.present_continuous.persons"
+    ],
+    "scope_included": [
+      "express source and separation with -den, -dan, -ten or -tan in checked verb frames"
+    ],
+    "scope_excluded": [
+      "comparison and advanced government"
+    ],
+    "title_target": "Ayrılma Hâli",
+    "estimated_minutes": 15,
+    "learning_objectives": [
+      "Say where someone comes from or what they leave.",
+      "Choose -dan, -den, -tan or -ten and attach it correctly.",
+      "Say where or from whom you get something."
+    ],
+    "new_terms": [],
+    "reading_links": [
+      {
+        "title": "The Oxford Turkish Grammar",
+        "url": "https://fieldarchive.iias.tsinghua.edu.cn/_upload/article/files/f1/4b/5b7e7e484dee8a23602bddbfdd7b/61aa5006-9325-4691-a88b-3c61ed2d470f.pdf"
+      },
+      {
+        "title": "Turkish Ablative Case: Rules and Examples",
+        "url": "https://www.easyturkishgrammar.com/post/turkish-ablative-case"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "tr.a1.case.ablative.source",
+      "description_en": "Say where you are coming from",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.ablative.voiceless",
+      "description_en": "Choose t after a voiceless consonant",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.ablative.vowel",
+      "description_en": "Attach the suffix directly after a vowel",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.ablative.origin",
+      "description_en": "Say where or who something comes from",
+      "capability": "contextual",
+      "critical": true
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a1.case.ablative.example.01",
+      "target": "Evden geliyorum.",
+      "translation_en": "I’m coming from home.",
+      "note_en": "The last vowel in ev is e, so the suffix vowel is e. The final v is voiced, so use d. Join ev + den as evden.",
+      "skill_ids": [
+        "tr.a1.case.ablative.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "ev"
+          ],
+          "label_en": "Start with ev, the base noun."
+        },
+        {
+          "parts": [
+            "ev",
+            "den"
+          ],
+          "label_en": "The last vowel in ev is e, so the suffix vowel is e. The final v is voiced, so use d."
+        },
+        {
+          "parts": [
+            "evden"
+          ],
+          "label_en": "Join the noun and ending as one word."
+        },
+        {
+          "parts": [
+            "Evden",
+            "geliyorum"
+          ],
+          "label_en": "Place the source phrase before the rest of the sentence."
+        },
+        {
+          "parts": [
+            "Evden geliyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.ablative.example.02",
+      "target": "Okuldan geliyorum.",
+      "translation_en": "I’m coming from school.",
+      "note_en": "The last vowel in okul is u, so the suffix vowel is a. The final l is voiced, so use d. Join okul + dan as okuldan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gelmek",
+          "okul"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "okul"
+          ],
+          "label_en": "Start with okul, the base noun."
+        },
+        {
+          "parts": [
+            "okul",
+            "dan"
+          ],
+          "label_en": "The last vowel in okul is u, so the suffix vowel is a. The final l is voiced, so use d."
+        },
+        {
+          "parts": [
+            "okuldan"
+          ],
+          "label_en": "Join the noun and ending as one word."
+        },
+        {
+          "parts": [
+            "Okuldan",
+            "geliyorum"
+          ],
+          "label_en": "Place the source phrase before the rest of the sentence."
+        },
+        {
+          "parts": [
+            "Okuldan geliyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.ablative.example.03",
+      "target": "Parktan geliyorum.",
+      "translation_en": "I’m coming from the park.",
+      "note_en": "The last vowel in park is a, so the suffix vowel is a. The final k is voiceless, so use t. Join park + tan as parktan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.voiceless"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gelmek",
+          "park"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "park"
+          ],
+          "label_en": "Start with park, the base noun."
+        },
+        {
+          "parts": [
+            "park",
+            "tan"
+          ],
+          "label_en": "The last vowel in park is a, so the suffix vowel is a. The final k is voiceless, so use t."
+        },
+        {
+          "parts": [
+            "parktan"
+          ],
+          "label_en": "Join the noun and ending as one word."
+        },
+        {
+          "parts": [
+            "Parktan",
+            "geliyorum"
+          ],
+          "label_en": "Place the source phrase before the rest of the sentence."
+        },
+        {
+          "parts": [
+            "Parktan geliyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.ablative.example.04",
+      "target": "Marketten çıkıyorum.",
+      "translation_en": "I’m leaving the supermarket.",
+      "note_en": "The last vowel in market is e, so the suffix vowel is e. The final t is voiceless, so use t. Join market + ten as marketten.",
+      "skill_ids": [
+        "tr.a1.case.ablative.voiceless"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "market",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "market"
+          ],
+          "label_en": "Start with market, the base noun."
+        },
+        {
+          "parts": [
+            "market",
+            "ten"
+          ],
+          "label_en": "The last vowel in market is e, so the suffix vowel is e. The final t is voiceless, so use t."
+        },
+        {
+          "parts": [
+            "marketten"
+          ],
+          "label_en": "Join the noun and ending as one word."
+        },
+        {
+          "parts": [
+            "Marketten",
+            "çıkıyorum"
+          ],
+          "label_en": "Place the source phrase before the rest of the sentence."
+        },
+        {
+          "parts": [
+            "Marketten çıkıyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.ablative.example.05",
+      "target": "Odadan çıkıyorum.",
+      "translation_en": "I’m leaving the room.",
+      "note_en": "The last vowel in oda is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join oda + dan as odadan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.vowel"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "oda",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "oda"
+          ],
+          "label_en": "Start with oda, the base noun."
+        },
+        {
+          "parts": [
+            "oda",
+            "dan"
+          ],
+          "label_en": "The last vowel in oda is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed."
+        },
+        {
+          "parts": [
+            "odadan"
+          ],
+          "label_en": "Join the noun and ending as one word."
+        },
+        {
+          "parts": [
+            "Odadan",
+            "çıkıyorum"
+          ],
+          "label_en": "Place the source phrase before the rest of the sentence."
+        },
+        {
+          "parts": [
+            "Odadan çıkıyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.ablative.example.06",
+      "target": "Bahçeden geliyorum.",
+      "translation_en": "I’m coming from the garden.",
+      "note_en": "The last vowel in bahçe is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join bahçe + den as bahçeden.",
+      "skill_ids": [
+        "tr.a1.case.ablative.vowel"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bahçe",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "bahçe"
+          ],
+          "label_en": "Start with bahçe, the base noun."
+        },
+        {
+          "parts": [
+            "bahçe",
+            "den"
+          ],
+          "label_en": "The last vowel in bahçe is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed."
+        },
+        {
+          "parts": [
+            "bahçeden"
+          ],
+          "label_en": "Join the noun and ending as one word."
+        },
+        {
+          "parts": [
+            "Bahçeden",
+            "geliyorum"
+          ],
+          "label_en": "Place the source phrase before the rest of the sentence."
+        },
+        {
+          "parts": [
+            "Bahçeden geliyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.ablative.example.07",
+      "target": "Öğretmenden kitap alıyorum.",
+      "translation_en": "I’m getting a book from the teacher.",
+      "note_en": "The last vowel in öğretmen is e, so the suffix vowel is e. The final n is voiced, so use d. Join öğretmen + den as öğretmenden.",
+      "skill_ids": [
+        "tr.a1.case.ablative.origin"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "kitap",
+          "öğretmen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "öğretmen"
+          ],
+          "label_en": "Start with öğretmen, the base noun."
+        },
+        {
+          "parts": [
+            "öğretmen",
+            "den"
+          ],
+          "label_en": "The last vowel in öğretmen is e, so the suffix vowel is e. The final n is voiced, so use d."
+        },
+        {
+          "parts": [
+            "öğretmenden"
+          ],
+          "label_en": "Join the noun and ending as one word."
+        },
+        {
+          "parts": [
+            "Öğretmenden",
+            "kitap alıyorum"
+          ],
+          "label_en": "Place the source phrase before the rest of the sentence."
+        },
+        {
+          "parts": [
+            "Öğretmenden kitap alıyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.ablative.example.08",
+      "target": "Fırından ekmek alıyorum.",
+      "translation_en": "I’m buying bread from the bakery.",
+      "note_en": "The last vowel in fırın is ı, so the suffix vowel is a. The final n is voiced, so use d. Join fırın + dan as fırından.",
+      "skill_ids": [
+        "tr.a1.case.ablative.origin"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "ekmek",
+          "fırın"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "fırın"
+          ],
+          "label_en": "Start with fırın, the base noun."
+        },
+        {
+          "parts": [
+            "fırın",
+            "dan"
+          ],
+          "label_en": "The last vowel in fırın is ı, so the suffix vowel is a. The final n is voiced, so use d."
+        },
+        {
+          "parts": [
+            "fırından"
+          ],
+          "label_en": "Join the noun and ending as one word."
+        },
+        {
+          "parts": [
+            "Fırından",
+            "ekmek alıyorum"
+          ],
+          "label_en": "Place the source phrase before the rest of the sentence."
+        },
+        {
+          "parts": [
+            "Fırından ekmek alıyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a1.case.ablative.exercise.01",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m coming from the hotel.” using otel.",
+      "context_target": "otel",
+      "prompt_target": "___ geliyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.ablative.exercise.01.option.01",
+          "text": "otelden",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in otel is e, so the suffix vowel is e. The final l is voiced, so use d. Join otel + den as otelden."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.01.option.02",
+          "text": "oteldan",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Choose the suffix vowel from the last vowel of the noun."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.01.option.03",
+          "text": "otelten",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Choose t only after a voiceless consonant; otherwise use d."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.01.option.04",
+          "text": "otelde",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is the locative, not the ablative. Add the final n for the source."
+        }
+      ],
+      "accepted_answers": [
+        "otelden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is e; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in otel is e, so the suffix vowel is e. The final l is voiced, so use d. Join otel + den as otelden.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in otel is e, so the suffix vowel is e. The final l is voiced, so use d. Join otel + den as otelden.",
+      "explanation_en": "The last vowel in otel is e, so the suffix vowel is e. The final l is voiced, so use d. Join otel + den as otelden.",
+      "skill_ids": [
+        "tr.a1.case.ablative.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gelmek",
+          "otel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.02",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m leaving the living room.” using salon.",
+      "context_target": "salon",
+      "prompt_target": "___ çıkıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "salondan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is o; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in salon is o, so the suffix vowel is a. The final n is voiced, so use d. Join salon + dan as salondan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in salon is o, so the suffix vowel is a. The final n is voiced, so use d. Join salon + dan as salondan.",
+      "explanation_en": "The last vowel in salon is o, so the suffix vowel is a. The final n is voiced, so use d. Join salon + dan as salondan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "salon",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.03",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m coming from the street.” using sokak.",
+      "context_target": "sokak",
+      "prompt_target": "___ geliyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.ablative.exercise.03.option.01",
+          "text": "sokakten",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Choose the suffix vowel from the last vowel of the noun."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.03.option.02",
+          "text": "sokaktan",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in sokak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join sokak + tan as sokaktan."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.03.option.03",
+          "text": "sokakdan",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Choose t only after a voiceless consonant; otherwise use d."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.03.option.04",
+          "text": "sokakta",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is the locative, not the ablative. Add the final n for the source."
+        }
+      ],
+      "accepted_answers": [
+        "sokaktan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is a; the suffix begins with t."
+      ],
+      "feedback_correct_en": "The last vowel in sokak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join sokak + tan as sokaktan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in sokak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join sokak + tan as sokaktan.",
+      "explanation_en": "The last vowel in sokak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join sokak + tan as sokaktan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.voiceless"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gelmek",
+          "sokak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.04",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m coming from work.” using iş.",
+      "context_target": "iş",
+      "prompt_target": "___ geliyorum.",
+      "options": [],
+      "accepted_answers": [
+        "işten"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is i; the suffix begins with t."
+      ],
+      "feedback_correct_en": "The last vowel in iş is i, so the suffix vowel is e. The final ş is voiceless, so use t. Join iş + ten as işten.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in iş is i, so the suffix vowel is e. The final ş is voiceless, so use t. Join iş + ten as işten.",
+      "explanation_en": "The last vowel in iş is i, so the suffix vowel is e. The final ş is voiceless, so use t. Join iş + ten as işten.",
+      "skill_ids": [
+        "tr.a1.case.ablative.voiceless"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gelmek",
+          "iş",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.05",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m leaving the bank.” using banka.",
+      "context_target": "banka",
+      "prompt_target": "___ çıkıyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.ablative.exercise.05.option.01",
+          "text": "bankaden",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Choose the suffix vowel from the last vowel of the noun."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.05.option.02",
+          "text": "bankatan",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Choose t only after a voiceless consonant; otherwise use d."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.05.option.03",
+          "text": "bankadan",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in banka is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join banka + dan as bankadan."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.05.option.04",
+          "text": "bankada",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is the locative, not the ablative. Add the final n for the source."
+        }
+      ],
+      "accepted_answers": [
+        "bankadan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is a; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in banka is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join banka + dan as bankadan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in banka is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join banka + dan as bankadan.",
+      "explanation_en": "The last vowel in banka is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join banka + dan as bankadan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.vowel"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "banka",
+          "cevap",
+          "doğru",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.06",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m leaving the café.” using kafe.",
+      "context_target": "kafe",
+      "prompt_target": "___ çıkıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "kafeden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is e; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in kafe is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join kafe + den as kafeden.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in kafe is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join kafe + den as kafeden.",
+      "explanation_en": "The last vowel in kafe is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join kafe + den as kafeden.",
+      "skill_ids": [
+        "tr.a1.case.ablative.vowel"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kafe",
+          "kelime",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.07",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m getting medicine from the doctor.” using doktor.",
+      "context_target": "doktor",
+      "prompt_target": "___ ilaç alıyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.ablative.exercise.07.option.01",
+          "text": "doktorden",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Choose the suffix vowel from the last vowel of the noun."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.07.option.02",
+          "text": "doktortan",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Choose t only after a voiceless consonant; otherwise use d."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.07.option.03",
+          "text": "doktorda",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is the locative, not the ablative. Add the final n for the source."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.07.option.04",
+          "text": "doktordan",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in doktor is o, so the suffix vowel is a. The final r is voiced, so use d. Join doktor + dan as doktordan."
+        }
+      ],
+      "accepted_answers": [
+        "doktordan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is o; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in doktor is o, so the suffix vowel is a. The final r is voiced, so use d. Join doktor + dan as doktordan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in doktor is o, so the suffix vowel is a. The final r is voiced, so use d. Join doktor + dan as doktordan.",
+      "explanation_en": "The last vowel in doktor is o, so the suffix vowel is a. The final r is voiced, so use d. Join doktor + dan as doktordan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.origin"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "cevap",
+          "doktor",
+          "doğru",
+          "ilaç"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.08",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m getting milk from the neighbour.” using komşu.",
+      "context_target": "komşu",
+      "prompt_target": "___ süt alıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "komşudan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is u; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in komşu is u, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join komşu + dan as komşudan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in komşu is u, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join komşu + dan as komşudan.",
+      "explanation_en": "The last vowel in komşu is u, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join komşu + dan as komşudan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.origin"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "kelime",
+          "komşu",
+          "süt"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.09",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m coming from the village.” using köy.",
+      "context_target": "köy",
+      "prompt_target": "___ geliyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.ablative.exercise.09.option.01",
+          "text": "köyden",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in köy is ö, so the suffix vowel is e. The final y is voiced, so use d. Join köy + den as köyden."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.09.option.02",
+          "text": "köydan",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Choose the suffix vowel from the last vowel of the noun."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.09.option.03",
+          "text": "köyten",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Choose t only after a voiceless consonant; otherwise use d."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.09.option.04",
+          "text": "köyde",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is the locative, not the ablative. Add the final n for the source."
+        }
+      ],
+      "accepted_answers": [
+        "köyden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is ö; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in köy is ö, so the suffix vowel is e. The final y is voiced, so use d. Join köy + den as köyden.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in köy is ö, so the suffix vowel is e. The final y is voiced, so use d. Join köy + den as köyden.",
+      "explanation_en": "The last vowel in köy is ö, so the suffix vowel is e. The final y is voiced, so use d. Join köy + den as köyden.",
+      "skill_ids": [
+        "tr.a1.case.ablative.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gelmek",
+          "köy"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.10",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m leaving the restaurant.” using restoran.",
+      "context_target": "restoran",
+      "prompt_target": "___ çıkıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "restorandan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is a; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in restoran is a, so the suffix vowel is a. The final n is voiced, so use d. Join restoran + dan as restorandan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in restoran is a, so the suffix vowel is a. The final n is voiced, so use d. Join restoran + dan as restorandan.",
+      "explanation_en": "The last vowel in restoran is a, so the suffix vowel is a. The final n is voiced, so use d. Join restoran + dan as restorandan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "restoran",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.11",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m leaving the kitchen.” using mutfak.",
+      "context_target": "mutfak",
+      "prompt_target": "___ çıkıyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.ablative.exercise.11.option.01",
+          "text": "mutfakten",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Choose the suffix vowel from the last vowel of the noun."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.11.option.02",
+          "text": "mutfaktan",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in mutfak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join mutfak + tan as mutfaktan."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.11.option.03",
+          "text": "mutfakdan",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Choose t only after a voiceless consonant; otherwise use d."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.11.option.04",
+          "text": "mutfakta",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is the locative, not the ablative. Add the final n for the source."
+        }
+      ],
+      "accepted_answers": [
+        "mutfaktan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is a; the suffix begins with t."
+      ],
+      "feedback_correct_en": "The last vowel in mutfak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join mutfak + tan as mutfaktan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in mutfak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join mutfak + tan as mutfaktan.",
+      "explanation_en": "The last vowel in mutfak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join mutfak + tan as mutfaktan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.voiceless"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "mutfak",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.12",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m getting off the bus.” using otobüs.",
+      "context_target": "otobüs",
+      "prompt_target": "___ iniyorum.",
+      "options": [],
+      "accepted_answers": [
+        "otobüsten"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is ü; the suffix begins with t."
+      ],
+      "feedback_correct_en": "The last vowel in otobüs is ü, so the suffix vowel is e. The final s is voiceless, so use t. Join otobüs + ten as otobüsten.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in otobüs is ü, so the suffix vowel is e. The final s is voiceless, so use t. Join otobüs + ten as otobüsten.",
+      "explanation_en": "The last vowel in otobüs is ü, so the suffix vowel is e. The final s is voiceless, so use t. Join otobüs + ten as otobüsten.",
+      "skill_ids": [
+        "tr.a1.case.ablative.voiceless"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "inmek",
+          "kelime",
+          "otobüs"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.13",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m coming from the hospital.” using hastane.",
+      "context_target": "hastane",
+      "prompt_target": "___ geliyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.ablative.exercise.13.option.01",
+          "text": "hastanedan",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Choose the suffix vowel from the last vowel of the noun."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.13.option.02",
+          "text": "hastaneten",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Choose t only after a voiceless consonant; otherwise use d."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.13.option.03",
+          "text": "hastaneden",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in hastane is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join hastane + den as hastaneden."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.13.option.04",
+          "text": "hastanede",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is the locative, not the ablative. Add the final n for the source."
+        }
+      ],
+      "accepted_answers": [
+        "hastaneden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is e; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in hastane is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join hastane + den as hastaneden.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in hastane is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join hastane + den as hastaneden.",
+      "explanation_en": "The last vowel in hastane is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join hastane + den as hastaneden.",
+      "skill_ids": [
+        "tr.a1.case.ablative.vowel"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gelmek",
+          "hastane"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.14",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m leaving the cinema.” using sinema.",
+      "context_target": "sinema",
+      "prompt_target": "___ çıkıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "sinemadan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is a; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in sinema is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join sinema + dan as sinemadan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in sinema is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join sinema + dan as sinemadan.",
+      "explanation_en": "The last vowel in sinema is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join sinema + dan as sinemadan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.vowel"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kelime",
+          "sinema",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.15",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m buying a bag from the shop.” using mağaza.",
+      "context_target": "mağaza",
+      "prompt_target": "___ çanta alıyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.ablative.exercise.15.option.01",
+          "text": "mağazaden",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "Choose the suffix vowel from the last vowel of the noun."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.15.option.02",
+          "text": "mağazatan",
+          "correct": false,
+          "error_type": "wrong_consonant",
+          "explanation_en": "Choose t only after a voiceless consonant; otherwise use d."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.15.option.03",
+          "text": "mağazada",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is the locative, not the ablative. Add the final n for the source."
+        },
+        {
+          "id": "tr.a1.case.ablative.exercise.15.option.04",
+          "text": "mağazadan",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in mağaza is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join mağaza + dan as mağazadan."
+        }
+      ],
+      "accepted_answers": [
+        "mağazadan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is a; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in mağaza is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join mağaza + dan as mağazadan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in mağaza is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join mağaza + dan as mağazadan.",
+      "explanation_en": "The last vowel in mağaza is a, so the suffix vowel is a. The noun ends in a vowel, so use d directly; no y is needed. Join mağaza + dan as mağazadan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.origin"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "cevap",
+          "doğru",
+          "mağaza",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m buying medicine from the pharmacy.” using eczane.",
+      "context_target": "eczane",
+      "prompt_target": "___ ilaç alıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "eczaneden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is e; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in eczane is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join eczane + den as eczaneden.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in eczane is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join eczane + den as eczaneden.",
+      "explanation_en": "The last vowel in eczane is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join eczane + den as eczaneden.",
+      "skill_ids": [
+        "tr.a1.case.ablative.origin"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "eczane",
+          "ilaç",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m getting off the train.” using tren.",
+      "context_target": "tren",
+      "prompt_target": "___ iniyorum.",
+      "options": [],
+      "accepted_answers": [
+        "trenden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is e; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in tren is e, so the suffix vowel is e. The final n is voiced, so use d. Join tren + den as trenden.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in tren is e, so the suffix vowel is e. The final n is voiced, so use d. Join tren + den as trenden.",
+      "explanation_en": "The last vowel in tren is e, so the suffix vowel is e. The final n is voiced, so use d. Join tren + den as trenden.",
+      "skill_ids": [
+        "tr.a1.case.ablative.source"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "inmek",
+          "kelime",
+          "tren"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m getting off the plane.” using uçak.",
+      "context_target": "uçak",
+      "prompt_target": "___ iniyorum.",
+      "options": [],
+      "accepted_answers": [
+        "uçaktan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is a; the suffix begins with t."
+      ],
+      "feedback_correct_en": "The last vowel in uçak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join uçak + tan as uçaktan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in uçak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join uçak + tan as uçaktan.",
+      "explanation_en": "The last vowel in uçak is a, so the suffix vowel is a. The final k is voiceless, so use t. Join uçak + tan as uçaktan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.voiceless"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "inmek",
+          "kelime",
+          "uçak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.19",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m drinking water from the bottle.” using şişe.",
+      "context_target": "şişe",
+      "prompt_target": "___ su içiyorum.",
+      "options": [],
+      "accepted_answers": [
+        "şişeden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is e; the suffix begins with d."
+      ],
+      "feedback_correct_en": "The last vowel in şişe is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join şişe + den as şişeden.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in şişe is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join şişe + den as şişeden.",
+      "explanation_en": "The last vowel in şişe is e, so the suffix vowel is e. The noun ends in a vowel, so use d directly; no y is needed. Join şişe + den as şişeden.",
+      "skill_ids": [
+        "tr.a1.case.ablative.vowel"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "içmek",
+          "kelime",
+          "su",
+          "şişe"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.20",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m getting a pen from a friend.” using arkadaş.",
+      "context_target": "arkadaş",
+      "prompt_target": "Bir ___ kalem alıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "arkadaştan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Identify the starting point or source; check its last vowel and final letter.",
+        "The last vowel is a; the suffix begins with t."
+      ],
+      "feedback_correct_en": "The last vowel in arkadaş is a, so the suffix vowel is a. The final ş is voiceless, so use t. Join arkadaş + tan as arkadaştan.",
+      "feedback_wrong_en": "Check that the ending marks a source and ends in n. The last vowel in arkadaş is a, so the suffix vowel is a. The final ş is voiceless, so use t. Join arkadaş + tan as arkadaştan.",
+      "explanation_en": "The last vowel in arkadaş is a, so the suffix vowel is a. The final ş is voiceless, so use t. Join arkadaş + tan as arkadaştan.",
+      "skill_ids": [
+        "tr.a1.case.ablative.origin"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "arkadaş",
+          "bir",
+          "kalem",
+          "kelime"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 3,
+      "instruction_en": "Write two sentences: where you are coming from today, and where you get bread or milk from.",
+      "context_target": "",
+      "prompt_target": "... geliyorum / ... alıyorum",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Pick two places you know.",
+        "After p, t, k, ç, ş, s, h or f, use t."
+      ],
+      "feedback_correct_en": "Compare your answer with the checklist.",
+      "feedback_wrong_en": "Check each point of the checklist.",
+      "explanation_en": "A possible answer: İşten geliyorum. Marketten süt alıyorum.",
+      "model_answer_target": "İşten geliyorum. Marketten süt alıyorum.",
+      "skill_ids": [
+        "tr.a1.case.ablative.source",
+        "tr.a1.case.ablative.voiceless"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "rubric": {
+        "criteria_en": [
+          "Uses -dan/-den/-tan/-ten to match harmony and the final sound.",
+          "Uses a matching -yor verb such as geliyorum or alıyorum."
+        ]
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative.exercise.22",
+      "type": "translate_to_target",
+      "stage": "production",
+      "difficulty": 3,
+      "instruction_en": "Translate into Turkish: “I’m coming from the library.”",
+      "context_target": "",
+      "prompt_target": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Kütüphane ends in e.",
+        "After a vowel, add -den directly."
+      ],
+      "feedback_correct_en": "Compare your answer with the checklist.",
+      "feedback_wrong_en": "Check each point of the checklist.",
+      "explanation_en": "A possible answer: Kütüphaneden geliyorum.",
+      "model_answer_target": "Kütüphaneden geliyorum.",
+      "skill_ids": [
+        "tr.a1.case.ablative.source",
+        "tr.a1.case.ablative.voiceless"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "rubric": {
+        "criteria_en": [
+          "Uses kütüphaneden: kütüphane + den, with no y.",
+          "Uses geliyorum."
+        ]
+      }
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "The ablative case tells us the source or starting point of an action. Choose the suffix vowel using the last vowel of the noun, and d or t using its final sound. Attach the ending directly to the noun.",
+    "learning_steps": [
+      {
+        "id": "tr.a1.case.ablative.step.01",
+        "title_en": "Say where you are coming from",
+        "explanation_en": "Use the ablative for the starting point of movement. After a vowel or voiced consonant, use -dan when the last vowel is a, ı, o or u; use -den after e, i, ö or ü.",
+        "example_ids": [
+          "tr.a1.case.ablative.example.01",
+          "tr.a1.case.ablative.example.02"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.ablative.exercise.01",
+          "tr.a1.case.ablative.exercise.02"
+        ]
+      },
+      {
+        "id": "tr.a1.case.ablative.step.02",
+        "title_en": "Choose t after a voiceless consonant",
+        "explanation_en": "If the noun ends in f, s, t, k, ç, ş, h or p, the suffix starts with t. Use -tan for a back vowel and -ten for a front vowel. Keep the noun stem unchanged.",
+        "example_ids": [
+          "tr.a1.case.ablative.example.03",
+          "tr.a1.case.ablative.example.04"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.ablative.exercise.03",
+          "tr.a1.case.ablative.exercise.04"
+        ]
+      },
+      {
+        "id": "tr.a1.case.ablative.step.03",
+        "title_en": "Attach the suffix directly after a vowel",
+        "explanation_en": "When a noun ends in a vowel, attach -dan or -den directly. Unlike the dative, the ablative does not need a buffer y.",
+        "example_ids": [
+          "tr.a1.case.ablative.example.05",
+          "tr.a1.case.ablative.example.06"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.ablative.exercise.05",
+          "tr.a1.case.ablative.exercise.06"
+        ]
+      },
+      {
+        "id": "tr.a1.case.ablative.step.04",
+        "title_en": "Say where or who something comes from",
+        "explanation_en": "Use the ablative for the source of something with almak (to get or buy). The shop or person supplying the item takes the same ending.",
+        "example_ids": [
+          "tr.a1.case.ablative.example.07",
+          "tr.a1.case.ablative.example.08"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.ablative.exercise.07",
+          "tr.a1.case.ablative.exercise.08"
+        ]
+      }
+    ],
+    "rule_blocks": [
+      {
+        "id": "tr.a1.case.ablative.rule.01",
+        "heading_en": "Say where you are coming from",
+        "explanation_en": "Use the ablative for the starting point of movement. After a vowel or voiced consonant, use -dan when the last vowel is a, ı, o or u; use -den after e, i, ö or ü.",
+        "pattern": "place + dan/den + gelmek",
+        "usage_notes_en": [
+          "Use ordinary unpossessed nouns in these examples."
+        ],
+        "common_errors_en": [
+          "Do not use a locative ending for a starting point."
+        ],
+        "example_ids": [
+          "tr.a1.case.ablative.example.01",
+          "tr.a1.case.ablative.example.02"
+        ]
+      },
+      {
+        "id": "tr.a1.case.ablative.rule.02",
+        "heading_en": "Choose t after a voiceless consonant",
+        "explanation_en": "If the noun ends in f, s, t, k, ç, ş, h or p, the suffix starts with t. Use -tan for a back vowel and -ten for a front vowel. Keep the noun stem unchanged.",
+        "pattern": "place + tan/ten + çıkmak",
+        "usage_notes_en": [
+          "Use ordinary unpossessed nouns in these examples."
+        ],
+        "common_errors_en": [
+          "Do not change the noun stem before this consonant-initial ending."
+        ],
+        "example_ids": [
+          "tr.a1.case.ablative.example.03",
+          "tr.a1.case.ablative.example.04"
+        ]
+      },
+      {
+        "id": "tr.a1.case.ablative.rule.03",
+        "heading_en": "Attach the suffix directly after a vowel",
+        "explanation_en": "When a noun ends in a vowel, attach -dan or -den directly. Unlike the dative, the ablative does not need a buffer y.",
+        "pattern": "vowel-ending noun + dan/den",
+        "usage_notes_en": [
+          "Use ordinary unpossessed nouns in these examples."
+        ],
+        "common_errors_en": [
+          "Do not insert y."
+        ],
+        "example_ids": [
+          "tr.a1.case.ablative.example.05",
+          "tr.a1.case.ablative.example.06"
+        ]
+      },
+      {
+        "id": "tr.a1.case.ablative.rule.04",
+        "heading_en": "Say where or who something comes from",
+        "explanation_en": "Use the ablative for the source of something with almak (to get or buy). The shop or person supplying the item takes the same ending.",
+        "pattern": "source + dan/den/tan/ten + item + almak",
+        "usage_notes_en": [
+          "Use ordinary unpossessed nouns in these examples."
+        ],
+        "common_errors_en": [
+          "Mark the source, not the item being obtained."
+        ],
+        "example_ids": [
+          "tr.a1.case.ablative.example.07",
+          "tr.a1.case.ablative.example.08"
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a1.case.ablative.table.01",
+        "title_en": "Ablative endings",
+        "columns": [
+          "Last vowel",
+          "After a vowel or voiced consonant",
+          "After f, s, t, k, ç, ş, h, p"
+        ],
+        "rows": [
+          [
+            "a, ı, o, u",
+            "-dan",
+            "-tan"
+          ],
+          [
+            "e, i, ö, ü",
+            "-den",
+            "-ten"
+          ]
+        ],
+        "speak_columns": []
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a1.case.ablative.context.01",
+      "type": "dialogue",
+      "setting_en": "Two friends meet after school.",
+      "lines": [
+        {
+          "speaker": "Ayşe",
+          "target": "Okuldan geliyor musun?",
+          "translation_en": "Are you coming from school?"
+        },
+        {
+          "speaker": "Mehmet",
+          "target": "Evet, okuldan geliyorum.",
+          "translation_en": "Yes, I’m coming from school."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "evet",
+          "gelmek",
+          "okul"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative.context.02",
+      "type": "dialogue",
+      "setting_en": "Two friends talk about buying food.",
+      "lines": [
+        {
+          "speaker": "Can",
+          "target": "Fırından ekmek alıyor musun?",
+          "translation_en": "Are you buying bread from the bakery?"
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Evet, fırından ekmek alıyorum.",
+          "translation_en": "Yes, I’m buying bread from the bakery."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "ekmek",
+          "evet",
+          "fırın"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1"
+    ],
+    "used_headwords": [
+      "almak",
+      "arkadaş",
+      "bahçe",
+      "banka",
+      "bir",
+      "cevap",
+      "doktor",
+      "doğru",
+      "eczane",
+      "ekmek",
+      "ev",
+      "evet",
+      "fırın",
+      "gelmek",
+      "hastane",
+      "ilaç",
+      "inmek",
+      "içmek",
+      "iş",
+      "kafe",
+      "kalem",
+      "kelime",
+      "kitap",
+      "komşu",
+      "köy",
+      "market",
+      "mağaza",
+      "mutfak",
+      "oda",
+      "okul",
+      "otel",
+      "otobüs",
+      "park",
+      "restoran",
+      "salon",
+      "sinema",
+      "sokak",
+      "su",
+      "süt",
+      "tren",
+      "uçak",
+      "çanta",
+      "çıkmak",
+      "öğretmen",
+      "şişe"
+    ],
+    "target_headwords": [
+      "almak",
+      "arkadaş",
+      "bahçe",
+      "banka",
+      "bir",
+      "cevap",
+      "doktor",
+      "doğru",
+      "eczane",
+      "ekmek",
+      "ev",
+      "evet",
+      "fırın",
+      "gelmek",
+      "hastane",
+      "ilaç",
+      "inmek",
+      "içmek",
+      "iş",
+      "kafe",
+      "kalem",
+      "kelime",
+      "kitap",
+      "komşu",
+      "köy",
+      "market",
+      "mağaza",
+      "mutfak",
+      "oda",
+      "okul",
+      "otel",
+      "otobüs",
+      "park",
+      "restoran",
+      "salon",
+      "sinema",
+      "sokak",
+      "su",
+      "süt",
+      "tren",
+      "uçak",
+      "çanta",
+      "çıkmak",
+      "öğretmen",
+      "şişe"
+    ],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ayşe",
+      "Mehmet",
+      "Can",
+      "Zeynep"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": [],
+    "note": "Annotations use reviewed A1 dictionary headwords. Case endings and prerequisite question particles are grammatical forms."
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A1",
+    "maximum_sentence_length_observed": 4,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": [],
+    "note": "Source and separation in basic checked verb frames; comparisons, advanced government, proper-name suffixes and place question words excluded."
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "turkish_casing_and_diacritic_check": "pass",
+    "harmony_check": "pass",
+    "suffix_order_check": "pass",
+    "stem_change_check": "pass",
+    "question_particle_check": "pass_prerequisite_context_only",
+    "apostrophe_check": "not_applicable",
+    "conjugation_form_check": "pass_checked_context_forms_only",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass_guided_format",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 8,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4
+    },
+    "authoritative_sources_consulted": [
+      {
+        "publisher": "Oxford University Press",
+        "title": "The Oxford Turkish Grammar",
+        "url": "https://fieldarchive.iias.tsinghua.edu.cn/_upload/article/files/f1/4b/5b7e7e484dee8a23602bddbfdd7b/61aa5006-9325-4691-a88b-3c61ed2d470f.pdf",
+        "verified_rule": "Ablative marks origin and has the consonant and vowel variants exemplified by evden, bakkaldan and uçaktan."
+      },
+      {
+        "publisher": "Easy Turkish Grammar",
+        "title": "Turkish Ablative Case: Rules and Examples",
+        "url": "https://www.easyturkishgrammar.com/post/turkish-ablative-case",
+        "verified_rule": "Ablative marks a source; after f, s, t, k, ç, ş, h, p the suffix begins with t."
+      }
+    ],
+    "requires_human_review": [],
+    "notes": [
+      "Guided format follows Topic 22; current published renderer compatibility has not been tested.",
+      "Eight guided items are linked to steps; twelve remaining scored items form the final test.",
+      "No unscored items in the final test; the new guided flow takes precedence over the older self-check count.",
+      "Verb forms are supplied as context, not assessed, as specified by the curriculum.",
+      "Final-test nouns are distinct from worked-example and guided-practice nouns."
+    ]
+  },
+  "learning_steps": [
+    {
+      "title_en": "Coming from a place: -dan or -den",
+      "explanation_en": "Add -dan after a, ı, o or u and -den after e, i, ö or ü.",
+      "example_ids": [
+        "tr.a1.case.ablative.example.01",
+        "tr.a1.case.ablative.example.02"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.ablative.exercise.01",
+        "tr.a1.case.ablative.exercise.02"
+      ]
+    },
+    {
+      "title_en": "-tan or -ten after p, t, k, ç, ş, s, h, f",
+      "explanation_en": "After these sounds, d becomes t: parktan, marketten.",
+      "example_ids": [
+        "tr.a1.case.ablative.example.03",
+        "tr.a1.case.ablative.example.04"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.ablative.exercise.03",
+        "tr.a1.case.ablative.exercise.04"
+      ]
+    },
+    {
+      "title_en": "After a vowel, and from a person",
+      "explanation_en": "After a vowel, add -dan or -den directly, with no y. A person you get something from takes the same ending.",
+      "example_ids": [
+        "tr.a1.case.ablative.example.05",
+        "tr.a1.case.ablative.example.07"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.ablative.exercise.05",
+        "tr.a1.case.ablative.exercise.08"
+      ]
+    }
+  ]
+}

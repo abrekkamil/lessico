@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-index-v1",
-  "content_version": "2026-11-27",
+  "content_version": "2026-11-28",
   "topics": [
     {
       "id": "it.a1.nouns.gender",
@@ -374,6 +374,44 @@
         ],
         "lemma_endings": [
           "are"
+        ],
+        "inflected": true,
+        "min": 2
+      }
+    },
+    {
+      "id": "it.a1.present.ere",
+      "language": "it",
+      "cefr": "A1",
+      "sequence": 15,
+      "module_id": "it.a1.present",
+      "title_target": "Verbi regolari in -ere al presente",
+      "title_en": "Regular -ere verbs in the present",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.present.are"
+      ],
+      "status": "ready",
+      "exercise_count": 24,
+      "scored_exercise_count": 20,
+      "file": "it/it.a1.present.ere.json",
+      "reading": {
+        "pos": [
+          "verb"
+        ],
+        "lemma_endings": [
+          "ndere",
+          "ggere",
+          "ivere",
+          "evere",
+          "edere",
+          "ttere",
+          "etere",
+          "rrere",
+          "rdere",
+          "scere",
+          "idere",
+          "udere"
         ],
         "inflected": true,
         "min": 2
@@ -933,23 +971,85 @@
       }
     },
     {
-      "id": "tr.a1.present.progressive",
+      "id": "tr.a1.existence.var_yok",
       "language": "tr",
       "cefr": "A1",
       "sequence": 15,
-      "module_id": "tr.a1.present",
-      "title_target": "Şimdiki Zaman: -yor",
-      "title_en": "Present continuous with -yor",
-      "estimated_minutes": 18,
+      "module_id": "tr.a1.existence",
+      "title_target": "Var ve Yok",
+      "title_en": "Var and yok",
+      "estimated_minutes": 15,
       "prerequisite_ids": [
-        "tr.a1.harmony.minor",
-        "tr.a1.pronouns.personal",
         "tr.a1.case.locative"
       ],
       "status": "ready",
-      "exercise_count": 25,
-      "scored_exercise_count": 25,
-      "file": "tr/tr.a1.present.progressive.json",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.existence.var_yok.json",
+      "reading": {
+        "words": [
+          "var",
+          "yok"
+        ],
+        "min": 2
+      }
+    },
+    {
+      "id": "tr.a1.possession.basic",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 16,
+      "module_id": "tr.a1.possession",
+      "title_target": "İlgi Hâli ve İyelik Ekleri: Benim, Senin, Onun",
+      "title_en": "Basic genitive and possessive constructions",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.harmony.minor",
+        "tr.a1.pronouns.personal"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.possession.basic.json",
+      "reading": {
+        "words": [
+          "benim",
+          "senin",
+          "onun",
+          "bizim",
+          "sizin",
+          "onların"
+        ],
+        "infixes": [
+          "'nin",
+          "'nın",
+          "'nun",
+          "'nün",
+          "'in",
+          "'ın",
+          "'un",
+          "'ün"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "tr.a1.present_continuous.stem",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 17,
+      "module_id": "tr.a1.present_continuous",
+      "title_target": "Şimdiki Zaman: Üçüncü Tekil Kişide -yor",
+      "title_en": "Building -iyor forms",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.harmony.major",
+        "tr.a1.harmony.minor"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.present_continuous.stem.json",
       "reading": {
         "infixes": [
           "iyor",
@@ -958,6 +1058,383 @@
           "üyor"
         ],
         "min": 3
+      }
+    },
+    {
+      "id": "tr.a1.present_continuous.persons",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 18,
+      "module_id": "tr.a1.present_continuous",
+      "title_target": "Şimdiki Zaman: Kişi Ekleri",
+      "title_en": "Present-continuous personal endings",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.pronouns.personal",
+        "tr.a1.present_continuous.stem"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.present_continuous.persons.json",
+      "reading": {
+        "infixes": [
+          "yorum",
+          "yorsun",
+          "yoruz",
+          "yorsunuz",
+          "yorlar"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "tr.a1.present_continuous.negative",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 19,
+      "module_id": "tr.a1.present_continuous",
+      "title_target": "Olumsuz Şimdiki Zaman",
+      "title_en": "Negative present continuous",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.present_continuous.persons"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.present_continuous.negative.json",
+      "reading": {
+        "infixes": [
+          "mıyor",
+          "miyor",
+          "muyor",
+          "müyor"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "tr.a1.present_continuous.question",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 20,
+      "module_id": "tr.a1.present_continuous",
+      "title_target": "Şimdiki Zamanda Soru Cümleleri",
+      "title_en": "Present-continuous questions",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.questions.mi_nominal",
+        "tr.a1.present_continuous.persons"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.present_continuous.question.json",
+      "reading": {
+        "words": [
+          "mu",
+          "musun",
+          "muyum",
+          "muyuz",
+          "musunuz"
+        ],
+        "question": true,
+        "min": 1
+      }
+    },
+    {
+      "id": "tr.a1.case.accusative",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 21,
+      "module_id": "tr.a1.case",
+      "title_target": "Belirtme Hâli",
+      "title_en": "Definite accusative",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.harmony.minor",
+        "tr.a1.present_continuous.persons"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.case.accusative.json",
+      "reading": {
+        "pos": [
+          "noun"
+        ],
+        "inflected": true,
+        "suffixes": [
+          "ı",
+          "i",
+          "u",
+          "ü",
+          "yı",
+          "yi",
+          "yu",
+          "yü"
+        ],
+        "min": 2
+      }
+    },
+    {
+      "id": "tr.a1.case.dative",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 22,
+      "module_id": "tr.a1.case",
+      "title_target": "Yönelme Hâli",
+      "title_en": "Dative case",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.harmony.major",
+        "tr.a1.present_continuous.persons"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.case.dative.json",
+      "reading": {
+        "pos": [
+          "noun"
+        ],
+        "inflected": true,
+        "suffixes": [
+          "a",
+          "e",
+          "ya",
+          "ye"
+        ],
+        "min": 2
+      }
+    },
+    {
+      "id": "tr.a1.case.ablative",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 23,
+      "module_id": "tr.a1.case",
+      "title_target": "Ayrılma Hâli",
+      "title_en": "Ablative case",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.harmony.major",
+        "tr.a1.present_continuous.persons"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.case.ablative.json",
+      "reading": {
+        "pos": [
+          "noun"
+        ],
+        "inflected": true,
+        "suffixes": [
+          "dan",
+          "den",
+          "tan",
+          "ten"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "tr.a1.questions.wh_place",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 24,
+      "module_id": "tr.a1.questions",
+      "title_target": "Nerede, Nereye ve Nereden Soruları",
+      "title_en": "Nerede, nereye and nereden questions",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.case.locative",
+        "tr.a1.case.dative",
+        "tr.a1.case.ablative"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.questions.wh_place.json",
+      "reading": {
+        "words": [
+          "nerede",
+          "nereye",
+          "nereden",
+          "neredesin",
+          "neredesiniz"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "tr.a1.case.comitative",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 25,
+      "module_id": "tr.a1.case",
+      "title_target": "İle ve -(y)la/-(y)le",
+      "title_en": "İle and -(y)la/-(y)le",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.harmony.major",
+        "tr.a1.present_continuous.persons"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.case.comitative.json",
+      "reading": {
+        "words": [
+          "ile"
+        ],
+        "pos": [
+          "noun"
+        ],
+        "inflected": true,
+        "suffixes": [
+          "la",
+          "le",
+          "yla",
+          "yle"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "tr.a1.case.proper_names",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 26,
+      "module_id": "tr.a1.case",
+      "title_target": "Özel Adlara Gelen Durum Ekleri",
+      "title_en": "Case suffixes after proper names",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.case.accusative",
+        "tr.a1.case.dative",
+        "tr.a1.case.locative",
+        "tr.a1.case.ablative"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.case.proper_names.json",
+      "reading": {
+        "infixes": [
+          "'"
+        ],
+        "min": 2
+      }
+    },
+    {
+      "id": "tr.a1.past.di_affirmative",
+      "language": "tr",
+      "cefr": "A1",
+      "sequence": 27,
+      "module_id": "tr.a1.past",
+      "title_target": "Belirli Geçmiş Zaman: -DI",
+      "title_en": "Definite past -di",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "tr.a1.harmony.major",
+        "tr.a1.harmony.minor",
+        "tr.a1.pronouns.personal"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "tr/tr.a1.past.di_affirmative.json",
+      "reading": {
+        "pos": [
+          "verb"
+        ],
+        "inflected": true,
+        "form_endings": [
+          "dı",
+          "dım",
+          "dın",
+          "dık",
+          "dılar",
+          "dıler",
+          "dınız",
+          "dıniz",
+          "dınuz",
+          "dınüz",
+          "di",
+          "dim",
+          "din",
+          "dik",
+          "dilar",
+          "diler",
+          "dinız",
+          "diniz",
+          "dinuz",
+          "dinüz",
+          "du",
+          "dum",
+          "dun",
+          "duk",
+          "dular",
+          "duler",
+          "dunız",
+          "duniz",
+          "dunuz",
+          "dunüz",
+          "dü",
+          "düm",
+          "dün",
+          "dük",
+          "dülar",
+          "düler",
+          "dünız",
+          "düniz",
+          "dünuz",
+          "dünüz",
+          "tı",
+          "tım",
+          "tın",
+          "tık",
+          "tılar",
+          "tıler",
+          "tınız",
+          "tıniz",
+          "tınuz",
+          "tınüz",
+          "ti",
+          "tim",
+          "tin",
+          "tik",
+          "tilar",
+          "tiler",
+          "tinız",
+          "tiniz",
+          "tinuz",
+          "tinüz",
+          "tu",
+          "tum",
+          "tun",
+          "tuk",
+          "tular",
+          "tuler",
+          "tunız",
+          "tuniz",
+          "tunuz",
+          "tunüz",
+          "tü",
+          "tüm",
+          "tün",
+          "tük",
+          "tülar",
+          "tüler",
+          "tünız",
+          "tüniz",
+          "tünuz",
+          "tünüz"
+        ],
+        "min": 2
       }
     }
   ]

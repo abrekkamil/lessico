@@ -1,0 +1,2095 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": true,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "tr.a1.case.proper_names",
+    "cefr": "A1",
+    "sequence": 26,
+    "module_id": "tr.a1.case",
+    "title_en": "Case suffixes after proper names",
+    "prerequisite_ids": [
+      "tr.a1.case.accusative",
+      "tr.a1.case.dative",
+      "tr.a1.case.locative",
+      "tr.a1.case.ablative"
+    ],
+    "scope_included": [
+      "apply harmony and apostrophe spelling to common case suffixes after approved person and place names"
+    ],
+    "scope_excluded": [
+      "derivational suffixes, pluralized family names and institutional-name exceptions"
+    ],
+    "title_target": "Özel Adlara Gelen Durum Ekleri",
+    "estimated_minutes": 15,
+    "learning_objectives": [
+      "Write case suffixes after person and place names with an apostrophe.",
+      "Choose the correct accusative and dative endings.",
+      "Choose the correct locative and ablative endings."
+    ],
+    "new_terms": [],
+    "reading_links": [
+      {
+        "title": "Kesme İşareti (’)",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/kesme-isareti/"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "tr.a1.case.proper_names.accusative",
+      "description_en": "Mark a named direct object",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.proper_names.dative",
+      "description_en": "Show a destination or recipient",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.proper_names.locative",
+      "description_en": "Show where someone or something is",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.case.proper_names.ablative",
+      "description_en": "Show origin or source",
+      "capability": "controlled",
+      "critical": true
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "For ordinary person and place names, write an apostrophe between the unchanged name and its case suffix. Apply the usual vowel harmony, buffer y and d/t rules.",
+    "learning_steps": [
+      {
+        "id": "tr.a1.case.proper_names.step.01",
+        "title_en": "Mark a named direct object",
+        "explanation_en": "A person or place name used as a definite direct object takes the accusative. Keep the name capitalised and unchanged, put an apostrophe after it, then choose the suffix by four-way vowel harmony. Add y if the name ends in a vowel.",
+        "example_ids": [
+          "tr.a1.case.proper_names.example.01",
+          "tr.a1.case.proper_names.example.02"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.proper_names.exercise.01",
+          "tr.a1.case.proper_names.exercise.02"
+        ]
+      },
+      {
+        "id": "tr.a1.case.proper_names.step.02",
+        "title_en": "Show a destination or recipient",
+        "explanation_en": "For a destination or recipient, add the dative after an apostrophe: -a after a, ı, o, u; -e after e, i, ö, ü. After a final vowel, insert y. Keep the spelling of the name unchanged.",
+        "example_ids": [
+          "tr.a1.case.proper_names.example.03",
+          "tr.a1.case.proper_names.example.04"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.proper_names.exercise.03",
+          "tr.a1.case.proper_names.exercise.04"
+        ]
+      },
+      {
+        "id": "tr.a1.case.proper_names.step.03",
+        "title_en": "Show where someone or something is",
+        "explanation_en": "To say where someone is, add the locative after an apostrophe. Choose a/e by the last vowel. Start the suffix with t after a voiceless consonant (ç, f, h, k, p, s, ş, t), otherwise use d. A person name can also show who has an item.",
+        "example_ids": [
+          "tr.a1.case.proper_names.example.05",
+          "tr.a1.case.proper_names.example.06"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.proper_names.exercise.05",
+          "tr.a1.case.proper_names.exercise.06"
+        ]
+      },
+      {
+        "id": "tr.a1.case.proper_names.step.04",
+        "title_en": "Show origin or source",
+        "explanation_en": "To express where someone comes from or who provides an item, add the ablative after an apostrophe. Choose -dan/-den or -tan/-ten using the same vowel and consonant rules as the locative.",
+        "example_ids": [
+          "tr.a1.case.proper_names.example.07",
+          "tr.a1.case.proper_names.example.08"
+        ],
+        "exercise_ids": [
+          "tr.a1.case.proper_names.exercise.07",
+          "tr.a1.case.proper_names.exercise.08"
+        ]
+      }
+    ],
+    "rule_blocks": [
+      {
+        "id": "tr.a1.case.proper_names.rule.01",
+        "heading_en": "Mark a named direct object",
+        "explanation_en": "A person or place name used as a definite direct object takes the accusative. Keep the name capitalised and unchanged, put an apostrophe after it, then choose the suffix by four-way vowel harmony. Add y if the name ends in a vowel.",
+        "pattern": "name + apostrophe + (y)ı/i/u/ü",
+        "usage_notes_en": [
+          "The apostrophe separates the case suffix from the name, but it does not replace the ordinary harmony rules."
+        ],
+        "common_errors_en": [
+          "Do not omit the apostrophe or change the written name.",
+          "Choose the suffix for this case, not another case."
+        ],
+        "example_ids": [
+          "tr.a1.case.proper_names.example.01",
+          "tr.a1.case.proper_names.example.02"
+        ]
+      },
+      {
+        "id": "tr.a1.case.proper_names.rule.02",
+        "heading_en": "Show a destination or recipient",
+        "explanation_en": "For a destination or recipient, add the dative after an apostrophe: -a after a, ı, o, u; -e after e, i, ö, ü. After a final vowel, insert y. Keep the spelling of the name unchanged.",
+        "pattern": "name + apostrophe + (y)a/e",
+        "usage_notes_en": [
+          "The apostrophe separates the case suffix from the name, but it does not replace the ordinary harmony rules."
+        ],
+        "common_errors_en": [
+          "Do not omit the apostrophe or change the written name.",
+          "Choose the suffix for this case, not another case."
+        ],
+        "example_ids": [
+          "tr.a1.case.proper_names.example.03",
+          "tr.a1.case.proper_names.example.04"
+        ]
+      },
+      {
+        "id": "tr.a1.case.proper_names.rule.03",
+        "heading_en": "Show where someone or something is",
+        "explanation_en": "To say where someone is, add the locative after an apostrophe. Choose a/e by the last vowel. Start the suffix with t after a voiceless consonant (ç, f, h, k, p, s, ş, t), otherwise use d. A person name can also show who has an item.",
+        "pattern": "name + apostrophe + da/de/ta/te",
+        "usage_notes_en": [
+          "The apostrophe separates the case suffix from the name, but it does not replace the ordinary harmony rules."
+        ],
+        "common_errors_en": [
+          "Do not omit the apostrophe or change the written name.",
+          "Choose the suffix for this case, not another case."
+        ],
+        "example_ids": [
+          "tr.a1.case.proper_names.example.05",
+          "tr.a1.case.proper_names.example.06"
+        ]
+      },
+      {
+        "id": "tr.a1.case.proper_names.rule.04",
+        "heading_en": "Show origin or source",
+        "explanation_en": "To express where someone comes from or who provides an item, add the ablative after an apostrophe. Choose -dan/-den or -tan/-ten using the same vowel and consonant rules as the locative.",
+        "pattern": "name + apostrophe + dan/den/tan/ten",
+        "usage_notes_en": [
+          "The apostrophe separates the case suffix from the name, but it does not replace the ordinary harmony rules."
+        ],
+        "common_errors_en": [
+          "Do not omit the apostrophe or change the written name.",
+          "Choose the suffix for this case, not another case."
+        ],
+        "example_ids": [
+          "tr.a1.case.proper_names.example.07",
+          "tr.a1.case.proper_names.example.08"
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a1.case.proper_names.table.cases",
+        "title_en": "Four case endings with approved names",
+        "columns": [
+          "Name",
+          "Accusative",
+          "Dative",
+          "Locative",
+          "Ablative"
+        ],
+        "rows": [
+          [
+            "Ayşe",
+            "Ayşe'yi",
+            "Ayşe'ye",
+            "Ayşe'de",
+            "Ayşe'den"
+          ],
+          [
+            "Mehmet",
+            "Mehmet'i",
+            "Mehmet'e",
+            "Mehmet'te",
+            "Mehmet'ten"
+          ],
+          [
+            "Zeynep",
+            "Zeynep'i",
+            "Zeynep'e",
+            "Zeynep'te",
+            "Zeynep'ten"
+          ],
+          [
+            "Can",
+            "Can'ı",
+            "Can'a",
+            "Can'da",
+            "Can'dan"
+          ],
+          [
+            "İstanbul",
+            "İstanbul'u",
+            "İstanbul'a",
+            "İstanbul'da",
+            "İstanbul'dan"
+          ],
+          [
+            "Ankara",
+            "Ankara'yı",
+            "Ankara'ya",
+            "Ankara'da",
+            "Ankara'dan"
+          ],
+          [
+            "İzmir",
+            "İzmir'i",
+            "İzmir'e",
+            "İzmir'de",
+            "İzmir'den"
+          ]
+        ],
+        "speak_columns": []
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a1.case.proper_names.context.01",
+      "type": "dialogue",
+      "setting_en": "Two friends discuss their trip.",
+      "lines": [
+        {
+          "speaker": "Ayşe",
+          "target": "Nereye gidiyorsun?",
+          "translation_en": "Where are you going?"
+        },
+        {
+          "speaker": "Can",
+          "target": "Ankara'ya gidiyorum.",
+          "translation_en": "I’m going to Ankara."
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Nereden geliyorsun?",
+          "translation_en": "Where are you coming from?"
+        },
+        {
+          "speaker": "Can",
+          "target": "İstanbul'dan geliyorum.",
+          "translation_en": "I’m coming from Istanbul."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gelmek",
+          "gitmek",
+          "nereden",
+          "nereye"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.proper_names.context.02",
+      "type": "dialogue",
+      "setting_en": "Friends look for their tickets.",
+      "lines": [
+        {
+          "speaker": "Mehmet",
+          "target": "Bilet nerede?",
+          "translation_en": "Where is the ticket?"
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Bilet Ayşe'de.",
+          "translation_en": "Ayşe has the ticket."
+        },
+        {
+          "speaker": "Mehmet",
+          "target": "Ayşe'yi arıyorum.",
+          "translation_en": "I’m calling Ayşe."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "aramak",
+          "bilet",
+          "nerede"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a1.case.proper_names.example.01",
+      "target": "Ayşe'yi görüyorum.",
+      "translation_en": "I can see Ayşe.",
+      "note_en": "The last vowel in Ayşe is e, so choose i. Add y after the final vowel. Keep the name unchanged and write Ayşe'yi.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.accusative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "görmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Ayşe"
+          ],
+          "label_en": "Start with the proper name Ayşe."
+        },
+        {
+          "parts": [
+            "Ayşe",
+            "'",
+            "y",
+            "i"
+          ],
+          "label_en": "The last vowel in Ayşe is e, so choose i. Add y after the final vowel. Keep the name unchanged and write Ayşe'yi."
+        },
+        {
+          "parts": [
+            "Ayşe'yi"
+          ],
+          "label_en": "Join the suffix to the apostrophe without spaces; preserve the written name."
+        },
+        {
+          "parts": [
+            "Ayşe'yi",
+            "görüyorum."
+          ],
+          "label_en": "Use the accusative for the named object."
+        },
+        {
+          "parts": [
+            "Ayşe'yi görüyorum."
+          ],
+          "label_en": "Read the finished sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.proper_names.example.02",
+      "target": "Mehmet'i bekliyorum.",
+      "translation_en": "I’m waiting for Mehmet.",
+      "note_en": "The last vowel in Mehmet is e, so choose i. No buffer y is needed after a consonant. Keep the name unchanged and write Mehmet'i.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.accusative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "beklemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Mehmet"
+          ],
+          "label_en": "Start with the proper name Mehmet."
+        },
+        {
+          "parts": [
+            "Mehmet",
+            "'",
+            "i"
+          ],
+          "label_en": "The last vowel in Mehmet is e, so choose i. No buffer y is needed after a consonant. Keep the name unchanged and write Mehmet'i."
+        },
+        {
+          "parts": [
+            "Mehmet'i"
+          ],
+          "label_en": "Join the suffix to the apostrophe without spaces; preserve the written name."
+        },
+        {
+          "parts": [
+            "Mehmet'i",
+            "bekliyorum."
+          ],
+          "label_en": "Use the accusative for the named object."
+        },
+        {
+          "parts": [
+            "Mehmet'i bekliyorum."
+          ],
+          "label_en": "Read the finished sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.proper_names.example.03",
+      "target": "Ankara'ya gidiyoruz.",
+      "translation_en": "We’re going to Ankara.",
+      "note_en": "The last vowel in Ankara is a, so choose a. Add y after the final vowel. Keep the name unchanged and write Ankara'ya.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.dative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Ankara"
+          ],
+          "label_en": "Start with the proper name Ankara."
+        },
+        {
+          "parts": [
+            "Ankara",
+            "'",
+            "y",
+            "a"
+          ],
+          "label_en": "The last vowel in Ankara is a, so choose a. Add y after the final vowel. Keep the name unchanged and write Ankara'ya."
+        },
+        {
+          "parts": [
+            "Ankara'ya"
+          ],
+          "label_en": "Join the suffix to the apostrophe without spaces; preserve the written name."
+        },
+        {
+          "parts": [
+            "Ankara'ya",
+            "gidiyoruz."
+          ],
+          "label_en": "Use the dative for the destination or recipient."
+        },
+        {
+          "parts": [
+            "Ankara'ya gidiyoruz."
+          ],
+          "label_en": "Read the finished sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.proper_names.example.04",
+      "target": "Zeynep'e kitap veriyorum.",
+      "translation_en": "I’m giving Zeynep a book.",
+      "note_en": "The last vowel in Zeynep is e, so choose e. No buffer y is needed after a consonant. Keep the name unchanged and write Zeynep'e.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.dative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kitap",
+          "vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Zeynep"
+          ],
+          "label_en": "Start with the proper name Zeynep."
+        },
+        {
+          "parts": [
+            "Zeynep",
+            "'",
+            "e"
+          ],
+          "label_en": "The last vowel in Zeynep is e, so choose e. No buffer y is needed after a consonant. Keep the name unchanged and write Zeynep'e."
+        },
+        {
+          "parts": [
+            "Zeynep'e"
+          ],
+          "label_en": "Join the suffix to the apostrophe without spaces; preserve the written name."
+        },
+        {
+          "parts": [
+            "Zeynep'e",
+            "kitap veriyorum."
+          ],
+          "label_en": "Use the dative for the destination or recipient."
+        },
+        {
+          "parts": [
+            "Zeynep'e kitap veriyorum."
+          ],
+          "label_en": "Read the finished sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.proper_names.example.05",
+      "target": "İstanbul'da yaşıyorum.",
+      "translation_en": "I live in Istanbul.",
+      "note_en": "The last vowel in İstanbul is u, so choose a. The final letter l takes d at the start of the suffix. Keep the name unchanged and write İstanbul'da.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.locative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yaşamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "İstanbul"
+          ],
+          "label_en": "Start with the proper name İstanbul."
+        },
+        {
+          "parts": [
+            "İstanbul",
+            "'",
+            "da"
+          ],
+          "label_en": "The last vowel in İstanbul is u, so choose a. The final letter l takes d at the start of the suffix. Keep the name unchanged and write İstanbul'da."
+        },
+        {
+          "parts": [
+            "İstanbul'da"
+          ],
+          "label_en": "Join the suffix to the apostrophe without spaces; preserve the written name."
+        },
+        {
+          "parts": [
+            "İstanbul'da",
+            "yaşıyorum."
+          ],
+          "label_en": "Use the locative for a location or the person holding an item."
+        },
+        {
+          "parts": [
+            "İstanbul'da yaşıyorum."
+          ],
+          "label_en": "Read the finished sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.proper_names.example.06",
+      "target": "Anahtar Mehmet'te.",
+      "translation_en": "Mehmet has the key.",
+      "note_en": "The last vowel in Mehmet is e, so choose e. The final letter t takes t at the start of the suffix. Keep the name unchanged and write Mehmet'te.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.locative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anahtar"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Mehmet"
+          ],
+          "label_en": "Start with the proper name Mehmet."
+        },
+        {
+          "parts": [
+            "Mehmet",
+            "'",
+            "te"
+          ],
+          "label_en": "The last vowel in Mehmet is e, so choose e. The final letter t takes t at the start of the suffix. Keep the name unchanged and write Mehmet'te."
+        },
+        {
+          "parts": [
+            "Mehmet'te"
+          ],
+          "label_en": "Join the suffix to the apostrophe without spaces; preserve the written name."
+        },
+        {
+          "parts": [
+            "Anahtar",
+            "Mehmet'te",
+            "."
+          ],
+          "label_en": "Use the locative for a location or the person holding an item."
+        },
+        {
+          "parts": [
+            "Anahtar Mehmet'te."
+          ],
+          "label_en": "Read the finished sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.proper_names.example.07",
+      "target": "İzmir'den geliyorum.",
+      "translation_en": "I’m coming from Izmir.",
+      "note_en": "The last vowel in İzmir is i, so choose e. The final letter r takes d at the start of the suffix. Keep the name unchanged and write İzmir'den.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.ablative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "İzmir"
+          ],
+          "label_en": "Start with the proper name İzmir."
+        },
+        {
+          "parts": [
+            "İzmir",
+            "'",
+            "den"
+          ],
+          "label_en": "The last vowel in İzmir is i, so choose e. The final letter r takes d at the start of the suffix. Keep the name unchanged and write İzmir'den."
+        },
+        {
+          "parts": [
+            "İzmir'den"
+          ],
+          "label_en": "Join the suffix to the apostrophe without spaces; preserve the written name."
+        },
+        {
+          "parts": [
+            "İzmir'den",
+            "geliyorum."
+          ],
+          "label_en": "Use the ablative for the origin or source."
+        },
+        {
+          "parts": [
+            "İzmir'den geliyorum."
+          ],
+          "label_en": "Read the finished sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.case.proper_names.example.08",
+      "target": "Zeynep'ten kitap alıyorum.",
+      "translation_en": "I’m getting a book from Zeynep.",
+      "note_en": "The last vowel in Zeynep is e, so choose e. The final letter p takes t at the start of the suffix. Keep the name unchanged and write Zeynep'ten.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.ablative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "kitap"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Zeynep"
+          ],
+          "label_en": "Start with the proper name Zeynep."
+        },
+        {
+          "parts": [
+            "Zeynep",
+            "'",
+            "ten"
+          ],
+          "label_en": "The last vowel in Zeynep is e, so choose e. The final letter p takes t at the start of the suffix. Keep the name unchanged and write Zeynep'ten."
+        },
+        {
+          "parts": [
+            "Zeynep'ten"
+          ],
+          "label_en": "Join the suffix to the apostrophe without spaces; preserve the written name."
+        },
+        {
+          "parts": [
+            "Zeynep'ten",
+            "kitap alıyorum."
+          ],
+          "label_en": "Use the ablative for the origin or source."
+        },
+        {
+          "parts": [
+            "Zeynep'ten kitap alıyorum."
+          ],
+          "label_en": "Read the finished sentence."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a1.case.proper_names.exercise.01",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I know Can.” using Can.",
+      "context_target": "Can",
+      "prompt_target": "___ tanıyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.proper_names.exercise.01.option.01",
+          "text": "Canı",
+          "correct": false,
+          "error_type": "missing_apostrophe",
+          "explanation_en": "The case suffix must be separated from the name by an apostrophe."
+        },
+        {
+          "id": "tr.a1.case.proper_names.exercise.01.option.02",
+          "text": "Can'a",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is a dative form, not the accusative needed here."
+        },
+        {
+          "id": "tr.a1.case.proper_names.exercise.01.option.03",
+          "text": "Can'ı",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in Can is a, so choose ı. No buffer y is needed after a consonant. Keep the name unchanged and write Can'ı."
+        }
+      ],
+      "accepted_answers": [
+        "Can'ı"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the accusative for the named object. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Can is a, so choose ı. No buffer y is needed after a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in Can is a, so choose ı. No buffer y is needed after a consonant. Keep the name unchanged and write Can'ı.",
+      "feedback_wrong_en": "Use the accusative for the named object. The last vowel in Can is a, so choose ı. No buffer y is needed after a consonant. Keep the name unchanged and write Can'ı. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Can is a, so choose ı. No buffer y is needed after a consonant. Keep the name unchanged and write Can'ı.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.accusative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "tanımak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.02",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I love Istanbul.” using İstanbul.",
+      "context_target": "İstanbul",
+      "prompt_target": "___ seviyorum.",
+      "options": [],
+      "accepted_answers": [
+        "İstanbul'u",
+        "İstanbul’u"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the accusative for the named object. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in İstanbul is u, so choose u. No buffer y is needed after a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in İstanbul is u, so choose u. No buffer y is needed after a consonant. Keep the name unchanged and write İstanbul'u.",
+      "feedback_wrong_en": "Use the accusative for the named object. The last vowel in İstanbul is u, so choose u. No buffer y is needed after a consonant. Keep the name unchanged and write İstanbul'u. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in İstanbul is u, so choose u. No buffer y is needed after a consonant. Keep the name unchanged and write İstanbul'u.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.accusative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "sevmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.03",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m writing a message to Ayşe.” using Ayşe.",
+      "context_target": "Ayşe",
+      "prompt_target": "___ mesaj yazıyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.proper_names.exercise.03.option.01",
+          "text": "Ayşe'de",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is a locative form, not the dative needed here."
+        },
+        {
+          "id": "tr.a1.case.proper_names.exercise.03.option.02",
+          "text": "Ayşe'ye",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in Ayşe is e, so choose e. Add y after the final vowel. Keep the name unchanged and write Ayşe'ye."
+        },
+        {
+          "id": "tr.a1.case.proper_names.exercise.03.option.03",
+          "text": "Ayşeye",
+          "correct": false,
+          "error_type": "missing_apostrophe",
+          "explanation_en": "The case suffix must be separated from the name by an apostrophe."
+        }
+      ],
+      "accepted_answers": [
+        "Ayşe'ye"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the dative for the destination or recipient. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Ayşe is e, so choose e. Add y after the final vowel."
+      ],
+      "feedback_correct_en": "The last vowel in Ayşe is e, so choose e. Add y after the final vowel. Keep the name unchanged and write Ayşe'ye.",
+      "feedback_wrong_en": "Use the dative for the destination or recipient. The last vowel in Ayşe is e, so choose e. Add y after the final vowel. Keep the name unchanged and write Ayşe'ye. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Ayşe is e, so choose e. Add y after the final vowel. Keep the name unchanged and write Ayşe'ye.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.dative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "mesaj",
+          "yazmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.04",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “You’re going to Izmir.” using İzmir.",
+      "context_target": "İzmir",
+      "prompt_target": "___ gidiyorsunuz.",
+      "options": [],
+      "accepted_answers": [
+        "İzmir'e",
+        "İzmir’e"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the dative for the destination or recipient. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in İzmir is i, so choose e. No buffer y is needed after a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in İzmir is i, so choose e. No buffer y is needed after a consonant. Keep the name unchanged and write İzmir'e.",
+      "feedback_wrong_en": "Use the dative for the destination or recipient. The last vowel in İzmir is i, so choose e. No buffer y is needed after a consonant. Keep the name unchanged and write İzmir'e. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in İzmir is i, so choose e. No buffer y is needed after a consonant. Keep the name unchanged and write İzmir'e.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.dative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.05",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I work in Ankara.” using Ankara.",
+      "context_target": "Ankara",
+      "prompt_target": "___ çalışıyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.proper_names.exercise.05.option.01",
+          "text": "Ankara'da",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in Ankara is a, so choose a. The final letter a takes d at the start of the suffix. Keep the name unchanged and write Ankara'da."
+        },
+        {
+          "id": "tr.a1.case.proper_names.exercise.05.option.02",
+          "text": "Ankarada",
+          "correct": false,
+          "error_type": "missing_apostrophe",
+          "explanation_en": "The case suffix must be separated from the name by an apostrophe."
+        },
+        {
+          "id": "tr.a1.case.proper_names.exercise.05.option.03",
+          "text": "Ankara'dan",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is a ablative form, not the locative needed here."
+        }
+      ],
+      "accepted_answers": [
+        "Ankara'da"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the locative for a location or the person holding an item. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Ankara is a, so choose a. The final letter a takes d at the start of the suffix."
+      ],
+      "feedback_correct_en": "The last vowel in Ankara is a, so choose a. The final letter a takes d at the start of the suffix. Keep the name unchanged and write Ankara'da.",
+      "feedback_wrong_en": "Use the locative for a location or the person holding an item. The last vowel in Ankara is a, so choose a. The final letter a takes d at the start of the suffix. Keep the name unchanged and write Ankara'da. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Ankara is a, so choose a. The final letter a takes d at the start of the suffix. Keep the name unchanged and write Ankara'da.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.locative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "çalışmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.06",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Zeynep has the ticket.” using Zeynep.",
+      "context_target": "Zeynep",
+      "prompt_target": "Bilet ___.",
+      "options": [],
+      "accepted_answers": [
+        "Zeynep'te",
+        "Zeynep’te"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the locative for a location or the person holding an item. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Zeynep is e, so choose e. The final letter p takes t at the start of the suffix."
+      ],
+      "feedback_correct_en": "The last vowel in Zeynep is e, so choose e. The final letter p takes t at the start of the suffix. Keep the name unchanged and write Zeynep'te.",
+      "feedback_wrong_en": "Use the locative for a location or the person holding an item. The last vowel in Zeynep is e, so choose e. The final letter p takes t at the start of the suffix. Keep the name unchanged and write Zeynep'te. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Zeynep is e, so choose e. The final letter p takes t at the start of the suffix. Keep the name unchanged and write Zeynep'te.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.locative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bilet",
+          "cevap",
+          "doğru"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.07",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I’m getting a gift from Mehmet.” using Mehmet.",
+      "context_target": "Mehmet",
+      "prompt_target": "___ hediye alıyorum.",
+      "options": [
+        {
+          "id": "tr.a1.case.proper_names.exercise.07.option.01",
+          "text": "Mehmetten",
+          "correct": false,
+          "error_type": "missing_apostrophe",
+          "explanation_en": "The case suffix must be separated from the name by an apostrophe."
+        },
+        {
+          "id": "tr.a1.case.proper_names.exercise.07.option.02",
+          "text": "Mehmet'i",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "This is a accusative form, not the ablative needed here."
+        },
+        {
+          "id": "tr.a1.case.proper_names.exercise.07.option.03",
+          "text": "Mehmet'ten",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The last vowel in Mehmet is e, so choose e. The final letter t takes t at the start of the suffix. Keep the name unchanged and write Mehmet'ten."
+        }
+      ],
+      "accepted_answers": [
+        "Mehmet'ten"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the ablative for the origin or source. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Mehmet is e, so choose e. The final letter t takes t at the start of the suffix."
+      ],
+      "feedback_correct_en": "The last vowel in Mehmet is e, so choose e. The final letter t takes t at the start of the suffix. Keep the name unchanged and write Mehmet'ten.",
+      "feedback_wrong_en": "Use the ablative for the origin or source. The last vowel in Mehmet is e, so choose e. The final letter t takes t at the start of the suffix. Keep the name unchanged and write Mehmet'ten. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Mehmet is e, so choose e. The final letter t takes t at the start of the suffix. Keep the name unchanged and write Mehmet'ten.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.ablative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "cevap",
+          "doğru",
+          "hediye"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.08",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We’re coming from Istanbul.” using İstanbul.",
+      "context_target": "İstanbul",
+      "prompt_target": "___ geliyoruz.",
+      "options": [],
+      "accepted_answers": [
+        "İstanbul'dan",
+        "İstanbul’dan"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the ablative for the origin or source. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in İstanbul is u, so choose a. The final letter l takes d at the start of the suffix."
+      ],
+      "feedback_correct_en": "The last vowel in İstanbul is u, so choose a. The final letter l takes d at the start of the suffix. Keep the name unchanged and write İstanbul'dan.",
+      "feedback_wrong_en": "Use the ablative for the origin or source. The last vowel in İstanbul is u, so choose a. The final letter l takes d at the start of the suffix. Keep the name unchanged and write İstanbul'dan. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in İstanbul is u, so choose a. The final letter l takes d at the start of the suffix. Keep the name unchanged and write İstanbul'dan.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.ablative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m calling Zeynep.” using Zeynep.",
+      "context_target": "Zeynep",
+      "prompt_target": "___ arıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "Zeynep'i",
+        "Zeynep’i"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the accusative for the named object. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Zeynep is e, so choose i. No buffer y is needed after a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in Zeynep is e, so choose i. No buffer y is needed after a consonant. Keep the name unchanged and write Zeynep'i.",
+      "feedback_wrong_en": "Use the accusative for the named object. The last vowel in Zeynep is e, so choose i. No buffer y is needed after a consonant. Keep the name unchanged and write Zeynep'i. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Zeynep is e, so choose i. No buffer y is needed after a consonant. Keep the name unchanged and write Zeynep'i.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.accusative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "aramak",
+          "cevap",
+          "doğru"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.10",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m giving Mehmet a gift.” using Mehmet.",
+      "context_target": "Mehmet",
+      "prompt_target": "___ hediye veriyorum.",
+      "options": [],
+      "accepted_answers": [
+        "Mehmet'e",
+        "Mehmet’e"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the dative for the destination or recipient. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Mehmet is e, so choose e. No buffer y is needed after a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in Mehmet is e, so choose e. No buffer y is needed after a consonant. Keep the name unchanged and write Mehmet'e.",
+      "feedback_wrong_en": "Use the dative for the destination or recipient. The last vowel in Mehmet is e, so choose e. No buffer y is needed after a consonant. Keep the name unchanged and write Mehmet'e. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Mehmet is e, so choose e. No buffer y is needed after a consonant. Keep the name unchanged and write Mehmet'e.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.dative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "hediye",
+          "vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Can has the phone.” using Can.",
+      "context_target": "Can",
+      "prompt_target": "Telefon ___.",
+      "options": [],
+      "accepted_answers": [
+        "Can'da",
+        "Can’da"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the locative for a location or the person holding an item. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Can is a, so choose a. The final letter n takes d at the start of the suffix."
+      ],
+      "feedback_correct_en": "The last vowel in Can is a, so choose a. The final letter n takes d at the start of the suffix. Keep the name unchanged and write Can'da.",
+      "feedback_wrong_en": "Use the locative for a location or the person holding an item. The last vowel in Can is a, so choose a. The final letter n takes d at the start of the suffix. Keep the name unchanged and write Can'da. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Can is a, so choose a. The final letter n takes d at the start of the suffix. Keep the name unchanged and write Can'da.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.locative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "telefon"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.12",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “You’re coming from Ankara.” using Ankara.",
+      "context_target": "Ankara",
+      "prompt_target": "___ geliyorsun.",
+      "options": [],
+      "accepted_answers": [
+        "Ankara'dan",
+        "Ankara’dan"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the ablative for the origin or source. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Ankara is a, so choose a. The final letter a takes d at the start of the suffix."
+      ],
+      "feedback_correct_en": "The last vowel in Ankara is a, so choose a. The final letter a takes d at the start of the suffix. Keep the name unchanged and write Ankara'dan.",
+      "feedback_wrong_en": "Use the ablative for the origin or source. The last vowel in Ankara is a, so choose a. The final letter a takes d at the start of the suffix. Keep the name unchanged and write Ankara'dan. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Ankara is a, so choose a. The final letter a takes d at the start of the suffix. Keep the name unchanged and write Ankara'dan.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.ablative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I know Izmir.” using İzmir.",
+      "context_target": "İzmir",
+      "prompt_target": "___ tanıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "İzmir'i",
+        "İzmir’i"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the accusative for the named object. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in İzmir is i, so choose i. No buffer y is needed after a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in İzmir is i, so choose i. No buffer y is needed after a consonant. Keep the name unchanged and write İzmir'i.",
+      "feedback_wrong_en": "Use the accusative for the named object. The last vowel in İzmir is i, so choose i. No buffer y is needed after a consonant. Keep the name unchanged and write İzmir'i. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in İzmir is i, so choose i. No buffer y is needed after a consonant. Keep the name unchanged and write İzmir'i.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.accusative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "tanımak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.14",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “We’re giving Can a ticket.” using Can.",
+      "context_target": "Can",
+      "prompt_target": "___ bilet veriyoruz.",
+      "options": [],
+      "accepted_answers": [
+        "Can'a",
+        "Can’a"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the dative for the destination or recipient. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Can is a, so choose a. No buffer y is needed after a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in Can is a, so choose a. No buffer y is needed after a consonant. Keep the name unchanged and write Can'a.",
+      "feedback_wrong_en": "Use the dative for the destination or recipient. The last vowel in Can is a, so choose a. No buffer y is needed after a consonant. Keep the name unchanged and write Can'a. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Can is a, so choose a. No buffer y is needed after a consonant. Keep the name unchanged and write Can'a.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.dative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bilet",
+          "cevap",
+          "doğru",
+          "vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.15",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “He/she lives in Izmir.” using İzmir.",
+      "context_target": "İzmir",
+      "prompt_target": "___ yaşıyor.",
+      "options": [],
+      "accepted_answers": [
+        "İzmir'de",
+        "İzmir’de"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the locative for a location or the person holding an item. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in İzmir is i, so choose e. The final letter r takes d at the start of the suffix."
+      ],
+      "feedback_correct_en": "The last vowel in İzmir is i, so choose e. The final letter r takes d at the start of the suffix. Keep the name unchanged and write İzmir'de.",
+      "feedback_wrong_en": "Use the locative for a location or the person holding an item. The last vowel in İzmir is i, so choose e. The final letter r takes d at the start of the suffix. Keep the name unchanged and write İzmir'de. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in İzmir is i, so choose e. The final letter r takes d at the start of the suffix. Keep the name unchanged and write İzmir'de.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.locative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "yaşamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m receiving a message from Ayşe.” using Ayşe.",
+      "context_target": "Ayşe",
+      "prompt_target": "___ mesaj alıyorum.",
+      "options": [],
+      "accepted_answers": [
+        "Ayşe'den",
+        "Ayşe’den"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the ablative for the origin or source. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Ayşe is e, so choose e. The final letter e takes d at the start of the suffix."
+      ],
+      "feedback_correct_en": "The last vowel in Ayşe is e, so choose e. The final letter e takes d at the start of the suffix. Keep the name unchanged and write Ayşe'den.",
+      "feedback_wrong_en": "Use the ablative for the origin or source. The last vowel in Ayşe is e, so choose e. The final letter e takes d at the start of the suffix. Keep the name unchanged and write Ayşe'den. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Ayşe is e, so choose e. The final letter e takes d at the start of the suffix. Keep the name unchanged and write Ayşe'den.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.ablative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "cevap",
+          "doğru",
+          "mesaj"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “We love Ankara.” using Ankara.",
+      "context_target": "Ankara",
+      "prompt_target": "___ seviyoruz.",
+      "options": [],
+      "accepted_answers": [
+        "Ankara'yı",
+        "Ankara’yı"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the accusative for the named object. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Ankara is a, so choose ı. Add y after the final vowel."
+      ],
+      "feedback_correct_en": "The last vowel in Ankara is a, so choose ı. Add y after the final vowel. Keep the name unchanged and write Ankara'yı.",
+      "feedback_wrong_en": "Use the accusative for the named object. The last vowel in Ankara is a, so choose ı. Add y after the final vowel. Keep the name unchanged and write Ankara'yı. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Ankara is a, so choose ı. Add y after the final vowel. Keep the name unchanged and write Ankara'yı.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.accusative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "sevmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I’m returning to Istanbul.” using İstanbul.",
+      "context_target": "İstanbul",
+      "prompt_target": "___ dönüyorum.",
+      "options": [],
+      "accepted_answers": [
+        "İstanbul'a",
+        "İstanbul’a"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the dative for the destination or recipient. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in İstanbul is u, so choose a. No buffer y is needed after a consonant."
+      ],
+      "feedback_correct_en": "The last vowel in İstanbul is u, so choose a. No buffer y is needed after a consonant. Keep the name unchanged and write İstanbul'a.",
+      "feedback_wrong_en": "Use the dative for the destination or recipient. The last vowel in İstanbul is u, so choose a. No buffer y is needed after a consonant. Keep the name unchanged and write İstanbul'a. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in İstanbul is u, so choose a. No buffer y is needed after a consonant. Keep the name unchanged and write İstanbul'a.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.dative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "dönmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.19",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Ayşe has the bag.” using Ayşe.",
+      "context_target": "Ayşe",
+      "prompt_target": "Çanta ___.",
+      "options": [],
+      "accepted_answers": [
+        "Ayşe'de",
+        "Ayşe’de"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the locative for a location or the person holding an item. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Ayşe is e, so choose e. The final letter e takes d at the start of the suffix."
+      ],
+      "feedback_correct_en": "The last vowel in Ayşe is e, so choose e. The final letter e takes d at the start of the suffix. Keep the name unchanged and write Ayşe'de.",
+      "feedback_wrong_en": "Use the locative for a location or the person holding an item. The last vowel in Ayşe is e, so choose e. The final letter e takes d at the start of the suffix. Keep the name unchanged and write Ayşe'de. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Ayşe is e, so choose e. The final letter e takes d at the start of the suffix. Keep the name unchanged and write Ayşe'de.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.locative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "doğru",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.20",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “We’re getting a ticket from Can.” using Can.",
+      "context_target": "Can",
+      "prompt_target": "___ bilet alıyoruz.",
+      "options": [],
+      "accepted_answers": [
+        "Can'dan",
+        "Can’dan"
+      ],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the ablative for the origin or source. Keep the name capitalised and put an apostrophe before the suffix.",
+        "The last vowel in Can is a, so choose a. The final letter n takes d at the start of the suffix."
+      ],
+      "feedback_correct_en": "The last vowel in Can is a, so choose a. The final letter n takes d at the start of the suffix. Keep the name unchanged and write Can'dan.",
+      "feedback_wrong_en": "Use the ablative for the origin or source. The last vowel in Can is a, so choose a. The final letter n takes d at the start of the suffix. Keep the name unchanged and write Can'dan. Do not omit the apostrophe, change the written name or add a space.",
+      "explanation_en": "The last vowel in Can is a, so choose a. The final letter n takes d at the start of the suffix. Keep the name unchanged and write Can'dan.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.ablative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "almak",
+          "bilet",
+          "cevap",
+          "doğru"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "answer_placeholder_en": "Type the missing word or phrase"
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 3,
+      "instruction_en": "Write two sentences about people you know: one where you see or call someone, and one where you give someone something. Use their names.",
+      "context_target": "",
+      "prompt_target": "... arıyorum / ... veriyorum",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Name, apostrophe, then the ending.",
+        "After a vowel, add y."
+      ],
+      "feedback_correct_en": "Compare your answer with the checklist.",
+      "feedback_wrong_en": "Check each point of the checklist.",
+      "explanation_en": "A possible answer: Ali'yi arıyorum. Elif'e kalem veriyorum.",
+      "model_answer_target": "Ali'yi arıyorum. Elif'e kalem veriyorum.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.accusative",
+        "tr.a1.case.proper_names.dative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "rubric": {
+        "criteria_en": [
+          "Each name keeps its spelling and has an apostrophe before the ending.",
+          "Uses the accusative -(y)I for the person you see or call.",
+          "Uses the dative -(y)A for the person you give to."
+        ]
+      }
+    },
+    {
+      "id": "tr.a1.case.proper_names.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 3,
+      "instruction_en": "Write two sentences about cities: one you are going to and one you are coming from.",
+      "context_target": "",
+      "prompt_target": "... gidiyorum / ... geliyorum",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": true,
+        "accent_sensitive": true,
+        "trim": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Keep the city name unchanged.",
+        "Choose the ending by its last vowel and final sound."
+      ],
+      "feedback_correct_en": "Compare your answer with the checklist.",
+      "feedback_wrong_en": "Check each point of the checklist.",
+      "explanation_en": "A possible answer: Antalya'ya gidiyorum. Bursa'dan geliyorum.",
+      "model_answer_target": "Antalya'ya gidiyorum. Bursa'dan geliyorum.",
+      "skill_ids": [
+        "tr.a1.case.proper_names.accusative",
+        "tr.a1.case.proper_names.dative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "rubric": {
+        "criteria_en": [
+          "Uses an apostrophe between the city and its ending.",
+          "Uses -(y)a/-(y)e for going to and -dan/-den/-tan/-ten for coming from.",
+          "Uses a matching -yor verb."
+        ]
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1"
+    ],
+    "used_headwords": [
+      "almak",
+      "anahtar",
+      "aramak",
+      "beklemek",
+      "bilet",
+      "cevap",
+      "doğru",
+      "dönmek",
+      "gelmek",
+      "gitmek",
+      "görmek",
+      "hediye",
+      "kitap",
+      "mesaj",
+      "nerede",
+      "nereden",
+      "nereye",
+      "sevmek",
+      "tanımak",
+      "telefon",
+      "vermek",
+      "yazmak",
+      "yaşamak",
+      "çalışmak",
+      "çanta"
+    ],
+    "target_headwords": [
+      "almak",
+      "anahtar",
+      "aramak",
+      "beklemek",
+      "bilet",
+      "cevap",
+      "doğru",
+      "dönmek",
+      "gelmek",
+      "gitmek",
+      "görmek",
+      "hediye",
+      "kitap",
+      "mesaj",
+      "nerede",
+      "nereden",
+      "nereye",
+      "sevmek",
+      "tanımak",
+      "telefon",
+      "vermek",
+      "yazmak",
+      "yaşamak",
+      "çalışmak",
+      "çanta"
+    ],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ankara",
+      "Ayşe",
+      "Can",
+      "Mehmet",
+      "Zeynep",
+      "İstanbul",
+      "İzmir"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": [],
+    "note": "Names are drawn from the request whitelist; case suffixes are not vocabulary headwords. Verb forms are provided as context, not tested."
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A1",
+    "maximum_sentence_length_observed": 3,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": [],
+    "note": "Only approved singular person and place names and the four previously taught cases; no institutional exceptions, derivation or pluralised names."
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "turkish_casing_and_diacritic_check": "pass",
+    "harmony_check": "pass",
+    "suffix_order_check": "pass",
+    "stem_change_check": "pass_written_names_preserved",
+    "question_particle_check": "not_applicable",
+    "apostrophe_check": "pass",
+    "conjugation_form_check": "not_applicable_context_only",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass_guided_format",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 8,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4
+    },
+    "authoritative_sources_consulted": [
+      {
+        "publisher": "Türk Dil Kurumu",
+        "title": "Kesme İşareti (’)",
+        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/kesme-isareti/",
+        "verified_rule": "Case suffixes after ordinary person and place names are separated by an apostrophe. The proper name retains its written spelling, even where pronunciation may soften its final consonant."
+      }
+    ],
+    "requires_human_review": [],
+    "notes": [
+      "Guided structure follows Topic 25; live Lessico renderer not tested.",
+      "Exact responses require capitalisation and preserve apostrophes; both straight and curly apostrophes are explicitly accepted.",
+      "The separate final test consists of all remaining exercises."
+    ]
+  },
+  "learning_steps": [
+    {
+      "title_en": "Name, apostrophe, ending",
+      "explanation_en": "Keep the name as it is, add an apostrophe, then the case ending. Harmony and y work as usual.",
+      "example_ids": [
+        "tr.a1.case.proper_names.example.02",
+        "tr.a1.case.proper_names.example.01"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.proper_names.exercise.01",
+        "tr.a1.case.proper_names.exercise.09"
+      ]
+    },
+    {
+      "title_en": "Going to and staying in a place",
+      "explanation_en": "The dative -(y)a/-(y)e and the locative -da/-de also go after the apostrophe.",
+      "example_ids": [
+        "tr.a1.case.proper_names.example.03",
+        "tr.a1.case.proper_names.example.05"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.proper_names.exercise.03",
+        "tr.a1.case.proper_names.exercise.05"
+      ]
+    },
+    {
+      "title_en": "t after p, t, k, ç, ş, s, h, f",
+      "explanation_en": "After these sounds, the d of -da and -dan becomes t: Mehmet'te, Zeynep'ten.",
+      "example_ids": [
+        "tr.a1.case.proper_names.example.06",
+        "tr.a1.case.proper_names.example.08"
+      ],
+      "exercise_ids": [
+        "tr.a1.case.proper_names.exercise.06",
+        "tr.a1.case.proper_names.exercise.07"
+      ]
+    }
+  ]
+}

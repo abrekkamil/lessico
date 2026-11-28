@@ -4319,7 +4319,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 10;
+const GRAMMAR_ASSET_VERSION = 11;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, topics: new Map() };
 let grammarRun = null;
@@ -4489,6 +4489,12 @@ function grammarHits(book, t, spec) {
       if (spec.lemma_endings && !spec.lemma_endings.some(e => lemma.endsWith(e))) continue;
       if (spec.inflected && form === lemma) continue;
       if (spec.form_endings && !spec.form_endings.some(e => form.endsWith(e))) continue;
+      // the word is its dictionary form plus exactly this ending, allowing
+      // the Turkish softening of a final p, ç, t or k (kitap → kitabı)
+      if (spec.suffixes) {
+        const soft = lemma.replace(/[pçtk]$/u, c => ({ p: "b", ç: "c", t: "d", k: "ğ" })[c]);
+        if (!spec.suffixes.some(s => form === lemma + s || form === soft + s)) continue;
+      }
       hits.push([i, j, m.index + hit.off, m.index + hit.off + hit.len]);
     }
   }));

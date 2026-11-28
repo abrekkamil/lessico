@@ -4319,7 +4319,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 11;
+const GRAMMAR_ASSET_VERSION = 12;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, topics: new Map() };
 let grammarRun = null;
@@ -5537,7 +5537,8 @@ function sentenceFormKey(value, language) {
 }
 
 function turkishProgressiveHint(task, answer) {
-  const match = /^indicative\.present_progressive\.(\d(?:sg|pl))\.(affirmative|negative)$/u
+  // the lessons have called this tense present_progressive and present_continuous
+  const match = /^indicative\.present_(?:progressive|continuous)\.(\d(?:sg|pl))\.(affirmative|negative)$/u
     .exec(task.form?.form_key || "");
   if (task.language !== "tr" || !match) return "";
   const typed = sentenceFormKey(answer, "tr");
@@ -5672,7 +5673,14 @@ function sentenceQuestion(task) {
   const canonical = task.pieces.map((text, index) => ({
     id: `${task.id}.piece.${index + 1}`, text, index, form: !!formMode && index === task.form.piece_index,
   }));
-  let bank = shuffle(canonical), placed = [], history = [], attempts = 0;
+  // Duolingo-style extra tiles that do not belong (another form of the same
+  // verb or noun); only in “Put in order”, where every form is given.
+  const extras = formMode ? [] : (task.distractors || []).map((text, index) => ({
+    id: `${task.id}.extra.${index + 1}`, text, index: -1, extra: true, form: false,
+  }));
+  // other natural word orders, as lists of the pieces in the order said
+  const orders = [canonical, ...(task.orders || []).map(order => order.map(index => canonical[index]))];
+  let bank = shuffle([...canonical, ...extras]), placed = [], history = [], attempts = 0;
   let aided = false, done = false;
   if (bank.length > 1 && bank.every((piece, index) => piece.index === index))
     [bank[0], bank[1]] = [bank[1], bank[0]];
@@ -5683,11 +5691,13 @@ function sentenceQuestion(task) {
   const sub = el("div", "sub", esc(`${task.cefr} · ${task.topic_title_en || "Grammar example"}`));
   const face = faceCard([prompt, sub], "text compact");
   const explicitPlural = formMode && task.language === "tr" &&
-    task.form.form_key.startsWith("indicative.present_progressive.3pl.");
+    /^indicative\.present_(?:progressive|continuous)\.3pl\./u.test(task.form.form_key);
   const instruction = el("div", "instruction", formMode
     ? `Type the correct form of <b>${esc(task.form.lemma)}</b>, then use every piece.` +
       (explicitPlural ? " Include the plural ending -lar." : "")
-    : "Tap every piece to build the target-language sentence.");
+    : extras.length
+      ? `Tap the pieces to build the sentence. ${extras.length === 1 ? "One piece does" : "Two pieces do"} not belong.`
+      : "Tap every piece to build the target-language sentence.");
   const formCue = formMode ? el("div", "sentence-form-cue",
     `Correct form of <b>${esc(task.form.lemma)}</b>`) : null;
   const formInput = formMode ? el("input") : null;
@@ -5715,7 +5725,15 @@ function sentenceQuestion(task) {
 
   function snapshot() { history.push({ bank: bank.slice(), placed: placed.slice() }); }
   function pieceLabel(piece) {
-    if (!piece.form) return piece.text;
+    // Tiles show words as they are inside a sentence: no comma, and the
+    // first word in lower case unless it is a name, so neither gives away
+    // where the sentence starts or a clause ends.
+    if (!piece.form) {
+      const text = piece.text.replace(/[,;:]+$/u, "");
+      return piece.index === 0 && !task.first_is_name
+        ? text.charAt(0).toLocaleLowerCase(task.language === "tr" ? "tr-TR" : "it-IT") + text.slice(1)
+        : text;
+    }
     const value = formInput.value.trim();
     const punctuation = (piece.text.match(/[,;:]$/u) || [""])[0];
     return `${task.form.lemma} → ${value || "…"}${punctuation}`;
@@ -5767,8 +5785,9 @@ function sentenceQuestion(task) {
     snapshot(); bank = initialBank.slice(); placed = []; render();
   }
   function orderCorrect() {
-    return placed.length === canonical.length && placed.every((piece, index) =>
-      sentenceFormKey(piece.text, task.language) === sentenceFormKey(canonical[index].text, task.language));
+    return placed.length === canonical.length && !placed.some(piece => piece.extra) &&
+      orders.some(order => placed.every((piece, index) =>
+        sentenceFormKey(piece.text, task.language) === sentenceFormKey(order[index].text, task.language)));
   }
   function formCorrect() {
     const accepted = task.form?.accepted_answers?.length
@@ -5800,6 +5819,8 @@ function sentenceQuestion(task) {
     const left = 3 - attempts;
     if (goodOrder && !goodForm)
       feedback.textContent = `The word order is right. Check the form of ${task.form.lemma}. ${left} ${left === 1 ? "try" : "tries"} left.`;
+    else if (placed.some(piece => piece.extra))
+      feedback.textContent = `One of the pieces you used does not belong in this sentence. ${left} ${left === 1 ? "try" : "tries"} left.`;
     else if (!goodOrder && goodForm && formInput)
       feedback.textContent = `The verb form is right. Move the pieces into a more natural order. ${left} ${left === 1 ? "try" : "tries"} left.`;
     else

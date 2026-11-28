@@ -235,19 +235,28 @@ provide one.
 
 **Build sentences**, beside Free practice on the home screen, starts with the
 English meaning and asks the learner to tap reviewed target-language pieces
-into a natural order. A placed piece can be returned to the bank, and the
-round has Undo, Reset and progressive hints. After checking, the complete
-sentence and its grammar note are shown with normal and slow pronunciation.
+into a natural order. Tiles show words as they appear inside a sentence: in
+lower case unless they are names, and without commas, so neither gives away
+the start or a clause end. Like Duolingo, most sentences add one or two
+pieces that do not belong: another person of the same verb (*parlo / parli*),
+another case of the same noun (*okula / okulda*), the wrong question particle
+(*mu / mı*, or *okuyorsun mu* for *okuyor musun*), the wrong article or
+possessive, *no* for *non*, or the singular of a plural. Where a time word can
+also lead the sentence (*Bugün ben… / Ben bugün…*), both orders count. A
+placed piece can be returned to the bank, and the round has Undo, Reset and
+progressive hints. After checking, the complete sentence and its grammar note
+are shown with normal and slow pronunciation.
 
-**Form + order** withholds one reviewed verb form: the learner types the form
-of the displayed lemma and then decides where it belongs. The feedback checks
-the form and the order separately. Italian has 83 reviewed verb-form
-sentences. Turkish has 27 for the present continuous with *-yor*. Feedback
-helps the learner identify the tense and person ending.
+**Form + order** withholds one reviewed form: the learner types the form of
+the displayed word and then decides where it belongs. The feedback checks
+the form and the order separately. Italian has 92 verb-form sentences.
+Turkish has 77: verb forms (*-yor*, *-di*) and case endings on nouns and
+names (*ev → evden*, *Ankara → Ankara'ya*), read from each example's
+animation. Feedback helps the learner identify the tense and person ending.
 
-The generated source is `grammar/sentence-practice.json`: 286 short A1
-sentence pairs derived only from the published grammar examples (172 Italian,
-114 Turkish). `prepare-sentence-practice.mjs` validates and rebuilds it, and is
+The generated source is `grammar/sentence-practice.json`: 385 short A1
+sentence pairs derived only from the published grammar examples (181 Italian,
+204 Turkish). `prepare-sentence-practice.mjs` validates and rebuilds it, and is
 also run by `prepare-grammar-lessons.mjs`. Sentence rounds do not move word
 boxes, change due dates or write review rows, because one sentence tests
 several words and a grammar rule at once.

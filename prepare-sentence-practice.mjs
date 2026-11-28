@@ -23,14 +23,188 @@ function sentencePieces(value) {
 }
 const barePiece = value => String(value || "").replace(/[,;:]+$/u, "");
 
+/* Duolingo-style extra tiles. Each one is a form that cannot fit the English
+   clue: another person of the same verb, another case of the same noun, a
+   question particle with the wrong vowel, an article or possessive of the
+   wrong gender or number. The other second person is never offered, since
+   an English “you” does not say singular or plural. */
+const PERSON_ORDER = ["1sg", "3sg", "1pl", "3pl", "2sg", "2pl"];
+function paradigmDistractors(paradigm, formKey, surface, language) {
+  const person = /\.(\d(?:sg|pl))\./u.exec(formKey)?.[1];
+  if (!person) return [];
+  const others = PERSON_ORDER.filter(key => key !== person && !(person[0] === "2" && key[0] === "2"));
+  return others.map(key => paradigm.get(formKey.replace(`.${person}.`, `.${key}.`)))
+    .filter(value => value && fold(value, language) !== fold(surface, language)).slice(0, 2);
+}
+const YOR_ENDINGS = ["um", "", "uz", "lar", "sun", "sunuz"];
+function yorDistractors(word) {
+  const match = /^(.*yor)(um|sun|uz|sunuz|lar)?$/u.exec(word);
+  if (!match) return [];
+  const ending = match[2] || "";
+  const second = ending === "sun" || ending === "sunuz";
+  return YOR_ENDINGS.filter(other => other !== ending && !(second && (other === "sun" || other === "sunuz")))
+    .slice(0, 2).map(other => match[1] + other);
+}
+const PARTICLES = ["mı", "mi", "mu", "mü"];
+// possessives first: in a sentence with both, the possessive is the point
+const FAMILIES = [
+  ...["mi", "tu", "su", "nostr", "vostr"].map(stem => stem === "mi" ? ["mio", "mia", "miei", "mie"]
+    : stem.length === 2 ? [`${stem}o`, `${stem}a`, `${stem}oi`, `${stem}e`]
+    : [`${stem}o`, `${stem}a`, `${stem}i`, `${stem}e`]),
+  ["il", "lo", "la"], ["i", "gli", "le"], ["un", "uno", "una"]];
+// Italian traps that are always wrong: “in” before a city or “a” before a
+// country (“no” for “non” is handled first, where the sentence is built).
+function italianDistractors(bare, frames) {
+  const low = bare.map(piece => fold(piece, "it"));
+  for (let i = 0; i < low.length - 1; i++) {
+    if (!/^\p{Lu}/u.test(bare[i + 1])) continue;
+    if (low[i] === "a") return ["in"];
+    if (low[i] === "in") return ["a"];
+  }
+  // the word the example's animation starts from (libro for libri)
+  for (const frame of frames || []) {
+    const parts = frame.parts || [];
+    if (parts.length < 2 || parts.some(part => /\s/u.test(part))) continue;
+    const joined = fold(parts.join(""), "it");
+    if (!low.includes(joined)) continue;
+    const base = (frames.find(other => (other.parts || []).length === 1 && !/\s/u.test(other.parts[0]))?.parts[0]);
+    if (base && !low.some(piece => piece.includes(fold(base, "it")))) return [base];
+  }
+  return [];
+}
+
+// Turkish case endings, from a noun and the form its animation builds.
+const BACK = /[aıou]/u, VOWEL = /[aeıioöuü]/u;
+const lastVowel = word => [...word].reverse().find(char => VOWEL.test(char)) || "e";
+const harmony4 = word => ({ a: "ı", ı: "ı", o: "u", u: "u", e: "i", i: "i", ö: "ü", ü: "ü" })[lastVowel(word)];
+const SOFT = { p: "b", ç: "c", t: "d", k: "ğ" };
+function caseOf(suffix) {
+  if (/^(da|de|ta|te)$/u.test(suffix)) return "locative";
+  if (/^(dan|den|tan|ten)$/u.test(suffix)) return "ablative";
+  if (/^y?[ae]$/u.test(suffix)) return "dative";
+  if (/^y?[ıiuü]$/u.test(suffix)) return "accusative";
+  return "";
+}
+// The four case forms of a noun. `soft` is the stem used before a vowel
+// ending, or null when the example does not show whether the noun softens
+// (park → parka but kitap → kitaba); those forms are then left out.
+function caseForms(base, soft, name) {
+  const back = BACK.test(lastVowel(base));
+  const vowelEnd = VOWEL.test(base.slice(-1));
+  const hard = /[pçtksşhf]$/u.test(base);
+  const vowelStem = name ? base : soft;
+  const join = suffix => name ? `${base}'${suffix}`
+    : /^[aeıioöuü]/u.test(suffix) ? (vowelStem === null ? null : vowelStem + suffix) : base + suffix;
+  return {
+    locative: join((hard ? "t" : "d") + (back ? "a" : "e")),
+    ablative: join((hard ? "t" : "d") + (back ? "an" : "en")),
+    dative: join((vowelEnd ? "y" : "") + (back ? "a" : "e")),
+    accusative: join((vowelEnd ? "y" : "") + harmony4(base)),
+  };
+}
+const PRONOUNS_TR = new Set(["ben", "sen", "o", "biz", "siz", "onlar", "bu", "şu"]);
+const GENITIVE = /^(benim|senin|onun|bizim|sizin|onların)$|'(n?[ıiuü]n)$/u;
+// The noun a Turkish example builds and the case form it ends with, read
+// from the example's animation: [ev] → [ev + den] → [evden] … Pronouns
+// (bana, not bene) and possessed nouns (onun evi) are left alone.
+function turkishCaseSlot(frames, pieces) {
+  if (pieces.some(piece => GENITIVE.test(fold(barePiece(piece), "tr")))) return null;
+  for (const frame of frames || []) {
+    const parts = frame.parts || [];
+    if (parts.length < 2 || parts.some(part => /\s/u.test(part))) continue;
+    const joined = parts.join("");
+    const index = pieces.findIndex(piece => fold(barePiece(piece), "tr") === fold(joined, "tr"));
+    if (index < 0) continue;
+    const surface = barePiece(pieces[index]);
+    const lowSurface = fold(surface, "tr");
+    const softOf = word => SOFT[word.slice(-1)] ? word.slice(0, -1) + SOFT[word.slice(-1)] : word;
+    // the dictionary form: the first single word the animation shows that
+    // the case form is built on, before or after softening (kitap → kitabı)
+    const single = frames.map(other => other.parts || [])
+      .find(other => other.length === 1 && !/\s/u.test(other[0]) &&
+        (lowSurface.startsWith(fold(other[0], "tr")) || lowSurface.startsWith(softOf(fold(other[0], "tr")))))?.[0];
+    const base = (single || parts[0]).replace(/'$/u, "");
+    const name = surface.includes("'");
+    const lowBase = fold(base, "tr");
+    if (PRONOUNS_TR.has(lowBase)) return null;
+    const softened = !lowSurface.startsWith(lowBase) && lowSurface.startsWith(softOf(lowBase));
+    const stem = softened ? softOf(lowBase) : lowSurface.startsWith(lowBase) ? lowBase : "";
+    if (!stem) continue;
+    const suffix = lowSurface.slice(stem.length).replace(/^'/u, "");
+    const kind = caseOf(suffix);
+    if (!kind) continue;
+    // before a vowel ending the noun softens if this form shows it, keeps
+    // its consonant if this form shows that, and is unknown otherwise
+    const soft = softened ? softOf(lowBase)
+      : !SOFT[lowBase.slice(-1)] || /^[aeıioöuü]/u.test(suffix) ? lowBase : null;
+    const forms = caseForms(name ? base : lowBase, name ? base : soft, name);
+    if (fold(forms[kind] || "", "tr") !== lowSurface) continue;    // only forms the rules rebuild exactly
+    return { index, base, surface, kind, forms };
+  }
+  return null;
+}
+// Turkish question tiles: the place and who/what words, and for -yor
+// questions the classic mistake of putting the person on the verb.
+const WHERE = ["nerede", "nereye", "nereden"], WHO = ["kim", "ne"];
+function turkishQuestionDistractors(bare) {
+  const low = bare.map(piece => fold(piece, "tr"));
+  const where = low.find(piece => WHERE.includes(piece));
+  if (where) return WHERE.filter(other => other !== where);
+  const who = low.find(piece => WHO.includes(piece));
+  if (who && !low.includes("hangi")) return WHO.filter(other => other !== who);
+  for (let i = 1; i < low.length; i++) {
+    const particle = /^m([ıiuü])(y\1m|s\1n|y\1z|s\1n\1z)?$/u.exec(low[i]);
+    if (!particle) continue;
+    const verb = low[i - 1];
+    if (verb.endsWith("yor") || verb.endsWith("yorlar")) {
+      const person = { yum: "um", sun: "sun", yuz: "uz", sunuz: "sunuz" }[(particle[2] || "").replace(/u/gu, "u")];
+      if (person) return [verb + person, "mu"];
+      return PARTICLES.filter(other => other !== low[i]).slice(0, 2);
+    }
+    return ["ı", "i", "u", "ü"].filter(vowel => vowel !== particle[1]).slice(0, 2)
+      .map(vowel => low[i].replace(/[ıiuü]/gu, vowel));
+  }
+  return [];
+}
+
 const index = await readJson(path.join(root, "grammar", "index.json"));
+const buildFile = await readJson(path.join(root, "grammar", "example-builds.json"));
 const items = [];
 const seen = new Set();
+
+// Proper names keep their capital letter on a tile; any other first word is
+// shown in lower case, so the capital does not give away where to start.
+const names = { it: new Set(), tr: new Set() };
+for (const entry of (index.topics || []).filter(topic => topic.status === "ready")) {
+  const lesson = await readJson(path.join(root, "grammar", entry.file));
+  for (const name of lesson.vocabulary_audit?.proper_names || []) names[entry.language]?.add(fold(name, entry.language));
+  // a capital word in mid-sentence is a name; one after . ! ? or a quote
+  // mark starts a sentence and says nothing
+  for (const example of lesson.examples || [])
+    for (const match of String(example.target || "").matchAll(WORD_RE)) {
+      const before = String(example.target).slice(0, match.index).trimEnd();
+      if (before && !/[.!?«“"—]$/u.test(before) && /^\p{Lu}/u.test(match[0]))
+        names[entry.language]?.add(fold(match[0].split(/['’]/u)[0], entry.language));
+    }
+}
+// Turkish writes an apostrophe only after a name (Ankara'da); in Italian it
+// marks elision (l'amica), so there only the list of names counts.
+const isName = (piece, language) => {
+  const bare = barePiece(piece);
+  return /^\p{Lu}/u.test(bare) &&
+    ((language === "tr" && /['’]/u.test(bare)) || names[language].has(fold(bare.split(/['’]/u)[0], language)));
+};
+const TIME = { it: ["domani", "oggi", "stasera", "adesso", "ora"],
+               tr: ["bugün", "şimdi", "dün", "yarın", "akşam", "sabah"] };
+const SUBJECTS = { it: ["io", "tu", "lui", "lei", "noi", "voi", "loro"],
+                   tr: ["ben", "sen", "o", "biz", "siz", "onlar"] };
 
 for (const entry of (index.topics || []).filter(topic => topic.status === "ready")) {
   const lesson = await readJson(path.join(root, "grammar", entry.file));
   const verbForms = new Map();
+  const paradigms = new Map();
   for (const verb of lesson.verb_application?.verbs || []) {
+    const paradigm = new Map();
     for (const declared of verb.forms || []) {
       if (!verb.id || !verb.lemma || !declared.form_key || !declared.surface) continue;
       verbForms.set(`${verb.id}\u0000${declared.form_key}`, {
@@ -38,7 +212,9 @@ for (const entry of (index.topics || []).filter(topic => topic.status === "ready
         surface: declared.surface,
         accepted_alternatives: (declared.accepted_alternatives || []).filter(Boolean),
       });
+      paradigm.set(declared.form_key, declared.surface);
     }
+    paradigms.set(verb.id, paradigm);
   }
   for (const example of lesson.examples || []) {
     const target = String(example.target || "").trim();
@@ -51,9 +227,10 @@ for (const entry of (index.topics || []).filter(topic => topic.status === "ready
         !/[.!?…]["'»”)]*$/u.test(target) || /[→|_«»]/u.test(target) ||
         /[.!?]/u.test(withoutTerminal)) continue;
 
-    const key = `${entry.language}\u0000${fold(target, entry.language)}\u0000${fold(meaning, "en")}`;
+    const key = `${entry.language}\u0000${fold(target, entry.language)}`;
     if (seen.has(key)) continue;
     seen.add(key);
+    const language = entry.language;
 
     let form = null;
     const verbIds = Array.isArray(example.verb_ids) ? example.verb_ids.filter(Boolean) : [];
@@ -77,6 +254,58 @@ for (const entry of (index.topics || []).filter(topic => topic.status === "ready
       }
     }
 
+    // Turkish nouns: the case form the example's animation builds can be
+    // typed from its base word (ev → evden), like a verb form.
+    const frames = example.build_steps || buildFile.examples?.[example.id];
+    const caseSlot = language === "tr" ? turkishCaseSlot(frames, pieces) : null;
+    if (!form && caseSlot) {
+      form = {
+        piece_index: caseSlot.index,
+        lemma: caseSlot.base,
+        surface: caseSlot.surface,
+        accepted_answers: [caseSlot.surface],
+        verb_id: "",
+        form_key: `case.${caseSlot.kind}`,
+      };
+    }
+
+    // Extra tiles for “Put in order”, focus word first.
+    const bare = pieces.map(barePiece);
+    const taken = new Set(bare.map(piece => fold(piece, language)));
+    let distractors = [];
+    if (form?.verb_id)
+      distractors = paradigmDistractors(paradigms.get(form.verb_id) || new Map(), form.form_key, form.surface, language);
+    if (!distractors.length && language === "tr") distractors = turkishQuestionDistractors(bare);
+    if (!distractors.length && caseSlot)
+      distractors = ["dative", "locative", "ablative", "accusative"].filter(kind => kind !== caseSlot.kind)
+        .map(kind => caseSlot.forms[kind]).filter(Boolean).slice(0, 2);
+    if (!distractors.length && language === "tr")
+      for (const piece of bare) {
+        const found = yorDistractors(fold(piece, "tr"));
+        if (found.length) { distractors = found; break; }
+      }
+    if (!distractors.length && language === "it" && bare.some(word => fold(word, "it") === "non") &&
+        !bare.some(word => fold(word, "it") === "no"))
+      distractors = ["no"];
+    if (!distractors.length && language === "it")
+      for (const family of FAMILIES) {
+        const piece = bare.find(word => family.includes(fold(word, "it")));
+        if (piece) { distractors = family.filter(other => other !== fold(piece, "it")).slice(0, 2); break; }
+      }
+    if (!distractors.length && language === "it") distractors = italianDistractors(bare, frames);
+    distractors = [...new Set(distractors.map(value => isName(value, language) ? value : fold(value, language)))]
+      .filter(value => !taken.has(fold(value, language))).slice(0, 2);
+
+    // Other natural orders: a time word may also lead the sentence (Turkish:
+    // swap it with the subject; Italian: move it from the end to the front).
+    const orders = [];
+    const low = bare.map(piece => fold(piece, language));
+    if (language === "tr" && low.length > 2 && TIME.tr.includes(low[1]) &&
+        (SUBJECTS.tr.includes(low[0]) || isName(bare[0], "tr")))
+      orders.push([1, 0, ...low.slice(2).map((_, i) => i + 2)]);
+    if (language === "it" && low.length > 2 && TIME.it.includes(low.at(-1)))
+      orders.push([low.length - 1, ...low.slice(0, -1).map((_, i) => i)]);
+
     items.push({
       id: example.id || `${entry.id}.sentence.${items.length + 1}`,
       language: entry.language,
@@ -89,7 +318,10 @@ for (const entry of (index.topics || []).filter(topic => topic.status === "ready
       pieces,
       terminal: (target.match(/[.!?…]["'»”)]*$/u) || [""])[0],
       note_en: String(example.note_en || "").trim(),
+      first_is_name: isName(pieces[0], language),
       ...(form ? { form } : {}),
+      ...(distractors.length ? { distractors } : {}),
+      ...(orders.length ? { orders } : {}),
     });
   }
 }
@@ -105,9 +337,12 @@ for (const item of items) {
     if (fold(barePiece(item.pieces[item.form.piece_index]), item.language) !==
         fold(item.form.surface, item.language))
       throw new Error(`Form slot does not resolve in ${item.id}`);
-    if (!item.form.lemma || !item.form.form_key || !item.form.verb_id)
+    if (!item.form.lemma || !item.form.form_key || (!item.form.verb_id && !item.form.form_key.startsWith("case.")))
       throw new Error(`Incomplete form metadata in ${item.id}`);
   }
+  for (const order of item.orders || [])
+    if (order.length !== item.pieces.length || new Set(order).size !== order.length)
+      throw new Error(`Bad alternative order in ${item.id}`);
 }
 
 items.sort((a, b) => a.language.localeCompare(b.language) ||
@@ -124,6 +359,8 @@ await writeFile(path.join(root, "grammar", "sentence-practice.json"),
 const totals = Object.fromEntries(["it", "tr"].map(language => [language, {
   order: items.filter(item => item.language === language).length,
   form: items.filter(item => item.language === language && item.form).length,
+  extra_tiles: items.filter(item => item.language === language && item.distractors).length,
+  other_orders: items.filter(item => item.language === language && item.orders).length,
 }]));
 if (!totals.it.order || !totals.tr.order || !totals.it.form)
   throw new Error(`Sentence practice coverage is incomplete: ${JSON.stringify(totals)}`);

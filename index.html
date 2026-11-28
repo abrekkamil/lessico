@@ -517,7 +517,9 @@
     padding:12px 18px; border-radius:99px; background:var(--text); color:var(--bg);
     font-size:14.5px; font-weight:650; text-align:center; box-shadow:0 12px 30px -12px rgba(0,0,0,.5);
     animation:toast .25s cubic-bezier(.2,.8,.2,1); }
-  .veil { position:fixed; inset:0; z-index:40; display:flex; align-items:flex-end;
+  /* sized to the space above a phone keyboard (--app-h), so a sheet sits
+     above it rather than behind it, as it could on Android */
+  .veil { position:fixed; inset:0; height:var(--app-h, 100%); z-index:40; display:flex; align-items:flex-end;
     justify-content:center; padding:12px 12px calc(12px + env(safe-area-inset-bottom));
     background:rgba(10,10,28,.45); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
     animation:fade .2s ease; }
@@ -570,6 +572,7 @@
   .details .line { display:flex; gap:12px; align-items:flex-start; padding:12px 12px 12px 14px;
     border-radius:var(--radius-sm); background:var(--surface2); margin-bottom:8px; }
   .details .line .txt { flex:1; min-width:0; line-height:1.5; overflow-wrap:anywhere; }
+  .details .line.pinned { position:sticky; top:0; z-index:2; box-shadow:0 8px 14px -10px rgba(0,0,0,.45); }
   .details .line .it { font-size:16.5px; font-weight:550; }
   .details .line .en { color:var(--muted); font-size:14.5px; margin-top:2px; }
   .details .line .note, .details .note-only { color:var(--faint); font-size:13.5px; margin-top:4px; }
@@ -2705,9 +2708,13 @@ function addWordSheet(ctx, parts) {
   }
   let pos = "";
   const found = el("div", "wiki", '<div class="muted">Looking up the meaning…</div>');
+  // the line with the word stays at the top while the sheet scrolls, as it
+  // does when a phone keyboard leaves it little room
+  const said = sentenceLine(ctx, true);
+  said.classList.add("pinned");
   const s = openSheet([
     el("h2", "", String(t.id || "").startsWith("song:") ? "Add a word from the song" : "Add a word from the text"),
-    sentenceLine(ctx, true),
+    said,
     found,
     field("Word, in its dictionary form", word),
     field("Meaning in English", meaning)
@@ -2748,7 +2755,12 @@ function addWordSheet(ctx, parts) {
   meaning.addEventListener("keydown", event => { if (event.key === "Enter") add.click(); });
   s.actions.append(add, button("Close", "", s.close));
   s.primary(add);
-  setTimeout(() => meaning.focus(), 60);
+  // a box brought into view (as a phone does for the keyboard) stops below
+  // the pinned line rather than behind it
+  requestAnimationFrame(() => { s.box.style.scrollPaddingTop = `${said.offsetHeight + 16}px`; });
+  // on a phone the keyboard waits for a tap: opened at once, it pushed the
+  // line with the word out of sight, and the meaning is usually filled in
+  if (!touchScreen) setTimeout(() => meaning.focus(), 60);
 }
 
 /* Meanings from English Wiktionary for a word the reading dictionary lacks.
@@ -3396,6 +3408,17 @@ async function openSong(record) {
     });
   }
   if (savedVideo) playVideo(savedVideo); else videoPicker();
+  // The playing line goes a third of the way down the part of the page the
+  // pinned video leaves free. Centring it in the whole page put it behind
+  // the video on a short screen.
+  function showLine(row) {
+    const area = main.getBoundingClientRect();
+    const cover = video.classList.contains("playing") ? video.offsetHeight : 0;
+    const top = area.top + cover, free = area.bottom - top;
+    const box = row.getBoundingClientRect();
+    main.scrollTo({ top: Math.max(0, main.scrollTop + box.top - top - Math.max(8, (free - box.height) / 3)),
+                    behavior: "smooth" });
+  }
   function tick() {
     if (!body.isConnected) return stopSong();
     if (pausedForWord && !document.querySelector(".veil")) {
@@ -3411,7 +3434,7 @@ async function openSong(record) {
     current = now;
     if (rows[current]) {
       rows[current].classList.add("now");
-      rows[current].scrollIntoView({ behavior: "smooth", block: "center" });
+      showLine(rows[current]);
     }
   }
   if (timed) {

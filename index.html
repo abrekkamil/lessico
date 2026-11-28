@@ -2716,7 +2716,10 @@ function addWordSheet(ctx, parts) {
     if (!found.isConnected) return;
     if (!options.length)
       return found.replaceChildren(el("div", "muted", "No meaning found online. Write it yourself below."));
-    found.replaceChildren(el("div", "label", "Meanings from Wiktionary"));
+    const guessed = options.every(option => option.guess);
+    found.replaceChildren(el("div", "label", guessed ? "Not found as written. Closest words" : "Meanings from Wiktionary"));
+    if (guessed) found.appendChild(el("div", "muted wiki-note",
+      "These are shorter words found inside it. Check one fits before you use it."));
     for (const option of options) {
       const row = el("div", "line");
       row.appendChild(el("div", "txt", `<div class="it">${esc(option.word)}` +
@@ -2730,8 +2733,9 @@ function addWordSheet(ctx, parts) {
     }
     found.appendChild(el("div", "muted wiki-note",
       `From <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(ctx.base)}" target="_blank" rel="noopener">Wiktionary</a>, CC BY-SA.`));
-    // the first meaning goes in unless the reader has typed one already
-    if (!meaning.value.trim() && word.value === ctx.base) {
+    // the first meaning goes in unless the reader has typed one already;
+    // a guess is only offered
+    if (!guessed && !meaning.value.trim() && word.value === ctx.base) {
       word.value = options[0].word; meaning.value = options[0].meaning; pos = options[0].pos;
     }
   });
@@ -2770,17 +2774,55 @@ async function wiktionary(title) {
 const FORM_OF = /\b(singular|plural|person|tense|participle|gerund|form|case|accusative|dative|genitive|locative|ablative|imperative|infinitive|aorist|future|past|present|conditional|subjunctive|feminine|masculine|diminutive|comparative|superlative|alternative|spelling)\b[^.]*\bof\s*$/iu;
 function wikiDefinition(html) {
   const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
-  const text = doc.body.textContent.replace(/\s+/gu, " ").trim();
-  const links = [...doc.querySelectorAll("a[title]")];
-  const last = links[links.length - 1];
-  // "third-person singular indicative aorist of gelmek": the link is the lemma
-  if (last && text.endsWith(last.textContent.trim()) &&
-      FORM_OF.test(text.slice(0, text.length - last.textContent.trim().length)))
-    return { text, formOf: last.getAttribute("title").split("#")[0] };
-  return { text, formOf: "" };
+  doc.querySelectorAll("style, script, link, sup.reference").forEach(node => node.remove());
+  // "inflection of volare:" lists its forms; keep them apart when read as text
+  doc.querySelectorAll("li").forEach((item, i, all) => { if (i < all.length - 1) item.append("; "); });
+  // usage labels such as "[auxiliary essere]" are left out of the meaning
+  const text = doc.body.textContent.replace(/\s*\[[^\]]*\]/gu, "")
+    .replace(/\s+/gu, " ").replace(/\s+;/gu, ";").trim();
+  // Wiktionary marks the word a form belongs to ("plural of bülbül",
+  // "inflection of volare: …") with this class; the wording varies
+  const marked = doc.querySelector(".form-of-definition-link a[title]");
+  if (marked) return { text, formOf: marked.getAttribute("title").split("#")[0] };
+  // otherwise the last link that follows a grammar description and "of":
+  // "…imperative form of dire, with mi" gives dire
+  let formOf = "", at = 0;
+  for (const link of doc.querySelectorAll("a[title]")) {
+    const shown = link.textContent.trim();
+    const found = text.indexOf(shown, at);
+    if (!shown || found < 0) continue;
+    at = found + shown.length;
+    if (FORM_OF.test(text.slice(Math.max(0, found - 80), found)) && !link.getAttribute("title").startsWith("Appendix:"))
+      formOf = link.getAttribute("title").split("#")[0];
+  }
+  return { text, formOf };
 }
-const shortMeaning = text => text.length <= 90 ? text : text.slice(0, 90).replace(/[ ,;:]+\S*$/u, "") + "…";
+const shortMeaning = (text, limit = 90) =>
+  text.length <= limit ? text : text.slice(0, limit).replace(/[ ,;:]+\S*$/u, "") + "…";
+/* A word Wiktionary has no page for, often a Turkish word with several
+   suffixes (sevgilim, kalbim), is tried without its last letters, up to
+   four (five in Turkish). What that finds is only a guess, so it is marked as one and not
+   filled in for the reader. */
 async function wiktionaryMeanings(word, lang) {
+  const exact = await wiktionaryExact(word, lang);
+  if (exact.length || !word) return exact;
+  // a Turkish stem is also tried as a verb: gülünce → gül + mek
+  const frontVowel = stem => /[eiöü]/u.test([...stem].reverse().find(c => /[aeıioöuü]/u.test(c)) || "a");
+  const out = [], seen = new Set();
+  // Turkish piles suffixes on (sevin-ir-di-k), so it may lose one more letter
+  const most = lang === "tr" ? 5 : 4;
+  for (let cut = 1; cut <= most && word.length - cut >= 3; cut++) {
+    const stem = word.slice(0, -cut);
+    const tries = [stem];
+    if (lang === "tr") tries.unshift(stem + (frontVowel(stem) ? "mek" : "mak"));
+    for (const options of await Promise.all(tries.map(form => wiktionaryExact(form, lang))))
+      for (const option of options)
+        if (!seen.has(option.word)) { seen.add(option.word); out.push({ ...option, guess: true }); }
+    if (out.length >= 3) break;
+  }
+  return out.slice(0, 4);
+}
+async function wiktionaryExact(word, lang) {
   if (!word || !lang) return [];
   const data = await wiktionary(word);
   const out = [];
@@ -2788,15 +2830,16 @@ async function wiktionaryMeanings(word, lang) {
     const defs = (entry.definitions || []).map(d => wikiDefinition(d.definition)).filter(d => d.text);
     if (!defs.length) continue;
     const pos = String(entry.partOfSpeech || "").toLowerCase();
-    if (defs[0].formOf) {
-      const base = await wiktionary(defs[0].formOf);
-      const baseEntries = (base && base[lang]) || [];
+    // a form of another word counts only when Wiktionary has that word in
+    // this language: "a form of transport" is an ordinary meaning
+    const base = defs[0].formOf ? await wiktionary(defs[0].formOf) : null;
+    const baseEntries = (base && base[lang]) || [];
+    if (baseEntries.length) {
       const baseEntry = baseEntries.find(e => e.partOfSpeech === entry.partOfSpeech) || baseEntries[0];
-      const baseDefs = baseEntry
-        ? (baseEntry.definitions || []).map(d => wikiDefinition(d.definition)).filter(d => d.text && !d.formOf) : [];
+      const baseDefs = (baseEntry.definitions || []).map(d => wikiDefinition(d.definition)).filter(d => d.text && !d.formOf);
       out.push({ word: defs[0].formOf, pos,
         meaning: shortMeaning(baseDefs.slice(0, 2).map(d => d.text).join("; ")) || shortMeaning(defs[0].text),
-        note: `${word}: ${defs[0].text}` });
+        note: shortMeaning(`${word}: ${defs[0].text}`, 130) });
     } else {
       out.push({ word, pos, meaning: shortMeaning(defs.slice(0, 2).map(d => d.text).join("; ")) });
     }
@@ -3142,6 +3185,7 @@ async function openSong(record) {
       const hit = lookupToken(book, t, span.textContent);
       const ctx = { book, t, token: span.textContent, sentence, sentenceEn: "", at: Number(span.dataset.a), ...hit };
       const card = findCard(hit.lemma || hit.base);
+      pauseForWord();
       if (card) wordSheet(card, partsBlock(phraseParts(ctx)));
       else addWordSheet(ctx, phraseParts(ctx));
     });
@@ -3165,6 +3209,15 @@ async function openSong(record) {
   const controls = el("div", "song-controls");
   let start = null, paused = 0, current = -1;
   let player = null, videoReady = false, offset = 0;   // offset: lyrics time minus video time
+  // a tapped word pauses the video here, and it plays on when the word's
+  // sheet closes (a song playing elsewhere cannot be paused from here)
+  let pausedForWord = false;
+  function pauseForWord() {
+    if (!videoReady) return;
+    try {
+      if (player.getPlayerState() === YT.PlayerState.PLAYING) { player.pauseVideo(); pausedForWord = true; }
+    } catch { /* the player is gone */ }
+  }
   const clock = el("span", "song-clock", "0:00");
   const play = button(icon("start") + "Start", "primary grow", () => (start === null ? begin() : pause()));
   const back1 = button("−1s", "soft small", () => nudge(-1));
@@ -3255,6 +3308,10 @@ async function openSong(record) {
   if (savedVideo) playVideo(savedVideo); else videoPicker();
   function tick() {
     if (!body.isConnected) return stopSong();
+    if (pausedForWord && !document.querySelector(".veil")) {
+      pausedForWord = false;
+      try { player.playVideo(); } catch { /* the player is gone */ }
+    }
     const at = position();
     clock.textContent = clockText(at);
     let now = -1;

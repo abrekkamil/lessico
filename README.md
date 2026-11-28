@@ -231,6 +231,24 @@ A word's level is the reviewed CEFR level stored in its collection. When a
 manually added word has no level yet, the first reading text that uses it can
 provide one.
 
+## Songs
+
+**Songs**, on the home screen, finds a song's lyrics by title or artist
+through [LRCLIB](https://lrclib.net), a free public lyrics service that
+answers the browser directly (no key, no server). The lyrics are fetched
+when a song is opened and are never stored: only the titles of the last
+twelve songs stay on the device, to reopen them. The song itself plays
+wherever you like (YouTube, Spotify, the radio); there is no video yet.
+
+Each word is looked up in the reading texts' dictionary, including every
+form a text explains: words in your list are green, those due today are
+highlighted, and dictionary words you do not have yet are underlined. Tap
+one to add it, with its lyric line as the example, as from a text. When the
+lyrics are timed, **Start** runs a clock with the song and lights the line
+being sung; tapping a line's time jumps to it, and −1s/+1s fix a small
+drift. A line kept as an example is a short quote in your own words list;
+the lyrics themselves are not copied into the app or its repository.
+
 ## Sentence building
 
 **Build sentences**, beside Free practice on the home screen, starts with the

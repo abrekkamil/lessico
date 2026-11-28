@@ -631,6 +631,16 @@
   .lyrics .lyric-gap { height:14px; }
   .lyric-time { flex:0 0 auto; min-width:0; padding:2px 6px; font-size:12px; font-variant-numeric:tabular-nums;
     background:none; border:0; color:var(--muted); }
+  .song-video { margin:0 0 12px; display:flex; flex-direction:column; gap:8px; }
+  .song-video > button { align-self:flex-start; }
+  /* the player stays in view while the lyrics scroll under it */
+  .song-video.playing { position:sticky; top:0; z-index:3; background:var(--bg); padding-bottom:6px; }
+  .song-player { width:100%; aspect-ratio:16/9; min-height:200px; background:#000; border-radius:14px; overflow:hidden; }
+  .song-player iframe { width:100%; height:100%; display:block; border:0; }
+  .song-link { display:flex; gap:8px; }
+  .song-link input { flex:1 1 auto; min-width:0; }
+  .wiki { margin:10px 0; }
+  .wiki-note { font-size:12.5px; margin-top:2px; }
   .song-controls { display:flex; gap:6px; align-items:center; flex:1 1 auto; min-width:0; }
   .song-controls > button { white-space:nowrap; }
   .song-controls > button.primary { flex:1 1 auto; }
@@ -2684,30 +2694,114 @@ function addWordSheet(ctx, parts) {
     s.primary(add);
     return;
   }
-  // a word the text does not gloss: the reader names it, helped by the
-  // sentence and its translation
+  // a word the dictionary does not have: Wiktionary is asked for its
+  // meaning (and, for an inflected form, its dictionary form) while the
+  // reader can also write it themself, helped by the sentence
   const word = el("input"), meaning = el("input");
   word.value = ctx.base;
   meaning.placeholder = "what it means here";
   for (const input of [word, meaning]) {
     input.autocapitalize = "none"; input.autocomplete = "off"; input.spellcheck = false;
   }
+  let pos = "";
+  const found = el("div", "wiki", '<div class="muted">Looking up the meaning…</div>');
   const s = openSheet([
-    el("h2", "", "Add a word from the text"),
+    el("h2", "", String(t.id || "").startsWith("song:") ? "Add a word from the song" : "Add a word from the text"),
     sentenceLine(ctx, true),
+    found,
     field("Word, in its dictionary form", word),
     field("Meaning in English", meaning)
   ]);
+  wiktionaryMeanings(ctx.base, book.lang).then(options => {
+    if (!found.isConnected) return;
+    if (!options.length)
+      return found.replaceChildren(el("div", "muted", "No meaning found online. Write it yourself below."));
+    found.replaceChildren(el("div", "label", "Meanings from Wiktionary"));
+    for (const option of options) {
+      const row = el("div", "line");
+      row.appendChild(el("div", "txt", `<div class="it">${esc(option.word)}` +
+        (option.pos ? ` <span class="muted">· ${esc(option.pos)}</span>` : "") + "</div>" +
+        `<div class="en">${esc(option.meaning)}</div>` +
+        (option.note ? `<div class="muted wiki-note">${esc(option.note)}</div>` : "")));
+      row.appendChild(button("Use", "small soft", () => {
+        word.value = option.word; meaning.value = option.meaning; pos = option.pos;
+      }));
+      found.appendChild(row);
+    }
+    found.appendChild(el("div", "muted wiki-note",
+      `From <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(ctx.base)}" target="_blank" rel="noopener">Wiktionary</a>, CC BY-SA.`));
+    // the first meaning goes in unless the reader has typed one already
+    if (!meaning.value.trim() && word.value === ctx.base) {
+      word.value = options[0].word; meaning.value = options[0].meaning; pos = options[0].pos;
+    }
+  });
   const add = button(icon("plus") + "Add to my words", "primary", () => {
     if (!word.value.trim() || !meaning.value.trim())
       return flash("The word and its meaning are both needed.");
     s.close();
-    addFromText(ctx, word.value, meaning.value, "", "");
+    addFromText(ctx, word.value, meaning.value, pos, "");
   });
   meaning.addEventListener("keydown", event => { if (event.key === "Enter") add.click(); });
   s.actions.append(add, button("Close", "", s.close));
   s.primary(add);
   setTimeout(() => meaning.focus(), 60);
+}
+
+/* Meanings from English Wiktionary for a word the reading dictionary lacks.
+   Its definitions come as HTML, read with DOMParser so nothing in them can
+   run or load here. An inflected form ("vedrai: second-person singular
+   future of vedere") is offered as its dictionary form with that form's
+   meaning. Answers are kept for the session only. */
+const wikiCache = new Map();
+async function wiktionary(title) {
+  if (wikiCache.has(title)) return wikiCache.get(title);
+  const ask = headers => fetch("https://en.wiktionary.org/api/rest_v1/page/definition/" +
+    encodeURIComponent(title), headers ? { headers } : undefined);
+  let data = null;
+  try {
+    let response;
+    try { response = await ask({ "Api-User-Agent": "Lessico (language learning)" }); }
+    catch { response = await ask(null); }
+    if (response.ok) data = await response.json();
+  } catch { /* offline or not found: the reader writes the meaning */ }
+  wikiCache.set(title, data);
+  return data;
+}
+const FORM_OF = /\b(singular|plural|person|tense|participle|gerund|form|case|accusative|dative|genitive|locative|ablative|imperative|infinitive|aorist|future|past|present|conditional|subjunctive|feminine|masculine|diminutive|comparative|superlative|alternative|spelling)\b[^.]*\bof\s*$/iu;
+function wikiDefinition(html) {
+  const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
+  const text = doc.body.textContent.replace(/\s+/gu, " ").trim();
+  const links = [...doc.querySelectorAll("a[title]")];
+  const last = links[links.length - 1];
+  // "third-person singular indicative aorist of gelmek": the link is the lemma
+  if (last && text.endsWith(last.textContent.trim()) &&
+      FORM_OF.test(text.slice(0, text.length - last.textContent.trim().length)))
+    return { text, formOf: last.getAttribute("title").split("#")[0] };
+  return { text, formOf: "" };
+}
+const shortMeaning = text => text.length <= 90 ? text : text.slice(0, 90).replace(/[ ,;:]+\S*$/u, "") + "…";
+async function wiktionaryMeanings(word, lang) {
+  if (!word || !lang) return [];
+  const data = await wiktionary(word);
+  const out = [];
+  for (const entry of ((data && data[lang]) || []).slice(0, 3)) {
+    const defs = (entry.definitions || []).map(d => wikiDefinition(d.definition)).filter(d => d.text);
+    if (!defs.length) continue;
+    const pos = String(entry.partOfSpeech || "").toLowerCase();
+    if (defs[0].formOf) {
+      const base = await wiktionary(defs[0].formOf);
+      const baseEntries = (base && base[lang]) || [];
+      const baseEntry = baseEntries.find(e => e.partOfSpeech === entry.partOfSpeech) || baseEntries[0];
+      const baseDefs = baseEntry
+        ? (baseEntry.definitions || []).map(d => wikiDefinition(d.definition)).filter(d => d.text && !d.formOf) : [];
+      out.push({ word: defs[0].formOf, pos,
+        meaning: shortMeaning(baseDefs.slice(0, 2).map(d => d.text).join("; ")) || shortMeaning(defs[0].text),
+        note: `${word}: ${defs[0].text}` });
+    } else {
+      out.push({ word, pos, meaning: shortMeaning(defs.slice(0, 2).map(d => d.text).join("; ")) });
+    }
+  }
+  return out;
 }
 
 /* The word joins the main list straight into flashcards (tapping it was
@@ -2804,6 +2898,88 @@ function lyricLines(record) {
            timed: false };
 }
 const clockText = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+/* “Did you mean”: LRCLIB needs the title spelt right, so when it finds
+   nothing, close titles come from MusicBrainz's typo-tolerant search and
+   from LRCLIB searches on single words, ranked by how much they look like
+   what was typed. MusicBrainz allows about one request a second and often
+   answers 503 when busy, so it is asked a few times. */
+const foldText = value => String(value || "").normalize("NFD").replace(/\p{M}+/gu, "")
+  .replace(/ı/gu, "i").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+function likeness(a, b) {
+  const grams = text => {
+    const padded = `  ${foldText(text)} `, out = new Set();
+    for (let i = 0; i < padded.length - 2; i++) out.add(padded.slice(i, i + 3));
+    return out;
+  };
+  const x = grams(a), y = grams(b);
+  let both = 0;
+  for (const gram of x) if (y.has(gram)) both++;
+  return (2 * both) / ((x.size + y.size) || 1);
+}
+async function musicBrainzGuesses(query) {
+  const words = foldText(query).split(" ").filter(word => word.length >= 3).slice(0, 4);
+  if (!words.length) return [];
+  const fuzzy = words.map(word => `${word}~`).join(" ");
+  const url = "https://musicbrainz.org/ws/2/recording/?fmt=json&limit=15&query=" +
+    encodeURIComponent(`recording:(${fuzzy}) OR artist:(${fuzzy})`);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(url);
+      if (response.status === 503) { await new Promise(resolve => setTimeout(resolve, 1500)); continue; }
+      if (!response.ok) return [];
+      const data = await response.json();
+      return (data.recordings || []).map(row => ({
+        track: row.title, artist: (row["artist-credit"] || []).map(credit => credit.name).join(", ") }));
+    } catch { return []; }
+  }
+  return [];
+}
+async function lrclibWordGuesses(query) {
+  const words = query.split(/\s+/u).filter(word => word.length >= 4)
+    .sort((a, b) => b.length - a.length).slice(0, 2);
+  const out = [];
+  for (const word of words)
+    try {
+      for (const row of (await lrclib(`/search?q=${encodeURIComponent(word)}`)) || [])
+        out.push({ track: row.trackName, artist: row.artistName });
+    } catch { /* one word less to suggest from */ }
+  return out;
+}
+async function songGuesses(query) {
+  const [fuzzy, partial] = await Promise.all([musicBrainzGuesses(query), lrclibWordGuesses(query)]);
+  const seen = new Set(), out = [];
+  for (const guess of [...fuzzy, ...partial]) {
+    const key = foldText(`${guess.track} ${guess.artist}`);
+    if (!guess.track || seen.has(key)) continue;
+    seen.add(key);
+    const score = Math.max(likeness(query, `${guess.track} ${guess.artist}`),
+      likeness(query, `${guess.artist} ${guess.track}`), likeness(query, guess.track));
+    out.push({ ...guess, score });
+  }
+  return out.filter(guess => guess.score >= 0.25).sort((a, b) => b.score - a.score).slice(0, 6);
+}
+// a YouTube video's ID from any of its link forms, or a bare ID
+function youTubeId(text) {
+  const value = String(text || "").trim();
+  const match = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/u.exec(value) ||
+    /^([\w-]{11})$/u.exec(value);
+  return match ? match[1] : "";
+}
+// YouTube's player script, loaded once when a song's video is first played
+let youTubeLoading = null;
+function loadYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve();
+  if (!youTubeLoading) youTubeLoading = new Promise((resolve, reject) => {
+    const before = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (before) before(); resolve(); };
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.async = true;
+    script.onerror = () => { youTubeLoading = null; reject(new Error("YouTube could not be reached. Check the connection.")); };
+    document.head.appendChild(script);
+  });
+  return youTubeLoading;
+}
 function rememberSong(record) {
   const recent = (prefs.songs?.recent || []).filter(song => song.id !== record.id);
   recent.unshift({ id: record.id, track: record.trackName, artist: record.artistName });
@@ -2836,9 +3012,22 @@ async function songScreen() {
     }
     if (view !== screenVersion) return;
     rows = rows.filter(row => !row.instrumental && (row.syncedLyrics || row.plainLyrics));
-    if (!rows.length)
-      return results.replaceChildren(el("div", "card muted",
-        "No lyrics found. Try the exact title, or the title and the artist."));
+    if (!rows.length) {
+      results.replaceChildren(el("div", "muted song-note", "No exact match. Looking for close titles…"));
+      const guesses = await songGuesses(query);
+      if (view !== screenVersion) return;
+      if (!guesses.length)
+        return results.replaceChildren(el("div", "card muted",
+          "No lyrics found. Check the spelling, or try the title and the artist."));
+      const list = el("div", "list");
+      for (const guess of guesses)
+        list.appendChild(listItem({
+          lead: icobox("search"), title: esc(guess.track), detail: esc(guess.artist),
+          end: icon("chevron"),
+          onTap: () => { input.value = `${guess.track} ${guess.artist}`.trim(); search(); }
+        }));
+      return results.replaceChildren(sectionHead("Did you mean?"), list);
+    }
     const list = el("div", "list");
     for (const row of rows)
       list.appendChild(listItem({
@@ -2969,16 +3158,22 @@ async function openSong(record) {
   if (!book) card.appendChild(el("div", "warm", "The reading dictionary is not available offline yet, so words are not marked."));
   card.appendChild(el("div", "key",
     '<span><i class="k-mine">word</i>in your words</span><span><i class="k-mine k-due">word</i>due today</span>' +
-    '<span><i class="k-new">word</i>tap to add</span>'));
+    '<span><i class="k-new">word</i>in the dictionary</span><span>Tap any word for its meaning</span>'));
 
-  // following along: a clock started with the song, the playing line lit
+  // following along: the video's own time when it plays here, otherwise a
+  // clock started with the song; either way the playing line is lit
   const controls = el("div", "song-controls");
   let start = null, paused = 0, current = -1;
+  let player = null, videoReady = false, offset = 0;   // offset: lyrics time minus video time
   const clock = el("span", "song-clock", "0:00");
   const play = button(icon("start") + "Start", "primary grow", () => (start === null ? begin() : pause()));
   const back1 = button("−1s", "soft small", () => nudge(-1));
   const fwd1 = button("+1s", "soft small", () => nudge(1));
-  function position() { return start === null ? paused : (performance.now() - start) / 1000; }
+  const videoTime = () => { try { return player.getCurrentTime() || 0; } catch { return 0; } };
+  function position() {
+    if (videoReady) return videoTime() + offset;
+    return start === null ? paused : (performance.now() - start) / 1000;
+  }
   function begin() {
     start = performance.now() - paused * 1000;
     play.innerHTML = "Pause";
@@ -2991,15 +3186,73 @@ async function openSong(record) {
     play.innerHTML = icon("start") + "Continue";
   }
   function nudge(seconds) {
-    if (start === null) paused = Math.max(0, paused + seconds);
+    if (videoReady) offset += seconds;
+    else if (start === null) paused = Math.max(0, paused + seconds);
     else start -= seconds * 1000;
     tick();
   }
+  // “this line is playing now”: lines the lyrics up with what is heard
   function syncTo(i) {
-    if (start === null) { paused = lines[i].time; begin(); }
+    if (videoReady) offset = lines[i].time - videoTime();
+    else if (start === null) { paused = lines[i].time; begin(); }
     else start = performance.now() - lines[i].time * 1000;
     tick();
   }
+
+  // the song's video, played here: found on YouTube by the learner, its
+  // link pasted once and remembered on this device for this song
+  const video = el("div", "song-video");
+  const savedVideo = (prefs.songs?.videos || {})[record.id];
+  function videoPicker(problem) {
+    if (player) { try { player.destroy(); } catch { /* already gone */ } }
+    player = null; videoReady = false; video.classList.remove("playing");
+    play.style.display = "";
+    const link = el("input");
+    link.type = "url"; link.placeholder = "Paste the YouTube link";
+    link.autocapitalize = "none"; link.autocomplete = "off"; link.spellcheck = false;
+    const use = () => {
+      const id = youTubeId(link.value);
+      if (!id) return flash("That does not look like a YouTube link.");
+      playVideo(id);
+    };
+    link.addEventListener("keydown", event => { if (event.key === "Enter") use(); });
+    const row = el("div", "song-link");
+    row.append(link, button("Play", "soft small", use));
+    video.replaceChildren(
+      el("div", "label", "Play the song here"),
+      problem ? el("div", "warm", esc(problem)) : el("div", "muted",
+        "Find the song on YouTube, copy its link and paste it here. It is remembered for this song."),
+      button(icon("search") + "Find it on YouTube", "soft small", () => window.open(
+        "https://www.youtube.com/results?search_query=" +
+        encodeURIComponent(`${record.trackName} ${record.artistName}`), "_blank", "noopener")),
+      row);
+  }
+  async function playVideo(id) {
+    prefs.songs = { ...(prefs.songs || {}), videos: { ...(prefs.songs?.videos || {}), [record.id]: id } };
+    savePrefs();
+    const holder = el("div");
+    const frame = el("div", "song-player");
+    frame.appendChild(holder);
+    video.replaceChildren(frame, button("Change video", "ghost small", () => videoPicker()));
+    video.classList.add("playing");
+    try { await loadYouTube(); }
+    catch (error) { return videoPicker(error.message); }
+    if (!frame.isConnected) return;
+    player = new YT.Player(holder, {
+      videoId: id, host: "https://www.youtube-nocookie.com", width: "100%", height: "100%",
+      playerVars: { playsinline: 1, rel: 0 },
+      events: {
+        onReady: () => {
+          videoReady = true; offset = 0; play.style.display = "none";
+          stopSong(); songTimer = setInterval(tick, 200); tick();
+        },
+        onError: event => videoPicker([101, 150].includes(event.data)
+          ? "This video's owner does not allow it to play inside other apps. Try another link."
+          : "This video could not be played. Try another link.")
+      }
+    });
+  }
+  if (savedVideo) playVideo(savedVideo); else videoPicker();
   function tick() {
     if (!body.isConnected) return stopSong();
     const at = position();
@@ -3017,10 +3270,11 @@ async function openSong(record) {
   if (timed) {
     controls.append(play, back1, fwd1, clock);
     card.appendChild(el("div", "muted song-note",
-      "Press Start when the song starts. If the lyrics drift, tap the time of the line you hear."));
+      "With the video here the lyrics follow it. Playing the song elsewhere, press Start as it begins. " +
+      "If the lyrics drift, tap the time of the line you hear."));
   }
 
-  const nodes = [head, card, body,
+  const nodes = [head, video, card, body,
     el("div", "muted song-note", "Lyrics: LRCLIB (lrclib.net). Shown while the song is open; not kept.")];
   show(nodes, [button("Back", "back", () => { stopSong(); songScreen(); }), timed ? controls : null]);
 }

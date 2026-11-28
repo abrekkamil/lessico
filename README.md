@@ -237,13 +237,26 @@ provide one.
 through [LRCLIB](https://lrclib.net), a free public lyrics service that
 answers the browser directly (no key, no server). The lyrics are fetched
 when a song is opened and are never stored: only the titles of the last
-twelve songs stay on the device, to reopen them. The song itself plays
-wherever you like (YouTube, Spotify, the radio); there is no video yet.
+twelve songs stay on the device, to reopen them. LRCLIB needs the title
+spelt right, so when it finds nothing the screen offers **Did you mean?**:
+close titles from MusicBrainz's typo-tolerant search and from LRCLIB
+searches on single words, ranked by likeness to what was typed.
+
+The song can play on the page: **Find it on YouTube** opens a YouTube search
+for it, and the link pasted back plays in YouTube's privacy-enhanced player,
+pinned above the lyrics, which then follow the video's own time. The link is
+remembered for that song on the device. A video whose owner forbids
+embedding says so and asks for another link. The song can also play
+anywhere else, with **Start** pressed as it begins.
 
 Each word is looked up in the reading texts' dictionary, including every
 form a text explains: words in your list are green, those due today are
 highlighted, and dictionary words you do not have yet are underlined. Tap
-one to add it, with its lyric line as the example, as from a text. When the
+one to add it, with its lyric line as the example, as from a text. A word
+the dictionary lacks, in a song or a reading text, is looked up on English
+Wiktionary (CC BY-SA): its meanings are offered, and an inflected form
+(*bülbüller*, *vedrai*) is offered as its dictionary form (*bülbül*,
+*vedere*) with that form's meaning; the reader can still write their own. When the
 lyrics are timed, **Start** runs a clock with the song and lights the line
 being sung; tapping a line's time jumps to it, and −1s/+1s fix a small
 drift. A line kept as an example is a short quote in your own words list;

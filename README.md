@@ -148,6 +148,15 @@ recommended first steps, every box exercise and interval, the actual dates a
 clean pass would produce today, reading unlocks, the three different reading
 lists, and the difference between graded sessions and Free practice.
 
+**Box dates.** A flashcard box asks one direction, then the other the next
+day; with both right the word comes back 2, 4, 8, 16, 32 and 32 days later as
+it climbs the seven boxes. Level 2 is for words you already know, so it waits
+longer: 3 days after the flashcards, then 3, 5, 8, 13 and 21 days after each
+clean pass, 2 days after a right answer with a letter or two of help, and a
+week before Writing. Writing asks for three sentences a week apart. A wrong
+answer still comes back the next day or the same day. These are the phone's
+days; an answer given on the desktop uses the desktop's own, shorter ones.
+
 **Sort** on the home screen opens the waiting list rather than showing words
 at random. Filter by part of speech, level or topic, tap anything you already
 know, and sort the rest one by one.

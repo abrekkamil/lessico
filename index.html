@@ -970,6 +970,16 @@ const BOX_NAME = {
   5: "translate the sentence into English", 6: "translate the sentence into native"
 };
 const INTERVALS = [0, 1, 2, 4, 8, 16, 32];
+/* Level 2 and Writing wait longer than this. A word there is already known,
+   and with a thousand words in play, bringing it back every day or two kept
+   nearly all of them due at once. These are the phone's own: an answer given
+   on the desktop still uses the desktop's days, and the card keeps whichever
+   date was set last. */
+const LEVEL2_DAYS = [0, 3, 5, 8, 13, 21];   // after a clean pass of box 1..5
+const LEVEL2_FROM_FLASH = 3;                 // flashcard box 7 cleared
+const LEVEL2_HELP_DAYS = 2;                  // right, with a letter or two
+const WRITING_FROM_LEVEL2 = 7, WRITING_DAYS = 7;
+const inDays = n => n === 1 ? "tomorrow" : `in ${n} days`;
 
 // the desktop's rule, exactly: suspended and mastered cards are not "due",
 // and a card with no date at all is not due either
@@ -1021,14 +1031,14 @@ function planLevel2(card, letters, opts) {
             `Back to flashcards at box 5: ${why}.`];
   }
   if (letters)
-    return [{ due: plusDays(1) },
-            `Stays at box ${box} of ${LEVEL2_TOP}: correct, but ${letters} letter${letters > 1 ? "s" : ""} of help.`];
+    return [{ due: plusDays(LEVEL2_HELP_DAYS) },
+            `Stays at box ${box} of ${LEVEL2_TOP}: correct, but ${letters} letter${letters > 1 ? "s" : ""} of help. Back ${inDays(LEVEL2_HELP_DAYS)}.`];
   if (box >= LEVEL2_TOP)
-    return [{ stage: 3, mbox: LEVEL2_TOP, marks: 0, due: plusDays(1) },
-            "Every box of level 2 cleared with no help: on to free writing."];
-  const step = INTERVALS[Math.min(box, INTERVALS.length - 1)] || 1;
+    return [{ stage: 3, mbox: LEVEL2_TOP, marks: 0, due: plusDays(WRITING_FROM_LEVEL2) },
+            `Every box of level 2 cleared with no help: on to free writing ${inDays(WRITING_FROM_LEVEL2)}.`];
+  const step = LEVEL2_DAYS[Math.min(box, LEVEL2_DAYS.length - 1)] || 1;
   return [{ mbox: box + 1, marks: 0, due: plusDays(step) },
-          `No help needed: box ${box} \u2192 ${box + 1}, ${BOX_NAME[box + 1]}.`];
+          `No help needed: box ${box} \u2192 ${box + 1}, ${BOX_NAME[box + 1]}, ${inDays(step)}.`];
 }
 
 function applyLevel2(card, letters, opts) {
@@ -1075,8 +1085,8 @@ function gradeFlash(card, correct) {
   }
   card.flags = 0;
   if (card.box >= boxes) {
-    card.stage = 2; card.mbox = 1; card.due = plusDays(1);
-    return "Box 7 cleared in both directions: on to level 2.";
+    card.stage = 2; card.mbox = 1; card.due = plusDays(LEVEL2_FROM_FLASH);
+    return `Box 7 cleared in both directions: on to level 2 ${inDays(LEVEL2_FROM_FLASH)}.`;
   }
   card.box = (card.box || 1) + 1;
   const step = INTERVALS[Math.min(card.box, INTERVALS.length - 1)] || 1;
@@ -4917,8 +4927,8 @@ function viewProduce(card) {
       card.prod = (card.prod || 0) + 1;
       if (card.prod >= 3) { card.stage = 4; card.due = plusDays(45); card.prod = 0;
         message = "Mastered. It leaves the due queue; use Free practice anytime."; }
-      else { card.due = plusDays(2);
-        message = `Accepted: ${card.prod} of 3 towards mastered.`; }
+      else { card.due = plusDays(WRITING_DAYS);
+        message = `Accepted: ${card.prod} of 3 towards mastered. The next one ${inDays(WRITING_DAYS)}.`; }
     }
     report.innerHTML += `<br><span class="accent">${esc(message)}</span>`;
     finish(card, message, ok, card.stage === 4 ? "level" : null);
@@ -7008,7 +7018,7 @@ function infoScreen() {
     ["sort", "var(--s0)", "To sort", "Decide whether the word is new, nearly known or already known."],
     ["flash", "var(--s1)", "Flashcards · 7 boxes", "Recall both word → meaning and meaning → word."],
     ["meanings", "var(--s2)", "Level 2 · 6 boxes", "Write meanings and words, fill gaps, then translate complete sentences."],
-    ["write", "var(--s3)", "Writing", "Write three accepted sentences of your own, with two days between clean passes."],
+    ["write", "var(--s3)", "Writing", `Write three accepted sentences of your own, ${WRITING_DAYS} days apart.`],
     ["star", "var(--s4)", "Mastered", "Leaves the normal due queue. You can still use it at any time in Free practice."]
   ]) ladder.appendChild(listItem({ lead: icobox(name, colour), title, detail }));
   nodes.push(ladder);
@@ -7021,18 +7031,18 @@ function infoScreen() {
       const box = index + 1;
       return [`Box ${box}`, box < 7 ? `Both directions → box ${box + 1}`
         : "Both directions → Level 2 box 1",
-        box < 7 ? (INTERVALS[Math.min(box + 1, INTERVALS.length - 1)] || 1) : 1];
+        box < 7 ? (INTERVALS[Math.min(box + 1, INTERVALS.length - 1)] || 1) : LEVEL2_FROM_FLASH];
     })));
 
   nodes.push(sectionHead("Level 2 dates"));
   const level2Exercises = ["Write the meaning", "Write the word", "Gap with translation",
     "Gap without translation", "Translate into English", "Translate into the target language"];
   nodes.push(scheduleCard("Level 2 boxes 1–6",
-    "One or two revealed letters keep the word in the same box until tomorrow. Larger help or a wrong answer moves it back for more practice.",
+    `One or two revealed letters keep the word in the same box for ${LEVEL2_HELP_DAYS} days. Larger help or a wrong answer moves it back for more practice.`,
     Array.from({ length: LEVEL2_TOP }, (_, index) => {
       const box = index + 1;
       return [`Box ${box}`, `${level2Exercises[index]} → ${box < LEVEL2_TOP ? `box ${box + 1}` : "Writing"}`,
-        box < LEVEL2_TOP ? (INTERVALS[Math.min(box, INTERVALS.length - 1)] || 1) : 1];
+        box < LEVEL2_TOP ? (LEVEL2_DAYS[Math.min(box, LEVEL2_DAYS.length - 1)] || 1) : WRITING_FROM_LEVEL2];
     })));
 
   nodes.push(sectionHead("Readings and reading lists"));

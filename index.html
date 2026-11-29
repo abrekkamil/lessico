@@ -29,6 +29,8 @@
     /* one colour per rung of the ladder */
     --s0:#8a94a8; --s1:#0ea5e9; --s2:#8b5cf6; --s3:#f59e0b; --s4:#10b981;
     --k-gaps:#ec4899; --k-translate:#14b8a6;
+    /* one colour per study in the Progress chart, in this order */
+    --a-words:#0ea5e9; --a-reading:#e48a00; --a-practice:#14b8a6; --a-grammar:#5b5bf0; --a-songs:#ec4899;
     --shadow-sm:0 1px 2px rgba(20,21,43,.05);
     --shadow:0 1px 2px rgba(20,21,43,.04), 0 8px 24px -10px rgba(20,21,43,.12);
     --shadow-lg:0 18px 40px -18px rgba(76,60,220,.55);
@@ -50,6 +52,7 @@
       --bad:#ff6d72; --bad-soft:rgba(255,109,114,.14);
       --warn:#fbbf24; --warn-soft:rgba(251,191,36,.15);
       --masc:#78aeff; --fem:#ff80ad;
+      --a-words:#0284c7; --a-reading:#d97706; --a-practice:#0d9488; --a-grammar:#6767fa; --a-songs:#db2777;
       --shadow-sm:none; --shadow:none;
       --shadow-lg:0 18px 44px -20px rgba(0,0,0,.8);
     }
@@ -335,6 +338,23 @@
   .chart i.on { background:linear-gradient(180deg,var(--primary-2),var(--primary)); }
   .chart span { font-size:10.5px; font-weight:700; color:var(--faint); }
   .chart .today span { color:var(--primary-text); }
+  /* the Progress chart: a column a day, a colour a study, stacked */
+  .chart.chart-days > button { flex:1; min-width:0; min-height:0; height:100%; padding:0; border:0;
+    background:none; box-shadow:none; display:flex; flex-direction:column; align-items:stretch;
+    justify-content:flex-end; gap:6px; cursor:pointer; }
+  .chart.chart-days .col { display:flex; flex-direction:column-reverse; gap:2px; }
+  .chart.chart-days .col i { border-radius:0; background:var(--c); }
+  .chart.chart-days .col i:last-child { border-radius:4px 4px 0 0; }
+  .chart.chart-days .col.none i { background:var(--surface2); }
+  .chart.chart-days span { text-align:center; }
+  .chart.chart-days > button.on span { color:var(--text); text-decoration:underline 2px; text-underline-offset:3px; }
+  .day-detail { margin-top:10px; font-size:13.5px; line-height:1.5; color:var(--muted); }
+  .day-detail b { color:var(--text); }
+  .study-facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .study-facts div { background:var(--surface2); border-radius:12px; padding:10px 12px; font-size:13px;
+    color:var(--muted); }
+  .study-facts:first-child { margin-top:0; }
+  .study-facts b { display:block; font-family:var(--display); font-size:20px; color:var(--text); }
   /* every box of a level on one row: seven flashcard boxes, six in Level 2 */
   .boxes { display:grid; grid-template-columns:repeat(var(--n,6),minmax(0,1fr)); gap:6px; margin-top:12px; }
   @media (max-width:420px) {
@@ -938,6 +958,8 @@ async function save(s) {
     if (hasWords) s.id = key;
   }
   s.saved_at = nowStr();
+  // the sync's own saves are not news; anything else waits to go up
+  if (s === state && !syncing) noteChange();
   await idbSet(key, s);
   if (s === state) {
     await idbSet("last_open", key);
@@ -1396,6 +1418,108 @@ function streak(byDay) {
     n++;
   }
 }
+/* ------------------------------------------------------- the other studies
+   Word answers have the review log. Reading, grammar, building sentences,
+   free practice and songs keep a count per day instead, filed under this
+   device so that two devices never overwrite each other's day when they
+   sync: studies[device][day] = { reading: [done, right], ..., at }. */
+const STUDY_KINDS = ["reading", "grammar", "sentences", "practice", "songs"];
+const ACTIVITY = [["words", "Words", "var(--a-words)"], ["reading", "Reading", "var(--a-reading)"],
+  ["practice", "Sentences & practice", "var(--a-practice)"], ["grammar", "Grammar", "var(--a-grammar)"],
+  ["songs", "Songs", "var(--a-songs)"]];
+const okDevice = id => /^[a-z0-9]{6,32}$/.test(id || "");
+const okDay = day => /^\d{4}-\d\d-\d\d$/.test(day || "");
+const isRecord = value => !!value && typeof value === "object" && !Array.isArray(value);
+function deviceId() {
+  if (!okDevice(prefs.device)) {
+    prefs.device = (self.crypto && crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "").slice(0, 16)
+      : Math.random().toString(36).slice(2, 12) + Date.now().toString(36)).toLowerCase();
+    savePrefs();
+  }
+  return prefs.device;
+}
+function logStudy(kind, done, right) {
+  if (!state || !done) return;
+  if (!isRecord(state.studies)) state.studies = {};
+  const device = deviceId(), day = todayStr();
+  const mine = isRecord(state.studies[device]) ? state.studies[device] : (state.studies[device] = {});
+  const rec = isRecord(mine[day]) ? mine[day] : (mine[day] = {});
+  const [d, r] = Array.isArray(rec[kind]) ? rec[kind] : [0, 0];
+  rec[kind] = [d + done, r + (right || 0)];
+  rec.at = nowStr();
+}
+/* Everything done, day by day and every device together: words from the
+   review log, the rest from the study counts. */
+function activityDays(s) {
+  s = s || state;
+  const days = new Map();
+  const add = (day, key, n, right) => {
+    if (!n) return;
+    const rec = days.get(day) || {};
+    const [d, r] = rec[key] || [0, 0];
+    rec[key] = [d + n, r + right];
+    days.set(day, rec);
+  };
+  for (const r of s.reviews || []) {
+    const day = (r[1] || "").slice(0, 10);
+    if (day) add(day, "words", 1, r[4] === "correct" ? 1 : 0);
+  }
+  for (const byDay of Object.values(isRecord(s.studies) ? s.studies : {}))
+    for (const [day, rec] of Object.entries(isRecord(byDay) ? byDay : {}))
+      if (okDay(day) && isRecord(rec))
+        for (const kind of STUDY_KINDS)
+          if (Array.isArray(rec[kind])) add(day, kind, +rec[kind][0] || 0, +rec[kind][1] || 0);
+  return days;
+}
+const dayTotal = rec => rec ? Object.values(rec).reduce((t, [d]) => t + d, 0) : 0;
+// the chart puts building sentences and free practice together
+const seriesOf = (rec, key) => !rec ? 0 : key === "practice"
+  ? ((rec.sentences || [0])[0] + (rec.practice || [0])[0]) : (rec[key] || [0])[0];
+/* A song keeps its best and its last score for each game. */
+const SONG_GAMES = [["gaps", "Fill gaps"], ["lines", "Lines"], ["words", "Words"], ["match", "Match"]];
+function logSong(record, game, right, total) {
+  if (!state || !total) return;
+  logStudy("songs", total, right);
+  if (!isRecord(state.songs)) state.songs = {};
+  const id = String(record.id), at = nowStr();
+  const song = isRecord(state.songs[id]) ? state.songs[id]
+    : (state.songs[id] = { id, track: record.trackName || "", artist: record.artistName || "", games: {} });
+  if (!isRecord(song.games)) song.games = {};
+  const g = isRecord(song.games[game]) ? song.games[game] : (song.games[game] = { plays: 0 });
+  g.plays = (g.plays || 0) + 1;
+  g.last = [right, total];
+  if (!Array.isArray(g.best) || right / total > g.best[0] / g.best[1] ||
+      (right / total === g.best[0] / g.best[1] && total > g.best[1])) g.best = [right, total];
+  g.at = song.at = at;
+  save();
+}
+/* Two copies of a song's scores: the better best of each game, the later
+   last score, and the most plays either has counted. */
+function mergeSong(mine, theirs) {
+  if (!isRecord(mine)) return theirs;
+  const games = {};
+  for (const [game] of SONG_GAMES) {
+    const a = isRecord(mine.games) && isRecord(mine.games[game]) ? mine.games[game] : null;
+    const b = isRecord(theirs.games) && isRecord(theirs.games[game]) ? theirs.games[game] : null;
+    if (!a || !b) { if (a || b) games[game] = a || b; continue; }
+    const ratio = x => Array.isArray(x) && x[1] ? x[0] / x[1] : -1;
+    const later = (a.at || "") > (b.at || "") ? a : b;
+    games[game] = { plays: Math.max(a.plays || 0, b.plays || 0), last: later.last, at: later.at,
+                    best: ratio(a.best) >= ratio(b.best) ? a.best : b.best };
+  }
+  const newer = (mine.at || "") > (theirs.at || "") ? mine : theirs;
+  return { id: newer.id || mine.id, track: newer.track || mine.track || theirs.track,
+           artist: newer.artist || mine.artist || theirs.artist, at: newer.at, games };
+}
+// "today", "yesterday", "3 days ago", for a stamp from nowStr()
+function agoDay(stamp) {
+  const t = Date.parse(stamp ? stamp + (/(Z|[+-]\d\d:?\d\d)$/.test(stamp) ? "" : "Z") : "");
+  if (isNaN(t)) return "";
+  const [y, m, d] = localDate(new Date(t)).split("-").map(Number);
+  const [ty, tm, td] = todayStr().split("-").map(Number);
+  const n = Math.round((new Date(ty, tm - 1, td) - new Date(y, m - 1, d)) / 864e5);
+  return n <= 0 ? "today" : n === 1 ? "yesterday" : `${n} days ago`;
+}
 function since(stamp) {
   if (!stamp) return "";
   const t = Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(stamp) ? stamp : stamp + "Z");
@@ -1625,8 +1749,8 @@ function home() {
   if (!state || !state.cards.length) return setup();
   cameFrom = "";
   const c = counts();
-  const days = reviewDays();
-  const run = streak(days), today = days.get(todayStr()) || 0;
+  const days = activityDays();
+  const run = streak(days), today = dayTotal(days.get(todayStr()));
 
   const top = el("div", "topline");
   top.appendChild(el("div", "brand", '<span class="mark">L</span><span>Lessico</span>'));
@@ -1717,7 +1841,7 @@ function home() {
   const syncRow = listItem({
     lead: icobox("cloud", "var(--s1)"),
     title: cfg.url ? (cfg.last ? `Synced ${since(cfg.last)}` : "Not synced yet") : "Sync is not set up",
-    detail: cfg.url ? (cfg.auto ? "Syncs by itself when you open and finish" : "Newer answer wins, card by card")
+    detail: cfg.url ? (cfg.auto ? "Syncs by itself as you go" : "Newer answer wins, card by card")
                     : "Keep the phone and the desktop in step",
     onTap: cfg.url ? null : cloudScreen,
     end: cfg.url ? "" : icon("chevron")
@@ -1741,6 +1865,8 @@ function home() {
   show([top, hero, sectionHead("Practise"), grid, free,
         sectionHead("Your words", "Details", progressScreen), ladder,
         sectionHead("More"), more], tabBar("home"));
+  homeVersion = screenVersion;
+  syncIfPending("home");
 }
 
 /* ---------------------------------------------------------------- session */
@@ -2488,6 +2614,7 @@ function learnFirst(book, t, words) {
 async function readScreen(view) {
   view = view || "texts";
   setProgress("", 0); chrome(false);
+  syncIfPending("reading");            // e.g. words added in the text just left
   const book = await loadBook();
   const r = reading();
   const mine = readingWords();
@@ -3761,7 +3888,8 @@ async function openSong(record) {
   }
   const lower = word => word.toLocaleLowerCase(lang === "tr" ? "tr-TR" : undefined);
   // the end of a game: how it went, the words to look at again, once more
-  function gameOver(box, title, how, missed, again) {
+  function gameOver(box, title, how, missed, again, score) {
+    if (score) logSong(record, score.game, score.right, score.total);
     box.replaceChildren(el("h2", "", esc(title)), el("div", "song-score", how));
     if (book && missed.length) {
       box.appendChild(el("div", "label", "Have another look"));
@@ -3938,7 +4066,8 @@ async function openSong(record) {
       for (const g of gaps) if (g.missed && !seen.has(foldText(g.word))) { seen.add(foldText(g.word)); missed.push(g); }
       const right = gaps.filter(g => !g.missed).length;
       gameOver(status, "Fill the gaps", `<b>${right} of ${gaps.length}</b> right first time.` +
-        (right === gaps.length ? " Every one!" : ""), missed, () => gapGame(level));
+        (right === gaps.length ? " Every one!" : ""), missed, () => gapGame(level),
+        { game: "gaps", right, total: gaps.length });
     }
     place(false);
     if (canHear()) { try { player.seekTo(0, true); player.playVideo(); } catch { /* the player is gone */ } }
@@ -4056,7 +4185,8 @@ async function openSong(record) {
             r++;
             if (r < rounds.length) round();
             else gameOver(box, "Put the lines in order", `<b>${clean} of ${rounds.length}</b> in order without a slip.` +
-              (clean === rounds.length ? " Every one!" : ""), [], () => orderGame("lines"));
+              (clean === rounds.length ? " Every one!" : ""), [], () => orderGame("lines"),
+              { game: "lines", right: clean, total: rounds.length });
           }));
         });
         tiles.appendChild(tile);
@@ -4179,7 +4309,8 @@ async function openSong(record) {
           r++;
           if (r < picks.length) return round();
           gameOver(box, "Put the words in order", `<b>${clean} of ${picks.length}</b> lines right at the first try.` +
-            (clean === picks.length ? " Every one!" : ""), [], () => orderGame("words"));
+            (clean === picks.length ? " Every one!" : ""), [], () => orderGame("words"),
+            { game: "words", right: clean, total: picks.length });
         });
         check.replaceWith(result, next);
         playSpan(lines[i].time - 0.2, lineEnd(i) + 0.3);
@@ -4261,7 +4392,8 @@ async function openSong(record) {
             if (r < rounds.length) return round();
             const missed = chosen.filter(x => x.missed);
             gameOver(box, "Match the words", `<b>${chosen.length - missed.length} of ${chosen.length}</b> matched at the first try.` +
-              (missed.length ? "" : " Every one!"), missed, matchGame);
+              (missed.length ? "" : " Every one!"), missed, matchGame,
+              { game: "match", right: chosen.length - missed.length, total: chosen.length });
           }));
           return;
         }
@@ -4406,6 +4538,7 @@ function readingSummary(book, t, list) {
   // each answer is kept, right or wrong, and travels to the other devices
   r.done[t.id] = { score: right, total: list.length, at: nowStr(),
                    answers: list.map((q, i) => !!readSession.answers[i]) };
+  logStudy("reading", list.length, right);
   save();
   autoSync("text finished");
   const recalled = Object.values(readSession.recall);
@@ -5178,10 +5311,11 @@ function adoptCard(target, data, row) {
 }
 
 function cloudSync(quiet) {
-  return exclusive(() => syncCollection(state)).then(summary => {
+  // what is unsent now goes with this sync; a failed one leaves it waiting
+  return exclusive(() => { pendingSync = false; return syncCollection(state); }).then(summary => {
     if (!quiet) notify(summary);
     return summary;
-  });
+  }, e => { pendingSync = true; throw e; });
 }
 
 /* Works on the collection it was given from start to finish, so switching
@@ -5326,6 +5460,13 @@ async function syncReading(target, cfg) {
   const grammarTopics = (target.grammar && target.grammar.topics) || {};
   for (const [id, g] of Object.entries(grammarTopics))
     if (g && g.last_studied) add("grammar:" + id, g.last_studied, g);
+  // this device's study counts, a row a day, and each song's scores
+  const me = okDevice(prefs.device) ? prefs.device : "";
+  const myDays = me && isRecord(target.studies) && isRecord(target.studies[me]) ? target.studies[me] : {};
+  for (const [day, rec] of Object.entries(myDays))
+    if (okDay(day) && isRecord(rec) && rec.at) add(`day:${me}:${day}`, rec.at, rec);
+  for (const [id, song] of Object.entries(isRecord(target.songs) ? target.songs : {}))
+    if (isRecord(song) && song.at) add("song:" + id, song.at, song);
 
   const pulled = await pullChanged(cfg, "reading", "item,updated_at,state", "updated_at",
                                    "reading_seq", "reading_to", "", "item");
@@ -5354,6 +5495,19 @@ async function syncReading(target, cfg) {
         target.grammar.topics[id] = { ...st, ...(steps ? { steps_done: steps } : {}) };
         took++;
       } else if (steps) mine.steps_done = steps;
+    } else if (kind === "day") {
+      // another device's day; this device's own days are only ever sent
+      const [device, day] = id.split(":");
+      if (!okDevice(device) || !okDay(day) || device === prefs.device || !isRecord(st)) continue;
+      if (!isRecord(target.studies)) target.studies = {};
+      const theirs = isRecord(target.studies[device]) ? target.studies[device] : (target.studies[device] = {});
+      if (!isRecord(theirs[day]) || (st.at || "") > (theirs[day].at || "")) { theirs[day] = st; took++; }
+    } else if (kind === "song") {
+      if (!/^\d{1,12}$/.test(id) || !isRecord(st)) continue;
+      if (!isRecord(target.songs)) target.songs = {};
+      const before = JSON.stringify(target.songs[id] || null);
+      target.songs[id] = mergeSong(target.songs[id], { ...st, id });
+      if (JSON.stringify(target.songs[id]) !== before) took++;
     } else if (kind === "word") {
       if (!r.words[id]) { r.words[id] = { text: st.text || "", at: st.at || row.updated_at }; took++; }
       const card = index.get(id);
@@ -5385,6 +5539,8 @@ async function syncReading(target, cfg) {
     row.item.startsWith("text:") ? (r.done[row.item.slice(5)] || {}).at === row.state.at
     : row.item.startsWith("grammar:")
       ? ((target.grammar.topics || {})[row.item.slice(8)] || {}).last_studied === row.state.last_studied
+    : row.item.startsWith("song:")
+      ? ((target.songs || {})[row.item.slice(5)] || {}).at === row.state.at
     : true);
   for (let i = 0; i < send.length; i += 300)
     await cloudRequest("POST", "reading", send.slice(i, i + 300), cfg);
@@ -5463,14 +5619,49 @@ async function pushMine() {
   home();
 }
 
-async function autoSync(reason) {
+/* Syncing by itself. Besides opening the app and finishing something, it
+   goes when you come back to the menu or leave a session or a text with
+   work unsent, a minute after the last change, when the app goes to the
+   background (an Android phone may never bring it back), and when it comes
+   back after a while. `quietly` keeps the toast for news: words taken in,
+   or a failure that is not just being offline. */
+let pendingSync = false, pendingTimer = null, autoFailedAt = 0, homeVersion = -1;
+function noteChange() {
+  pendingSync = true;
+  clearTimeout(pendingTimer);
+  pendingTimer = setTimeout(() => {
+    if (pendingSync && !document.body.classList.contains("session")) autoSync("a minute on", true);
+  }, 60000);
+}
+function syncIfPending(reason) {
+  // offline, it waits a couple of minutes rather than trying at every screen
+  if (pendingSync && Date.now() - autoFailedAt > 120000) autoSync(reason, true);
+}
+async function autoSync(reason, quietly) {
   const cfg = cloudSettings();
   if (!cfg.auto || !cfg.url || !cfg.key) return;
   try {
     const summary = await cloudSync(true);
-    flash(summary);
-  } catch (e) { flash(e.offline ? "Offline: answers will sync next time." : "Sync failed: " + e.message); }
+    autoFailedAt = 0;
+    const took = lastSync && lastSync.took;
+    if (!quietly || took) flash(summary);
+    // words from the other device change the counts on the home screen
+    if (took && screenVersion === homeVersion) home();
+  } catch (e) {
+    autoFailedAt = Date.now();
+    if (!quietly || !e.offline)
+      flash(e.offline ? "Offline: answers will sync next time." : "Sync failed: " + e.message);
+  }
 }
+document.addEventListener("visibilitychange", () => {
+  if (!state) return;
+  if (document.visibilityState === "hidden") {
+    if (pendingSync) autoSync("left the app", true);
+    return;
+  }
+  const last = Date.parse((cloudSettings().last || "") + "Z");
+  if (pendingSync || isNaN(last) || Date.now() - last > 5 * 6e4) autoSync("back", true);
+});
 
 let flashTimer = null;
 function flash(text) {
@@ -5652,10 +5843,10 @@ function wordsScreen(options) {
 
 function progressScreen() {
   chrome(false);
-  const days = reviewDays();
+  const days = activityDays();
   const fortnight = [];
   for (let i = 13; i >= 0; i--) fortnight.push(localDate(new Date(Date.now() - i * 864e5)));
-  const answered = fortnight.reduce((sum, d) => sum + (days.get(d) || 0), 0);
+  const answered = fortnight.reduce((sum, d) => sum + dayTotal(days.get(d)), 0);
   const total = Math.max(state.cards.length, 1);
 
   const stats = el("div", "stats");
@@ -5709,27 +5900,215 @@ function progressScreen() {
   }
   boxes.appendChild(grid);
 
-  // the last fortnight, from the review log both devices share
-  const activity = el("div", "card");
-  activity.appendChild(el("h2", "", "Last 14 days"));
-  activity.appendChild(el("div", "muted",
-    `${answered} answer${answered === 1 ? "" : "s"}, ${
-      fortnight.filter(d => days.get(d)).length} days with practice.`));
-  const peak = Math.max(1, ...fortnight.map(d => days.get(d) || 0));
-  const chart = el("div", "chart");
+  show([pageHead("Progress"), stats, activityCard(days, fortnight, answered),
+        sectionHead("Words", "All words", () => wordsScreen()), ladder, flashBoxes, boxes,
+        sectionHead("Reading", "Open", () => readScreen()), readingProgress(),
+        sectionHead("Grammar", "Open", grammarScreen), grammarProgress(),
+        sectionHead("Sentences & practice"), practiceProgress(days),
+        sectionHead("Songs", "Open", songScreen), songsProgress()], tabBar("progress"));
+}
+
+/* The last fortnight: a column a day, a colour a study. Tap a day for its
+   numbers; the legend has the fortnight's. */
+function activityCard(days, fortnight, answered) {
+  const card = el("div", "card");
+  card.appendChild(el("h2", "", "Last 14 days"));
+  card.appendChild(el("div", "muted",
+    `${answered} answer${answered === 1 ? "" : "s"} across your studies, ${
+      fortnight.filter(d => dayTotal(days.get(d))).length} days with practice.`));
+  const peak = Math.max(1, ...fortnight.map(d => dayTotal(days.get(d))));
+  const chart = el("div", "chart chart-days");
+  const detail = el("div", "day-detail");
+  detail.setAttribute("aria-live", "polite");
   const today = todayStr();
+  const dateOf = day => { const [y, m, d] = day.split("-").map(Number); return new Date(y, m - 1, d); };
+  const parts = rec => ACTIVITY.map(([key, name]) => [name, seriesOf(rec, key)]).filter(([, n]) => n);
+  function pick(day, col) {
+    chart.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === col));
+    const list = parts(days.get(day));
+    detail.innerHTML = `<b>${esc(dateOf(day).toLocaleDateString(undefined,
+      { weekday: "long", day: "numeric", month: "short" }))}</b> · ` +
+      (list.length ? list.map(([name, n]) => `${esc(name)} ${n}`).join(" · ") : "nothing yet");
+  }
   for (const day of fortnight) {
-    const n = days.get(day) || 0;
-    const [y, m, d] = day.split("-").map(Number);
-    const col = el("div", day === today ? "today" : "",
-      `<i class="${n ? "on" : ""}" style="height:${Math.max(4, Math.round(106 * n / peak))}px"></i>` +
-      `<span>${"SMTWTFS"[new Date(y, m - 1, d).getDay()]}</span>`);
-    col.title = `${day}: ${n}`;
+    const rec = days.get(day), n = dayTotal(rec);
+    const col = el("button", day === today ? "today" : "");
+    const stack = el("div", "col" + (n ? "" : " none"));
+    if (n) {
+      for (const [key, , colour] of ACTIVITY) {
+        const v = seriesOf(rec, key);
+        if (!v) continue;
+        const seg = el("i");
+        seg.style.setProperty("--c", colour);
+        seg.style.height = `${Math.max(2, Math.round(98 * v / peak))}px`;
+        stack.appendChild(seg);
+      }
+    } else {
+      const seg = el("i");
+      seg.style.height = "4px";
+      stack.appendChild(seg);
+    }
+    col.append(stack, el("span", "", "SMTWTFS"[dateOf(day).getDay()]));
+    col.setAttribute("aria-label", `${day}: ${n ? parts(rec).map(([name, v]) => `${name} ${v}`).join(", ") : "nothing"}`);
+    col.addEventListener("click", () => pick(day, col));
     chart.appendChild(col);
   }
-  activity.appendChild(chart);
+  const legend = el("div", "legend");
+  for (const [key, name, colour] of ACTIVITY)
+    legend.appendChild(el("div", "", `<span class="dot" style="--c:${colour}"></span>${esc(name)}<b>${
+      fortnight.reduce((t, d) => t + seriesOf(days.get(d), key), 0)}</b>`));
+  card.append(chart, detail, legend);
+  pick(today, chart.lastChild);
+  return card;
+}
 
-  show([pageHead("Progress"), stats, ladder, flashBoxes, boxes, activity], tabBar("progress"));
+const pct = (right, done) => done ? `${Math.round(100 * right / done)}%` : "–";
+function facts(list) {
+  const box = el("div", "study-facts");
+  for (const [value, label] of list) box.appendChild(el("div", "", `<b>${value}</b>${esc(label)}`));
+  return box;
+}
+
+/* Reading: texts finished, level by level, with their scores. */
+function readingProgress() {
+  const card = el("div", "card bars");
+  const book = books[speechLang()];
+  if (!book) {
+    card.appendChild(el("div", "muted", "Loading the texts…"));
+    // the card leaves the page with its screen, so being on it is the test
+    loadBook().then(loaded => {
+      if (!card.isConnected) return;
+      if (loaded) card.replaceWith(readingProgress());
+      else card.replaceChildren(el("div", "muted", "No reading texts for this language yet."));
+    });
+    return card;
+  }
+  const r = reading();
+  const finished = book.texts.filter(t => r.done[t.id]);
+  const scored = finished.map(t => r.done[t.id]).filter(d => d.total);
+  const right = scored.reduce((n, d) => n + (d.score || 0), 0);
+  const asked = scored.reduce((n, d) => n + d.total, 0);
+  card.appendChild(el("h2", "", `${finished.length} of ${book.texts.length} texts read`));
+  card.appendChild(el("div", "muted", finished.length
+    ? "Each level’s texts, and how many you have finished."
+    : "Finish a text and answer its questions to see it here."));
+  for (const [level, name, colour] of LEVELS) {
+    const texts = book.texts.filter(t => t.level === level);
+    if (!texts.length) continue;
+    const n = texts.filter(t => r.done[t.id]).length, share = Math.round(100 * n / texts.length);
+    card.appendChild(el("div", "bar-row",
+      `<div class="bar-label"><span class="dot" style="--c:${colour}"></span>${level} · ${esc(name)}` +
+      `<b>${n}</b><small>of ${texts.length}</small></div>` +
+      `<div class="meter"><i style="--c:${colour};width:${share}%"></i></div>`));
+  }
+  const last = finished.slice().sort((a, b) => (r.done[b.id].at || "").localeCompare(r.done[a.id].at || ""))[0];
+  card.appendChild(facts([
+    [pct(right, asked), "questions right"],
+    [Object.keys(r.words).length, "words added while reading"]]));
+  if (last) {
+    const d = r.done[last.id];
+    card.appendChild(el("div", "day-detail", `Last: <b>${esc(last.title)}</b>` +
+      (d.total ? `, ${d.score} of ${d.total}` : "") + `, ${agoDay(d.at)}`));
+  }
+  return card;
+}
+
+/* Grammar: lessons learned, waiting for review, and the scores. */
+function grammarProgress() {
+  const card = el("div", "card bars");
+  const index = grammarData.index;
+  if (!index) {
+    card.appendChild(el("div", "muted", "Loading the lessons…"));
+    loadGrammarIndex().then(() => {
+      if (card.isConnected) card.replaceWith(grammarProgress());
+    }).catch(() => { if (card.isConnected) card.replaceChildren(el("div", "muted", "The lessons could not be loaded.")); });
+    return card;
+  }
+  const lang = speechLang();
+  const topics = (index.topics || []).filter(t => t.language === lang && t.status === "ready");
+  if (!topics.length) {
+    card.appendChild(el("div", "muted", "No grammar lessons for this language yet."));
+    return card;
+  }
+  const records = topics.map(t => [t, grammarProgressOf(t.id)]);
+  const learned = records.filter(([, p]) => p && p.completed_at);
+  const due = learned.filter(([, p]) => p.next_due && p.next_due <= todayStr()).length;
+  const started = records.filter(([, p]) => p && !p.completed_at &&
+    (p.last_studied || p.attempts || Object.keys(p.steps_done || {}).length)).length;
+  const tested = records.filter(([, p]) => p && p.best_score !== undefined);
+  const share = Math.round(100 * learned.length / topics.length);
+  card.appendChild(el("h2", "", `${learned.length} of ${topics.length} lessons learned`));
+  card.appendChild(el("div", "bar-row",
+    `<div class="bar-label"><span class="dot" style="--c:var(--a-grammar)"></span>Learned` +
+    `<b>${learned.length}</b><small>${share}%</small></div>` +
+    `<div class="meter"><i style="--c:var(--a-grammar);width:${share}%"></i></div>`));
+  card.appendChild(facts([
+    [due, due === 1 ? "lesson due for review" : "lessons due for review"],
+    [started, "in progress"],
+    [tested.length ? `${Math.round(tested.reduce((n, [, p]) => n + p.best_score, 0) / tested.length)}%` : "–",
+     "average best test"],
+    [records.reduce((n, [, p]) => n + ((p && p.attempts) || 0), 0), "tests taken"]]));
+  const last = records.filter(([, p]) => p && p.last_studied)
+    .sort((a, b) => b[1].last_studied.localeCompare(a[1].last_studied))[0];
+  if (last) {
+    const [t, p] = last;
+    card.appendChild(el("div", "day-detail", `Last: <b>${esc(t.title_en || t.title_target || t.id)}</b>` +
+      (p.last_score !== undefined ? `, ${p.last_score}%` : "") + `, ${agoDay(p.last_studied)}`));
+  }
+  return card;
+}
+
+/* Building sentences and free practice: answers and how many were right,
+   counted from the day this version arrived. */
+function practiceProgress(days) {
+  const card = el("div", "card");
+  const sum = (kind, from) => [...days].filter(([day]) => !from || day >= from)
+    .reduce(([d, r], [, rec]) => { const [x, y] = rec[kind] || [0, 0]; return [d + x, r + y]; }, [0, 0]);
+  const since14 = localDate(new Date(Date.now() - 13 * 864e5));
+  const [sAll, sRight] = sum("sentences"), [pAll, pRight] = sum("practice");
+  const [s14] = sum("sentences", since14), [p14] = sum("practice", since14);
+  if (!sAll && !pAll) {
+    card.appendChild(el("div", "muted", "Build some sentences or play a round of Free practice, " +
+      "and your answers show here."));
+    return card;
+  }
+  card.appendChild(facts([
+    [sAll, "sentences built"], [pct(sRight, sAll), "built before the answer was shown"],
+    [pAll, "free practice answers"], [pct(pRight, pAll), "right in free practice"]]));
+  card.appendChild(el("div", "day-detail", `Last 14 days: <b>${s14}</b> sentence${s14 === 1 ? "" : "s"}, ` +
+    `<b>${p14}</b> free practice answer${p14 === 1 ? "" : "s"}.`));
+  return card;
+}
+
+/* Songs: each one played, with its best score in every game. */
+function songsProgress() {
+  const songs = Object.values(isRecord(state.songs) ? state.songs : {}).filter(isRecord)
+    .sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  if (!songs.length) {
+    const card = el("div", "card");
+    card.appendChild(el("div", "muted", "Play one of a song’s games and its best scores show here."));
+    return card;
+  }
+  const wrap = el("div");
+  const plays = songs.reduce((n, s) => n + Object.values(s.games || {}).reduce((m, g) => m + (g.plays || 0), 0), 0);
+  const summary = el("div", "card");
+  wrap.appendChild(summary);
+  summary.appendChild(facts([[songs.length, songs.length === 1 ? "song practised" : "songs practised"],
+                          [plays, plays === 1 ? "game played" : "games played"]]));
+  const list = el("div", "list");
+  for (const song of songs.slice(0, 8)) {
+    const best = SONG_GAMES.filter(([game]) => Array.isArray((song.games || {})[game]?.best))
+      .map(([game, name]) => `${name} ${song.games[game].best[0]}/${song.games[game].best[1]}`);
+    list.appendChild(listItem({ lead: icobox("music", "var(--a-songs)"), title: esc(song.track || "A song"),
+      detail: esc([song.artist, best.join(" · ")].filter(Boolean).join(" — ")),
+      end: `<small class="muted">${esc(agoDay(song.at))}</small>`,
+      onTap: async () => {
+        try { await openSong(await lrclib(`/get/${encodeURIComponent(song.id)}`)); }
+        catch (e) { flash("That song could not be opened: " + e.message); }
+      } }));
+  }
+  wrap.appendChild(list);
+  return wrap;
 }
 
 function sortingScreen() {
@@ -6874,6 +7253,7 @@ function grammarStepSummary() {
   const progress = grammarProgressRecord(plan.entry.id);
   progress.steps_done = { ...(progress.steps_done || {}), [key]: done };
   progress.last_studied = nowStr();
+  logStudy("grammar", results.length, results.filter(r => r.correct || r.self_correct).length);
   save();
   autoSync("grammar step");
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
@@ -6919,6 +7299,7 @@ function grammarSummary() {
   } else if (!alreadyLearned || reviewWasDue) {
     progress.next_due = todayStr();
   }
+  logStudy("grammar", run.results.length, run.results.filter(r => r.correct || r.self_correct).length);
   save();
   autoSync("grammar lesson");            // so the other devices see it too
   setProgress("", 1); chrome(false); quitTo = null; grammarRun = null;
@@ -7233,6 +7614,7 @@ function sentenceNext() {
   sentenceQuestion(task);
 }
 function sentenceScore(task, right) {
+  logStudy("sentences", 1, right ? 1 : 0);
   if (right) sentenceRound.right++;
   else sentenceRound.missed.push(task);
   sentenceRound.i++;
@@ -7442,6 +7824,7 @@ function sentenceQuestion(task) {
 function sentenceSummary() {
   const done = sentenceRound;
   sentenceRound = null; quitTo = null;
+  save();                                // the count for Progress
   setProgress("", 1); chrome(false);
   const head = el("div", "center");
   head.appendChild(el("div", "done-mark", icon("write")));
@@ -7467,8 +7850,9 @@ function sentenceSummary() {
 
 /* ----------------------------------------------------------- free practice
    Any words, picked by level, kind and topic, in three small games. Nothing
-   here is graded: no card moves, nothing becomes due and nothing is logged,
-   so it can be played as often as you like. */
+   here is graded: no card moves, nothing becomes due and nothing goes in the
+   review log (only a count of answers, for Progress), so it can be played as
+   often as you like. */
 let play = null;
 const SPOS_NAME = { noun: "Nouns", verb: "Verbs", adj: "Adjectives", adv: "Adverbs", phrase: "Phrases",
                     func: "Small words", num: "Numbers", other: "Other" };
@@ -7578,6 +7962,7 @@ function playNext() {
   playFlip(card, out);
 }
 function playScore(card, right) {
+  logStudy("practice", 1, right ? 1 : 0);
   if (right) play.right++; else play.missed.push(card);
   play.i++;
   playNext();
@@ -7692,6 +8077,7 @@ function playType(card) {
 function playSummary() {
   const done = play;
   play = null; quitTo = null;
+  save();                                // the count for Progress
   setProgress("", 1); chrome(false);
   const head = el("div", "center");
   head.appendChild(el("div", "done-mark", icon("play")));
@@ -7862,7 +8248,7 @@ function cloudScreen() {
   const check = document.createElement("input");
   check.type = "checkbox"; check.checked = cfg.url ? !!cfg.auto : !!connection.auto;
   const auto = el("label", "switch");
-  auto.appendChild(el("span", "", "Sync by itself when the app opens and when a session ends"));
+  auto.appendChild(el("span", "", "Sync by itself: when the app opens or you come back to it, when you finish or leave something, and when you switch away"));
   auto.appendChild(check);
 
   const status = el("div", "list");
@@ -8147,6 +8533,9 @@ async function importFile(payload, quiet) {
               // has not taken in yet, survive downloading the words again
               ...(base && base.reading ? { reading: base.reading } : {}),
               ...(base && base.grammar ? { grammar: base.grammar } : {}),
+              // and so do the other studies' counts and the songs' scores
+              ...(base && base.studies ? { studies: base.studies } : {}),
+              ...(base && base.songs ? { songs: base.songs } : {}),
               cloud };
     // a re-imported collection must not undo progress made here
     let kept = 0;
@@ -8271,7 +8660,8 @@ function setup() {
 
 quitBtn.addEventListener("click", () => {
   if (speech) speech.cancel();
-  if (!play && !sentenceRound) save(); // the two free-practice modes change nothing to save
+  save();                              // free practice only adds to the counts for Progress
+  syncIfPending("left");               // what was done so far goes up now, not next time
   const to = quitTo || home;
   quitTo = null; play = null; sentenceRound = null;
   to();

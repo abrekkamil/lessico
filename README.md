@@ -72,8 +72,12 @@ at all: it pulls the words down from the same database.
 6. Phone → **Download from the database** on the welcome screen: paste the
    same three values, turn on the same switch, then **Download words**.
 
-After that neither device needs anything from you. Each sync sends only the
-cards that changed, so a session's worth is a few kilobytes and works fine on
+After that neither device needs anything from you. With its switch on, the
+phone syncs by itself when it opens and when you come back to it after a few
+minutes, when you finish or leave a session, a text or a lesson, when you
+return to the menu with work unsent, a minute after the last change, and as
+the app goes to the background, so nothing waits for the Sync button. Each
+sync sends only the cards that changed, so a session's worth is a few kilobytes and works fine on
 mobile data. The first one is larger because it seeds the table.
 
 **A word on the key.** The anon key is designed to sit in a public app, and
@@ -140,8 +144,19 @@ has not taken in yet, and keeps everything done in the Read tab.
 with a search box and filters, showing where each word sits: which level,
 which box, and when it is next due. Its box filter opens a complete list for
 any of the seven flashcard boxes or six Level 2 boxes. The box counts in
-Progress are tappable too. Progress also shows a streak and the last
-fortnight's activity.
+Progress are tappable too.
+
+Progress covers every study, not only words. The streak counts a day with
+any practice. **Last 14 days** stacks each day's answers by study (words,
+reading, sentences and free practice, grammar, songs); tap a day for its
+numbers. Below the word ladder and boxes come **Reading** (texts finished per
+level, questions right, words added while reading, the last text), **Grammar**
+(lessons learned, due for review and in progress, average best test),
+**Sentences & practice** (sentences built and free practice answers, with how
+many were right) and **Songs** (each song played, with its best score in
+every game). Sentences, free practice and song games are counted from this
+version on. The counts sync through the `reading` table, a row per device per
+day, so two phones add up rather than overwrite each other.
 
 **How Lessico works** on the Home screen is the in-app guide. It explains the
 recommended first steps, every box exercise and interval, the actual dates a

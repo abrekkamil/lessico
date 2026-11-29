@@ -249,6 +249,15 @@ remembered for that song on the device. A video whose owner forbids
 embedding says so and asks for another link. The song can also play
 anywhere else, with **Start** pressed as it begins.
 
+LRCLIB times its lyrics to one recording, and the picker gives its length.
+An official video is often longer (an intro, a closing scene). When the
+video's length differs from the lyrics' by more than a few seconds, LRCLIB
+is asked for the same song timed to the video's length and, if it has one,
+the card offers **Use those lyrics**. Otherwise it offers **First line now**,
+tapped as the first line is sung. Either way, and whenever a line's time or
+−1s/+1s lines the lyrics up with the video, the result is remembered for
+that song and video on the device.
+
 Each word is looked up in the reading texts' dictionary, including every
 form a text explains: words in your list are green, those due today are
 highlighted, and dictionary words you do not have yet are underlined. Tap
@@ -284,17 +293,21 @@ games. Nothing in them changes when words are due.
   **Hear the line** plays that line again. Playing on from the video itself
   shows the words passed. The end lists the words missed, each opening its
   word sheet.
-- **Order** puts the song back together in one of two ways.
-  *Words of a line* works like Build sentences: up to eight lines of three
-  to ten words, spread through the song, each in shuffled tiles (with one
-  word from elsewhere in the song when the line has four or more), built
-  again as sung, with the line's English as the cue when English is on.
-  The first word loses its capital unless the song writes it with one
-  elsewhere too (a name). Three tries, a hint, and the finished line shown
-  with its English and the device's voice, and played from the video.
-  *Lines of a verse* takes up to five sets of three to five lines, each from
-  one verse, shuffled; they are tapped in the order sung, and each line
-  placed plays from the video, with its English under it.
+- **Order** puts the song back together in one of two ways, over 25%,
+  50%, 75% or all of it, counted from its start (the choice is remembered,
+  and the card says how many lines or sets that is). Lines the song repeats
+  and lines of one or two words are left out, so the next line is the next
+  new line of the song.
+  *Words of a line* works like Build sentences: each line of three to
+  fourteen words in shuffled tiles (with one word from elsewhere in the
+  song when the line has four or more), built again as sung, with the
+  line's English as the cue when English is on. The first word loses its
+  capital unless the song writes it with one elsewhere too (a name). Three
+  tries, a hint, and the finished line shown with its English and the
+  device's voice, and played from the video.
+  *Lines of a verse* takes sets of three to five lines, each from one
+  verse, shuffled; they are tapped in the order sung, and each line placed
+  plays from the video, with its English under it.
 - **Match** pairs up to twelve of the song's words with their meanings,
   four or five at a time: your own words (with your meaning) and due words
   first, then nouns, verbs, adjectives and adverbs from the dictionary.

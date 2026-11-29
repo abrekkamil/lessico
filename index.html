@@ -689,6 +689,10 @@
   .match-grid button.wrong, .order-tiles button.wrong { border-color:var(--bad); background:var(--bad-soft);
     color:var(--bad); animation:song-shake .3s; }
   .song-next { width:100%; margin-top:12px; }
+  .song-amounts { margin:4px 0 6px; }
+  .song-counts { font-size:13.5px; }
+  .song-timing { margin:0 0 12px; font-size:14px; line-height:1.45; }
+  .song-timing > span { flex:1 1 100%; }
   .song-game .sentence-board { margin-top:12px; }
   .word-cue .lyric-en { margin:10px 0 0; font-size:17px; line-height:1.4; color:var(--text); font-weight:600; }
   .song-game .feedback:empty { display:none; }
@@ -3453,6 +3457,14 @@ async function openSong(record) {
   // a tapped word pauses the video here, and it plays on when the word's
   // sheet closes (a song playing elsewhere cannot be paused from here)
   let pausedForWord = false;
+  // the video playing here, and where the lyrics were lined up with it
+  let videoId = "";
+  function keepSync() {
+    if (!videoReady || !videoId) return;
+    const sync = { ...(prefs.songs?.sync || {}), [record.id]: { video: videoId, offset: Math.round(offset * 100) / 100 } };
+    prefs.songs = { ...(prefs.songs || {}), sync };
+    savePrefs();
+  }
   function pauseForWord() {
     if (!videoReady) return;
     try {
@@ -3481,14 +3493,15 @@ async function openSong(record) {
     play.innerHTML = icon("start") + "Continue";
   }
   function nudge(seconds) {
-    if (videoReady) offset += seconds;
+    if (videoReady) { offset += seconds; keepSync(); }
     else if (start === null) paused = Math.max(0, paused + seconds);
     else start -= seconds * 1000;
     tick();
   }
-  // “this line is playing now”: lines the lyrics up with what is heard
+  // “this line is playing now”: lines the lyrics up with what is heard,
+  // remembered for this song and video
   function syncTo(i) {
-    if (videoReady) offset = lines[i].time - videoTime();
+    if (videoReady) { offset = lines[i].time - videoTime(); keepSync(); }
     else if (start === null) { paused = lines[i].time; begin(); }
     else start = performance.now() - lines[i].time * 1000;
     tick();
@@ -3529,15 +3542,65 @@ async function openSong(record) {
     video.replaceChildren(
       el("div", "label", "Play the song here"),
       problem ? el("div", "warm", esc(problem)) : el("div", "muted",
-        "Find the song on YouTube, copy its link and paste it here. It is remembered for this song."),
+        "Find the song on YouTube, its official video or any other, copy the link and paste it here. " +
+        "It is remembered for this song." +
+        (timed && record.duration ? ` The lyrics are timed to ${clockText(record.duration)}; a longer video ` +
+          "(an intro, say) is lined up with one tap when its first line is sung." : "")),
       button(icon("search") + "Find it on YouTube", "soft small", () => window.open(
         "https://www.youtube.com/results?search_query=" +
         encodeURIComponent(`${record.trackName} ${record.artistName}`), "_blank", "noopener")),
       row);
   }
+  // When the video is not as long as the song the lyrics were timed to (an
+  // official video's intro, say), LRCLIB is asked for the same song timed to
+  // the video's length; failing that, the learner taps once as the first
+  // line is sung, and that is remembered for the song and video.
+  const timing = el("div", "warm song-timing hidden");
+  async function checkLength(id, kept) {
+    if (!timed || !record.duration) return;
+    let length = 0;
+    for (let n = 0; n < 20 && !length; n++) {
+      try { length = player.getDuration() || 0; } catch { return; }
+      if (!length) await new Promise(r => setTimeout(r, 500));
+    }
+    if (!length || videoId !== id || !timing.isConnected) return;
+    const gap = length - record.duration;
+    if (Math.abs(gap) <= 2.5) return;
+    let other = null;
+    try {
+      const found = (await lrclib(`/search?track_name=${encodeURIComponent(record.trackName)}` +
+        `&artist_name=${encodeURIComponent(record.artistName)}`)) || [];
+      other = found.filter(row => row.syncedLyrics && !row.instrumental && row.id !== record.id &&
+          Math.abs(row.duration - length) <= 2.5)
+        .sort((a, b) => Math.abs(a.duration - length) - Math.abs(b.duration - length))[0] || null;
+    } catch { /* LRCLIB is busy: the learner lines them up */ }
+    if (videoId !== id || !timing.isConnected) return;
+    const lengths = `This video is ${clockText(length)}; these lyrics are timed to ${clockText(record.duration)}.`;
+    if (other) {
+      timing.replaceChildren(el("span", "", esc(lengths) + ` LRCLIB has them timed to ${clockText(other.duration)}` +
+        (other.albumName ? ` (${esc(other.albumName)})` : "") + "."),
+        button("Use those lyrics", "small", () => {
+          prefs.songs = { ...(prefs.songs || {}), videos: { ...(prefs.songs?.videos || {}), [other.id]: id } };
+          savePrefs();
+          openSong(other);
+        }));
+    } else if (kept) return;
+    else {
+      const first = lines.findIndex(line => line.text && line.time !== null);
+      timing.replaceChildren(el("span", "", esc(lengths) + " Play it and tap <b>First line now</b> as the first " +
+        "line is sung (or any line's time as you hear it). It is remembered for this video."),
+        button("First line now", "small", () => {
+          syncTo(first);
+          timing.replaceChildren(el("span", "", "Lined up and remembered. If they drift, tap the time of the line you hear, or use −1s and +1s."));
+        }));
+    }
+    timing.classList.remove("hidden");
+  }
   async function playVideo(id) {
     prefs.songs = { ...(prefs.songs || {}), videos: { ...(prefs.songs?.videos || {}), [record.id]: id } };
     savePrefs();
+    videoId = id;
+    timing.classList.add("hidden");
     const holder = el("div");
     const frame = el("div", "song-player");
     frame.appendChild(holder);
@@ -3551,8 +3614,11 @@ async function openSong(record) {
       playerVars: { playsinline: 1, rel: 0 },
       events: {
         onReady: () => {
-          videoReady = true; offset = 0; play.style.display = "none";
+          const kept = (prefs.songs?.sync || {})[record.id];
+          videoReady = true; offset = kept && kept.video === id ? kept.offset : 0;
+          play.style.display = "none";
           stopSong(); songTimer = setInterval(tick, 200); tick();
+          checkLength(id, kept && kept.video === id);
         },
         onError: event => videoPicker([101, 150].includes(event.data)
           ? "This video's owner does not allow it to play inside other apps. Try another link."
@@ -3635,6 +3701,7 @@ async function openSong(record) {
     paintEnglish();
   });
   card.append(englishSwitch, englishNote);
+  card.prepend(timing);
   if (timed) {
     controls.append(play, back1, fwd1, clock);
     card.appendChild(el("div", "muted song-note",
@@ -3846,24 +3913,25 @@ async function openSong(record) {
     if (canHear()) { try { player.seekTo(0, true); player.playVideo(); } catch { /* the player is gone */ } }
   }
 
-  // Order: the words of a line, or a few lines of a verse, put back in the
-  // order they are sung
-  function orderGame(kind) {
-    if (kind === "words") return wordOrderGame();
-    if (kind !== "lines") {
-      const intro = el("div", "card song-game");
-      const start = el("div", "song-game-start");
-      start.append(button("Words of a line", "primary", () => orderGame("words")),
-        button("Lines of a verse", "soft", () => orderGame("lines")));
-      intro.append(el("h2", "", "Put the song in order"),
-        el("div", "muted", "Words: one line at a time, its words shuffled, built again as it is sung. " +
-          "Lines: a few lines of a verse, shuffled, tapped in the order they are sung."),
-        start);
-      return stage.replaceChildren(intro);
-    }
-    // lines of a verse; each line placed is played from the video here
-    const box = el("div", "card song-game");
-    stage.replaceChildren(box);
+  // What Order works through, in the song's order from its start: the lines
+  // to build word by word (each once, of three to fourteen words) and the
+  // verses in sets of three to five lines. The learner takes a quarter,
+  // half, three quarters or all of them.
+  const wordsOf = text => [...String(text || "").matchAll(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}]+)*['’]?/gu)]
+    .map(m => m[0]);
+  const keyOf = word => sentenceFormKey(word, lang);
+  function linesToBuild() {
+    const seen = new Set(), out = [];
+    lines.forEach((line, i) => {
+      const words = wordsOf(line.text);
+      const key = keyOf(words.join(" "));
+      if (words.length < 3 || words.length > 14 || seen.has(key) || new Set(words.map(keyOf)).size < 3) return;
+      seen.add(key);
+      out.push({ i, words });
+    });
+    return out;
+  }
+  function verseSets() {
     const verses = [];
     let verse = [];
     lines.forEach((line, i) => {
@@ -3879,14 +3947,56 @@ async function openSong(record) {
       }
       return out;
     };
-    let sets = setsOf(verses);
-    if (sets.length < 3) sets = setsOf([verses.flat()]);
-    if (!sets.length) {
+    const sets = setsOf(verses);
+    return sets.length < 3 ? setsOf([verses.flat()]) : sets;
+  }
+  const AMOUNTS = [[25, "25%"], [50, "50%"], [75, "75%"], [100, "All"]];
+  const amount = () => AMOUNTS.some(([pct]) => pct === prefs.songs?.amount) ? prefs.songs.amount : 25;
+  const share = list => list.slice(0, Math.ceil(list.length * amount() / 100));
+  const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+  // Order: the words of a line, or a few lines of a verse, put back in the
+  // order they are sung
+  function orderGame(kind) {
+    if (kind === "words") return wordOrderGame();
+    if (kind !== "lines") {
+      const built = linesToBuild(), sets = verseSets();
+      const intro = el("div", "card song-game");
+      const amounts = el("div", "segment song-amounts");
+      const counts = el("div", "muted song-counts");
+      const amountButtons = AMOUNTS.map(([pct, label]) => amounts.appendChild(button(label, "", () => {
+        prefs.songs = { ...(prefs.songs || {}), amount: pct };
+        savePrefs();
+        paint();
+      })));
+      const words = button("Words of a line", "primary", () => orderGame("words"));
+      const verses = button("Lines of a verse", "soft", () => orderGame("lines"));
+      function paint() {
+        AMOUNTS.forEach(([pct], n) => amountButtons[n].classList.toggle("on", pct === amount()));
+        const lineCount = share(built).length, setCount = share(sets).length;
+        counts.textContent = (amount() === 100 ? "The whole song: " : "From the start of the song: ") +
+          `${count(lineCount, "line", "lines")} to build word by word, or ${count(setCount, "set", "sets")} of lines.`;
+        words.disabled = !lineCount;
+        verses.disabled = !setCount;
+      }
+      const start = el("div", "song-game-start");
+      start.append(words, verses);
+      intro.append(el("h2", "", "Put the song in order"),
+        el("div", "muted", "Words: one line at a time, its words shuffled, built again as it is sung. " +
+          "Lines: a few lines of a verse, shuffled, tapped in the order they are sung. " +
+          "Lines sung again, and lines of one or two words, are left out."),
+        el("div", "label", "How much of the song"), amounts, counts, start);
+      paint();
+      return stage.replaceChildren(intro);
+    }
+    // lines of a verse; each line placed is played from the video here
+    const box = el("div", "card song-game");
+    stage.replaceChildren(box);
+    const rounds = share(verseSets());
+    if (!rounds.length) {
       box.append(el("h2", "", "Put the lines in order"), el("div", "muted", "This song has too few different lines."));
       return;
     }
-    const rounds = sets.length <= 5 ? sets
-      : [...new Set([0, 1, 2, 3, 4].map(n => Math.round(n * (sets.length - 1) / 4)))].map(n => sets[n]);
     let r = 0, clean = 0;
     function round() {
       const set = rounds[r];
@@ -3939,9 +4049,6 @@ async function openSong(record) {
     const box = el("div", "card song-game");
     stage.replaceChildren(box);
     const locale = lang === "tr" ? "tr-TR" : lang || undefined;
-    const wordsOf = text => [...String(text || "").matchAll(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}]+)*['’]?/gu)]
-      .map(m => m[0]);
-    const keyOf = word => sentenceFormKey(word, lang);
     // a word the song writes with a capital inside a line is a name and keeps
     // it; any other first word loses its capital, which would give it away
     const names = new Set();
@@ -3950,21 +4057,11 @@ async function openSong(record) {
       ? word.charAt(0).toLocaleLowerCase(locale) + word.slice(1) : word;
     const songWords = new Map();
     for (const line of lines) for (const word of wordsOf(line.text)) if (word.length > 1) songWords.set(keyOf(word), word);
-    const seen = new Set(), usable = [];
-    lines.forEach((line, i) => {
-      const words = wordsOf(line.text);
-      const key = keyOf(words.join(" "));
-      if (words.length < 3 || words.length > 10 || seen.has(key) || new Set(words.map(keyOf)).size < 3) return;
-      seen.add(key);
-      usable.push({ i, words });
-    });
-    if (!usable.length) {
-      box.append(el("h2", "", "Put the words in order"), el("div", "muted", "This song has no lines of three to ten words."));
+    const picks = share(linesToBuild());
+    if (!picks.length) {
+      box.append(el("h2", "", "Put the words in order"), el("div", "muted", "This song has no lines of three words or more."));
       return;
     }
-    // up to eight lines, in the song's order and spread through it
-    const picks = usable.length <= 8 ? usable
-      : [...new Set(Array.from({ length: 8 }, (_, n) => Math.round(n * (usable.length - 1) / 7)))].map(n => usable[n]);
     let r = 0, clean = 0;
     function round() {
       const { i, words } = picks[r];

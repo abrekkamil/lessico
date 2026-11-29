@@ -648,6 +648,48 @@
   .song-controls > button { white-space:nowrap; }
   .song-controls > button.primary { flex:1 1 auto; }
   .song-clock { font-variant-numeric:tabular-nums; color:var(--muted); min-width:3.2em; text-align:right; }
+  /* English under the lyrics, and the song's games */
+  .lyric-col { flex:1 1 auto; min-width:0; }
+  .lyric-en { font-size:13.5px; line-height:1.35; color:var(--muted); margin:-3px 0 5px; }
+  .lyric-en:empty, .no-en .lyric-en { display:none; }
+  .song-switch { margin-top:12px; }
+  .song-en-note { font-size:12.5px; margin-top:2px; }
+  .song-en-note button { min-height:30px; padding:4px 10px; }
+  .song-modes { margin:0 0 12px; }
+  .song-modes button { padding:8px 4px; }
+  .song-game { margin-bottom:12px; }
+  .song-game .label { margin:14px 0 2px; font-size:12.5px; font-weight:800; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--muted); }
+  .song-score { font-size:15px; }
+  .song-game-start { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .song-game-start button { flex:1 1 140px; }
+  .gap { display:inline-block; min-width:2.5em; padding:0 2px; border-bottom:2px solid var(--primary);
+    color:var(--primary-text); font-weight:700; text-align:center; line-height:1.25; }
+  .gap.active { background:var(--primary-soft); border-radius:6px 6px 0 0; }
+  .gap.gap-right { border-color:var(--good); color:var(--good); }
+  .gap.gap-missed { border-color:var(--bad); color:var(--bad); }
+  .gap-ask { display:flex; flex-direction:column; gap:8px; margin:6px 0 12px; }
+  .opts.gap-opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0; }
+  .opts.gap-opts button { min-height:46px; justify-content:center; text-align:center; }
+  .gap-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .gap-verdict:empty { display:none; }
+  .song-game .gap-tools { margin-top:12px; }
+  .order-lines, .order-tiles { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+  .order-lines:empty { display:none; }
+  .order-line { padding:9px 12px; border-radius:12px; background:var(--good-soft); font-weight:600;
+    line-height:1.4; animation:rise .25s; }
+  .order-line .lyric-en { margin:2px 0 0; font-weight:400; }
+  .order-tiles button { justify-content:flex-start; text-align:left; min-height:48px; line-height:1.35; }
+  .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .match-grid > div { display:flex; flex-direction:column; gap:8px; }
+  .match-grid button { min-height:56px; justify-content:center; text-align:center; line-height:1.3;
+    padding:8px 10px; overflow-wrap:anywhere; }
+  .match-grid button.on { border-color:var(--primary); background:var(--primary-soft); color:var(--primary-text); }
+  .match-grid button.right { border-color:var(--good); background:var(--good-soft); color:var(--good); opacity:1; }
+  .match-grid button.wrong, .order-tiles button.wrong { border-color:var(--bad); background:var(--bad-soft);
+    color:var(--bad); animation:song-shake .3s; }
+  .song-next { width:100%; margin-top:12px; }
+  @keyframes song-shake { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
   .qcard .qtext { font-size:19px; font-weight:600; line-height:1.45; }
   .qcard .prompt { margin-bottom:6px; }
   .qcard .qen { margin-top:8px; font-size:14.5px; }
@@ -3214,30 +3256,115 @@ async function songScreen() {
   if (!touchScreen && !input.value) input.focus({ preventScroll: true });
 }
 
+/* English under each line: a machine translation from MyMemory
+   (mymemory.translated.net), free without a key for a few thousand
+   characters a day. A few lines go in each request, a line the song repeats
+   only once, and the English is kept only while the app is open. */
+const MYMEMORY = "https://api.mymemory.translated.net/get";
+const songEnglish = new Map();                  // LRCLIB id → Map(line → English)
+const utf8Size = text => new TextEncoder().encode(text).length;
+function plainEntities(text) {
+  if (!/&[#\w]+;/.test(text)) return text;
+  const box = document.createElement("textarea");
+  box.innerHTML = text;
+  return box.value;
+}
+async function myMemory(text, lang) {
+  let response;
+  try {
+    response = await fetch(`${MYMEMORY}?langpair=${encodeURIComponent(lang)}|en&q=${encodeURIComponent(text)}`);
+  } catch { throw new Error("The translation service could not be reached. Are you online?"); }
+  const data = await response.json().catch(() => null);
+  const said = data?.responseData?.translatedText || "";
+  if (data?.quotaFinished || /MYMEMORY WARNING/i.test(said) || response.status === 429)
+    throw new Error("Today's free translations are used up. They come back tomorrow.");
+  if (!response.ok || !data || String(data.responseStatus) !== "200" || !said)
+    throw new Error("The translation service did not answer. Try again in a moment.");
+  return plainEntities(said);
+}
+// The lines are sent joined by line breaks and come back the same way; when
+// they do not come back one for one, each half is asked for on its own.
+async function translateLines(texts, lang, into, progress) {
+  const chunks = [];
+  let chunk = [];
+  for (const text of texts) {
+    if (chunk.length && utf8Size([...chunk, text].join("\n")) > 450) { chunks.push(chunk); chunk = []; }
+    chunk.push(text);
+  }
+  if (chunk.length) chunks.push(chunk);
+  async function one(part) {
+    const said = (await myMemory(part.join("\n"), lang)).split(/\r?\n/);
+    if (said.length === part.length) part.forEach((text, i) => into.set(text, said[i].trim()));
+    else if (part.length === 1) into.set(part[0], said.join(" ").trim());
+    else {
+      const half = Math.ceil(part.length / 2);
+      await one(part.slice(0, half));
+      await one(part.slice(half));
+    }
+  }
+  for (let i = 0; i < chunks.length; i++) {
+    await one(chunks[i]);
+    progress(i + 1, chunks.length);
+  }
+}
+// a list cut into nearly equal runs of about `size`
+function evenRuns(list, size) {
+  const runs = Math.max(1, Math.round(list.length / size)), out = [];
+  for (let r = 0; r < runs; r++)
+    out.push(list.slice(Math.round(r * list.length / runs), Math.round((r + 1) * list.length / runs)));
+  return out;
+}
+
 async function openSong(record) {
   stopSong();
   rememberSong(record);
   const book = await loadBook();
+  const lang = speechLang() || book?.lang || "";
   const { lines, timed } = lyricLines(record);
   const glossary = book ? songGlossary(book) : { words: {}, longest: 1 };
   const t = { id: `song:${record.id}`, title: `${record.trackName} · ${record.artistName}`, level: "",
               words: glossary.words, longest: glossary.longest, fresh: [], again: [] };
   const index = cardIndex();
+  const english = songEnglish.get(record.id) || new Map();
+  songEnglish.set(record.id, english);
 
-  // the song's words, as the reader would tap them
-  const body = el("div", "reader lyrics");
-  const rows = [];
-  let tokens = 0, found = 0;
-  const lemmas = new Map();          // lemma or word → card (or null)
-  lines.forEach((line, i) => {
-    if (!line.text) { body.appendChild(el("div", "lyric-gap")); rows.push(null); return; }
+  // a line as every part of the page shows it: its time (tap it when the
+  // line is heard), its words and the English under it
+  const slots = [];
+  function englishSlot(i) {
+    const node = el("div", "lyric-en");
+    node.textContent = english.get(lines[i].text) || "";
+    slots.push([i, node]);
+    return node;
+  }
+  function fillEnglish() {
+    for (const [i, node] of slots) node.textContent = english.get(lines[i].text) || "";
+  }
+  function lyricRow(i, text) {
     const row = el("div", "lyric");
     row.dataset.i = i;
     if (timed) {
-      const stamp = button(clockText(line.time), "lyric-time", () => syncTo(i));
+      const stamp = button(clockText(lines[i].time), "lyric-time", () => syncTo(i));
       stamp.title = "This line is playing now";
       row.appendChild(stamp);
     }
+    const col = el("div", "lyric-col");
+    col.append(text, englishSlot(i));
+    row.appendChild(col);
+    return row;
+  }
+  // the words of a line as the reader finds them, or just its runs of
+  // letters while the dictionary is not here
+  const wordsIn = text => book ? pieces(book, t, text)
+    : [...text.matchAll(/\p{L}+/gu)].map(m => ({ index: m.index, text: m[0] }));
+
+  // the song's words, as the reader would tap them
+  const body = el("div", "reader lyrics");
+  const lyricRows = [];
+  let tokens = 0, found = 0;
+  const lemmas = new Map();          // lemma or word → card (or null)
+  lines.forEach((line, i) => {
+    if (!line.text) { body.appendChild(el("div", "lyric-gap")); lyricRows.push(null); return; }
     const text = el("div", "ptext");
     let last = 0;
     for (const m of book ? pieces(book, t, line.text) : []) {
@@ -3252,10 +3379,11 @@ async function openSong(record) {
       last = m.index + m.text.length;
     }
     text.appendChild(document.createTextNode(line.text.slice(last)));
-    row.appendChild(text);
+    const row = lyricRow(i, text);
     body.appendChild(row);
-    rows.push(row);
+    lyricRows.push(row);
   });
+  let rows = lyricRows;              // the lines lit as the song plays
 
   // marks: in your words, due today, or in the dictionary and not yet yours
   function remark() {
@@ -3274,6 +3402,16 @@ async function openSong(record) {
         (dueNow.length ? ` · <b>${dueNow.length}</b> due today` : "") + "."
       : "None of these words are in the reading dictionary yet.";
   }
+  // a word of the song, opened as in the reader: yours, or one to add
+  function openWord(i, at, token) {
+    if (!book) return;
+    const hit = lookupToken(book, t, token);
+    const ctx = { book, t, token, sentence: lines[i].text, sentenceEn: "", at, ...hit };
+    const card = findCard(hit.lemma || hit.base);
+    pauseForWord();
+    if (card) wordSheet(card, partsBlock(phraseParts(ctx)));
+    else addWordSheet(ctx, phraseParts(ctx));
+  }
   const summary = el("div", "song-summary");
   if (book) {
     readSession = { t, recall: {}, answers: [], refresh: remark };
@@ -3283,13 +3421,7 @@ async function openSong(record) {
       if (!span) return;
       body.querySelectorAll(".w.tapped").forEach(s => s.classList.remove("tapped"));
       span.classList.add("tapped");
-      const sentence = lines[span.dataset.i].text;
-      const hit = lookupToken(book, t, span.textContent);
-      const ctx = { book, t, token: span.textContent, sentence, sentenceEn: "", at: Number(span.dataset.a), ...hit };
-      const card = findCard(hit.lemma || hit.base);
-      pauseForWord();
-      if (card) wordSheet(card, partsBlock(phraseParts(ctx)));
-      else addWordSheet(ctx, phraseParts(ctx));
+      openWord(Number(span.dataset.i), Number(span.dataset.a), span.textContent);
     });
   }
 
@@ -3311,6 +3443,9 @@ async function openSong(record) {
   const controls = el("div", "song-controls");
   let start = null, paused = 0, current = -1;
   let player = null, videoReady = false, offset = 0;   // offset: lyrics time minus video time
+  // a game can play a stretch of the song (stopAt), hear each moment of it
+  // (onTick) and light the playing line without scrolling to it (follow)
+  let stopAt = null, spanAt = 0, onTick = null, follow = true;
   // a tapped word pauses the video here, and it plays on when the word's
   // sheet closes (a song playing elsewhere cannot be paused from here)
   let pausedForWord = false;
@@ -3325,6 +3460,7 @@ async function openSong(record) {
   const back1 = button("−1s", "soft small", () => nudge(-1));
   const fwd1 = button("+1s", "soft small", () => nudge(1));
   const videoTime = () => { try { return player.getCurrentTime() || 0; } catch { return 0; } };
+  const playing = () => { try { return player.getPlayerState() === YT.PlayerState.PLAYING; } catch { return false; } };
   function position() {
     if (videoReady) return videoTime() + offset;
     return start === null ? paused : (performance.now() - start) / 1000;
@@ -3352,6 +3488,19 @@ async function openSong(record) {
     else if (start === null) { paused = lines[i].time; begin(); }
     else start = performance.now() - lines[i].time * 1000;
     tick();
+  }
+  // where a line ends: when the next line starts
+  function lineEnd(i) {
+    for (let j = i + 1; j < lines.length; j++)
+      if (lines[j].time !== null && lines[j].time > lines[i].time) return lines[j].time;
+    return lines[i].time + 5;
+  }
+  // the games play lines of the song from the video here
+  const canHear = () => timed && videoReady;
+  function playSpan(from, to) {
+    if (!canHear()) return;
+    try { player.seekTo(Math.max(0, from - offset), true); player.playVideo(); } catch { return; }
+    stopAt = to; spanAt = performance.now();
   }
 
   // the song's video, played here: found on YouTube by the learner, its
@@ -3407,26 +3556,30 @@ async function openSong(record) {
       }
     });
   }
-  if (savedVideo) playVideo(savedVideo); else videoPicker();
-  // The playing line goes a third of the way down the part of the page the
-  // pinned video leaves free. Centring it in the whole page put it behind
-  // the video on a short screen.
-  function showLine(row) {
+  // A line goes a third of the way down the part of the page the pinned
+  // video leaves free (a game's card goes to the top of it). Centring it in
+  // the whole page put it behind the video on a short screen.
+  function showLine(row, atTop) {
     const area = main.getBoundingClientRect();
     const cover = video.classList.contains("playing") ? video.offsetHeight : 0;
     const top = area.top + cover, free = area.bottom - top;
     const box = row.getBoundingClientRect();
-    main.scrollTo({ top: Math.max(0, main.scrollTop + box.top - top - Math.max(8, (free - box.height) / 3)),
-                    behavior: "smooth" });
+    const room = atTop ? 8 : Math.max(8, (free - box.height) / 3);
+    main.scrollTo({ top: Math.max(0, main.scrollTop + box.top - top - room), behavior: "smooth" });
   }
   function tick() {
-    if (!body.isConnected) return stopSong();
+    if (!stage.isConnected) return stopSong();
     if (pausedForWord && !document.querySelector(".veil")) {
       pausedForWord = false;
       try { player.playVideo(); } catch { /* the player is gone */ }
     }
     const at = position();
     clock.textContent = clockText(at);
+    if (stopAt !== null && at >= stopAt && performance.now() - spanAt > 900) {
+      stopAt = null;
+      try { player.pauseVideo(); } catch { /* the player is gone */ }
+    }
+    if (onTick) onTick(at);
     let now = -1;
     lines.forEach((line, i) => { if (line.text && line.time !== null && line.time <= at) now = i; });
     if (now === current) return;
@@ -3434,9 +3587,50 @@ async function openSong(record) {
     current = now;
     if (rows[current]) {
       rows[current].classList.add("now");
-      showLine(rows[current]);
+      if (follow) showLine(rows[current]);
     }
   }
+
+  // English under each line, switched on or off here and remembered
+  const englishCheck = el("input");
+  englishCheck.type = "checkbox";
+  englishCheck.checked = prefs.songs?.english !== false;
+  const englishSwitch = el("label", "switch song-switch");
+  englishSwitch.append(el("span", "", "English under each line"), englishCheck);
+  const englishNote = el("div", "muted song-en-note");
+  const ENGLISH_NOTE = "English by machine translation (MyMemory): a rough guide to the meaning.";
+  let translating = false;
+  async function getEnglish() {
+    if (translating) return;
+    const wanted = [...new Set(lines.map(line => line.text).filter(Boolean))].filter(text => !english.has(text));
+    if (!wanted.length) { englishNote.textContent = ENGLISH_NOTE; return; }
+    if (!lang || lang === "en") { englishNote.textContent = "This collection's language is not known, so there is no English."; return; }
+    translating = true;
+    englishNote.textContent = "Translating…";
+    try {
+      await translateLines(wanted, lang, english, (done, all) => {
+        if (all > 1) englishNote.textContent = `Translating… ${done} of ${all}`;
+        fillEnglish();
+      });
+      englishNote.textContent = ENGLISH_NOTE;
+    } catch (error) {
+      englishNote.replaceChildren(document.createTextNode(error.message + " "),
+        button("Try again", "ghost small", getEnglish));
+    }
+    translating = false;
+    fillEnglish();
+  }
+  function paintEnglish() {
+    stage.classList.toggle("no-en", !englishCheck.checked);
+    englishNote.classList.toggle("hidden", !englishCheck.checked);
+    if (englishCheck.checked) getEnglish();
+  }
+  englishCheck.addEventListener("change", () => {
+    prefs.songs = { ...(prefs.songs || {}), english: englishCheck.checked };
+    savePrefs();
+    paintEnglish();
+  });
+  card.append(englishSwitch, englishNote);
   if (timed) {
     controls.append(play, back1, fwd1, clock);
     card.appendChild(el("div", "muted song-note",
@@ -3444,9 +3638,380 @@ async function openSong(record) {
       "If the lyrics drift, tap the time of the line you hear."));
   }
 
-  const nodes = [head, video, card, body,
+  /* ---- learning the song: the lyrics, or one of three games */
+  const stage = el("div", "song-stage");
+  stage.appendChild(body);
+  const MODES = [["lyrics", "Lyrics"], ["gaps", "Fill gaps"], ["order", "Order"], ["match", "Match"]];
+  const modes = el("div", "segment song-modes");
+  const modeButtons = MODES.map(([id, label]) => modes.appendChild(button(label, "", () => setMode(id))));
+  function setMode(id) {
+    onTick = null; stopAt = null; follow = true;
+    rows.forEach(row => row?.classList.remove("now"));
+    rows = []; current = -1;
+    MODES.forEach(([mode], n) => modeButtons[n].classList.toggle("on", mode === id));
+    if (id === "lyrics") {
+      rows = lyricRows;
+      stage.replaceChildren(body);
+      if (book) remark();
+    } else if (id === "gaps") gapGame();
+    else if (id === "order") orderGame();
+    else matchGame();
+  }
+  const lower = word => word.toLocaleLowerCase(lang === "tr" ? "tr-TR" : undefined);
+  // the end of a game: how it went, the words to look at again, once more
+  function gameOver(box, title, how, missed, again) {
+    box.replaceChildren(el("h2", "", esc(title)), el("div", "song-score", how));
+    if (book && missed.length) {
+      box.appendChild(el("div", "label", "Have another look"));
+      const chips = el("div", "recall");
+      for (const m of missed) chips.appendChild(button(esc(m.word), "chip-word", () => openWord(m.i, m.at, m.token)));
+      box.appendChild(chips);
+    }
+    const next = el("div", "song-game-start");
+    next.append(button(icon("turn") + "Play again", "primary", again),
+      button("Back to the lyrics", "soft", () => setMode("lyrics")));
+    box.appendChild(next);
+    requestAnimationFrame(() => showLine(box, true));
+  }
+
+  // Fill the gaps: a word is missing from each line, your own words first,
+  // picked from four or typed. With the video here the song waits at the
+  // end of a line until its word is in.
+  function gapGame(level) {
+    const status = el("div", "card song-game");
+    if (!level) {
+      const start = el("div", "song-game-start");
+      start.append(button("Pick from four", "primary", () => gapGame("choose")),
+        button("Type it", "soft", () => gapGame("type")));
+      status.append(el("h2", "", "Fill the gaps"),
+        el("div", "muted", "A word is missing from each line, your words first. " +
+          (!timed ? "Fill them in from the top." : videoReady
+            ? "The song starts again and waits at the end of a line for its word."
+            : "With the song's video playing here, it waits at the end of a line for its word.")),
+        start);
+      stage.replaceChildren(status);
+      return;
+    }
+    const now = cardIndex();
+    const used = new Map();          // a line sung again hides another word
+    const pool = new Map();          // the song's words, for the wrong choices
+    const gaps = [];
+    lines.forEach((line, i) => {
+      if (!line.text) return;
+      const seen = used.get(line.text) || new Set();
+      used.set(line.text, seen);
+      let best = null, bestScore = -Infinity;
+      for (const m of wordsIn(line.text)) {
+        if (!/^\p{L}{2,}$/u.test(m.text)) continue;
+        const key = foldText(m.text);
+        pool.set(key, lower(m.text));
+        const hit = book ? lookupToken(book, t, m.text) : {};
+        const mine = book && now.get(wordKey(hit.lemma || hit.base));
+        const score = (mine ? (due(mine) ? 6 : 5) : hit.lemma && book.dict[hit.lemma] ? 3 : 0) +
+          Math.min(m.text.length, 8) / 3 - (m.text.length <= 2 ? 3 : 0) - (seen.has(key) ? 4 : 0) +
+          Math.random() * 1.5;
+        if (score > bestScore) { best = m; bestScore = score; }
+      }
+      if (!best) return;
+      seen.add(foldText(best.text));
+      gaps.push({ i, at: best.index, word: best.text, token: best.text, done: false, missed: false });
+    });
+    if (!gaps.length) {
+      status.append(el("h2", "", "Fill the gaps"), el("div", "muted", "This song has no words to hide."));
+      return stage.replaceChildren(status);
+    }
+    const list = el("div", "reader lyrics");
+    const gapRows = [];
+    const byLine = new Map(gaps.map(g => [g.i, g]));
+    lines.forEach((line, i) => {
+      if (!line.text) { list.appendChild(el("div", "lyric-gap")); gapRows.push(null); return; }
+      const text = el("div", "ptext");
+      const g = byLine.get(i);
+      if (g) {
+        g.span = el("span", "gap", "&nbsp;");
+        g.span.style.minWidth = `${Math.max(2.5, g.word.length * 0.62).toFixed(1)}em`;
+        text.append(line.text.slice(0, g.at), g.span, line.text.slice(g.at + g.word.length));
+      } else text.textContent = line.text;
+      const row = lyricRow(i, text);
+      if (g) g.row = row;
+      list.appendChild(row);
+      gapRows.push(row);
+    });
+    const score = el("div", "song-score");
+    status.append(el("h2", "", "Fill the gaps"), score);
+    stage.replaceChildren(status, list);
+    rows = gapRows; follow = false;
+
+    function optionsFor(g) {
+      const key = foldText(g.word), size = g.word.length;
+      const near = shuffle([...pool].filter(([fold]) => fold !== key).map(([, word]) => word))
+        .sort((a, b) => Math.abs(a.length - size) - Math.abs(b.length - size)).slice(0, 6);
+      return shuffle([lower(g.word), ...shuffle(near).slice(0, 3)]);
+    }
+    const ask = el("div", "gap-ask");
+    let k = -1, waiting = false;
+    let quietUntil = performance.now() + 1500;   // the video takes a moment to report a jump
+    function paintScore() {
+      const done = gaps.filter(g => g.done).length;
+      score.innerHTML = `<b>${done} of ${gaps.length}</b> filled · ${gaps.filter(g => g.done && !g.missed).length} right first time`;
+    }
+    function reveal(g) {
+      g.done = true;
+      g.span.textContent = g.word;
+      g.span.className = "gap " + (g.missed ? "gap-missed" : "gap-right");
+    }
+    function settle(g) {
+      const typing = ask.contains(document.activeElement);
+      reveal(g);
+      if (waiting) { waiting = false; try { player.playVideo(); } catch { /* the player is gone */ } }
+      place(typing);
+    }
+    function place(refocus) {
+      ask.remove();
+      k = gaps.findIndex(g => !g.done);
+      paintScore();
+      gaps.forEach((g, n) => g.span.classList.toggle("active", n === k));
+      if (k < 0) return finish();
+      const g = gaps[k];
+      const tools = el("div", "gap-tools");
+      ask.replaceChildren();
+      if (level === "choose") {
+        const opts = el("div", "opts gap-opts");
+        for (const word of optionsFor(g)) {
+          const choice = button(esc(word), "", () => {
+            if (foldText(word) === foldText(g.word)) return settle(g);
+            choice.classList.add("wrong"); choice.disabled = true; g.missed = true;
+          });
+          opts.appendChild(choice);
+        }
+        ask.appendChild(opts);
+      } else {
+        const field = el("input");
+        Object.assign(field, { type: "text", placeholder: "The missing word", autocomplete: "off", spellcheck: false });
+        field.setAttribute("autocapitalize", "none");
+        if (lang) field.lang = lang;
+        const verdict = el("div", "muted gap-verdict");
+        const check = () => {
+          if (!foldText(field.value)) return field.focus();
+          if (foldText(field.value) === foldText(g.word)) return settle(g);
+          g.missed = true;
+          verdict.textContent = "Not quite. Try again, hear the line or show the word.";
+          field.select();
+        };
+        field.addEventListener("keydown", event => { if (event.key === "Enter") check(); });
+        ask.append(answerWithLetters(field, lang), verdict);
+        tools.append(button("Check", "primary small", check),
+          button("Show it", "soft small", () => { g.missed = true; settle(g); }));
+        if (refocus) setTimeout(() => field.focus({ preventScroll: true }), 0);
+      }
+      if (canHear()) tools.appendChild(button(icon("start") + "Hear the line", "ghost small", () => {
+        g.letGo = false; waiting = false; quietUntil = performance.now() + 1500;
+        playSpan(lines[g.i].time - 0.4, lineEnd(g.i) + 0.6);
+      }));
+      if (tools.childElementCount) ask.appendChild(tools);
+      g.row.querySelector(".lyric-col").appendChild(ask);
+      requestAnimationFrame(() => showLine(g.row));
+    }
+    // with the video here: a pause at the end of a line still missing its
+    // word; a song played on past it shows the word and moves along
+    onTick = at => {
+      if (!canHear() || k < 0 || performance.now() < quietUntil) return;
+      const g = gaps[k];
+      if (waiting && playing()) { waiting = false; g.letGo = true; }
+      if (at > lineEnd(g.i) + 1.5 && !waiting) {
+        let late = g;
+        while (late && at > lineEnd(late.i) + 1.5) { late.missed = true; reveal(late); late = gaps.find(x => !x.done); }
+        return place(false);
+      }
+      if (!waiting && !g.letGo && at >= lineEnd(g.i) - 0.3 && playing()) {
+        stopAt = null;
+        try { player.pauseVideo(); } catch { /* the player is gone */ }
+        waiting = true;
+        showLine(g.row);
+      }
+    };
+    function finish() {
+      onTick = null;
+      const missed = [], seen = new Set();
+      for (const g of gaps) if (g.missed && !seen.has(foldText(g.word))) { seen.add(foldText(g.word)); missed.push(g); }
+      const right = gaps.filter(g => !g.missed).length;
+      gameOver(status, "Fill the gaps", `<b>${right} of ${gaps.length}</b> right first time.` +
+        (right === gaps.length ? " Every one!" : ""), missed, () => gapGame(level));
+    }
+    place(false);
+    if (canHear()) { try { player.seekTo(0, true); player.playVideo(); } catch { /* the player is gone */ } }
+  }
+
+  // Order: a few lines of a verse, shuffled, tapped in the order they are
+  // sung; each line placed is played from the video here
+  function orderGame() {
+    const box = el("div", "card song-game");
+    stage.replaceChildren(box);
+    const verses = [];
+    let verse = [];
+    lines.forEach((line, i) => {
+      if (line.text) verse.push(i);
+      else if (verse.length) { verses.push(verse); verse = []; }
+    });
+    if (verse.length) verses.push(verse);
+    const setsOf = groups => {
+      const out = [], seen = new Set();
+      for (const group of groups) for (const set of evenRuns(group, 4)) {
+        const key = set.map(i => lines[i].text).join("\n");
+        if (new Set(set.map(i => lines[i].text)).size >= 3 && !seen.has(key)) { seen.add(key); out.push(set); }
+      }
+      return out;
+    };
+    let sets = setsOf(verses);
+    if (sets.length < 3) sets = setsOf([verses.flat()]);
+    if (!sets.length) {
+      box.append(el("h2", "", "Put the lines in order"), el("div", "muted", "This song has too few different lines."));
+      return;
+    }
+    const rounds = sets.length <= 5 ? sets
+      : [...new Set([0, 1, 2, 3, 4].map(n => Math.round(n * (sets.length - 1) / 4)))].map(n => sets[n]);
+    let r = 0, clean = 0;
+    function round() {
+      const set = rounds[r];
+      let next = 0, slipped = false;
+      const placed = el("div", "order-lines"), tiles = el("div", "order-tiles");
+      let order = shuffle(set);
+      for (let tries = 0; tries < 6 && order.every((i, n) => lines[i].text === lines[set[n]].text); tries++)
+        order = shuffle(set);
+      for (const i of order) {
+        const tile = button(esc(lines[i].text), "", () => {
+          if (lines[i].text !== lines[set[next]].text) {
+            slipped = true;
+            tile.classList.remove("wrong"); void tile.offsetWidth; tile.classList.add("wrong");
+            setTimeout(() => tile.classList.remove("wrong"), 700);
+            return;
+          }
+          const at = set[next++];
+          tile.remove();
+          const line = el("div", "order-line");
+          line.append(el("div", "", esc(lines[at].text)), englishSlot(at));
+          placed.appendChild(line);
+          playSpan(lines[at].time - 0.2, lineEnd(at) + 0.3);
+          if (next < set.length) return;
+          if (!slipped) clean++;
+          tiles.replaceWith(button(r + 1 < rounds.length ? "Next lines" : "See how it went", "primary song-next", () => {
+            r++;
+            if (r < rounds.length) round();
+            else gameOver(box, "Put the lines in order", `<b>${clean} of ${rounds.length}</b> in order without a slip.` +
+              (clean === rounds.length ? " Every one!" : ""), [], orderGame);
+          }));
+        });
+        tiles.appendChild(tile);
+      }
+      const tools = el("div", "gap-tools");
+      if (canHear()) tools.appendChild(button(icon("start") + "Hear these lines", "soft small",
+        () => playSpan(lines[set[0]].time - 0.3, lineEnd(set[set.length - 1]) + 0.3)));
+      box.replaceChildren(el("h2", "", "Put the lines in order"),
+        el("div", "muted", `Lines ${r + 1} of ${rounds.length}. Tap them in the order they are sung.`),
+        tools, placed, tiles);
+      requestAnimationFrame(() => showLine(box, true));
+    }
+    round();
+  }
+
+  // Match: the song's words and their meanings, yours first, four or five
+  // at a time; each word matched is played in its line from the video here
+  function matchGame() {
+    const box = el("div", "card song-game");
+    stage.replaceChildren(box);
+    if (!book) {
+      box.append(el("h2", "", "Match the words"),
+        el("div", "muted", "The reading dictionary is not here yet, so the meanings are not known."));
+      return;
+    }
+    const now = cardIndex();
+    const seen = new Set(), items = [];
+    lines.forEach((line, i) => {
+      if (!line.text) return;
+      for (const m of pieces(book, t, line.text)) {
+        const hit = lookupToken(book, t, m.text);
+        const key = wordKey(hit.lemma || hit.base);
+        if (seen.has(key)) continue;
+        const mine = now.get(key);
+        const entry = hit.lemma && book.dict[hit.lemma];
+        const meaning = shortMeaning(((mine && mine.en) || (entry && entry[0]) || "").split(";")[0].trim(), 42);
+        if (!meaning) continue;
+        seen.add(key);
+        items.push({ word: mine ? mine.w : hit.lemma, meaning, i, at: m.index, token: m.text, missed: false,
+          score: (mine ? (due(mine) ? 4 : 3) : 0) + (CONTENT_POS.includes(entry?.[1] || mine?.spos) ? 2 : 0) +
+            Math.random() * 1.5 });
+      }
+    });
+    const chosen = [], meanings = new Set();
+    for (const item of items.sort((a, b) => b.score - a.score)) {
+      const said = foldText(item.meaning);
+      if (meanings.has(said)) continue;
+      meanings.add(said); chosen.push(item);
+      if (chosen.length === 12) break;
+    }
+    if (chosen.length < 3) {
+      box.append(el("h2", "", "Match the words"), el("div", "muted", "Too few of this song's words have a meaning here."));
+      return;
+    }
+    const rounds = evenRuns(shuffle(chosen), 4);
+    let r = 0;
+    function round() {
+      const set = rounds[r];
+      let picked = null, left = set.length;
+      const grid = el("div", "match-grid");
+      const wordsCol = el("div"), meaningsCol = el("div");
+      grid.append(wordsCol, meaningsCol);
+      function tap(side, item, choice) {
+        if (!picked || picked.side === side) {
+          if (picked) picked.choice.classList.remove("on");
+          picked = picked?.choice === choice ? null : { side, item, choice };
+          if (picked) choice.classList.add("on");
+          return;
+        }
+        const other = picked;
+        picked = null;
+        other.choice.classList.remove("on");
+        if (other.item === item) {
+          for (const done of [other.choice, choice]) { done.classList.add("right"); done.disabled = true; }
+          playSpan(lines[item.i].time - 0.2, lineEnd(item.i) + 0.3);
+          if (--left) return;
+          grid.after(button(r + 1 < rounds.length ? "Next words" : "See how it went", "primary song-next", () => {
+            r++;
+            if (r < rounds.length) return round();
+            const missed = chosen.filter(x => x.missed);
+            gameOver(box, "Match the words", `<b>${chosen.length - missed.length} of ${chosen.length}</b> matched at the first try.` +
+              (missed.length ? "" : " Every one!"), missed, matchGame);
+          }));
+          return;
+        }
+        (side === "word" ? item : other.item).missed = true;
+        for (const wrong of [other.choice, choice]) {
+          wrong.classList.remove("wrong"); void wrong.offsetWidth; wrong.classList.add("wrong");
+          setTimeout(() => wrong.classList.remove("wrong"), 700);
+        }
+      }
+      for (const item of shuffle(set)) {
+        const choice = button(esc(item.word), "", () => tap("word", item, choice));
+        choice.lang = lang;
+        wordsCol.appendChild(choice);
+      }
+      for (const item of shuffle(set)) {
+        const choice = button(esc(item.meaning), "", () => tap("meaning", item, choice));
+        meaningsCol.appendChild(choice);
+      }
+      box.replaceChildren(el("h2", "", "Match the words"),
+        el("div", "muted", `Words ${r + 1} of ${rounds.length}. Tap a word, then its meaning.`), grid);
+      requestAnimationFrame(() => showLine(box, true));
+    }
+    round();
+  }
+
+  setMode("lyrics");
+  if (savedVideo) playVideo(savedVideo); else videoPicker();
+  const nodes = [head, video, card, modes, stage,
     el("div", "muted song-note", "Lyrics: LRCLIB (lrclib.net). Shown while the song is open; not kept.")];
   show(nodes, [button("Back", "back", () => { stopSong(); songScreen(); }), timed ? controls : null]);
+  paintEnglish();
 }
 
 /* -------------------------------------------------------- reading questions

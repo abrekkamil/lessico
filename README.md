@@ -262,6 +262,36 @@ being sung; tapping a line's time jumps to it, and −1s/+1s fix a small
 drift. A line kept as an example is a short quote in your own words list;
 the lyrics themselves are not copied into the app or its repository.
 
+**English under each line** (a switch on the song's card, remembered) puts
+a small machine translation under every lyric line, from
+[MyMemory](https://mymemory.translated.net)'s free service, which also
+answers the browser directly. A few lines go in each request and a line the
+song repeats only once; the English is kept only while the app is open.
+Without a key MyMemory allows a few thousand characters a day from one
+connection, about three or four songs; when they are used up the card says
+so and the lyrics carry on without English.
+
+Under the card, **Lyrics · Fill gaps · Order · Match** turns the song into
+games. Nothing in them changes when words are due.
+
+- **Fill gaps** hides one word in each line, your own words and due words
+  first, then dictionary words, longer words before short ones; a line the
+  song repeats hides a different word. *Pick from four* offers the word with
+  three others from the same song of about its length; *Type it* takes the
+  word without accents or capitals mattering, with the language's letter
+  keys. With the video on the page the song starts again and pauses at the
+  end of any line whose word is still missing, and plays on when it is in;
+  **Hear the line** plays that line again. Playing on from the video itself
+  shows the words passed. The end lists the words missed, each opening its
+  word sheet.
+- **Order** takes up to five sets of three to five lines, each from one
+  verse, shuffled; they are tapped in the order sung, and each line placed
+  plays from the video, with its English under it.
+- **Match** pairs up to twelve of the song's words with their meanings,
+  four or five at a time: your own words (with your meaning) and due words
+  first, then nouns, verbs, adjectives and adverbs from the dictionary.
+  Each word matched plays its line from the video.
+
 ## Sentence building
 
 **Build sentences**, beside Free practice on the home screen, starts with the

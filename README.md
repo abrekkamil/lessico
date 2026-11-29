@@ -253,10 +253,15 @@ LRCLIB times its lyrics to one recording, and the picker gives its length.
 An official video is often longer (an intro, a closing scene). When the
 video's length differs from the lyrics' by more than a few seconds, LRCLIB
 is asked for the same song timed to the video's length and, if it has one,
-the card offers **Use those lyrics**. Otherwise it offers **First line now**,
-tapped as the first line is sung. Either way, and whenever a line's time or
-−1s/+1s lines the lyrics up with the video, the result is remembered for
-that song and video on the device.
+offers **Use those lyrics**. Otherwise a longer video is taken to open with
+an intro: the lyrics wait the difference (the clock counts it down, −0:41),
+and as the singing starts the learner taps **Right** if they keep time or
+**First line now** to line them up there; a shorter video offers **First
+line now** alone. These sit in a bar under the pinned video, so they stay in
+view as the lyrics move, and the bar goes as soon as one is tapped (a short
+message says what was kept). Whatever is settled, and whenever a line's time or
+−1s/+1s lines the lyrics up with the video, is remembered for that song and
+video on the device.
 
 Each word is looked up in the reading texts' dictionary, including every
 form a text explains: words in your list are green, those due today are

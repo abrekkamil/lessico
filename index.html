@@ -691,8 +691,10 @@
   .song-next { width:100%; margin-top:12px; }
   .song-amounts { margin:4px 0 6px; }
   .song-counts { font-size:13.5px; }
-  .song-timing { margin:0 0 12px; font-size:14px; line-height:1.45; }
+  .song-timing { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:8px 10px;
+    border-radius:12px; background:var(--surface2); font-size:13.5px; line-height:1.4; }
   .song-timing > span { flex:1 1 100%; }
+  .song-timing button { min-height:34px; padding:5px 12px; }
   .song-game .sentence-board { margin-top:12px; }
   .word-cue .lyric-en { margin:10px 0 0; font-size:17px; line-height:1.4; color:var(--text); font-weight:600; }
   .song-game .feedback:empty { display:none; }
@@ -3092,7 +3094,9 @@ function lyricLines(record) {
   return { lines: String(record.plainLyrics || "").split(/\r?\n/).map(text => ({ time: null, text: text.trim() })),
            timed: false };
 }
-const clockText = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+// before the lyrics' start (a video's intro) the clock counts down: −0:12
+const clockText = seconds => seconds < 0 ? `−${clockText(Math.ceil(-seconds))}`
+  : `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 /* “Did you mean”: LRCLIB needs the title spelt right, so when it finds
    nothing, close titles come from MusicBrainz's typo-tolerant search and
    from LRCLIB searches on single words, ranked by how much they look like
@@ -3551,12 +3555,23 @@ async function openSong(record) {
         encodeURIComponent(`${record.trackName} ${record.artistName}`), "_blank", "noopener")),
       row);
   }
-  // When the video is not as long as the song the lyrics were timed to (an
-  // official video's intro, say), LRCLIB is asked for the same song timed to
-  // the video's length; failing that, the learner taps once as the first
-  // line is sung, and that is remembered for the song and video.
-  const timing = el("div", "warm song-timing hidden");
-  async function checkLength(id, kept) {
+  // When the video is longer or shorter than the recording the lyrics were
+  // timed to, LRCLIB is asked for the same song timed to the video's length.
+  // Failing that, a longer video is taken to open with an intro: the lyrics
+  // wait the difference, and the learner says they keep time or taps First
+  // line now as the singing starts. The bar sits with the pinned video, so it
+  // stays in view as the lyrics move, and what is settled is remembered for
+  // the song and video.
+  const timing = el("div", "song-timing hidden");
+  // once used, the bar goes at once and gives the lyrics their room back;
+  // a toast says what was kept
+  function settleTiming(text) {
+    keepSync();
+    timing.replaceChildren();
+    timing.classList.add("hidden");
+    flash(text);
+  }
+  async function checkLength(id) {
     if (!timed || !record.duration) return;
     let length = 0;
     for (let n = 0; n < 20 && !length; n++) {
@@ -3575,24 +3590,31 @@ async function openSong(record) {
         .sort((a, b) => Math.abs(a.duration - length) - Math.abs(b.duration - length))[0] || null;
     } catch { /* LRCLIB is busy: the learner lines them up */ }
     if (videoId !== id || !timing.isConnected) return;
-    const lengths = `This video is ${clockText(length)}; these lyrics are timed to ${clockText(record.duration)}.`;
+    const kept = (prefs.songs?.sync || {})[record.id]?.video === id;   // lined up before, or just now
+    const first = lines.findIndex(line => line.text && line.time !== null);
+    const firstNow = button("First line now", "soft small", () => {
+      syncTo(first);
+      settleTiming("Lined up and remembered for this video.");
+    });
+    const lengths = `This video is ${clockText(length)}, the lyrics ${clockText(record.duration)}.`;
     if (other) {
       timing.replaceChildren(el("span", "", esc(lengths) + ` LRCLIB has them timed to ${clockText(other.duration)}` +
         (other.albumName ? ` (${esc(other.albumName)})` : "") + "."),
-        button("Use those lyrics", "small", () => {
+        button("Use those lyrics", "soft small", () => {
           prefs.songs = { ...(prefs.songs || {}), videos: { ...(prefs.songs?.videos || {}), [other.id]: id } };
           savePrefs();
           openSong(other);
-        }));
+        }),
+        kept ? null : firstNow);
     } else if (kept) return;
-    else {
-      const first = lines.findIndex(line => line.text && line.time !== null);
-      timing.replaceChildren(el("span", "", esc(lengths) + " Play it and tap <b>First line now</b> as the first " +
-        "line is sung (or any line's time as you hear it). It is remembered for this video."),
-        button("First line now", "small", () => {
-          syncTo(first);
-          timing.replaceChildren(el("span", "", "Lined up and remembered. If they drift, tap the time of the line you hear, or use −1s and +1s."));
-        }));
+    else if (gap > 0) {
+      offset = -gap;
+      tick();
+      timing.replaceChildren(el("span", "", `${esc(lengths)} The lyrics wait <b>${clockText(gap)}</b> for its intro. ` +
+        "As the singing starts, tap <b>Right</b> if they keep time, or <b>First line now</b>."),
+        button("Right", "soft small", () => settleTiming("Remembered for this video.")), firstNow);
+    } else {
+      timing.replaceChildren(el("span", "", esc(lengths) + " Tap <b>First line now</b> as the singing starts."), firstNow);
     }
     timing.classList.remove("hidden");
   }
@@ -3604,7 +3626,7 @@ async function openSong(record) {
     const holder = el("div");
     const frame = el("div", "song-player");
     frame.appendChild(holder);
-    video.replaceChildren(frame, button("Change video", "ghost small", () => videoPicker()));
+    video.replaceChildren(frame, timing, button("Change video", "ghost small", () => videoPicker()));
     video.classList.add("playing");
     try { await loadYouTube(); }
     catch (error) { return videoPicker(error.message); }
@@ -3618,7 +3640,7 @@ async function openSong(record) {
           videoReady = true; offset = kept && kept.video === id ? kept.offset : 0;
           play.style.display = "none";
           stopSong(); songTimer = setInterval(tick, 200); tick();
-          checkLength(id, kept && kept.video === id);
+          checkLength(id);
         },
         onError: event => videoPicker([101, 150].includes(event.data)
           ? "This video's owner does not allow it to play inside other apps. Try another link."
@@ -3701,7 +3723,6 @@ async function openSong(record) {
     paintEnglish();
   });
   card.append(englishSwitch, englishNote);
-  card.prepend(timing);
   if (timed) {
     controls.append(play, back1, fwd1, clock);
     card.appendChild(el("div", "muted song-note",

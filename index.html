@@ -689,6 +689,10 @@
   .match-grid button.wrong, .order-tiles button.wrong { border-color:var(--bad); background:var(--bad-soft);
     color:var(--bad); animation:song-shake .3s; }
   .song-next { width:100%; margin-top:12px; }
+  .song-game .sentence-board { margin-top:12px; }
+  .word-cue .lyric-en { margin:10px 0 0; font-size:17px; line-height:1.4; color:var(--text); font-weight:600; }
+  .song-game .feedback:empty { display:none; }
+  .song-game .sentence-result .lyric-en { margin:3px 0 0; font-weight:500; }
   @keyframes song-shake { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
   .qcard .qtext { font-size:19px; font-weight:600; line-height:1.45; }
   .qcard .prompt { margin-bottom:6px; }
@@ -3842,9 +3846,22 @@ async function openSong(record) {
     if (canHear()) { try { player.seekTo(0, true); player.playVideo(); } catch { /* the player is gone */ } }
   }
 
-  // Order: a few lines of a verse, shuffled, tapped in the order they are
-  // sung; each line placed is played from the video here
-  function orderGame() {
+  // Order: the words of a line, or a few lines of a verse, put back in the
+  // order they are sung
+  function orderGame(kind) {
+    if (kind === "words") return wordOrderGame();
+    if (kind !== "lines") {
+      const intro = el("div", "card song-game");
+      const start = el("div", "song-game-start");
+      start.append(button("Words of a line", "primary", () => orderGame("words")),
+        button("Lines of a verse", "soft", () => orderGame("lines")));
+      intro.append(el("h2", "", "Put the song in order"),
+        el("div", "muted", "Words: one line at a time, its words shuffled, built again as it is sung. " +
+          "Lines: a few lines of a verse, shuffled, tapped in the order they are sung."),
+        start);
+      return stage.replaceChildren(intro);
+    }
+    // lines of a verse; each line placed is played from the video here
     const box = el("div", "card song-game");
     stage.replaceChildren(box);
     const verses = [];
@@ -3898,7 +3915,7 @@ async function openSong(record) {
             r++;
             if (r < rounds.length) round();
             else gameOver(box, "Put the lines in order", `<b>${clean} of ${rounds.length}</b> in order without a slip.` +
-              (clean === rounds.length ? " Every one!" : ""), [], orderGame);
+              (clean === rounds.length ? " Every one!" : ""), [], () => orderGame("lines"));
           }));
         });
         tiles.appendChild(tile);
@@ -3909,6 +3926,142 @@ async function openSong(record) {
       box.replaceChildren(el("h2", "", "Put the lines in order"),
         el("div", "muted", `Lines ${r + 1} of ${rounds.length}. Tap them in the order they are sung.`),
         tools, placed, tiles);
+      requestAnimationFrame(() => showLine(box, true));
+    }
+    round();
+  }
+
+  // Words of a line: a line of the song in pieces, with a word from
+  // elsewhere in the song when it has four or more, built again in the
+  // order sung, as in Build sentences. Its English (when shown) is the cue,
+  // and the line can be heard from the video here.
+  function wordOrderGame() {
+    const box = el("div", "card song-game");
+    stage.replaceChildren(box);
+    const locale = lang === "tr" ? "tr-TR" : lang || undefined;
+    const wordsOf = text => [...String(text || "").matchAll(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}]+)*['’]?/gu)]
+      .map(m => m[0]);
+    const keyOf = word => sentenceFormKey(word, lang);
+    // a word the song writes with a capital inside a line is a name and keeps
+    // it; any other first word loses its capital, which would give it away
+    const names = new Set();
+    for (const line of lines) for (const word of wordsOf(line.text).slice(1)) if (/^\p{Lu}/u.test(word)) names.add(word);
+    const shown = (word, first) => first && !names.has(word)
+      ? word.charAt(0).toLocaleLowerCase(locale) + word.slice(1) : word;
+    const songWords = new Map();
+    for (const line of lines) for (const word of wordsOf(line.text)) if (word.length > 1) songWords.set(keyOf(word), word);
+    const seen = new Set(), usable = [];
+    lines.forEach((line, i) => {
+      const words = wordsOf(line.text);
+      const key = keyOf(words.join(" "));
+      if (words.length < 3 || words.length > 10 || seen.has(key) || new Set(words.map(keyOf)).size < 3) return;
+      seen.add(key);
+      usable.push({ i, words });
+    });
+    if (!usable.length) {
+      box.append(el("h2", "", "Put the words in order"), el("div", "muted", "This song has no lines of three to ten words."));
+      return;
+    }
+    // up to eight lines, in the song's order and spread through it
+    const picks = usable.length <= 8 ? usable
+      : [...new Set(Array.from({ length: 8 }, (_, n) => Math.round(n * (usable.length - 1) / 7)))].map(n => usable[n]);
+    let r = 0, clean = 0;
+    function round() {
+      const { i, words } = picks[r];
+      const tiles = words.map((word, n) => ({ text: shown(word, n === 0), key: keyOf(word) }));
+      if (words.length >= 4) {
+        const inLine = new Set(tiles.map(tile => tile.key));
+        const size = words[Math.floor(Math.random() * words.length)].length;
+        const other = shuffle([...songWords].filter(([key]) => !inLine.has(key)))
+          .sort((a, b) => Math.abs(a[1].length - size) - Math.abs(b[1].length - size))[0];
+        if (other) tiles.push({ text: shown(other[1], true), key: other[0], extra: true });
+      }
+      let bank = shuffle(tiles), placed = [], attempts = 0, hinted = false, done = false;
+      const sungOrder = order => order.filter(tile => !tile.extra).every((tile, n) => tile.key === tiles[n].key);
+      for (let tries = 0; tries < 6 && sungOrder(bank); tries++) bank = shuffle(tiles);
+
+      const tray = el("div", "sentence-zone");
+      tray.setAttribute("role", "group"); tray.setAttribute("aria-label", "Your line");
+      const bankBox = el("div", "sentence-bank");
+      bankBox.setAttribute("role", "group"); bankBox.setAttribute("aria-label", "Words");
+      const tools = el("div", "sentence-tools");
+      const count = el("span", "count");
+      const feedback = el("div", "feedback left");
+      feedback.setAttribute("aria-live", "polite");
+      const hint = button("Hint", "ghost", () => {
+        hinted = true;
+        feedback.textContent = `It starts with “${tiles[0].text}”.`;
+      });
+      const reset = button("Reset", "ghost", () => { bank = bank.concat(placed); placed = []; render(); });
+      if (canHear()) tools.appendChild(button(icon("start") + "Hear it", "ghost",
+        () => playSpan(lines[i].time - 0.3, lineEnd(i) + 0.3)));
+      tools.append(hint, reset, count);
+      const board = el("div", "sentence-board");
+      board.append(tray, tools, bankBox);
+      const check = button("Check", "primary song-next", checkLine);
+
+      function tileButton(tile, inTray) {
+        const control = button(esc(tile.text), "sentence-tile", () => {
+          if (done) return;
+          if (inTray) { placed = placed.filter(x => x !== tile); bank.push(tile); }
+          else { bank = bank.filter(x => x !== tile); placed.push(tile); }
+          render();
+        });
+        control.type = "button"; control.disabled = done;
+        if (lang) control.lang = lang;
+        return control;
+      }
+      function render() {
+        tray.replaceChildren(); bankBox.replaceChildren();
+        if (!placed.length) tray.appendChild(el("div", "empty", "Tap the words in the order they are sung"));
+        placed.forEach(tile => tray.appendChild(tileButton(tile, true)));
+        bank.forEach(tile => bankBox.appendChild(tileButton(tile, false)));
+        if (!bank.length) bankBox.appendChild(el("div", "empty", "Every word is in your line"));
+        tray.classList.toggle("answering", !!placed.length);
+        count.textContent = `${placed.length} of ${words.length}`;
+        check.disabled = done || placed.length !== words.length;
+        reset.disabled = done || !placed.length;
+        hint.disabled = done;
+      }
+      function checkLine() {
+        if (done || check.disabled) return;
+        if (!placed.some(tile => tile.extra) && placed.every((tile, n) => tile.key === tiles[n].key)) return settle(true);
+        attempts++;
+        if (attempts >= 3) return settle(false);
+        const left = 3 - attempts;
+        feedback.textContent = (placed.some(tile => tile.extra) ? "One of these words is not in this line. "
+          : "Not quite: check the order. ") + `${left} ${left === 1 ? "try" : "tries"} left.` +
+          (attempts === 2 ? ` It starts with “${tiles[0].text}”.` : "");
+      }
+      function settle(right) {
+        done = true;
+        if (right && !attempts && !hinted) clean++;
+        if (!right) { placed = tiles.filter(tile => !tile.extra); bank = tiles.filter(tile => tile.extra); }
+        render();
+        feedback.innerHTML = right
+          ? `<b class="good">Right.</b>${attempts || hinted ? " You worked it out." : " First try."}`
+          : `<b class="bad">Not this time.</b> Here is the line.`;
+        const result = el("div", "sentence-result");
+        const said = el("div", "text");
+        said.append(document.createTextNode(lines[i].text), englishSlot(i));
+        result.appendChild(said);
+        const audio = sayPair(lines[i].text);
+        if (audio) result.appendChild(audio);
+        const next = button(r + 1 < picks.length ? "Next line" : "See how it went", "primary song-next", () => {
+          r++;
+          if (r < picks.length) return round();
+          gameOver(box, "Put the words in order", `<b>${clean} of ${picks.length}</b> lines right at the first try.` +
+            (clean === picks.length ? " Every one!" : ""), [], () => orderGame("words"));
+        });
+        check.replaceWith(result, next);
+        playSpan(lines[i].time - 0.2, lineEnd(i) + 0.3);
+      }
+      const cue = el("div", "word-cue");
+      cue.appendChild(englishSlot(i));
+      box.replaceChildren(el("h2", "", "Put the words in order"),
+        el("div", "muted", `Line ${r + 1} of ${picks.length}. Build it as it is sung.`),
+        cue, board, feedback, check);
+      render();
       requestAnimationFrame(() => showLine(box, true));
     }
     round();

@@ -284,9 +284,17 @@ games. Nothing in them changes when words are due.
   **Hear the line** plays that line again. Playing on from the video itself
   shows the words passed. The end lists the words missed, each opening its
   word sheet.
-- **Order** takes up to five sets of three to five lines, each from one
-  verse, shuffled; they are tapped in the order sung, and each line placed
-  plays from the video, with its English under it.
+- **Order** puts the song back together in one of two ways.
+  *Words of a line* works like Build sentences: up to eight lines of three
+  to ten words, spread through the song, each in shuffled tiles (with one
+  word from elsewhere in the song when the line has four or more), built
+  again as sung, with the line's English as the cue when English is on.
+  The first word loses its capital unless the song writes it with one
+  elsewhere too (a name). Three tries, a hint, and the finished line shown
+  with its English and the device's voice, and played from the video.
+  *Lines of a verse* takes up to five sets of three to five lines, each from
+  one verse, shuffled; they are tapped in the order sung, and each line
+  placed plays from the video, with its English under it.
 - **Match** pairs up to twelve of the song's words with their meanings,
   four or five at a time: your own words (with your meaning) and due words
   first, then nouns, verbs, adjectives and adverbs from the dictionary.

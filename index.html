@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f4f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0e19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#111219">
 <title>Lessico Drill</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -13,10 +12,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   /* ------------------------------------------------------------ tokens
-     Light by default, dark when the phone is. Everything below reads these,
-     so a colour is changed in one place. */
+     One dark room with bright cards, whatever the phone's own setting: the
+     block below the light values always applies. Everything reads these, so
+     a colour is changed in one place. */
   :root {
-    color-scheme: light dark;
+    color-scheme: dark;
     --bg:#f4f4f9; --surface:#ffffff; --surface2:#eeeef6; --surface3:#dfe0ee;
     --border:#e4e4ef; --border-strong:#cdcfe2;
     --text:#14152b; --muted:#666984; --faint:#9799b2;
@@ -41,20 +41,21 @@
     /* the side margin grows on a wide screen so the content stays a column */
     --gutter:max(16px, calc((100vw - 560px) / 2));
   }
-  @media (prefers-color-scheme: dark) {
+  @media all {
     :root {
-      --bg:#0d0e19; --surface:#171829; --surface2:#21233b; --surface3:#2c2f4c;
-      --border:#262943; --border-strong:#383c5e;
-      --text:#eef0fb; --muted:#9c9fbc; --faint:#6e7192;
-      --primary:#6767fa; --primary-2:#9466ff; --primary-text:#a9a9ff;
-      --primary-soft:rgba(124,124,255,.16);
+      --bg:#111219; --surface:#1c1e2b; --surface2:#262838; --surface3:#33364b;
+      --border:#262838; --border-strong:#3a3d55;
+      --text:#f4f3fb; --muted:#9a9cb4; --faint:#6c7090;
+      --primary:#8f7bff; --primary-2:#c084fc; --primary-text:#c4b8ff;
+      --primary-soft:rgba(167,123,255,.16); --on-primary:#111219;
       --good:#3ddc97; --good-soft:rgba(61,220,151,.14);
       --bad:#ff6d72; --bad-soft:rgba(255,109,114,.14);
       --warn:#fbbf24; --warn-soft:rgba(251,191,36,.15);
       --masc:#78aeff; --fem:#ff80ad;
-      --a-words:#0284c7; --a-reading:#d97706; --a-practice:#0d9488; --a-grammar:#6767fa; --a-songs:#db2777;
+      --a-words:#4f8cff; --a-reading:#ff8a3d; --a-practice:#25c7a5; --a-grammar:#a77bff; --a-songs:#ff5c93;
       --shadow-sm:none; --shadow:none;
       --shadow-lg:0 18px 44px -20px rgba(0,0,0,.8);
+      --radius:24px; --radius-sm:16px;
     }
   }
 
@@ -243,6 +244,48 @@
   .chip svg { width:15px; height:15px; }
   .hero button { width:100%; margin-top:16px; min-height:54px; font-size:16.5px; border:none;
     color:#4334d6; background:#fff; box-shadow:0 10px 24px -12px rgba(20,10,80,.6); }
+
+  .top-actions { display:flex; align-items:center; gap:8px; min-width:0; }
+  .top-actions .langpill { max-width:150px; }
+  .iconbtn { width:40px; height:40px; min-height:0; padding:0; flex:none; border-radius:50%; color:var(--muted); }
+  .iconbtn svg { width:20px; height:20px; }
+
+  /* Today: a ring for the day, a card for each quest, and everything else */
+  .today-top { display:flex; align-items:center; gap:12px; margin:6px 0 0; }
+  .today-av { width:46px; height:46px; min-height:0; padding:0; flex:none; border-radius:16px; background:none; }
+  .today-av .avatar { width:46px; height:46px; border-radius:16px; font-size:15px; }
+  .today-hi { flex:1; min-width:0; }
+  .today-hi b { display:block; font-family:var(--display); font-size:20px; font-weight:800; }
+  .today-hi span { color:var(--muted); font-size:13px; font-weight:600; }
+  .qflame { display:flex; align-items:center; gap:4px; color:#ffb347; font-weight:900; font-size:16px; }
+  .qflame svg { width:20px; height:20px; fill:currentColor; stroke:none; }
+  .quest-head { display:flex; align-items:center; gap:18px; margin:20px 2px 0; }
+  .quest-ring { flex:none; width:96px; height:96px; min-height:0; padding:0; border-radius:50%; background:none; }
+  .quest-ring svg { width:96px; height:96px; }
+  .quest-head h1 { margin:0; font-size:27px; }
+  .quest-head p { margin:5px 0 0; color:var(--muted); font-size:14px; font-weight:600; line-height:1.4; }
+  .qdeck { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+    margin:18px calc(-1 * var(--gutter)) 0; padding:2px var(--gutter) 6px; scroll-padding:0 var(--gutter); }
+  .qdeck::-webkit-scrollbar { display:none; }
+  .qcard { flex:none; width:min(78vw, 300px); min-height:300px; scroll-snap-align:start; position:relative;
+    display:flex; flex-direction:column; padding:20px; border-radius:30px; color:#14121c; background:var(--c); }
+  .qcard .ic { width:58px; height:58px; border-radius:20px; display:grid; place-items:center;
+    background:rgba(255,255,255,.35); }
+  .qcard .ic svg { width:30px; height:30px; }
+  .qcard .num { position:absolute; right:20px; top:22px; font-size:14px; font-weight:900; opacity:.6; }
+  .qcard .k { margin-top:auto; padding-top:18px; font-size:12px; font-weight:900; letter-spacing:.1em;
+    text-transform:uppercase; opacity:.7; }
+  .qcard b { margin:4px 0 6px; font-family:var(--display); font-size:24px; font-weight:800; line-height:1.12;
+    letter-spacing:-.01em; overflow-wrap:anywhere; }
+  .qcard .d { font-size:14px; font-weight:600; line-height:1.35; opacity:.75; }
+  .qcard button { width:100%; min-height:50px; margin-top:16px; border-radius:18px; color:#fff;
+    background:#14121c; font-size:15.5px; }
+  .qcard.done { background:color-mix(in srgb, var(--c) 45%, var(--surface)); }
+  .qcard.done .ic { background:#14121c; color:var(--c); }
+  .qpager { display:flex; justify-content:center; gap:6px; margin:8px 0 2px; }
+  .qpager i { width:7px; height:7px; border-radius:99px; background:var(--surface3); transition:width .2s; }
+  .qpager i.d { background:var(--faint); }
+  .qpager i.on { width:22px; background:var(--text); }
 
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .tile { flex-direction:column; align-items:flex-start; justify-content:space-between;
@@ -454,7 +497,7 @@
   /* grammar tables: the endings in colour, like a printed grammar chart */
   .t-red { --tc:#c62828; } .t-blue { --tc:#1f5fd1; } .t-green { --tc:#0b7a4b; } .t-orange { --tc:#b94a00; }
   .t-purple { --tc:#8a2bc2; } .t-amber { --tc:#8a5a00; } .t-pink { --tc:#b8195f; } .t-teal { --tc:#0a7472; }
-  @media (prefers-color-scheme: dark) {
+  @media all {
     .t-red { --tc:#ff7b7b; } .t-blue { --tc:#7fb0ff; } .t-green { --tc:#4fd99a; } .t-orange { --tc:#ffa463; }
     .t-purple { --tc:#d29bff; } .t-amber { --tc:#f0c552; } .t-pink { --tc:#ff86bb; } .t-teal { --tc:#4fd6cf; }
   }
@@ -924,6 +967,55 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
+  /* ------------------------------------------------------------ the quest-card look
+     Flat dark panels, bright study colours, no borders or shadows. */
+  #main { padding-top:12px; }
+  #foot { border-top:none; background:color-mix(in srgb, var(--bg) 82%, transparent); }
+  button { border:none; background:var(--surface2); box-shadow:none; }
+  button.primary { color:#111219; background:var(--text); box-shadow:none; }
+  button.soft { color:var(--text); background:var(--surface2); }
+  .card, .list, .stat, .tile, .face, .gchart, .context > div { border:none; box-shadow:none; }
+  .item { border-bottom-color:rgba(255,255,255,.05); }
+  .tile { border-radius:22px; background:var(--surface); }
+  .tile:disabled { opacity:.35; }
+  .section h3 { letter-spacing:.1em; }
+  .done-mark { color:#111219; background:var(--a-practice); box-shadow:none; }
+  .option.primary .icobox { --c:#111219; color:#111219; background:rgba(17,18,25,.1); }
+  /* a coloured card for each study's own page: words blue, grammar violet */
+  .hero { color:#14121c; background:var(--hc, var(--a-words)); border-radius:30px; box-shadow:none; }
+  .hero::before, .hero::after { background:rgba(255,255,255,.16); }
+  .hero .hero-top { font-size:12px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
+  .hero .chip { color:#14121c; background:rgba(20,18,28,.12); }
+  .hero button { color:#fff; background:#14121c; box-shadow:none; }
+  .grammar-hero { color:#14121c; background:var(--a-grammar); border-radius:30px; box-shadow:none; }
+  .grammar-hero::after { background:rgba(255,255,255,.16); }
+  .grammar-hero .badge, .grammar-meta .badge { color:#14121c; background:rgba(20,18,28,.12); }
+  /* Study: a tile for every study, in its colour */
+  .sgrid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .stile { flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:3px; min-height:136px;
+    padding:16px; border-radius:24px; text-align:left; font-weight:400;
+    background:color-mix(in srgb, var(--c) 15%, var(--surface)); }
+  .stile .sic { width:46px; height:46px; margin-bottom:auto; display:grid; place-items:center; border-radius:16px;
+    color:#14121c; background:var(--c); }
+  .stile .sic svg { width:24px; height:24px; }
+  .stile b { margin-top:16px; font-size:16.5px; font-weight:750; }
+  .stile small { color:var(--muted); font-size:13px; line-height:1.35; overflow-wrap:anywhere; }
+  /* the dock: floating, with what waits on each tab, and the next quest in the middle */
+  #foot.tabs { gap:2px; margin:0 max(10px, calc(var(--gutter) - 6px)) calc(10px + env(safe-area-inset-bottom));
+    padding:6px; border-radius:26px; background:var(--surface2); box-shadow:0 14px 30px -12px #000;
+    -webkit-backdrop-filter:none; backdrop-filter:none; overflow:visible; }
+  #foot.tabs .tab { min-height:56px; padding:5px 0 4px; gap:2px; border-radius:20px; color:var(--muted);
+    font-size:11px; font-weight:750; }
+  #foot.tabs .tab .pip { position:relative; width:auto; max-width:none; height:28px; background:none; }
+  #foot.tabs .tab svg { width:23px; height:23px; }
+  #foot.tabs .tab.on { color:#111219; background:var(--text); }
+  .tab-badge { position:absolute; top:-5px; left:calc(50% + 5px); min-width:19px; height:19px; padding:0 5px;
+    border-radius:99px; border:2px solid var(--surface2); color:#111219; background:var(--bc, var(--bad));
+    font-size:10.5px; font-style:normal; font-weight:900; line-height:15px; text-align:center; }
+  .tab.on .tab-badge { border-color:var(--text); }
+  #foot.tabs .tab.tab-next { flex:1.15; min-height:68px; margin:-16px 2px 0; border-radius:24px;
+    color:#14121c; background:var(--c); box-shadow:0 10px 20px -10px var(--c); }
+  #foot.tabs .tab.tab-next svg { width:27px; height:27px; }
 </style>
 </head>
 <body>
@@ -1374,6 +1466,10 @@ const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   chevron: '<path d="M9.5 6l6 6-6 6"/>',
+  back: '<path d="M14.5 6l-6 6 6 6"/>',
+  study: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/>' +
+         '<rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  more: '<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>',
   down: '<path d="M6.5 9.5l5.5 5.5 5.5-5.5"/>',
   flame: '<path d="M12 3c.6 3.2 5 5.2 5 10.2A5 5 0 0 1 7 13.2c0-2.2 1.1-3.7 2.2-4.6.1 2 1 3.2 2.3 3.4-.3-3.4.2-6.2.5-9z"/>',
   star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
@@ -1492,7 +1588,7 @@ function streak(byDay) {
    free practice and songs keep a count per day instead, filed under this
    device so that two devices never overwrite each other's day when they
    sync: studies[device][day] = { reading: [done, right], ..., at }. */
-const STUDY_KINDS = ["reading", "grammar", "sentences", "practice", "songs"];
+const STUDY_KINDS = ["reading", "grammar", "sentences", "practice", "songs", "listening"];
 const ACTIVITY = [["words", "Words", "var(--a-words)"], ["reading", "Reading", "var(--a-reading)"],
   ["practice", "Sentences & practice", "var(--a-practice)"], ["grammar", "Grammar", "var(--a-grammar)"],
   ["songs", "Songs", "var(--a-songs)"]];
@@ -1542,8 +1638,10 @@ function activityDays(s) {
 }
 const dayTotal = rec => rec ? Object.values(rec).reduce((t, [d]) => t + d, 0) : 0;
 // the chart puts building sentences and free practice together
+// and songs listened to with song games
 const seriesOf = (rec, key) => !rec ? 0 : key === "practice"
-  ? ((rec.sentences || [0])[0] + (rec.practice || [0])[0]) : (rec[key] || [0])[0];
+  ? ((rec.sentences || [0])[0] + (rec.practice || [0])[0])
+  : key === "songs" ? ((rec.songs || [0])[0] + (rec.listening || [0])[0]) : (rec[key] || [0])[0];
 /* A song keeps its best and its last score for each game. */
 const SONG_GAMES = [["gaps", "Fill gaps"], ["lines", "Lines"], ["words", "Words"], ["match", "Match"]];
 function logSong(record, game, right, total) {
@@ -1614,19 +1712,43 @@ function notify(text, title) {
 /* The session bar along the top, shown only while studying. */
 function chrome(session) { document.body.classList.toggle("session", !!session); }
 
-/* The tabs along the bottom of the main screens. */
+/* The dock along the bottom of the main screens: Today, Study (every study in
+   one place), Progress and More. Each says what waits there: the quests left
+   today, the words due, a sync that failed. The raised button in the middle
+   starts the next quest of the day from anywhere, in that quest's colour. */
 function tabBar(active) {
-  return [["home", "Home", home], ["read", "Read", () => readScreen()],
-          ["grammar", "Grammar", grammarScreen], ["words", "Words", wordsScreen],
-          ["progress", "Progress", progressScreen], ["sync", "Sync", cloudScreen]]
-    .map(([id, label, go]) => {
-      const tab = el("button", "tab" + (id === active ? " on" : ""),
-        `<span class="pip">${icon(id)}</span><span>${label}</span>`);
-      if (id === active) tab.setAttribute("aria-current", "page");
-      tab.addEventListener("click", () => { if (id !== active) go(); });
-      return tab;
-    });
+  const steps = state && state.cards && state.cards.length ? todaysPath() : [];
+  const left = steps.filter(step => step.have < step.goal);
+  const next = left[0];
+  const due = state && state.cards ? counts().due : 0;
+  const cfg = cloudSettings();
+  const stuck = !!(cfg.url && pendingSync && autoFailedAt);
+  const tab = (id, label, go, badge, colour) => {
+    const b = el("button", "tab" + (id === active ? " on" : ""),
+      `<span class="pip">${icon(id)}${badge ? `<i class="tab-badge" style="--bc:${colour}">${badge}</i>` : ""}</span>` +
+      `<span>${label}</span>`);
+    if (id === active) b.setAttribute("aria-current", "page");
+    b.addEventListener("click", () => go());
+    return b;
+  };
+  const go = el("button", "tab tab-next",
+    `<span class="pip">${icon(next ? next.icon : "check")}</span><span>${next ? "Next" : "All done"}</span>`);
+  go.style.setProperty("--c", next ? next.colour : "var(--good)");
+  go.setAttribute("aria-label", next ? `Next quest: ${next.kind}, ${next.title}` : "Every quest is done today");
+  go.title = next ? `${next.kind}: ${next.title}` : "Every quest is done today";
+  go.addEventListener("click", () => next ? next.go() : home());
+  return [
+    tab("home", "Today", home, left.length ? String(left.length) : "", "#ffb347"),
+    tab("study", "Study", studyScreen, due ? (due > 99 ? "99+" : String(due)) : "", "var(--a-words)"),
+    go,
+    tab("progress", "Progress", progressScreen, "", ""),
+    tab("more", "More", moreScreen, stuck ? "!" : "", "var(--bad)")
+  ];
 }
+/* A screen opened from one of the main screens (songs, settings, sorting…)
+   goes back to that main screen, not always to Today. */
+let returnTo = null;
+const goBack = () => (returnTo || home)();
 /* The primary button is what Enter presses. Without this every card needs a
    tap even when the answer is already on screen, which is the whole rhythm of
    a session on a phone with a keyboard attached. */
@@ -1813,34 +1935,233 @@ const LADDER = [[0, "To sort", "var(--s0)"], [1, "Flashcards", "var(--s1)"],
                 [4, "Mastered", "var(--s4)"]];
 function onRung(stage) { return state.cards.filter(x => (x.stage ?? 1) === stage).length; }
 
+/* Today's quests: the day's steps through the course, in order: the words
+   that are due, the next grammar lesson, the next text, a few sentences and a
+   song. Whatever is studied counts, from a quest card or from anywhere else
+   in the app, so choosing something else still moves the day along. */
+const PATH_PRACTICE = 5;
+const HELLO = { tr: "Merhaba!", it: "Ciao!" };
+function todaysPath() {
+  const rec = activityDays().get(todayStr()) || {};
+  const did = key => (rec[key] || [0])[0];
+  const c = counts();
+  const lang = speechLang();
+  const steps = [];
+  const words = { kind: "Words", icon: "words", colour: "var(--a-words)" };
+
+  const answered = did("words");
+  if (c.due || answered) {
+    const goal = Math.max(1, Math.min(sessionSize(), answered + c.due));
+    const have = Math.min(answered, goal);
+    steps.push({ ...words, title: `Review ${goal} word${goal === 1 ? "" : "s"}`,
+      detail: c.due ? `${c.due} due now` : "All due words reviewed",
+      have, goal, minutes: Math.max(1, Math.ceil((goal - have) / 6)), go: () => start(null) });
+  } else if (c.s0) {
+    const goal = Math.min(10, c.s0);
+    steps.push({ ...words, title: `Sort ${goal} new word${goal === 1 ? "" : "s"}`,
+      detail: `${c.s0} waiting to be sorted`, have: 0, goal, minutes: 2, go: sortingScreen });
+  } else steps.push({ ...words, title: "No words due", detail: "Every box is up to date",
+    have: 1, goal: 1, go: wordsHub });
+
+  const topics = (grammarData.index?.topics || [])
+    .filter(topic => topic.language === lang && topic.status === "ready")
+    .sort((a, b) => a.sequence - b.sequence);
+  if (topics.length) {
+    const review = topics.find(topic => grammarStatus(grammarProgressOf(topic.id))[0] === "Review due");
+    const begun = topics.find(topic => grammarProgressOf(topic.id) && !grammarProgressOf(topic.id).completed_at);
+    const entry = review || begun || topics.find(topic => !grammarProgressOf(topic.id)?.completed_at);
+    const learned = did("grammar") > 0;
+    steps.push({ kind: "Grammar", icon: "grammar", colour: "var(--a-grammar)",
+      title: !entry ? "Every lesson learned" : review ? `Review: ${entry.title_target}`
+        : `Lesson ${entry.sequence}: ${entry.title_target}`,
+      detail: !entry ? "Open a table or a lesson to look back"
+        : learned ? `Next time: ${entry.title_en}`
+        : review ? "The lesson's review test" : begun === entry ? `${entry.title_en} · carry on` : entry.title_en,
+      have: learned || !entry ? 1 : 0, goal: 1, minutes: 8,
+      go: entry ? () => { grammarBackTo = home; grammarTopicScreen(entry); } : grammarScreen });
+  }
+
+  const book = books[lang];
+  if (book) {
+    const next = book.texts.find(t => !reading().done[t.id]);
+    const read = did("reading") > 0;
+    const known = next && textWords(book, next, cardIndex());
+    const open = next && textOpen(next, known);
+    steps.push({ kind: "Reading", icon: "read", colour: "var(--a-reading)",
+      title: next ? next.title : "Every text read",
+      detail: !next ? "Open any text to read it again"
+        : `${next.level} · ${next.title_en}` + (open ? "" : " · meet its words first"),
+      have: read || !next ? 1 : 0, goal: 1, minutes: next ? Math.max(1, Math.round(next.size / 90)) + 2 : 0,
+      go: !next ? () => readScreen() : open ? () => readText(book, next) : () => learnFirst(book, next, known) });
+  }
+
+  const practised = did("sentences") + did("practice");
+  steps.push({ kind: "Sentences", icon: "write", colour: "var(--a-practice)", title: `Build ${PATH_PRACTICE} sentences`,
+    detail: "Free practice counts too",
+    have: Math.min(practised, PATH_PRACTICE), goal: PATH_PRACTICE, minutes: 4, go: sentencePracticeScreen });
+
+  const listened = did("listening") + did("songs") > 0;
+  const songs = Object.values(isRecord(state.songs) ? state.songs : {})
+    .sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  steps.push({ kind: "Songs", icon: "music", colour: "var(--a-songs)", title: "Listen to a song",
+    detail: listened ? "Listened today · there is always another"
+      : songs[0]?.track ? `Last time: ${songs[0].track}` : "Follow the lyrics and sing along",
+    have: listened ? 1 : 0, goal: 1, minutes: 4, go: songScreen });
+  return steps;
+}
+
+// one arc of the ring per quest, lit as far as that quest has got
+function questRing(steps) {
+  const r = 38, round = 2 * Math.PI * r, part = round / steps.length, gap = steps.length > 1 ? 8 : 0;
+  const arc = (step, i, share, opacity) => share <= 0 ? "" :
+    `<circle cx="48" cy="48" r="${r}" style="stroke:${step.colour}" stroke-opacity="${opacity}" ` +
+    `stroke-dasharray="${((part - gap) * share).toFixed(2)} ${round.toFixed(2)}" ` +
+    `stroke-dashoffset="${(-part * i).toFixed(2)}"/>`;
+  const done = steps.filter(step => step.have >= step.goal).length;
+  return `<svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke-width="10" stroke-linecap="round" ` +
+    `transform="rotate(-90 48 48)">` +
+    steps.map((step, i) => arc(step, i, 1, .22) + arc(step, i, Math.min(1, step.have / step.goal), 1)).join("") +
+    `</g><text x="48" y="55" text-anchor="middle" style="fill:var(--text);font:900 22px var(--display)">` +
+    `${done}/${steps.length}</text></svg>`;
+}
+
+function questCard(step, i, n) {
+  const done = step.have >= step.goal;
+  const card = el("article", "qcard" + (done ? " done" : ""));
+  card.style.setProperty("--c", step.colour);
+  card.innerHTML = `<span class="num">${i + 1} / ${n}</span><div class="ic">${icon(done ? "check" : step.icon)}</div>` +
+    `<div class="k">${step.kind}${done ? " · done" : ""}</div><b>${esc(step.title)}</b>` +
+    `<div class="d">${esc(step.detail)}</div>`;
+  card.appendChild(button(done ? "Do more" : step.have ? `Carry on · ${step.have} of ${step.goal}` : "Start",
+    "", step.go));
+  return card;
+}
+
 function home() {
   queue = []; setProgress("", 0); chrome(false);
   if (!state || !state.cards.length) return setup();
-  cameFrom = "";
+  cameFrom = ""; returnTo = home;
+  const lang = speechLang();
+  const run = streak(activityDays());
+  const steps = todaysPath();
+  const left = steps.filter(step => step.have < step.goal);
+  const minutes = left.reduce((total, step) => total + (step.minutes || 0), 0);
+
+  const top = el("div", "today-top");
+  const who = button(langAvatar(state), "today-av", collectionsScreen);
+  who.setAttribute("aria-label", "Switch or add a language");
+  top.append(who, el("div", "today-hi", `<b>${HELLO[lang] || "Hello!"}</b><span>` +
+    `${new Date().toLocaleDateString("en-GB", { weekday: "long" })} · ` +
+    `${esc(state.language_name || languageName(lang) || state.language || "")}</span>`));
+  const cfg = cloudSettings();
+  if (cfg.url) {
+    const sync = button(icon("sync"), "iconbtn", async () => {
+      sync.classList.add("busy");
+      try { await cloudSync(true); flash("Synced."); home(); }
+      catch (e) { sync.classList.remove("busy"); notify(e.message, "Sync failed"); }
+    });
+    sync.setAttribute("aria-label", cfg.last ? `Sync now. Last synced ${since(cfg.last)}` : "Sync now");
+    sync.title = cfg.last ? `Synced ${since(cfg.last)}` : "Not synced yet";
+    top.appendChild(sync);
+  }
+  if (run) top.appendChild(el("div", "qflame", `${icon("flame")}${run}`));
+
+  const head = el("div", "quest-head");
+  const ring = button(questRing(steps), "quest-ring", progressScreen);
+  ring.setAttribute("aria-label", `${steps.length - left.length} of ${steps.length} quests done. Open Progress`);
+  head.append(ring, el("div", "", `<h1>Today's quests</h1><p>` +
+    (left.length ? `${left.length} to go · about ${minutes} min` : "All done today. Anything more is a bonus.") +
+    "</p>"));
+
+  const deck = el("div", "qdeck");
+  const pager = el("div", "qpager");
+  steps.forEach((step, i) => {
+    deck.appendChild(questCard(step, i, steps.length));
+    pager.appendChild(el("i", step.have >= step.goal ? "d" : ""));
+  });
+  const now = Math.max(0, steps.findIndex(step => step.have < step.goal));
+  const paintPager = at => [...pager.children].forEach((dot, i) => dot.classList.toggle("on", i === at));
+  paintPager(now);
+  deck.addEventListener("scroll", () => {
+    const first = deck.firstElementChild;
+    if (first) paintPager(Math.round(deck.scrollLeft / (first.offsetWidth + 12)));
+  }, { passive: true });
+
+  const book = books[lang];
+  show([top, head, deck, pager], tabBar("home"));
+  // open the deck at the first quest still to do
+  requestAnimationFrame(() => {
+    const card = deck.children[now], first = deck.firstElementChild;
+    if (card && first) deck.scrollLeft = card.offsetLeft - first.offsetLeft;
+  });
+  homeVersion = screenVersion;
+  syncIfPending("home");
+  // the quests name the next text and lesson once they have loaded
+  const view = screenVersion;
+  Promise.all([book ? null : loadBook().catch(() => null),
+               grammarData.index ? null : loadGrammarIndex().catch(() => null)])
+    .then(([gotBook, gotIndex]) => { if ((gotBook || gotIndex) && view === screenVersion) home(); });
+}
+
+/* Study: every study in one place, each opening its own page. Whatever is
+   chosen here counts towards today's quests. */
+function studyScreen() {
+  queue = []; setProgress("", 0); chrome(false);
+  if (!state || !state.cards.length) return setup();
+  returnTo = studyScreen;
+  const lang = speechLang();
   const c = counts();
-  const days = activityDays();
-  const run = streak(days), today = dayTotal(days.get(todayStr()));
+  const book = books[lang];
+  const next = book && book.texts.find(t => !reading().done[t.id]);
+  const lessons = (grammarData.index?.topics || [])
+    .filter(topic => topic.language === lang && topic.status === "ready");
+  const learned = lessons.filter(topic => grammarProgressOf(topic.id)?.completed_at).length;
+  const reviews = lessons.filter(topic => grammarStatus(grammarProgressOf(topic.id))[0] === "Review due").length;
+  const played = Object.keys(isRecord(state.songs) ? state.songs : {}).length;
+  const grid = el("div", "sgrid");
+  for (const [id, label, line, colour, go] of [
+    ["words", "Words", c.due ? `${c.due} due` : c.s0 ? `${c.s0} to sort` : "All up to date",
+     "var(--a-words)", wordsHub],
+    ["read", "Reading", next ? `Next: ${next.title}` : book ? "Every text read" : "Short texts with questions",
+     "var(--a-reading)", () => readScreen()],
+    ["grammar", "Grammar", reviews ? `${reviews} review${reviews === 1 ? "" : "s"} due`
+      : lessons.length ? `${learned} of ${lessons.length} lessons learned` : "Lessons from easy to hard",
+     "var(--a-grammar)", grammarScreen],
+    ["music", "Songs", played ? `${played} song${played === 1 ? "" : "s"} played` : "Follow lyrics, play games",
+     "var(--a-songs)", songScreen],
+    ["write", "Sentences", "Put words in order", "var(--a-practice)", sentencePracticeScreen],
+    ["play", "Free practice", "Any words, any game", "#ffd166", practiceScreen],
+    ["table", "Grammar tables", "Every rule in colour", "var(--a-grammar)", grammarTablesScreen],
+    ["plus", "Add a word", "Something you met today", "var(--muted)", addWordScreen]
+  ]) {
+    const tile = button(`<span class="sic">${icon(id)}</span><b>${label}</b><small>${esc(line)}</small>`, "stile", go);
+    tile.style.setProperty("--c", colour);
+    grid.appendChild(tile);
+  }
+  show([pageHead("Study", "Everything there is to learn. Whatever you choose counts towards today's quests."),
+        grid], tabBar("study"));
+  // the next text and lesson are named once they have loaded
+  const view = screenVersion;
+  Promise.all([book ? null : loadBook().catch(() => null),
+               grammarData.index ? null : loadGrammarIndex().catch(() => null)])
+    .then(([gotBook, gotIndex]) => { if ((gotBook || gotIndex) && view === screenVersion) studyScreen(); });
+}
 
-  const top = el("div", "topline");
-  top.appendChild(el("div", "brand", '<span class="mark">L</span><span>Lessico</span>'));
-  const pill = button(langAvatar(state, true) +
-    `<span>${esc(state.language_name || state.language || "Words")}</span>${icon("down")}`,
-    "langpill", collectionsScreen);
-  pill.setAttribute("aria-label", "Switch or add a language");
-  top.appendChild(pill);
-
-  // what to do now, in one place
+/* Words: the word boxes and every way to practise them, in one place. */
+function wordsHub() {
+  queue = []; setProgress("", 0); chrome(false);
+  if (!state || !state.cards.length) return setup();
+  returnTo = wordsHub;
+  const c = counts();
   const hero = el("div", "hero");
-  const chips = [];
-  if (run) chips.push(`<span class="chip">${icon("flame")}${run}-day streak</span>`);
-  chips.push(`<span class="chip">${icon("bolt")}${today} answered today</span>`);
-  hero.innerHTML = `<div class="hero-top"><span>${greeting()}</span></div>` +
+  const today = dayTotal(activityDays().get(todayStr()));
+  hero.innerHTML = `<div class="hero-top"><span>Your words</span></div>` +
     (c.due
       ? `<div class="big">${c.due}</div><div class="label">${
           c.due === 1 ? "word is" : "words are"} ready to review</div>`
       : `<div class="big">${icon("check")}</div><div class="label">${
           c.s0 ? "All caught up. Sort some new words?" : "All caught up. Come back tomorrow."}</div>`) +
-    `<div class="chips">${chips.join("")}</div>`;
+    `<div class="chips"><span class="chip">${icon("bolt")}${today} answered today</span></div>`;
   if (c.due) hero.appendChild(button("Start session", "", () => start(null)));
   else if (c.s0) hero.appendChild(button("Sort new words", "", sortingScreen));
 
@@ -1873,69 +2194,41 @@ function home() {
     `<div><span class="dot" style="--c:${colour}"></span>${name}<b>${onRung(stage)}</b></div>`
   ).join("") + "</div>";
 
-  // a word met today, and the state of sync
-  const more = el("div", "list");
-  const book = books[speechLang()];
-  if (!book) loadBook();          // quietly, so the next visit can name the next text
-  const nextText = book && book.texts.find(t => !reading().done[t.id]);
-  const nextWords = nextText && textWords(book, nextText, cardIndex());
-  more.appendChild(listItem({ lead: icobox("read", "var(--warn)"), title: "Reading",
-    detail: nextText ? `Next: ${esc(nextText.title)} (${nextText.level})` +
-                       (textOpen(nextText, nextWords) ? "" : ", once you meet its words")
-                     : book ? "Every text read" : "Short texts from A1 to B2, with questions",
-    end: icon("chevron"), onTap: () => readScreen() }));
-  const grammarLang = speechLang();
-  const grammarTopics = (grammarData.index?.topics || [])
-    .filter(topic => topic.language === grammarLang && topic.status === "ready");
-  const grammarDone = grammarTopics.filter(topic => grammarProgressOf(topic.id)?.completed_at).length;
-  more.appendChild(listItem({ lead: icobox("grammar", "var(--primary)"), title: "Grammar",
-    detail: grammarTopics.length
-      ? `${languageName(grammarLang)} A1 · ${grammarDone} of ${grammarTopics.length} lessons learned`
-      : `${languageName(grammarLang) || "Language"} lessons from easy to hard`,
-    end: icon("chevron"), onTap: grammarScreen }));
-  // playing with any words, which never moves a card
-  const free = el("div", "list free");
-  free.appendChild(listItem({ lead: icobox("play", "var(--k-gaps)"), title: "Free practice",
+  const tools = el("div", "list");
+  tools.appendChild(listItem({ lead: icobox("words", "var(--a-words)"), title: "All your words",
+    detail: `${state.cards.length} words · search, filter, pause or edit`, end: icon("chevron"),
+    onTap: () => wordsScreen() }));
+  tools.appendChild(listItem({ lead: icobox("play", "var(--k-gaps)"), title: "Free practice",
     detail: "Any words, by level, kind or topic. Your boxes stay as they are.",
     end: icon("chevron"), onTap: practiceScreen }));
-  free.appendChild(listItem({ lead: icobox("write", "var(--k-translate)"), title: "Build sentences",
-    detail: "Put words in order, then practise the correct verb form.",
-    end: icon("chevron"), onTap: sentencePracticeScreen }));
-  more.appendChild(listItem({ lead: icobox("music", "var(--k-translate)"), title: "Songs",
-    detail: "Follow a song's lyrics with your words marked",
-    end: icon("chevron"), onTap: songScreen }));
-  more.appendChild(listItem({ lead: icobox("plus"), title: "Add a word",
+  tools.appendChild(listItem({ lead: icobox("plus"), title: "Add a word",
     detail: "Something you met today", end: icon("chevron"), onTap: addWordScreen }));
+
+  show([pageHead("Words"), hero, sectionHead("Practise one kind"), grid, tools,
+        sectionHead("Where your words are", "Details", progressScreen), ladder], tabBar("study"));
+}
+
+/* Settings, sync, languages and help, behind the gear on Today. */
+function moreScreen() {
+  chrome(false); setProgress("", 0);
+  returnTo = moreScreen;
   const cfg = cloudSettings();
-  const syncRow = listItem({
-    lead: icobox("cloud", "var(--s1)"),
-    title: cfg.url ? (cfg.last ? `Synced ${since(cfg.last)}` : "Not synced yet") : "Sync is not set up",
-    detail: cfg.url ? (cfg.auto ? "Syncs by itself as you go" : "Newer answer wins, card by card")
-                    : "Keep the phone and the desktop in step",
-    onTap: cfg.url ? null : cloudScreen,
-    end: cfg.url ? "" : icon("chevron")
-  });
-  if (cfg.url) {
-    const now = button(icon("sync") + "Sync", "soft small", async () => {
-      now.classList.add("busy");
-      try { await cloudSync(true); flash("Synced."); home(); }
-      catch (e) { now.classList.remove("busy"); notify(e.message, "Sync failed"); }
-    });
-    syncRow.appendChild(now);
-  }
-  more.appendChild(syncRow);
-  more.appendChild(listItem({ lead: icobox("info", "var(--s2)"), title: "How Lessico works",
-    detail: "Getting started, box dates, readings and word lists",
-    end: icon("chevron"), onTap: infoScreen }));
-  more.appendChild(listItem({ lead: icobox("gear"), title: "Settings",
+  const list = el("div", "list");
+  list.appendChild(listItem({ lead: icobox("cloud", "var(--s1)"), title: "Sync",
+    detail: cfg.url ? (cfg.last ? `Synced ${since(cfg.last)} · ` : "Not synced yet · ") +
+      (cfg.auto ? "syncs by itself as you go" : "newer answer wins, card by card")
+      : "Keep the phone and the desktop in step",
+    end: icon("chevron"), onTap: cloudScreen }));
+  list.appendChild(listItem({ lead: icobox("gear"), title: "Settings",
     detail: `${sessionSize()} words a session · ${speech ? "voice and listening" : "sessions"}`,
     end: icon("chevron"), onTap: settingsScreen }));
-
-  show([top, hero, sectionHead("Practise"), grid, free,
-        sectionHead("Your words", "Details", progressScreen), ladder,
-        sectionHead("More"), more], tabBar("home"));
-  homeVersion = screenVersion;
-  syncIfPending("home");
+  list.appendChild(listItem({ lead: icobox("globe", "var(--a-reading)"), title: "Your languages",
+    detail: `${esc(state?.language_name || state?.language || "")} · switch or add one`,
+    end: icon("chevron"), onTap: collectionsScreen }));
+  list.appendChild(listItem({ lead: icobox("info", "var(--s2)"), title: "How Lessico works",
+    detail: "Getting started, today's path, box dates, readings and word lists",
+    end: icon("chevron"), onTap: infoScreen }));
+  show([pageHead("More"), list], tabBar("more"));
 }
 
 /* ---------------------------------------------------------------- session */
@@ -2038,10 +2331,10 @@ function summary(title) {
       ? `<b>“${esc(t.title)}” is open.</b> You have met ${words.seen} of its ${words.total} words.`
       : `You have met ${words.seen} of the ${words.total} words in “${esc(t.title)}”. ` +
         `It opens at ${Math.ceil(words.total * OPEN_AT)}.`));
-    return show(nodes, [button("Home", "back", home),
+    return show(nodes, [button("Today", "back", home),
       button("Back to the text" + icon("chevron"), "primary grow", () => openText(book, t))]);
   }
-  show(nodes, [button("Back to home", "primary grow", home)]);
+  show(nodes, [button("Back to today", "primary grow", home)]);
 }
 
 function finish(card, message, correct, moved) {
@@ -2683,6 +2976,7 @@ function learnFirst(book, t, words) {
 async function readScreen(view) {
   view = view || "texts";
   setProgress("", 0); chrome(false);
+  returnTo = () => readScreen(view);
   syncIfPending("reading");            // e.g. words added in the text just left
   const book = await loadBook();
   const r = reading();
@@ -2694,6 +2988,13 @@ async function readScreen(view) {
   seg.appendChild(button(`My reading words${mine.length ? ` · ${mine.length}` : ""}`,
     view === "words" ? "on" : "", () => readScreen("words")));
   nodes.push(seg);
+  if (view === "texts") {
+    const listen = el("div", "list");
+    listen.appendChild(listItem({ lead: icobox("music", "var(--a-songs)"), title: "Songs",
+      detail: "Follow a song's lyrics with your words marked, then play its games",
+      end: icon("chevron"), onTap: songScreen }));
+    nodes.push(listen);
+  }
 
   if (view === "words") {
     if (!mine.length) {
@@ -2754,7 +3055,7 @@ async function readScreen(view) {
       nodes.push(list);
     }
   }
-  show(nodes, tabBar("read"));
+  show(nodes, tabBar("study"));
 }
 
 function readText(book, t) {
@@ -3470,7 +3771,7 @@ async function songScreen() {
   }
   nodes.push(el("div", "muted song-note", "Lyrics come from LRCLIB (lrclib.net), a free lyrics service. " +
     "They are fetched when you open a song and are not kept."));
-  show(nodes, [button("Back", "back", home), go]);
+  show(nodes, [button("Back", "back", goBack), go]);
   if (!touchScreen && !input.value) input.focus({ preventScroll: true });
 }
 
@@ -3865,8 +4166,14 @@ async function openSong(record) {
     const room = atTop ? 8 : Math.max(8, (free - box.height) / 3);
     main.scrollTo({ top: Math.max(0, main.scrollTop + box.top - top - room), behavior: "smooth" });
   }
+  // a minute of the song playing counts as having listened to it today
+  let heard = 0, heardAt = 0, heardLogged = false;
   function tick() {
     if (!stage.isConnected) return stopSong();
+    const tickAt = performance.now();
+    if (heardAt && (videoReady ? playing() : start !== null)) heard += Math.min(1, (tickAt - heardAt) / 1000);
+    heardAt = tickAt;
+    if (!heardLogged && heard >= 60) { heardLogged = true; logStudy("listening", 1, 1); save(); }
     if (pausedForWord && !document.querySelector(".veil")) {
       pausedForWord = false;
       try { player.playVideo(); } catch { /* the player is gone */ }
@@ -5905,13 +6212,14 @@ function wordsScreen(options) {
     }
   }
   paint();
-  show([pageHead("Words"), searchBox, filters, note, list, more], tabBar("words"));
+  show([pageHead("All your words"), searchBox, filters, note, list, more], [button("Back", "back", wordsHub)]);
   // the texts may not be loaded yet on a fresh start
   if (!books[speechLang()]) loadBook().then(() => { if (fillCoverage() && list.isConnected) paint(); });
 }
 
 function progressScreen() {
   chrome(false);
+  returnTo = progressScreen;
   const days = activityDays();
   const fortnight = [];
   for (let i = 13; i >= 0; i--) fortnight.push(localDate(new Date(Date.now() - i * 864e5)));
@@ -6244,7 +6552,7 @@ function sortingScreen() {
     more.textContent = pool.length > 120 ? `… and ${pool.length - 120} more.` : "";
   }
   paint();
-  show([head, row, note, list, more], [button("Back", "back", home), go]);
+  show([head, row, note, list, more], [button("Back", "back", goBack), go]);
 }
 
 /* ---------------------------------------------------------------- settings
@@ -6331,7 +6639,7 @@ function settingsScreen() {
     paintVoices();
     nodes.push(list, help);
   }
-  show(nodes, [button("Back", "back", home)]);
+  show(nodes, [button("Back", "back", goBack)]);
 }
 
 /* ------------------------------------------------------------- grammar
@@ -6411,7 +6719,7 @@ function chartMarkup(text, tone) {
 }
 const chartPlain = text => String(text ?? "").replace(CHART_MARK, (all, t1, ending, t2, letter) => ending ?? letter);
 // what a tap says: the Turkish only, and an ending without its dash
-const chartSpeech = text => chartPlain(text).replace(/(^|[\s(])-/g, "$1").replace(/\s*·\s*/g, ", ").trim();
+const chartSpeech = text => chartPlain(text).replace(/(^|[\s(])-/g, "$1").replace(/\s*[·/]\s*/g, ", ").trim();
 const chartHas = (value, pattern) => typeof value === "string" ? pattern.test(value)
   : Array.isArray(value) ? value.some(item => chartHas(item, pattern))
   : value && typeof value === "object" ? Object.values(value).some(item => chartHas(item, pattern)) : false;
@@ -6556,7 +6864,7 @@ function grammarChartList(lang, index) {
 async function grammarTablesScreen() {
   grammarRun = null; quitTo = null; grammarBackTo = null; chrome(false); setProgress("", 0);
   const lang = speechLang();
-  show([pageHead("Grammar tables", "Loading the tables…")], [button("Back", "back", grammarScreen)]);
+  show([pageHead("Grammar tables", "Loading the tables…")], [button("Back", "back", goBack)]);
   const view = screenVersion;
   let index;
   try { [index] = await Promise.all([loadGrammarIndex(), loadGrammarCharts()]); }
@@ -6564,7 +6872,7 @@ async function grammarTablesScreen() {
     if (view !== screenVersion) return;
     return show([pageHead("Grammar tables"),
       el("div", "card muted", esc(error.message || "Try again when you have a connection."))],
-      [button("Back", "back", grammarScreen), button("Try again", "primary grow", grammarTablesScreen)]);
+      [button("Back", "back", goBack), button("Try again", "primary grow", grammarTablesScreen)]);
   }
   if (view !== screenVersion) return;
   const tables = grammarChartList(lang, index);
@@ -6587,7 +6895,7 @@ async function grammarTablesScreen() {
     }));
   });
   if (!tables.length) nodes.push(el("div", "card muted", "No tables for this language yet."));
-  show(nodes, [button("Back", "back", grammarScreen)]);
+  show(nodes, [button("Back", "back", goBack)]);
 }
 function grammarChartScreen(tables, i) {
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
@@ -6879,10 +7187,11 @@ function grammarReadingNodes(book, entry) {
 
 async function grammarScreen() {
   grammarRun = null; quitTo = null; grammarBackTo = null; chrome(false); setProgress("", 0);
+  returnTo = grammarScreen;
   const lang = speechLang();
   const loading = el("div", "card muted", "Loading grammar lessons…");
   show([pageHead("Grammar", "Small topics, studied in order and reviewed over time."), loading],
-       tabBar("grammar"));
+       tabBar("study"));
   const view = screenVersion;
   let index;
   try { [index] = await Promise.all([loadGrammarIndex(), loadGrammarCharts().catch(() => null)]); }
@@ -6893,7 +7202,7 @@ async function grammarScreen() {
       el("div", "muted", esc(error.message || "Try again when you have a connection.")));
     const row = el("div", "row"); row.style.marginTop = "14px";
     row.appendChild(button("Try again", "soft", grammarScreen)); card.appendChild(row);
-    return show([pageHead("Grammar"), card], tabBar("grammar"));
+    return show([pageHead("Grammar"), card], tabBar("study"));
   }
   if (view !== screenVersion) return;
   const topics = (index.topics || []).filter(topic => topic.language === lang && topic.status === "ready")
@@ -6907,7 +7216,7 @@ async function grammarScreen() {
       lang === "tr" ? "The Turkish course map is ready. Its first reviewed lesson will appear here next."
                     : "A reviewed lesson has not been added for this language yet."));
     nodes.push(card);
-    return show(nodes, tabBar("grammar"));
+    return show(nodes, tabBar("study"));
   }
 
   const completed = topics.filter(topic => grammarProgressOf(topic.id)?.completed_at).length;
@@ -6918,15 +7227,19 @@ async function grammarScreen() {
     `<span class="badge">Progress stays with this collection</span></div>`;
   nodes.push(hero);
   const tables = grammarChartList(lang, index);
-  if (tables.length) {
-    const tableList = el("div", "list");
-    tableList.appendChild(listItem({
+  const tools = el("div", "list");
+  if (tables.length)
+    tools.appendChild(listItem({
       lead: icobox("table", "var(--a-grammar)"), title: "Grammar tables",
       detail: `${tables.length} tables · every rule in colour${speech ? ", tap a word to hear it" : ""}`,
       end: icon("chevron"), onTap: grammarTablesScreen
     }));
-    nodes.push(tableList);
-  }
+  tools.appendChild(listItem({
+    lead: icobox("write", "var(--a-practice)"), title: "Build sentences",
+    detail: "Put words in order, then practise the right verb form",
+    end: icon("chevron"), onTap: sentencePracticeScreen
+  }));
+  nodes.push(tools);
   nodes.push(sectionHead("A1 · Foundations"));
   const list = el("div", "list");
   for (const entry of topics) {
@@ -6948,7 +7261,7 @@ async function grammarScreen() {
     : cfg.url ? "Grammar progress syncs with your other devices along with reading."
     : "Grammar progress is saved with this collection on this device. Set up sync to share it.") +
     "</span>"));
-  show(nodes, tabBar("grammar"));
+  show(nodes, tabBar("study"));
 }
 
 async function grammarTopicScreen(entry, suppliedTopic) {
@@ -7690,7 +8003,7 @@ function infoScreen() {
     const status = el("div", "guide-note", icon(c.due ? "bolt" : c.s0 ? "sort" : "check") +
       `<span><b>${c.due ? `${c.due} word${c.due === 1 ? " is" : "s are"} due now.` :
         c.s0 ? `${c.s0} word${c.s0 === 1 ? " is" : "s are"} waiting to be sorted.` : "You are caught up."}</b> ` +
-      `${c.due ? "Start with the due queue; it mixes the exercises each card needs." :
+      `${c.due ? "Start with today's quests; the first is the due queue, which mixes the exercises each card needs." :
         c.s0 ? "Sort a small batch, then review only when the app brings it back." :
         "Reading or Free practice is a good next step."}</span>`);
     nodes.push(status);
@@ -7701,7 +8014,8 @@ function infoScreen() {
   for (const [title, detail] of [
     ["Get one collection", "Download it from Sync or load an exported file. Each language keeps its own words and progress."],
     ["Sort a small batch", "Choose before seeing the meaning: known words go to Level 2, nearly known words to flashcard box 5, and new words to flashcard box 1."],
-    ["Do what is due", "A due date is a local calendar date. Review the queue shown on Home; words not due are deliberately left alone."],
+    ["Follow today's quests", "Today opens with five quests in course order: the words that are due, the next grammar lesson, the next text, a few sentences and a song. Next in the dock starts the one still to do. Anything you pick under Study counts towards the same quests."],
+    ["Do what is due", "A due date is a local calendar date. Review the queue on the Words page; words not due are deliberately left alone."],
     ["Read when a text opens", "A text opens after you have met 80% of its mapped words. Meeting a word once is enough; it does not need to be mastered."],
     ["Sync after studying", "Sync merges card by card. The state with the newest update time wins, including its box and next date."]
   ]) start.appendChild(el("div", "guide-step", `<div><b>${title}</b><span>${detail}</span></div>`));
@@ -7768,13 +8082,13 @@ function infoScreen() {
 
   nodes.push(sectionHead("Practice without moving boxes"));
   const free = el("div", "guide-note", `${icon("play")}<span><b>Free practice is safe to repeat.</b> ` +
-    "Flip, Choose and Type do not move a card, change a due date or count as a review. Graded sessions from Home do.</span>");
+    "Flip, Choose and Type do not move a card, change a due date or count as a review. Graded sessions from Today or the Words page do.</span>");
   nodes.push(free);
   nodes.push(el("div", "guide-note", `${icon("write")}<span><b>Build sentences starts from meaning.</b> ` +
     "Put reviewed target-language words in order. Where a reviewed verb paradigm is available, Form + order also asks for the conjugated form. " +
     "You get three tries, hints and pronunciation; word boxes and due dates stay unchanged.</span>"));
 
-  show(nodes, [button("Back", "back", hasCollection ? home : setup)]);
+  show(nodes, [button("Back", "back", hasCollection ? goBack : setup)]);
 }
 
 /* ------------------------------------------------------ sentence practice
@@ -7888,7 +8202,7 @@ async function sentencePracticeScreen() {
           "Start from the meaning, build the target-language sentence, and listen after checking. " +
           "This practice does not move word boxes or change review dates."),
         filters, note, sectionHead("Challenge"), modes, about],
-       [button("Back", "back", home), go]);
+       [button("Back", "back", goBack), go]);
 }
 
 function makeSentenceTasks(pool, mode) {
@@ -8256,7 +8570,7 @@ async function practiceScreen() {
   paint();
   show([pageHead("Free practice", "Play with any of your words. Nothing here changes a card: " +
           "no box moves, nothing becomes due and nothing counts as a review."),
-        row, note, sectionHead("Game"), games, dirs, about], [button("Back", "back", home), go]);
+        row, note, sectionHead("Game"), games, dirs, about], [button("Back", "back", goBack), go]);
 }
 
 function startPlay(list, mode, dir, pool) {
@@ -8436,7 +8750,7 @@ function addWordScreen() {
   box.lastChild.style.marginBottom = "0";
 
   show([head, box], [
-    button("Back", "back", home),
+    button("Back", "back", goBack),
     button("Add", "primary grow", async () => {
       const w = fields.w.value.trim(), en = fields.en.value.trim();
       if (!w || !en) return notify("The word and its English are both needed.");
@@ -8514,7 +8828,7 @@ async function collectionsScreen() {
   for (const entry of list) rows.appendChild(collectionRow(entry, entry.key === openKey));
   show([pageHead("Your languages",
          "Each keeps its own words, progress and sync settings. Tap one to open it."), rows], [
-    button("Back", "back", home),
+    button("Back", "back", goBack),
     button("Add a language", "primary grow", addLanguage)
   ]);
 }
@@ -8756,7 +9070,7 @@ function cloudScreen() {
 
   show([pageHead("Sync"), status, syncNow, conn,
         sectionHead("Words"), words, sectionHead("Files"), files,
-        sectionHead("Fix a problem"), fixes], tabBar("sync"));
+        sectionHead("Fix a problem"), fixes], [button("Back", "back", goBack)]);
 }
 
 /* ------------------------------------------------------------------- sync */

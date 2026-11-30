@@ -3597,6 +3597,2473 @@
      }
     ]
    }
+  },
+  "it": {
+   "glance": [
+    {
+     "id": "it.glance.articles",
+     "title_en": "Articles: a, the, the (plural)",
+     "title_target": "Gli articoli",
+     "note_en": "Blue: masculine. Pink: feminine. The beginning of the noun picks the form.",
+     "columns": [
+      {
+       "head": "a, an",
+       "sub": "un uno una un'"
+      },
+      {
+       "head": "the",
+       "sub": "il lo la l'"
+      },
+      {
+       "head": "the (more)",
+       "sub": "i gli le"
+      }
+     ],
+     "groups": [
+      {
+       "label": "Maschile",
+       "en": "masculine",
+       "tone": "blue",
+       "rows": [
+        {
+         "label": "libro",
+         "cells": [
+          "{un} libro",
+          "{il} libro",
+          "{i} libri"
+         ],
+         "en": "most consonants"
+        },
+        {
+         "label": "zaino",
+         "cells": [
+          "{uno} zaino",
+          "{lo} zaino",
+          "{gli} zaini"
+         ],
+         "en": "z"
+        },
+        {
+         "label": "studente",
+         "cells": [
+          "{uno} studente",
+          "{lo} studente",
+          "{gli} studenti"
+         ],
+         "en": "s + consonant"
+        },
+        {
+         "label": "amico",
+         "cells": [
+          "{un} amico",
+          "{l'}amico",
+          "{gli} amici"
+         ],
+         "en": "a vowel"
+        }
+       ]
+      },
+      {
+       "label": "Femminile",
+       "en": "feminine",
+       "tone": "pink",
+       "rows": [
+        {
+         "label": "penna",
+         "cells": [
+          "{una} penna",
+          "{la} penna",
+          "{le} penne"
+         ],
+         "en": "a consonant"
+        },
+        {
+         "label": "amica",
+         "cells": [
+          "{un'}amica",
+          "{l'}amica",
+          "{le} amiche"
+         ],
+         "en": "a vowel"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "it.glance.agreement",
+     "title_en": "Everything agrees",
+     "title_target": "La concordanza",
+     "note_en": "The article, the noun and the adjective all match. Adjectives in -e have only two forms.",
+     "columns": [
+      {
+       "head": "nuovo",
+       "sub": "-o -a -i -e",
+       "en": "new"
+      },
+      {
+       "head": "grande",
+       "sub": "-e -i",
+       "en": "big"
+      }
+     ],
+     "groups": [
+      {
+       "label": "Maschile",
+       "en": "masculine",
+       "tone": "blue",
+       "rows": [
+        {
+         "label_en": "one",
+         "cells": [
+          "{il} libr{o} nuov{o}",
+          "{il} libr{o} grand{e}"
+         ]
+        },
+        {
+         "label_en": "more",
+         "cells": [
+          "{i} libr{i} nuov{i}",
+          "{i} libr{i} grand{i}"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Femminile",
+       "en": "feminine",
+       "tone": "pink",
+       "rows": [
+        {
+         "label_en": "one",
+         "cells": [
+          "{la} penn{a} nuov{a}",
+          "{la} penn{a} grand{e}"
+         ]
+        },
+        {
+         "label_en": "more",
+         "cells": [
+          "{le} penn{e} nuov{e}",
+          "{le} penn{e} grand{i}"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "it.glance.present",
+     "title_en": "Present tense: -are, -ere, -ire",
+     "title_target": "Il presente",
+     "note_en": "Red: the ending says who. Teal: -isc- in capire and its friends.",
+     "columns": [
+      {
+       "head": "parlare",
+       "sub": "-are",
+       "en": "speak"
+      },
+      {
+       "head": "prendere",
+       "sub": "-ere",
+       "en": "take"
+      },
+      {
+       "head": "sentire",
+       "sub": "-ire",
+       "en": "hear"
+      },
+      {
+       "head": "capire",
+       "sub": "-isc-",
+       "en": "understand"
+      }
+     ],
+     "rows": [
+      {
+       "label": "io",
+       "cells": [
+        "parl{o}",
+        "prend{o}",
+        "sent{o}",
+        "cap{teal:isc}{o}"
+       ],
+       "en": "I"
+      },
+      {
+       "label": "tu",
+       "cells": [
+        "parl{i}",
+        "prend{i}",
+        "sent{i}",
+        "cap{teal:isc}{i}"
+       ],
+       "en": "you"
+      },
+      {
+       "label": "lui / lei",
+       "cells": [
+        "parl{a}",
+        "prend{e}",
+        "sent{e}",
+        "cap{teal:isc}{e}"
+       ],
+       "en": "he / she"
+      },
+      {
+       "label": "noi",
+       "cells": [
+        "parl{iamo}",
+        "prend{iamo}",
+        "sent{iamo}",
+        "cap{iamo}"
+       ],
+       "en": "we"
+      },
+      {
+       "label": "voi",
+       "cells": [
+        "parl{ate}",
+        "prend{ete}",
+        "sent{ite}",
+        "cap{ite}"
+       ],
+       "en": "you all"
+      },
+      {
+       "label": "loro",
+       "cells": [
+        "parl{ano}",
+        "prend{ono}",
+        "sent{ono}",
+        "cap{teal:isc}{ono}"
+       ],
+       "en": "they"
+      }
+     ]
+    },
+    {
+     "id": "it.glance.essere_avere",
+     "title_en": "Essere and avere",
+     "title_target": "to be · to have",
+     "columns": [
+      {
+       "head": "essere",
+       "en": "to be"
+      },
+      {
+       "head": "avere",
+       "en": "to have"
+      }
+     ],
+     "rows": [
+      {
+       "label": "io",
+       "cells": [
+        "sono",
+        "ho"
+       ],
+       "en": "I"
+      },
+      {
+       "label": "tu",
+       "cells": [
+        "sei",
+        "hai"
+       ],
+       "en": "you"
+      },
+      {
+       "label": "lui / lei",
+       "cells": [
+        "è",
+        "ha"
+       ],
+       "en": "he / she"
+      },
+      {
+       "label": "noi",
+       "cells": [
+        "siamo",
+        "abbiamo"
+       ],
+       "en": "we"
+      },
+      {
+       "label": "voi",
+       "cells": [
+        "siete",
+        "avete"
+       ],
+       "en": "you all"
+      },
+      {
+       "label": "loro",
+       "cells": [
+        "sono",
+        "hanno"
+       ],
+       "en": "they"
+      }
+     ],
+     "examples": [
+      {
+       "t": "Sono Anna. Ho diciotto anni.",
+       "en": "I'm Anna. I'm eighteen."
+      },
+      {
+       "t": "Marco è di Milano. Ha un cane.",
+       "en": "Marco is from Milan. He has a dog."
+      }
+     ],
+     "note_en": "The h in ho, hai, ha, hanno is silent."
+    }
+   ],
+   "topics": {
+    "it.a1.nouns.gender": [
+     {
+      "id": "it.gender",
+      "title_en": "Masculine or feminine?",
+      "title_target": "maschile · femminile",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "Gender"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "-o: usually masculine",
+        "tone": "blue",
+        "steps": [
+         0
+        ],
+        "rows": [
+         {
+          "label": "libr{o}",
+          "cells": [
+           "{maschile}"
+          ],
+          "en": "book"
+         },
+         {
+          "label": "gatt{o}",
+          "cells": [
+           "{maschile}"
+          ],
+          "en": "cat"
+         },
+         {
+          "label": "ragazz{o}",
+          "cells": [
+           "{maschile}"
+          ],
+          "en": "boy"
+         }
+        ]
+       },
+       {
+        "label_en": "-a: usually feminine",
+        "tone": "pink",
+        "steps": [
+         0
+        ],
+        "rows": [
+         {
+          "label": "cas{a}",
+          "cells": [
+           "{femminile}"
+          ],
+          "en": "house"
+         },
+         {
+          "label": "ragazz{a}",
+          "cells": [
+           "{femminile}"
+          ],
+          "en": "girl"
+         },
+         {
+          "label": "finestr{a}",
+          "cells": [
+           "{femminile}"
+          ],
+          "en": "window"
+         }
+        ]
+       },
+       {
+        "label_en": "-e: either, learn it with the word",
+        "steps": [
+         1
+        ],
+        "rows": [
+         {
+          "label": "bicchier{e}",
+          "cells": [
+           "{blue:maschile}"
+          ],
+          "en": "glass"
+         },
+         {
+          "label": "fior{e}",
+          "cells": [
+           "{blue:maschile}"
+          ],
+          "en": "flower"
+         },
+         {
+          "label": "chiav{e}",
+          "cells": [
+           "{pink:femminile}"
+          ],
+          "en": "key"
+         },
+         {
+          "label": "nott{e}",
+          "cells": [
+           "{pink:femminile}"
+          ],
+          "en": "night"
+         }
+        ]
+       },
+       {
+        "label_en": "Watch out",
+        "steps": [
+         2
+        ],
+        "rows": [
+         {
+          "label": "problem{a}",
+          "cells": [
+           "{blue:maschile}"
+          ],
+          "en": "problem"
+         },
+         {
+          "label": "man{o}",
+          "cells": [
+           "{pink:femminile}"
+          ],
+          "en": "hand"
+         },
+         {
+          "label": "fot{o}",
+          "cells": [
+           "{pink:femminile}"
+          ],
+          "en": "photo"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "it.a1.articles.indefinite": [
+     {
+      "id": "it.indefinite",
+      "title_en": "A, an: un, uno, una, un'",
+      "title_target": "Gli articoli indeterminativi",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "a, an"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "Most consonants",
+        "steps": [
+         0
+        ],
+        "rows": [
+         {
+          "label": "libro",
+          "cells": [
+           "{blue:un} libro"
+          ],
+          "en": "book · m."
+         },
+         {
+          "label": "mela",
+          "cells": [
+           "{pink:una} mela"
+          ],
+          "en": "apple · f."
+         },
+         {
+          "label": "studentessa",
+          "cells": [
+           "{pink:una} studentessa"
+          ],
+          "en": "student · f."
+         }
+        ]
+       },
+       {
+        "label_en": "Masculine: z, s + consonant, y",
+        "steps": [
+         1
+        ],
+        "rows": [
+         {
+          "label": "zaino",
+          "cells": [
+           "{blue:uno} zaino"
+          ],
+          "en": "backpack"
+         },
+         {
+          "label": "studente",
+          "cells": [
+           "{blue:uno} studente"
+          ],
+          "en": "student"
+         },
+         {
+          "label": "yogurt",
+          "cells": [
+           "{blue:uno} yogurt"
+          ],
+          "en": "yogurt"
+         }
+        ]
+       },
+       {
+        "label_en": "A vowel",
+        "steps": [
+         2
+        ],
+        "rows": [
+         {
+          "label": "amico",
+          "cells": [
+           "{blue:un} amico"
+          ],
+          "en": "friend · m."
+         },
+         {
+          "label": "ombrello",
+          "cells": [
+           "{blue:un} ombrello"
+          ],
+          "en": "umbrella · m."
+         },
+         {
+          "label": "amica",
+          "cells": [
+           "{pink:un'}amica"
+          ],
+          "en": "friend · f."
+         },
+         {
+          "label": "arancia",
+          "cells": [
+           "{pink:un'}arancia"
+          ],
+          "en": "orange · f."
+         }
+        ]
+       }
+      ],
+      "note_en": "Only feminine un' has an apostrophe: {pink:un'}amica, but {blue:un} amico."
+     }
+    ],
+    "it.a1.articles.definite_singular": [
+     {
+      "id": "it.definite_singular",
+      "title_en": "The: il, lo, la, l'",
+      "title_target": "Gli articoli determinativi",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "the"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "Most consonants",
+        "steps": [
+         0
+        ],
+        "rows": [
+         {
+          "label": "libro",
+          "cells": [
+           "{blue:il} libro"
+          ],
+          "en": "book · m."
+         },
+         {
+          "label": "pane",
+          "cells": [
+           "{blue:il} pane"
+          ],
+          "en": "bread · m."
+         },
+         {
+          "label": "mela",
+          "cells": [
+           "{pink:la} mela"
+          ],
+          "en": "apple · f."
+         },
+         {
+          "label": "chiave",
+          "cells": [
+           "{pink:la} chiave"
+          ],
+          "en": "key · f."
+         }
+        ]
+       },
+       {
+        "label_en": "Masculine: z, s + consonant, gn, ps",
+        "steps": [
+         1
+        ],
+        "rows": [
+         {
+          "label": "zaino",
+          "cells": [
+           "{blue:lo} zaino"
+          ],
+          "en": "backpack"
+         },
+         {
+          "label": "studente",
+          "cells": [
+           "{blue:lo} studente"
+          ],
+          "en": "student"
+         },
+         {
+          "label": "specchio",
+          "cells": [
+           "{blue:lo} specchio"
+          ],
+          "en": "mirror"
+         }
+        ]
+       },
+       {
+        "label_en": "A vowel",
+        "steps": [
+         2
+        ],
+        "rows": [
+         {
+          "label": "amico",
+          "cells": [
+           "{blue:l'}amico"
+          ],
+          "en": "friend · m."
+         },
+         {
+          "label": "ombrello",
+          "cells": [
+           "{blue:l'}ombrello"
+          ],
+          "en": "umbrella · m."
+         },
+         {
+          "label": "amica",
+          "cells": [
+           "{pink:l'}amica"
+          ],
+          "en": "friend · f."
+         },
+         {
+          "label": "arancia",
+          "cells": [
+           "{pink:l'}arancia"
+          ],
+          "en": "orange · f."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "it.a1.nouns.plural": [
+     {
+      "id": "it.plural",
+      "title_en": "One and more than one",
+      "title_target": "Il plurale",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "one"
+       },
+       {
+        "head": "more"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "-o → -i",
+        "tone": "blue",
+        "steps": [
+         0
+        ],
+        "rows": [
+         {
+          "label_en": "book",
+          "cells": [
+           "libr{o}",
+           "libr{i}"
+          ]
+         },
+         {
+          "label_en": "plate",
+          "cells": [
+           "piatt{o}",
+           "piatt{i}"
+          ]
+         },
+         {
+          "label_en": "cat",
+          "cells": [
+           "gatt{o}",
+           "gatt{i}"
+          ]
+         }
+        ]
+       },
+       {
+        "label_en": "-a → -e",
+        "tone": "pink",
+        "steps": [
+         1
+        ],
+        "rows": [
+         {
+          "label_en": "pen",
+          "cells": [
+           "penn{a}",
+           "penn{e}"
+          ]
+         },
+         {
+          "label_en": "cake",
+          "cells": [
+           "tort{a}",
+           "tort{e}"
+          ]
+         },
+         {
+          "label_en": "house",
+          "cells": [
+           "cas{a}",
+           "cas{e}"
+          ]
+         }
+        ]
+       },
+       {
+        "label_en": "-e → -i",
+        "steps": [
+         2
+        ],
+        "rows": [
+         {
+          "label_en": "flower",
+          "cells": [
+           "fior{e}",
+           "fior{i}"
+          ],
+          "en": "m."
+         },
+         {
+          "label_en": "key",
+          "cells": [
+           "chiav{e}",
+           "chiav{i}"
+          ],
+          "en": "f."
+         },
+         {
+          "label_en": "student",
+          "cells": [
+           "student{e}",
+           "student{i}"
+          ],
+          "en": "m."
+         }
+        ]
+       }
+      ],
+      "examples": [
+       {
+        "t": "Ho due libr{i}.",
+        "en": "I have two books."
+       },
+       {
+        "t": "Anna compra tre penn{e}.",
+        "en": "Anna buys three pens."
+       },
+       {
+        "t": "Cerco tre chiav{i}.",
+        "en": "I'm looking for three keys."
+       }
+      ]
+     }
+    ],
+    "it.a1.articles.definite_plural": [
+     {
+      "id": "it.definite_plural",
+      "title_en": "The, for more than one: i, gli, le",
+      "title_target": "il → i · lo, l' → gli · la → le",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "one"
+       },
+       {
+        "head": "more"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "i",
+        "en": "masculine, most consonants",
+        "tone": "blue",
+        "steps": [
+         0
+        ],
+        "rows": [
+         {
+          "label_en": "book",
+          "cells": [
+           "{il} libro",
+           "{i} libri"
+          ]
+         },
+         {
+          "label_en": "cat",
+          "cells": [
+           "{il} gatto",
+           "{i} gatti"
+          ]
+         }
+        ]
+       },
+       {
+        "label_en": "gli",
+        "en": "masculine: a vowel, z, s + consonant",
+        "tone": "blue",
+        "steps": [
+         1
+        ],
+        "rows": [
+         {
+          "label_en": "backpack",
+          "cells": [
+           "{lo} zaino",
+           "{gli} zaini"
+          ]
+         },
+         {
+          "label_en": "student",
+          "cells": [
+           "{lo} studente",
+           "{gli} studenti"
+          ]
+         },
+         {
+          "label_en": "tree",
+          "cells": [
+           "{l'}albero",
+           "{gli} alberi"
+          ]
+         }
+        ]
+       },
+       {
+        "label_en": "le",
+        "en": "every feminine",
+        "tone": "pink",
+        "steps": [
+         2
+        ],
+        "rows": [
+         {
+          "label_en": "key",
+          "cells": [
+           "{la} chiave",
+           "{le} chiavi"
+          ]
+         },
+         {
+          "label_en": "orange",
+          "cells": [
+           "{l'}arancia",
+           "{le} arance"
+          ]
+         }
+        ]
+       }
+      ],
+      "note_en": "Le never takes an apostrophe: {pink:le} arance."
+     }
+    ],
+    "it.a1.adjectives.agreement": [
+     {
+      "id": "it.adjectives",
+      "title_en": "Adjectives match the noun",
+      "title_target": "nuovo, nuova, nuovi, nuove",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "il libro",
+        "en": "m.",
+        "tone": "blue"
+       },
+       {
+        "head": "la penna",
+        "en": "f.",
+        "tone": "pink"
+       },
+       {
+        "head": "i libri",
+        "en": "m. more",
+        "tone": "blue"
+       },
+       {
+        "head": "le penne",
+        "en": "f. more",
+        "tone": "pink"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "-o: four endings",
+        "steps": [
+         0,
+         2
+        ],
+        "rows": [
+         {
+          "label": "nuovo",
+          "cells": [
+           "nuov{o}",
+           "nuov{a}",
+           "nuov{i}",
+           "nuov{e}"
+          ],
+          "en": "new"
+         },
+         {
+          "label": "piccolo",
+          "cells": [
+           "piccol{o}",
+           "piccol{a}",
+           "piccol{i}",
+           "piccol{e}"
+          ],
+          "en": "small"
+         }
+        ]
+       },
+       {
+        "label_en": "-e: two endings",
+        "steps": [
+         1,
+         2
+        ],
+        "rows": [
+         {
+          "label": "grande",
+          "cells": [
+           "grand{e}",
+           "grand{e}",
+           "grand{i}",
+           "grand{i}"
+          ],
+          "en": "big"
+         },
+         {
+          "label": "felice",
+          "cells": [
+           "felic{e}",
+           "felic{e}",
+           "felic{i}",
+           "felic{i}"
+          ],
+          "en": "happy"
+         }
+        ]
+       }
+      ],
+      "examples": [
+       {
+        "t": "Il libr{blue:o} è nuov{blue:o}.",
+        "en": "The book is new."
+       },
+       {
+        "t": "Le penn{pink:e} sono nuov{pink:e}.",
+        "en": "The pens are new."
+       },
+       {
+        "t": "Marco ha uno zain{blue:o} piccol{blue:o}.",
+        "en": "Marco has a small backpack."
+       }
+      ]
+     }
+    ],
+    "it.a1.subjects.pro_drop": [
+     {
+      "id": "it.pro_drop",
+      "title_en": "The ending already says who",
+      "title_target": "io, tu, lui, lei …",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "Usually",
+        "en": "just the verb"
+       },
+       {
+        "head": "To compare people",
+        "en": "with the pronoun",
+        "tone": "teal"
+       }
+      ],
+      "rows": [
+       {
+        "label": "io",
+        "cells": [
+         "parl{o}",
+         "{teal:io} parl{red:o}"
+        ],
+        "en": "I"
+       },
+       {
+        "label": "tu",
+        "cells": [
+         "parl{i}",
+         "{teal:tu} parl{red:i}"
+        ],
+        "en": "you"
+       },
+       {
+        "label": "lui / lei",
+        "cells": [
+         "parl{a}",
+         "{teal:lui} parl{red:a}"
+        ],
+        "en": "he / she"
+       },
+       {
+        "label": "noi",
+        "cells": [
+         "parl{iamo}",
+         "{teal:noi} parl{red:iamo}"
+        ],
+        "en": "we"
+       },
+       {
+        "label": "voi",
+        "cells": [
+         "parl{ate}",
+         "{teal:voi} parl{red:ate}"
+        ],
+        "en": "you all"
+       },
+       {
+        "label": "loro",
+        "cells": [
+         "parl{ano}",
+         "{teal:loro} parl{red:ano}"
+        ],
+        "en": "they"
+       }
+      ],
+      "examples": [
+       {
+        "t": "Parl{o} italiano.",
+        "en": "I speak Italian."
+       },
+       {
+        "t": "{teal:Io} parl{o} italiano, {teal:tu} parl{i} inglese.",
+        "en": "I speak Italian, you speak English."
+       },
+       {
+        "t": "{teal:Lui} parl{a} italiano, {teal:lei} parl{a} inglese.",
+        "en": "He speaks Italian, she speaks English."
+       }
+      ]
+     }
+    ],
+    "it.a1.essere.forms": [
+     {
+      "id": "it.essere",
+      "title_en": "Essere: to be",
+      "title_target": "sono, sei, è …",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "essere",
+        "en": "to be"
+       },
+       {
+        "head": "Example"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "One person",
+        "steps": [
+         0,
+         2
+        ],
+        "rows": [
+         {
+          "label": "io",
+          "cells": [
+           "{sono}",
+           "{Sono} Anna."
+          ],
+          "en": "I am"
+         },
+         {
+          "label": "tu",
+          "cells": [
+           "{sei}",
+           "{Sei} a scuola?"
+          ],
+          "en": "you are"
+         },
+         {
+          "label": "lui / lei",
+          "cells": [
+           "{è}",
+           "Marco {è} qui."
+          ],
+          "en": "he / she is"
+         }
+        ]
+       },
+       {
+        "label_en": "More than one",
+        "steps": [
+         1,
+         2
+        ],
+        "rows": [
+         {
+          "label": "noi",
+          "cells": [
+           "{siamo}",
+           "{Siamo} in biblioteca."
+          ],
+          "en": "we are"
+         },
+         {
+          "label": "voi",
+          "cells": [
+           "{siete}",
+           "{Siete} a casa?"
+          ],
+          "en": "you all are"
+         },
+         {
+          "label": "loro",
+          "cells": [
+           "{sono}",
+           "Anna e Marco {sono} al parco."
+          ],
+          "en": "they are"
+         }
+        ]
+       }
+      ],
+      "note_en": "Sono is both “I am” and “they are”."
+     }
+    ],
+    "it.a1.essere.uses": [
+     {
+      "id": "it.essere_uses",
+      "title_en": "What essere is for",
+      "title_target": "Sono Anna. Sono di Roma.",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "Example"
+       }
+      ],
+      "rows": [
+       {
+        "label_en": "name",
+        "cells": [
+         {
+          "t": "{Sono} Anna.",
+          "en": "I'm Anna."
+         }
+        ],
+        "en": "essere + name"
+       },
+       {
+        "label_en": "from",
+        "cells": [
+         {
+          "t": "Marco {è} {amber:di} Milano.",
+          "en": "Marco is from Milan."
+         }
+        ],
+        "en": "essere + di + city"
+       },
+       {
+        "label_en": "job",
+        "cells": [
+         {
+          "t": "Marco {è} insegnante.",
+          "en": "Marco is a teacher."
+         }
+        ],
+        "en": "no “a” in Italian"
+       },
+       {
+        "label_en": "what like",
+        "cells": [
+         {
+          "t": "Anna {è} simpatic{pink:a}.",
+          "en": "Anna is friendly."
+         }
+        ],
+        "en": "the adjective agrees"
+       }
+      ]
+     },
+     {
+      "id": "it.nationality",
+      "title_en": "Nationality agrees too",
+      "title_target": "italiano, italiana …",
+      "steps": [
+       2
+      ],
+      "columns": [
+       {
+        "head": "Example"
+       }
+      ],
+      "rows": [
+       {
+        "label": "Marco",
+        "cells": [
+         "Marco è italian{blue:o}."
+        ],
+        "en": "m."
+       },
+       {
+        "label": "Anna",
+        "cells": [
+         "Anna è italian{pink:a}."
+        ],
+        "en": "f."
+       },
+       {
+        "label": "Anna e Marco",
+        "cells": [
+         "Anna e Marco sono italian{blue:i}."
+        ],
+        "en": "mixed group: -i"
+       },
+       {
+        "label": "Anna e la mamma",
+        "cells": [
+         "Anna e la mamma sono italian{pink:e}."
+        ],
+        "en": "only women: -e"
+       }
+      ],
+      "note_en": "Nationalities start with a small letter: italiano."
+     }
+    ],
+    "it.a1.avere.forms_uses": [
+     {
+      "id": "it.avere",
+      "title_en": "Avere: to have",
+      "title_target": "ho, hai, ha …",
+      "steps": [
+       0
+      ],
+      "columns": [
+       {
+        "head": "avere",
+        "en": "to have"
+       },
+       {
+        "head": "Example"
+       }
+      ],
+      "rows": [
+       {
+        "label": "io",
+        "cells": [
+         "{ho}",
+         "{Ho} un libro."
+        ],
+        "en": "I"
+       },
+       {
+        "label": "tu",
+        "cells": [
+         "{hai}",
+         "{Hai} una bicicletta."
+        ],
+        "en": "you"
+       },
+       {
+        "label": "lui / lei",
+        "cells": [
+         "{ha}",
+         "Marco {ha} una macchina."
+        ],
+        "en": "he / she"
+       },
+       {
+        "label": "noi",
+        "cells": [
+         "{abbiamo}",
+         "{Abbiamo} due gatti."
+        ],
+        "en": "we"
+       },
+       {
+        "label": "voi",
+        "cells": [
+         "{avete}",
+         "{Avete} una casa."
+        ],
+        "en": "you all"
+       },
+       {
+        "label": "loro",
+        "cells": [
+         "{hanno}",
+         "Anna e Marco {hanno} un cane."
+        ],
+        "en": "they"
+       }
+      ],
+      "note_en": "The h is silent: ho sounds like “o”."
+     },
+     {
+      "id": "it.avere_be",
+      "title_en": "Where English says “be”",
+      "title_target": "Ho fame. Ho diciotto anni.",
+      "steps": [
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "Example"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "Age",
+        "steps": [
+         1
+        ],
+        "rows": [
+         {
+          "label": "anni",
+          "cells": [
+           {
+            "t": "{Ho} diciotto anni.",
+            "en": "I'm eighteen."
+           }
+          ],
+          "en": "years"
+         },
+         {
+          "label": "anni",
+          "cells": [
+           {
+            "t": "Marco {ha} diciannove anni.",
+            "en": "Marco is nineteen."
+           }
+          ],
+          "en": "years"
+         }
+        ]
+       },
+       {
+        "label_en": "How you feel",
+        "steps": [
+         2
+        ],
+        "rows": [
+         {
+          "label": "fame",
+          "cells": [
+           {
+            "t": "{Ho} fame.",
+            "en": "I'm hungry."
+           }
+          ],
+          "en": "hunger"
+         },
+         {
+          "label": "sete",
+          "cells": [
+           {
+            "t": "{Ho} sete.",
+            "en": "I'm thirsty."
+           }
+          ],
+          "en": "thirst"
+         },
+         {
+          "label": "freddo",
+          "cells": [
+           {
+            "t": "{Ho} freddo.",
+            "en": "I'm cold."
+           }
+          ],
+          "en": "cold"
+         },
+         {
+          "label": "caldo",
+          "cells": [
+           {
+            "t": "{Ho} caldo.",
+            "en": "I'm hot."
+           }
+          ],
+          "en": "heat"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "it.a1.negation.non": [
+     {
+      "id": "it.negation",
+      "title_en": "Not: non before the verb",
+      "title_target": "non sono · non ho",
+      "steps": [
+       0,
+       1
+      ],
+      "tone": "orange",
+      "columns": [
+       {
+        "head": "essere"
+       },
+       {
+        "head": "avere"
+       }
+      ],
+      "rows": [
+       {
+        "label": "io",
+        "cells": [
+         "{non} sono",
+         "{non} ho"
+        ],
+        "en": "I"
+       },
+       {
+        "label": "tu",
+        "cells": [
+         "{non} sei",
+         "{non} hai"
+        ],
+        "en": "you"
+       },
+       {
+        "label": "lui / lei",
+        "cells": [
+         "{non} è",
+         "{non} ha"
+        ],
+        "en": "he / she"
+       },
+       {
+        "label": "noi",
+        "cells": [
+         "{non} siamo",
+         "{non} abbiamo"
+        ],
+        "en": "we"
+       },
+       {
+        "label": "voi",
+        "cells": [
+         "{non} siete",
+         "{non} avete"
+        ],
+        "en": "you all"
+       },
+       {
+        "label": "loro",
+        "cells": [
+         "{non} sono",
+         "{non} hanno"
+        ],
+        "en": "they"
+       }
+      ],
+      "examples": [
+       {
+        "t": "Hai sete? — {No}, {non} ho sete.",
+        "en": "Are you thirsty? — No, I'm not thirsty."
+       },
+       {
+        "t": "Anna {non} è di Roma.",
+        "en": "Anna isn't from Rome."
+       }
+      ],
+      "note_en": "No is a short answer on its own. Non goes right before the verb."
+     }
+    ],
+    "it.a1.questions.basic": [
+     {
+      "id": "it.questions",
+      "title_en": "Asking questions",
+      "title_target": "chi, che cosa, dove …",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "tone": "purple",
+      "columns": [
+       {
+        "head": "Question"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "Yes or no: just the question mark",
+        "steps": [
+         0
+        ],
+        "rows": [
+         {
+          "label_en": "?",
+          "cells": [
+           {
+            "t": "Hai fame?",
+            "en": "Are you hungry?"
+           }
+          ],
+          "en": "the voice goes up"
+         },
+         {
+          "label_en": "?",
+          "cells": [
+           {
+            "t": "Anna ha un gatto?",
+            "en": "Does Anna have a cat?"
+           }
+          ],
+          "en": "the voice goes up"
+         }
+        ]
+       },
+       {
+        "label_en": "Who, what, where",
+        "steps": [
+         1
+        ],
+        "rows": [
+         {
+          "label": "chi",
+          "cells": [
+           {
+            "t": "{Chi} è Marco?",
+            "en": "Who is Marco?"
+           }
+          ],
+          "en": "who"
+         },
+         {
+          "label": "che cosa",
+          "cells": [
+           {
+            "t": "{Che cosa} hai?",
+            "en": "What do you have?"
+           }
+          ],
+          "en": "what"
+         },
+         {
+          "label": "dove",
+          "cells": [
+           {
+            "t": "{Dove} sono le chiavi?",
+            "en": "Where are the keys?"
+           }
+          ],
+          "en": "where"
+         }
+        ]
+       },
+       {
+        "label_en": "When, how, why, how much",
+        "steps": [
+         2
+        ],
+        "rows": [
+         {
+          "label": "quando",
+          "cells": [
+           {
+            "t": "{Quando} è la festa?",
+            "en": "When is the party?"
+           }
+          ],
+          "en": "when"
+         },
+         {
+          "label": "come",
+          "cells": [
+           {
+            "t": "{Come} sono Anna e Marco?",
+            "en": "What are Anna and Marco like?"
+           }
+          ],
+          "en": "how"
+         },
+         {
+          "label": "perché",
+          "cells": [
+           {
+            "t": "{Perché} Anna è a casa?",
+            "en": "Why is Anna at home?"
+           }
+          ],
+          "en": "why"
+         },
+         {
+          "label": "quanto",
+          "cells": [
+           {
+            "t": "{Quanto} pane hai?",
+            "en": "How much bread do you have?"
+           }
+          ],
+          "en": "how much"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "it.a1.exists.ce_ci_sono": [
+     {
+      "id": "it.ce_ci_sono",
+      "title_en": "There is, there are",
+      "title_target": "c'è · ci sono",
+      "steps": [
+       0,
+       1
+      ],
+      "tone": "teal",
+      "columns": [
+       {
+        "head": "There is"
+       },
+       {
+        "head": "There isn't",
+        "tone": "orange"
+       },
+       {
+        "head": "Is there?",
+        "tone": "purple"
+       }
+      ],
+      "rows": [
+       {
+        "label": "c'è",
+        "cells": [
+         "{teal:C'è} un letto.",
+         "{Non} {teal:c'è} un letto.",
+         "{teal:C'è} un bagno?"
+        ],
+        "en": "one"
+       },
+       {
+        "label": "ci sono",
+        "cells": [
+         "{teal:Ci sono} due sedie.",
+         "{Non} {teal:ci sono} sedie.",
+         "{teal:Ci sono} due camere?"
+        ],
+        "en": "more than one"
+       }
+      ],
+      "note_en": "C'è has an apostrophe and an accent: c'è."
+     }
+    ],
+    "it.a1.present.are": [
+     {
+      "id": "it.present_are",
+      "title_en": "-are verbs",
+      "title_target": "parlo, parli, parla …",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "parlare",
+        "en": "speak"
+       },
+       {
+        "head": "lavorare",
+        "en": "work"
+       },
+       {
+        "head": "abitare",
+        "en": "live"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "One person",
+        "steps": [
+         0,
+         2
+        ],
+        "rows": [
+         {
+          "label": "io",
+          "cells": [
+           "parl{o}",
+           "lavor{o}",
+           "abit{o}"
+          ],
+          "en": "I"
+         },
+         {
+          "label": "tu",
+          "cells": [
+           "parl{i}",
+           "lavor{i}",
+           "abit{i}"
+          ],
+          "en": "you"
+         },
+         {
+          "label": "lui / lei",
+          "cells": [
+           "parl{a}",
+           "lavor{a}",
+           "abit{a}"
+          ],
+          "en": "he / she"
+         }
+        ]
+       },
+       {
+        "label_en": "More than one",
+        "steps": [
+         1,
+         2
+        ],
+        "rows": [
+         {
+          "label": "noi",
+          "cells": [
+           "parl{iamo}",
+           "lavor{iamo}",
+           "abit{iamo}"
+          ],
+          "en": "we"
+         },
+         {
+          "label": "voi",
+          "cells": [
+           "parl{ate}",
+           "lavor{ate}",
+           "abit{ate}"
+          ],
+          "en": "you all"
+         },
+         {
+          "label": "loro",
+          "cells": [
+           "parl{ano}",
+           "lavor{ano}",
+           "abit{ano}"
+          ],
+          "en": "they"
+         }
+        ]
+       }
+      ],
+      "note_en": "Drop -are, then add the ending: parl-are → parl{o}."
+     }
+    ],
+    "it.a1.present.ere": [
+     {
+      "id": "it.present_ere",
+      "title_en": "-ere verbs",
+      "title_target": "prendo, prendi, prende …",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "prendere",
+        "en": "take"
+       },
+       {
+        "head": "leggere",
+        "en": "read"
+       },
+       {
+        "head": "scrivere",
+        "en": "write"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "One person",
+        "steps": [
+         0,
+         2
+        ],
+        "rows": [
+         {
+          "label": "io",
+          "cells": [
+           "prend{o}",
+           "legg{o}",
+           "scriv{o}"
+          ],
+          "en": "I"
+         },
+         {
+          "label": "tu",
+          "cells": [
+           "prend{i}",
+           "legg{i}",
+           "scriv{i}"
+          ],
+          "en": "you"
+         },
+         {
+          "label": "lui / lei",
+          "cells": [
+           "prend{e}",
+           "legg{e}",
+           "scriv{e}"
+          ],
+          "en": "he / she"
+         }
+        ]
+       },
+       {
+        "label_en": "More than one",
+        "steps": [
+         1,
+         2
+        ],
+        "rows": [
+         {
+          "label": "noi",
+          "cells": [
+           "prend{iamo}",
+           "legg{iamo}",
+           "scriv{iamo}"
+          ],
+          "en": "we"
+         },
+         {
+          "label": "voi",
+          "cells": [
+           "prend{ete}",
+           "legg{ete}",
+           "scriv{ete}"
+          ],
+          "en": "you all"
+         },
+         {
+          "label": "loro",
+          "cells": [
+           "prend{ono}",
+           "legg{ono}",
+           "scriv{ono}"
+          ],
+          "en": "they"
+         }
+        ]
+       }
+      ],
+      "note_en": "Leggo sounds hard (g), leggi and legge soft (j)."
+     }
+    ],
+    "it.a1.present.ire": [
+     {
+      "id": "it.present_ire",
+      "title_en": "-ire verbs",
+      "title_target": "sento, senti, sente …",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "sentire",
+        "en": "hear"
+       },
+       {
+        "head": "aprire",
+        "en": "open"
+       },
+       {
+        "head": "dormire",
+        "en": "sleep"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "One person",
+        "steps": [
+         0,
+         2
+        ],
+        "rows": [
+         {
+          "label": "io",
+          "cells": [
+           "sent{o}",
+           "apr{o}",
+           "dorm{o}"
+          ],
+          "en": "I"
+         },
+         {
+          "label": "tu",
+          "cells": [
+           "sent{i}",
+           "apr{i}",
+           "dorm{i}"
+          ],
+          "en": "you"
+         },
+         {
+          "label": "lui / lei",
+          "cells": [
+           "sent{e}",
+           "apr{e}",
+           "dorm{e}"
+          ],
+          "en": "he / she"
+         }
+        ]
+       },
+       {
+        "label_en": "More than one",
+        "steps": [
+         1,
+         2
+        ],
+        "rows": [
+         {
+          "label": "noi",
+          "cells": [
+           "sent{iamo}",
+           "apr{iamo}",
+           "dorm{iamo}"
+          ],
+          "en": "we"
+         },
+         {
+          "label": "voi",
+          "cells": [
+           "sent{ite}",
+           "apr{ite}",
+           "dorm{ite}"
+          ],
+          "en": "you all"
+         },
+         {
+          "label": "loro",
+          "cells": [
+           "sent{ono}",
+           "apr{ono}",
+           "dorm{ono}"
+          ],
+          "en": "they"
+         }
+        ]
+       }
+      ],
+      "note_en": "Like -ere, except voi: sent{ite}, but prend{ete}."
+     }
+    ],
+    "it.a1.present.isc": [
+     {
+      "id": "it.present_isc",
+      "title_en": "-isc- verbs",
+      "title_target": "capisco, capisci, capisce …",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "capire",
+        "en": "understand"
+       },
+       {
+        "head": "finire",
+        "en": "finish"
+       },
+       {
+        "head": "preferire",
+        "en": "prefer"
+       }
+      ],
+      "rows": [
+       {
+        "label": "io",
+        "cells": [
+         "cap{teal:isc}{o}",
+         "fin{teal:isc}{o}",
+         "prefer{teal:isc}{o}"
+        ],
+        "en": "I"
+       },
+       {
+        "label": "tu",
+        "cells": [
+         "cap{teal:isc}{i}",
+         "fin{teal:isc}{i}",
+         "prefer{teal:isc}{i}"
+        ],
+        "en": "you"
+       },
+       {
+        "label": "lui / lei",
+        "cells": [
+         "cap{teal:isc}{e}",
+         "fin{teal:isc}{e}",
+         "prefer{teal:isc}{e}"
+        ],
+        "en": "he / she"
+       },
+       {
+        "label": "noi",
+        "cells": [
+         "cap{iamo}",
+         "fin{iamo}",
+         "prefer{iamo}"
+        ],
+        "en": "we"
+       },
+       {
+        "label": "voi",
+        "cells": [
+         "cap{ite}",
+         "fin{ite}",
+         "prefer{ite}"
+        ],
+        "en": "you all"
+       },
+       {
+        "label": "loro",
+        "cells": [
+         "cap{teal:isc}{ono}",
+         "fin{teal:isc}{ono}",
+         "prefer{teal:isc}{ono}"
+        ],
+        "en": "they"
+       }
+      ],
+      "note_en": "Teal -isc- everywhere except noi and voi."
+     }
+    ],
+    "it.a1.modals.infinitive": [
+     {
+      "id": "it.modals",
+      "title_en": "Can, want to, have to",
+      "title_target": "potere · volere · dovere",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "potere",
+        "en": "can"
+       },
+       {
+        "head": "volere",
+        "en": "want to"
+       },
+       {
+        "head": "dovere",
+        "en": "have to"
+       }
+      ],
+      "rows": [
+       {
+        "label": "io",
+        "cells": [
+         "posso",
+         "voglio",
+         "devo"
+        ],
+        "en": "I"
+       },
+       {
+        "label": "tu",
+        "cells": [
+         "puoi",
+         "vuoi",
+         "devi"
+        ],
+        "en": "you"
+       },
+       {
+        "label": "lui / lei",
+        "cells": [
+         "può",
+         "vuole",
+         "deve"
+        ],
+        "en": "he / she"
+       },
+       {
+        "label": "noi",
+        "cells": [
+         "possiamo",
+         "vogliamo",
+         "dobbiamo"
+        ],
+        "en": "we"
+       },
+       {
+        "label": "voi",
+        "cells": [
+         "potete",
+         "volete",
+         "dovete"
+        ],
+        "en": "you all"
+       },
+       {
+        "label": "loro",
+        "cells": [
+         "possono",
+         "vogliono",
+         "devono"
+        ],
+        "en": "they"
+       }
+      ],
+      "examples": [
+       {
+        "t": "Posso {teal:entrare}?",
+        "en": "Can I come in?"
+       },
+       {
+        "t": "Vuoi {teal:bere} un caffè?",
+        "en": "Do you want to drink a coffee?"
+       },
+       {
+        "t": "Devo {teal:studiare} oggi.",
+        "en": "I have to study today."
+       }
+      ],
+      "note_en": "The next verb stays as it is in the dictionary (teal): devo {teal:studiare}."
+     }
+    ],
+    "it.a1.prepositions.simple": [
+     {
+      "id": "it.prepositions",
+      "title_en": "a, in, da, di, con, per",
+      "title_target": "Le preposizioni semplici",
+      "steps": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "columns": [
+       {
+        "head": "Example"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "Places",
+        "steps": [
+         0
+        ],
+        "rows": [
+         {
+          "label": "a",
+          "cells": [
+           {
+            "t": "Vado {blue:a} Roma.",
+            "en": "I'm going to Rome."
+           }
+          ],
+          "en": "to, at: cities"
+         },
+         {
+          "label": "a",
+          "cells": [
+           {
+            "t": "Sono {blue:a} casa.",
+            "en": "I'm at home."
+           }
+          ],
+          "en": "a casa, a scuola"
+         },
+         {
+          "label": "in",
+          "cells": [
+           {
+            "t": "Sono {green:in} Italia.",
+            "en": "I'm in Italy."
+           }
+          ],
+          "en": "in: countries"
+         },
+         {
+          "label": "in",
+          "cells": [
+           {
+            "t": "Lavoro {green:in} ufficio.",
+            "en": "I work in an office."
+           }
+          ],
+          "en": "in ufficio"
+         }
+        ]
+       },
+       {
+        "label_en": "From and whose",
+        "steps": [
+         1
+        ],
+        "rows": [
+         {
+          "label": "da",
+          "cells": [
+           {
+            "t": "Parto {orange:da} Roma.",
+            "en": "I'm leaving from Rome."
+           }
+          ],
+          "en": "from"
+         },
+         {
+          "label": "di",
+          "cells": [
+           {
+            "t": "Il libro è {amber:di} Anna.",
+            "en": "The book is Anna's."
+           }
+          ],
+          "en": "of, whose"
+         }
+        ]
+       },
+       {
+        "label_en": "With",
+        "steps": [
+         2
+        ],
+        "rows": [
+         {
+          "label": "con",
+          "cells": [
+           {
+            "t": "Studio {pink:con} Marco.",
+            "en": "I study with Marco."
+           }
+          ],
+          "en": "with"
+         }
+        ]
+       },
+       {
+        "label_en": "For",
+        "steps": [
+         3
+        ],
+        "rows": [
+         {
+          "label": "per",
+          "cells": [
+           {
+            "t": "Studio {teal:per} imparare.",
+            "en": "I study to learn."
+           }
+          ],
+          "en": "to, in order to"
+         },
+         {
+          "label": "per",
+          "cells": [
+           {
+            "t": "Sono a Roma {teal:per} tre giorni.",
+            "en": "I'm in Rome for three days."
+           }
+          ],
+          "en": "for a time"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "it.a1.possessives.basic": [
+     {
+      "id": "it.possessives",
+      "title_en": "My, your, his, her …",
+      "title_target": "mio, tuo, suo …",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "libro",
+        "sub": "m.",
+        "en": "book",
+        "tone": "blue"
+       },
+       {
+        "head": "borsa",
+        "sub": "f.",
+        "en": "bag",
+        "tone": "pink"
+       },
+       {
+        "head": "libri",
+        "sub": "m. more",
+        "tone": "blue"
+       },
+       {
+        "head": "borse",
+        "sub": "f. more",
+        "tone": "pink"
+       }
+      ],
+      "rows": [
+       {
+        "label": "io",
+        "cells": [
+         "il mi{o}",
+         "la mi{a}",
+         "i mie{i}",
+         "le mi{e}"
+        ],
+        "en": "my"
+       },
+       {
+        "label": "tu",
+        "cells": [
+         "il tu{o}",
+         "la tu{a}",
+         "i tuo{i}",
+         "le tu{e}"
+        ],
+        "en": "your"
+       },
+       {
+        "label": "lui / lei",
+        "cells": [
+         "il su{o}",
+         "la su{a}",
+         "i suo{i}",
+         "le su{e}"
+        ],
+        "en": "his, her"
+       },
+       {
+        "label": "noi",
+        "cells": [
+         "il nostr{o}",
+         "la nostr{a}",
+         "i nostr{i}",
+         "le nostr{e}"
+        ],
+        "en": "our"
+       },
+       {
+        "label": "voi",
+        "cells": [
+         "il vostr{o}",
+         "la vostr{a}",
+         "i vostr{i}",
+         "le vostr{e}"
+        ],
+        "en": "your (all)"
+       },
+       {
+        "label": "loro",
+        "cells": [
+         "il loro",
+         "la loro",
+         "i loro",
+         "le loro"
+        ],
+        "en": "their"
+       }
+      ],
+      "note_en": "The ending matches the thing owned, not the owner: Anna → il su{blue:o} libro. Loro never changes."
+     }
+    ]
+   }
   }
  }
 }

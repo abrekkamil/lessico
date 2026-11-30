@@ -96,7 +96,7 @@ files and texts, never answers from the database.
 once, in the same SQL editor. It does two things. It adds the `reading`
 table, so finished texts, their answers, the words added while reading and
 grammar progress reach your other phones (see Reading below); until then reading stays on the
-phone it happened on, and the Sync tab says so. And it fixes a gap in how
+phone it happened on, and the Sync screen says so. And it fixes a gap in how
 changes are found. Each sync only asks for what changed since the
 last one, and without this the "since" is measured by when a card was
 studied. Answers given offline on a walk then look older than the other
@@ -131,16 +131,56 @@ The phone has the sorting pass too: the word alone, and you answer *I know
 this*, *Hint* or *New to me*. It is the quickest way to place a fresh list, and
 it works on a walk.
 
-**Add a word** on the home screen takes something you met during the day. It
+**Add a word** on the Words page takes something you met during the day. It
 starts in the sorting pass, and the desktop adopts it on the next sync,
 rebuilding the gap sentence from your example. Another phone on the same
 collection takes it in on its next sync too, without waiting for the desktop.
 Downloading the words again keeps words made on the phone that the desktop
-has not taken in yet, and keeps everything done in the Read tab.
+has not taken in yet, and keeps everything done in Reading.
+
+## Today's quests
+
+The app is one dark room with bright cards, the same whatever the phone's
+own light or dark setting. Each study keeps its colour everywhere: words
+blue, grammar violet, reading orange, sentences green, songs pink.
+
+**Today** opens the app. At the top, a ring shows how many
+of today's quests are done, each quest an arc in its colour (tap it for
+Progress). Below it, a card for each quest, swiped from side to side and
+opened at the first one still to do:
+
+1. **Words**: review the words that are due, one session (as many as the
+   session size in Settings), or sort new ones when nothing is due.
+2. **Grammar**: the next lesson in course order, or a lesson whose review is due.
+3. **Reading**: the next text.
+4. **Sentences**: build five (free practice counts too).
+5. **Songs**: listen to a song, which counts once it has played for a minute,
+   or play one of its games.
+
+Whatever you study counts, from a card or from anywhere else: a lesson picked
+on the Grammar page, a text from Reading or a song ticks the same quest, so
+you choose what to study and the day still moves. The language and the sync
+button sit at the top of Today.
+
+**The dock** along the bottom has five places. **Today** shows how many
+quests are left. **Study** holds every study on one page, a tile each in its
+colour: Words, Reading, Grammar, Songs, Sentences, Free practice, the grammar
+tables and Add a word; its badge is the words due, and it stays lit inside
+any study's page. **Next**, raised in the middle, starts the next quest of
+the day from anywhere, in that quest's colour, and turns green when all five
+are done. **Progress** is the history (the ring on Today opens it too).
+**More** has sync, settings, languages and the guide, with a mark when a
+sync has failed. A screen opened from a page (songs, settings, sorting…)
+goes back to that page.
+
+**Words** has the due count and Start session, a tile for each exercise,
+**All your words**, Free practice, Add a word and the word ladder. **Reading**
+has the texts, your reading words and Songs. **Grammar** has the lessons, the
+grammar tables and Build sentences.
 
 ## Words, progress and sorting on the phone
 
-**Words** and **Progress** are tabs along the bottom. Words lists everything
+**All your words** (on the Words page) lists everything
 with a search box and filters, showing where each word sits: which level,
 which box, and when it is next due. Its box filter opens a complete list for
 any of the seven flashcard boxes or six Level 2 boxes. The box counts in
@@ -158,7 +198,7 @@ every game). Sentences, free practice and song games are counted from this
 version on. The counts sync through the `reading` table, a row per device per
 day, so two phones add up rather than overwrite each other.
 
-**How Lessico works** on the Home screen is the in-app guide. It explains the
+**How Lessico works** (under More) is the in-app guide. It explains the
 recommended first steps, every box exercise and interval, the actual dates a
 clean pass would produce today, reading unlocks, the three different reading
 lists, and the difference between graded sessions and Free practice.
@@ -172,13 +212,13 @@ week before Writing. Writing asks for three sentences a week apart. A wrong
 answer still comes back the next day or the same day. These are the phone's
 days; an answer given on the desktop uses the desktop's own, shorter ones.
 
-**Sort** on the home screen opens the waiting list rather than showing words
+**Sort** on the Words page opens the waiting list rather than showing words
 at random. Filter by part of speech, level or topic, tap anything you already
 know, and sort the rest one by one.
 
 Each collection is stored separately, so Italian and Turkish can both live on
 the phone without disturbing each other. The language button at the top of
-the home screen moves between them or starts another. Each language needs its
+Today moves between them or starts another. Each language needs its
 own collection name in sync settings. The phone remembers the database address
 and key from the first language, so adding another asks only for its
 collection name. Typing a name the
@@ -194,7 +234,7 @@ example and note, the example sentences with the word marked, the
 explanations and the common phrases. Tapping a word in the **Words** tab
 opens the same sheet.
 
-When a collection includes the generated `reading_texts` index, the Words tab
+When a collection includes the generated `reading_texts` index, All your words
 also shows how many reading texts contain each word and can filter to **In
 reading texts** or **Not in reading texts**. Word details list the text title,
 ID, level and whether the match was an explicit lemma mapping or exact visible
@@ -224,7 +264,7 @@ added to Windows under Settings › Time & language › Speech › Add voices.
 
 ## Settings
 
-**Settings**, at the bottom of the home screen, keeps two things for this
+**Settings**, under More, keeps two things for this
 phone, for every language on it:
 
 * **Words in a session**: 10, 20, 30 or 50. It sets the length of a session,
@@ -237,7 +277,7 @@ phone, for every language on it:
 
 ## Free practice
 
-**Free practice**, under the exercises on the home screen, is for playing
+**Free practice**, under Study and on the Words page, is for playing
 with words without touching their progress: no card moves, nothing becomes
 due and nothing counts as a review. Pick the words by level, kind (nouns,
 verbs, adjectives and so on), topic, and whether you have met them, then one
@@ -257,7 +297,7 @@ provide one.
 
 ## Songs
 
-**Songs**, on the home screen, finds a song's lyrics by title or artist
+**Songs**, under Study and on the Reading page, finds a song's lyrics by title or artist
 through [LRCLIB](https://lrclib.net), a free public lyrics service that
 answers the browser directly (no key, no server). The lyrics are fetched
 when a song is opened and are never stored: only the titles of the last
@@ -344,7 +384,7 @@ games. Nothing in them changes when words are due.
 
 ## Sentence building
 
-**Build sentences**, beside Free practice on the home screen, starts with the
+**Build sentences** (Sentences under Study, and on the Grammar page) starts with the
 English meaning and asks the learner to tap reviewed target-language pieces
 into a natural order. Tiles show words as they appear inside a sentence: in
 lower case unless they are names, and without commas, so neither gives away
@@ -410,7 +450,7 @@ always opens again.
 
 Tap any word you don't know to add it to your words. It goes straight into
 flashcards, with the sentence from the text as its example, and is tagged
-*reading* in the Words tab. **My reading words** in the Read tab lists only
+*reading* in All your words. **My reading words** on the Reading page lists only
 these, with a button to practise them. The desktop gives phone-made words its
 own topic, so the phone keeps the reading tag itself.
 
@@ -444,17 +484,19 @@ required writing checks done, and comes back for review after 1, 3, 7, 14,
 30 and 60 days. Completed step bookmarks are stored on the current device.
 Tables, dialogues and additional examples are in **Lesson options → Lesson reference**.
 
-**Grammar tables** (Turkish for now) show every rule as a coloured table,
+**Grammar tables** (Turkish and Italian) show every rule as a coloured table,
 like a printed grammar chart: words down the side, their forms across, the
 ending in colour and an added or changed letter (the y in masaya, the b in
 kitabı) underlined. Tap any word or sentence to hear it, and again to hear
-it slower. The Grammar tab opens all of them, starting with five at a glance
+it slower. The Grammar page (and Grammar tables under Study) opens all of them, starting with the ones at a glance
 (vowel harmony, the four cases, whose and with, verbs and the ending they
 take, person endings side by side), then lesson by lesson. A lesson shows
 its tables first, each step shows the rows that step teaches above the
 explanation, and the lesson reference starts with them. A case keeps its
 colour in every table: to (-a) blue, in/at (-da) green, from (-dan) orange,
 the object (-ı) purple, whose (-ın) amber, with (-la) pink.
+In Italian, masculine is blue and feminine pink, and the prepositions take the
+colour of the matching meaning: a blue, in green, da orange, di amber, con pink.
 
 Grammar and reading are linked, not gated. A text shows the grammar it uses
 most under **Grammar in this text**, one tap from the lesson, and Back

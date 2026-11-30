@@ -450,6 +450,74 @@
     line-height:1.3; overflow-wrap:anywhere; }
   .grammar-worked-example .translation { margin-top:6px; color:var(--muted); }
   .grammar-worked-example .note { margin-top:12px; }
+
+  /* grammar tables: the endings in colour, like a printed grammar chart */
+  .t-red { --tc:#c62828; } .t-blue { --tc:#1f5fd1; } .t-green { --tc:#0b7a4b; } .t-orange { --tc:#b94a00; }
+  .t-purple { --tc:#8a2bc2; } .t-amber { --tc:#8a5a00; } .t-pink { --tc:#b8195f; } .t-teal { --tc:#0a7472; }
+  @media (prefers-color-scheme: dark) {
+    .t-red { --tc:#ff7b7b; } .t-blue { --tc:#7fb0ff; } .t-green { --tc:#4fd99a; } .t-orange { --tc:#ffa463; }
+    .t-purple { --tc:#d29bff; } .t-amber { --tc:#f0c552; } .t-pink { --tc:#ff86bb; } .t-teal { --tc:#4fd6cf; }
+  }
+  .gchart { padding:16px 0 6px; overflow:hidden; }
+  .gc-top { padding:0 18px; }
+  .gc-top h2 { margin:0; }
+  .gc-target { margin-top:3px; color:var(--muted); font-size:14px; }
+  .gc-scroll { overflow-x:auto; margin-top:12px; overscroll-behavior-x:contain; }
+  .gc-scroll.more { -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image:linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+  .gc-table { width:100%; border-collapse:separate; border-spacing:0; font-size:15.5px; line-height:1.35; }
+  .gc-table th, .gc-table td { padding:9px 10px; border-top:1px solid var(--border);
+    text-align:left; vertical-align:middle; }
+  .gc-table tr > :first-child { padding-left:18px; }
+  .gc-table tr > :last-child { padding-right:18px; }
+  .gchart.dense .gc-table { font-size:14.5px; }
+  .gchart.dense .gc-table th, .gchart.dense .gc-table td { padding:8px 7px; }
+  .gchart.dense .gc-table tr > :first-child { padding-left:14px; }
+  .gchart.dense .gc-table tr > :last-child { padding-right:14px; }
+  .gchart.dense .gc-table tbody th { max-width:6.5em; }
+  .gc-table thead th { border-top:none; background:var(--surface2); vertical-align:bottom; font-weight:400; }
+  .gchart.wrap .gc-table td { min-width:11em; }
+  .gc-nw, .gc-label .gc-t { white-space:nowrap; }
+  .gc-table tbody th { position:sticky; left:0; z-index:1; max-width:8.5em; background:var(--surface);
+    font-weight:400; }
+  .gc-table thead th:first-child { position:sticky; left:0; z-index:2; }
+  .gc-head { display:block; color:var(--tc, var(--text)); font-size:14.5px; font-weight:800; }
+  .gc-sub { display:block; margin-top:2px; color:var(--muted); font-family:var(--mono); font-size:11.5px; }
+  .gc-en { display:block; margin-top:2px; color:var(--muted); font-size:12.5px; font-weight:450;
+    white-space:normal; }
+  .gc-label .gc-t { font-weight:750; }
+  .gc-table .gc-group > * { background:var(--surface2); }
+  .gc-group .gc-t { color:var(--tc, var(--text)); font-weight:800; }
+  .gc-end { color:var(--tc); font-weight:800; }
+  .gc-chg { color:var(--tc); font-weight:800; text-decoration:underline;
+    text-decoration-thickness:2px; text-underline-offset:3px; }
+  .gc-say { display:inline-block; min-height:0; margin:-3px -5px; padding:3px 5px; border:none;
+    border-radius:8px; background:none; box-shadow:none; color:inherit; font:inherit; text-align:left;
+    white-space:inherit; }
+  .gc-say:active { transform:none; }
+  .gc-say:active, .gc-say.speaking { background:var(--primary-soft); }
+  .gc-t, .gc-ex { display:block; }
+  .gc-ex { margin-top:3px; color:var(--muted); font-size:13.5px; white-space:normal; }
+  .gchart.big .gc-main .gc-t { font-size:24px; font-weight:700; letter-spacing:.03em; }
+  .gc-none { color:var(--faint); }
+  .gc-examples { display:flex; flex-direction:column; gap:2px; margin-top:4px; padding:10px 18px 2px;
+    border-top:1px solid var(--border); }
+  .gc-example { display:block; margin:0 -8px; padding:7px 8px; }
+  .gc-note { padding:10px 18px 6px; color:var(--muted); font-size:14px; line-height:1.45; }
+  .gc-key { padding:2px 18px 8px; color:var(--faint); font-size:12.5px; }
+  .gc-strips { display:flex; flex-direction:column; gap:8px; padding:12px 18px 6px; }
+  .gc-legend { display:flex; flex-wrap:wrap; gap:6px 14px; margin-bottom:4px; color:var(--muted);
+    font-size:13px; }
+  .gc-legend span { display:inline-flex; align-items:center; gap:6px; }
+  .gc-legend i { width:12px; height:12px; border-radius:4px; background:var(--tc); }
+  .gc-strip { display:block; margin:0; padding:10px 12px; border-radius:14px; background:var(--surface2); }
+  .gc-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .gc-chip { padding:5px 10px; border:1.5px solid var(--tc); border-radius:10px; font-weight:650;
+    background:color-mix(in srgb, var(--tc) 14%, var(--surface)); }
+  .gc-chip.plain { border-color:var(--border-strong); background:var(--surface); }
+  .gc-strip .gc-en { margin-top:6px; }
+  .gc-num { width:42px; height:42px; flex:none; display:grid; place-items:center; border-radius:13px;
+    background:var(--primary-soft); color:var(--primary-text); font-weight:800; }
   .grammar-parts { margin:14px 0 0; padding:12px; border-radius:12px; color:var(--primary-text);
     background:var(--primary-soft); font-family:var(--mono); font-weight:700; overflow-wrap:anywhere; }
   .grammar-build { border-color:var(--primary); }
@@ -1341,7 +1409,8 @@ const ICONS = {
   music: '<path d="M9 18V5.5l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
   start: '<path d="M7.5 4.5v15l12-7.5z"/>',
   grammar: '<path d="M4 5.5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4z"/>' +
-            '<path d="M12 6.5v13M7 9h2.5M14.5 9H17M7 12h2.5M14.5 12H17"/>'
+            '<path d="M12 6.5v13M7 9h2.5M14.5 9H17M7 12h2.5M14.5 12H17"/>',
+  table: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/>'
 };
 function icon(name) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
@@ -2108,7 +2177,7 @@ function say(text, from, how = {}) {
   line.rate = slower ? SLOW_RATE : 0.92;
   // only a tap on the speaker counts towards "again, slower"
   lastSaid = plainTap ? { text, at: Date.now() } : { text: "", at: 0 };
-  document.querySelectorAll(".say.speaking").forEach(b => b.classList.remove("speaking"));
+  document.querySelectorAll(".say.speaking, .gc-say.speaking").forEach(b => b.classList.remove("speaking"));
   if (from) {
     from.classList.add("speaking");
     line.onend = line.onerror = () => from.classList.remove("speaking");
@@ -6271,7 +6340,7 @@ function settingsScreen() {
    overwrite one another. */
 const GRAMMAR_ASSET_VERSION = 12;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
-const grammarData = { index: null, steps: null, builds: null, topics: new Map() };
+const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
 
 async function loadGrammarIndex() {
@@ -6309,6 +6378,232 @@ async function loadGrammarBuilds() {
   if (data.schema_version !== "lessico-grammar-builds-v1" || !data.examples) return null;
   grammarData.builds = data.examples;
   return data.examples;
+}
+
+/* Grammar tables: every rule as a coloured table, like a printed grammar
+   chart, from grammar/charts.json. In a cell, {da} is the ending, in the
+   column's colour, [y] is a letter that is added or changes, and {blue:da}
+   names the colour. Tapping a word says it. */
+const CHART_TONES = new Set(["red", "blue", "green", "orange", "purple", "amber", "pink", "teal"]);
+async function loadGrammarCharts() {
+  if (grammarData.charts) return grammarData.charts;
+  const response = await fetch(grammarAsset("charts.json"), { cache: "no-store" });
+  if (!response.ok) throw new Error("The grammar tables could not be loaded.");
+  const data = await response.json();
+  if (data.schema_version !== "lessico-grammar-charts-v1" || !data.languages)
+    throw new Error("The grammar tables could not be read.");
+  grammarData.charts = data.languages;
+  return data.languages;
+}
+const chartTone = tone => CHART_TONES.has(tone) ? tone : "red";
+const CHART_MARK = /\{(?:([a-z]+):)?([^{}[\]]*)\}|\[(?:([a-z]+):)?([^{}[\]]*)\]/g;
+function chartMarkup(text, tone) {
+  const source = String(text ?? "");
+  let out = "", at = 0;
+  for (const mark of source.matchAll(CHART_MARK)) {
+    const changed = mark[0][0] === "[";
+    out += esc(source.slice(at, mark.index)) +
+      `<b class="${changed ? "gc-chg" : "gc-end"} t-${chartTone((changed ? mark[3] : mark[1]) || tone)}">` +
+      `${esc(changed ? mark[4] : mark[2])}</b>`;
+    at = mark.index + mark[0].length;
+  }
+  return out + esc(source.slice(at));
+}
+const chartPlain = text => String(text ?? "").replace(CHART_MARK, (all, t1, ending, t2, letter) => ending ?? letter);
+// what a tap says: the Turkish only, and an ending without its dash
+const chartSpeech = text => chartPlain(text).replace(/(^|[\s(])-/g, "$1").replace(/\s*·\s*/g, ", ").trim();
+const chartHas = (value, pattern) => typeof value === "string" ? pattern.test(value)
+  : Array.isArray(value) ? value.some(item => chartHas(item, pattern))
+  : value && typeof value === "object" ? Object.values(value).some(item => chartHas(item, pattern)) : false;
+
+function chartWord(html, text, cls) {
+  const said = chartSpeech(text);
+  if (!speech || !said) return el("span", cls || "", html);
+  const word = el("button", "gc-say" + (cls ? " " + cls : ""), html);
+  word.type = "button";
+  word.title = "Listen. Tap again to hear it slower.";
+  word.addEventListener("click", () => say(said, word));
+  return word;
+}
+function chartCell(value, tone) {
+  const cell = typeof value === "string" ? { t: value } : value || {};
+  const td = el("td");
+  if (!cell.t && !cell.ex) {
+    td.appendChild(el("span", "gc-none", "—"));
+    return td;
+  }
+  td.appendChild(chartWord(`<span class="gc-t">${chartMarkup(cell.t, tone)}</span>` +
+    (cell.ex ? `<span class="gc-ex">${chartMarkup(cell.ex, tone)}</span>` : ""),
+    [cell.t, cell.ex].filter(Boolean).join(" · "), "gc-main"));
+  if (cell.en) td.appendChild(el("span", "gc-en", esc(cell.en)));
+  return td;
+}
+function chartLabel(item, tone) {
+  const th = el("th", "gc-label");
+  if (item.label) th.appendChild(chartWord(`<span class="gc-t">${chartMarkup(item.label, tone)}</span>`, item.label));
+  else if (item.label_en) th.appendChild(el("span", "gc-t", esc(item.label_en)));
+  if (item.en) th.appendChild(el("span", "gc-en", esc(item.en)));
+  return th;
+}
+// on a lesson step, only the groups of rows that step teaches
+function chartGrid(chart, step) {
+  const columns = chart.columns || [];
+  const table = el("table", "gc-table");
+  const headRow = el("tr");
+  const corner = el("th", "gc-corner", esc(chart.corner || ""));
+  corner.scope = "col";
+  headRow.appendChild(corner);
+  for (const column of columns) {
+    const th = el("th", column.tone ? `t-${chartTone(column.tone)}` : "",
+      `<span class="gc-head">${chartMarkup(column.head, column.tone || chart.tone)}</span>` +
+      (column.sub ? `<span class="gc-sub">${column.sub.split(/\s+/).map(piece =>
+        `<span class="gc-nw">${esc(piece)}</span>`).join(" ")}</span>` : "") +
+      (column.en ? `<span class="gc-en">${esc(column.en)}</span>` : ""));
+    th.scope = "col";
+    headRow.appendChild(th);
+  }
+  const head = el("thead");
+  head.appendChild(headRow);
+  table.appendChild(head);
+  for (const group of chart.groups || [{ rows: chart.rows || [] }]) {
+    if (step !== undefined && group.steps && !group.steps.includes(step)) continue;
+    const body = el("tbody");
+    const groupTone = group.tone || chart.tone;
+    if (group.label || group.label_en) {
+      const tr = el("tr", "gc-group" + (group.tone ? ` t-${chartTone(group.tone)}` : ""));
+      const th = chartLabel(group, groupTone);
+      th.scope = "rowgroup";
+      tr.appendChild(th);
+      if (Array.isArray(group.cells))
+        columns.forEach((column, i) => tr.appendChild(chartCell(group.cells[i], column.tone || groupTone)));
+      else th.colSpan = columns.length + 1;
+      body.appendChild(tr);
+    }
+    for (const row of group.rows || []) {
+      const tr = el("tr");
+      const th = chartLabel(row, groupTone);
+      th.scope = "row";
+      tr.appendChild(th);
+      columns.forEach((column, i) => tr.appendChild(chartCell(row.cells?.[i], column.tone || groupTone)));
+      body.appendChild(tr);
+    }
+    table.appendChild(body);
+  }
+  return table;
+}
+function chartStrips(chart) {
+  const box = el("div", "gc-strips");
+  if (chart.legend?.length) {
+    const legend = el("div", "gc-legend");
+    for (const key of chart.legend)
+      legend.appendChild(el("span", `t-${chartTone(key.tone)}`, `<i></i>${esc(key.en)}`));
+    box.appendChild(legend);
+  }
+  for (const strip of chart.strips || []) {
+    const chips = (strip.parts || []).map(part =>
+      `<span class="gc-chip${part.tone ? ` t-${chartTone(part.tone)}` : " plain"}">` +
+      `${chartMarkup(part.t, part.tone || chart.tone)}</span>`).join("");
+    box.appendChild(chartWord(`<span class="gc-chips">${chips}</span>` +
+      (strip.en ? `<span class="gc-en">${esc(strip.en)}</span>` : ""),
+      (strip.parts || []).map(part => part.t).join(" "), "gc-strip"));
+  }
+  return box;
+}
+function grammarChart(chart, { heading = true, step } = {}) {
+  const card = el("section", "card gchart" + (chart.big ? " big" : "") + (chart.wrap ? " wrap" : "") +
+    ((chart.columns || []).length >= 3 ? " dense" : ""));
+  const top = el("div", "gc-top");
+  if (heading) top.appendChild(el("h2", "", esc(chart.title_en)));
+  if (chart.title_target) top.appendChild(el("div", "gc-target", esc(chart.title_target)));
+  card.appendChild(top);
+  if (chart.kind === "strips") card.appendChild(chartStrips(chart));
+  else {
+    const scroll = el("div", "gc-scroll");
+    scroll.appendChild(chartGrid(chart, step));
+    card.appendChild(scroll);
+    // a table wider than the phone fades at the right edge until it is swiped
+    const fade = () => scroll.classList.toggle("more",
+      scroll.scrollLeft + scroll.clientWidth < scroll.scrollWidth - 2);
+    scroll.addEventListener("scroll", fade, { passive: true });
+    requestAnimationFrame(fade);
+  }
+  if (chart.examples?.length && step === undefined) {
+    const examples = el("div", "gc-examples");
+    for (const example of chart.examples)
+      examples.appendChild(chartWord(`<span class="gc-t">${chartMarkup(example.t, chart.tone)}</span>` +
+        (example.en ? `<span class="gc-en">${esc(example.en)}</span>` : ""), example.t, "gc-example"));
+    card.appendChild(examples);
+  }
+  if (chart.note_en) card.appendChild(el("div", "gc-note", chartMarkup(chart.note_en, chart.tone)));
+  if (chartHas(chart, /\[[^\]]*\]/))
+    card.appendChild(el("div", "gc-key", "Underlined: a letter that is added or changes."));
+  return card;
+}
+function grammarChartsFor(entry) {
+  return grammarData.charts?.[entry.language]?.topics?.[entry.id] || [];
+}
+// the tables at a glance first, then each lesson's, in lesson order
+function grammarChartList(lang, index) {
+  const set = grammarData.charts?.[lang];
+  if (!set) return [];
+  const tables = (set.glance || []).map(chart => ({ chart, entry: null }));
+  const entries = (index?.topics || []).filter(entry => entry.language === lang && entry.status === "ready")
+    .sort((a, b) => a.sequence - b.sequence);
+  for (const entry of entries)
+    for (const chart of set.topics?.[entry.id] || []) tables.push({ chart, entry });
+  return tables;
+}
+async function grammarTablesScreen() {
+  grammarRun = null; quitTo = null; grammarBackTo = null; chrome(false); setProgress("", 0);
+  const lang = speechLang();
+  show([pageHead("Grammar tables", "Loading the tables…")], [button("Back", "back", grammarScreen)]);
+  const view = screenVersion;
+  let index;
+  try { [index] = await Promise.all([loadGrammarIndex(), loadGrammarCharts()]); }
+  catch (error) {
+    if (view !== screenVersion) return;
+    return show([pageHead("Grammar tables"),
+      el("div", "card muted", esc(error.message || "Try again when you have a connection."))],
+      [button("Back", "back", grammarScreen), button("Try again", "primary grow", grammarTablesScreen)]);
+  }
+  if (view !== screenVersion) return;
+  const tables = grammarChartList(lang, index);
+  const nodes = [pageHead("Grammar tables",
+    speech ? "Every rule in colour. Tap a word to hear it." : "Every rule in colour.")];
+  let list = null, section = null;
+  tables.forEach(({ chart, entry }, i) => {
+    const name = entry ? "Lesson by lesson" : "At a glance";
+    if (name !== section) {
+      section = name;
+      list = el("div", "list");
+      nodes.push(sectionHead(name), list);
+    }
+    list.appendChild(listItem({
+      lead: entry ? `<span class="gc-num">${entry.sequence}</span>` : icobox("table", "var(--a-grammar)"),
+      title: esc(chart.title_en),
+      detail: esc(entry ? entry.title_target : chart.title_target || ""),
+      end: icon("chevron"),
+      onTap: () => grammarChartScreen(tables, i)
+    }));
+  });
+  if (!tables.length) nodes.push(el("div", "card muted", "No tables for this language yet."));
+  show(nodes, [button("Back", "back", grammarScreen)]);
+}
+function grammarChartScreen(tables, i) {
+  grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
+  const { chart, entry } = tables[i];
+  const nodes = [pageHead(esc(chart.title_en),
+    esc(entry ? `Lesson ${entry.sequence} · ${entry.title_target}` : "At a glance")),
+    grammarChart(chart, { heading: false })];
+  const row = el("div", "row");
+  if (i > 0) row.appendChild(button("Previous table", "soft", () => grammarChartScreen(tables, i - 1)));
+  if (entry) row.appendChild(button("Open the lesson", "soft", () => {
+    grammarBackTo = () => grammarChartScreen(tables, i);
+    grammarTopicScreen(entry);
+  }));
+  if (row.children.length) nodes.push(row);
+  show(nodes, [button("Back", "back", grammarTablesScreen),
+    i < tables.length - 1 ? button("Next table", "primary grow", () => grammarChartScreen(tables, i + 1)) : null]);
 }
 function grammarProgressOf(topicId) {
   return state && state.grammar && state.grammar.topics
@@ -6590,7 +6885,7 @@ async function grammarScreen() {
        tabBar("grammar"));
   const view = screenVersion;
   let index;
-  try { index = await loadGrammarIndex(); }
+  try { [index] = await Promise.all([loadGrammarIndex(), loadGrammarCharts().catch(() => null)]); }
   catch (error) {
     if (view !== screenVersion) return;
     const card = el("div", "card");
@@ -6621,7 +6916,18 @@ async function grammarScreen() {
     `<div class="subtitle">lesson${topics.length === 1 ? "" : "s"} learned</div>` +
     `<div class="grammar-meta"><span class="badge">A1 course</span>` +
     `<span class="badge">Progress stays with this collection</span></div>`;
-  nodes.push(hero, sectionHead("A1 · Foundations"));
+  nodes.push(hero);
+  const tables = grammarChartList(lang, index);
+  if (tables.length) {
+    const tableList = el("div", "list");
+    tableList.appendChild(listItem({
+      lead: icobox("table", "var(--a-grammar)"), title: "Grammar tables",
+      detail: `${tables.length} tables · every rule in colour${speech ? ", tap a word to hear it" : ""}`,
+      end: icon("chevron"), onTap: grammarTablesScreen
+    }));
+    nodes.push(tableList);
+  }
+  nodes.push(sectionHead("A1 · Foundations"));
   const list = el("div", "list");
   for (const entry of topics) {
     const progress = grammarProgressOf(entry.id);
@@ -6656,6 +6962,7 @@ async function grammarTopicScreen(entry, suppliedTopic) {
       topic || loadGrammarTopic(entry),
       topic?.learning_steps ? null : loadGrammarSteps().catch(() => null),
       loadGrammarBuilds().catch(() => null),
+      loadGrammarCharts().catch(() => null),
     ]);
   } catch (error) {
     if (view !== screenVersion) return;
@@ -6674,7 +6981,7 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   })).filter(step => step.examples.length > 0 && step.exercises.length > 0);
   const guidedIds = new Set(steps.flatMap(step => step.exercises.map(exercise => exercise.id)));
   const plan = {
-    entry, topic, steps, builds,
+    entry, topic, steps, builds, charts: grammarChartsFor(entry),
     test: topic.exercises.filter(exercise => !guidedIds.has(exercise.id)),
   };
   const done = grammarStepsDone(plan);
@@ -6692,7 +6999,8 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   if (progress?.completed_at && next >= 0)
     actions.append(button("Retake final test", "soft", () => grammarFinalScreen(plan)));
   options.appendChild(actions); objectives.appendChild(options);
-  show([grammarLessonHero(topic, progress), objectives], [button("Back", "back", grammarBackTo || grammarScreen),
+  show([grammarLessonHero(topic, progress), ...plan.charts.map(chart => grammarChart(chart)), objectives],
+    [button("Back", "back", grammarBackTo || grammarScreen),
     next < 0 ? button("Final test", "primary grow", () => grammarFinalScreen(plan))
       : button(next === 0 ? "Start lesson" : "Continue lesson", "primary grow", () => grammarStepScreen(plan, next))]);
   grammarAppendContextTexts(entry, screenVersion);
@@ -6826,7 +7134,10 @@ function grammarStepScreen(plan, index, exampleIndex = 0) {
   const next = nextExample < step.examples.length
     ? button("Next example", "primary grow", () => grammarStepScreen(plan, index, nextExample))
     : button("Start practice", "primary grow", () => grammarStart(plan, index));
-  show([heading, idea, build, card], [button(exampleIndex > 0 ? "Back" : "Lesson", "back", back), next]);
+  const tables = (plan.charts || []).filter(chart => (chart.steps || []).includes(index))
+    .map(chart => grammarChart(chart, { step: index }));
+  show(exampleIndex === 0 ? [heading, ...tables, idea, build, card] : [heading, idea, build, card, ...tables],
+    [button(exampleIndex > 0 ? "Back" : "Lesson", "back", back), next]);
   const title = heading.querySelector("h1");
   if (title) {
     title.tabIndex = -1;
@@ -6869,7 +7180,10 @@ function grammarObjectives(topic) {
 }
 
 async function grammarReferenceScreen(entry, topic) {
-  const nodes = [pageHead("Lesson reference", esc(topic.topic.title_target)), sectionHead("The idea")];
+  const nodes = [pageHead("Lesson reference", esc(topic.topic.title_target))];
+  const tables = grammarChartsFor(entry);
+  if (tables.length) nodes.push(sectionHead("At a glance"), ...tables.map(chart => grammarChart(chart)));
+  nodes.push(sectionHead("The idea"));
 
   const overview = el("div", "card");
   overview.appendChild(el("div", "muted", esc(topic.lesson.short_explanation_en)));

@@ -444,6 +444,18 @@ required writing checks done, and comes back for review after 1, 3, 7, 14,
 30 and 60 days. Completed step bookmarks are stored on the current device.
 Tables, dialogues and additional examples are in **Lesson options → Lesson reference**.
 
+**Grammar tables** (Turkish for now) show every rule as a coloured table,
+like a printed grammar chart: words down the side, their forms across, the
+ending in colour and an added or changed letter (the y in masaya, the b in
+kitabı) underlined. Tap any word or sentence to hear it, and again to hear
+it slower. The Grammar tab opens all of them, starting with five at a glance
+(vowel harmony, the four cases, whose and with, verbs and the ending they
+take, person endings side by side), then lesson by lesson. A lesson shows
+its tables first, each step shows the rows that step teaches above the
+explanation, and the lesson reference starts with them. A case keeps its
+colour in every table: to (-a) blue, in/at (-da) green, from (-dan) orange,
+the object (-ı) purple, whose (-ın) amber, with (-la) pink.
+
 Grammar and reading are linked, not gated. A text shows the grammar it uses
 most under **Grammar in this text**, one tap from the lesson, and Back
 returns to the text. The lesson reference lists the reading texts that use it, closed
@@ -459,6 +471,12 @@ Lessons live in `grammar/<language>/<topic id>.json` and are listed in
 through the lesson's `learning_steps` or `grammar/learning-steps.json`.
 Example builds are captioned frames in `grammar/example-builds.json` or the
 example's own `build_steps`.
+Grammar tables are in `grammar/charts.json`, by language: `glance` for the
+tables at a glance and `topics` for each lesson's, whose `steps` (and a
+group's own `steps`) say which lesson steps show them. In a cell, `{da}`
+is the ending in the column's colour, `{blue:da}` names the colour, and
+`[y]` marks a letter that is added or changes. The validator checks that
+rows fit their columns, colour marks are closed and steps exist.
 The final test uses the exercises not referenced by the guided steps.
 Run `node prepare-grammar-lessons.mjs <reviewed-lesson.json>` to add or update
 an explicitly selected lesson, then run `node validate-grammar-production.mjs`.

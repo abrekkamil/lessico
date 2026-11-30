@@ -1,0 +1,3602 @@
+{
+ "schema_version": "lessico-grammar-charts-v1",
+ "languages": {
+  "tr": {
+   "glance": [
+    {
+     "id": "tr.glance.harmony",
+     "title_en": "Which vowel goes in the ending?",
+     "title_target": "Ünlü uyumu",
+     "note_en": "Look at the last vowel of the word. Two-way endings use a or e; four-way endings use ı, i, u or ü.",
+     "columns": [
+      {
+       "head": "Two-way",
+       "sub": "a · e",
+       "en": "-lar, -da, -dan, -(y)a …"
+      },
+      {
+       "head": "Four-way",
+       "sub": "ı · i · u · ü",
+       "en": "-(y)ı, -ım, mı …"
+      }
+     ],
+     "groups": [
+      {
+       "label_en": "Back vowels",
+       "en": "a ı o u",
+       "rows": [
+        {
+         "label": "anahtar",
+         "cells": [
+          "anahtar{blue:lar}",
+          "anahtar{blue:ım}"
+         ],
+         "en": "key"
+        },
+        {
+         "label": "kız",
+         "cells": [
+          "kız{blue:lar}",
+          "kız{blue:ım}"
+         ],
+         "en": "girl, daughter"
+        },
+        {
+         "label": "telefon",
+         "cells": [
+          "telefon{blue:lar}",
+          "telefon{green:um}"
+         ],
+         "en": "phone"
+        },
+        {
+         "label": "okul",
+         "cells": [
+          "okul{blue:lar}",
+          "okul{green:um}"
+         ],
+         "en": "school"
+        }
+       ]
+      },
+      {
+       "label_en": "Front vowels",
+       "en": "e i ö ü",
+       "rows": [
+        {
+         "label": "ev",
+         "cells": [
+          "ev{red:ler}",
+          "ev{red:im}"
+         ],
+         "en": "house"
+        },
+        {
+         "label": "iş",
+         "cells": [
+          "iş{red:ler}",
+          "iş{red:im}"
+         ],
+         "en": "work, job"
+        },
+        {
+         "label": "göz",
+         "cells": [
+          "göz{red:ler}",
+          "göz{purple:üm}"
+         ],
+         "en": "eye"
+        },
+        {
+         "label": "üzüm",
+         "cells": [
+          "üzüm{red:ler}",
+          "üzüm{purple:üm}"
+         ],
+         "en": "grape"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tr.glance.cases",
+     "title_en": "The four cases",
+     "title_target": "Hâl ekleri",
+     "note_en": "One word, four endings: to it, at it, from it, and “the …” as the object.",
+     "columns": [
+      {
+       "head": "Yönelme",
+       "sub": "-(y)a, -(y)e",
+       "en": "to",
+       "tone": "blue"
+      },
+      {
+       "head": "Bulunma",
+       "sub": "-da, -de, -ta, -te",
+       "en": "in, at, on",
+       "tone": "green"
+      },
+      {
+       "head": "Ayrılma",
+       "sub": "-dan, -den, -tan, -ten",
+       "en": "from",
+       "tone": "orange"
+      },
+      {
+       "head": "Belirtme",
+       "sub": "-(y)ı, -i, -u, -ü",
+       "en": "object",
+       "tone": "purple"
+      }
+     ],
+     "groups": [
+      {
+       "label": "Kişiler",
+       "en": "people",
+       "cells": [
+        "Kim{e}?",
+        "Kim{de}?",
+        "Kim{den}?",
+        "Kim{i}?"
+       ],
+       "rows": [
+        {
+         "label": "ben",
+         "cells": [
+          "b[a]n{a}",
+          "ben{de}",
+          "ben{den}",
+          "ben{i}"
+         ],
+         "en": "I, me"
+        },
+        {
+         "label": "sen",
+         "cells": [
+          "s[a]n{a}",
+          "sen{de}",
+          "sen{den}",
+          "sen{i}"
+         ],
+         "en": "you"
+        },
+        {
+         "label": "o",
+         "cells": [
+          "o[n]{a}",
+          "o[n]{da}",
+          "o[n]{dan}",
+          "o[n]{u}"
+         ],
+         "en": "he, she, it"
+        },
+        {
+         "label": "biz",
+         "cells": [
+          "biz{e}",
+          "biz{de}",
+          "biz{den}",
+          "biz{i}"
+         ],
+         "en": "we, us"
+        },
+        {
+         "label": "siz",
+         "cells": [
+          "siz{e}",
+          "siz{de}",
+          "siz{den}",
+          "siz{i}"
+         ],
+         "en": "you"
+        },
+        {
+         "label": "onlar",
+         "cells": [
+          "onlar{a}",
+          "onlar{da}",
+          "onlar{dan}",
+          "onlar{ı}"
+         ],
+         "en": "they, them"
+        }
+       ]
+      },
+      {
+       "label": "İsimler",
+       "en": "nouns",
+       "cells": [
+        "Nere[y]{e}?",
+        "Nere{de}?",
+        "Nere{den}?",
+        "Ne[y]{i}?"
+       ],
+       "rows": [
+        {
+         "label": "ev",
+         "cells": [
+          "ev{e}",
+          "ev{de}",
+          "ev{den}",
+          "ev{i}"
+         ],
+         "en": "house, home"
+        },
+        {
+         "label": "okul",
+         "cells": [
+          "okul{a}",
+          "okul{da}",
+          "okul{dan}",
+          "okul{u}"
+         ],
+         "en": "school"
+        },
+        {
+         "label": "masa",
+         "cells": [
+          "masa[y]{a}",
+          "masa{da}",
+          "masa{dan}",
+          "masa[y]{ı}"
+         ],
+         "en": "table"
+        },
+        {
+         "label": "park",
+         "cells": [
+          "park{a}",
+          "park{ta}",
+          "park{tan}",
+          "park{ı}"
+         ],
+         "en": "park"
+        },
+        {
+         "label": "market",
+         "cells": [
+          "market{e}",
+          "market{te}",
+          "market{ten}",
+          "market{i}"
+         ],
+         "en": "shop"
+        },
+        {
+         "label": "kitap",
+         "cells": [
+          "kita[b]{a}",
+          "kitap{ta}",
+          "kitap{tan}",
+          "kita[b]{ı}"
+         ],
+         "en": "book"
+        },
+        {
+         "label": "Ankara",
+         "cells": [
+          "Ankara'[y]{a}",
+          "Ankara'{da}",
+          "Ankara'{dan}",
+          "Ankara'[y]{ı}"
+         ]
+        }
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "t": "Nere[blue:y]{blue:e} gidiyorsun? — Okul{blue:a} gidiyorum.",
+       "en": "Where are you going? — To school."
+      },
+      {
+       "t": "Kitap nere{green:de}? — Masa{green:da}.",
+       "en": "Where is the book? — On the table."
+      },
+      {
+       "t": "Nere{orange:den} geliyorsun? — Park{orange:tan}.",
+       "en": "Where are you coming from? — From the park."
+      },
+      {
+       "t": "Ne[purple:y]{purple:i} arıyorsun? — Anahtar{purple:ı}.",
+       "en": "What are you looking for? — The key."
+      },
+      {
+       "t": "Kim{blue:e} bakıyorsun? — Siz{blue:e}.",
+       "en": "Who are you looking at? — At you."
+      }
+     ]
+    },
+    {
+     "id": "tr.glance.whose_with",
+     "title_en": "Whose? and with whom?",
+     "title_target": "-(n)ın ve -(y)la",
+     "note_en": "Benim and bizim end in -im, not -in.",
+     "columns": [
+      {
+       "head": "İlgi",
+       "sub": "-(n)ın, -(n)in, -(n)un, -(n)ün",
+       "en": "whose, of",
+       "tone": "amber"
+      },
+      {
+       "head": "ile",
+       "sub": "-(y)la, -(y)le",
+       "en": "with, by",
+       "tone": "pink"
+      }
+     ],
+     "groups": [
+      {
+       "label": "Kişiler",
+       "en": "people",
+       "cells": [
+        "Kim{in}?",
+        "Kimin{le}?"
+       ],
+       "rows": [
+        {
+         "label": "ben",
+         "cells": [
+          "ben{im}",
+          "benim{le}"
+         ],
+         "en": "my / with me"
+        },
+        {
+         "label": "sen",
+         "cells": [
+          "sen{in}",
+          "senin{le}"
+         ],
+         "en": "your / with you"
+        },
+        {
+         "label": "o",
+         "cells": [
+          "o[n]{un}",
+          "onun{la}"
+         ],
+         "en": "his, her / with him, her"
+        },
+        {
+         "label": "biz",
+         "cells": [
+          "biz{im}",
+          "bizim{le}"
+         ],
+         "en": "our / with us"
+        },
+        {
+         "label": "siz",
+         "cells": [
+          "siz{in}",
+          "sizin{le}"
+         ],
+         "en": "your / with you"
+        },
+        {
+         "label": "onlar",
+         "cells": [
+          "onlar{ın}",
+          "onlar{la}"
+         ],
+         "en": "their / with them"
+        }
+       ]
+      },
+      {
+       "label": "İsimler",
+       "en": "names and things",
+       "rows": [
+        {
+         "label": "öğretmen",
+         "cells": [
+          "öğretmen{in}",
+          "öğretmen{le}"
+         ],
+         "en": "teacher"
+        },
+        {
+         "label": "araba",
+         "cells": [
+          "araba[n]{ın}",
+          "araba[y]{la}"
+         ],
+         "en": "car"
+        },
+        {
+         "label": "kitap",
+         "cells": [
+          "kita[b]{ın}",
+          "kitap{la}"
+         ],
+         "en": "book"
+        },
+        {
+         "label": "Ayşe",
+         "cells": [
+          "Ayşe'[n]{in}",
+          "Ayşe'[y]{le}"
+         ]
+        },
+        {
+         "label": "Can",
+         "cells": [
+          "Can'{ın}",
+          "Can'{la}"
+         ]
+        }
+       ]
+      }
+     ],
+     "examples": [
+      {
+       "t": "Bu kitap kim{amber:in}? — Ayşe'[amber:n]{amber:in}.",
+       "en": "Whose book is this? — Ayşe's."
+      },
+      {
+       "t": "Kimin{pink:le} geliyorsun? — Can'{pink:la}.",
+       "en": "Who are you coming with? — With Can."
+      },
+      {
+       "t": "Araba[pink:y]{pink:la} geliyorum.",
+       "en": "I'm coming by car."
+      }
+     ]
+    },
+    {
+     "id": "tr.glance.verbs",
+     "title_en": "Verbs and their endings",
+     "title_target": "Fiillerin hâl ekleri",
+     "note_en": "Some verbs go with a set ending. The same verb can take another: Ev{blue:e} geliyorum. Ev{orange:den} geliyorum.",
+     "wrap": true,
+     "columns": [
+      {
+       "head": "Example"
+      }
+     ],
+     "groups": [
+      {
+       "label_en": "-(y)a, -(y)e",
+       "en": "to, into, onto",
+       "tone": "blue",
+       "rows": [
+        {
+         "label": "gitmek",
+         "cells": [
+          "Okul{a} gidiyorum."
+         ],
+         "en": "go"
+        },
+        {
+         "label": "gelmek",
+         "cells": [
+          "Ev{e} geliyorum."
+         ],
+         "en": "come"
+        },
+        {
+         "label": "binmek",
+         "cells": [
+          "Otobüs{e} biniyorum."
+         ],
+         "en": "get on"
+        },
+        {
+         "label": "girmek",
+         "cells": [
+          "Oda[y]{a} giriyorum."
+         ],
+         "en": "go into"
+        },
+        {
+         "label": "oturmak",
+         "cells": [
+          "Sandalye[y]{e} oturuyorum."
+         ],
+         "en": "sit down on"
+        },
+        {
+         "label": "bakmak",
+         "cells": [
+          "Kapı[y]{a} bakıyorum."
+         ],
+         "en": "look at"
+        },
+        {
+         "label": "başlamak",
+         "cells": [
+          "Ders{e} başlıyorum."
+         ],
+         "en": "start"
+        },
+        {
+         "label": "vermek",
+         "cells": [
+          "Çocu[ğ]{a} süt veriyorum."
+         ],
+         "en": "give to"
+        },
+        {
+         "label": "telefon etmek",
+         "cells": [
+          "Ayşe'[y]{e} telefon ediyorum."
+         ],
+         "en": "call"
+        }
+       ]
+      },
+      {
+       "label_en": "-da, -de, -ta, -te",
+       "en": "in, at, on",
+       "tone": "green",
+       "rows": [
+        {
+         "label": "yaşamak",
+         "cells": [
+          "İstanbul'{da} yaşıyorum."
+         ],
+         "en": "live"
+        },
+        {
+         "label": "oturmak",
+         "cells": [
+          "Ankara'{da} oturuyorum."
+         ],
+         "en": "live, stay"
+        },
+        {
+         "label": "çalışmak",
+         "cells": [
+          "Okul{da} çalışıyorum."
+         ],
+         "en": "work, study"
+        },
+        {
+         "label": "beklemek",
+         "cells": [
+          "Park{ta} bekliyorum."
+         ],
+         "en": "wait"
+        },
+        {
+         "label": "kalmak",
+         "cells": [
+          "Otel{de} kalıyorum."
+         ],
+         "en": "stay"
+        },
+        {
+         "label": "oynamak",
+         "cells": [
+          "Bahçe{de} oynuyorum."
+         ],
+         "en": "play"
+        }
+       ]
+      },
+      {
+       "label_en": "-dan, -den, -tan, -ten",
+       "en": "from, out of",
+       "tone": "orange",
+       "rows": [
+        {
+         "label": "gelmek",
+         "cells": [
+          "Okul{dan} geliyorum."
+         ],
+         "en": "come from"
+        },
+        {
+         "label": "çıkmak",
+         "cells": [
+          "Oda{dan} çıkıyorum."
+         ],
+         "en": "go out of"
+        },
+        {
+         "label": "inmek",
+         "cells": [
+          "Otobüs{ten} iniyorum."
+         ],
+         "en": "get off"
+        },
+        {
+         "label": "kalkmak",
+         "cells": [
+          "Sandalye{den} kalkıyorum."
+         ],
+         "en": "get up from"
+        },
+        {
+         "label": "almak",
+         "cells": [
+          "Fırın{dan} ekmek alıyorum."
+         ],
+         "en": "get from, buy at"
+        },
+        {
+         "label": "korkmak",
+         "cells": [
+          "Köpek{ten} korkuyorum."
+         ],
+         "en": "be afraid of"
+        },
+        {
+         "label": "hoşlanmak",
+         "cells": [
+          "Müzik{ten} hoşlanıyorum."
+         ],
+         "en": "like"
+        }
+       ]
+      },
+      {
+       "label_en": "-(y)ı, -(y)i, -(y)u, -(y)ü",
+       "en": "the … (object)",
+       "tone": "purple",
+       "rows": [
+        {
+         "label": "görmek",
+         "cells": [
+          "Ayşe'[y]{i} görüyorum."
+         ],
+         "en": "see"
+        },
+        {
+         "label": "beklemek",
+         "cells": [
+          "Otobüs{ü} bekliyorum."
+         ],
+         "en": "wait for"
+        },
+        {
+         "label": "okumak",
+         "cells": [
+          "Bu kita[b]{ı} okuyorum."
+         ],
+         "en": "read"
+        },
+        {
+         "label": "izlemek",
+         "cells": [
+          "Bu film{i} izliyorum."
+         ],
+         "en": "watch"
+        },
+        {
+         "label": "aramak",
+         "cells": [
+          "Anahtar{ı} arıyorum."
+         ],
+         "en": "look for"
+        },
+        {
+         "label": "içmek",
+         "cells": [
+          "Kahve[y]{i} içiyorum."
+         ],
+         "en": "drink"
+        },
+        {
+         "label": "sevmek",
+         "cells": [
+          "Müzi[ğ]{i} seviyorum."
+         ],
+         "en": "love, like"
+        },
+        {
+         "label": "bilmek",
+         "cells": [
+          "Bu şarkı[y]{ı} biliyorum."
+         ],
+         "en": "know"
+        }
+       ]
+      },
+      {
+       "label_en": "ile, -(y)la, -(y)le",
+       "en": "with, by",
+       "tone": "pink",
+       "rows": [
+        {
+         "label": "konuşmak",
+         "cells": [
+          "Öğretmen{le} konuşuyorum."
+         ],
+         "en": "talk with"
+        },
+        {
+         "label": "oynamak",
+         "cells": [
+          "Kardeşim{le} oynuyorum."
+         ],
+         "en": "play with"
+        },
+        {
+         "label": "gitmek",
+         "cells": [
+          "Araba[y]{la} gidiyorum."
+         ],
+         "en": "go by"
+        },
+        {
+         "label": "yazmak",
+         "cells": [
+          "Kalem{le} yazıyorum."
+         ],
+         "en": "write with"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "tr.glance.persons",
+     "title_en": "Person endings side by side",
+     "title_target": "Kişi ekleri",
+     "note_en": "The same six people. The red part says who.",
+     "columns": [
+      {
+       "head": "öğrenci",
+       "en": "am / is / are a student"
+      },
+      {
+       "head": "gelmek · -iyor",
+       "en": "am / is / are coming"
+      },
+      {
+       "head": "gelmek · -di",
+       "en": "came"
+      }
+     ],
+     "rows": [
+      {
+       "label": "ben",
+       "cells": [
+        "öğrenci[y]{im}",
+        "gel{teal:iyor}{um}",
+        "gel{teal:di}{m}"
+       ],
+       "en": "I"
+      },
+      {
+       "label": "sen",
+       "cells": [
+        "öğrenci{sin}",
+        "gel{teal:iyor}{sun}",
+        "gel{teal:di}{n}"
+       ],
+       "en": "you"
+      },
+      {
+       "label": "o",
+       "cells": [
+        "öğrenci",
+        "gel{teal:iyor}",
+        "gel{teal:di}"
+       ],
+       "en": "he/she/it"
+      },
+      {
+       "label": "biz",
+       "cells": [
+        "öğrenci[y]{iz}",
+        "gel{teal:iyor}{uz}",
+        "gel{teal:di}{k}"
+       ],
+       "en": "we"
+      },
+      {
+       "label": "siz",
+       "cells": [
+        "öğrenci{siniz}",
+        "gel{teal:iyor}{sunuz}",
+        "gel{teal:di}{niz}"
+       ],
+       "en": "you all, polite you"
+      },
+      {
+       "label": "onlar",
+       "cells": [
+        "öğrenci{ler}",
+        "gel{teal:iyor}{lar}",
+        "gel{teal:di}{ler}"
+       ],
+       "en": "they"
+      }
+     ]
+    }
+   ],
+   "topics": {
+    "tr.a1.sounds.vowels": [
+     {
+      "id": "tr.vowels.square",
+      "title_en": "The eight vowels",
+      "title_target": "Ünlüler",
+      "big": true,
+      "steps": [
+       0
+      ],
+      "columns": [
+       {
+        "head": "Flat",
+        "en": "lips spread"
+       },
+       {
+        "head": "Round",
+        "en": "lips round"
+       }
+      ],
+      "rows": [
+       {
+        "label_en": "Back",
+        "en": "kalın",
+        "cells": [
+         {
+          "t": "{blue:a}  {blue:ı}",
+          "ex": "{blue:a}r{blue:a}b{blue:a} · k{blue:ı}z"
+         },
+         {
+          "t": "{green:o}  {green:u}",
+          "ex": "{green:o}k{green:u}l · s{green:u}"
+         }
+        ]
+       },
+       {
+        "label_en": "Front",
+        "en": "ince",
+        "cells": [
+         {
+          "t": "{red:e}  {red:i}",
+          "ex": "{red:e}km{red:e}k · {red:i}n{red:e}k"
+         },
+         {
+          "t": "{purple:ö}  {purple:ü}",
+          "ex": "g{purple:ö}z · s{purple:ü}t"
+         }
+        ]
+       }
+      ],
+      "note_en": "Back vowels: a ı o u. Front vowels: e i ö ü. Endings follow the last vowel of the word."
+     },
+     {
+      "id": "tr.vowels.dots",
+      "title_en": "I with and without a dot",
+      "title_target": "I ı · İ i",
+      "big": true,
+      "steps": [
+       1
+      ],
+      "columns": [
+       {
+        "head": "No dot",
+        "en": "sound of ı",
+        "tone": "blue"
+       },
+       {
+        "head": "With a dot",
+        "en": "sound of i",
+        "tone": "red"
+       }
+      ],
+      "rows": [
+       {
+        "label_en": "Capital",
+        "cells": [
+         "{I}",
+         "{İ}"
+        ]
+       },
+       {
+        "label_en": "Small",
+        "cells": [
+         "{ı}",
+         "{i}"
+        ]
+       },
+       {
+        "label_en": "In a word",
+        "cells": [
+         {
+          "t": "{I}ş{ı}k",
+          "en": "light"
+         },
+         {
+          "t": "{İ}nek",
+          "en": "cow"
+         }
+        ]
+       }
+      ],
+      "note_en": "They are two different letters: I goes with ı, İ goes with i."
+     }
+    ],
+    "tr.a1.harmony.major": [
+     {
+      "id": "tr.harmony.two_way",
+      "title_en": "Two-way harmony: a or e",
+      "title_target": "-lar / -ler",
+      "steps": [
+       0,
+       1
+      ],
+      "columns": [
+       {
+        "head": "+ -lar / -ler",
+        "en": "many"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "Last vowel a ı o u",
+        "en": "→ a",
+        "tone": "blue",
+        "rows": [
+         {
+          "label": "kit{a}p",
+          "cells": [
+           "kitap{lar}"
+          ],
+          "en": "book"
+         },
+         {
+          "label": "k{ı}z",
+          "cells": [
+           "kız{lar}"
+          ],
+          "en": "girl"
+         },
+         {
+          "label": "dokt{o}r",
+          "cells": [
+           "doktor{lar}"
+          ],
+          "en": "doctor"
+         },
+         {
+          "label": "ok{u}l",
+          "cells": [
+           "okul{lar}"
+          ],
+          "en": "school"
+         }
+        ]
+       },
+       {
+        "label_en": "Last vowel e i ö ü",
+        "en": "→ e",
+        "tone": "red",
+        "rows": [
+         {
+          "label": "deft{e}r",
+          "cells": [
+           "defter{ler}"
+          ],
+          "en": "notebook"
+         },
+         {
+          "label": "şeh{i}r",
+          "cells": [
+           "şehir{ler}"
+          ],
+          "en": "city"
+         },
+         {
+          "label": "g{ö}z",
+          "cells": [
+           "göz{ler}"
+          ],
+          "en": "eye"
+         },
+         {
+          "label": "köpr{ü}",
+          "cells": [
+           "köprü{ler}"
+          ],
+          "en": "bridge"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "tr.a1.harmony.minor": [
+     {
+      "id": "tr.harmony.four_way",
+      "title_en": "Four-way harmony: ı, i, u or ü",
+      "title_target": "-ım / -im / -um / -üm",
+      "steps": [
+       0,
+       1
+      ],
+      "columns": [
+       {
+        "head": "+ my",
+        "sub": "-ım -im -um -üm"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "a or ı",
+        "en": "→ ı",
+        "tone": "blue",
+        "rows": [
+         {
+          "label": "b{a}l",
+          "cells": [
+           "bal{ım}"
+          ],
+          "en": "honey"
+         },
+         {
+          "label": "k{ı}z",
+          "cells": [
+           "kız{ım}"
+          ],
+          "en": "daughter"
+         }
+        ]
+       },
+       {
+        "label_en": "e or i",
+        "en": "→ i",
+        "tone": "red",
+        "rows": [
+         {
+          "label": "{e}v",
+          "cells": [
+           "ev{im}"
+          ],
+          "en": "house"
+         },
+         {
+          "label": "{i}ş",
+          "cells": [
+           "iş{im}"
+          ],
+          "en": "work"
+         }
+        ]
+       },
+       {
+        "label_en": "o or u",
+        "en": "→ u",
+        "tone": "green",
+        "rows": [
+         {
+          "label": "y{o}l",
+          "cells": [
+           "yol{um}"
+          ],
+          "en": "road"
+         },
+         {
+          "label": "ok{u}l",
+          "cells": [
+           "okul{um}"
+          ],
+          "en": "school"
+         }
+        ]
+       },
+       {
+        "label_en": "ö or ü",
+        "en": "→ ü",
+        "tone": "purple",
+        "rows": [
+         {
+          "label": "g{ö}z",
+          "cells": [
+           "göz{üm}"
+          ],
+          "en": "eye"
+         },
+         {
+          "label": "s{ü}t",
+          "cells": [
+           "süt{üm}"
+          ],
+          "en": "milk"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "tr.a1.plural": [
+     {
+      "id": "tr.plural",
+      "title_en": "One and many",
+      "title_target": "-lar / -ler",
+      "steps": [
+       0,
+       1
+      ],
+      "columns": [
+       {
+        "head": "many"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "Last vowel a ı o u",
+        "en": "→ -lar",
+        "tone": "blue",
+        "rows": [
+         {
+          "label": "kitap",
+          "cells": [
+           "kitap{lar}"
+          ],
+          "en": "book"
+         },
+         {
+          "label": "kız",
+          "cells": [
+           "kız{lar}"
+          ],
+          "en": "girl"
+         },
+         {
+          "label": "yol",
+          "cells": [
+           "yol{lar}"
+          ],
+          "en": "road"
+         },
+         {
+          "label": "çocuk",
+          "cells": [
+           "çocuk{lar}"
+          ],
+          "en": "child"
+         }
+        ]
+       },
+       {
+        "label_en": "Last vowel e i ö ü",
+        "en": "→ -ler",
+        "tone": "red",
+        "rows": [
+         {
+          "label": "ev",
+          "cells": [
+           "ev{ler}"
+          ],
+          "en": "house"
+         },
+         {
+          "label": "kedi",
+          "cells": [
+           "kedi{ler}"
+          ],
+          "en": "cat"
+         },
+         {
+          "label": "göz",
+          "cells": [
+           "göz{ler}"
+          ],
+          "en": "eye"
+         },
+         {
+          "label": "üzüm",
+          "cells": [
+           "üzüm{ler}"
+          ],
+          "en": "grape"
+         }
+        ]
+       }
+      ],
+      "note_en": "The ending is written on the word, with no space."
+     }
+    ],
+    "tr.a1.plural.after_numerals": [
+     {
+      "id": "tr.numbers.singular",
+      "title_en": "After a number: no -lar",
+      "title_target": "iki kitap",
+      "steps": [
+       0,
+       1
+      ],
+      "columns": [
+       {
+        "head": "Many",
+        "en": "no number",
+        "tone": "red"
+       },
+       {
+        "head": "With a number",
+        "en": "the noun stays as it is",
+        "tone": "teal"
+       }
+      ],
+      "rows": [
+       {
+        "label": "kitap",
+        "cells": [
+         "kitap{lar}",
+         "{iki} kitap"
+        ],
+        "en": "book"
+       },
+       {
+        "label": "kalem",
+        "cells": [
+         "kalem{ler}",
+         "{üç} kalem"
+        ],
+        "en": "pen"
+       },
+       {
+        "label": "elma",
+        "cells": [
+         "elma{lar}",
+         "{dört} elma"
+        ],
+        "en": "apple"
+       },
+       {
+        "label": "çocuk",
+        "cells": [
+         "çocuk{lar}",
+         "{beş} çocuk"
+        ],
+        "en": "child"
+       },
+       {
+        "label": "kedi",
+        "cells": [
+         "kedi{ler}",
+         "{altı} kedi"
+        ],
+        "en": "cat"
+       }
+      ],
+      "note_en": "Say iki kitap, never iki kitaplar."
+     }
+    ],
+    "tr.a1.pronouns.personal": [
+     {
+      "id": "tr.to_be.singular",
+      "title_en": "I am, you are, he/she is",
+      "title_target": "ben · sen · o",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "öğretmen",
+        "en": "teacher"
+       },
+       {
+        "head": "öğrenci",
+        "en": "student"
+       },
+       {
+        "head": "doktor",
+        "en": "doctor"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "cells": [
+         "öğretmen{im}",
+         "öğrenci[y]{im}",
+         "doktor{um}"
+        ],
+        "en": "I am"
+       },
+       {
+        "label": "sen",
+        "cells": [
+         "öğretmen{sin}",
+         "öğrenci{sin}",
+         "doktor{sun}"
+        ],
+        "en": "you are"
+       },
+       {
+        "label": "o",
+        "cells": [
+         "öğretmen",
+         "öğrenci",
+         "doktor"
+        ],
+        "en": "he/she is"
+       }
+      ],
+      "examples": [
+       {
+        "t": "Ben hasta[y]{ım}.",
+        "en": "I am sick."
+       },
+       {
+        "t": "Sen üzgün{sün}.",
+        "en": "You are sad."
+       },
+       {
+        "t": "O mutlu.",
+        "en": "He/she is happy."
+       }
+      ],
+      "note_en": "After a vowel, ben adds a y first: öğrenci[y]{im}. O needs no ending."
+     }
+    ],
+    "tr.a1.pronouns.demonstratives": [
+     {
+      "id": "tr.demonstratives",
+      "title_en": "This and that",
+      "title_target": "bu · şu · o",
+      "steps": [
+       0,
+       1
+      ],
+      "columns": [
+       {
+        "head": "bu",
+        "en": "this, near me",
+        "tone": "teal"
+       },
+       {
+        "head": "şu",
+        "en": "that one I'm pointing at",
+        "tone": "blue"
+       },
+       {
+        "head": "o",
+        "en": "that, over there",
+        "tone": "purple"
+       }
+      ],
+      "rows": [
+       {
+        "label": "kalem",
+        "cells": [
+         "{bu} kalem",
+         "{şu} kalem",
+         "{o} kalem"
+        ],
+        "en": "pen"
+       },
+       {
+        "label": "kitap",
+        "cells": [
+         "{bu} kitap",
+         "{şu} kitap",
+         "{o} kitap"
+        ],
+        "en": "book"
+       },
+       {
+        "label": "araba",
+        "cells": [
+         "{bu} araba",
+         "{şu} araba",
+         "{o} araba"
+        ],
+        "en": "car"
+       }
+      ],
+      "examples": [
+       {
+        "t": "{teal:Bu} kitap yeni.",
+        "en": "This book is new."
+       },
+       {
+        "t": "{blue:Şu} defter eski.",
+        "en": "That notebook is old."
+       },
+       {
+        "t": "{purple:O} çanta büyük.",
+        "en": "That bag over there is big."
+       }
+      ]
+     }
+    ],
+    "tr.a1.nominal.affirmative": [
+     {
+      "id": "tr.to_be.plural",
+      "title_en": "We are, you are, they are",
+      "title_target": "biz · siz · onlar",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "öğretmen",
+        "en": "teacher"
+       },
+       {
+        "head": "öğrenci",
+        "en": "student"
+       },
+       {
+        "head": "doktor",
+        "en": "doctor"
+       }
+      ],
+      "rows": [
+       {
+        "label": "biz",
+        "cells": [
+         "öğretmen{iz}",
+         "öğrenci[y]{iz}",
+         "doktor{uz}"
+        ],
+        "en": "we are"
+       },
+       {
+        "label": "siz",
+        "cells": [
+         "öğretmen{siniz}",
+         "öğrenci{siniz}",
+         "doktor{sunuz}"
+        ],
+        "en": "you are"
+       },
+       {
+        "label": "onlar",
+        "cells": [
+         "öğretmen{ler}",
+         "öğrenci{ler}",
+         "doktor{lar}"
+        ],
+        "en": "they are"
+       }
+      ],
+      "examples": [
+       {
+        "t": "Biz hazır{ız}.",
+        "en": "We are ready."
+       },
+       {
+        "t": "Siz hasta{sınız}.",
+        "en": "You are sick."
+       },
+       {
+        "t": "Onlar yorgun.",
+        "en": "They are tired."
+       },
+       {
+        "t": "Onlar hasta.",
+        "en": "They are sick."
+       }
+      ],
+      "note_en": "Siz is also the polite way to speak to one person. With onlar, a describing word often has no ending."
+     },
+     {
+      "id": "tr.to_be.all",
+      "title_en": "All six people",
+      "title_target": "öğrenci, doktor",
+      "steps": [],
+      "columns": [
+       {
+        "head": "öğrenci",
+        "en": "student"
+       },
+       {
+        "head": "doktor",
+        "en": "doctor"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "cells": [
+         "öğrenci[y]{im}",
+         "doktor{um}"
+        ],
+        "en": "I am"
+       },
+       {
+        "label": "sen",
+        "cells": [
+         "öğrenci{sin}",
+         "doktor{sun}"
+        ],
+        "en": "you are"
+       },
+       {
+        "label": "o",
+        "cells": [
+         "öğrenci",
+         "doktor"
+        ],
+        "en": "he/she is"
+       },
+       {
+        "label": "biz",
+        "cells": [
+         "öğrenci[y]{iz}",
+         "doktor{uz}"
+        ],
+        "en": "we are"
+       },
+       {
+        "label": "siz",
+        "cells": [
+         "öğrenci{siniz}",
+         "doktor{sunuz}"
+        ],
+        "en": "you are"
+       },
+       {
+        "label": "onlar",
+        "cells": [
+         "öğrenci{ler}",
+         "doktor{lar}"
+        ],
+        "en": "they are"
+       }
+      ]
+     }
+    ],
+    "tr.a1.word_order.basic": [
+     {
+      "id": "tr.word_order",
+      "kind": "strips",
+      "title_en": "What it's about first, what it's like last",
+      "title_target": "Cümle dizilişi",
+      "steps": [
+       0,
+       1
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "who or what"
+       },
+       {
+        "tone": "green",
+        "en": "describes the noun, right before it"
+       },
+       {
+        "tone": "red",
+        "en": "what we say about it, at the end"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Bu ev",
+          "tone": "blue"
+         },
+         {
+          "t": "büyük.",
+          "tone": "red"
+         }
+        ],
+        "en": "This house is big."
+       },
+       {
+        "parts": [
+         {
+          "t": "Ayşe",
+          "tone": "blue"
+         },
+         {
+          "t": "yorgun.",
+          "tone": "red"
+         }
+        ],
+        "en": "Ayşe is tired."
+       },
+       {
+        "parts": [
+         {
+          "t": "Bu"
+         },
+         {
+          "t": "küçük",
+          "tone": "green"
+         },
+         {
+          "t": "ev",
+          "tone": "blue"
+         },
+         {
+          "t": "güzel.",
+          "tone": "red"
+         }
+        ],
+        "en": "This small house is nice."
+       },
+       {
+        "parts": [
+         {
+          "t": "O"
+         },
+         {
+          "t": "mavi",
+          "tone": "green"
+         },
+         {
+          "t": "araba",
+          "tone": "blue"
+         },
+         {
+          "t": "yeni.",
+          "tone": "red"
+         }
+        ],
+        "en": "That blue car is new."
+       }
+      ]
+     }
+    ],
+    "tr.a1.noun_phrases.basic": [
+     {
+      "id": "tr.noun_phrases",
+      "title_en": "Describing word + noun",
+      "title_target": "sıfat + isim",
+      "steps": [
+       0,
+       1
+      ],
+      "tone": "green",
+      "columns": [
+       {
+        "head": "one",
+        "tone": "red"
+       },
+       {
+        "head": "many",
+        "tone": "red"
+       }
+      ],
+      "rows": [
+       {
+        "label": "yeni",
+        "cells": [
+         "{green:yeni} okul",
+         "{green:yeni} okul{lar}"
+        ],
+        "en": "new"
+       },
+       {
+        "label": "kırmızı",
+        "cells": [
+         "{green:kırmızı} çanta",
+         "{green:kırmızı} çanta{lar}"
+        ],
+        "en": "red"
+       },
+       {
+        "label": "güzel",
+        "cells": [
+         "{green:güzel} şehir",
+         "{green:güzel} şehir{ler}"
+        ],
+        "en": "beautiful"
+       },
+       {
+        "label": "siyah",
+        "cells": [
+         "{green:siyah} köpek",
+         "{green:siyah} köpek{ler}"
+        ],
+        "en": "black"
+       }
+      ],
+      "note_en": "The describing word comes first and never changes. Only the noun takes -lar / -ler."
+     }
+    ],
+    "tr.a1.nominal.negative": [
+     {
+      "id": "tr.negative.degil",
+      "title_en": "Is and is not",
+      "title_target": "değil",
+      "steps": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "columns": [
+       {
+        "head": "is",
+        "en": "student"
+       },
+       {
+        "head": "is not",
+        "en": "not a student"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "cells": [
+         "öğrenci[y]{im}",
+         "öğrenci {orange:değil}{im}"
+        ],
+        "en": "I"
+       },
+       {
+        "label": "sen",
+        "cells": [
+         "öğrenci{sin}",
+         "öğrenci {orange:değil}{sin}"
+        ],
+        "en": "you"
+       },
+       {
+        "label": "o",
+        "cells": [
+         "öğrenci",
+         "öğrenci {orange:değil}"
+        ],
+        "en": "he/she/it"
+       },
+       {
+        "label": "biz",
+        "cells": [
+         "öğrenci[y]{iz}",
+         "öğrenci {orange:değil}{iz}"
+        ],
+        "en": "we"
+       },
+       {
+        "label": "siz",
+        "cells": [
+         "öğrenci{siniz}",
+         "öğrenci {orange:değil}{siniz}"
+        ],
+        "en": "you all, polite you"
+       },
+       {
+        "label": "onlar",
+        "cells": [
+         "öğrenci{ler}",
+         "öğrenci {orange:değil}{ler}"
+        ],
+        "en": "they"
+       }
+      ],
+      "examples": [
+       {
+        "t": "Bu çay sıcak {orange:değil}.",
+        "en": "This tea is not hot."
+       },
+       {
+        "t": "Ben yorgun {orange:değil}{im}.",
+        "en": "I am not tired."
+       }
+      ],
+      "note_en": "değil is a separate word. The person ending goes on değil. Onlar can also say just değil."
+     }
+    ],
+    "tr.a1.questions.mi_nominal": [
+     {
+      "id": "tr.question.mi_vowel",
+      "title_en": "mı, mi, mu or mü?",
+      "title_target": "Soru eki",
+      "steps": [
+       0
+      ],
+      "tone": "purple",
+      "columns": [
+       {
+        "head": "Question",
+        "en": "is it …?"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "a or ı",
+        "en": "→ mı",
+        "rows": [
+         {
+          "label": "çanta",
+          "cells": [
+           "çanta {mı}?"
+          ],
+          "en": "bag"
+         }
+        ]
+       },
+       {
+        "label_en": "e or i",
+        "en": "→ mi",
+        "rows": [
+         {
+          "label": "ev",
+          "cells": [
+           "ev {mi}?"
+          ],
+          "en": "house"
+         }
+        ]
+       },
+       {
+        "label_en": "o or u",
+        "en": "→ mu",
+        "rows": [
+         {
+          "label": "doktor",
+          "cells": [
+           "doktor {mu}?"
+          ],
+          "en": "doctor"
+         }
+        ]
+       },
+       {
+        "label_en": "ö or ü",
+        "en": "→ mü",
+        "rows": [
+         {
+          "label": "süt",
+          "cells": [
+           "süt {mü}?"
+          ],
+          "en": "milk"
+         }
+        ]
+       }
+      ],
+      "note_en": "Written as a separate word, after the word you ask about."
+     },
+     {
+      "id": "tr.question.mi_person",
+      "title_en": "Am I …? Are you …?",
+      "title_target": "miyim, misin, mi …",
+      "steps": [
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "öğrenci",
+        "en": "student"
+       },
+       {
+        "head": "doktor",
+        "en": "doctor"
+       },
+       {
+        "head": "hasta",
+        "en": "sick"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "cells": [
+         "öğrenci {purple:mi}[y]{im}?",
+         "doktor {purple:mu}[y]{um}?",
+         "hasta {purple:mı}[y]{ım}?"
+        ],
+        "en": "I"
+       },
+       {
+        "label": "sen",
+        "cells": [
+         "öğrenci {purple:mi}{sin}?",
+         "doktor {purple:mu}{sun}?",
+         "hasta {purple:mı}{sın}?"
+        ],
+        "en": "you"
+       },
+       {
+        "label": "o",
+        "cells": [
+         "öğrenci {purple:mi}?",
+         "doktor {purple:mu}?",
+         "hasta {purple:mı}?"
+        ],
+        "en": "he/she/it"
+       },
+       {
+        "label": "biz",
+        "cells": [
+         "öğrenci {purple:mi}[y]{iz}?",
+         "doktor {purple:mu}[y]{uz}?",
+         "hasta {purple:mı}[y]{ız}?"
+        ],
+        "en": "we"
+       },
+       {
+        "label": "siz",
+        "cells": [
+         "öğrenci {purple:mi}{siniz}?",
+         "doktor {purple:mu}{sunuz}?",
+         "hasta {purple:mı}{sınız}?"
+        ],
+        "en": "you all, polite you"
+       },
+       {
+        "label": "onlar",
+        "cells": [
+         "öğrenci{ler} {purple:mi}?",
+         "doktor{lar} {purple:mı}?",
+         "hasta {purple:mı}?"
+        ],
+        "en": "they"
+       }
+      ],
+      "note_en": "The person ending goes on the question word: mi + sin = misin."
+     }
+    ],
+    "tr.a1.questions.wh_basic": [
+     {
+      "id": "tr.question.words",
+      "title_en": "Who, what, which",
+      "title_target": "kim · ne · hangi",
+      "steps": [
+       0,
+       1
+      ],
+      "tone": "purple",
+      "columns": [
+       {
+        "head": "Question"
+       },
+       {
+        "head": "Answer"
+       }
+      ],
+      "rows": [
+       {
+        "label": "kim",
+        "cells": [
+         {
+          "t": "Bu {kim}?",
+          "en": "Who is this?"
+         },
+         "Bu Ayşe."
+        ],
+        "en": "who"
+       },
+       {
+        "label": "ne",
+        "cells": [
+         {
+          "t": "Bu {ne}?",
+          "en": "What is this?"
+         },
+         "Bu kalem."
+        ],
+        "en": "what"
+       },
+       {
+        "label": "hangi",
+        "cells": [
+         {
+          "t": "{Hangi} kitap yeni?",
+          "en": "Which book is new?"
+         },
+         "Mavi kitap yeni."
+        ],
+        "en": "which"
+       }
+      ],
+      "note_en": "With kim, ne and hangi there is no mı / mi."
+     }
+    ],
+    "tr.a1.case.locative": [
+     {
+      "id": "tr.locative.four",
+      "title_en": "Where? -da, -de, -ta, -te",
+      "title_target": "Bulunma hâli · Nerede?",
+      "steps": [
+       0,
+       1
+      ],
+      "tone": "green",
+      "big": true,
+      "columns": [
+       {
+        "head": "After a vowel or most consonants",
+        "en": "d"
+       },
+       {
+        "head": "After ç f h k p s ş t",
+        "en": "t"
+       }
+      ],
+      "rows": [
+       {
+        "label_en": "a ı o u",
+        "cells": [
+         {
+          "t": "-{da}",
+          "ex": "okul{da} · masa{da}"
+         },
+         {
+          "t": "-{ta}",
+          "ex": "park{ta} · sınıf{ta}"
+         }
+        ]
+       },
+       {
+        "label_en": "e i ö ü",
+        "cells": [
+         {
+          "t": "-{de}",
+          "ex": "ev{de} · bahçe{de}"
+         },
+         {
+          "t": "-{te}",
+          "ex": "market{te} · otobüs{te}"
+         }
+        ]
+       }
+      ],
+      "examples": [
+       {
+        "t": "Kitap masa{da}.",
+        "en": "The book is on the table."
+       },
+       {
+        "t": "Can market{te}.",
+        "en": "Can is at the shop."
+       },
+       {
+        "t": "Ayşe Ankara'{da}.",
+        "en": "Ayşe is in Ankara."
+       }
+      ],
+      "note_en": "With a city or a name, put ' before the ending: Ankara'{da}, İzmir'{de}."
+     },
+     {
+      "id": "tr.locative.names",
+      "title_en": "Cities: ' before the ending",
+      "title_target": "Ankara'da · İzmir'de",
+      "steps": [
+       2
+      ],
+      "tone": "green",
+      "columns": [
+       {
+        "head": "where?",
+        "sub": "-da -de -ta -te",
+        "en": "in, at"
+       }
+      ],
+      "rows": [
+       {
+        "label": "okul",
+        "cells": [
+         "okul{da}"
+        ],
+        "en": "school: no '"
+       },
+       {
+        "label": "Ankara",
+        "cells": [
+         "Ankara'{da}"
+        ]
+       },
+       {
+        "label": "İzmir",
+        "cells": [
+         "İzmir'{de}"
+        ]
+       },
+       {
+        "label": "İstanbul",
+        "cells": [
+         "İstanbul'{da}"
+        ]
+       },
+       {
+        "label": "Eskişehir",
+        "cells": [
+         "Eskişehir'{de}"
+        ]
+       }
+      ],
+      "examples": [
+       {
+        "t": "Mehmet Ankara'{da}.",
+        "en": "Mehmet is in Ankara."
+       },
+       {
+        "t": "Can Eskişehir'{de}.",
+        "en": "Can is in Eskişehir."
+       }
+      ]
+     }
+    ],
+    "tr.a1.existence.var_yok": [
+     {
+      "id": "tr.var_yok",
+      "kind": "strips",
+      "title_en": "There is, there isn't",
+      "title_target": "var · yok",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "legend": [
+       {
+        "tone": "green",
+        "en": "the place, with -da / -de"
+       },
+       {
+        "tone": "teal",
+        "en": "var: there is"
+       },
+       {
+        "tone": "red",
+        "en": "yok: there isn't"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Masa{da}",
+          "tone": "green"
+         },
+         {
+          "t": "kitap"
+         },
+         {
+          "t": "var.",
+          "tone": "teal"
+         }
+        ],
+        "en": "There is a book on the table."
+       },
+       {
+        "parts": [
+         {
+          "t": "Masa{da}",
+          "tone": "green"
+         },
+         {
+          "t": "kitap"
+         },
+         {
+          "t": "yok.",
+          "tone": "red"
+         }
+        ],
+        "en": "There is no book on the table."
+       },
+       {
+        "parts": [
+         {
+          "t": "Ben{de}",
+          "tone": "green"
+         },
+         {
+          "t": "iki bilet"
+         },
+         {
+          "t": "var.",
+          "tone": "teal"
+         }
+        ],
+        "en": "I have two tickets (with me)."
+       },
+       {
+        "parts": [
+         {
+          "t": "Sen{de}",
+          "tone": "green"
+         },
+         {
+          "t": "para"
+         },
+         {
+          "t": "yok.",
+          "tone": "red"
+         }
+        ],
+        "en": "You have no money (with you)."
+       }
+      ],
+      "note_en": "Kitap masada değil means the book is not on the table: a different idea."
+     }
+    ],
+    "tr.a1.possession.basic": [
+     {
+      "id": "tr.possession.my_your",
+      "title_en": "My, your, his/her",
+      "title_target": "benim · senin · onun",
+      "steps": [
+       0,
+       1
+      ],
+      "tone": "amber",
+      "columns": [
+       {
+        "head": "benim",
+        "sub": "-(ı)m",
+        "en": "my"
+       },
+       {
+        "head": "senin",
+        "sub": "-(ı)n",
+        "en": "your"
+       },
+       {
+        "head": "onun",
+        "sub": "-(s)ı",
+        "en": "his, her"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ev",
+        "cells": [
+         "ev{im}",
+         "ev{in}",
+         "ev{i}"
+        ],
+        "en": "house"
+       },
+       {
+        "label": "anahtar",
+        "cells": [
+         "anahtar{ım}",
+         "anahtar{ın}",
+         "anahtar{ı}"
+        ],
+        "en": "key"
+       },
+       {
+        "label": "telefon",
+        "cells": [
+         "telefon{um}",
+         "telefon{un}",
+         "telefon{u}"
+        ],
+        "en": "phone"
+       },
+       {
+        "label": "göz",
+        "cells": [
+         "göz{üm}",
+         "göz{ün}",
+         "göz{ü}"
+        ],
+        "en": "eye"
+       },
+       {
+        "label": "oda",
+        "cells": [
+         "oda{m}",
+         "oda{n}",
+         "oda[s]{ı}"
+        ],
+        "en": "room"
+       },
+       {
+        "label": "araba",
+        "cells": [
+         "araba{m}",
+         "araba{n}",
+         "araba[s]{ı}"
+        ],
+        "en": "car"
+       }
+      ],
+      "examples": [
+       {
+        "t": "Ben{im} kalem{im} burada.",
+        "en": "My pen is here."
+       },
+       {
+        "t": "Sen{in} defter{in} yeni.",
+        "en": "Your notebook is new."
+       },
+       {
+        "t": "O[n]{un} oda[s]{ı} büyük.",
+        "en": "His/her room is big."
+       },
+       {
+        "t": "Ayşe'[n]{in} çanta[s]{ı}",
+        "en": "Ayşe's bag"
+       },
+       {
+        "t": "Mehmet'{in} defter{i}",
+        "en": "Mehmet's notebook"
+       }
+      ],
+      "note_en": "The owner word and the owned word both get an ending."
+     },
+     {
+      "id": "tr.possession.names",
+      "title_en": "A name as the owner",
+      "title_target": "Ayşe'nin çantası",
+      "steps": [
+       2
+      ],
+      "tone": "amber",
+      "columns": [
+       {
+        "head": "whose + what",
+        "sub": "-(n)ın … -(s)ı"
+       }
+      ],
+      "rows": [
+       {
+        "label": "Ayşe",
+        "cells": [
+         {
+          "t": "Ayşe'[n]{in} çanta[s]{ı}",
+          "en": "Ayşe's bag"
+         }
+        ]
+       },
+       {
+        "label": "Mehmet",
+        "cells": [
+         {
+          "t": "Mehmet'{in} defter{i}",
+          "en": "Mehmet's notebook"
+         }
+        ]
+       },
+       {
+        "label": "Can",
+        "cells": [
+         {
+          "t": "Can'{ın} araba[s]{ı}",
+          "en": "Can's car"
+         }
+        ]
+       },
+       {
+        "label": "Zeynep",
+        "cells": [
+         {
+          "t": "Zeynep'{in} kalem{i}",
+          "en": "Zeynep's pen"
+         }
+        ]
+       }
+      ],
+      "note_en": "After a vowel the name adds n, the thing adds s: Ayşe'[n]{in} çanta[s]{ı}."
+     }
+    ],
+    "tr.a1.present_continuous.stem": [
+     {
+      "id": "tr.iyor.stem",
+      "title_en": "Building the -iyor form",
+      "title_target": "Şimdiki zaman: -iyor",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "tone": "teal",
+      "columns": [
+       {
+        "head": "is …ing"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "Ends in a consonant",
+        "en": "+ ı i u ü, then yor",
+        "steps": [
+         0
+        ],
+        "rows": [
+         {
+          "label": "yazmak",
+          "cells": [
+           "yaz{teal:ıyor}"
+          ],
+          "en": "write"
+         },
+         {
+          "label": "gelmek",
+          "cells": [
+           "gel{teal:iyor}"
+          ],
+          "en": "come"
+         },
+         {
+          "label": "koşmak",
+          "cells": [
+           "koş{teal:uyor}"
+          ],
+          "en": "run"
+         },
+         {
+          "label": "gülmek",
+          "cells": [
+           "gül{teal:üyor}"
+          ],
+          "en": "laugh"
+         }
+        ]
+       },
+       {
+        "label_en": "Ends in a or e",
+        "en": "it turns into ı i u ü",
+        "steps": [
+         1,
+         2
+        ],
+        "rows": [
+         {
+          "label": "başlamak",
+          "cells": [
+           "başl[teal:ı]{teal:yor}"
+          ],
+          "en": "start"
+         },
+         {
+          "label": "beklemek",
+          "cells": [
+           "bekl[teal:i]{teal:yor}"
+          ],
+          "en": "wait"
+         },
+         {
+          "label": "oynamak",
+          "cells": [
+           "oyn[teal:u]{teal:yor}"
+          ],
+          "en": "play"
+         },
+         {
+          "label": "söylemek",
+          "cells": [
+           "söyl[teal:ü]{teal:yor}"
+          ],
+          "en": "say, sing"
+         }
+        ]
+       },
+       {
+        "label_en": "Ends in ı i u ü",
+        "en": "just add yor",
+        "steps": [
+         1
+        ],
+        "rows": [
+         {
+          "label": "okumak",
+          "cells": [
+           "oku{teal:yor}"
+          ],
+          "en": "read"
+         },
+         {
+          "label": "yürümek",
+          "cells": [
+           "yürü{teal:yor}"
+          ],
+          "en": "walk"
+         },
+         {
+          "label": "uyumak",
+          "cells": [
+           "uyu{teal:yor}"
+          ],
+          "en": "sleep"
+         }
+        ]
+       },
+       {
+        "label_en": "Watch out",
+        "steps": [
+         0
+        ],
+        "rows": [
+         {
+          "label": "gitmek",
+          "cells": [
+           "gi[teal:d]{teal:iyor}"
+          ],
+          "en": "go"
+         },
+         {
+          "label": "yemek",
+          "cells": [
+           "y[teal:i]{teal:yor}"
+          ],
+          "en": "eat"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "tr.a1.present_continuous.persons": [
+     {
+      "id": "tr.iyor.persons",
+      "title_en": "-iyor with every person",
+      "title_target": "-iyorum, -iyorsun …",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "gelmek",
+        "en": "come"
+       },
+       {
+        "head": "yazmak",
+        "en": "write"
+       },
+       {
+        "head": "okumak",
+        "en": "read"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "cells": [
+         "gel{teal:iyor}{um}",
+         "yaz{teal:ıyor}{um}",
+         "oku{teal:yor}{um}"
+        ],
+        "en": "I"
+       },
+       {
+        "label": "sen",
+        "cells": [
+         "gel{teal:iyor}{sun}",
+         "yaz{teal:ıyor}{sun}",
+         "oku{teal:yor}{sun}"
+        ],
+        "en": "you"
+       },
+       {
+        "label": "o",
+        "cells": [
+         "gel{teal:iyor}",
+         "yaz{teal:ıyor}",
+         "oku{teal:yor}"
+        ],
+        "en": "he/she/it"
+       },
+       {
+        "label": "biz",
+        "cells": [
+         "gel{teal:iyor}{uz}",
+         "yaz{teal:ıyor}{uz}",
+         "oku{teal:yor}{uz}"
+        ],
+        "en": "we"
+       },
+       {
+        "label": "siz",
+        "cells": [
+         "gel{teal:iyor}{sunuz}",
+         "yaz{teal:ıyor}{sunuz}",
+         "oku{teal:yor}{sunuz}"
+        ],
+        "en": "you all, polite you"
+       },
+       {
+        "label": "onlar",
+        "cells": [
+         "gel{teal:iyor}{lar}",
+         "yaz{teal:ıyor}{lar}",
+         "oku{teal:yor}{lar}"
+        ],
+        "en": "they"
+       }
+      ],
+      "note_en": "Teal: -iyor (now). Red: who. O has no ending."
+     }
+    ],
+    "tr.a1.present_continuous.negative": [
+     {
+      "id": "tr.iyor.negative",
+      "title_en": "Not doing it: -mi- before -yor",
+      "title_target": "gelmiyorum",
+      "steps": [
+       0,
+       1
+      ],
+      "columns": [
+       {
+        "head": "gelmek",
+        "en": "not coming"
+       },
+       {
+        "head": "yazmak",
+        "en": "not writing"
+       },
+       {
+        "head": "okumak",
+        "en": "not reading"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "cells": [
+         "gel{orange:mi}yor{um}",
+         "yaz{orange:mı}yor{um}",
+         "oku{orange:mu}yor{um}"
+        ],
+        "en": "I"
+       },
+       {
+        "label": "sen",
+        "cells": [
+         "gel{orange:mi}yor{sun}",
+         "yaz{orange:mı}yor{sun}",
+         "oku{orange:mu}yor{sun}"
+        ],
+        "en": "you"
+       },
+       {
+        "label": "o",
+        "cells": [
+         "gel{orange:mi}yor",
+         "yaz{orange:mı}yor",
+         "oku{orange:mu}yor"
+        ],
+        "en": "he/she/it"
+       },
+       {
+        "label": "biz",
+        "cells": [
+         "gel{orange:mi}yor{uz}",
+         "yaz{orange:mı}yor{uz}",
+         "oku{orange:mu}yor{uz}"
+        ],
+        "en": "we"
+       },
+       {
+        "label": "siz",
+        "cells": [
+         "gel{orange:mi}yor{sunuz}",
+         "yaz{orange:mı}yor{sunuz}",
+         "oku{orange:mu}yor{sunuz}"
+        ],
+        "en": "you all, polite you"
+       },
+       {
+        "label": "onlar",
+        "cells": [
+         "gel{orange:mi}yor{lar}",
+         "yaz{orange:mı}yor{lar}",
+         "oku{orange:mu}yor{lar}"
+        ],
+        "en": "they"
+       }
+      ]
+     },
+     {
+      "id": "tr.iyor.negative_stem",
+      "title_en": "The verb stays whole before -mi-",
+      "title_target": "gidiyor · gitmiyor",
+      "steps": [
+       2
+      ],
+      "columns": [
+       {
+        "head": "is …ing",
+        "tone": "teal"
+       },
+       {
+        "head": "is not …ing",
+        "tone": "orange"
+       }
+      ],
+      "rows": [
+       {
+        "label": "gitmek",
+        "cells": [
+         "gi[teal:d]{teal:iyor}",
+         "git{orange:mi}yor"
+        ],
+        "en": "go"
+       },
+       {
+        "label": "beklemek",
+        "cells": [
+         "bekl[teal:i]{teal:yor}",
+         "bekle{orange:mi}yor"
+        ],
+        "en": "wait"
+       },
+       {
+        "label": "oynamak",
+        "cells": [
+         "oyn[teal:u]{teal:yor}",
+         "oyna{orange:mı}yor"
+        ],
+        "en": "play"
+       }
+      ]
+     }
+    ],
+    "tr.a1.present_continuous.question": [
+     {
+      "id": "tr.iyor.question",
+      "title_en": "Asking: mu after -yor",
+      "title_target": "geliyor musun?",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "gelmek",
+        "en": "coming?"
+       },
+       {
+        "head": "okumak",
+        "en": "reading?"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "cells": [
+         "geliyor {purple:mu}[y]{um}?",
+         "okuyor {purple:mu}[y]{um}?"
+        ],
+        "en": "I"
+       },
+       {
+        "label": "sen",
+        "cells": [
+         "geliyor {purple:mu}{sun}?",
+         "okuyor {purple:mu}{sun}?"
+        ],
+        "en": "you"
+       },
+       {
+        "label": "o",
+        "cells": [
+         "geliyor {purple:mu}?",
+         "okuyor {purple:mu}?"
+        ],
+        "en": "he/she/it"
+       },
+       {
+        "label": "biz",
+        "cells": [
+         "geliyor {purple:mu}[y]{uz}?",
+         "okuyor {purple:mu}[y]{uz}?"
+        ],
+        "en": "we"
+       },
+       {
+        "label": "siz",
+        "cells": [
+         "geliyor {purple:mu}{sunuz}?",
+         "okuyor {purple:mu}{sunuz}?"
+        ],
+        "en": "you all, polite you"
+       },
+       {
+        "label": "onlar",
+        "cells": [
+         "geliyor{lar} {purple:mı}?",
+         "okuyor{lar} {purple:mı}?"
+        ],
+        "en": "they"
+       }
+      ],
+      "note_en": "mu is a separate word and takes the person ending. After -lar it is mı."
+     }
+    ],
+    "tr.a1.case.accusative": [
+     {
+      "id": "tr.accusative",
+      "title_en": "The … : -ı, -i, -u, -ü",
+      "title_target": "Belirtme hâli · Neyi?",
+      "steps": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "tone": "purple",
+      "columns": [
+       {
+        "head": "the … (object)",
+        "sub": "-(y)ı -(y)i -(y)u -(y)ü"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "After a consonant",
+        "steps": [
+         0,
+         1
+        ],
+        "rows": [
+         {
+          "label": "anahtar",
+          "cells": [
+           "anahtar{ı}"
+          ],
+          "en": "key"
+         },
+         {
+          "label": "film",
+          "cells": [
+           "film{i}"
+          ],
+          "en": "film"
+         },
+         {
+          "label": "telefon",
+          "cells": [
+           "telefon{u}"
+          ],
+          "en": "phone"
+         },
+         {
+          "label": "otobüs",
+          "cells": [
+           "otobüs{ü}"
+          ],
+          "en": "bus"
+         }
+        ]
+       },
+       {
+        "label_en": "After a vowel",
+        "en": "add y first",
+        "steps": [
+         2
+        ],
+        "rows": [
+         {
+          "label": "çanta",
+          "cells": [
+           "çanta[y]{ı}"
+          ],
+          "en": "bag"
+         },
+         {
+          "label": "kahve",
+          "cells": [
+           "kahve[y]{i}"
+          ],
+          "en": "coffee"
+         },
+         {
+          "label": "su",
+          "cells": [
+           "su[y]{u}"
+          ],
+          "en": "water"
+         },
+         {
+          "label": "köprü",
+          "cells": [
+           "köprü[y]{ü}"
+          ],
+          "en": "bridge"
+         }
+        ]
+       },
+       {
+        "label_en": "p → b, ç → c, t → d, k → ğ",
+        "steps": [
+         3
+        ],
+        "rows": [
+         {
+          "label": "kitap",
+          "cells": [
+           "kita[b]{ı}"
+          ],
+          "en": "book"
+         },
+         {
+          "label": "ağaç",
+          "cells": [
+           "ağa[c]{ı}"
+          ],
+          "en": "tree"
+         },
+         {
+          "label": "yoğurt",
+          "cells": [
+           "yoğur[d]{u}"
+          ],
+          "en": "yogurt"
+         },
+         {
+          "label": "ekmek",
+          "cells": [
+           "ekme[ğ]{i}"
+          ],
+          "en": "bread"
+         },
+         {
+          "label": "çocuk",
+          "cells": [
+           "çocu[ğ]{u}"
+          ],
+          "en": "child"
+         }
+        ]
+       }
+      ],
+      "examples": [
+       {
+        "t": "Bu film{i} izliyorum.",
+        "en": "I'm watching this film."
+       },
+       {
+        "t": "Film izliyorum.",
+        "en": "I'm watching a film."
+       },
+       {
+        "t": "Bu kita[b]{ı} okuyorum.",
+        "en": "I'm reading this book."
+       }
+      ],
+      "note_en": "Only a particular thing takes the ending. Film izliyorum: a film, any film."
+     }
+    ],
+    "tr.a1.case.dative": [
+     {
+      "id": "tr.dative",
+      "title_en": "To: -a, -e",
+      "title_target": "Yönelme hâli · Nereye? Kime?",
+      "steps": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "tone": "blue",
+      "columns": [
+       {
+        "head": "to …",
+        "sub": "-(y)a -(y)e"
+       }
+      ],
+      "groups": [
+       {
+        "label_en": "After a consonant",
+        "steps": [
+         0,
+         1
+        ],
+        "rows": [
+         {
+          "label": "okul",
+          "cells": [
+           "okul{a}"
+          ],
+          "en": "school"
+         },
+         {
+          "label": "ev",
+          "cells": [
+           "ev{e}"
+          ],
+          "en": "house"
+         },
+         {
+          "label": "doktor",
+          "cells": [
+           "doktor{a}"
+          ],
+          "en": "doctor"
+         },
+         {
+          "label": "öğretmen",
+          "cells": [
+           "öğretmen{e}"
+          ],
+          "en": "teacher"
+         }
+        ]
+       },
+       {
+        "label_en": "After a vowel",
+        "en": "add y first",
+        "steps": [
+         2
+        ],
+        "rows": [
+         {
+          "label": "masa",
+          "cells": [
+           "masa[y]{a}"
+          ],
+          "en": "table"
+         },
+         {
+          "label": "sandalye",
+          "cells": [
+           "sandalye[y]{e}"
+          ],
+          "en": "chair"
+         }
+        ]
+       },
+       {
+        "label_en": "k → ğ",
+        "steps": [
+         3
+        ],
+        "rows": [
+         {
+          "label": "çocuk",
+          "cells": [
+           "çocu[ğ]{a}"
+          ],
+          "en": "child"
+         },
+         {
+          "label": "mutfak",
+          "cells": [
+           "mutfa[ğ]{a}"
+          ],
+          "en": "kitchen"
+         }
+        ]
+       },
+       {
+        "label_en": "Watch out",
+        "steps": [
+         1
+        ],
+        "rows": [
+         {
+          "label": "ben",
+          "cells": [
+           "b[a]n{a}"
+          ],
+          "en": "to me"
+         },
+         {
+          "label": "sen",
+          "cells": [
+           "s[a]n{a}"
+          ],
+          "en": "to you"
+         },
+         {
+          "label": "o",
+          "cells": [
+           "o[n]{a}"
+          ],
+          "en": "to him/her"
+         }
+        ]
+       }
+      ],
+      "examples": [
+       {
+        "t": "Okul{a} gidiyorum.",
+        "en": "I'm going to school."
+       },
+       {
+        "t": "Öğretmen{e} kitap veriyorum.",
+        "en": "I'm giving the teacher a book."
+       },
+       {
+        "t": "Sandalye[y]{e} oturuyorum.",
+        "en": "I'm sitting down on the chair."
+       }
+      ]
+     }
+    ],
+    "tr.a1.case.ablative": [
+     {
+      "id": "tr.ablative",
+      "title_en": "From: -dan, -den, -tan, -ten",
+      "title_target": "Ayrılma hâli · Nereden?",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "tone": "orange",
+      "big": true,
+      "columns": [
+       {
+        "head": "After a vowel or most consonants",
+        "en": "d"
+       },
+       {
+        "head": "After ç f h k p s ş t",
+        "en": "t"
+       }
+      ],
+      "rows": [
+       {
+        "label_en": "a ı o u",
+        "cells": [
+         {
+          "t": "-{dan}",
+          "ex": "okul{dan} · oda{dan}"
+         },
+         {
+          "t": "-{tan}",
+          "ex": "park{tan} · sınıf{tan}"
+         }
+        ]
+       },
+       {
+        "label_en": "e i ö ü",
+        "cells": [
+         {
+          "t": "-{den}",
+          "ex": "ev{den} · bahçe{den}"
+         },
+         {
+          "t": "-{ten}",
+          "ex": "market{ten} · otobüs{ten}"
+         }
+        ]
+       }
+      ],
+      "examples": [
+       {
+        "t": "Ev{den} geliyorum.",
+        "en": "I'm coming from home."
+       },
+       {
+        "t": "Park{tan} geliyorum.",
+        "en": "I'm coming from the park."
+       },
+       {
+        "t": "Öğretmen{den} kitap alıyorum.",
+        "en": "I'm getting a book from the teacher."
+       }
+      ],
+      "note_en": "No y here, even after a vowel: oda{dan} (but oda[blue:y]{blue:a})."
+     }
+    ],
+    "tr.a1.questions.wh_place": [
+     {
+      "id": "tr.question.place",
+      "title_en": "Where? Where to? Where from?",
+      "title_target": "nerede · nereye · nereden",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "Nere{green:de}?",
+        "en": "where",
+        "tone": "green"
+       },
+       {
+        "head": "Nere[blue:y]{blue:e}?",
+        "en": "where to",
+        "tone": "blue"
+       },
+       {
+        "head": "Nere{orange:den}?",
+        "en": "where from",
+        "tone": "orange"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ev",
+        "cells": [
+         "ev{de}",
+         "ev{e}",
+         "ev{den}"
+        ],
+        "en": "home"
+       },
+       {
+        "label": "okul",
+        "cells": [
+         "okul{da}",
+         "okul{a}",
+         "okul{dan}"
+        ],
+        "en": "school"
+       },
+       {
+        "label": "park",
+        "cells": [
+         "park{ta}",
+         "park{a}",
+         "park{tan}"
+        ],
+        "en": "park"
+       },
+       {
+        "label": "market",
+        "cells": [
+         "market{te}",
+         "market{e}",
+         "market{ten}"
+        ],
+        "en": "shop"
+       },
+       {
+        "label": "Ankara",
+        "cells": [
+         "Ankara'{da}",
+         "Ankara'[y]{a}",
+         "Ankara'{dan}"
+        ]
+       }
+      ],
+      "examples": [
+       {
+        "t": "Telefon nere{green:de}? — Masa{green:da}.",
+        "en": "Where is the phone? — On the table."
+       },
+       {
+        "t": "Nere[blue:y]{blue:e} gidiyorsun? — Ev{blue:e}.",
+        "en": "Where are you going? — Home."
+       },
+       {
+        "t": "Nere{orange:den} geliyorsun? — Okul{orange:dan}.",
+        "en": "Where are you coming from? — From school."
+       }
+      ]
+     }
+    ],
+    "tr.a1.case.comitative": [
+     {
+      "id": "tr.comitative",
+      "title_en": "With: ile or -la, -le",
+      "title_target": "ile · -(y)la · -(y)le",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "tone": "pink",
+      "columns": [
+       {
+        "head": "Separate",
+        "en": "ile never changes"
+       },
+       {
+        "head": "Joined",
+        "sub": "-(y)la -(y)le"
+       }
+      ],
+      "rows": [
+       {
+        "label": "öğretmen",
+        "cells": [
+         "öğretmen {ile}",
+         "öğretmen{le}"
+        ],
+        "en": "with the teacher"
+       },
+       {
+        "label": "babam",
+        "cells": [
+         "babam {ile}",
+         "babam{la}"
+        ],
+        "en": "with my father"
+       },
+       {
+        "label": "kalem",
+        "cells": [
+         "kalem {ile}",
+         "kalem{le}"
+        ],
+        "en": "with a pen"
+       },
+       {
+        "label": "araba",
+        "cells": [
+         "araba {ile}",
+         "araba[y]{la}"
+        ],
+        "en": "by car"
+       },
+       {
+        "label": "taksi",
+        "cells": [
+         "taksi {ile}",
+         "taksi[y]{le}"
+        ],
+        "en": "by taxi"
+       }
+      ],
+      "examples": [
+       {
+        "t": "Öğretmen{le} konuşuyorum.",
+        "en": "I'm talking with the teacher."
+       },
+       {
+        "t": "Taksi[y]{le} eve geliyorum.",
+        "en": "I'm coming home by taxi."
+       }
+      ]
+     }
+    ],
+    "tr.a1.case.proper_names": [
+     {
+      "id": "tr.names.cases",
+      "title_en": "Names: ' and then the ending",
+      "title_target": "Ayşe'yi, Ankara'ya …",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "Belirtme",
+        "sub": "-(y)ı",
+        "en": "the … (object)",
+        "tone": "purple"
+       },
+       {
+        "head": "Yönelme",
+        "sub": "-(y)a",
+        "en": "to",
+        "tone": "blue"
+       },
+       {
+        "head": "Bulunma",
+        "sub": "-da",
+        "en": "in, at",
+        "tone": "green"
+       },
+       {
+        "head": "Ayrılma",
+        "sub": "-dan",
+        "en": "from",
+        "tone": "orange"
+       }
+      ],
+      "rows": [
+       {
+        "label": "Ayşe",
+        "cells": [
+         "Ayşe'[y]{i}",
+         "Ayşe'[y]{e}",
+         "Ayşe'{de}",
+         "Ayşe'{den}"
+        ]
+       },
+       {
+        "label": "Mehmet",
+        "cells": [
+         "Mehmet'{i}",
+         "Mehmet'{e}",
+         "Mehmet'{te}",
+         "Mehmet'{ten}"
+        ]
+       },
+       {
+        "label": "Zeynep",
+        "cells": [
+         "Zeynep'{i}",
+         "Zeynep'{e}",
+         "Zeynep'{te}",
+         "Zeynep'{ten}"
+        ]
+       },
+       {
+        "label": "Can",
+        "cells": [
+         "Can'{ı}",
+         "Can'{a}",
+         "Can'{da}",
+         "Can'{dan}"
+        ]
+       },
+       {
+        "label": "İstanbul",
+        "cells": [
+         "İstanbul'{u}",
+         "İstanbul'{a}",
+         "İstanbul'{da}",
+         "İstanbul'{dan}"
+        ]
+       },
+       {
+        "label": "Ankara",
+        "cells": [
+         "Ankara'[y]{ı}",
+         "Ankara'[y]{a}",
+         "Ankara'{da}",
+         "Ankara'{dan}"
+        ]
+       },
+       {
+        "label": "İzmir",
+        "cells": [
+         "İzmir'{i}",
+         "İzmir'{e}",
+         "İzmir'{de}",
+         "İzmir'{den}"
+        ]
+       }
+      ],
+      "note_en": "Names keep their spelling: Mehmet'{purple:i}, not Mehmedi."
+     }
+    ],
+    "tr.a1.past.di_affirmative": [
+     {
+      "id": "tr.past.persons",
+      "title_en": "Past: -di with every person",
+      "title_target": "geldim, geldin …",
+      "steps": [
+       0,
+       2
+      ],
+      "columns": [
+       {
+        "head": "gelmek",
+        "en": "came"
+       },
+       {
+        "head": "almak",
+        "en": "took"
+       },
+       {
+        "head": "gitmek",
+        "en": "went"
+       },
+       {
+        "head": "okumak",
+        "en": "read"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "cells": [
+         "gel{teal:di}{m}",
+         "al{teal:dı}{m}",
+         "git{teal:ti}{m}",
+         "oku{teal:du}{m}"
+        ],
+        "en": "I"
+       },
+       {
+        "label": "sen",
+        "cells": [
+         "gel{teal:di}{n}",
+         "al{teal:dı}{n}",
+         "git{teal:ti}{n}",
+         "oku{teal:du}{n}"
+        ],
+        "en": "you"
+       },
+       {
+        "label": "o",
+        "cells": [
+         "gel{teal:di}",
+         "al{teal:dı}",
+         "git{teal:ti}",
+         "oku{teal:du}"
+        ],
+        "en": "he/she/it"
+       },
+       {
+        "label": "biz",
+        "cells": [
+         "gel{teal:di}{k}",
+         "al{teal:dı}{k}",
+         "git{teal:ti}{k}",
+         "oku{teal:du}{k}"
+        ],
+        "en": "we"
+       },
+       {
+        "label": "siz",
+        "cells": [
+         "gel{teal:di}{niz}",
+         "al{teal:dı}{nız}",
+         "git{teal:ti}{niz}",
+         "oku{teal:du}{nuz}"
+        ],
+        "en": "you all, polite you"
+       },
+       {
+        "label": "onlar",
+        "cells": [
+         "gel{teal:di}{ler}",
+         "al{teal:dı}{lar}",
+         "git{teal:ti}{ler}",
+         "oku{teal:du}{lar}"
+        ],
+        "en": "they"
+       }
+      ],
+      "note_en": "Teal: -di (past). Red: who. After ç f h k p s ş t, d becomes t: git{teal:ti}."
+     },
+     {
+      "id": "tr.past.eight",
+      "title_en": "Eight shapes of -di",
+      "title_target": "-dı -di -du -dü · -tı -ti -tu -tü",
+      "steps": [
+       1
+      ],
+      "tone": "teal",
+      "big": true,
+      "columns": [
+       {
+        "head": "After a vowel or most consonants",
+        "en": "d"
+       },
+       {
+        "head": "After ç f h k p s ş t",
+        "en": "t"
+       }
+      ],
+      "rows": [
+       {
+        "label_en": "a ı",
+        "cells": [
+         {
+          "t": "-{dı}",
+          "ex": "al{teal:dı}"
+         },
+         {
+          "t": "-{tı}",
+          "ex": "bak{teal:tı}"
+         }
+        ]
+       },
+       {
+        "label_en": "e i",
+        "cells": [
+         {
+          "t": "-{di}",
+          "ex": "gel{teal:di}"
+         },
+         {
+          "t": "-{ti}",
+          "ex": "git{teal:ti}"
+         }
+        ]
+       },
+       {
+        "label_en": "o u",
+        "cells": [
+         {
+          "t": "-{du}",
+          "ex": "oku{teal:du}"
+         },
+         {
+          "t": "-{tu}",
+          "ex": "tut{teal:tu}"
+         }
+        ]
+       },
+       {
+        "label_en": "ö ü",
+        "cells": [
+         {
+          "t": "-{dü}",
+          "ex": "gör{teal:dü}"
+         },
+         {
+          "t": "-{tü}",
+          "ex": "düş{teal:tü}"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

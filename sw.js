@@ -1,12 +1,12 @@
 // Cache the shell so the app opens with no signal. The collection itself
 // lives in IndexedDB, not here.
-const CACHE = 'lessico-v36';
+const CACHE = 'lessico-v37';
 const GRAMMAR_ASSET_VERSION = 12;
 const grammarAsset = file => `./grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg',
                './reading/it.json', './reading/tr.json', grammarAsset('index.json'),
                grammarAsset('learning-steps.json'), grammarAsset('example-builds.json'),
-               grammarAsset('sentence-practice.json')];
+               grammarAsset('sentence-practice.json'), grammarAsset('charts.json')];
 
 // every grammar lesson the index lists comes too, so a lesson opens offline
 // even before it was first opened; one that fails to load does not stop the rest

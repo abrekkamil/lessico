@@ -144,6 +144,75 @@ for (const entry of index.topics || []) {
 for (const id of Object.keys(stepFile.topics || {}))
   if (!topicIds.has(id)) fail(id, "guided steps have no indexed topic");
 
+// Grammar tables: each belongs to a published topic of its language, its
+// rows fit its columns, its steps exist and its colour marks are closed.
+const TABLE_TONES = new Set(["red", "blue", "green", "orange", "purple", "amber", "pink", "teal"]);
+let chartFile = null;
+try { chartFile = await readJson(path.join(root, "grammar", "charts.json")); }
+catch (error) { fail("charts.json", `cannot read: ${error.message}`); }
+if (chartFile && (chartFile.schema_version !== "lessico-grammar-charts-v1" || !chartFile.languages))
+  fail("charts.json", "invalid table format");
+const strings = (value, out = []) => {
+  if (typeof value === "string") out.push(value);
+  else if (Array.isArray(value)) value.forEach(item => strings(item, out));
+  else if (value && typeof value === "object") Object.values(value).forEach(item => strings(item, out));
+  return out;
+};
+const chartIds = new Set();
+for (const [language, set] of Object.entries(chartFile?.languages || {})) {
+  const lists = [["glance", set.glance || [], null]];
+  for (const [id, charts] of Object.entries(set.topics || {})) {
+    const entry = (index.topics || []).find(topic => topic.id === id);
+    if (!entry || entry.language !== language) { fail(`charts.json ${id}`, "tables for a topic that is not indexed"); continue; }
+    const lesson = await readJson(path.join(root, "grammar", entry.file));
+    lists.push([id, charts, (lesson.learning_steps || stepFile.topics[id] || []).length]);
+  }
+  for (const [owner, charts, stepCount] of lists) {
+    if (!Array.isArray(charts)) { fail(`charts.json ${owner}`, "tables must be a list"); continue; }
+    for (const chart of charts) {
+      const label = `charts.json ${chart.id || owner}`;
+      if (!chart.id || chartIds.has(chart.id)) fail(label, "duplicate or missing table ID");
+      chartIds.add(chart.id);
+      if (!String(chart.title_en || "").trim()) fail(label, "has no English title");
+      const tones = [chart.tone, ...(chart.columns || []).map(c => c.tone), ...(chart.groups || []).map(g => g.tone),
+        ...(chart.legend || []).map(k => k.tone), ...(chart.strips || []).flatMap(s => (s.parts || []).map(p => p.tone))];
+      for (const tone of tones) if (tone !== undefined && !TABLE_TONES.has(tone)) fail(label, `unknown colour ${tone}`);
+      for (const text of strings(chart)) {
+        let unknown = null;
+        const rest = text.replace(/\{(?:([a-z]+):)?[^{}[\]]*\}|\[(?:([a-z]+):)?[^{}[\]]*\]/g, (all, a, b) => {
+          if ((a || b) && !TABLE_TONES.has(a || b)) unknown = a || b;
+          return "";
+        });
+        if (/[{}[\]]/.test(rest)) fail(label, `unclosed colour mark in “${text}”`);
+        if (unknown) fail(label, `unknown colour ${unknown} in “${text}”`);
+      }
+      if (chart.kind === "strips") {
+        if (!(chart.strips || []).length || !chart.strips.every(s => (s.parts || []).length && s.parts.every(p => String(p.t || "").trim())))
+          fail(label, "has an empty sentence strip");
+      } else {
+        const width = (chart.columns || []).length;
+        if (!width) fail(label, "has no columns");
+        for (const group of chart.groups || [{ rows: chart.rows }]) {
+          if (!(group.rows || []).length) fail(label, "has a group with no rows");
+          if (group.cells && group.cells.length !== width) fail(label, "group question row does not fit the columns");
+          for (const row of group.rows || []) {
+            if (!row.label && !row.label_en) fail(label, "has a row with no label");
+            if (!Array.isArray(row.cells) || row.cells.length !== width)
+              fail(label, `row ${row.label || row.label_en} does not fit the columns`);
+          }
+        }
+      }
+      if (stepCount === null) { if (chart.steps) fail(label, "a table at a glance has lesson steps"); }
+      else for (const step of [...(chart.steps || []), ...(chart.groups || []).flatMap(group => group.steps || [])])
+        if (!Number.isInteger(step) || step < 0 || step >= stepCount) fail(label, `points at a missing step ${step}`);
+      // on a step, a table shows only the groups for that step: never none
+      for (const step of chart.steps || [])
+        if (chart.groups && !chart.groups.some(group => !group.steps || group.steps.includes(step)))
+          fail(label, `shows no rows on step ${step}`);
+    }
+  }
+}
+
 for (const language of ["it", "tr"]) {
   const sequences = (index.topics || []).filter(topic => topic.language === language)
     .map(topic => topic.sequence).sort((a, b) => a - b);

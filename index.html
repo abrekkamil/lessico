@@ -799,6 +799,11 @@
     background:none; border:0; color:var(--muted); }
   .song-video { margin:0 0 12px; display:flex; flex-direction:column; gap:8px; }
   .song-video > button { align-self:flex-start; }
+  .song-video-tools { display:flex; flex-wrap:wrap; gap:6px; }
+  .song-video-tools button { min-height:0; }
+  .item .song-remove { width:38px; height:38px; min-height:0; padding:0; border-radius:50%; color:var(--faint);
+    background:none; }
+  .item .song-remove svg { width:18px; height:18px; }
   /* the player stays in view while the lyrics scroll under it */
   .song-video.playing { position:sticky; top:0; z-index:3; background:var(--bg); padding-bottom:6px; }
   .song-player { width:100%; aspect-ratio:16/9; min-height:200px; background:#000; border-radius:14px; overflow:hidden; }
@@ -1499,6 +1504,7 @@ const ICONS = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   chevron: '<path d="M9.5 6l6 6-6 6"/>',
   back: '<path d="M14.5 6l-6 6 6 6"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
   study: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/>' +
          '<rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   more: '<circle cx="5.5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18.5" cy="12" r="1.4"/>',
@@ -3852,12 +3858,11 @@ async function songScreen() {
     field("Song", input), results];
   const recent = prefs.songs?.recent || [];
   if (recent.length) {
-    nodes.push(sectionHead("Recent songs"));
+    const head = sectionHead("Recent songs");
     const list = el("div", "list");
-    for (const song of recent)
-      list.appendChild(listItem({
+    for (const song of recent) {
+      const row = listItem({
         lead: icobox("music"), title: esc(song.track), detail: esc(song.artist || ""),
-        end: icon("chevron"),
         onTap: async () => {
           try {
             const record = await lrclib(`/get/${encodeURIComponent(song.id)}`);
@@ -3865,8 +3870,22 @@ async function songScreen() {
             openSong(record);
           } catch (error) { notify(error.message, "Could not open the song"); }
         }
-      }));
-    nodes.push(list);
+      });
+      // the cross takes the song off this list; its scores and timing stay
+      const remove = button(icon("close"), "song-remove", event => {
+        event.stopPropagation();
+        prefs.songs = { ...(prefs.songs || {}), recent: (prefs.songs?.recent || []).filter(s => s.id !== song.id) };
+        savePrefs();
+        row.remove();
+        if (!list.children.length) { list.remove(); head.remove(); }
+        flash(`${song.track} is off your recent songs.`);
+      });
+      remove.setAttribute("aria-label", `Remove ${song.track} from recent songs`);
+      remove.title = "Remove from recent songs";
+      row.appendChild(remove);
+      list.appendChild(row);
+    }
+    nodes.push(head, list);
   }
   nodes.push(el("div", "muted song-note", "Lyrics come from LRCLIB (lrclib.net), a free lyrics service. " +
     "They are fetched when you open a song and are not kept."));
@@ -3942,7 +3961,6 @@ async function openSong(record) {
   const glossary = book ? songGlossary(book) : { words: {}, longest: 1 };
   const t = { id: `song:${record.id}`, title: `${record.trackName} · ${record.artistName}`, level: "",
               words: glossary.words, longest: glossary.longest, fresh: [], again: [] };
-  const index = cardIndex();
   const english = songEnglish.get(record.id) || new Map();
   songEnglish.set(record.id, english);
 
@@ -3979,8 +3997,7 @@ async function openSong(record) {
   // the song's words, as the reader would tap them
   const body = el("div", "reader lyrics");
   const lyricRows = [];
-  let tokens = 0, found = 0;
-  const lemmas = new Map();          // lemma or word → card (or null)
+  let tokens = 0, found = 0;          // how much of it the dictionary knows: is it this language?
   lines.forEach((line, i) => {
     if (!line.text) { body.appendChild(el("div", "lyric-gap")); lyricRows.push(null); return; }
     const text = el("div", "ptext");
@@ -3990,9 +4007,8 @@ async function openSong(record) {
       const span = el("span", "w");
       span.textContent = m.text;
       Object.assign(span.dataset, { i, a: m.index });
-      const hit = lookupToken(book, t, m.text);
       tokens++;
-      if (hit.lemma) { found++; lemmas.set(hit.lemma, index.get(wordKey(hit.lemma)) || null); }
+      if (lookupToken(book, t, m.text).lemma) found++;
       text.appendChild(span);
       last = m.index + m.text.length;
     }
@@ -4003,22 +4019,30 @@ async function openSong(record) {
   });
   let rows = lyricRows;              // the lines lit as the song plays
 
-  // marks: in your words, due today, or in the dictionary and not yet yours
+  // marks: in your words, due today, or in the dictionary and not yet yours.
+  // The count takes every different word of the song once: by its dictionary
+  // form where the dictionary knows it (geldi and geliyorum are one word),
+  // otherwise as it is written, so a word the texts never use still counts.
   function remark() {
     const now = cardIndex();
+    const words = new Map();         // each different word → its card, or null
     body.querySelectorAll(".w").forEach(span => {
       const hit = lookupToken(book, t, span.textContent);
-      const card = now.get(wordKey(hit.lemma || hit.base));
+      const key = wordKey(hit.lemma || hit.base);
+      const card = now.get(key);
+      words.set(key, card || null);
       span.className = "w" + (card ? " k-mine" + (due(card) ? " k-due" : "")
         : hit.lemma && book.dict[hit.lemma] ? " k-new" : "");
     });
-    const mine = [...lemmas.keys()].filter(lemma => now.has(wordKey(lemma)));
-    const dueNow = mine.filter(lemma => due(now.get(wordKey(lemma))));
-    summary.innerHTML = lemmas.size
-      ? `<b>${mine.length} of ${lemmas.size}</b> dictionary words here are in your words ` +
-        `(${Math.round(100 * mine.length / lemmas.size)}%)` +
-        (dueNow.length ? ` · <b>${dueNow.length}</b> due today` : "") + "."
-      : "None of these words are in the reading dictionary yet.";
+    const mine = [...words.values()].filter(Boolean);
+    const dueNow = mine.filter(due).length, missing = words.size - mine.length;
+    summary.innerHTML = words.size
+      ? `This song uses <b>${words.size}</b> different words. <b>${mine.length}</b> ` +
+        `${mine.length === 1 ? "is" : "are"} already in your list ` +
+        `(${Math.round(100 * mine.length / words.size)}%)` +
+        (dueNow ? `, and <b>${dueNow}</b> of ${mine.length === 1 ? "it is" : "them are"} due today` : "") + ". " +
+        (missing ? `<b>${missing}</b> ${missing === 1 ? "is" : "are"} not in your list yet.` : "Every one is in your list.")
+      : "The words of this song could not be read.";
   }
   // a word of the song, opened as in the reader: yours, or one to add
   function openWord(i, at, token) {
@@ -4154,8 +4178,8 @@ async function openSong(record) {
       problem ? el("div", "warm", esc(problem)) : el("div", "muted",
         "Find the song on YouTube, its official video or any other, copy the link and paste it here. " +
         "It is remembered for this song." +
-        (timed && record.duration ? ` The lyrics are timed to ${clockText(record.duration)}; a longer video ` +
-          "(an intro, say) is lined up with one tap when its first line is sung." : "")),
+        (timed && record.duration ? ` The lyrics are timed to ${clockText(record.duration)}. If the singing ` +
+          "starts earlier or later than the lyrics (an intro, say), tap First line now under the video as it starts." : "")),
       button(icon("search") + "Find it on YouTube", "soft small", () => window.open(
         "https://www.youtube.com/results?search_query=" +
         encodeURIComponent(`${record.trackName} ${record.artistName}`), "_blank", "noopener")),
@@ -4232,7 +4256,19 @@ async function openSong(record) {
     const holder = el("div");
     const frame = el("div", "song-player");
     frame.appendChild(holder);
-    video.replaceChildren(frame, timing, button("Change video", "ghost small", () => videoPicker()));
+    // the lyrics can start a little early or late even when the video is as
+    // long as their timing: First line now is always here to line them up
+    const tools = el("div", "song-video-tools");
+    const first = lines.findIndex(line => line.text && line.time !== null);
+    if (timed && first >= 0)
+      tools.appendChild(button("First line now", "ghost small", () => {
+        if (!videoReady) return flash("Wait for the video to load, then tap it as the singing starts.");
+        syncTo(first);
+        if (!timing.classList.contains("hidden")) settleTiming("Lined up and remembered for this video.");
+        else flash("Lined up and remembered for this video.");
+      }));
+    tools.appendChild(button("Change video", "ghost small", () => videoPicker()));
+    video.replaceChildren(frame, timing, tools);
     video.classList.add("playing");
     try { await loadYouTube(); }
     catch (error) { return videoPicker(error.message); }

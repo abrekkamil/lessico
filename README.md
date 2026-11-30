@@ -308,7 +308,8 @@ provide one.
 through [LRCLIB](https://lrclib.net), a free public lyrics service that
 answers the browser directly (no key, no server). The lyrics are fetched
 when a song is opened and are never stored: only the titles of the last
-twelve songs stay on the device, to reopen them. LRCLIB needs the title
+twelve songs stay on the device, to reopen them. The cross beside a recent
+song takes it off that list (its scores and timing stay). LRCLIB needs the title
 spelt right, so when it finds nothing the screen offers **Did you mean?**:
 close titles from MusicBrainz's typo-tolerant search and from LRCLIB
 searches on single words, ranked by likeness to what was typed.
@@ -330,14 +331,20 @@ and as the singing starts the learner taps **Right** if they keep time or
 **First line now** to line them up there; a shorter video offers **First
 line now** alone. These sit in a bar under the pinned video, so they stay in
 view as the lyrics move, and the bar goes as soon as one is tapped (a short
-message says what was kept). Whatever is settled, and whenever a line's time or
-−1s/+1s lines the lyrics up with the video, is remembered for that song and
-video on the device.
+message says what was kept). The lyrics can also start a little early or
+late on a video of the same length, so **First line now** stays under every
+timed song's video, beside **Change video**: tap it as the singing starts.
+Whatever is settled, and whenever a line's time or −1s/+1s lines the lyrics
+up with the video, is remembered for that song and video on the device.
 
 Each word is looked up in the reading texts' dictionary, including every
 form a text explains: words in your list are green, those due today are
 highlighted, and dictionary words you do not have yet are underlined. Tap
-one to add it, with its lyric line as the example, as from a text. A word
+one to add it, with its lyric line as the example, as from a text. The line
+above the lyrics counts every different word of the song once (by its
+dictionary form when the dictionary knows it, otherwise as written): how
+many there are, how many are already in your list and due today, and how
+many are not in your list yet. A word
 the dictionary lacks, in a song or a reading text, is looked up on English
 Wiktionary (CC BY-SA): its meanings are offered, and an inflected form
 (*bülbüller*, *vedrai*) is offered as its dictionary form (*bülbül*,

@@ -281,6 +281,15 @@
   .qcard button { width:100%; min-height:42px; margin-top:12px; padding:8px 10px; border-radius:15px;
     color:#fff; background:#14121c; font-size:14px; }
   .qcard.now { box-shadow:0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+  .qgrid2 > .qsum:nth-child(odd):last-child { grid-column:1 / -1; }
+  .qgrid2.qdone { margin-top:0; }
+  .qcard.mini { min-height:0; padding:12px; border-radius:20px; }
+  .qcard.mini .ic { width:32px; height:32px; border-radius:11px; }
+  .qcard.mini .ic svg { width:17px; height:17px; }
+  .qcard.mini .num { top:13px; right:12px; }
+  .qcard.mini .k { margin-top:10px; padding-top:0; }
+  .qcard.mini .d { margin-top:2px; opacity:.85; }
+  .qcard.mini button { min-height:36px; margin-top:10px; padding:6px 10px; border-radius:12px; font-size:13px; }
   .qcard.done { background:color-mix(in srgb, var(--c) 45%, var(--surface)); }
   .qcard.done .ic { color:var(--c); background:#14121c; }
   /* the sixth card: what today has added up to so far */
@@ -1036,9 +1045,9 @@
     border-radius:99px; border:2px solid var(--surface2); color:#111219; background:var(--bc, var(--bad));
     font-size:10.5px; font-style:normal; font-weight:900; line-height:15px; text-align:center; }
   .tab.on .tab-badge { border-color:var(--text); }
-  #foot.tabs .tab.tab-next { flex:1.15; min-height:68px; margin:-16px 2px 0; border-radius:24px;
-    color:#14121c; background:var(--c); box-shadow:0 10px 20px -10px var(--c); }
-  #foot.tabs .tab.tab-next svg { width:27px; height:27px; }
+  /* Next stays inside the dock, so nothing scrolls into view around it */
+  #foot.tabs .tab.tab-next { flex:1.25; margin:0 3px; border-radius:20px; color:#14121c; background:var(--c); }
+  #foot.tabs .tab.tab-next svg { width:26px; height:26px; }
 </style>
 </head>
 <body>
@@ -1737,12 +1746,16 @@ function chrome(session) { document.body.classList.toggle("session", !!session);
 
 /* The dock along the bottom of the main screens: Today, Study (every study in
    one place), Progress and More. Each says what waits there: the quests left
-   today, the words due, a sync that failed. The raised button in the middle
-   starts the next quest of the day from anywhere, in that quest's colour. */
+   today, the words due, a sync that failed. The button in the middle starts
+   the next quest of the day from anywhere, in that quest's colour; once all
+   are done it offers the most useful extra round and says what it is: the
+   words still due (951 due), then the next lesson (Lesson 3), the next text,
+   a song. */
 function tabBar(active) {
   const steps = state && state.cards && state.cards.length ? todaysPath() : [];
   const left = steps.filter(step => step.have < step.goal);
   const next = left[0];
+  const bonus = !next && steps.find(step => step.bonus);
   const due = state && state.cards ? counts().due : 0;
   const cfg = cloudSettings();
   const stuck = !!(cfg.url && pendingSync && autoFailedAt);
@@ -1754,12 +1767,15 @@ function tabBar(active) {
     b.addEventListener("click", () => go());
     return b;
   };
+  const pick = next || bonus;
   const go = el("button", "tab tab-next",
-    `<span class="pip">${icon(next ? next.icon : "check")}</span><span>${next ? "Next" : "All done"}</span>`);
-  go.style.setProperty("--c", next ? next.colour : "var(--good)");
-  go.setAttribute("aria-label", next ? `Next quest: ${next.kind}, ${next.title}` : "Every quest is done today");
-  go.title = next ? `${next.kind}: ${next.title}` : "Every quest is done today";
-  go.addEventListener("click", () => next ? next.go() : home());
+    `<span class="pip">${icon(pick ? pick.icon : "check")}</span><span>${next ? "Next" : bonus ? esc(bonus.short) : "All done"}</span>`);
+  go.style.setProperty("--c", pick ? pick.colour : "var(--good)");
+  const what = next ? `Next quest: ${next.kind}, ${next.title}`
+    : bonus ? `Today's quests are done. Extra: ${bonus.bonus}` : "Every quest is done today";
+  go.setAttribute("aria-label", what);
+  go.title = what;
+  go.addEventListener("click", () => next ? next.go() : bonus ? (bonus.moreGo || bonus.go)() : home());
   return [
     tab("home", "Today", home, left.length ? String(left.length) : "", "#ffb347"),
     tab("study", "Study", studyScreen, due ? (due > 99 ? "99+" : String(due)) : "", "var(--a-words)"),
@@ -1973,19 +1989,24 @@ function todaysPath() {
   const words = { kind: "Words", icon: "words", colour: "var(--a-words)" };
 
   const answered = did("words");
+  const tomorrow = state.cards.filter(card => !card.suspended && (card.stage ?? 1) < 4 &&
+    card.due === plusDays(1)).length;
+  const wordsNext = c.due
+    ? { next: `${c.due} still due`, more: `Another ${Math.min(sessionSize(), c.due)}`, moreGo: () => start(null),
+        bonus: `Another ${Math.min(sessionSize(), c.due)} words`, short: `${c.due > 999 ? "999+" : c.due} due` }
+    : { next: `Tomorrow: ${tomorrow} due`, more: "Your words", moreGo: wordsHub };
   if (c.due || answered) {
     const goal = Math.max(1, Math.min(sessionSize(), answered + c.due));
     const have = Math.min(answered, goal);
     steps.push({ ...words, title: `Review ${goal} word${goal === 1 ? "" : "s"}`,
       detail: c.due ? `${c.due} due now` : "All due words reviewed",
-      today: `${answered} answered today` + (c.due ? ` · ${c.due} still due` : ""),
-      have, goal, minutes: Math.max(1, Math.ceil((goal - have) / 6)), go: () => start(null) });
+      ...wordsNext, have, goal, minutes: Math.max(1, Math.ceil((goal - have) / 6)), go: () => start(null) });
   } else if (c.s0) {
     const goal = Math.min(10, c.s0);
     steps.push({ ...words, title: `Sort ${goal} new word${goal === 1 ? "" : "s"}`,
       detail: `${c.s0} waiting to be sorted`, have: 0, goal, minutes: 2, go: sortingScreen });
   } else steps.push({ ...words, title: "No words due", detail: "Every box is up to date",
-    have: 1, goal: 1, go: wordsHub });
+    ...wordsNext, have: 1, goal: 1, go: wordsHub });
 
   const topics = (grammarData.index?.topics || [])
     .filter(topic => topic.language === lang && topic.status === "ready")
@@ -1995,9 +2016,11 @@ function todaysPath() {
     const begun = topics.find(topic => grammarProgressOf(topic.id) && !grammarProgressOf(topic.id).completed_at);
     const entry = review || begun || topics.find(topic => !grammarProgressOf(topic.id)?.completed_at);
     const learned = did("grammar") > 0;
-    const asked = did("grammar");
     steps.push({ kind: "Grammar", icon: "grammar", colour: "var(--a-grammar)",
-      today: asked ? `${asked} question${asked === 1 ? "" : "s"} answered today` : "",
+      next: entry ? `Next: ${entry.title_target}` : "Every lesson learned",
+      more: entry ? "Open the lesson" : "Grammar tables", bonus: entry ? `Next lesson: ${entry.title_target}` : "",
+      short: entry ? `Lesson ${entry.sequence}` : "",
+      moreGo: entry ? () => { grammarBackTo = home; grammarTopicScreen(entry); } : grammarTablesScreen,
       title: !entry ? "Every lesson learned" : review ? `Review: ${entry.title_target}`
         : `Lesson ${entry.sequence}: ${entry.title_target}`,
       detail: !entry ? "Open a table or a lesson to look back"
@@ -2011,12 +2034,12 @@ function todaysPath() {
   if (book) {
     const next = book.texts.find(t => !reading().done[t.id]);
     const read = did("reading") > 0;
-    const texts = textsReadToday();
     const known = next && textWords(book, next, cardIndex());
     const open = next && textOpen(next, known);
     steps.push({ kind: "Reading", icon: "read", colour: "var(--a-reading)",
       title: next ? next.title : "Every text read",
-      today: texts ? `${texts} text${texts === 1 ? "" : "s"} read today` : "",
+      next: next ? `Next: ${next.title}` : "Every text read", more: next ? "Read it" : "All texts",
+      bonus: next ? `Next text: ${next.title}` : "", short: "Next text",
       detail: !next ? "Open any text to read it again"
         : `${next.level} · ${next.title_en}` + (open ? "" : " · meet its words first"),
       have: read || !next ? 1 : 0, goal: 1, minutes: next ? Math.max(1, Math.round(next.size / 90)) + 2 : 0,
@@ -2025,16 +2048,15 @@ function todaysPath() {
 
   const practised = did("sentences") + did("practice");
   steps.push({ kind: "Sentences", icon: "write", colour: "var(--a-practice)", title: `Build ${PATH_PRACTICE} sentences`,
-    detail: "Free practice counts too", today: `${practised} done today`,
+    detail: "Free practice counts too", next: "Another round, or free practice", more: "Another round",
     have: Math.min(practised, PATH_PRACTICE), goal: PATH_PRACTICE, minutes: 4, go: sentencePracticeScreen });
 
   const listened = did("listening") + did("songs") > 0;
   const songs = Object.values(isRecord(state.songs) ? state.songs : {})
     .sort((a, b) => (b.at || "").localeCompare(a.at || ""));
-  const heard = did("listening"), sung = songsPlayedToday();
   steps.push({ kind: "Songs", icon: "music", colour: "var(--a-songs)", title: "Listen to a song",
-    today: heard ? `${heard} song${heard === 1 ? "" : "s"} listened to today`
-      : sung ? `${sung} song${sung === 1 ? "" : "s"} played today` : "",
+    next: songs[0]?.track ? `Last: ${songs[0].track}` : "Find another to follow", more: "Another song",
+    bonus: "Another song", short: "A song",
     detail: listened ? "Listened today · there is always another"
       : songs[0]?.track ? `Last time: ${songs[0].track}` : "Follow the lyrics and sing along",
     have: listened ? 1 : 0, goal: 1, minutes: 4, go: songScreen });
@@ -2064,12 +2086,21 @@ const songsPlayedToday = () =>
 
 function questCard(step, i, n, now) {
   const done = step.have >= step.goal;
-  const card = el("article", "qcard" + (done ? " done" : now ? " now" : ""));
+  if (done) {
+    // a finished quest gets smaller and says what comes next in that study
+    const card = el("article", "qcard mini done");
+    card.style.setProperty("--c", step.colour);
+    card.innerHTML = `<span class="num">${i + 1} / ${n}</span><div class="ic">${icon("check")}</div>` +
+      `<div class="k">${step.kind} · done</div><div class="d">${esc(step.next || step.detail)}</div>`;
+    card.appendChild(button(esc(step.more || "Do more"), "", step.moreGo || step.go));
+    return card;
+  }
+  const card = el("article", "qcard" + (now ? " now" : ""));
   card.style.setProperty("--c", step.colour);
   card.innerHTML = `<span class="num">${i + 1} / ${n}</span><div class="ic">${icon(done ? "check" : step.icon)}</div>` +
     `<div class="k">${step.kind}${done ? " · done" : ""}</div><b>${esc(step.title)}</b>` +
-    `<div class="d">${esc(done && step.today ? step.today : step.detail)}</div>`;
-  card.appendChild(button(done ? "Do more" : step.have ? `Carry on · ${step.have}/${step.goal}` : "Start",
+    `<div class="d">${esc(step.detail)}</div>`;
+  card.appendChild(button(step.have ? `Carry on · ${step.have}/${step.goal}` : "Start",
     "", step.go));
   return card;
 }
@@ -2149,16 +2180,19 @@ function home() {
   const ring = button(questRing(steps), "quest-ring", progressScreen);
   ring.setAttribute("aria-label", `${steps.length - left.length} of ${steps.length} quests done. Open Progress`);
   head.append(ring, el("div", "", `<h1>Today's quests</h1><p>` +
-    (left.length ? `${left.length} to go · about ${minutes} min` : "All done today. Anything more is a bonus.") +
+    (left.length ? `${left.length} to go · about ${minutes} min` : "All done today. Anything more is extra.") +
     "</p>"));
 
-  // two cards a row, the one to do next outlined, and today's numbers last
-  const grid = el("div", "qgrid2");
-  steps.forEach((step, i) => grid.appendChild(questCard(step, i, steps.length, step === left[0])));
+  // the quests still to do, two to a row with the next one outlined and
+  // today's numbers last; then the finished ones, smaller, under Done today
+  const grid = el("div", "qgrid2"), finished = el("div", "qgrid2 qdone");
+  steps.forEach((step, i) => (step.have >= step.goal ? finished : grid)
+    .appendChild(questCard(step, i, steps.length, step === left[0])));
   grid.appendChild(todaySoFar(days.get(todayStr()) || {}));
 
   const book = books[lang];
-  show([top, head, grid, weekStrip(days)], tabBar("home"));
+  show([top, head, grid, ...(finished.children.length ? [sectionHead("Done today"), finished] : []),
+        weekStrip(days)], tabBar("home"));
   homeVersion = screenVersion;
   syncIfPending("home");
   // the quests name the next text and lesson once they have loaded
@@ -4411,7 +4445,9 @@ async function openSong(record) {
     const score = el("div", "song-score");
     status.append(el("h2", "", "Fill the gaps"), score);
     stage.replaceChildren(status, list);
-    rows = gapRows; follow = false;
+    // the page follows the line being sung, as in the lyrics; a gap further on
+    // comes into view as the song reaches it
+    rows = gapRows; follow = true;
 
     function optionsFor(g) {
       const key = foldText(g.word), size = g.word.length;
@@ -4481,7 +4517,9 @@ async function openSong(record) {
       }));
       if (tools.childElementCount) ask.appendChild(tools);
       g.row.querySelector(".lyric-col").appendChild(ask);
-      requestAnimationFrame(() => showLine(g.row));
+      // while an earlier line is still being sung, it stays where it is
+      const sung = current >= 0 && current < g.i ? rows[current] : null;
+      requestAnimationFrame(() => showLine(sung || g.row));
     }
     // with the video here: a pause at the end of a line still missing its
     // word; a song played on past it shows the word and moves along

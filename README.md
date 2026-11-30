@@ -146,8 +146,10 @@ blue, grammar violet, reading orange, sentences green, songs pink.
 
 **Today** opens the app. At the top, a ring shows how many of today's quests
 are done, each quest an arc in its colour (tap it for Progress). Below it,
-a card for each quest, two to a row, the one to do next outlined. A finished
-card says what today added up to (42 answered today, 1 text read today):
+a card for each quest still to do, two to a row, the one to do next
+outlined. A finished quest moves under **Done today** as a smaller card that
+says what comes next in that study, with a button for it (40 still due:
+Another 30; Next: the next lesson or text; the last song: Another song):
 
 1. **Words**: review the words that are due, one session (as many as the
    session size in Settings), or sort new ones when nothing is due.
@@ -168,9 +170,12 @@ The language and the sync button sit at the top of Today.
 quests are left. **Study** holds every study on one page, a tile each in its
 colour: Words, Reading, Grammar, Songs, Sentences, Free practice, the grammar
 tables and Add a word; its badge is the words due, and it stays lit inside
-any study's page. **Next**, raised in the middle, starts the next quest of
-the day from anywhere, in that quest's colour, and turns green when all five
-are done. **Progress** is the history (the ring on Today opens it too).
+any study's page. **Next**, in the middle, starts the next quest of
+the day from anywhere, in that quest's colour. Once all five are done it
+offers the most useful extra round and names it: the words still due
+(**951 due**), then the next grammar lesson (**Lesson 3**), the **Next text**,
+or **A song**.
+**Progress** is the history (the ring on Today opens it too).
 **More** has sync, settings, languages and the guide, with a mark when a
 sync has failed. A screen opened from a page (songs, settings, sorting…)
 goes back to that page.
@@ -361,7 +366,9 @@ games. Nothing in them changes when words are due.
   word without accents or capitals mattering, with the language's letter
   keys. With the video on the page the song starts again and pauses at the
   end of any line whose word is still missing, and plays on when it is in;
-  **Hear the line** plays that line again. Playing on from the video itself
+  **Hear the line** plays that line again. The page follows the line being
+  sung, so answering a gap further on leaves that line in view under the
+  video; the next gap comes into view as the song reaches it. Playing on from the video itself
   shows the words passed. The end lists the words missed, each opening its
   word sheet.
 - **Order** puts the song back together in one of two ways, over 25%,

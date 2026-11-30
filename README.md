@@ -144,10 +144,10 @@ The app is one dark room with bright cards, the same whatever the phone's
 own light or dark setting. Each study keeps its colour everywhere: words
 blue, grammar violet, reading orange, sentences green, songs pink.
 
-**Today** opens the app. At the top, a ring shows how many
-of today's quests are done, each quest an arc in its colour (tap it for
-Progress). Below it, a card for each quest, swiped from side to side and
-opened at the first one still to do:
+**Today** opens the app. At the top, a ring shows how many of today's quests
+are done, each quest an arc in its colour (tap it for Progress). Below it,
+a card for each quest, two to a row, the one to do next outlined. A finished
+card says what today added up to (42 answered today, 1 text read today):
 
 1. **Words**: review the words that are due, one session (as many as the
    session size in Settings), or sort new ones when nothing is due.
@@ -159,8 +159,10 @@ opened at the first one still to do:
 
 Whatever you study counts, from a card or from anywhere else: a lesson picked
 on the Grammar page, a text from Reading or a song ticks the same quest, so
-you choose what to study and the day still moves. The language and the sync
-button sit at the top of Today.
+you choose what to study and the day still moves. The sixth card, **Today so
+far**, counts the day study by study, and **Last 7 days** below it shows a
+column a day, stacked by study, with today on the right (both open Progress).
+The language and the sync button sit at the top of Today.
 
 **The dock** along the bottom has five places. **Today** shows how many
 quests are left. **Study** holds every study on one page, a tile each in its

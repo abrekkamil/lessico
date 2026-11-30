@@ -264,30 +264,53 @@
   .quest-ring svg { width:96px; height:96px; }
   .quest-head h1 { margin:0; font-size:27px; }
   .quest-head p { margin:5px 0 0; color:var(--muted); font-size:14px; font-weight:600; line-height:1.4; }
-  .qdeck { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
-    margin:18px calc(-1 * var(--gutter)) 0; padding:2px var(--gutter) 6px; scroll-padding:0 var(--gutter); }
-  .qdeck::-webkit-scrollbar { display:none; }
-  .qcard { flex:none; width:min(78vw, 300px); min-height:300px; scroll-snap-align:start; position:relative;
-    display:flex; flex-direction:column; padding:20px; border-radius:30px; color:#14121c; background:var(--c); }
-  .qcard .ic { width:58px; height:58px; border-radius:20px; display:grid; place-items:center;
+  .qgrid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+  .qcard { position:relative; display:flex; flex-direction:column; min-width:0; min-height:218px; padding:14px;
+    border-radius:24px; color:#14121c; background:var(--c); }
+  .qcard .ic { width:42px; height:42px; display:grid; place-items:center; border-radius:15px;
     background:rgba(255,255,255,.35); }
-  .qcard .ic svg { width:30px; height:30px; }
-  .qcard .num { position:absolute; right:20px; top:22px; font-size:14px; font-weight:900; opacity:.6; }
-  .qcard .k { margin-top:auto; padding-top:18px; font-size:12px; font-weight:900; letter-spacing:.1em;
+  .qcard .ic svg { width:22px; height:22px; }
+  .qcard .num { position:absolute; right:14px; top:16px; font-size:12.5px; font-weight:900; opacity:.6; }
+  .qcard .k { margin-top:auto; padding-top:12px; font-size:11px; font-weight:900; letter-spacing:.09em;
     text-transform:uppercase; opacity:.7; }
-  .qcard b { margin:4px 0 6px; font-family:var(--display); font-size:24px; font-weight:800; line-height:1.12;
-    letter-spacing:-.01em; overflow-wrap:anywhere; }
-  .qcard .d { font-size:14px; font-weight:600; line-height:1.35; opacity:.75; }
-  .qcard button { width:100%; min-height:50px; margin-top:16px; border-radius:18px; color:#fff;
-    background:#14121c; font-size:15.5px; }
+  .qcard b { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+    margin:3px 0 4px; font-family:var(--display); font-size:17px; font-weight:800; line-height:1.2;
+    overflow-wrap:anywhere; }
+  .qcard .d { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    font-size:12.5px; font-weight:600; line-height:1.35; opacity:.75; }
+  .qcard button { width:100%; min-height:42px; margin-top:12px; padding:8px 10px; border-radius:15px;
+    color:#fff; background:#14121c; font-size:14px; }
+  .qcard.now { box-shadow:0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
   .qcard.done { background:color-mix(in srgb, var(--c) 45%, var(--surface)); }
-  .qcard.done .ic { background:#14121c; color:var(--c); }
-  .qpager { display:flex; justify-content:center; gap:6px; margin:8px 0 2px; }
-  .qpager i { width:7px; height:7px; border-radius:99px; background:var(--surface3); transition:width .2s; }
-  .qpager i.d { background:var(--faint); }
-  .qpager i.on { width:22px; background:var(--text); }
+  .qcard.done .ic { color:var(--c); background:#14121c; }
+  /* the sixth card: what today has added up to so far */
+  .qcard.qsum { align-items:stretch; justify-content:flex-start; gap:0; text-align:left; font-weight:400;
+    color:var(--text); background:var(--surface); }
+  .qsum .ic { color:#ffb347; background:var(--surface2); }
+  .qsum ul { margin:6px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:5px; }
+  .qsum li { display:flex; align-items:center; gap:7px; font-size:13px; font-weight:650; }
+  .qsum li i { width:8px; height:8px; flex:none; border-radius:50%; background:var(--c); }
+  .qsum li span { flex:1; min-width:0; color:var(--muted); }
+  .qsum li b { margin:0; display:inline; font-family:var(--font); font-size:14px; font-weight:800;
+    font-variant-numeric:tabular-nums; }
+  .qsum li.zero b { color:var(--faint); }
+  /* this week, a column a day */
+  button.week { width:100%; min-height:0; margin-top:14px; padding:16px; display:block; border-radius:24px;
+    text-align:left; font-weight:400; background:var(--surface); }
+  .week-head { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  .week-head b { font-size:16px; font-weight:750; }
+  .week-head span { color:var(--muted); font-size:13px; font-weight:600; }
+  .week-cols { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; margin-top:12px; }
+  .wk { display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .wk-bar { width:100%; max-width:30px; height:64px; display:flex; flex-direction:column-reverse; gap:2px;
+    overflow:hidden; border-radius:9px; background:var(--surface2); }
+  .wk-bar i { display:block; width:100%; flex:none; }
+  .wk b { min-height:15px; color:var(--muted); font-size:11.5px; font-weight:750; font-variant-numeric:tabular-nums; }
+  .wk span { color:var(--faint); font-size:11.5px; font-weight:800; }
+  .wk.today span { color:var(--text); }
+  .wk.today .wk-bar { outline:2px solid var(--text); outline-offset:2px; }
 
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
   .tile { flex-direction:column; align-items:flex-start; justify-content:space-between;
     gap:12px; padding:16px; min-height:124px; border-radius:var(--radius); text-align:left;
     box-shadow:var(--shadow); font-weight:400; }
@@ -1955,6 +1978,7 @@ function todaysPath() {
     const have = Math.min(answered, goal);
     steps.push({ ...words, title: `Review ${goal} word${goal === 1 ? "" : "s"}`,
       detail: c.due ? `${c.due} due now` : "All due words reviewed",
+      today: `${answered} answered today` + (c.due ? ` · ${c.due} still due` : ""),
       have, goal, minutes: Math.max(1, Math.ceil((goal - have) / 6)), go: () => start(null) });
   } else if (c.s0) {
     const goal = Math.min(10, c.s0);
@@ -1971,7 +1995,9 @@ function todaysPath() {
     const begun = topics.find(topic => grammarProgressOf(topic.id) && !grammarProgressOf(topic.id).completed_at);
     const entry = review || begun || topics.find(topic => !grammarProgressOf(topic.id)?.completed_at);
     const learned = did("grammar") > 0;
+    const asked = did("grammar");
     steps.push({ kind: "Grammar", icon: "grammar", colour: "var(--a-grammar)",
+      today: asked ? `${asked} question${asked === 1 ? "" : "s"} answered today` : "",
       title: !entry ? "Every lesson learned" : review ? `Review: ${entry.title_target}`
         : `Lesson ${entry.sequence}: ${entry.title_target}`,
       detail: !entry ? "Open a table or a lesson to look back"
@@ -1985,10 +2011,12 @@ function todaysPath() {
   if (book) {
     const next = book.texts.find(t => !reading().done[t.id]);
     const read = did("reading") > 0;
+    const texts = textsReadToday();
     const known = next && textWords(book, next, cardIndex());
     const open = next && textOpen(next, known);
     steps.push({ kind: "Reading", icon: "read", colour: "var(--a-reading)",
       title: next ? next.title : "Every text read",
+      today: texts ? `${texts} text${texts === 1 ? "" : "s"} read today` : "",
       detail: !next ? "Open any text to read it again"
         : `${next.level} · ${next.title_en}` + (open ? "" : " · meet its words first"),
       have: read || !next ? 1 : 0, goal: 1, minutes: next ? Math.max(1, Math.round(next.size / 90)) + 2 : 0,
@@ -1997,13 +2025,16 @@ function todaysPath() {
 
   const practised = did("sentences") + did("practice");
   steps.push({ kind: "Sentences", icon: "write", colour: "var(--a-practice)", title: `Build ${PATH_PRACTICE} sentences`,
-    detail: "Free practice counts too",
+    detail: "Free practice counts too", today: `${practised} done today`,
     have: Math.min(practised, PATH_PRACTICE), goal: PATH_PRACTICE, minutes: 4, go: sentencePracticeScreen });
 
   const listened = did("listening") + did("songs") > 0;
   const songs = Object.values(isRecord(state.songs) ? state.songs : {})
     .sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  const heard = did("listening"), sung = songsPlayedToday();
   steps.push({ kind: "Songs", icon: "music", colour: "var(--a-songs)", title: "Listen to a song",
+    today: heard ? `${heard} song${heard === 1 ? "" : "s"} listened to today`
+      : sung ? `${sung} song${sung === 1 ? "" : "s"} played today` : "",
     detail: listened ? "Listened today · there is always another"
       : songs[0]?.track ? `Last time: ${songs[0].track}` : "Follow the lyrics and sing along",
     have: listened ? 1 : 0, goal: 1, minutes: 4, go: songScreen });
@@ -2025,16 +2056,63 @@ function questRing(steps) {
     `${done}/${steps.length}</text></svg>`;
 }
 
-function questCard(step, i, n) {
+// texts finished and songs played today, by their own dates
+const textsReadToday = () =>
+  Object.values(reading().done || {}).filter(done => isRecord(done) && agoDay(done.at) === "today").length;
+const songsPlayedToday = () =>
+  Object.values(isRecord(state.songs) ? state.songs : {}).filter(song => agoDay(song.at) === "today").length;
+
+function questCard(step, i, n, now) {
   const done = step.have >= step.goal;
-  const card = el("article", "qcard" + (done ? " done" : ""));
+  const card = el("article", "qcard" + (done ? " done" : now ? " now" : ""));
   card.style.setProperty("--c", step.colour);
   card.innerHTML = `<span class="num">${i + 1} / ${n}</span><div class="ic">${icon(done ? "check" : step.icon)}</div>` +
     `<div class="k">${step.kind}${done ? " · done" : ""}</div><b>${esc(step.title)}</b>` +
-    `<div class="d">${esc(step.detail)}</div>`;
-  card.appendChild(button(done ? "Do more" : step.have ? `Carry on · ${step.have} of ${step.goal}` : "Start",
+    `<div class="d">${esc(done && step.today ? step.today : step.detail)}</div>`;
+  card.appendChild(button(done ? "Do more" : step.have ? `Carry on · ${step.have}/${step.goal}` : "Start",
     "", step.go));
   return card;
+}
+
+/* What today has added up to, study by study. */
+function todaySoFar(rec) {
+  const did = key => (rec[key] || [0])[0];
+  const card = button("", "qcard qsum", progressScreen);
+  card.setAttribute("aria-label", "Today so far. Open Progress");
+  const rows = [["Words", did("words"), "var(--a-words)"], ["Grammar", did("grammar"), "var(--a-grammar)"],
+    ["Texts read", textsReadToday(), "var(--a-reading)"],
+    ["Sentences", did("sentences") + did("practice"), "var(--a-practice)"],
+    ["Songs", Math.max(did("listening"), songsPlayedToday()), "var(--a-songs)"]];
+  card.innerHTML = `<span class="num">today</span><div class="ic">${icon("bolt")}</div>` +
+    `<div class="k">Today so far</div><ul>` + rows.map(([name, n, colour]) =>
+      `<li class="${n ? "" : "zero"}"><i style="--c:${colour}"></i><span>${name}</span><b>${n}</b></li>`).join("") +
+    "</ul>";
+  return card;
+}
+
+/* The last seven days, today on the right: a column a day, stacked by study. */
+function weekStrip(days) {
+  const now = new Date();
+  const today = todayStr();
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i);
+    const day = localDate(date);
+    const rec = days.get(day);
+    const parts = ACTIVITY.map(([key, , colour]) => [seriesOf(rec, key), colour]);
+    return { day, letter: "SMTWTFS"[date.getDay()], parts, total: parts.reduce((t, [n]) => t + n, 0) };
+  });
+  const most = Math.max(1, ...week.map(d => d.total));
+  const total = week.reduce((t, d) => t + d.total, 0);
+  const active = week.filter(d => d.total).length;
+  const strip = button("", "week", progressScreen);
+  strip.setAttribute("aria-label", `Last 7 days: ${total} answers on ${active} days. Open Progress`);
+  strip.innerHTML = `<div class="week-head"><b>Last 7 days</b><span>${total} answers · ` +
+    `${active} day${active === 1 ? "" : "s"}</span></div><div class="week-cols">` +
+    week.map(d => `<div class="wk${d.day === today ? " today" : ""}">` +
+      `<div class="wk-bar">${d.parts.filter(([n]) => n).map(([n, colour]) =>
+        `<i style="height:${(100 * n / most).toFixed(1)}%;background:${colour}"></i>`).join("")}</div>` +
+      `<b>${d.total || ""}</b><span>${d.letter}</span></div>`).join("") + "</div>";
+  return strip;
 }
 
 function home() {
@@ -2042,7 +2120,8 @@ function home() {
   if (!state || !state.cards.length) return setup();
   cameFrom = ""; returnTo = home;
   const lang = speechLang();
-  const run = streak(activityDays());
+  const days = activityDays();
+  const run = streak(days);
   const steps = todaysPath();
   const left = steps.filter(step => step.have < step.goal);
   const minutes = left.reduce((total, step) => total + (step.minutes || 0), 0);
@@ -2073,27 +2152,13 @@ function home() {
     (left.length ? `${left.length} to go · about ${minutes} min` : "All done today. Anything more is a bonus.") +
     "</p>"));
 
-  const deck = el("div", "qdeck");
-  const pager = el("div", "qpager");
-  steps.forEach((step, i) => {
-    deck.appendChild(questCard(step, i, steps.length));
-    pager.appendChild(el("i", step.have >= step.goal ? "d" : ""));
-  });
-  const now = Math.max(0, steps.findIndex(step => step.have < step.goal));
-  const paintPager = at => [...pager.children].forEach((dot, i) => dot.classList.toggle("on", i === at));
-  paintPager(now);
-  deck.addEventListener("scroll", () => {
-    const first = deck.firstElementChild;
-    if (first) paintPager(Math.round(deck.scrollLeft / (first.offsetWidth + 12)));
-  }, { passive: true });
+  // two cards a row, the one to do next outlined, and today's numbers last
+  const grid = el("div", "qgrid2");
+  steps.forEach((step, i) => grid.appendChild(questCard(step, i, steps.length, step === left[0])));
+  grid.appendChild(todaySoFar(days.get(todayStr()) || {}));
 
   const book = books[lang];
-  show([top, head, deck, pager], tabBar("home"));
-  // open the deck at the first quest still to do
-  requestAnimationFrame(() => {
-    const card = deck.children[now], first = deck.firstElementChild;
-    if (card && first) deck.scrollLeft = card.offsetLeft - first.offsetLeft;
-  });
+  show([top, head, grid, weekStrip(days)], tabBar("home"));
   homeVersion = screenVersion;
   syncIfPending("home");
   // the quests name the next text and lesson once they have loaded

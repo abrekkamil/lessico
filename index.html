@@ -265,35 +265,35 @@
   .quest-head h1 { margin:0; font-size:27px; }
   .quest-head p { margin:5px 0 0; color:var(--muted); font-size:14px; font-weight:600; line-height:1.4; }
   .qgrid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
-  .qcard { position:relative; display:flex; flex-direction:column; min-width:0; min-height:218px; padding:14px;
+  .quest { position:relative; display:flex; flex-direction:column; min-width:0; min-height:218px; padding:14px;
     border-radius:24px; color:#14121c; background:var(--c); }
-  .qcard .ic { width:42px; height:42px; display:grid; place-items:center; border-radius:15px;
+  .quest .ic { width:42px; height:42px; display:grid; place-items:center; border-radius:15px;
     background:rgba(255,255,255,.35); }
-  .qcard .ic svg { width:22px; height:22px; }
-  .qcard .num { position:absolute; right:14px; top:16px; font-size:12.5px; font-weight:900; opacity:.6; }
-  .qcard .k { margin-top:auto; padding-top:12px; font-size:11px; font-weight:900; letter-spacing:.09em;
+  .quest .ic svg { width:22px; height:22px; }
+  .quest .num { position:absolute; right:14px; top:16px; font-size:12.5px; font-weight:900; opacity:.6; }
+  .quest .k { margin-top:auto; padding-top:12px; font-size:11px; font-weight:900; letter-spacing:.09em;
     text-transform:uppercase; opacity:.7; }
-  .qcard b { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  .quest b { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
     margin:3px 0 4px; font-family:var(--display); font-size:17px; font-weight:800; line-height:1.2;
     overflow-wrap:anywhere; }
-  .qcard .d { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  .quest .d { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
     font-size:12.5px; font-weight:600; line-height:1.35; opacity:.75; }
-  .qcard button { width:100%; min-height:42px; margin-top:12px; padding:8px 10px; border-radius:15px;
+  .quest button { width:100%; min-height:42px; margin-top:12px; padding:8px 10px; border-radius:15px;
     color:#fff; background:#14121c; font-size:14px; }
-  .qcard.now { box-shadow:0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
+  .quest.now { box-shadow:0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
   .qgrid2 > .qsum:nth-child(odd):last-child { grid-column:1 / -1; }
   .qgrid2.qdone { margin-top:0; }
-  .qcard.mini { min-height:0; padding:12px; border-radius:20px; }
-  .qcard.mini .ic { width:32px; height:32px; border-radius:11px; }
-  .qcard.mini .ic svg { width:17px; height:17px; }
-  .qcard.mini .num { top:13px; right:12px; }
-  .qcard.mini .k { margin-top:10px; padding-top:0; }
-  .qcard.mini .d { margin-top:2px; opacity:.85; }
-  .qcard.mini button { min-height:36px; margin-top:10px; padding:6px 10px; border-radius:12px; font-size:13px; }
-  .qcard.done { background:color-mix(in srgb, var(--c) 45%, var(--surface)); }
-  .qcard.done .ic { color:var(--c); background:#14121c; }
+  .quest.mini { min-height:0; padding:12px; border-radius:20px; }
+  .quest.mini .ic { width:32px; height:32px; border-radius:11px; }
+  .quest.mini .ic svg { width:17px; height:17px; }
+  .quest.mini .num { top:13px; right:12px; }
+  .quest.mini .k { margin-top:10px; padding-top:0; }
+  .quest.mini .d { margin-top:2px; opacity:.85; }
+  .quest.mini button { min-height:36px; margin-top:10px; padding:6px 10px; border-radius:12px; font-size:13px; }
+  .quest.done { background:color-mix(in srgb, var(--c) 45%, var(--surface)); }
+  .quest.done .ic { color:var(--c); background:#14121c; }
   /* the sixth card: what today has added up to so far */
-  .qcard.qsum { align-items:stretch; justify-content:flex-start; gap:0; text-align:left; font-weight:400;
+  .quest.qsum { align-items:stretch; justify-content:flex-start; gap:0; text-align:left; font-weight:400;
     color:var(--text); background:var(--surface); }
   .qsum .ic { color:#ffb347; background:var(--surface2); }
   .qsum ul { margin:6px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:5px; }
@@ -1366,6 +1366,23 @@ function ratio(a, b) {                       // Dice coefficient on bigrams
   }
   return (2 * hits) / (a.length + b.length - 2);
 }
+/* A card's meanings, counted as the desktop counts them: ';' (or ' | ')
+   between two meanings, while a slash gives another wording of the same one
+   ('visit; appointment/examination' is two: visit, and appointment or
+   examination). */
+function splitGlosses(text) {
+  const seen = new Set(), out = [];
+  for (const part of String(text || "").split(/\s*;\s*|\s+\|\s+/)) {
+    const gloss = part.replace(/^[\s.]+|[\s.]+$/g, "");
+    if (gloss && !seen.has(gloss.toLowerCase())) { seen.add(gloss.toLowerCase()); out.push(gloss); }
+  }
+  return out;
+}
+function meaningsOf(card) {
+  const glosses = card.senses && card.senses.length
+    ? card.senses.flatMap(sense => splitGlosses(sense.gloss)) : splitGlosses(card.en);
+  return glosses.length ? glosses : [card.en || ""];
+}
 function variants(gloss) {
   if (!gloss.includes("/")) return [gloss];
   const [head, tail] = gloss.split("/", 2);
@@ -2094,14 +2111,14 @@ function questCard(step, i, n, now) {
   const done = step.have >= step.goal;
   if (done) {
     // a finished quest gets smaller and says what comes next in that study
-    const card = el("article", "qcard mini done");
+    const card = el("article", "quest mini done");
     card.style.setProperty("--c", step.colour);
     card.innerHTML = `<span class="num">${i + 1} / ${n}</span><div class="ic">${icon("check")}</div>` +
       `<div class="k">${step.kind} · done</div><div class="d">${esc(step.next || step.detail)}</div>`;
     card.appendChild(button(esc(step.more || "Do more"), "", step.moreGo || step.go));
     return card;
   }
-  const card = el("article", "qcard" + (now ? " now" : ""));
+  const card = el("article", "quest" + (now ? " now" : ""));
   card.style.setProperty("--c", step.colour);
   card.innerHTML = `<span class="num">${i + 1} / ${n}</span><div class="ic">${icon(done ? "check" : step.icon)}</div>` +
     `<div class="k">${step.kind}${done ? " · done" : ""}</div><b>${esc(step.title)}</b>` +
@@ -2114,7 +2131,7 @@ function questCard(step, i, n, now) {
 /* What today has added up to, study by study. */
 function todaySoFar(rec) {
   const did = key => (rec[key] || [0])[0];
-  const card = button("", "qcard qsum", progressScreen);
+  const card = button("", "quest qsum", progressScreen);
   card.setAttribute("aria-label", "Today so far. Open Progress");
   const rows = [["Words", did("words"), "var(--a-words)"], ["Grammar", did("grammar"), "var(--a-grammar)"],
     ["Texts read", textsReadToday(), "var(--a-reading)"],
@@ -5203,8 +5220,7 @@ function viewFlash(card, mode) {
 }
 
 function viewMeanings(card) {
-  const senses = (card.senses && card.senses.length)
-    ? card.senses.map(s => s.gloss) : [card.en];
+  const senses = meaningsOf(card);
   let remaining = senses.slice(), found = [], letters = 0, wrongs = 0;
   let unaided = 0, gaveUp = false, reason = "", done = false;
   const hint = makeHint(remaining[0] || "");
@@ -5286,7 +5302,7 @@ function viewMeanings(card) {
       `<span class="accent">${esc(message)}</span>`;
     const context = (card.senses || []).filter(s => s.ex)
       .map(s => `<div><b class="${
-        remaining.includes(s.gloss) ? "bad" : "good"}">${esc(s.gloss)}</b> ${
+        splitGlosses(s.gloss).some(g => remaining.includes(g)) ? "bad" : "good"}">${esc(s.gloss)}</b> ${
         esc(s.ex)}${s.note ? `<br><span class="muted">${esc(s.note)}</span>` : ""}</div>`).join("");
     if (context) main.appendChild(el("div", "context", context));
     offerDetails(card);
@@ -5308,8 +5324,7 @@ function viewMeanings(card) {
 }
 
 function viewReverse(card) {
-  const senses = (card.senses && card.senses.length)
-    ? card.senses.map(s => s.gloss) : [card.en];
+  const senses = meaningsOf(card);
   const hint = makeHint(card.w);
   let letters = 0, wrongs = 0, done = false, correct = false, gaveUp = false;
 
@@ -5381,6 +5396,93 @@ function viewReverse(card) {
   setTimeout(() => input.focus(), 60);
 }
 
+/* What a gap asks for, in words. The desktop tags each example sentence
+   with the form it found there (pres:1p, p, dat…), with the same names as its
+   own labels. "stem" only says the word starts with its dictionary form, and
+   some Italian sentences carry it, so for Italian the phone works the form
+   out from a regular verb's endings instead. */
+const FORM_PERSONS = {
+  it: { "1s": "io (I)", "2s": "tu (you)", "3s": "lui/lei (he/she)", "1p": "noi (we)", "2p": "voi (you all)",
+        "3p": "loro (they)" },
+  tr: { "1s": "ben (I)", "2s": "sen (you)", "3s": "o (he/she)", "1p": "biz (we)", "2p": "siz (you all)",
+        "3p": "onlar (they)" }
+};
+const FORM_TENSES = {
+  it: { pres: "present", imperf: "imperfect", fut: "future", cond: "conditional", imp: "command" },
+  tr: { pres: "present continuous", neg: "negative present", past: "past", fut: "future",
+        aor: "simple present", imp: "command" }
+};
+const FORM_SHAPES = {
+  p: "plural", "f:s": "feminine", "m:p": "masculine plural", "f:p": "feminine plural",
+  part: "past participle", "part:f": "past participle, feminine", "part:mp": "past participle, masculine plural",
+  "part:fp": "past participle, feminine plural", ger: "gerund (-ando, -endo)", elided: "shortened before a vowel",
+  acc: "accusative (-i)", dat: "dative (-e)", loc: "locative (-de)", abl: "ablative (-den)", gen: "genitive (-in)",
+  "p:acc": "plural, accusative", "p:dat": "plural, dative", "p:loc": "plural, locative", "p:abl": "plural, ablative",
+  "poss:1s": "my …", "poss:2s": "your …", "poss:3s": "his/her …", "poss:1p": "our …",
+  "poss:1s:loc": "my …, locative", "poss:1s:acc": "my …, accusative", "poss:3s:acc": "his/her …, accusative",
+  vn: "verbal noun (-ma)", abil: "can (-abil)"
+};
+function formLabel(tag, lang) {
+  if (!tag) return "";
+  if (FORM_SHAPES[tag]) return FORM_SHAPES[tag];
+  const cut = tag.indexOf(":");
+  if (cut < 0) return "";
+  const head = tag.slice(0, cut), rest = tag.slice(cut + 1);
+  if (head === "art") return `joined with ${rest}`;
+  if (head === "inf") return `infinitive + ${rest}`;
+  const tense = (FORM_TENSES[lang] || FORM_TENSES.it)[head], person = (FORM_PERSONS[lang] || FORM_PERSONS.it)[rest];
+  return tense && person ? `${person} · ${tense}` : "";
+}
+// a regular Italian verb's form, by its endings: lavoriamo is pres:1p of lavorare
+function italianFormTag(lemma, surface) {
+  const w = norm(lemma), s = norm(surface);
+  const m = /^([a-z]+?)(are|ere|ire)$/.exec(w);
+  if (!m || !s || s === w) return "";
+  const [, stem, group] = m;
+  const join = end => {
+    if (group === "are" && /[cg]$/.test(stem) && /^[ie]/.test(end)) return stem + "h" + end;   // cerchiamo
+    if (/i$/.test(stem) && /^i/.test(end)) return stem + end.slice(1);                          // mangiamo
+    if (group === "are" && /[cg]i$/.test(stem) && /^e/.test(end)) return stem.slice(0, -1) + end; // mangerò
+    return stem + end;
+  };
+  const persons = ["1s", "2s", "3s", "1p", "2p", "3p"];
+  const vowel = { are: "a", ere: "e", ire: "i" }[group], later = group === "ire" ? "ir" : "er";
+  const sets = [
+    ["pres", { are: ["o", "i", "a", "iamo", "ate", "ano"], ere: ["o", "i", "e", "iamo", "ete", "ono"],
+               ire: ["o", "i", "e", "iamo", "ite", "ono"] }[group]],
+    ...(group === "ire" ? [["pres", ["isco", "isci", "isce", "iamo", "ite", "iscono"]]] : []),
+    ["imperf", ["vo", "vi", "va", "vamo", "vate", "vano"].map(e => vowel + e)],
+    ["fut", ["o", "ai", "a", "emo", "ete", "anno"].map(e => later + e)],
+    ["cond", ["ei", "esti", "ebbe", "emmo", "este", "ebbero"].map(e => later + e)]];
+  for (const [tense, ends] of sets) {
+    const at = ends.findIndex(e => join(e) === s);
+    if (at >= 0) return `${tense}:${persons[at]}`;
+  }
+  if (s === join(group === "are" ? "ando" : "endo")) return "ger";
+  const part = join({ are: "ato", ere: "uto", ire: "ito" }[group]);
+  if (s === part) return "part";
+  for (const [tag, end] of [["part:f", "a"], ["part:mp", "i"], ["part:fp", "e"]])
+    if (s === part.slice(0, -1) + end) return tag;
+  return "";
+}
+function gapFormLabel(card, row) {
+  const lang = speechLang();
+  const same = norm(row.surface) === norm(card.w);
+  let label = formLabel(row.tag, lang);
+  if (!label && lang === "it" && !same) {
+    label = formLabel(italianFormTag(card.w, row.surface), lang);
+    const pos = card.pos || "";
+    if (!label && /noun/.test(pos)) label = "plural";
+    else if (!label && /adj/.test(pos)) {
+      const w = norm(card.w), s = norm(row.surface);
+      label = w.endsWith("o") ? { a: "feminine", i: "masculine plural", e: "feminine plural" }[s.slice(-1)] || ""
+        : s.endsWith("i") ? "plural" : "";
+    }
+  }
+  // a form the tag does not name: at least say it is not the word as listed
+  return label || (same ? "" : lang === "tr" ? "with endings" : "another form");
+}
+
 function pickSentence(card, needTranslation) {
   const rows = (card.sentences || []).filter(s => s.surface && s.a >= 0);
   const usable = needTranslation ? rows.filter(s => s.en) : rows;
@@ -5401,8 +5503,9 @@ function viewCloze(card, blind) {
   const sentence = el("div", "sentence",
     esc(row.it.slice(0, row.a)) + '<span class="gap"></span>' + esc(row.it.slice(row.b)));
   const translation = blind ? null : el("div", "muted", esc(row.en || ""));
+  const form = gapFormLabel(card, row);
   const instruction = el("div", "instruction", `The missing word means <b>${esc(card.en)}</b>` +
-    (row.tag ? ` <span class="badge" style="--c:var(--primary)">${esc(row.tag)}</span>` : ""));
+    (form ? ` <span class="badge" style="--c:var(--primary)">${esc(form)}</span>` : ""));
   const shape = el("div", "shape hidden");
   const input = el("input");
   input.placeholder = "the missing word";

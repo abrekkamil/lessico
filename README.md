@@ -241,6 +241,19 @@ example and note, the example sentences with the word marked, the
 explanations and the common phrases. Tapping a word in the **Words** tab
 opens the same sheet.
 
+**Meaning writing** asks for each meaning on its own, counted as the desktop
+counts them: a semicolon separates two meanings and a slash gives another
+wording of the same one, so *la visita*, "visit; appointment/examination",
+is two slots, *visit* and then *appointment* or *examination*. This holds for
+words added on the phone too, whose English comes as one line.
+
+**Gaps** say which form the missing word takes, in words: *noi (we) ·
+present*, *plural*, *dative (-e)*, from the form the desktop found in the
+example sentence. Where it only noted that the word starts with its
+dictionary form ("stem"), the phone works an Italian verb's person and tense
+out from its regular endings (*lavoriamo*: noi, present); an irregular form
+it cannot place says *another form*.
+
 When a collection includes the generated `reading_texts` index, All your words
 also shows how many reading texts contain each word and can filter to **In
 reading texts** or **Not in reading texts**. Word details list the text title,

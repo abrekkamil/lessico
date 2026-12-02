@@ -162,7 +162,8 @@ Another 30; Next: the next lesson or text; the last song: Another song):
 Whatever you study counts, from a card or from anywhere else: a lesson picked
 on the Grammar page, a text from Reading or a song ticks the same quest, so
 you choose what to study and the day still moves. The sixth card, **Today so
-far**, counts the day study by study, and **Last 7 days** below it shows a
+far**, counts the day study by study in things done: different words
+reviewed, grammar lessons studied, texts read, sentences built and songs, and **Last 7 days** below it shows a
 column a day, stacked by study, with today on the right (both open Progress).
 The language and the sync button sit at the top of Today.
 

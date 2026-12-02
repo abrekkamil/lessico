@@ -2155,14 +2155,22 @@ function questCard(step, i, n, now) {
   return card;
 }
 
-/* What today has added up to, study by study. */
+/* What today has added up to, study by study, each counted in things done:
+   different words reviewed, grammar lessons studied, texts read, sentences
+   built and songs. Answers and questions would not add up the same way (one
+   text is twenty-three questions). */
 function todaySoFar(rec) {
   const did = key => (rec[key] || [0])[0];
+  const today = todayStr();
+  const words = new Set((state.reviews || []).filter(r => (r[1] || "").slice(0, 10) === today)
+    .map(r => wordKey(r[0]))).size;
+  const lessons = Object.values(state.grammar?.topics || {})
+    .filter(progress => isRecord(progress) && agoDay(progress.last_studied || "") === "today").length;
   const card = button("", "quest qsum", progressScreen);
   card.setAttribute("aria-label", "Today so far. Open Progress");
-  const rows = [["Words", did("words"), "var(--a-words)"], ["Grammar", did("grammar"), "var(--a-grammar)"],
+  const rows = [["Words", words, "var(--a-words)"], ["Grammar lessons", lessons, "var(--a-grammar)"],
     ["Texts read", textsReadToday(), "var(--a-reading)"],
-    ["Sentences", did("sentences") + did("practice"), "var(--a-practice)"],
+    ["Sentences", did("sentences"), "var(--a-practice)"],
     ["Songs", Math.max(did("listening"), songsPlayedToday()), "var(--a-songs)"]];
   card.innerHTML = `<span class="num">today</span><div class="ic">${icon("bolt")}</div>` +
     `<div class="k">Today so far</div><ul>` + rows.map(([name, n, colour]) =>

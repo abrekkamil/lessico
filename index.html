@@ -31,6 +31,7 @@
     --k-gaps:#ec4899; --k-translate:#14b8a6;
     /* one colour per study in the Progress chart, in this order */
     --a-words:#0ea5e9; --a-reading:#e48a00; --a-practice:#14b8a6; --a-grammar:#5b5bf0; --a-songs:#ec4899;
+    --a-new:#c98a00;
     --shadow-sm:0 1px 2px rgba(20,21,43,.05);
     --shadow:0 1px 2px rgba(20,21,43,.04), 0 8px 24px -10px rgba(20,21,43,.12);
     --shadow-lg:0 18px 40px -18px rgba(76,60,220,.55);
@@ -53,6 +54,7 @@
       --warn:#fbbf24; --warn-soft:rgba(251,191,36,.15);
       --masc:#78aeff; --fem:#ff80ad;
       --a-words:#4f8cff; --a-reading:#ff8a3d; --a-practice:#25c7a5; --a-grammar:#a77bff; --a-songs:#ff5c93;
+      --a-new:#ffd166;
       --shadow-sm:none; --shadow:none;
       --shadow-lg:0 18px 44px -20px rgba(0,0,0,.8);
       --radius:24px; --radius-sm:16px;
@@ -281,7 +283,8 @@
   .quest button { width:100%; min-height:42px; margin-top:12px; padding:8px 10px; border-radius:15px;
     color:#fff; background:#14121c; font-size:14px; }
   .quest.now { box-shadow:0 0 0 3px var(--bg), 0 0 0 5px var(--text); }
-  .qgrid2 > .qsum:nth-child(odd):last-child { grid-column:1 / -1; }
+  .qgrid2 > .qsum:nth-child(odd):last-child { grid-column:1 / -1; min-height:0; }
+  .qgrid2 > .qsum:nth-child(odd):last-child ul { display:grid; grid-template-columns:1fr 1fr; column-gap:18px; }
   .qgrid2.qdone { margin-top:0; }
   .quest.mini { min-height:0; padding:12px; border-radius:20px; }
   .quest.mini .ic { width:32px; height:32px; border-radius:11px; }
@@ -1027,6 +1030,56 @@
   .hero .hero-top { font-size:12px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
   .hero .chip { color:#14121c; background:rgba(20,18,28,.12); }
   .hero button { color:#fff; background:#14121c; box-shadow:none; }
+  .hero-actions { display:flex; gap:10px; margin-top:16px; }
+  .hero-actions button { flex:1; min-width:0; margin-top:0; padding:0 12px; }
+  .hero-actions button.alt { color:#14121c; background:rgba(20,18,28,.14); }
+  .hero-actions button svg { width:18px; height:18px; }
+  /* Sort & filter: chips that switch a box or a topic on and off */
+  .sf { display:flex; flex-direction:column; gap:14px; }
+  .sf-presets { display:flex; flex-wrap:wrap; gap:8px; }
+  .sf-preset { min-height:34px; padding:5px 13px; border-radius:99px; font-size:13px; font-weight:750;
+    color:var(--muted); background:var(--surface2); border:none; box-shadow:none; }
+  .sf-preset.on { color:var(--text); box-shadow:inset 0 0 0 2px var(--text); }
+  .sf-label { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; margin-bottom:8px; }
+  .sf-label b { font-size:14.5px; }
+  .sf-label span { font-size:12.5px; color:var(--muted); }
+  .fchips { display:flex; flex-wrap:wrap; gap:8px; }
+  .fchip { min-height:38px; min-width:46px; padding:5px 12px; gap:7px; border-radius:13px; font-size:14px;
+    font-weight:800; color:var(--muted); background:transparent; border:2px solid var(--surface3); box-shadow:none; }
+  .fchip small { font-size:11.5px; font-weight:750; opacity:.75; }
+  .fchip.box { flex-direction:column; gap:0; min-width:52px; padding:5px 8px; line-height:1.15; }
+  .fchip.box span { font-size:16px; font-weight:900; }
+  .fchip.box small { font-size:10.5px; white-space:nowrap; }
+  .fchip.on { color:#14121c; background:var(--c); border-color:var(--c); }
+  .fchip.none { opacity:.5; }
+  .fchip.on.none { opacity:.65; }
+  /* the sorting list: Don't know and Know it on every word */
+  .item .sort-acts { flex-direction:row; align-items:center; gap:6px; }
+  .sortmark { min-height:36px; padding:4px 11px; gap:4px; border-radius:99px; font-size:12.5px; font-weight:800;
+    white-space:nowrap; border:none; box-shadow:none; color:var(--c);
+    background:color-mix(in srgb, var(--c) 16%, transparent); }
+  .item .sort-acts .sortmark svg { width:14px; height:14px; stroke-width:2.8; }
+  .sortmark.yes { --c:var(--good); }
+  .sortmark.no { --c:var(--bad); }
+  /* Add a word: what was looked up is marked until it is changed */
+  .form-pair { display:flex; gap:12px; }
+  .form-pair > label.field { flex:1; min-width:0; }
+  .form-pair select { width:100%; }
+  label.field.suggested > span::after { content:"suggested"; margin-left:8px; padding:1px 7px; border-radius:99px;
+    font-size:10px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; color:#14121c;
+    background:var(--a-new); vertical-align:1px; }
+  .lookup { display:flex; align-items:flex-start; gap:7px; margin:-6px 4px 14px; font-size:13.5px; line-height:1.4; }
+  .lookup:empty { display:none; }
+  .lookup svg { width:16px; height:16px; flex:none; margin-top:2px; }
+  .lookup b { color:var(--text); }
+  .lookup-choices { display:flex; flex-direction:column; gap:6px; margin:-4px 0 16px; }
+  .lookup-head { margin:0 4px 2px; font-size:11.5px; font-weight:900; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--muted); }
+  .lookup-choice { flex-direction:column; align-items:flex-start; gap:1px; min-height:0; padding:9px 13px;
+    border-radius:14px; text-align:left; font-size:13.5px; font-weight:600; color:var(--muted); }
+  .lookup-choice b { color:var(--text); font-size:15px; }
+  .lookup-choice.on { box-shadow:inset 0 0 0 2px var(--a-new); }
+  .ex-en { margin:-8px 4px 0; font-size:13.5px; font-style:italic; }
   .grammar-hero { color:#14121c; background:var(--a-grammar); border-radius:30px; box-shadow:none; }
   .grammar-hero::after { background:rgba(255,255,255,.16); }
   .grammar-hero .badge, .grammar-meta .badge { color:#14121c; background:rgba(20,18,28,.12); }
@@ -1264,6 +1317,11 @@ function planLevel2(card, letters, opts) {
 }
 
 function applyLevel2(card, letters, opts) {
+  const o = opts || {};
+  // a real miss: wrong, given up, a meaning missing or too many letters;
+  // a letter or two of help is not one
+  lastMiss = !!(o.gaveUp || o.wrong || o.partial || letters >= LETTER_LIMIT);
+  if (practising) return practiceNote(card, !lastMiss);
   const [fields, message] = planLevel2(card, letters, opts);
   // logged before the move, so the log names the exercise that was answered
   // rather than the one the card goes on to
@@ -1276,6 +1334,7 @@ function applyLevel2(card, letters, opts) {
 /* Sorting: the learner says what they already know, and the choice is made
    before the meaning appears, because judging afterwards is not judging. */
 function gradeTriage(card, verdict) {
+  lastMiss = false;
   card.updated_at = nowStr();
   logReview(card, "triage", verdict !== "new");
   if (verdict === "knew") {
@@ -1292,6 +1351,8 @@ function gradeTriage(card, verdict) {
 
 function gradeFlash(card, correct) {
   const boxes = 7;
+  lastMiss = !correct;
+  if (practising) return practiceNote(card, correct);
   card.updated_at = nowStr();
   logReview(card, modeFor(card), correct);
   if (!correct) {
@@ -1979,7 +2040,8 @@ function counts() {
               gaps: [0, 0], translate: [0, 0], writing: [0, 0] };
   for (const card of state.cards) {
     const isDue = due(card);
-    if (isDue) c.due++;
+    // words still to sort are not reviews: they come in the new-words quest
+    if (isDue && card.stage) c.due++;
     if (card.suspended) continue;
     if (!card.stage) { c.s0++; c.sorting[0]++; if (isDue) c.sorting[1]++; }
     else if (card.stage === 1) { c.s1++; c.flashcards[0]++; if (isDue) c.flashcards[1]++; }
@@ -2014,23 +2076,47 @@ function todaysPath() {
   const steps = [];
   const words = { kind: "Words", icon: "words", colour: "var(--a-words)" };
 
-  const answered = did("words");
-  const tomorrow = state.cards.filter(card => !card.suspended && (card.stage ?? 1) < 4 &&
+  // first, a few new words, one topic at a time
+  const met = sortedToday();
+  const perDay = newWordsPerDay();
+  const fresh = { kind: "New words", icon: "star", colour: "var(--a-new)" };
+  if (c.s0 || met.size) {
+    const goal = Math.min(perDay, met.size + c.s0);
+    const have = Math.min(met.size, goal);
+    const theme = c.s0 ? topicName(newWordsBatch(perDay).topic) : "";
+    steps.push({ ...fresh, title: `Learn ${goal} new word${goal === 1 ? "" : "s"}`,
+      detail: have ? `${theme ? theme + " \u00b7 " : ""}${goal - have} to go`
+        : `${theme ? theme + " \u00b7 " : ""}${c.s0} waiting`,
+      next: c.s0 ? `Next: ${theme} \u00b7 ${c.s0} waiting` : "Every word is sorted",
+      more: c.s0 ? "More new words" : "Add a word",
+      moreGo: c.s0 ? () => startNewWords(perDay) : addWordScreen,
+      have, goal, minutes: Math.max(1, Math.ceil((goal - have) / 2)), go: () => startNewWords(goal - have) });
+  } else steps.push({ ...fresh, title: "No new words waiting", detail: "Add words you meet, or sync from the desktop",
+    next: "No new words waiting", more: "Add a word", moreGo: addWordScreen, have: 1, goal: 1, go: addWordScreen });
+
+  // then the words that are due, as a session or as your sort & filter
+  const today = todayStr();
+  const answered = (state.reviews || []).filter(r => r[3] !== "triage" &&
+    (r[1] || "").slice(0, 10) === today && !met.has(wordKey(r[0]))).length;
+  const filtered = prefs.questReview === "filter";
+  const dueNow = filtered ? filteredWords(sortFilterPrefs()).length : c.due;
+  const review = filtered ? () => start({ filtered: true }) : () => start(null);
+  const tomorrow = state.cards.filter(card => !card.suspended && card.stage && card.stage < 4 &&
     card.due === plusDays(1)).length;
-  const wordsNext = c.due
-    ? { next: `${c.due} still due`, more: `Another ${Math.min(sessionSize(), c.due)}`, moreGo: () => start(null),
-        bonus: `Another ${Math.min(sessionSize(), c.due)} words`, short: `${c.due > 999 ? "999+" : c.due} due` }
+  const wordsNext = dueNow
+    ? { next: `${dueNow} still due`, more: `Another ${Math.min(sessionSize(), dueNow)}`, moreGo: review,
+        bonus: `Another ${Math.min(sessionSize(), dueNow)} words`, short: `${dueNow > 999 ? "999+" : dueNow} due` }
     : { next: `Tomorrow: ${tomorrow} due`, more: "Your words", moreGo: wordsHub };
-  if (c.due || answered) {
-    const goal = Math.max(1, Math.min(sessionSize(), answered + c.due));
+  if (dueNow || answered) {
+    const goal = Math.max(1, Math.min(sessionSize(), answered + dueNow));
     const have = Math.min(answered, goal);
     steps.push({ ...words, title: `Review ${goal} word${goal === 1 ? "" : "s"}`,
-      detail: c.due ? `${c.due} due now` : "All due words reviewed",
-      ...wordsNext, have, goal, minutes: Math.max(1, Math.ceil((goal - have) / 6)), go: () => start(null) });
-  } else if (c.s0) {
-    const goal = Math.min(10, c.s0);
-    steps.push({ ...words, title: `Sort ${goal} new word${goal === 1 ? "" : "s"}`,
-      detail: `${c.s0} waiting to be sorted`, have: 0, goal, minutes: 2, go: sortingScreen });
+      detail: dueNow ? `${dueNow} due now` + (filtered ? " \u00b7 your sort & filter" : "") : "All due words reviewed",
+      ...wordsNext, have, goal, minutes: Math.max(1, Math.ceil((goal - have) / 6)), go: review });
+  } else if (filtered && c.due) {
+    steps.push({ ...words, title: "No due words match your filters", detail: `${c.due} due \u00b7 change the filters`,
+      next: `${c.due} due`, more: "Sort & filter", moreGo: sortFilterScreen,
+      have: 0, goal: 1, minutes: 1, go: sortFilterScreen });
   } else steps.push({ ...words, title: "No words due", detail: "Every box is up to date",
     ...wordsNext, have: 1, goal: 1, go: wordsHub });
 
@@ -2090,6 +2176,180 @@ function todaysPath() {
       : songs[0]?.track ? `Last time: ${songs[0].track}` : "Follow the lyrics and sing along",
     have: listened ? 1 : 0, goal: 1, minutes: 4, go: songScreen });
   return steps;
+}
+
+/* New words: a few a day from the words still to sort, one topic at a time,
+   so the words met together belong together. Words you added yourself come
+   first; then the topic you sorted last, until it runs out; then the
+   biggest topic, with the words that have none last. Inside a topic the
+   easier levels come first. */
+const NEW_WORDS = [5, 10];
+const newWordsPerDay = () => NEW_WORDS.includes(prefs.newWords) ? prefs.newWords : 5;
+const topicOf = card => card.topic || "general";
+// the words sorted today, from any screen
+function sortedToday() {
+  const today = todayStr();
+  return new Set((state.reviews || []).filter(r => r[3] === "triage" && (r[1] || "").slice(0, 10) === today)
+    .map(r => wordKey(r[0])));
+}
+function lastSortedTopic() {
+  const reviews = state.reviews || [];
+  for (let i = reviews.length - 1; i >= 0; i--) {
+    if (reviews[i][3] !== "triage") continue;
+    const card = findCard(reviews[i][0]);
+    if (card) return topicOf(card);
+  }
+  return "";
+}
+function newWordsBatch(n) {
+  const waiting = state.cards.filter(c => !c.stage && !c.suspended);
+  if (!waiting.length) return { topic: "", cards: [] };
+  const groups = new Map();
+  for (const card of waiting) {
+    if (!groups.has(topicOf(card))) groups.set(topicOf(card), []);
+    groups.get(topicOf(card)).push(card);
+  }
+  const added = waiting.filter(c => c.manual && c.topic !== "reading")
+    .sort((a, b) => (b.updated_at || "").localeCompare(a.updated_at || ""))[0];
+  const last = lastSortedTopic();
+  const biggest = [...groups.keys()].sort((a, b) => (a === "general") - (b === "general") ||
+    groups.get(b).length - groups.get(a).length || a.localeCompare(b));
+  const first = added ? topicOf(added) : groups.has(last) ? last : biggest[0];
+  const rank = level => { const i = ["A1", "A2", "B1", "B2", "C1", "C2"].indexOf(level); return i < 0 ? 9 : i; };
+  const order = (a, b) => (b.manual && b.topic !== "reading" ? 1 : 0) - (a.manual && a.topic !== "reading" ? 1 : 0) ||
+    rank(a.cefr) - rank(b.cefr) || (a.spos || "").localeCompare(b.spos || "") || a.w.localeCompare(b.w);
+  const cards = [first, ...biggest.filter(t => t !== first)]
+    .flatMap(topic => groups.get(topic).slice().sort(order)).slice(0, Math.max(1, n));
+  return { topic: first, cards };
+}
+const startNewWords = n => start({ newWords: true, size: Math.max(1, n || newWordsPerDay()) });
+
+/* Sort & filter: the due words in the order you choose, from the boxes and
+   topics you choose. Only words that are due, and answers move boxes as in
+   any session, so it is a way through the reviews rather than free
+   practice. The choices are kept for each language; today's review quest
+   can use them (Settings). */
+const SF_ORDERS = [["oldest", "Oldest due"], ["newest", "Newest due"], ["az", "A\u2013Z"], ["topic", "By topic"]];
+const SF_FLASH = ["f1", "f2", "f3", "f4", "f5", "f6", "f7"], SF_LEVEL2 = ["m1", "m2", "m3", "m4", "m5", "m6"];
+const SF_BOXES = [...SF_FLASH, ...SF_LEVEL2, "w"];
+function boxKey(card) {
+  if (card.stage === 1) return "f" + Math.min(Math.max(card.box || 1, 1), 7);
+  if (card.stage === 2) return "m" + mbox(card);
+  return card.stage === 3 ? "w" : "";
+}
+const sortFilterKey = () => speechLang() || state.language || "words";
+function sortFilterPrefs() {
+  const kept = (prefs.sortFilter || {})[sortFilterKey()] || {};
+  return { order: "oldest", offBoxes: [], offTopics: [], ...kept };
+}
+function keepSortFilter(p) {
+  prefs.sortFilter = { ...(prefs.sortFilter || {}), [sortFilterKey()]: p };
+  savePrefs();
+}
+const topicOrder = (a, b) => (a === "general") - (b === "general") || topicName(a).localeCompare(topicName(b));
+function filteredWords(p) {
+  const offBoxes = new Set(p.offBoxes || []), offTopics = new Set(p.offTopics || []);
+  const pool = state.cards.filter(c => c.stage && due(c) && !offBoxes.has(boxKey(c)) && !offTopics.has(topicOf(c)));
+  const lang = speechLang() || undefined;
+  const az = (a, b) => a.w.localeCompare(b.w, lang, { sensitivity: "base" });
+  const oldest = (a, b) => (a.due || "").localeCompare(b.due || "") || az(a, b);
+  if (p.order === "newest") pool.sort((a, b) => (b.due || "").localeCompare(a.due || "") || az(a, b));
+  else if (p.order === "az") pool.sort(az);
+  else if (p.order === "topic") pool.sort((a, b) => topicOrder(topicOf(a), topicOf(b)) || oldest(a, b));
+  else pool.sort(oldest);
+  return pool;
+}
+function sortFilterScreen() {
+  chrome(false); setProgress("", 0);
+  const p = sortFilterPrefs();
+  const dueWords = state.cards.filter(c => c.stage && due(c));
+  const tally = key => {
+    const out = new Map();
+    for (const card of dueWords) out.set(key(card), (out.get(key(card)) || 0) + 1);
+    return out;
+  };
+  const boxCounts = tally(boxKey), topicCounts = tally(topicOf);
+  const topics = [...new Set(state.cards.filter(c => c.stage && c.stage < 4).map(topicOf))].sort(topicOrder);
+
+  const order = el("div", "segment");
+  const orderButtons = SF_ORDERS.map(([id, label]) => button(label, "", () => { p.order = id; changed(); }));
+  order.append(...orderButtons);
+
+  const chip = (label, n, on, colour, toggle, name, box) => {
+    const b = button(`<span>${label}</span><small>${box ? `${n} due` : n}</small>`,
+      "fchip" + (box ? " box" : "") + (on ? " on" : "") + (n ? "" : " none"), toggle);
+    b.style.setProperty("--c", colour);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", `${name}: ${n} due`);
+    return b;
+  };
+  const preset = (label, active, go) => button(label, "sf-preset" + (active ? " on" : ""), go);
+  const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+
+  const boxes = el("div", "card sf");
+  function paintBoxes() {
+    boxes.innerHTML = "";
+    const off = new Set(p.offBoxes);
+    const toggle = key => () => { off.has(key) ? off.delete(key) : off.add(key); p.offBoxes = [...off]; changed(); };
+    const presets = el("div", "sf-presets");
+    const justLearned = SF_BOXES.filter(k => k !== "f1"), higher = ["f1", "f2", "f3"];
+    presets.append(
+      preset("All boxes", !off.size, () => { p.offBoxes = []; changed(); }),
+      preset("Just learned", sameSet(p.offBoxes, justLearned), () => { p.offBoxes = justLearned; changed(); }),
+      preset("Higher boxes", sameSet(p.offBoxes, higher), () => { p.offBoxes = higher; changed(); }));
+    boxes.appendChild(presets);
+    for (const [title, note, keys, colour] of [
+      ["Flashcards", "box 1 holds the words learned last", SF_FLASH, "var(--s1)"],
+      ["Level 2", "1\u20132 meanings \u00b7 3\u20134 gaps \u00b7 5\u20136 translation", SF_LEVEL2, "var(--s2)"],
+      ["Writing", "your own sentences", ["w"], "var(--s3)"]]) {
+      const row = el("div", "sf-row");
+      row.appendChild(el("div", "sf-label", `<b>${title}</b><span>${note}</span>`));
+      const chips = el("div", "fchips");
+      for (const key of keys)
+        chips.appendChild(chip(key === "w" ? "All" : key.slice(1), boxCounts.get(key) || 0, !off.has(key), colour,
+          toggle(key), key === "w" ? "Writing" : `${title} box ${key.slice(1)}`, true));
+      row.appendChild(chips);
+      boxes.appendChild(row);
+    }
+  }
+
+  const topicCard = el("div", "card sf");
+  function paintTopics() {
+    topicCard.innerHTML = "";
+    const off = new Set(p.offTopics);
+    const presets = el("div", "sf-presets");
+    presets.append(
+      preset("All topics", !off.size, () => { p.offTopics = []; changed(); }),
+      preset("None", topics.every(t => off.has(t)), () => { p.offTopics = topics.slice(); changed(); }));
+    topicCard.appendChild(presets);
+    const chips = el("div", "fchips");
+    for (const topic of topics)
+      chips.appendChild(chip(esc(topicName(topic)), topicCounts.get(topic) || 0, !off.has(topic), "var(--a-words)", () => {
+        off.has(topic) ? off.delete(topic) : off.add(topic);
+        p.offTopics = [...off]; changed();
+      }, topicName(topic)));
+    topicCard.appendChild(chips);
+  }
+
+  const note = el("div", "muted");
+  note.style.margin = "2px 4px 0";
+  const go = button("Start", "primary grow", () => start({ filtered: true }));
+  function changed() { keepSortFilter(p); paint(); }
+  function paint() {
+    orderButtons.forEach((b, i) => b.classList.toggle("on", p.order === SF_ORDERS[i][0]));
+    paintBoxes(); paintTopics();
+    const n = filteredWords(p).length, take = Math.min(n, sessionSize());
+    note.textContent = n ? `${n} due word${n === 1 ? "" : "s"} match. A session takes ` +
+        (take === n ? (n === 1 ? "it" : "them all") : `the first ${take}`) + "; missed words come back at the end."
+      : dueWords.length ? "No due words match. Turn a box or a topic back on." : "Nothing is due right now.";
+    go.disabled = !n;
+    go.textContent = n ? `Start ${take} word${take === 1 ? "" : "s"}` : "Start";
+  }
+  paint();
+  show([pageHead("Sort & filter", "Your due words, in the order you choose, from the boxes and topics " +
+          "you choose. Answers move boxes as in any session."),
+        sectionHead("Order"), order, sectionHead("Boxes"), boxes, sectionHead("Topics"), topicCard, note],
+       [button("Back", "back", goBack), go]);
 }
 
 /* The grammar topic the sentences of the day practise: the one studied
@@ -2156,19 +2416,21 @@ function questCard(step, i, n, now) {
 }
 
 /* What today has added up to, study by study, each counted in things done:
-   different words reviewed, grammar lessons studied, texts read, sentences
-   built and songs. Answers and questions would not add up the same way (one
+   new words met, different words reviewed, grammar lessons studied, texts
+   read, sentences built and songs. Answers and questions would not add up the same way (one
    text is twenty-three questions). */
 function todaySoFar(rec) {
   const did = key => (rec[key] || [0])[0];
   const today = todayStr();
+  const met = sortedToday();
   const words = new Set((state.reviews || []).filter(r => (r[1] || "").slice(0, 10) === today)
-    .map(r => wordKey(r[0]))).size;
+    .map(r => wordKey(r[0])).filter(key => !met.has(key))).size;
   const lessons = Object.values(state.grammar?.topics || {})
     .filter(progress => isRecord(progress) && agoDay(progress.last_studied || "") === "today").length;
   const card = button("", "quest qsum", progressScreen);
   card.setAttribute("aria-label", "Today so far. Open Progress");
-  const rows = [["Words", words, "var(--a-words)"], ["Grammar lessons", lessons, "var(--a-grammar)"],
+  const rows = [["New words", met.size, "var(--a-new)"], ["Words reviewed", words, "var(--a-words)"],
+    ["Grammar lessons", lessons, "var(--a-grammar)"],
     ["Texts read", textsReadToday(), "var(--a-reading)"],
     ["Sentences", did("sentences"), "var(--a-practice)"],
     ["Songs", Math.max(did("listening"), songsPlayedToday()), "var(--a-songs)"]];
@@ -2317,10 +2579,15 @@ function wordsHub() {
       ? `<div class="big">${c.due}</div><div class="label">${
           c.due === 1 ? "word is" : "words are"} ready to review</div>`
       : `<div class="big">${icon("check")}</div><div class="label">${
-          c.s0 ? "All caught up. Sort some new words?" : "All caught up. Come back tomorrow."}</div>`) +
+          c.s0 ? "All caught up. Learn some new words?" : "All caught up. Come back tomorrow."}</div>`) +
     `<div class="chips"><span class="chip">${icon("bolt")}${today} answered today</span></div>`;
-  if (c.due) hero.appendChild(button("Start session", "", () => start(null)));
-  else if (c.s0) hero.appendChild(button("Sort new words", "", sortingScreen));
+  if (c.due) {
+    // the usual session, or the same due words in your own order and choice
+    const actions = el("div", "hero-actions");
+    actions.append(button("Start session", "", () => start(null)),
+                   button(icon("sort") + "Sort & filter", "alt", sortFilterScreen));
+    hero.appendChild(actions);
+  } else if (c.s0) hero.appendChild(button("Learn new words", "", () => startNewWords(newWordsPerDay())));
 
   // each exercise on its own, for a short focused round
   const kinds = [
@@ -2377,7 +2644,8 @@ function moreScreen() {
       : "Keep the phone and the desktop in step",
     end: icon("chevron"), onTap: cloudScreen }));
   list.appendChild(listItem({ lead: icobox("gear"), title: "Settings",
-    detail: `${sessionSize()} words a session · ${speech ? "voice and listening" : "sessions"}`,
+    detail: `${sessionSize()} words a session · ${newWordsPerDay()} new a day` +
+      (speech ? " · voice" : ""),
     end: icon("chevron"), onTap: settingsScreen }));
   list.appendChild(listItem({ lead: icobox("globe", "var(--a-reading)"), title: "Your languages",
     detail: `${esc(state?.language_name || state?.language || "")} · switch or add one`,
@@ -2393,6 +2661,8 @@ function buildQueue(kind) {
   // the size is the learner's to choose; up to half of it can be new words
   const size = sessionSize(), ration = Math.max(5, Math.round(size / 2));
   if (kind && kind.learn) return learnQueue(kind.learn.book, kind.learn.t);
+  if (kind && kind.newWords) return newWordsBatch(kind.size || newWordsPerDay()).cards;
+  if (kind && kind.filtered) return filteredWords(sortFilterPrefs()).slice(0, size);
   let pool = state.cards.filter(c => due(c) && !c.suspended);
   if (kind && kind.sorting) {
     pool = state.cards.filter(c => !c.stage && !c.suspended);
@@ -2405,7 +2675,9 @@ function buildQueue(kind) {
     else pool.sort((a, b) => (a.topic + a.spos + a.w).localeCompare(b.topic + b.spos + b.w));
     return pool.slice(0, size);
   }
-  if (kind === "sorting") pool = pool.filter(c => !c.stage);
+  // words still to sort come in the new-words quest, a few a day
+  if (!kind) pool = pool.filter(c => c.stage);
+  else if (kind === "sorting") pool = pool.filter(c => !c.stage);
   else if (kind === "flashcards") pool = pool.filter(c => c.stage === 1);
   else if (kind === "writing") pool = pool.filter(c => c.stage === 3);
   else if (kind === "reading") pool = pool.filter(isReadingWord);
@@ -2418,7 +2690,31 @@ function buildQueue(kind) {
   const fresh = pool.filter(c => !c.reviews).sort(() => Math.random() - 0.5).slice(0, ration);
   const all = seen.concat(fresh);
   all.sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
-  return all.slice(0, size);
+  const chosen = all.slice(0, size);
+  return kind ? chosen : byTopic(chosen);
+}
+
+/* The words of a session in the order they were picked, oldest due first,
+   but with each topic's words side by side: words met together that belong
+   together are easier to keep apart and to remember. */
+function byTopic(cards) {
+  const rank = new Map();
+  for (const card of cards) if (!rank.has(topicOf(card))) rank.set(topicOf(card), rank.size);
+  return cards.slice().sort((a, b) => rank.get(topicOf(a)) - rank.get(topicOf(b)));
+}
+
+/* A word missed in a session comes back at the end of it, up to three more
+   times, until it is right. Those goes are practice: the boxes keep what the
+   first answer did, so a second try cannot undo a miss or move a card twice
+   in a day. A word new to you in a new-words round comes back once as a
+   flashcard after the others (a check); that one is graded, being the
+   word's first review. */
+const RETRY_LIMIT = 3;
+let queueTag = [], retries = new Map(), practising = false, lastMiss = false;
+function practiceNote(card, right) {
+  if (right) return "Right this time. Its box stays where the first answer put it.";
+  return (retries.get(card) || 0) < RETRY_LIMIT ? "Not yet: it comes back once more at the end."
+    : "Not yet. It comes back on its next date.";
 }
 
 // where the cross in the session bar goes: home, or back to a text whose
@@ -2428,20 +2724,23 @@ function start(kind) {
   filter = kind;
   if (kind && kind.learn) addTextWords(kind.learn.book, kind.learn.t);
   queue = buildQueue(kind);
-  index = 0;
-  results = { seen: 0, correct: 0, boxes: 0, levels: 0 };
+  index = 0; queueTag = []; retries = new Map(); practising = false; lastMiss = false;
+  results = { seen: 0, correct: 0, boxes: 0, levels: 0, again: 0, met: [] };
   quitTo = kind && kind.learn ? () => openText(kind.learn.book, kind.learn.t) : null;
   chrome(true);
-  if (!queue.length) return summary("Nothing is due");
+  if (!queue.length) return summary(kind && kind.newWords ? "No new words waiting" : "Nothing is due");
   next();
 }
 
 function advance() { index++; next(); }
 
 function next() {
-  if (index >= queue.length) return summary("Session complete");
+  if (index >= queue.length) return summary(filter && filter.newWords ? "New words done" : "Session complete");
   const card = queue[index];
-  setProgress(`${index + 1} of ${queue.length}`, index / queue.length);
+  const tag = queueTag[index];
+  practising = tag === "again"; lastMiss = false;
+  setProgress((tag === "again" ? "Again \u00b7 " : tag === "check" ? "Check \u00b7 " : "") +
+    `${index + 1} of ${queue.length}`, index / queue.length);
   const mode = modeFor(card);
   if (mode === "triage") return viewTriage(card);
   if (mode === "flash_it_en" || mode === "flash_en_it") return viewFlash(card, mode);
@@ -2460,9 +2759,16 @@ function summary(title) {
   const head = el("div", "center");
   head.appendChild(el("div", "done-mark", icon(seen ? "check" : "cup")));
   head.appendChild(el("h1", "", title));
-  head.appendChild(el("div", "muted", seen
+  const met = (results && results.met) || [];
+  const newOnes = met.filter(card => card.stage === 1).length;
+  head.appendChild(el("div", "muted", filter && filter.newWords && met.length
+    ? `${met.length} word${met.length === 1 ? "" : "s"} met` + (newOnes ? `, ${newOnes} of them new to you: ` +
+        (newOnes === 1 ? "it carries on as a flashcard." : "they carry on as flashcards.")
+        : ". You knew them all: they go straight to the meanings.")
+    : seen
     ? (results.correct / seen >= 0.8 ? "Strong round. These words are sticking."
                                       : "Good work. The tricky ones come back sooner.")
+    : filter && filter.newWords ? "No new words are waiting. Add words you meet, or sync from the desktop."
     : "Nothing scheduled right now. Come back tomorrow, or sync from the desktop."));
   const nodes = [head];
   if (seen) {
@@ -2475,6 +2781,21 @@ function summary(title) {
       ["star", results.levels, "moved up a level", "var(--s3)"]])
       stats.appendChild(el("div", "stat", `${icobox(name, colour)}<b>${value}</b><span>${label}</span>`));
     nodes.push(stats);
+    if (retries.size) {
+      const again = el("div", "muted center", retries.size === 1
+        ? "1 missed word came back at the end for another go. Its box kept the first answer."
+        : `${retries.size} missed words came back at the end for another go. Their boxes kept the first answer.`);
+      again.style.marginTop = "14px";
+      nodes.push(again);
+    }
+  }
+  if (filter && filter.newWords && met.length) {
+    const list = el("div", "list");
+    for (const card of met)
+      list.appendChild(listItem({ title: withArticle(card), detail: esc(card.en),
+        end: card.stage === 1 ? `<span class="badge" style="--c:var(--s1)">Flashcards</span>`
+          : `<span class="badge" style="--c:var(--s2)">Known</span>` }));
+    nodes.push(sectionHead("The words you met"), list);
   }
   save();
   autoSync("session end");
@@ -2491,14 +2812,27 @@ function summary(title) {
     return show(nodes, [button("Today", "back", home),
       button("Back to the text" + icon("chevron"), "primary grow", () => openText(book, t))]);
   }
-  show(nodes, [button("Back to today", "primary grow", home)]);
+  const more = filter && filter.newWords && state.cards.some(c => !c.stage && !c.suspended);
+  show(nodes, [more ? button("More new words", "", () => startNewWords(newWordsPerDay())) : null,
+               button("Back to today", "primary grow", home)]);
 }
 
 function finish(card, message, correct, moved) {
-  results.seen++;
-  if (correct) results.correct++;
-  if (moved === "box") results.boxes++;
-  if (moved === "level") results.levels++;
+  if (queueTag[index] === "again") results.again++;
+  else {
+    results.seen++;
+    if (correct) results.correct++;
+    if (moved === "box") results.boxes++;
+    if (moved === "level") results.levels++;
+  }
+  // a miss comes back at the end of the session, as practice
+  const tries = retries.get(card) || 0;
+  if (lastMiss && tries < RETRY_LIMIT) {
+    retries.set(card, tries + 1);
+    queueTag[queue.length] = "again";
+    queue.push(card);
+  }
+  practising = false;
   save();
   advance();
 }
@@ -5152,7 +5486,9 @@ function offerDetails(card) {
 /* --------------------------------------------------------------- exercises */
 function viewTriage(card) {
   let hinted = false, done = false;
-  const meta = metaLine("Sorting \u00b7 do you already know this word?");
+  const learning = !!(filter && filter.newWords);
+  const meta = metaLine(learning ? `New words \u00b7 ${esc(topicName(topicOf(card)))} \u00b7 do you know this one?`
+    : "Sorting \u00b7 do you already know this word?");
   const prompt = el("div", "prompt", withArticle(card));
   const sub = el("div", "sub", esc(card.pos || ""));
   const hintBox = el("div", "sentence");
@@ -5175,8 +5511,11 @@ function viewTriage(card) {
     if (verdict === "knew" && hinted) verdict = "hinted";
     const message = gradeTriage(card, verdict);
     const outcome = el("div", "accent");
-    outcome.textContent = message;
-    answer.innerHTML = `<div class="prompt">${esc(card.en)}</div>`;
+    outcome.textContent = message + (learning && verdict !== "knew" ? " It comes back at the end of this round." : "");
+    // a word met for the first time is seen in a sentence as well
+    const example = learning && ((card.sentences || []).find(s => s.it) || {}).it || (learning && card.ex) || "";
+    answer.innerHTML = `<div class="prompt">${esc(card.en)}</div>` +
+      (example ? `<div class="sentence">${esc(example)}</div>` : "");
     answer.appendChild(outcome);
     answer.classList.remove("hidden");
     offerDetails(card);
@@ -5185,12 +5524,19 @@ function viewTriage(card) {
       // thinking you know a word and then reading a different meaning is the
       // commonest way this goes wrong, so the verdict can be taken back
       foot.appendChild(button("Not what I thought", "grow", () => {
-        outcome.textContent = gradeTriage(card, "new");
+        outcome.textContent = gradeTriage(card, "new") +
+          (learning ? " It comes back at the end of this round." : "");
         save();
         foot.firstChild.remove();
       }));
     foot.appendChild(button("Next", "primary grow", () => {
       results.seen++; results.correct++;
+      // in a new-words round a word that was new to you comes back as a
+      // flashcard after the others: its first review, and a graded one
+      if (learning) {
+        results.met.push(card);
+        if (card.stage === 1) { queueTag[queue.length] = "check"; queue.push(card); }
+      }
       save(); advance();
     }));
     primaryButton = foot.querySelector("button.primary");
@@ -5333,7 +5679,7 @@ function viewMeanings(card) {
       gaveUp: gaveUp && !partial, reason: partial ? "" : reason, partial
     });
     feedback.innerHTML = (remaining.length
-      ? "Marked as missed, so these come back tomorrow.<br>" : "Every meaning recalled.<br>") +
+      ? (practising ? "" : "Marked as missed, so these come back tomorrow.<br>") : "Every meaning recalled.<br>") +
       `<span class="accent">${esc(message)}</span>`;
     const context = (card.senses || []).filter(s => s.ex)
       .map(s => `<div><b class="${
@@ -5527,8 +5873,11 @@ function pickSentence(card, needTranslation) {
 
 function viewCloze(card, blind) {
   const row = pickSentence(card, !blind);
-  if (!row) { card.mbox = Math.min(mbox(card) + 1, LEVEL2_TOP); card.updated_at = nowStr();
-              return advance(); }
+  if (!row) {
+    // no sentence to gap: on to the next box, unless this is a practice go
+    if (!practising) { card.mbox = Math.min(mbox(card) + 1, LEVEL2_TOP); card.updated_at = nowStr(); }
+    return advance();
+  }
   const hint = makeHint(row.surface);
   let letters = 0, wrongs = 0, done = false, correct = false;
 
@@ -5614,8 +5963,10 @@ function viewCloze(card, blind) {
 
 function viewTranslate(card, intoNative) {
   const rows = (card.sentences || []).filter(s => s.en);
-  if (!rows.length) { card.mbox = Math.min(mbox(card) + 1, LEVEL2_TOP);
-                      card.updated_at = nowStr(); return advance(); }
+  if (!rows.length) {
+    if (!practising) { card.mbox = Math.min(mbox(card) + 1, LEVEL2_TOP); card.updated_at = nowStr(); }
+    return advance();
+  }
   const row = rows[Math.floor(Math.random() * rows.length)];
   const target = intoNative ? row.it : row.en;
   let hints = 0, done = false;
@@ -5703,6 +6054,12 @@ function viewProduce(card) {
     if (has) foot.appendChild(button("That works", "primary grow", () => settle(true)));
   }
   function settle(ok) {
+    lastMiss = !ok;
+    if (practising) {
+      const message = practiceNote(card, ok);
+      report.innerHTML += `<br><span class="accent">${esc(message)}</span>`;
+      return finish(card, message, ok, null);
+    }
     card.updated_at = nowStr();
     logReview(card, "produce", ok);
     let message;
@@ -6779,8 +7136,8 @@ function sortingScreen() {
   const filters = { pos: "", cefr: "", topic: "", order: "grouped" };
 
   const head = pageHead("Sort new words",
-    "Tap any word you already know. Go through the rest one by one: related " +
-    "words are grouped together, which makes them easier to place.");
+    "Know it sends a word straight to the meanings; Don't know starts it in flashcards. " +
+    "Or go through them one by one: related words are grouped together.");
   const row = el("div", "filters");
   function picker(field, caption, values) {
     if (!values.length) return null;
@@ -6814,17 +7171,18 @@ function sortingScreen() {
       : "Nothing waiting here. Every word is placed.";
     go.disabled = !pool.length;
     for (const card of pool.slice(0, 120)) {
-      list.appendChild(listItem({
-        title: withArticle(card),
-        detail: esc(card.en),
-        end: `<span class="badge" style="--c:var(--s4)">${icon("check")}I know it</span>`,
-        onTap: async () => {
-          gradeTriage(card, "knew");
-          await save();
-          flash(`${card.w}: known, so straight to the meanings.`);
-          paint();
-        }
-      }));
+      const row = listItem({ title: withArticle(card), detail: esc(card.en) });
+      const mark = (verdict, text) => async () => {
+        gradeTriage(card, verdict);
+        await save();
+        flash(`${card.w}: ${text}`);
+        paint();
+      };
+      const acts = el("div", "end sort-acts");
+      acts.append(button(icon("close") + "Don't know", "sortmark no", mark("new", "new to you, so flashcards from box 1.")),
+                  button(icon("check") + "Know it", "sortmark yes", mark("knew", "known, so straight to the meanings.")));
+      row.appendChild(acts);
+      list.appendChild(row);
     }
     more.textContent = pool.length > 120 ? `… and ${pool.length - 120} more.` : "";
   }
@@ -6860,6 +7218,41 @@ function settingsScreen() {
   sizeButtons.forEach(b => { b.setAttribute("aria-label", `${b.textContent} words`); seg.appendChild(b); });
   sizes.appendChild(seg);
   nodes.push(sizes);
+
+  // today's two word quests: how many new words, and which way to review
+  const daily = el("div", "card");
+  daily.appendChild(el("h2", "", "New words a day"));
+  daily.appendChild(el("div", "muted", "The first of today's quests: this many words you have not sorted " +
+    "yet, one topic at a time. A word new to you comes back at the end of the round."));
+  const perDay = el("div", "segment");
+  perDay.style.margin = "14px 0 0";
+  const perButtons = NEW_WORDS.map(n => button(String(n), n === newWordsPerDay() ? "on" : "", () => {
+    prefs.newWords = n;
+    savePrefs();
+    perButtons.forEach(b => b.classList.toggle("on", b.textContent === String(n)));
+    flash(`${n} new words a day.`);
+  }));
+  perButtons.forEach(b => { b.setAttribute("aria-label", `${b.textContent} new words a day`); perDay.appendChild(b); });
+  daily.appendChild(perDay);
+  const reviewHead = el("h2", "", "Today's review uses");
+  reviewHead.style.marginTop = "22px";
+  daily.appendChild(reviewHead);
+  daily.appendChild(el("div", "muted", "Start session takes the oldest due words first, with each topic's " +
+    "words together. Sort & filter uses the order, boxes and topics you set on the Words page. " +
+    "Either way a missed word comes back at the end."));
+  const ways = [["session", "Start session"], ["filter", "Sort & filter"]];
+  const way = el("div", "segment");
+  way.style.margin = "14px 0 0";
+  const wayButtons = ways.map(([id, label]) => button(label,
+    (prefs.questReview === "filter" ? "filter" : "session") === id ? "on" : "", () => {
+      prefs.questReview = id;
+      savePrefs();
+      wayButtons.forEach((b, i) => b.classList.toggle("on", ways[i][0] === id));
+      flash(id === "filter" ? "Today's review uses your sort & filter." : "Today's review is a usual session.");
+    }));
+  way.append(...wayButtons);
+  daily.appendChild(way);
+  nodes.push(sectionHead("Today's words"), daily);
 
   if (speech) {
     nodes.push(sectionHead("Listening"));
@@ -8281,8 +8674,8 @@ function infoScreen() {
     const status = el("div", "guide-note", icon(c.due ? "bolt" : c.s0 ? "sort" : "check") +
       `<span><b>${c.due ? `${c.due} word${c.due === 1 ? " is" : "s are"} due now.` :
         c.s0 ? `${c.s0} word${c.s0 === 1 ? " is" : "s are"} waiting to be sorted.` : "You are caught up."}</b> ` +
-      `${c.due ? "Start with today's quests; the first is the due queue, which mixes the exercises each card needs." :
-        c.s0 ? "Sort a small batch, then review only when the app brings it back." :
+      `${c.due ? "Start with today's quests: a few new words first, then the due words, which mix the exercises each card needs." :
+        c.s0 ? "Learn a few new words a day; the app brings them back when they are due." :
         "Reading or Free practice is a good next step."}</span>`);
     nodes.push(status);
   }
@@ -8291,9 +8684,9 @@ function infoScreen() {
   const start = el("div", "card guide-steps");
   for (const [title, detail] of [
     ["Get one collection", "Download it from Sync or load an exported file. Each language keeps its own words and progress."],
-    ["Sort a small batch", "Choose before seeing the meaning: known words go to Level 2, nearly known words to flashcard box 5, and new words to flashcard box 1."],
-    ["Follow today's quests", "Today opens with five quests in course order: the words that are due, the next grammar lesson, the next text, a few sentences and a song. Next in the dock starts the one still to do. Anything you pick under Study counts towards the same quests."],
-    ["Do what is due", "A due date is a local calendar date. Review the queue on the Words page; words not due are deliberately left alone."],
+    ["Learn a few new words a day", "The first quest takes 5 or 10 words still to sort (Settings), one topic at a time, with words you added yourself first. Choose before seeing the meaning: known words go to Level 2, nearly known words to flashcard box 5, new words to flashcard box 1, and those come back once as a flashcard at the end of the round."],
+    ["Follow today's quests", "Today opens with six quests in course order: new words, the words that are due, the next grammar lesson, the next text, a few sentences and a song. Next in the dock starts the one still to do. Anything you pick under Study counts towards the same quests."],
+    ["Do what is due", "A due date is a local calendar date. Start session takes the oldest due words first, each topic's words together; Sort & filter on the Words page picks the order, boxes and topics. Either way a missed word comes back at the end of the session as practice, and its box keeps the first answer."],
     ["Read when a text opens", "A text opens after you have met 80% of its mapped words. Meeting a word once is enough; it does not need to be mastered."],
     ["Sync after studying", "Sync merges card by card. The state with the newest update time wins, including its box and next date."]
   ]) start.appendChild(el("div", "guide-step", `<div><b>${title}</b><span>${detail}</span></div>`));
@@ -9048,51 +9441,292 @@ function playSummary() {
   ]);
 }
 
+/* -------------------------------------------------------------- add a word
+   Type a word and the rest is looked up: the reading texts' dictionary
+   first (meaning, kind of word, article, the level of the first text that
+   uses it and a sentence from that text), then English Wiktionary for a
+   word the texts do not have. The topic comes from the meaning, by the
+   desktop's own rules. Whatever was filled in is marked as suggested and
+   stays editable; Add saves what the form says. */
+// the desktop's topic rules: the English meaning first, and for Turkish the
+// word itself as well. The Turkish words are matched at the start of the
+// word (ev, evler, evde) rather than anywhere in it as on the desktop, where
+// el (hand) put kelebek (butterfly) under the body.
+const TOPIC_RULES = [
+  ["food", "food|eat|drink|meal|bread|cheese|meat|fish|fruit|vegetable|wine|coffee|milk|sugar|salt|pepper|cake|" +
+    "ice cream|breakfast|lunch|dinner|soup|pasta|pizza|apple|potato|tomato|onion|garlic|butter|egg|oil|honey|jam|" +
+    "juice|beer|tea|water|menu|waiter|restaurant|bar|glass|bottle|plate|fork|knife|spoon|cup"],
+  ["family", "family|mother|father|brother|sister|son|daughter|wife|husband|uncle|aunt|cousin|grandmother|" +
+    "grandfather|parent|child|boyfriend|girlfriend|friend"],
+  ["body_health", "head|hair|eye|nose|mouth|ear|neck|shoulder|arm|hand|finger|leg|knee|foot|heart|stomach|back|" +
+    "tooth|body|face|doctor|nurse|hospital|medicine|fever|cough|flu|pain|ill|sick|healthy|pharmacy|prescription"],
+  ["house", "house|home|flat|apartment|room|kitchen|bathroom|bedroom|bed|sofa|chair|table|wardrobe|lamp|window|" +
+    "door|wall|floor|balcony|garden|shower|fridge|oven|mirror|pillow|blanket|roof|rent|lift|stairs|curtain"],
+  ["city_travel", "city|town|street|square|bridge|church|museum|bank|post|pharmacy|hospital|school|university|" +
+    "library|shop|supermarket|market|hotel|station|airport|car|bus|train|plane|ship|bike|ticket|platform|luggage|" +
+    "passport|trip|journey|map|road|park|cinema|theatre|beach|mountain|sea"],
+  ["time", "day|week|month|year|hour|minute|second|morning|afternoon|evening|night|today|tomorrow|yesterday|now|" +
+    "late|early|time|clock|calendar|date|season|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|" +
+    "february|march|april|may|june|july|august|september|october|november|december|weekend"],
+  ["work_study", "work|job|office|company|colleague|boss|salary|meeting|project|profession|client|school|lesson|" +
+    "course|exam|homework|exercise|student|teacher|professor|book|notebook|pen|pencil|page|word|language|degree"],
+  ["clothes", "shirt|t-shirt|trousers|skirt|dress|jacket|coat|hat|shoe|sock|bag|backpack|size|jumper|sweater|" +
+    "jeans|glasses|scarf|glove|belt"],
+  ["weather_nature", "weather|sun|rain|snow|wind|cloud|sky|hot|cold|tree|flower|grass|river|lake|moon|star|air|" +
+    "earth|fog|degree|season"],
+  ["feelings", "happy|sad|angry|tired|bored|afraid|love|hate|like|hope|feel|content|nice|kind|friendly|" +
+    "unpleasant|strange"],
+  ["money", "money|price|cost|pay|cheap|expensive|bill|change|cash|card|receipt|discount|tip|shopping|buy|sell|spend"],
+  ["communication", "say|speak|talk|ask|answer|call|phone|write|read|message|email|letter|repeat|explain|" +
+    "understand|mean|listen|hear"]
+].map(([topic, words]) => [topic, new RegExp("\\b(" + words + ")\\b")]);
+const TR_TOPIC_RULES = [
+  ["food", "yemek|ekmek|su|çay|kahve|süt|peynir|meyve|sebze|et|balık|tatlı|kahvaltı|öğle|akşam yemeği|" +
+    "lokanta|restoran|çorba|pilav"],
+  ["family", "anne|baba|kardeş|abla|abi|dede|nine|teyze|amca|dayı|hala|aile|eş|çocuk|torun|kuzen|gelin|damat"],
+  ["body_health", "baş|göz|el|ayak|kol|bacak|diş|kalp|hasta|ağrı|doktor|eczane|ilaç|hastane|sağlık"],
+  ["house", "ev|oda|mutfak|banyo|yatak|kapı|pencere|masa|sandalye|salon|bahçe|apartman|daire|duvar|çatı"],
+  ["city_travel", "şehir|sokak|cadde|otobüs|tren|uçak|taksi|metro|araba|yol|durak|istasyon|havaalanı|otel|" +
+    "bilet|harita|müze"],
+  ["time", "gün|hafta|ay|yıl|saat|dakika|sabah|akşam|gece|dün|bugün|yarın|şimdi|mevsim|kış|yaz|ilkbahar|sonbahar"],
+  ["work_study", "iş|okul|öğrenci|öğretmen|ders|sınav|ödev|üniversite|ofis|toplantı|kitap|defter|kalem|meslek"],
+  ["clothes", "gömlek|pantolon|elbise|ayakkabı|ceket|etek|çorap|şapka|kazak|kıyafet|palto|mont|eldiven"],
+  ["weather_nature", "hava|yağmur|kar|güneş|rüzgar|bulut|deniz|dağ|orman|göl|nehir|ağaç|çiçek|sıcak|soğuk"],
+  ["money", "para|fiyat|ucuz|pahalı|hesap|banka|kart|indirim|maaş|market|alışveriş|nakit|bozuk para"]
+].map(([topic, words]) => [topic, new RegExp(" (" + words + ")", "u")]);
+const TOPIC_KEYS = [...TOPIC_RULES.map(([topic]) => topic), "general"];
+function classifyTopic(word, english, lang) {
+  const text = ` ${String(english || "").toLowerCase()} `;
+  for (const [topic, rule] of TOPIC_RULES) if (rule.test(text)) return topic;
+  if (lang === "tr") {
+    const native = ` ${String(word || "").toLowerCase()} `;
+    for (const [topic, rule] of TR_TOPIC_RULES) if (rule.test(native)) return topic;
+  }
+  return "general";
+}
+// where a form stands in a text as a word of its own, or -1
+function wordAt(text, form) {
+  if (!form) return -1;
+  for (let from = 0; ;) {
+    const at = text.indexOf(form, from);
+    if (at < 0) return -1;
+    if (!/\p{L}/u.test(text[at - 1] || " ") && !/\p{L}/u.test(text[at + form.length] || " ")) return at;
+    from = at + 1;
+  }
+}
+// the first sentence of a text that uses a word, with its translation when
+// the text gives one sentence by sentence
+function exampleIn(t, lemma, lang) {
+  const forms = Object.entries(t.words || {}).filter(([, l]) => l === lemma).map(([form]) => form)
+    .sort((a, b) => b.length - a.length);
+  for (const [text, en] of (t.p || []).flat()) {
+    const parts = String(text || "").split(/(?<=[.!?…])\s+/u);
+    for (const part of parts) {
+      const low = part.toLocaleLowerCase(lang || undefined);
+      for (const form of forms) {
+        const at = wordAt(low, form);
+        if (at >= 0) return { ex: part, exEn: parts.length === 1 ? en || "" : "", surface: part.slice(at, at + form.length) };
+      }
+    }
+  }
+  return {};
+}
+// an Italian article typed with the word: "la finestra", "l'acqua"
+const IT_ARTICLE = /^(?:(il|lo|la|i|gli|le|un|uno|una)\s+|(l['’]|un['’])\s*)(?=\p{L})/iu;
+const IT_ARTICLES = ["il", "lo", "la", "l'", "i", "gli", "le"];
+function splitArticle(typed, lang) {
+  const m = lang === "it" ? IT_ARTICLE.exec(typed) : null;
+  if (!m) return [typed, ""];
+  const art = (m[1] || m[2]).toLowerCase().replace("’", "'");
+  return [typed.slice(m[0].length).trim(), IT_ARTICLES.includes(art) ? art : ""];
+}
+// Wiktionary's definitions are written out in full ("butterfly, any diurnal,
+// bright-colored, flying insect…"); a card wants the word for it
+const tidyMeaning = text => String(text || "").split(/\s*;\s*/u)
+  .map(part => part.length > 30 ? part.split(/,\s*/u)[0] : part)
+  .filter(part => part && !part.endsWith("…")).slice(0, 3).join("; ") || String(text || "");
+async function wordSuggestion(typed, lang) {
+  const [word, art] = splitArticle(typed.trim(), lang);
+  const out = { typed: word, word, en: "", pos: "", art, cefr: "", topic: "", ex: "", exEn: "", surface: "",
+                from: "", options: [], guess: false };
+  if (!word) return out;
+  const book = await loadBook().catch(() => null);
+  const low = word.toLocaleLowerCase(lang || undefined);
+  let lemma = book && book.dict[low] ? low : "";
+  if (book && !lemma)
+    for (const t of book.texts) if (t.words && book.dict[t.words[low]]) { lemma = t.words[low]; break; }
+  if (lemma) {
+    const [en, pos, dictArt] = book.dict[lemma];
+    Object.assign(out, { word: lemma, en, pos, art: dictArt || art, from: "texts" });
+    const first = book.firstIn[lemma];
+    if (first) Object.assign(out, { cefr: first.level || "" }, exampleIn(first, lemma, lang));
+  } else {
+    const options = await wiktionaryMeanings(word, lang).catch(() => []);
+    out.options = options.map(option => ({ ...option, meaning: tidyMeaning(option.meaning) }));
+    if (options.length)
+      Object.assign(out, { word: options[0].word || word, en: out.options[0].meaning, pos: options[0].pos,
+                           from: "wiktionary", guess: !!options[0].guess });
+  }
+  out.topic = out.en ? classifyTopic(out.word, out.en, lang) : "";
+  return out;
+}
+const POS_CHOICES = ["noun", "verb", "adjective", "adverb", "expression", "pronoun", "preposition",
+                     "conjunction", "number", "other"];
+function setSelect(sel, value) {
+  value = value || "";
+  if (value && ![...sel.options].some(option => option.value === value)) {
+    const option = document.createElement("option");
+    option.value = value; option.textContent = value;
+    sel.appendChild(option);
+  }
+  sel.value = value;
+}
 function addWordScreen() {
   chrome(false);
+  const lang = speechLang();
   const head = pageHead("Add a word",
-    "For something you met today that the list does not have. It starts in " +
-    "the sorting pass and reaches the desktop on the next sync.");
-  const box = el("div", "card");
-  const fields = {};
-  for (const [key, caption, ph] of [["w", "Word", "e.g. la finestra"],
-                                    ["en", "Meaning in English", "e.g. window"],
-                                    ["pos", "Part of speech", "optional"],
-                                    ["ex", "Example sentence", "optional, but it unlocks the gap exercises"]]) {
-    const input = el("input");
-    input.placeholder = ph;
-    input.autocapitalize = "none"; input.spellcheck = false;
-    fields[key] = input;
-    box.appendChild(field(caption, input));
-  }
-  box.lastChild.style.marginBottom = "0";
+    "Type the word: its meaning, kind, level, topic and an example are looked up for you. " +
+    "Check them, change anything, then add it. It comes first in your next new words.");
+  const box = el("div", "card addword");
+  const input = ph => {
+    const node = el("input");
+    node.placeholder = ph;
+    node.autocapitalize = "none"; node.spellcheck = false;
+    return node;
+  };
+  const topics = [...new Set([...TOPIC_KEYS, ...state.cards.map(topicOf)])].sort(topicOrder);
+  const f = {
+    w: input(lang === "it" ? "e.g. finestra, or la finestra" : lang === "tr" ? "e.g. pencere" : "the word"),
+    en: input("e.g. window"),
+    pos: selectFrom([["", "Not set"], ...POS_CHOICES.map(p => [p, p])], () => {}),
+    art: selectFrom([["", "None"], ...IT_ARTICLES.map(a => [a, a])], () => {}),
+    cefr: selectFrom([["", "Not set"], ...["A1", "A2", "B1", "B2", "C1", "C2"].map(l => [l, l])], () => {}),
+    topic: selectFrom(topics.map(t => [t, topicName(t)]), () => {}),
+    ex: input("optional, but it unlocks the gap exercises")
+  };
+  f.topic.value = "general";
+  const labels = { w: field("Word", f.w), en: field("Meaning in English", f.en), pos: field("Kind of word", f.pos),
+    art: field("Article", f.art), cefr: field("Level", f.cefr), topic: field("Topic", f.topic),
+    ex: field("Example sentence", f.ex) };
+  const status = el("div", "lookup muted");
+  const choices = el("div", "lookup-choices hidden");
+  const exEn = el("div", "muted ex-en hidden");
+  const pair = (a, b) => { const row = el("div", "form-pair"); row.append(a, b); return row; };
+  box.append(labels.w, status, choices, labels.en, pair(labels.pos, labels.art), pair(labels.cefr, labels.topic),
+             labels.ex, exEn);
 
-  show([head, box], [
-    button("Back", "back", goBack),
-    button("Add", "primary grow", async () => {
-      const w = fields.w.value.trim(), en = fields.en.value.trim();
-      if (!w || !en) return notify("The word and its English are both needed.");
-      if (state.cards.some(c => c.w.toLowerCase() === w.toLowerCase()))
-        return notify("That word is already in the collection.");
-      const ex = fields.ex.value.trim();
-      const card = { w, en, pos: fields.pos.value.trim(), spos: "", art: "",
-        coll: "", ex, topic: "general", cefr: "", explain: "", explain_native: "",
-        stage: 0, box: 1, mbox: 1, marks: 0, flags: 0, due: todayStr(),
-        reviews: 0, correct: 0, lapses: 0, manual: 1, updated_at: nowStr(),
-        senses: [], sentences: [] };
-      // a gap needs to know where the word sits in the sentence
-      if (ex) {
-        const at = ex.toLowerCase().indexOf(w.toLowerCase());
-        if (at >= 0) card.sentences = [{ it: ex, en: "", surface: ex.slice(at, at + w.length),
-                                         a: at, b: at + w.length, tag: "base" }];
-      }
-      state.cards.push(card);
-      await save();
-      flash(`${w} added. It will appear in the sorting pass.`);
-      home();
-    })
-  ]);
-  setTimeout(() => fields.w.focus(), 60);
+  const touched = new Set();
+  let example = null;              // the looked-up sentence, while the field still holds it
+  const mark = (key, on) => labels[key].classList.toggle("suggested", !!on);
+  const showArticle = () => labels.art.classList.toggle("hidden",
+    !(lang === "it" && (sposFor(f.pos.value) === "noun" || f.art.value)));
+  function put(key, value, force) {
+    if (touched.has(key) && !force) return;
+    if (force) touched.delete(key);
+    if (f[key].tagName === "SELECT") setSelect(f[key], key === "topic" ? value || "general" : value);
+    else f[key].value = value || "";
+    mark(key, !!value && !(key === "topic" && value === "general"));
+  }
+  function apply(s) {
+    for (const key of ["en", "pos", "art", "cefr", "topic"]) put(key, s[key]);
+    if (!touched.has("ex")) {
+      put("ex", s.ex);
+      example = s.ex ? { it: s.ex, en: s.exEn || "", surface: s.surface || "" } : null;
+      exEn.textContent = s.exEn || "";
+      exEn.classList.toggle("hidden", !s.exEn);
+    }
+    showArticle();
+  }
+  for (const key of ["en", "pos", "art", "cefr", "topic", "ex"])
+    f[key].addEventListener(f[key].tagName === "SELECT" ? "change" : "input", () => {
+      touched.add(key); mark(key, false);
+      if (key === "ex") { example = null; exEn.classList.add("hidden"); }
+      // a meaning typed by hand still gets its topic
+      if (key === "en" && !touched.has("topic")) put("topic", classifyTopic(f.w.value, f.en.value, lang));
+      showArticle();
+    });
+
+  let looked = "", ticket = 0, timer = null;
+  async function lookup() {
+    clearTimeout(timer);
+    const typed = f.w.value.trim();
+    if (typed === looked) return;
+    looked = typed;
+    const mine = ++ticket;
+    choices.classList.add("hidden");
+    choices.innerHTML = "";
+    if (!typed) { status.innerHTML = ""; apply({}); return; }
+    status.innerHTML = `${icon("search")}<span>Looking up ${esc(typed)}…</span>`;
+    let s;
+    try { s = await wordSuggestion(typed, lang); }
+    catch { s = { typed, word: typed, options: [] }; }
+    if (mine !== ticket) return;
+    apply(s);
+    const existing = findCard(s.typed) || (s.word && findCard(s.word));
+    status.innerHTML = existing
+      ? `${icon("alert")}<span><b>Already in your words:</b> ${withArticle(existing)}, ${esc(existing.en)}</span>`
+      : !s.en ? `${icon("info")}<span>${navigator.onLine === false
+          ? "Offline, so nothing was looked up. Fill in the meaning yourself."
+          : "Nothing found for this word. Fill in the meaning yourself."}</span>`
+      : `${icon("check")}<span>${s.from === "texts" ? "Found in your reading texts" : "From Wiktionary"}` +
+        `${s.guess ? ", as a likely dictionary form" : ""}. Check it and change anything.</span>`;
+    // the dictionary form, and Wiktionary's other meanings, a tap away
+    const options = s.options && s.options.length ? s.options
+      : s.word && s.word !== s.typed ? [{ word: s.word, pos: s.pos, meaning: s.en }] : [];
+    if (options.length > 1 || (options[0] && options[0].word !== s.typed)) {
+      choices.appendChild(el("div", "lookup-head", options.length > 1 ? "Meanings found · tap one to use it"
+        : "Its dictionary form · tap to use it"));
+      options.forEach((option, i) => {
+        const pick = button(`<b>${esc(option.word)}</b><span>${esc([option.pos, option.meaning].filter(Boolean).join(" · "))}</span>`,
+          "lookup-choice" + (i === 0 && options.length > 1 ? " on" : ""), () => {
+            if (option.word && option.word !== f.w.value.trim()) { f.w.value = option.word; looked = option.word; }
+            put("en", option.meaning, true); put("pos", option.pos, true);
+            if (!touched.has("topic")) put("topic", classifyTopic(option.word, option.meaning, lang));
+            showArticle();
+            choices.querySelectorAll(".lookup-choice").forEach(b => b.classList.toggle("on", b === pick));
+          });
+        choices.appendChild(pick);
+      });
+      choices.classList.remove("hidden");
+    }
+  }
+  f.w.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(lookup, 650); });
+  f.w.addEventListener("change", lookup);
+  f.w.addEventListener("keydown", e => { if (e.key === "Enter") lookup(); });
+
+  async function add() {
+    const [w, typedArt] = splitArticle(f.w.value.trim(), lang);
+    const en = f.en.value.trim();
+    if (!w || !en) return notify("The word and its English are both needed.");
+    if (findCard(w)) return notify("That word is already in the collection.");
+    let pos = f.pos.value;
+    const art = lang === "it" ? f.art.value || typedArt : "";
+    if (art && !pos) pos = "noun";
+    const spos = sposFor(pos);
+    const ex = f.ex.value.trim();
+    const card = { w, en, pos, spos, art: spos === "noun" ? art : "", coll: "", ex,
+      topic: f.topic.value || "general", cefr: f.cefr.value, explain: "", explain_native: "",
+      stage: 0, box: 1, mbox: 1, marks: 0, flags: 0, due: todayStr(),
+      reviews: 0, correct: 0, lapses: 0, manual: 1, updated_at: nowStr(),
+      senses: [], sentences: [] };
+    // a gap needs to know where the word sits in the sentence
+    if (ex) {
+      const found = example && example.it === ex;
+      const surface = found && example.surface ? example.surface : w;
+      const low = ex.toLocaleLowerCase(lang || undefined), form = surface.toLocaleLowerCase(lang || undefined);
+      let at = wordAt(low, form);
+      if (at < 0) at = low.indexOf(form);
+      if (at >= 0) card.sentences = [{ it: ex, en: found ? example.en : "", surface: ex.slice(at, at + form.length),
+                                       a: at, b: at + form.length, tag: "base" }];
+    }
+    state.cards.push(card);
+    await save();
+    flash(`${w} added. It comes first in your next new words.`);
+    addWordScreen();            // a clean form for the next one
+  }
+
+  show([head, box], [button("Back", "back", goBack), button("Add", "primary grow", add)]);
+  setTimeout(() => f.w.focus(), 60);
 }
 
 /* ------------------------------------------------------------ collections

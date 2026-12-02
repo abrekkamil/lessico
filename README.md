@@ -129,10 +129,28 @@ the next one, and then each card takes whichever answer was later.
 
 The phone has the sorting pass too: the word alone, and you answer *I know
 this*, *Hint* or *New to me*. It is the quickest way to place a fresh list, and
-it works on a walk.
+it works on a walk. Every day it comes as the **New words** quest: 5 or 10
+words (Settings), one topic at a time so the words met together belong
+together. Words you added yourself come first, then the topic you sorted
+last until it runs out, then the biggest topic; inside a topic the easier
+levels come first. A word that was new to you, or nearly known, comes back
+once as a flashcard after the others (its first review, and a graded one),
+and a word you miss there comes back again, as practice. The round ends
+with the words you met and where each one went. New words no longer turn
+up in the review session: the daily quest is where they come in.
 
-**Add a word** on the Words page takes something you met during the day. It
-starts in the sorting pass, and the desktop adopts it on the next sync,
+**Add a word** on the Words page takes something you met during the day.
+Type the word (for Italian *la finestra* works too: the article is kept
+apart) and the rest is looked up: the reading texts' dictionary first, for
+the meaning, kind of word, article, the level of the first text that uses
+it and a sentence from that text with its translation; English Wiktionary
+for a word the texts do not have, with its dictionary form and other
+meanings a tap away. The topic comes from the meaning by the desktop's own
+rules (for Turkish the word itself is checked too, at the start of the
+word). Everything filled in is marked *suggested* and stays editable; a
+word already in your list is flagged; *Add* saves what the form says and
+clears it for the next one. The word starts in the sorting pass, first in
+your next new words, and the desktop adopts it on the next sync,
 rebuilding the gap sentence from your example. Another phone on the same
 collection takes it in on its next sync too, without waiting for the desktop.
 Downloading the words again keeps words made on the phone that the desktop
@@ -151,19 +169,22 @@ outlined. A finished quest moves under **Done today** as a smaller card that
 says what comes next in that study, with a button for it (40 still due:
 Another 30; Next: the next lesson or text; the last song: Another song):
 
-1. **Words**: review the words that are due, one session (as many as the
-   session size in Settings), or sort new ones when nothing is due.
-2. **Grammar**: the next lesson in course order, or a lesson whose review is due.
-3. **Reading**: the next text.
-4. **Sentences**: build five (free practice counts too).
-5. **Songs**: listen to a song, which counts once it has played for a minute,
+1. **New words**: learn 5 or 10 words still to sort, one topic at a time.
+2. **Words**: review the words that are due, one session (as many as the
+   session size in Settings), as a usual session or as your Sort & filter
+   (Settings).
+3. **Grammar**: the next lesson in course order, or a lesson whose review is due.
+4. **Reading**: the next text.
+5. **Sentences**: build five (free practice counts too).
+6. **Songs**: listen to a song, which counts once it has played for a minute,
    or play one of its games.
 
 Whatever you study counts, from a card or from anywhere else: a lesson picked
 on the Grammar page, a text from Reading or a song ticks the same quest, so
-you choose what to study and the day still moves. The sixth card, **Today so
-far**, counts the day study by study in things done: different words
-reviewed, grammar lessons studied, texts read, sentences built and songs, and **Last 7 days** below it shows a
+you choose what to study and the day still moves. The last card, **Today so
+far**, counts the day study by study in things done: new words met,
+different words reviewed, grammar lessons studied, texts read, sentences
+built and songs, and **Last 7 days** below it shows a
 column a day, stacked by study, with today on the right (both open Progress).
 The language and the sync button sit at the top of Today.
 
@@ -172,7 +193,7 @@ quests are left. **Study** holds every study on one page, a tile each in its
 colour: Words, Reading, Grammar, Songs, Sentences, Free practice, the grammar
 tables and Add a word; its badge is the words due, and it stays lit inside
 any study's page. **Next**, in the middle, starts the next quest of
-the day from anywhere, in that quest's colour. Once all five are done it
+the day from anywhere, in that quest's colour. Once all six are done it
 offers the most useful extra round and names it: the words still due
 (**951 due**), then the next grammar lesson (**Lesson 3**), the **Next text**,
 or **A song**.
@@ -181,8 +202,20 @@ or **A song**.
 sync has failed. A screen opened from a page (songs, settings, sorting…)
 goes back to that page.
 
-**Words** has the due count and Start session, a tile for each exercise,
-**All your words**, Free practice, Add a word and the word ladder. **Reading**
+**Words** has the due count with two ways through it, **Start session** and
+**Sort & filter**, a tile for each exercise, **All your words**, Free
+practice, Add a word and the word ladder.
+
+**Start session** takes the oldest due words first (up to half of it words
+not reviewed yet), with each topic's words side by side. **Sort & filter**
+takes the same due words in the order you choose (oldest due, newest due,
+A–Z, or by topic) from the boxes you choose (each flashcard box, each
+Level 2 box and Writing, with *Just learned* for box 1 and *Higher boxes*
+for the rest) and the topics you choose. Its choices are kept for each
+language, and answers move boxes as in any session; it is not free
+practice. In both, and in the single-exercise rounds, a word you miss comes
+back at the end of the session, up to three more times, until it is right.
+Those goes are practice: the box keeps what the first answer did. **Reading**
 has the texts, your reading words and Songs. **Grammar** has the lessons, the
 grammar tables and Build sentences.
 
@@ -221,8 +254,9 @@ answer still comes back the next day or the same day. These are the phone's
 days; an answer given on the desktop uses the desktop's own, shorter ones.
 
 **Sort** on the Words page opens the waiting list rather than showing words
-at random. Filter by part of speech, level or topic, tap anything you already
-know, and sort the rest one by one.
+at random. Filter by part of speech, level or topic, mark each word with
+**Know it** (straight to the meanings) or **Don't know** (flashcards from
+box 1), and sort the rest one by one.
 
 Each collection is stored separately, so Italian and Turkish can both live on
 the phone without disturbing each other. The language button at the top of
@@ -285,12 +319,15 @@ added to Windows under Settings › Time & language › Speech › Add voices.
 
 ## Settings
 
-**Settings**, under More, keeps two things for this
+**Settings**, under More, keeps these for this
 phone, for every language on it:
 
 * **Words in a session**: 10, 20, 30 or 50. It sets the length of a session,
   a sorting round and a round of free practice. Up to half of a session can be
   words not studied yet.
+* **New words a day**: 5 or 10, the size of the New words quest.
+* **Today's review uses**: Start session, or your Sort & filter from the
+  Words page.
 * **Voice**: every voice the phone has for the language open now, with
   *Automatic* (the best one) at the top. Tap one to choose it and hear it.
   Voices belong to each device, so each phone keeps its own choice. The

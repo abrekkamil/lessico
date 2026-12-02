@@ -801,6 +801,9 @@
   .song-video > button { align-self:flex-start; }
   .song-video-tools { display:flex; flex-wrap:wrap; gap:6px; }
   .song-video-tools button { min-height:0; }
+  .focus-options { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+  .focus-options button { flex:1 1 auto; min-height:46px; font-size:16px; }
+  .focus-options button.on { color:#111219; background:var(--text); }
   .item .song-remove { width:38px; height:38px; min-height:0; padding:0; border-radius:50%; color:var(--faint);
     background:none; }
   .item .song-remove svg { width:18px; height:18px; }
@@ -2070,9 +2073,12 @@ function todaysPath() {
   }
 
   const practised = did("sentences") + did("practice");
+  const theme = sentenceTopicToday(topics);
   steps.push({ kind: "Sentences", icon: "write", colour: "var(--a-practice)", title: `Build ${PATH_PRACTICE} sentences`,
-    detail: "Free practice counts too", next: "Another round, or free practice", more: "Another round",
-    have: Math.min(practised, PATH_PRACTICE), goal: PATH_PRACTICE, minutes: 4, go: sentencePracticeScreen });
+    detail: theme ? `On today's grammar: ${theme.title_target}` : "Free practice counts too",
+    next: theme ? `Another round on ${theme.title_target}` : "Another round, or free practice", more: "Another round",
+    have: Math.min(practised, PATH_PRACTICE), goal: PATH_PRACTICE, minutes: 4,
+    go: theme ? () => sentenceTopicRound(theme) : sentencePracticeScreen });
 
   const listened = did("listening") + did("songs") > 0;
   const songs = Object.values(isRecord(state.songs) ? state.songs : {})
@@ -2084,6 +2090,27 @@ function todaysPath() {
       : songs[0]?.track ? `Last time: ${songs[0].track}` : "Follow the lyrics and sing along",
     have: listened ? 1 : 0, goal: 1, minutes: 4, go: songScreen });
   return steps;
+}
+
+/* The grammar topic the sentences of the day practise: the one studied
+   today, or else the one the grammar quest leads to. */
+function sentenceTopicToday(topics) {
+  const studied = topics.filter(topic => agoDay(grammarProgressOf(topic.id)?.last_studied || "") === "today")
+    .sort((a, b) => grammarProgressOf(b.id).last_studied.localeCompare(grammarProgressOf(a.id).last_studied))[0];
+  return studied || topics.find(topic => grammarStatus(grammarProgressOf(topic.id))[0] === "Review due") ||
+    topics.find(topic => grammarProgressOf(topic.id) && !grammarProgressOf(topic.id).completed_at) ||
+    topics.find(topic => !grammarProgressOf(topic.id)?.completed_at) || null;
+}
+// a round of sentences on one grammar topic, each asking for that topic's word
+async function sentenceTopicRound(entry) {
+  let data;
+  try { data = await loadSentencePracticeData(); }
+  catch { return sentencePracticeScreen(); }
+  const pool = data.items.filter(item => item.topic_id === entry.id);
+  if (!pool.length) return sentencePracticeScreen();
+  prefs.sentences = { ...(prefs.sentences || {}), topic: entry.id };
+  savePrefs();
+  startSentenceRound(pool, "form");
 }
 
 // one arc of the ring per quest, lit as far as that quest has got
@@ -8131,7 +8158,8 @@ function grammarStepSummary() {
   const hasNext = nextStep < plan.steps.length;
   show([pageHead("Step complete", step.title),
     el("div", "card grammar-step-copy", `${firstTry} of ${results.length} correct on the first try.`),
-    button("Review this step", "soft", () => grammarStepScreen(plan, stepIndex))],
+    button("Review this step", "soft", () => grammarStepScreen(plan, stepIndex)),
+    button(icon("write") + "Build sentences on this", "soft", () => sentenceTopicRound(plan.entry))],
     [button("Lesson", "back", () => grammarTopicScreen(plan.entry, plan.topic)),
       hasNext ? button("Next step", "primary grow", () => grammarStepScreen(plan, nextStep))
         : button("Final test", "primary grow", () => grammarFinalScreen(plan))]);
@@ -8361,7 +8389,7 @@ function sentenceFormKey(value, language) {
 function turkishProgressiveHint(task, answer) {
   // the lessons have called this tense present_progressive and present_continuous
   const match = /^indicative\.present_(?:progressive|continuous)\.(\d(?:sg|pl))\.(affirmative|negative)$/u
-    .exec(task.form?.form_key || "");
+    .exec(task.focus?.form_key || task.form?.form_key || "");
   if (task.language !== "tr" || !match) return "";
   const typed = sentenceFormKey(answer, "tr");
   if (!typed.includes("yor")) return "Use the -yor form for this prompt.";
@@ -8388,7 +8416,7 @@ async function sentencePracticeScreen() {
     return home();
   }
 
-  const availableForms = all.filter(item => item.form).length;
+  const availableForms = all.filter(focusOf).length;
   const p = { mode: availableForms ? "mixed" : "order", topic: "",
               ...(prefs.sentences || {}) };
   if (!availableForms && p.mode !== "order") p.mode = "order";
@@ -8399,7 +8427,7 @@ async function sentencePracticeScreen() {
   if (p.topic && !topicMap.has(p.topic)) p.topic = "";
   const remember = () => { prefs.sentences = { ...p }; savePrefs(); };
   const matching = () => all.filter(item => (!p.topic || item.topic_id === p.topic) &&
-    (p.mode === "form" ? !!item.form : true));
+    (p.mode === "form" ? !!focusOf(item) : true));
 
   const filters = el("div", "filters");
   if (topicOptions.length > 1) {
@@ -8411,8 +8439,9 @@ async function sentencePracticeScreen() {
   const modes = el("div", "segment");
   const modeRows = [
     ["order", "Put in order", "Every word is supplied. Tap the pieces to make the sentence."],
-    ["form", "Form + order", "Type the correct verb form, then place it in the sentence."],
-    ["mixed", "Mixed", "A round with both ordering and verb-form questions."],
+    ["form", "Focus + order", "Type or choose the word the grammar topic is about (a verb form, an article, " +
+      "an ending), then place it in the sentence."],
+    ["mixed", "Mixed", "A round with both: half the sentences put in order, half with a word to type or choose."],
   ];
   const modeButtons = modeRows.map(([id, label]) => {
     const control = button(label, "", () => { p.mode = id; remember(); paint(); });
@@ -8433,9 +8462,7 @@ async function sentencePracticeScreen() {
       ? `${rows.length} reviewed sentence${rows.length === 1 ? "" : "s"} match. ` +
         `This round uses ${count}.`
       : "No sentences match. Choose another topic or mode.";
-    about.textContent = modeRows.find(([id]) => id === p.mode)[2] +
-      (availableForms ? ` ${availableForms} reviewed verb-form sentences are available.`
-        : " Verb-form practice will appear when this language has reviewed verb paradigms.");
+    about.textContent = modeRows.find(([id]) => id === p.mode)[2];
     go.disabled = !rows.length;
     go.textContent = rows.length ? `Build ${count} sentences` : "Start";
   }
@@ -8447,13 +8474,26 @@ async function sentencePracticeScreen() {
        [button("Back", "back", goBack), go]);
 }
 
+/* What a sentence asks for under its grammar topic: a word to type (a verb
+   form, an article, a plural, a case form) or one of a few to choose
+   (macchina or macchino, c’è or ci sono). A word-order topic has none: its
+   order is the point. Older data had only verb and case forms. */
+function focusOf(item) {
+  if (item.focus) return item.focus.kind === "order" ? null : item.focus;
+  const form = item.form;
+  return form ? { kind: "type", piece_index: form.piece_index, surface: form.surface,
+    answers: form.accepted_answers?.length ? form.accepted_answers : [form.surface], base: form.lemma,
+    cue_en: `the right form of ${form.lemma}`, form_key: form.form_key } : null;
+}
 function makeSentenceTasks(pool, mode) {
   const total = Math.min(SENTENCE_ROUND_SIZE, pool.length);
+  // a topic whose focus is the order itself plays its sentences in order
+  if (mode !== "order" && !pool.some(focusOf)) mode = "order";
   if (mode === "form")
-    return shuffle(pool.filter(item => item.form)).slice(0, total)
+    return shuffle(pool.filter(focusOf)).slice(0, total)
       .map(item => ({ ...item, challenge: "form" }));
   if (mode === "mixed") {
-    const forms = shuffle(pool.filter(item => item.form));
+    const forms = shuffle(pool.filter(focusOf));
     const formCount = Math.min(forms.length, Math.max(1, Math.floor(total / 2)));
     const chosenForms = forms.slice(0, formCount);
     const used = new Set(chosenForms.map(item => item.id));
@@ -8492,9 +8532,10 @@ function sentenceScore(task, right) {
 }
 
 function sentenceQuestion(task) {
-  const formMode = task.challenge === "form" && task.form;
+  const focus = task.challenge === "form" ? focusOf(task) : null;
+  const formMode = !!focus, choosing = formMode && focus.kind === "choose";
   const canonical = task.pieces.map((text, index) => ({
-    id: `${task.id}.piece.${index + 1}`, text, index, form: !!formMode && index === task.form.piece_index,
+    id: `${task.id}.piece.${index + 1}`, text, index, form: formMode && index === focus.piece_index,
   }));
   // Duolingo-style extra tiles that do not belong (another form of the same
   // verb or noun); only in “Put in order”, where every form is given.
@@ -8509,27 +8550,45 @@ function sentenceQuestion(task) {
     [bank[0], bank[1]] = [bank[1], bank[0]];
   const initialBank = bank.slice();
 
-  const meta = metaLine(`Sentence practice · ${formMode ? "form + order" : "put in order"}`);
+  const meta = metaLine(`Sentence practice · ${formMode ? "focus + order" : "put in order"}`);
   const prompt = el("div", "prompt", esc(task.meaning_en));
   const sub = el("div", "sub", esc(`${task.cefr} · ${task.topic_title_en || "Grammar example"}`));
   const face = faceCard([prompt, sub], "text compact");
   const explicitPlural = formMode && task.language === "tr" &&
-    /^indicative\.present_(?:progressive|continuous)\.3pl\./u.test(task.form.form_key);
+    /^indicative\.present_(?:progressive|continuous)\.3pl\./u.test(focus.form_key || "");
   const instruction = el("div", "instruction", formMode
-    ? `Type the correct form of <b>${esc(task.form.lemma)}</b>, then use every piece.` +
+    ? `${choosing ? "Choose" : "Type"} <b>${esc(focus.cue_en)}</b>, then use every piece.` +
       (explicitPlural ? " Include the plural ending -lar." : "")
     : extras.length
       ? `Tap the pieces to build the sentence. ${extras.length === 1 ? "One piece does" : "Two pieces do"} not belong.`
       : "Tap every piece to build the target-language sentence.");
-  const formCue = formMode ? el("div", "sentence-form-cue",
-    `Correct form of <b>${esc(task.form.lemma)}</b>`) : null;
-  const formInput = formMode ? el("input") : null;
+  const formCue = formMode && !choosing ? el("div", "sentence-form-cue",
+    `<b>${esc(focus.base)}</b> → ${esc(focus.cue_en)}`) : null;
+  const formInput = formMode && !choosing ? el("input") : null;
   if (formInput) {
-    formInput.placeholder = `type the form of ${task.form.lemma}`;
-    formInput.setAttribute("aria-label", `Correct form of ${task.form.lemma}`);
+    formInput.placeholder = `type ${focus.cue_en}`;
+    formInput.setAttribute("aria-label", focus.cue_en);
     formInput.autocapitalize = "none"; formInput.autocomplete = "off";
     formInput.autocorrect = "off"; formInput.spellcheck = false; formInput.enterKeyHint = "go";
   }
+  // a choice of a few words instead of typing (macchina or macchino)
+  let chosen = "";
+  const choice = choosing ? el("div", "segment focus-options") : null;
+  if (choice) {
+    choice.setAttribute("role", "group");
+    choice.setAttribute("aria-label", focus.cue_en);
+    for (const option of focus.options) {
+      const pick = button(esc(option), "", () => {
+        if (done) return;
+        chosen = option;
+        choice.querySelectorAll("button").forEach(other => other.classList.toggle("on", other === pick));
+        render();
+      });
+      pick.type = "button";
+      choice.appendChild(pick);
+    }
+  }
+  const focusValue = () => choosing ? chosen : formInput ? formInput.value.trim() : "";
   const board = el("div", "sentence-board");
   const tray = el("div", "sentence-zone");
   tray.setAttribute("role", "group"); tray.setAttribute("aria-label", "Your sentence");
@@ -8557,9 +8616,9 @@ function sentenceQuestion(task) {
         ? text.charAt(0).toLocaleLowerCase(task.language === "tr" ? "tr-TR" : "it-IT") + text.slice(1)
         : text;
     }
-    const value = formInput.value.trim();
+    const value = focusValue();
     const punctuation = (piece.text.match(/[,;:]$/u) || [""])[0];
-    return `${task.form.lemma} → ${value || "…"}${punctuation}`;
+    return `${focus.base} → ${value || "…"}${punctuation}`;
   }
   function movePiece(piece, fromTray) {
     if (done) return;
@@ -8596,8 +8655,7 @@ function sentenceQuestion(task) {
     tray.classList.toggle("answering", !!placed.length);
     undo.disabled = done || !history.length; reset.disabled = done || !placed.length;
     pieceCount.textContent = `${placed.length} of ${canonical.length}`;
-    check.disabled = done || placed.length !== canonical.length ||
-      (!!formInput && !formInput.value.trim());
+    check.disabled = done || placed.length !== canonical.length || (formMode && !focusValue());
   }
   function undoMove() {
     if (done || !history.length) return;
@@ -8613,21 +8671,23 @@ function sentenceQuestion(task) {
         sentenceFormKey(piece.text, task.language) === sentenceFormKey(order[index].text, task.language)));
   }
   function formCorrect() {
-    const accepted = task.form?.accepted_answers?.length
-      ? task.form.accepted_answers : [task.form?.surface];
-    return !formInput || accepted.some(answer =>
-      sentenceFormKey(formInput.value, task.language) === sentenceFormKey(answer, task.language));
+    return !formMode || focus.answers.some(answer =>
+      sentenceFormKey(focusValue(), task.language) === sentenceFormKey(answer, task.language));
   }
   function firstPieceHint() {
-    return canonical[0].form ? "The verb goes first." : `It starts with “${canonical[0].text}”.`;
+    return canonical[0].form ? `${focus.base} goes first.` : `It starts with “${canonical[0].text}”.`;
   }
   function showHint() {
     if (done) return;
     aided = true;
-    if (formInput && !formCorrect()) {
-      const chars = Array.from(task.form.surface);
+    if (formMode && !formCorrect()) {
+      if (choosing) {
+        feedback.textContent = "Look at the other words of the sentence: they show which one fits.";
+        return;
+      }
+      const chars = Array.from(focus.surface);
       const cue = turkishProgressiveHint(task, formInput.value);
-      feedback.textContent = (cue ? cue + " " : "") + `The form starts with “${chars[0]}” and has ${chars.length} ` +
+      feedback.textContent = (cue ? cue + " " : "") + `It starts with “${chars[0]}” and has ${chars.length} ` +
         `${chars.length === 1 ? "character" : "characters"}.`;
     } else {
       feedback.textContent = firstPieceHint();
@@ -8641,15 +8701,16 @@ function sentenceQuestion(task) {
     if (attempts >= 3) return settle(false);
     const left = 3 - attempts;
     if (goodOrder && !goodForm)
-      feedback.textContent = `The word order is right. Check the form of ${task.form.lemma}. ${left} ${left === 1 ? "try" : "tries"} left.`;
+      feedback.textContent = `The word order is right. Check ${focus.cue_en}. ${left} ${left === 1 ? "try" : "tries"} left.`;
     else if (placed.some(piece => piece.extra))
       feedback.textContent = `One of the pieces you used does not belong in this sentence. ${left} ${left === 1 ? "try" : "tries"} left.`;
-    else if (!goodOrder && goodForm && formInput)
-      feedback.textContent = `The verb form is right. Move the pieces into a more natural order. ${left} ${left === 1 ? "try" : "tries"} left.`;
-    else
-      feedback.textContent = `Not quite. Check ${formInput ? "the verb form and " : ""}the word order. ` +
+    else if (!goodOrder && goodForm && formMode)
+      feedback.textContent = `${choosing ? "Your choice" : "The word you typed"} is right. Move the pieces into a more natural order. ` +
         `${left} ${left === 1 ? "try" : "tries"} left.`;
-    if (!goodForm) {
+    else
+      feedback.textContent = `Not quite. Check ${formMode ? focus.cue_en + " and " : ""}the word order. ` +
+        `${left} ${left === 1 ? "try" : "tries"} left.`;
+    if (!goodForm && formInput) {
       const cue = turkishProgressiveHint(task, formInput.value);
       if (cue) feedback.textContent += " " + cue;
     }
@@ -8659,9 +8720,15 @@ function sentenceQuestion(task) {
     done = true;
     if (!right) {
       placed = canonical.slice(); bank = [];
-      if (formInput) formInput.value = task.form.surface;
+      if (formInput) formInput.value = focus.surface;
+      if (choosing) chosen = focus.surface;
     }
     if (formInput) formInput.disabled = true;
+    if (choice) choice.querySelectorAll("button").forEach(option => {
+      option.disabled = true;
+      option.classList.toggle("on", sentenceFormKey(option.textContent, task.language) ===
+        sentenceFormKey(focus.surface, task.language));
+    });
     render();
     feedback.innerHTML = right
       ? `<b class="good">Correct.</b>${attempts || aided ? " You worked it out." : " First try."}`
@@ -8686,6 +8753,7 @@ function sentenceQuestion(task) {
   }
   const nodes = [meta, face, instruction];
   if (formCue) nodes.push(formCue, answerWithLetters(formInput, task.language));
+  if (choice) nodes.push(choice);
   nodes.push(board, feedback);
   show(nodes, [hint, check]);
   render();

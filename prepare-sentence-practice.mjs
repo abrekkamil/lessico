@@ -167,8 +167,97 @@ function turkishQuestionDistractors(bare) {
   return [];
 }
 
+// Extra tiles for “Put in order”, focus word first.
+function extraTiles(language, bare, form, caseSlot, frames, paradigms) {
+  const taken = new Set(bare.map(piece => fold(piece, language)));
+  let distractors = [];
+  if (form?.verb_id)
+    distractors = paradigmDistractors(paradigms.get(form.verb_id) || new Map(), form.form_key, form.surface, language);
+  if (!distractors.length && language === "tr") distractors = turkishQuestionDistractors(bare);
+  if (!distractors.length && caseSlot)
+    distractors = ["dative", "locative", "ablative", "accusative"].filter(kind => kind !== caseSlot.kind)
+      .map(kind => caseSlot.forms[kind]).filter(Boolean).slice(0, 2);
+  if (!distractors.length && language === "tr")
+    for (const piece of bare) {
+      const found = yorDistractors(fold(piece, "tr"));
+      if (found.length) { distractors = found; break; }
+    }
+  if (!distractors.length && language === "it" && bare.some(word => fold(word, "it") === "non") &&
+      !bare.some(word => fold(word, "it") === "no"))
+    distractors = ["no"];
+  if (!distractors.length && language === "it")
+    for (const family of FAMILIES) {
+      const piece = bare.find(word => family.includes(fold(word, "it")));
+      if (piece) { distractors = family.filter(other => other !== fold(piece, "it")).slice(0, 2); break; }
+    }
+  if (!distractors.length && language === "it") distractors = italianDistractors(bare, frames);
+  return [...new Set(distractors.map(value => isName(value, language) ? value : fold(value, language)))]
+    .filter(value => !taken.has(fold(value, language))).slice(0, 2);
+}
+// Other natural orders: a time word may also lead the sentence (Turkish:
+// swap it with the subject; Italian: move it from the end to the front).
+function otherOrders(language, bare) {
+  const orders = [];
+  const low = bare.map(piece => fold(piece, language));
+  if (language === "tr" && low.length > 2 && TIME.tr.includes(low[1]) &&
+      (SUBJECTS.tr.includes(low[0]) || isName(bare[0], "tr")))
+    orders.push([1, 0, ...low.slice(2).map((_, i) => i + 2)]);
+  if (language === "it" && low.length > 2 && TIME.it.includes(low.at(-1)))
+    orders.push([low.length - 1, ...low.slice(0, -1).map((_, i) => i)]);
+  return orders;
+}
+/* What a sentence asks for under its topic: a word to type (a verb form, an
+   article, a plural, a case form) or to choose (macchina or macchino, c’è or
+   ci sono, var or yok), or only the order itself. A focus of two words
+   (ci sono) becomes one piece. */
+function resolveFocus(item, spec) {
+  if (!spec) return null;
+  if (spec.kind === "order") return { kind: "order" };
+  if (!["type", "choose"].includes(spec.kind) || !spec.piece || !spec.base || !spec.cue_en)
+    throw new Error(`Incomplete focus in ${item.id}`);
+  const language = item.language, want = fold(spec.piece, language);
+  const words = spec.piece.trim().split(/\s+/u).length;
+  if (words > 1) {
+    for (let i = 0; i + words <= item.pieces.length; i++) {
+      const joined = item.pieces.slice(i, i + words).map(barePiece).join(" ");
+      if (fold(joined, language) !== want) continue;
+      if (item.orders?.length) throw new Error(`Cannot join the focus pieces of ${item.id}: it has other orders`);
+      const tail = (item.pieces[i + words - 1].match(/[,;:]$/u) || [""])[0];
+      item.pieces.splice(i, words, joined + tail);
+      if (item.form && item.form.piece_index >= i + words) item.form.piece_index -= words - 1;
+      else if (item.form && item.form.piece_index >= i) delete item.form;
+      break;
+    }
+  }
+  const at = Number.isInteger(spec.index) ? spec.index
+    : item.pieces.findIndex(piece => fold(barePiece(piece), language) === want);
+  if (at < 0 || fold(barePiece(item.pieces[at] || ""), language) !== want)
+    throw new Error(`Focus “${spec.piece}” is not a piece of ${item.id}`);
+  const surface = barePiece(item.pieces[at]);
+  const answers = spec.answers?.length ? spec.answers : [surface];
+  const focus = { kind: spec.kind, piece_index: at, surface, answers, base: spec.base, cue_en: spec.cue_en };
+  if (spec.kind === "choose") {
+    const options = [...new Set(spec.options || [])];
+    if (options.length < 2 || !options.some(option => answers.some(answer => fold(option, language) === fold(answer, language))))
+      throw new Error(`The choices of ${item.id} do not include its answer`);
+    focus.options = options;
+  }
+  return focus;
+}
+// A verb form or a Turkish case form found in a lesson example is a focus too.
+function focusFromForm(form) {
+  return { kind: "type", piece_index: form.piece_index, surface: form.surface, answers: form.accepted_answers,
+    base: form.lemma, cue_en: form.verb_id ? `the right form of ${form.lemma}` : `${form.lemma} with the right ending`,
+    form_key: form.form_key };
+}
+
 const index = await readJson(path.join(root, "grammar", "index.json"));
 const buildFile = await readJson(path.join(root, "grammar", "example-builds.json"));
+// What each sentence asks for under its topic, and sentences written to bring
+// every topic to ten: grammar/sentence-focus.json, kept by hand.
+const focusFile = await readJson(path.join(root, "grammar", "sentence-focus.json"));
+if (focusFile.schema_version !== "lessico-sentence-focus-v1") throw new Error("Unknown sentence-focus.json format");
+const MIN_PER_TOPIC = 10;
 const items = [];
 const seen = new Set();
 
@@ -269,44 +358,11 @@ for (const entry of (index.topics || []).filter(topic => topic.status === "ready
       };
     }
 
-    // Extra tiles for “Put in order”, focus word first.
     const bare = pieces.map(barePiece);
-    const taken = new Set(bare.map(piece => fold(piece, language)));
-    let distractors = [];
-    if (form?.verb_id)
-      distractors = paradigmDistractors(paradigms.get(form.verb_id) || new Map(), form.form_key, form.surface, language);
-    if (!distractors.length && language === "tr") distractors = turkishQuestionDistractors(bare);
-    if (!distractors.length && caseSlot)
-      distractors = ["dative", "locative", "ablative", "accusative"].filter(kind => kind !== caseSlot.kind)
-        .map(kind => caseSlot.forms[kind]).filter(Boolean).slice(0, 2);
-    if (!distractors.length && language === "tr")
-      for (const piece of bare) {
-        const found = yorDistractors(fold(piece, "tr"));
-        if (found.length) { distractors = found; break; }
-      }
-    if (!distractors.length && language === "it" && bare.some(word => fold(word, "it") === "non") &&
-        !bare.some(word => fold(word, "it") === "no"))
-      distractors = ["no"];
-    if (!distractors.length && language === "it")
-      for (const family of FAMILIES) {
-        const piece = bare.find(word => family.includes(fold(word, "it")));
-        if (piece) { distractors = family.filter(other => other !== fold(piece, "it")).slice(0, 2); break; }
-      }
-    if (!distractors.length && language === "it") distractors = italianDistractors(bare, frames);
-    distractors = [...new Set(distractors.map(value => isName(value, language) ? value : fold(value, language)))]
-      .filter(value => !taken.has(fold(value, language))).slice(0, 2);
+    const distractors = extraTiles(language, bare, form, caseSlot, frames, paradigms);
+    const orders = otherOrders(language, bare);
 
-    // Other natural orders: a time word may also lead the sentence (Turkish:
-    // swap it with the subject; Italian: move it from the end to the front).
-    const orders = [];
-    const low = bare.map(piece => fold(piece, language));
-    if (language === "tr" && low.length > 2 && TIME.tr.includes(low[1]) &&
-        (SUBJECTS.tr.includes(low[0]) || isName(bare[0], "tr")))
-      orders.push([1, 0, ...low.slice(2).map((_, i) => i + 2)]);
-    if (language === "it" && low.length > 2 && TIME.it.includes(low.at(-1)))
-      orders.push([low.length - 1, ...low.slice(0, -1).map((_, i) => i)]);
-
-    items.push({
+    const item = {
       id: example.id || `${entry.id}.sentence.${items.length + 1}`,
       language: entry.language,
       cefr: entry.cefr,
@@ -322,9 +378,42 @@ for (const entry of (index.topics || []).filter(topic => topic.status === "ready
       ...(form ? { form } : {}),
       ...(distractors.length ? { distractors } : {}),
       ...(orders.length ? { orders } : {}),
-    });
+    };
+    const focus = resolveFocus(item, focusFile.focus?.[item.id]) || (item.form ? focusFromForm(item.form) : null);
+    if (focus) item.focus = focus;
+    items.push(item);
   }
 }
+
+// the sentences written for the focus file, each under its own topic
+const topicsById = new Map((index.topics || []).map(topic => [topic.id, topic]));
+for (const extra of focusFile.items || []) {
+  const entry = topicsById.get(extra.topic_id);
+  if (!entry || entry.status !== "ready") throw new Error(`Unknown topic for ${extra.id}`);
+  const language = entry.language, target = String(extra.target || "").trim();
+  const pieces = sentencePieces(target);
+  if (!extra.id || !target || !extra.meaning_en || pieces.length < 2 || pieces.length > 11 ||
+      !/[.!?…]["'»”)]*$/u.test(target))
+    throw new Error(`Bad sentence ${extra.id}`);
+  const bare = pieces.map(barePiece);
+  const distractors = extraTiles(language, bare, null, null, null, new Map());
+  const orders = otherOrders(language, bare);
+  const item = {
+    id: extra.id, language, cefr: entry.cefr, topic_id: entry.id,
+    topic_title_target: entry.title_target, topic_title_en: entry.title_en,
+    target, meaning_en: String(extra.meaning_en).trim(), pieces,
+    terminal: (target.match(/[.!?…]["'»”)]*$/u) || [""])[0],
+    note_en: String(extra.note_en || "").trim(),
+    first_is_name: isName(pieces[0], language),
+    ...(distractors.length ? { distractors } : {}),
+    ...(orders.length ? { orders } : {}),
+  };
+  const focus = resolveFocus(item, extra.focus);
+  if (focus) item.focus = focus;
+  items.push(item);
+}
+for (const id of Object.keys(focusFile.focus || {}))
+  if (!items.some(item => item.id === id)) throw new Error(`The focus file names a missing sentence: ${id}`);
 
 const ids = new Set();
 for (const item of items) {
@@ -343,7 +432,19 @@ for (const item of items) {
   for (const order of item.orders || [])
     if (order.length !== item.pieces.length || new Set(order).size !== order.length)
       throw new Error(`Bad alternative order in ${item.id}`);
+  if (item.focus && item.focus.kind !== "order" &&
+      fold(barePiece(item.pieces[item.focus.piece_index] || ""), item.language) !== fold(item.focus.surface, item.language))
+    throw new Error(`Focus does not resolve in ${item.id}`);
 }
+const thin = [], unfocused = [];
+for (const entry of (index.topics || []).filter(topic => topic.status === "ready")) {
+  const mine = items.filter(item => item.topic_id === entry.id);
+  if (mine.length < MIN_PER_TOPIC) thin.push(`${entry.id} (${mine.length})`);
+  const loose = mine.filter(item => !item.focus).map(item => item.id);
+  if (loose.length) unfocused.push(...loose);
+}
+if (thin.length) throw new Error(`Topics with fewer than ${MIN_PER_TOPIC} sentences: ${thin.join(", ")}`);
+if (unfocused.length) throw new Error(`Sentences with no focus: ${unfocused.join(", ")}`);
 
 items.sort((a, b) => a.language.localeCompare(b.language) ||
   a.topic_id.localeCompare(b.topic_id) || a.id.localeCompare(b.id));
@@ -359,6 +460,7 @@ await writeFile(path.join(root, "grammar", "sentence-practice.json"),
 const totals = Object.fromEntries(["it", "tr"].map(language => [language, {
   order: items.filter(item => item.language === language).length,
   form: items.filter(item => item.language === language && item.form).length,
+  focus: items.filter(item => item.language === language && item.focus && item.focus.kind !== "order").length,
   extra_tiles: items.filter(item => item.language === language && item.distractors).length,
   other_orders: items.filter(item => item.language === language && item.orders).length,
 }]));

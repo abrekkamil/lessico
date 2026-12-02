@@ -427,19 +427,35 @@ placed piece can be returned to the bank, and the round has Undo, Reset and
 progressive hints. After checking, the complete sentence and its grammar note
 are shown with normal and slow pronunciation.
 
-**Form + order** withholds one reviewed form: the learner types the form of
-the displayed word and then decides where it belongs. The feedback checks
-the form and the order separately. Italian has 92 verb-form sentences.
-Turkish has 77: verb forms (*-yor*, *-di*) and case endings on nouns and
-names (*ev → evden*, *Ankara → Ankara'ya*), read from each example's
-animation. Feedback helps the learner identify the tense and person ending.
+**Focus + order** asks for the word the sentence's grammar topic is about,
+then where it belongs, and the feedback checks the two separately. Each
+sentence carries its focus for its own topic, so the same kind of sentence
+asks different things under different topics: under avere *Ho una macchina*
+asks for *ho*, under the indefinite article for *una*, and under noun gender
+it offers *macchina* or *macchino*. A focus is a word to type (a verb form, an
+article, a plural, an adjective or possessive that agrees, a Turkish word
+with its ending: *ev → evden*, *öğrenci → öğrenciyim*, *değil → değilim*) or
+one of a few to choose (*c’è / ci sono*, *non / no*, the question word or the
+preposition, *bu / şu / o*, *var / yok*, *kitaplar / kitapler*, *evim / evım*,
+*kız / kiz*, *iki kitap / iki kitaplar*). Word order is its own focus: those
+sentences are only put in order. **Mixed** gives half of a round each way.
 
-The generated source is `grammar/sentence-practice.json`: 385 short A1
-sentence pairs derived only from the published grammar examples (181 Italian,
-204 Turkish). `prepare-sentence-practice.mjs` validates and rebuilds it, and is
-also run by `prepare-grammar-lessons.mjs`. Sentence rounds do not move word
-boxes, change due dates or write review rows, because one sentence tests
-several words and a grammar rule at once.
+**On today's grammar.** The Sentences quest on Today practises the grammar
+topic studied today, or else the one the Grammar quest leads to: its button
+starts a round of that topic's sentences in Focus + order. A finished lesson
+step offers **Build sentences on this** too, so a rule learned can be used in
+sentences straight away.
+
+Every grammar topic has at least ten sentences. 385 come from the published
+grammar examples and 89 more were written for the topics that had too few,
+474 in all (202 Italian, 272 Turkish). `grammar/sentence-focus.json` is kept
+by hand: the focus of each lesson example whose focus is not its verb or case
+form, and the written sentences with theirs. `prepare-sentence-practice.mjs`
+merges it into the generated `grammar/sentence-practice.json`, refuses a topic
+with fewer than ten sentences or a sentence without a focus, and is also run
+by `prepare-grammar-lessons.mjs`. Sentence rounds do not move word boxes,
+change due dates or write review rows, because one sentence tests several
+words and a grammar rule at once.
 
 ## Reading
 

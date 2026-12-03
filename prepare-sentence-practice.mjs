@@ -29,20 +29,25 @@ const barePiece = value => String(value || "").replace(/[,;:]+$/u, "");
    wrong gender or number. The other second person is never offered, since
    an English “you” does not say singular or plural. */
 const PERSON_ORDER = ["1sg", "3sg", "1pl", "3pl", "2sg", "2pl"];
-function paradigmDistractors(paradigm, formKey, surface, language) {
+function paradigmDistractors(paradigm, formKey, surface, language, explicitThey) {
   const person = /\.(\d(?:sg|pl))\./u.exec(formKey)?.[1];
   if (!person) return [];
-  const others = PERSON_ORDER.filter(key => key !== person && !(person[0] === "2" && key[0] === "2"));
+  // With "onlar" as the subject, either third-person verb ending can fit.
+  // A different answer should test the learner's grammar, not that choice.
+  const others = PERSON_ORDER.filter(key => key !== person &&
+    !(person[0] === "2" && key[0] === "2") && !(explicitThey && person[0] === "3" && key[0] === "3"));
   return others.map(key => paradigm.get(formKey.replace(`.${person}.`, `.${key}.`)))
     .filter(value => value && fold(value, language) !== fold(surface, language)).slice(0, 2);
 }
 const YOR_ENDINGS = ["um", "", "uz", "lar", "sun", "sunuz"];
-function yorDistractors(word) {
+function yorDistractors(word, explicitThey) {
   const match = /^(.*yor)(um|sun|uz|sunuz|lar)?$/u.exec(word);
   if (!match) return [];
   const ending = match[2] || "";
   const second = ending === "sun" || ending === "sunuz";
-  return YOR_ENDINGS.filter(other => other !== ending && !(second && (other === "sun" || other === "sunuz")))
+  const third = ending === "" || ending === "lar";
+  return YOR_ENDINGS.filter(other => other !== ending && !(second && (other === "sun" || other === "sunuz")) &&
+      !(explicitThey && third && (other === "" || other === "lar")))
     .slice(0, 2).map(other => match[1] + other);
 }
 const PARTICLES = ["mı", "mi", "mu", "mü"];
@@ -170,16 +175,19 @@ function turkishQuestionDistractors(bare) {
 // Extra tiles for “Put in order”, focus word first.
 function extraTiles(language, bare, form, caseSlot, frames, paradigms) {
   const taken = new Set(bare.map(piece => fold(piece, language)));
+  for (const answer of form?.accepted_answers || []) taken.add(fold(answer, language));
+  const explicitThey = language === "tr" && taken.has("onlar");
   let distractors = [];
   if (form?.verb_id)
-    distractors = paradigmDistractors(paradigms.get(form.verb_id) || new Map(), form.form_key, form.surface, language);
+    distractors = paradigmDistractors(
+      paradigms.get(form.verb_id) || new Map(), form.form_key, form.surface, language, explicitThey);
   if (!distractors.length && language === "tr") distractors = turkishQuestionDistractors(bare);
   if (!distractors.length && caseSlot)
     distractors = ["dative", "locative", "ablative", "accusative"].filter(kind => kind !== caseSlot.kind)
       .map(kind => caseSlot.forms[kind]).filter(Boolean).slice(0, 2);
   if (!distractors.length && language === "tr")
     for (const piece of bare) {
-      const found = yorDistractors(fold(piece, "tr"));
+      const found = yorDistractors(fold(piece, "tr"), explicitThey);
       if (found.length) { distractors = found; break; }
     }
   if (!distractors.length && language === "it" && bare.some(word => fold(word, "it") === "non") &&

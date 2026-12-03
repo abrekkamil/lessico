@@ -156,6 +156,12 @@ collection takes it in on its next sync too, without waiting for the desktop.
 Downloading the words again keeps words made on the phone that the desktop
 has not taken in yet, and keeps everything done in Reading.
 
+**Find new words** in Study or Words offers an offline Everyday extras pack
+with 71 original Italian cards and 71 original Turkish cards, plus words
+from the reading glossary. Browse by topic or search in either language.
+Entries already in the open collection are filtered out. A word stays in
+the suggestion list until you choose to add it.
+
 ## Today's quests
 
 The app is one dark room with bright cards, the same whatever the phone's
@@ -531,11 +537,11 @@ ends you go straight back to the text. An open text with a few words still
 due or unmet offers them before you read, without insisting. A finished text
 always opens again.
 
-Tap any word you don't know to add it to your words. It goes straight into
-flashcards, with the sentence from the text as its example, and is tagged
-*reading* in All your words. **My reading words** on the Reading page lists only
-these, with a button to practise them. The desktop gives phone-made words its
-own topic, so the phone keeps the reading tag itself.
+Tap a word you don't know in a text or song. The add form suggests its
+English meaning, part of speech, topic, level and article when available,
+and keeps the line you tapped as the example. You can edit the suggestion
+before saving it to **New words** for sorting. These entries keep their
+reading or song source in **My reading words**.
 
 With `supabase-upgrade.sql` run, reading syncs like the cards: each finished
 text with its score and every answer, and each reading word, which another

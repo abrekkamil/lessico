@@ -524,6 +524,9 @@
   .grammar-lesson-options { margin-top:16px; }
   .grammar-lesson-options > summary { color:var(--muted); cursor:pointer; }
   .grammar-lesson-options .row { margin-top:10px; }
+  .grammar-disclosure > summary { cursor:pointer; font-weight:650; }
+  .grammar-disclosure[open] > summary { margin-bottom:12px; }
+  .grammar-disclosure > .gchart + .gchart { margin-top:12px; }
   .grammar-worked-example .target { font-size:clamp(24px,6vw,34px); font-weight:750;
     line-height:1.3; overflow-wrap:anywhere; }
   .grammar-worked-example .translation { margin-top:6px; color:var(--muted); }
@@ -1183,6 +1186,16 @@ function localDate(d) {
 const todayStr = () => localDate(new Date());
 const nowStr = () => new Date().toISOString().slice(0, 23);   // UTC, for sync
 const plusDays = n => localDate(new Date(Date.now() + n * 864e5));
+function utcStampTime(stamp) {
+  if (!stamp || typeof stamp !== "string") return NaN;
+  const iso = stamp.replace(" ", "T").replace(/([+-]\d\d)$/u, "$1:00");
+  return Date.parse(/(?:Z|[+-]\d\d:?\d\d)$/iu.test(iso) ? iso : iso + "Z");
+}
+function localDayFromStamp(stamp) {
+  if (typeof stamp === "string" && /^\d{4}-\d\d-\d\d$/u.test(stamp)) return stamp;
+  const time = utcStampTime(stamp);
+  return Number.isNaN(time) ? "" : localDate(new Date(time));
+}
 
 /* One record per collection, so studying Turkish cannot disturb Italian.
    The key is fixed (`id`) once a collection has words, so editing its sync
@@ -1378,13 +1391,18 @@ function gradeFlash(card, correct) {
 }
 
 function logReview(card, mode, correct) {
-  state.reviews.push([card.w, nowStr(), card.stage, mode, correct ? "correct" : "wrong"]);
+  const stamp = nowStr();
+  state.reviews.push([card.w, stamp, card.stage, mode, correct ? "correct" : "wrong"]);
   if (state.reviews.length > 4000) state.reviews.splice(0, state.reviews.length - 4000);
   // The card keeps its own tally too, as the desktop's does. Sorting is left
   // out there, being a placement rather than a review. These counts travel
   // with the card, so leaving them at zero here reset the desktop's, and
   // made every card studied only on the phone look brand new to the queue.
   if (mode !== "triage") {
+    const activity = studyDayRecord(localDayFromStamp(stamp));
+    if (!isRecord(activity.review_boxes)) activity.review_boxes = {};
+    activity.review_boxes[reviewEventKey(card.w, stamp)] = [boxKey(card), topicOf(card)];
+    activity.at = stamp;
     card.reviews = (card.reviews || 0) + 1;
     if (correct) card.correct = (card.correct || 0) + 1;
   }
@@ -1689,7 +1707,7 @@ function langAvatar(s, small) {
 function reviewDays(s) {
   const byDay = new Map();
   for (const r of (s || state).reviews || []) {
-    const day = (r[1] || "").slice(0, 10);
+    const day = localDayFromStamp(r[1]);
     if (day) byDay.set(day, (byDay.get(day) || 0) + 1);
   }
   return byDay;
@@ -1722,12 +1740,15 @@ function deviceId() {
   }
   return prefs.device;
 }
+function studyDayRecord(day) {
+  if (!isRecord(state.studies)) state.studies = {};
+  const device = deviceId();
+  const mine = isRecord(state.studies[device]) ? state.studies[device] : (state.studies[device] = {});
+  return isRecord(mine[day]) ? mine[day] : (mine[day] = {});
+}
 function logStudy(kind, done, right) {
   if (!state || !done) return;
-  if (!isRecord(state.studies)) state.studies = {};
-  const device = deviceId(), day = todayStr();
-  const mine = isRecord(state.studies[device]) ? state.studies[device] : (state.studies[device] = {});
-  const rec = isRecord(mine[day]) ? mine[day] : (mine[day] = {});
+  const rec = studyDayRecord(todayStr());
   const [d, r] = Array.isArray(rec[kind]) ? rec[kind] : [0, 0];
   rec[kind] = [d + done, r + (right || 0)];
   rec.at = nowStr();
@@ -1745,7 +1766,7 @@ function activityDays(s) {
     days.set(day, rec);
   };
   for (const r of s.reviews || []) {
-    const day = (r[1] || "").slice(0, 10);
+    const day = localDayFromStamp(r[1]);
     if (day) add(day, "words", 1, r[4] === "correct" ? 1 : 0);
   }
   for (const byDay of Object.values(isRecord(s.studies) ? s.studies : {}))
@@ -2095,29 +2116,38 @@ function todaysPath() {
     next: "No new words waiting", more: "Add a word", moreGo: addWordScreen, have: 1, goal: 1, go: addWordScreen });
 
   // then the words that are due, as a session or as your sort & filter
-  const today = todayStr();
-  const answered = (state.reviews || []).filter(r => r[3] !== "triage" &&
-    (r[1] || "").slice(0, 10) === today && !met.has(wordKey(r[0]))).length;
   const filtered = prefs.questReview === "filter";
-  const dueNow = filtered ? filteredWords(sortFilterPrefs()).length : c.due;
-  const review = filtered ? () => start({ filtered: true }) : () => start(null);
+  const options = filtered ? sortFilterPrefs() : null;
+  const reviewed = reviewedToday(met, options);
+  const answered = reviewed.size;
+  const dueCards = filtered ? filteredWords(options) : state.cards.filter(card => card.stage && due(card));
+  const dueNow = dueCards.length;
+  const remaining = dueCards.filter(card => {
+    const key = wordKey(card.w);
+    return !met.has(key) && !reviewed.has(key);
+  }).length;
+  const review = () => start({ todayReview: true, filtered, omit: new Set([...met, ...reviewed]) });
+  const extraReview = filtered ? () => start({ filtered: true }) : () => start(null);
   const tomorrow = state.cards.filter(card => !card.suspended && card.stage && card.stage < 4 &&
     card.due === plusDays(1)).length;
   const wordsNext = dueNow
-    ? { next: `${dueNow} still due`, more: `Another ${Math.min(sessionSize(), dueNow)}`, moreGo: review,
+    ? { next: `${dueNow} still due`, more: `Another ${Math.min(sessionSize(), dueNow)}`, moreGo: extraReview,
         bonus: `Another ${Math.min(sessionSize(), dueNow)} words`, short: `${dueNow > 999 ? "999+" : dueNow} due` }
     : { next: `Tomorrow: ${tomorrow} due`, more: "Your words", moreGo: wordsHub };
-  if (dueNow || answered) {
-    const goal = Math.max(1, Math.min(sessionSize(), answered + dueNow));
+  if (remaining || answered) {
+    const goal = Math.max(1, Math.min(sessionSize(), answered + remaining));
     const have = Math.min(answered, goal);
     steps.push({ ...words, title: `Review ${goal} word${goal === 1 ? "" : "s"}`,
-      detail: dueNow ? `${dueNow} due now` + (filtered ? " \u00b7 your sort & filter" : "") : "All due words reviewed",
+      detail: remaining ? `${remaining} still to review` + (filtered ? " \u00b7 your sort & filter" : "")
+        : filtered && !dueNow && c.due ? "No due words match your filters"
+        : filtered ? "Every matching word reviewed today" : "Every due word reviewed today",
       ...wordsNext, have, goal, minutes: Math.max(1, Math.ceil((goal - have) / 6)), go: review });
   } else if (filtered && c.due) {
     steps.push({ ...words, title: "No due words match your filters", detail: `${c.due} due \u00b7 change the filters`,
       next: `${c.due} due`, more: "Sort & filter", moreGo: sortFilterScreen,
       have: 0, goal: 1, minutes: 1, go: sortFilterScreen });
-  } else steps.push({ ...words, title: "No words due", detail: "Every box is up to date",
+  } else steps.push({ ...words, title: dueNow ? "No more words to review today" : "No words due",
+    detail: dueNow ? "Words met today can be practised again" : "Every box is up to date",
     ...wordsNext, have: 1, goal: 1, go: wordsHub });
 
   const topics = (grammarData.index?.topics || [])
@@ -2189,8 +2219,43 @@ const topicOf = card => card.topic || "general";
 // the words sorted today, from any screen
 function sortedToday() {
   const today = todayStr();
-  return new Set((state.reviews || []).filter(r => r[3] === "triage" && (r[1] || "").slice(0, 10) === today)
+  return new Set((state.reviews || []).filter(r => r[3] === "triage" && localDayFromStamp(r[1]) === today)
     .map(r => wordKey(r[0])));
+}
+const reviewEventKey = (word, stamp) => `${utcStampTime(stamp)}|${word}`;
+// For logs from older apps, infer the Level 2 box from the exercise mode.
+const REVIEW_BOX = {
+  meanings: "m1", reverse: "m2", cloze: "m3", cloze_blind: "m4",
+  translate_out: "m5", translate_in: "m6", produce: "w",
+};
+function reviewedToday(met, options = null) {
+  const today = todayStr();
+  const cards = options && cardIndex();
+  const boxes = new Map();
+  if (options) {
+    // The sender's local day can differ from ours. The UTC event still matches.
+    const earliest = plusDays(-2), latest = plusDays(2);
+    for (const days of Object.values(state.studies || {}))
+      for (const [day, activity] of Object.entries(days || {}))
+        if (day >= earliest && day <= latest)
+          for (const [event, context] of Object.entries(activity?.review_boxes || {}))
+            if (Array.isArray(context) && context.length === 2) boxes.set(event, context);
+  }
+  const keys = new Set();
+  for (const review of state.reviews || []) {
+    if (review[3] === "triage" || localDayFromStamp(review[1]) !== today) continue;
+    const key = wordKey(review[0]);
+    if (!key || met.has(key)) continue;
+    if (options) {
+      const card = cards.get(key);
+      if (!card) continue;
+      const [box, topic] = boxes.get(reviewEventKey(review[0], review[1])) ||
+        [REVIEW_BOX[review[3]] || boxKey(card), topicOf(card)];
+      if (!box || options.offBoxes.includes(box) || options.offTopics.includes(topic)) continue;
+    }
+    keys.add(key);
+  }
+  return keys;
 }
 function lastSortedTopic() {
   const reviews = state.reviews || [];
@@ -2421,10 +2486,8 @@ function questCard(step, i, n, now) {
    text is twenty-three questions). */
 function todaySoFar(rec) {
   const did = key => (rec[key] || [0])[0];
-  const today = todayStr();
   const met = sortedToday();
-  const words = new Set((state.reviews || []).filter(r => (r[1] || "").slice(0, 10) === today)
-    .map(r => wordKey(r[0])).filter(key => !met.has(key))).size;
+  const words = reviewedToday(met).size;
   const lessons = Object.values(state.grammar?.topics || {})
     .filter(progress => isRecord(progress) && agoDay(progress.last_studied || "") === "today").length;
   const card = button("", "quest qsum", progressScreen);
@@ -2551,6 +2614,7 @@ function studyScreen() {
     ["write", "Sentences", "Put words in order", "var(--a-practice)", sentencePracticeScreen],
     ["play", "Free practice", "Any words, any game", "#ffd166", practiceScreen],
     ["table", "Grammar tables", "Every rule in colour", "var(--a-grammar)", grammarTablesScreen],
+    ["search", "Find new words", "Browse vocabulary you haven't added", "var(--a-words)", discoverWordsScreen],
     ["plus", "Add a word", "Something you met today", "var(--muted)", addWordScreen]
   ]) {
     const tile = button(`<span class="sic">${icon(id)}</span><b>${label}</b><small>${esc(line)}</small>`, "stile", go);
@@ -2625,6 +2689,9 @@ function wordsHub() {
   tools.appendChild(listItem({ lead: icobox("play", "var(--k-gaps)"), title: "Free practice",
     detail: "Any words, by level, kind or topic. Your boxes stay as they are.",
     end: icon("chevron"), onTap: practiceScreen }));
+  tools.appendChild(listItem({ lead: icobox("search", "var(--a-words)"), title: "Find new words",
+    detail: "Browse everyday vocabulary and the reading glossary",
+    end: icon("chevron"), onTap: discoverWordsScreen }));
   tools.appendChild(listItem({ lead: icobox("plus"), title: "Add a word",
     detail: "Something you met today", end: icon("chevron"), onTap: addWordScreen }));
 
@@ -2662,7 +2729,10 @@ function buildQueue(kind) {
   const size = sessionSize(), ration = Math.max(5, Math.round(size / 2));
   if (kind && kind.learn) return learnQueue(kind.learn.book, kind.learn.t);
   if (kind && kind.newWords) return newWordsBatch(kind.size || newWordsPerDay()).cards;
-  if (kind && kind.filtered) return filteredWords(sortFilterPrefs()).slice(0, size);
+  if (kind && kind.filtered) {
+    const cards = filteredWords(sortFilterPrefs());
+    return (kind.omit ? cards.filter(card => !kind.omit.has(wordKey(card.w))) : cards).slice(0, size);
+  }
   let pool = state.cards.filter(c => due(c) && !c.suspended);
   if (kind && kind.sorting) {
     pool = state.cards.filter(c => !c.stage && !c.suspended);
@@ -2676,7 +2746,8 @@ function buildQueue(kind) {
     return pool.slice(0, size);
   }
   // words still to sort come in the new-words quest, a few a day
-  if (!kind) pool = pool.filter(c => c.stage);
+  if (kind?.todayReview) pool = pool.filter(c => c.stage && !kind.omit.has(wordKey(c.w)));
+  else if (!kind) pool = pool.filter(c => c.stage);
   else if (kind === "sorting") pool = pool.filter(c => !c.stage);
   else if (kind === "flashcards") pool = pool.filter(c => c.stage === 1);
   else if (kind === "writing") pool = pool.filter(c => c.stage === 3);
@@ -2691,7 +2762,7 @@ function buildQueue(kind) {
   const all = seen.concat(fresh);
   all.sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
   const chosen = all.slice(0, size);
-  return kind ? chosen : byTopic(chosen);
+  return !kind || kind.todayReview ? byTopic(chosen) : chosen;
 }
 
 /* The words of a session in the order they were picked, oldest due first,
@@ -3173,7 +3244,7 @@ function wordSheet(card, extra) {
    kept in reading/<language>.json. Each text glosses its key words, and the
    texts are written so that words from earlier ones come back in later ones:
    a word met once is met again, marked, so the reader can check it stuck.
-   Words tapped while reading go into the main list straight into flashcards,
+   Words saved while reading go into the main list waiting to be sorted,
    with the sentence they were met in, and are remembered here as reading
    words, since the desktop relabels the topic of words made on the phone. */
 const LEVELS = [["A1", "Beginner", "var(--s1)"], ["A2", "Elementary", "var(--s2)"],
@@ -3366,8 +3437,7 @@ function partsBlock(parts) {
     const action = card
       ? button("In my words", "small soft", () => wordSheet(card))
       : button(icon("plus") + "Add", "small soft", () => {
-          addFromText(part, part.lemma, entry[0], entry[1], entry[2]);
-          action.replaceWith(el("span", "badge", `${icon("check")}Added`));
+          addWordSheet(part, null, () => action.replaceWith(el("span", "badge", `${icon("check")}Added`)));
         });
     row.appendChild(action);
     wrap.appendChild(row);
@@ -3406,7 +3476,7 @@ function addTextWords(book, t) {
     if (index.has(wordKey(lemma)) || !book.dict[lemma]) continue;
     const ctx = occurrence(book, t, lemma) || { t, sentence: "", sentenceEn: "", at: 0, off: 0, len: 0 };
     const [en, pos, art] = book.dict[lemma];
-    const card = readingCard(ctx, lemma, en, pos, art, 0);
+    const card = readingCard(ctx, lemma, en, pos, art);
     index.set(wordKey(card.w), card);
     added++;
   }
@@ -3645,7 +3715,11 @@ function openSheet(nodes) {
   nodes.filter(Boolean).forEach(n => box.appendChild(n));
   const actions = el("div", "actions");
   box.appendChild(actions);
-  function onKey(event) { if (event.key === "Escape") { event.preventDefault(); close(); } }
+  function onKey(event) {
+    if (event.key === "Escape" && [...document.querySelectorAll(".veil")].at(-1) === veil) {
+      event.preventDefault(); close();
+    }
+  }
   function close() {
     if (speech) speech.cancel();
     document.removeEventListener("keydown", onKey, true);
@@ -3717,8 +3791,7 @@ function recallSheet(ctx, card, parts) {
       readSession.recall[lemma] = false;
       s.close();
       if (card) return flash(`${card.w} is in your words already, so it will come back in practice.`);
-      const entry = book.dict[lemma];
-      addFromText(ctx, lemma, entry[0], entry[1], entry[2]);
+      addWordSheet(ctx, parts);
     });
     s.actions.append(yes, no);
     s.primary(yes);
@@ -3727,90 +3800,8 @@ function recallSheet(ctx, card, parts) {
   s.primary(reveal);
 }
 
-function addWordSheet(ctx, parts) {
-  const { book, t, lemma } = ctx;
-  const entry = lemma && book.dict[lemma];
-  if (entry) {
-    const s = openSheet([
-      sheetHead(dictWord(book, lemma)),
-      el("div", "tags", esc([entry[1], t.fresh.includes(lemma) ? "new in this text" : ""]
-        .filter(Boolean).join(" · "))),
-      el("div", "gloss", esc(entry[0])),
-      sentenceLine(ctx, true),
-      partsBlock(parts)
-    ]);
-    const add = button(icon("plus") + "Add to my words", "primary", () => {
-      s.close();
-      addFromText(ctx, lemma, entry[0], entry[1], entry[2]);
-    });
-    s.actions.append(add, button("Close", "", s.close));
-    s.primary(add);
-    return;
-  }
-  // a word the dictionary does not have: Wiktionary is asked for its
-  // meaning (and, for an inflected form, its dictionary form) while the
-  // reader can also write it themself, helped by the sentence
-  const word = el("input"), meaning = el("input");
-  word.value = ctx.base;
-  meaning.placeholder = "what it means here";
-  for (const input of [word, meaning]) {
-    input.autocapitalize = "none"; input.autocomplete = "off"; input.spellcheck = false;
-  }
-  let pos = "";
-  const found = el("div", "wiki", '<div class="muted">Looking up the meaning…</div>');
-  // the line with the word stays at the top while the sheet scrolls, as it
-  // does when a phone keyboard leaves it little room
-  const said = sentenceLine(ctx, true);
-  said.classList.add("pinned");
-  const s = openSheet([
-    el("h2", "", String(t.id || "").startsWith("song:") ? "Add a word from the song" : "Add a word from the text"),
-    said,
-    found,
-    field("Word, in its dictionary form", word),
-    field("Meaning in English", meaning)
-  ]);
-  wiktionaryMeanings(ctx.base, book.lang).then(options => {
-    if (!found.isConnected) return;
-    if (!options.length)
-      return found.replaceChildren(el("div", "muted", "No meaning found online. Write it yourself below."));
-    const guessed = options.every(option => option.guess);
-    found.replaceChildren(el("div", "label", guessed ? "Not found as written. Likely dictionary forms" : "Meanings from Wiktionary"));
-    if (guessed) found.appendChild(el("div", "muted wiki-note",
-      "Found by taking its endings off. Check the one that fits the line before you use it."));
-    for (const option of options) {
-      const row = el("div", "line");
-      row.appendChild(el("div", "txt", `<div class="it">${esc(option.word)}` +
-        (option.pos ? ` <span class="muted">· ${esc(option.pos)}</span>` : "") + "</div>" +
-        `<div class="en">${esc(option.meaning)}</div>` +
-        (option.note ? `<div class="muted wiki-note">${esc(option.note)}</div>` : "")));
-      row.appendChild(button("Use", "small soft", () => {
-        word.value = option.word; meaning.value = option.meaning; pos = option.pos;
-      }));
-      found.appendChild(row);
-    }
-    found.appendChild(el("div", "muted wiki-note",
-      `From <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(ctx.base)}" target="_blank" rel="noopener">Wiktionary</a>, CC BY-SA.`));
-    // the first meaning goes in unless the reader has typed one already;
-    // a guess is only offered
-    if (!guessed && !meaning.value.trim() && word.value === ctx.base) {
-      word.value = options[0].word; meaning.value = options[0].meaning; pos = options[0].pos;
-    }
-  });
-  const add = button(icon("plus") + "Add to my words", "primary", () => {
-    if (!word.value.trim() || !meaning.value.trim())
-      return flash("The word and its meaning are both needed.");
-    s.close();
-    addFromText(ctx, word.value, meaning.value, pos, "");
-  });
-  meaning.addEventListener("keydown", event => { if (event.key === "Enter") add.click(); });
-  s.actions.append(add, button("Close", "", s.close));
-  s.primary(add);
-  // a box brought into view (as a phone does for the keyboard) stops below
-  // the pinned line rather than behind it
-  requestAnimationFrame(() => { s.box.style.scrollPaddingTop = `${said.offsetHeight + 16}px`; });
-  // on a phone the keyboard waits for a tap: opened at once, it pushed the
-  // line with the word out of sight, and the meaning is usually filled in
-  if (!touchScreen) setTimeout(() => meaning.focus(), 60);
+function addWordSheet(ctx, parts, afterSave) {
+  wordEditor({ context: ctx, parts, afterSave, inSheet: true });
 }
 
 /* Meanings from English Wiktionary for a word the reading dictionary lacks.
@@ -3999,27 +3990,13 @@ async function wiktionaryExact(word, lang) {
   return out;
 }
 
-/* The word joins the main list straight into flashcards (tapping it was
-   saying it is new), with the sentence it was met in as its example and as
-   a gap sentence, so the gap and translation exercises can use it too. */
-function addFromText(ctx, w, en, pos, art) {
-  const card = findCard(w) || readingCard(ctx, w, en, pos, art, 1);
-  reading().words[wordKey(card.w)] = { text: ctx.t.id, at: nowStr() };
-  save();
-  if (readSession && readSession.refresh) readSession.refresh();
-  flash(`${card.w} added to your words, with this sentence.`);
-  return card;
-}
-
-/* A new card made from a word of a text: into flashcards (stage 1) when the
-   reader tapped it as unknown, or waiting to be sorted (stage 0) when it
-   came in with the words a text needs. Either way it is a reading word. */
-function readingCard(ctx, w, en, pos, art, stage) {
+/* The bulk prerequisite deck still adds its words directly to sorting. */
+function readingCard(ctx, w, en, pos, art) {
   w = w.trim(); en = en.trim();
   const a = ctx.at + (ctx.off || 0), b = a + (ctx.len || 0);
   const card = { w, en, pos: pos || "", spos: sposFor(pos), art: art || "",
     coll: "", ex: ctx.sentence || "", topic: "reading", cefr: ctx.t.level, explain: "", explain_native: "",
-    stage, box: 1, mbox: 1, marks: 0, flags: 0, due: todayStr(), reviews: 0, correct: 0,
+    stage: 0, box: 1, mbox: 1, marks: 0, flags: 0, due: todayStr(), reviews: 0, correct: 0,
     lapses: 0, manual: 1, updated_at: nowStr(), senses: [],
     sentences: ctx.sentence && b > a ? [{ it: ctx.sentence, en: ctx.sentenceEn || "",
       surface: ctx.sentence.slice(a, b), a, b, tag: "reading" }] : [] };
@@ -4434,7 +4411,8 @@ async function openSong(record) {
   function openWord(i, at, token) {
     if (!book) return;
     const hit = lookupToken(book, t, token);
-    const ctx = { book, t, token, sentence: lines[i].text, sentenceEn: "", at, ...hit };
+    const ctx = { book, t, token, sentence: lines[i].text,
+      sentenceEn: english.get(lines[i].text) || "", at, ...hit };
     const card = findCard(hit.lemma || hit.base);
     pauseForWord();
     if (card) wordSheet(card, partsBlock(phraseParts(ctx)));
@@ -6264,8 +6242,7 @@ async function preflight(target) {
 
 function cardState(card) {
   const out = {
-    ...(card.manual ? { new_word: { w: card.w, en: card.en, pos: card.pos || "",
-        ex: card.ex || "", coll: card.coll || "", art: card.art || "" } } : {}),
+    ...(card.manual ? { new_word: cardData(card) } : {}),
     stage: card.stage, box: card.box, meaning_box: card.mbox,
     meaning_marks: card.marks || 0, dir_flags: card.flags || 0,
     // the phone does not use these two, but it must hand back what the
@@ -6388,11 +6365,14 @@ async function syncCollection(target) {
   const pulledReviews = await pullChanged(cfg, "reviews", "word,ts,stage,mode,result",
     "ts", "reviews_seq", "reviews_to", `&ts=gte.${sixtyDaysAgo}`);
   const seen = new Set(target.reviews.map(r => r[0] + "\u0000" + r[1]));
-  let latestReview = cfg.reviews_to || "";
+  let latestReview = cfg.reviews_to || "", reviewsTaken = 0;
   for (const r of pulledReviews.rows) {
     if (r.ts > latestReview) latestReview = r.ts;
-    if (!seen.has(r.word + "\u0000" + r.ts))
-      target.reviews.push([r.word, r.ts, r.stage, r.mode, r.result]);
+    const key = r.word + "\u0000" + r.ts;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    target.reviews.push([r.word, r.ts, r.stage, r.mode, r.result]);
+    reviewsTaken++;
   }
   if (target.reviews.length > 4000) {
     target.reviews.sort((a, b) => (a[1] || "").localeCompare(b[1] || ""));
@@ -6415,10 +6395,11 @@ async function syncCollection(target) {
   await save(target);
   // the cards are safe by now, so reading has its own try: a database
   // without the reading table yet still syncs every card
-  let readingNote = "";
+  let readingNote = "", studyTaken = 0;
   try {
     const r = await syncReading(target, cfg);
     target.cloud = { ...target.cloud, reading_missing: "" };
+    studyTaken = r.took;
     if (r.took) readingNote = ` Reading: took in ${r.took}.`;
   } catch (e) {
     const missing = e.status === 404 || e.code === "PGRST205" || e.code === "42P01";
@@ -6427,7 +6408,8 @@ async function syncCollection(target) {
   }
   await save(target);
   const summary = `Sent ${rows.length}, took in ${took}.` + readingNote;
-  lastSync = { sent: rows.length, took, seen: remote.length,
+  lastSync = { sent: rows.length, took, seen: remote.length, reviewsTaken, studyTaken,
+               collection: stateKey(target),
                pulledFrom: cutoffPull || "(everything)" };
   return summary;
 }
@@ -6446,7 +6428,7 @@ function readingOf(s) {
 }
 const keyIn = s => w => (w || "").trim().toLocaleLowerCase(speechLang(s) || undefined);
 const cardData = c => c && { w: c.w, en: c.en, pos: c.pos || "", spos: c.spos || "", art: c.art || "",
-  coll: c.coll || "", ex: c.ex || "", topic: "reading", cefr: c.cefr || "", sentences: c.sentences || [] };
+  coll: c.coll || "", ex: c.ex || "", topic: c.topic || "general", cefr: c.cefr || "", sentences: c.sentences || [] };
 
 async function syncReading(target, cfg) {
   const r = readingOf(target);
@@ -6465,13 +6447,19 @@ async function syncReading(target, cfg) {
   for (const [id, d] of Object.entries(r.done)) add("text:" + id, d.at, d);
   for (const [k, w] of Object.entries(r.words))
     add("word:" + k, w.at, { ...w, card: cardData(index.get(k)) || undefined });
-  // grammar progress travels the same way, one row per topic: the record
-  // with the later last_studied wins on every device
+  // Keep guided steps on their own device's row so that an offline step
+  // cannot overwrite a final assessment from another device.
   const grammarTopics = (target.grammar && target.grammar.topics) || {};
-  for (const [id, g] of Object.entries(grammarTopics))
-    if (g && g.last_studied) add("grammar:" + id, g.last_studied, g);
   // this device's study counts, a row a day, and each song's scores
-  const me = okDevice(prefs.device) ? prefs.device : "";
+  const me = okDevice(prefs.device) ? prefs.device
+    : Object.values(grammarTopics).some(g => g?.steps_done) ? deviceId() : "";
+  for (const [id, g] of Object.entries(grammarTopics)) {
+    const assessment = grammarAssessment(g);
+    if (assessment) add("grammar:" + id, assessment.last_tested, assessment);
+    const stepsAt = me && (g?.step_updates ? g.step_updates[me] : g?.last_studied);
+    if (stepsAt && g.steps_done)
+      add(`grammar-steps:${me}:${id}`, stepsAt, { last_studied: stepsAt, steps_done: g.steps_done });
+  }
   const myDays = me && isRecord(target.studies) && isRecord(target.studies[me]) ? target.studies[me] : {};
   for (const [day, rec] of Object.entries(myDays))
     if (okDay(day) && isRecord(rec) && rec.at) add(`day:${me}:${day}`, rec.at, rec);
@@ -6494,17 +6482,23 @@ async function syncReading(target, cfg) {
                        ...(Array.isArray(st.answers) ? { answers: st.answers } : {}) };
         took++;
       }
-    } else if (kind === "grammar") {
-      if (!id || ["__proto__", "constructor", "prototype"].includes(id) || typeof st !== "object") continue;
+    } else if (kind === "grammar" || kind === "grammar-steps") {
+      const separator = kind === "grammar-steps" ? id.indexOf(":") : -1;
+      const stepDevice = separator < 0 ? "" : id.slice(0, separator);
+      const topicId = separator < 0 ? id : id.slice(separator + 1);
+      if (kind === "grammar-steps" && (!okDevice(stepDevice) || stepDevice === me)) continue;
+      if (!topicId || ["__proto__", "constructor", "prototype"].includes(topicId) || !isRecord(st)) continue;
       if (!target.grammar) target.grammar = { version: 1, topics: {} };
       if (!target.grammar.topics) target.grammar.topics = {};
-      const mine = target.grammar.topics[id];
-      // the newer record wins, but steps finished on either device are kept
-      const steps = mergeStepsDone(mine && mine.steps_done, st.steps_done);
-      if (!mine || (st.last_studied || "") > (mine.last_studied || "")) {
-        target.grammar.topics[id] = { ...st, ...(steps ? { steps_done: steps } : {}) };
+      const mine = target.grammar.topics[topicId];
+      const stepsAt = st.last_studied || row.updated_at;
+      const incoming = kind === "grammar-steps"
+        ? { last_studied: stepsAt, steps_done: st.steps_done, step_updates: { [stepDevice]: stepsAt } } : st;
+      const merged = mergeGrammarTopic(mine, incoming);
+      if (JSON.stringify(merged) !== JSON.stringify(mine)) {
+        target.grammar.topics[topicId] = merged;
         took++;
-      } else if (steps) mine.steps_done = steps;
+      }
     } else if (kind === "day") {
       // another device's day; this device's own days are only ever sent
       const [device, day] = id.split(":");
@@ -6527,8 +6521,10 @@ async function syncReading(target, cfg) {
         if (!(card.sentences || []).length && (st.card.sentences || []).length)
           card.sentences = st.card.sentences;
         if (!card.cefr && st.card.cefr) card.cefr = st.card.cefr;
-        // only a word made on a phone; the desktop's own words keep their topic
-        if (card.manual && (!card.topic || card.topic === "general")) card.topic = "reading";
+        // Older phone cards use "reading" as their topic; richer details from
+        // the source device can supply a real topic while the reading tag stays.
+        if (card.manual && (!card.topic || card.topic === "general" || card.topic === "reading") && st.card.topic)
+          card.topic = st.card.topic;
       }
     }
   }
@@ -6545,13 +6541,16 @@ async function syncReading(target, cfg) {
   }
   // a finished text that just came in newer than this device's copy is not
   // sent back over itself
-  const send = out.filter(row =>
-    row.item.startsWith("text:") ? (r.done[row.item.slice(5)] || {}).at === row.state.at
-    : row.item.startsWith("grammar:")
-      ? ((target.grammar.topics || {})[row.item.slice(8)] || {}).last_studied === row.state.last_studied
-    : row.item.startsWith("song:")
-      ? ((target.songs || {})[row.item.slice(5)] || {}).at === row.state.at
-    : true);
+  const send = out.flatMap(row => {
+    if (row.item.startsWith("text:") && r.done[row.item.slice(5)]?.at !== row.state.at) return [];
+    if (row.item.startsWith("song:") && target.songs?.[row.item.slice(5)]?.at !== row.state.at) return [];
+    if (row.item.startsWith("grammar:")) {
+      const assessment = grammarAssessment(target.grammar?.topics?.[row.item.slice(8)]);
+      if (assessment?.last_tested !== row.state.last_tested) return [];
+      return [{ ...row, state: assessment }];
+    }
+    return [row];
+  });
   for (let i = 0; i < send.length; i += 300)
     await cloudRequest("POST", "reading", send.slice(i, i + 300), cfg);
   target.cloud = { ...target.cloud, reading_sent: sentTo, reading_to: latest, reading_seq: pulled.seq };
@@ -6655,8 +6654,8 @@ async function autoSync(reason, quietly) {
     autoFailedAt = 0;
     const took = lastSync && lastSync.took;
     if (!quietly || took) flash(summary);
-    // words from the other device change the counts on the home screen
-    if (took && screenVersion === homeVersion) home();
+    if ((took || lastSync?.reviewsTaken || lastSync?.studyTaken) &&
+        lastSync.collection === stateKey(state) && screenVersion === homeVersion) home();
   } catch (e) {
     autoFailedAt = Date.now();
     if (!quietly || !e.offline)
@@ -7316,7 +7315,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 12;
+const GRAMMAR_ASSET_VERSION = 13;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -7520,6 +7519,17 @@ function grammarChart(chart, { heading = true, step } = {}) {
 function grammarChartsFor(entry) {
   return grammarData.charts?.[entry.language]?.topics?.[entry.id] || [];
 }
+function grammarTablesDisclosure(charts, step) {
+  if (!charts.length) return null;
+  const name = charts.length === 1 ? "Grammar table" : "Grammar tables";
+  const details = el("details", "card grammar-disclosure");
+  details.appendChild(el("summary", "", step === undefined ? name : `${name} for this step`));
+  details.addEventListener("toggle", () => {
+    if (details.open && details.children.length === 1)
+      details.append(...charts.map(chart => grammarChart(chart, { step })));
+  });
+  return details;
+}
 // the tables at a glance first, then each lesson's, in lesson order
 function grammarChartList(lang, index) {
   const set = grammarData.charts?.[lang];
@@ -7601,23 +7611,63 @@ function grammarProgressRecord(topicId) {
   if (!state.grammar.topics[topicId]) state.grammar.topics[topicId] = {};
   return state.grammar.topics[topicId];
 }
+function grammarAssessment(progress) {
+  if (!isRecord(progress)) return null;
+  // Older records had one clock. A step-only record has no test result,
+  // even if it has a last_studied timestamp.
+  const lastTested = progress.last_tested ||
+    ((progress.attempts || progress.completed_at || progress.last_score !== undefined)
+      ? (progress.last_studied || progress.completed_at) : "");
+  if (!lastTested) return null;
+  const { steps_done, step_updates, ...assessment } = progress;
+  return { ...assessment, last_studied: lastTested, last_tested: lastTested };
+}
+function mergeGrammarTopic(local, incoming) {
+  const a = isRecord(local) ? local : {};
+  const b = isRecord(incoming) ? incoming : {};
+  const tests = [grammarAssessment(a), grammarAssessment(b)].filter(Boolean)
+    .sort((x, y) => y.last_tested.localeCompare(x.last_tested) || (y.last_score || 0) - (x.last_score || 0));
+  const result = { ...(tests[0] || {}) };
+  const lastStudied = [a.last_studied, b.last_studied, result.last_tested].filter(Boolean).sort().pop();
+  if (lastStudied) result.last_studied = lastStudied;
+  const steps = mergeStepsDone(a.steps_done, b.steps_done);
+  if (steps) result.steps_done = steps;
+  const stepUpdates = {};
+  for (const progress of [a, b])
+    for (const [device, when] of Object.entries(isRecord(progress.step_updates) ? progress.step_updates : {}))
+      if (okDevice(device) && typeof when === "string" && when > (stepUpdates[device] || ""))
+        stepUpdates[device] = when;
+  if (Object.keys(stepUpdates).length) result.step_updates = stepUpdates;
+  if (!tests.length) return result;
+  if (tests.some(test => Number.isFinite(test.best_score)))
+    result.best_score = Math.max(...tests.map(test => Number.isFinite(test.best_score) ? test.best_score : 0));
+  if (tests.some(test => Number.isFinite(test.attempts)))
+    result.attempts = Math.max(...tests.map(test => Number.isFinite(test.attempts) ? test.attempts : 0));
+  const passed = tests.filter(test => test.completed_at);
+  if (passed.length) result.completed_at = passed.map(test => test.completed_at).sort()[0];
+  // A stale copy that has never passed the test cannot revise the schedule
+  // of a mastered lesson. Among passed copies, use the latest due review.
+  const scheduleAt = test => test.review_updated_at || test.last_tested;
+  const schedule = (passed.length ? passed : tests).filter(test => test.next_due)
+    .sort((x, y) => scheduleAt(y).localeCompare(scheduleAt(x)))[0];
+  if (schedule) {
+    result.next_due = schedule.next_due;
+    result.review_updated_at = scheduleAt(schedule);
+    if (schedule.review_step !== undefined) result.review_step = schedule.review_step;
+    else delete result.review_step;
+  }
+  return result;
+}
 function mergeGrammarProgress(local, incoming) {
-  const object = value => value && typeof value === "object" && !Array.isArray(value);
-  if (!object(local) && !object(incoming)) return null;
+  if (!isRecord(local) && !isRecord(incoming)) return null;
   const topics = {};
-  const take = (source, newerOnly) => {
-    if (!object(source) || !object(source.topics)) return;
+  for (const source of [local, incoming]) {
+    if (!isRecord(source?.topics)) continue;
     for (const [id, record] of Object.entries(source.topics)) {
-      if (!id || ["__proto__", "constructor", "prototype"].includes(id) || !object(record)) continue;
-      const mine = topics[id];
-      const steps = mergeStepsDone(mine && mine.steps_done, record.steps_done);
-      if (!newerOnly || !mine || (record.last_studied || "") > (mine.last_studied || ""))
-        topics[id] = { ...record, ...(steps ? { steps_done: steps } : {}) };
-      else if (steps) mine.steps_done = steps;
+      if (!id || ["__proto__", "constructor", "prototype"].includes(id) || !isRecord(record)) continue;
+      topics[id] = mergeGrammarTopic(topics[id], record);
     }
-  };
-  take(local, false);
-  take(incoming, true);
+  }
   return { version: Math.max(Number(local?.version) || 1, Number(incoming?.version) || 1), topics };
 }
 function grammarStatus(progress) {
@@ -7793,9 +7843,8 @@ function grammarTextRow(book, t, count, index) {
     onTap: () => openText(book, t)
   });
 }
-/* On the lesson cover and after the test: a few texts that use the topic,
-   the ones the learner can open and has not read first. */
-async function grammarAppendContextTexts(entry, view, limit = 3) {
+/* Suggest a few texts that use the topic, with readable and unread texts first. */
+async function grammarAppendContextTexts(entry, view, collapsed = false) {
   try {
     const book = await loadBook();
     if (view !== screenVersion || !book || book.lang !== entry.language) return;
@@ -7806,9 +7855,13 @@ async function grammarAppendContextTexts(entry, view, limit = 3) {
     const index = cardIndex();
     const rank = ({ t }) => reading().done[t.id] ? 1 : textOpen(t, textWords(book, t, index)) ? 0 : 2;
     const list = el("div", "list");
-    for (const { t, count } of [...rows].sort((a, b) => rank(a) - rank(b)).slice(0, limit))
+    for (const { t, count } of [...rows].sort((a, b) => rank(a) - rank(b)).slice(0, 3))
       list.appendChild(grammarTextRow(book, t, count, index));
-    main.append(sectionHead("Read it in context"), list);
+    if (collapsed) {
+      const details = el("details", "card grammar-disclosure");
+      details.append(el("summary", "", "Read it in context"), list);
+      main.appendChild(details);
+    } else main.append(sectionHead("Read it in context"), list);
   } catch { /* the lesson works without its links */ }
 }
 /* The texts that use a topic, and some of their sentences. */
@@ -7982,11 +8035,11 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   if (progress?.completed_at && next >= 0)
     actions.append(button("Retake final test", "soft", () => grammarFinalScreen(plan)));
   options.appendChild(actions); objectives.appendChild(options);
-  show([grammarLessonHero(topic, progress), ...plan.charts.map(chart => grammarChart(chart)), objectives],
+  show([grammarLessonHero(topic, progress), objectives, grammarTablesDisclosure(plan.charts)],
     [button("Back", "back", grammarBackTo || grammarScreen),
     next < 0 ? button("Final test", "primary grow", () => grammarFinalScreen(plan))
       : button(next === 0 ? "Start lesson" : "Continue lesson", "primary grow", () => grammarStepScreen(plan, next))]);
-  grammarAppendContextTexts(entry, screenVersion);
+  grammarAppendContextTexts(entry, screenVersion, true);
 }
 
 function grammarStepBookmarkKey(plan) {
@@ -8117,9 +8170,8 @@ function grammarStepScreen(plan, index, exampleIndex = 0) {
   const next = nextExample < step.examples.length
     ? button("Next example", "primary grow", () => grammarStepScreen(plan, index, nextExample))
     : button("Start practice", "primary grow", () => grammarStart(plan, index));
-  const tables = (plan.charts || []).filter(chart => (chart.steps || []).includes(index))
-    .map(chart => grammarChart(chart, { step: index }));
-  show(exampleIndex === 0 ? [heading, ...tables, idea, build, card] : [heading, idea, build, card, ...tables],
+  const stepCharts = plan.charts.filter(chart => (chart.steps || []).includes(index));
+  show([heading, idea, build, card, grammarTablesDisclosure(stepCharts, index)],
     [button(exampleIndex > 0 ? "Back" : "Lesson", "back", back), next]);
   const title = heading.querySelector("h1");
   if (title) {
@@ -8548,8 +8600,14 @@ function grammarStepSummary() {
   savePrefs();
   // the same in the synced record, so another device continues from here
   const progress = grammarProgressRecord(plan.entry.id);
+  const assessment = grammarAssessment(progress);
+  if (assessment && !progress.last_tested) {
+    progress.last_tested = assessment.last_tested;
+    if (progress.next_due) progress.review_updated_at ||= assessment.last_tested;
+  }
   progress.steps_done = { ...(progress.steps_done || {}), [key]: done };
   progress.last_studied = nowStr();
+  progress.step_updates = { ...(progress.step_updates || {}), [deviceId()]: progress.last_studied };
   logStudy("grammar", results.length, results.filter(r => r.correct || r.self_correct).length);
   save();
   autoSync("grammar step");
@@ -8575,17 +8633,19 @@ function grammarSummary() {
   const productionNeeded = run.topic.mastery.minimum_unaided_production_items || 0;
   const mastered = score >= needed && production >= productionNeeded;
   const progress = grammarProgressRecord(run.entry.id);
+  if (progress.next_due && !progress.review_updated_at)
+    progress.review_updated_at = grammarAssessment(progress)?.last_tested || progress.last_studied;
   progress.attempts = (progress.attempts || 0) + 1;
   progress.last_score = score;
   progress.best_score = Math.max(progress.best_score || 0, score);
-  progress.last_studied = nowStr();
+  progress.last_studied = progress.last_tested = nowStr();
   progress.production_self_checks = production;
   progress.last_scored_correct = correct;
   progress.last_scored_total = scored.length;
   const alreadyLearned = !!progress.completed_at;
   const reviewWasDue = alreadyLearned && (!progress.next_due || progress.next_due <= todayStr());
   if (mastered) {
-    if (!progress.completed_at) progress.completed_at = nowStr();
+    if (!progress.completed_at) progress.completed_at = progress.last_tested;
     // Extra practice before the due date is welcome, but it must not skip
     // scheduled intervals. Only first mastery and a due review move the date.
     if (!alreadyLearned || reviewWasDue) {
@@ -8593,9 +8653,11 @@ function grammarSummary() {
       const step = Math.max(0, progress.review_step || 0);
       progress.next_due = plusDays(intervals[Math.min(step, intervals.length - 1)] || 1);
       progress.review_step = Math.min(step + 1, intervals.length - 1);
+      progress.review_updated_at = progress.last_tested;
     }
   } else if (!alreadyLearned || reviewWasDue) {
     progress.next_due = todayStr();
+    progress.review_updated_at = progress.last_tested;
   }
   logStudy("grammar", run.results.length, run.results.filter(r => r.correct || r.self_correct).length);
   save();
@@ -8955,11 +9017,13 @@ function sentenceQuestion(task) {
   const prompt = el("div", "prompt", esc(task.meaning_en));
   const sub = el("div", "sub", esc(`${task.cefr} · ${task.topic_title_en || "Grammar example"}`));
   const face = faceCard([prompt, sub], "text compact");
-  const explicitPlural = formMode && task.language === "tr" &&
-    /^indicative\.present_(?:progressive|continuous)\.3pl\./u.test(focus.form_key || "");
+  const pluralEnding = formMode && task.language === "tr" &&
+    /\.3pl\.(?:affirmative|negative)$/u.test(focus.form_key || "") &&
+    focus.surface.match(/l[ae]r$/u)?.[0];
+  const explicitPlural = pluralEnding && focus.answers.every(answer => answer.endsWith(pluralEnding));
   const instruction = el("div", "instruction", formMode
     ? `${choosing ? "Choose" : "Type"} <b>${esc(focus.cue_en)}</b>, then use every piece.` +
-      (explicitPlural ? " Include the plural ending -lar." : "")
+      (explicitPlural ? ` Include the plural ending -${pluralEnding}.` : "")
     : extras.length
       ? `Tap the pieces to build the sentence. ${extras.length === 1 ? "One piece does" : "Two pieces do"} not belong.`
       : "Tap every piece to build the target-language sentence.");
@@ -8978,14 +9042,18 @@ function sentenceQuestion(task) {
   if (choice) {
     choice.setAttribute("role", "group");
     choice.setAttribute("aria-label", focus.cue_en);
-    for (const option of focus.options) {
+    for (const option of shuffle(focus.options)) {
       const pick = button(esc(option), "", () => {
         if (done) return;
         chosen = option;
-        choice.querySelectorAll("button").forEach(other => other.classList.toggle("on", other === pick));
+        for (const other of choice.children) {
+          other.classList.toggle("on", other === pick);
+          other.setAttribute("aria-pressed", String(other === pick));
+        }
         render();
       });
       pick.type = "button";
+      pick.setAttribute("aria-pressed", "false");
       choice.appendChild(pick);
     }
   }
@@ -9127,8 +9195,9 @@ function sentenceQuestion(task) {
     if (formInput) formInput.disabled = true;
     if (choice) choice.querySelectorAll("button").forEach(option => {
       option.disabled = true;
-      option.classList.toggle("on", sentenceFormKey(option.textContent, task.language) ===
-        sentenceFormKey(focus.surface, task.language));
+      const selected = sentenceFormKey(option.textContent, task.language) === sentenceFormKey(chosen, task.language);
+      option.classList.toggle("on", selected);
+      option.setAttribute("aria-pressed", String(selected));
     });
     render();
     feedback.innerHTML = right
@@ -9581,13 +9650,116 @@ function setSelect(sel, value) {
   }
   sel.value = value;
 }
+const WORD_DISCOVERY_ASSET = "vocabulary/discovery.json?v=1";
+let discoveryPack;
+async function loadDiscoveryPack() {
+  if (discoveryPack) return discoveryPack;
+  const response = await fetch(WORD_DISCOVERY_ASSET);
+  if (!response.ok) throw new Error("The vocabulary pack could not be loaded.");
+  const pack = await response.json();
+  if (pack.schema_version !== "lessico-word-discovery-v1" || !isRecord(pack.languages))
+    throw new Error("The vocabulary pack has an unsupported format.");
+  discoveryPack = pack;
+  return pack;
+}
+async function discoverWordsScreen() {
+  chrome(false); setProgress("", 0);
+  const collection = state;
+  const lang = speechLang(collection);
+  const head = pageHead("Find new words", "Browse vocabulary outside this collection. Review a word’s details before adding it to sorting.");
+  const back = button("Back", "back", goBack);
+  show([head, el("div", "card muted", "Loading vocabulary…")], [back]);
+  const view = screenVersion;
+  const [pack, book] = await Promise.all([loadDiscoveryPack().catch(() => null), loadBook().catch(() => null)]);
+  if (view !== screenVersion || collection !== state) return;
+  const packRows = Array.isArray(pack?.languages[lang]) ? pack.languages[lang] : [];
+  const glossaryRows = Object.entries(book?.dict || {}).flatMap(([w, info]) => {
+    const text = book.firstIn[w];
+    const [en, pos, art] = info;
+    return text && en ? [{ w, en, pos, art, cefr: text.level, topic: classifyTopic(w, en, lang), text }] : [];
+  }).sort((a, b) => a.cefr.localeCompare(b.cefr) || a.w.localeCompare(b.w, lang));
+  const sources = {
+    everyday: { rows: packRows, description: "Practical words and phrases with original bilingual examples." },
+    glossary: { rows: glossaryRows, description: "Words used in Lessico’s graded reading texts." }
+  };
+  const available = Object.keys(sources).filter(id => sources[id].rows.length);
+  if (!available.length) {
+    show([head, el("div", "card muted", "Vocabulary suggestions are available for Italian and Turkish when their sources are loaded.")], [back]);
+    return;
+  }
+
+  const filters = el("div", "filters");
+  const search = el("input");
+  search.type = "search"; search.placeholder = "Search words or meanings";
+  search.setAttribute("aria-label", "Search words or meanings");
+  const description = el("div", "muted");
+  const results = el("div");
+  let source = available[0], limit = 20;
+  const sourceSelect = selectFrom(available.map(id => [id, id === "everyday" ? "Everyday extras" : "Reading glossary"]), id => {
+    source = id;
+    resetTopics();
+    limit = 20;
+    paint();
+  });
+  sourceSelect.setAttribute("aria-label", "Vocabulary source");
+  const topicSelect = selectFrom([], () => { limit = 20; paint(); });
+  topicSelect.setAttribute("aria-label", "Topic");
+  function resetTopics() {
+    const topics = [...new Set(sources[source].rows.map(row => row.topic || "general"))].sort(topicOrder);
+    topicSelect.replaceChildren(...[["", "Any topic"], ...topics.map(t => [t, topicName(t)])].map(([value, title]) => {
+      const option = el("option"); option.value = value; option.textContent = title;
+      return option;
+    }));
+  }
+  search.addEventListener("input", () => { limit = 20; paint(); });
+  filters.append(sourceSelect, topicSelect);
+  function paint() {
+    const group = sources[source];
+    description.textContent = group.description;
+    const known = cardIndex();
+    const query = norm(search.value);
+    const rows = group.rows.filter(row => !known.has(wordKey(row.w)) &&
+      (!topicSelect.value || (row.topic || "general") === topicSelect.value) &&
+      (!query || norm(`${row.w} ${row.en}`).includes(query)));
+    if (!rows.length) {
+      results.replaceChildren(el("div", "card muted", "No new words match. Try another source, topic or search."));
+      return;
+    }
+    const list = el("div", "list");
+    for (const row of rows.slice(0, limit)) {
+      const title = row.art ? row.art + (row.art.endsWith("'") ? "" : " ") + row.w : row.w;
+      const detail = [row.en, topicName(row.topic || "general"), row.cefr ? `From ${row.cefr} texts` : ""];
+      list.appendChild(listItem({ lead: icobox("plus", "var(--a-words)"), title: esc(title),
+        detail: detail.filter(Boolean).map(esc).join(" · "), end: icon("chevron"),
+        onTap: () => {
+          const suggested = { ...row, word: row.w };
+          if (row.text) Object.assign(suggested, exampleIn(row.text, row.w, lang));
+          wordEditor({ suggestion: suggested, inSheet: true, afterSave: () => {
+            if (collection === state && results.isConnected) paint();
+          } });
+        }
+      }));
+    }
+    results.replaceChildren(el("div", "muted", `${rows.length} available`), list);
+    if (rows.length > limit) results.appendChild(button("Show more words", "soft wide", () => {
+      limit += 20; paint();
+    }));
+  }
+  resetTopics();
+  paint();
+  show([head, filters, search, description, results], [back]);
+}
+
 function addWordScreen() {
-  chrome(false);
-  const lang = speechLang();
-  const head = pageHead("Add a word",
-    "Type the word: its meaning, kind, level, topic and an example are looked up for you. " +
-    "Check them, change anything, then add it. It comes first in your next new words.");
-  const box = el("div", "card addword");
+  wordEditor();
+}
+function wordEditor({ context, parts, suggestion, afterSave, inSheet = false } = {}) {
+  if (!inSheet) chrome(false);
+  const collection = state;
+  const lang = speechLang(collection);
+  const fromSong = !!context?.t.id.startsWith("song:");
+  const sourceTitle = context ? (fromSong ? "Add a word from the song" : "Add a word from the text") : "Add a word";
+  const box = el("div", inSheet ? "addword" : "card addword");
   const input = ph => {
     const node = el("input");
     node.placeholder = ph;
@@ -9602,21 +9774,31 @@ function addWordScreen() {
     art: selectFrom([["", "None"], ...IT_ARTICLES.map(a => [a, a])], () => {}),
     cefr: selectFrom([["", "Not set"], ...["A1", "A2", "B1", "B2", "C1", "C2"].map(l => [l, l])], () => {}),
     topic: selectFrom(topics.map(t => [t, topicName(t)]), () => {}),
-    ex: input("optional, but it unlocks the gap exercises")
+    ex: input("optional, but it unlocks the gap exercises"),
+    exEn: input("optional English translation")
   };
   f.topic.value = "general";
   const labels = { w: field("Word", f.w), en: field("Meaning in English", f.en), pos: field("Kind of word", f.pos),
     art: field("Article", f.art), cefr: field("Level", f.cefr), topic: field("Topic", f.topic),
-    ex: field("Example sentence", f.ex) };
+    ex: field("Example sentence", f.ex),
+    exEn: field("Example in English", f.exEn) };
   const status = el("div", "lookup muted");
   const choices = el("div", "lookup-choices hidden");
-  const exEn = el("div", "muted ex-en hidden");
   const pair = (a, b) => { const row = el("div", "form-pair"); row.append(a, b); return row; };
-  box.append(labels.w, status, choices, labels.en, pair(labels.pos, labels.art), pair(labels.cefr, labels.topic),
-             labels.ex, exEn);
+  box.append(labels.w, status, choices, labels.en, pair(labels.pos, labels.art),
+    pair(labels.cefr, labels.topic), labels.ex, labels.exEn);
 
   const touched = new Set();
   let example = null;              // the looked-up sentence, while the field still holds it
+  const original = context?.lemma || context?.base || "";
+  const key = keyIn(collection);
+  const fromContext = typed => !!context && key(splitArticle(typed, lang)[0]) === key(original);
+  function withContextExample(s, typed) {
+    if (!fromContext(typed) || !context.sentence) return s;
+    const a = context.at + (context.off || 0);
+    return { ...s, ex: context.sentence, exEn: context.sentenceEn || "",
+      surface: context.sentence.slice(a, a + (context.len || 0)), a };
+  }
   const mark = (key, on) => labels[key].classList.toggle("suggested", !!on);
   const showArticle = () => labels.art.classList.toggle("hidden",
     !(lang === "it" && (sposFor(f.pos.value) === "noun" || f.art.value)));
@@ -9631,37 +9813,48 @@ function addWordScreen() {
     for (const key of ["en", "pos", "art", "cefr", "topic"]) put(key, s[key]);
     if (!touched.has("ex")) {
       put("ex", s.ex);
-      example = s.ex ? { it: s.ex, en: s.exEn || "", surface: s.surface || "" } : null;
-      exEn.textContent = s.exEn || "";
-      exEn.classList.toggle("hidden", !s.exEn);
+      put("exEn", s.exEn);
+      example = s.ex ? { it: s.ex, surface: s.surface || "", a: s.a } : null;
     }
     showArticle();
   }
-  for (const key of ["en", "pos", "art", "cefr", "topic", "ex"])
+  for (const key of ["en", "pos", "art", "cefr", "topic", "ex", "exEn"])
     f[key].addEventListener(f[key].tagName === "SELECT" ? "change" : "input", () => {
       touched.add(key); mark(key, false);
-      if (key === "ex") { example = null; exEn.classList.add("hidden"); }
+      if (key === "ex") { example = null; put("exEn", ""); }
       // a meaning typed by hand still gets its topic
       if (key === "en" && !touched.has("topic")) put("topic", classifyTopic(f.w.value, f.en.value, lang));
       showArticle();
     });
 
-  let looked = "", ticket = 0, timer = null;
+  let looked = "", entered = "", ticket = 0, timer = null;
+  const clearChoices = () => { choices.replaceChildren(); choices.classList.add("hidden"); };
+  function fieldChanged() {
+    const typed = f.w.value.trim();
+    if (typed === entered) return;
+    entered = typed;
+    looked = "";
+    ticket++;                     // invalidate even while waiting to start the next lookup
+    clearChoices();
+    apply(withContextExample(
+      touched.has("en") ? { topic: classifyTopic(typed, f.en.value, lang) } : {}, typed));
+    status.textContent = typed ? "Ready to look up this word…" : "";
+  }
   async function lookup() {
     clearTimeout(timer);
+    fieldChanged();               // also handles browser autofill and direct edits
     const typed = f.w.value.trim();
-    if (typed === looked) return;
+    if (!typed || typed === looked || collection !== state || !box.isConnected) return;
     looked = typed;
     const mine = ++ticket;
-    choices.classList.add("hidden");
-    choices.innerHTML = "";
-    if (!typed) { status.innerHTML = ""; apply({}); return; }
+    clearChoices();
     status.innerHTML = `${icon("search")}<span>Looking up ${esc(typed)}…</span>`;
     let s;
     try { s = await wordSuggestion(typed, lang); }
     catch { s = { typed, word: typed, options: [] }; }
-    if (mine !== ticket) return;
-    apply(s);
+    if (mine !== ticket || typed !== f.w.value.trim() || collection !== state || !box.isConnected) return;
+    // A guessed lemma is offered for review before it becomes the saved word.
+    apply(withContextExample(s.guess ? {} : s, typed));
     const existing = findCard(s.typed) || (s.word && findCard(s.word));
     status.innerHTML = existing
       ? `${icon("alert")}<span><b>Already in your words:</b> ${withArticle(existing)}, ${esc(existing.en)}</span>`
@@ -9669,18 +9862,25 @@ function addWordScreen() {
           ? "Offline, so nothing was looked up. Fill in the meaning yourself."
           : "Nothing found for this word. Fill in the meaning yourself."}</span>`
       : `${icon("check")}<span>${s.from === "texts" ? "Found in your reading texts" : "From Wiktionary"}` +
-        `${s.guess ? ", as a likely dictionary form" : ""}. Check it and change anything.</span>`;
+        `${s.guess ? ". Choose the dictionary form that fits here" : ". Check it and change anything"}.</span>`;
     // the dictionary form, and Wiktionary's other meanings, a tap away
     const options = s.options && s.options.length ? s.options
       : s.word && s.word !== s.typed ? [{ word: s.word, pos: s.pos, meaning: s.en }] : [];
-    if (options.length > 1 || (options[0] && options[0].word !== s.typed)) {
+    if (s.guess || options.length > 1 || (options[0] && options[0].word !== s.typed)) {
       choices.appendChild(el("div", "lookup-head", options.length > 1 ? "Meanings found · tap one to use it"
         : "Its dictionary form · tap to use it"));
       options.forEach((option, i) => {
         const pick = button(`<b>${esc(option.word)}</b><span>${esc([option.pos, option.meaning].filter(Boolean).join(" · "))}</span>`,
           "lookup-choice" + (i === 0 && options.length > 1 ? " on" : ""), () => {
-            if (option.word && option.word !== f.w.value.trim()) { f.w.value = option.word; looked = option.word; }
+            if (option.word && option.word !== s.word && example && !fromContext(typed)) {
+              put("ex", ""); put("exEn", ""); example = null;
+            }
+            if (option.word && option.word !== f.w.value.trim()) {
+              f.w.value = option.word;
+              entered = looked = option.word;
+            }
             put("en", option.meaning, true); put("pos", option.pos, true);
+            if (option.word !== s.word) { put("art", ""); put("cefr", ""); }
             if (!touched.has("topic")) put("topic", classifyTopic(option.word, option.meaning, lang));
             showArticle();
             choices.querySelectorAll(".lookup-choice").forEach(b => b.classList.toggle("on", b === pick));
@@ -9690,11 +9890,16 @@ function addWordScreen() {
       choices.classList.remove("hidden");
     }
   }
-  f.w.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(lookup, 650); });
+  f.w.addEventListener("input", () => {
+    fieldChanged();
+    clearTimeout(timer); timer = setTimeout(lookup, 650);
+  });
   f.w.addEventListener("change", lookup);
   f.w.addEventListener("keydown", e => { if (e.key === "Enter") lookup(); });
 
   async function add() {
+    if (collection !== state || addButton.disabled) return;
+    fieldChanged();
     const [w, typedArt] = splitArticle(f.w.value.trim(), lang);
     const en = f.en.value.trim();
     if (!w || !en) return notify("The word and its English are both needed.");
@@ -9714,19 +9919,58 @@ function addWordScreen() {
       const found = example && example.it === ex;
       const surface = found && example.surface ? example.surface : w;
       const low = ex.toLocaleLowerCase(lang || undefined), form = surface.toLocaleLowerCase(lang || undefined);
-      let at = wordAt(low, form);
-      if (at < 0) at = low.indexOf(form);
-      if (at >= 0) card.sentences = [{ it: ex, en: found ? example.en : "", surface: ex.slice(at, at + form.length),
-                                       a: at, b: at + form.length, tag: "base" }];
+      const at = found && Number.isInteger(example.a) ? example.a : wordAt(low, form);
+      if (at >= 0) card.sentences = [{ it: ex, en: f.exEn.value.trim(), surface: ex.slice(at, at + form.length),
+        a: at, b: at + form.length, tag: context ? (fromSong ? "song" : "reading") : "base" }];
     }
-    state.cards.push(card);
-    await save();
-    flash(`${w} added. It comes first in your next new words.`);
-    addWordScreen();            // a clean form for the next one
+    addButton.disabled = true;
+    collection.cards.push(card);
+    const sourceKey = key(w);
+    const sources = context ? readingOf(collection).words : null;
+    const priorSource = sources?.[sourceKey];
+    if (sources) sources[sourceKey] = { text: context.t.id, at: card.updated_at };
+    try { await save(collection); }
+    catch {
+      const at = collection.cards.indexOf(card);
+      if (at >= 0) collection.cards.splice(at, 1);
+      if (sources?.[sourceKey]?.at === card.updated_at) {
+        if (priorSource) sources[sourceKey] = priorSource;
+        else delete sources[sourceKey];
+      }
+      addButton.disabled = false;
+      return notify("The word could not be saved. Try again.");
+    }
+    if (close) close();
+    if (context && collection === state) readSession?.refresh?.();
+    flash(`${w} added to New words for sorting.`);
+    if (collection === state && afterSave) afterSave(card);
+    else if (!inSheet && collection === state && box.isConnected) addWordScreen();
   }
 
-  show([head, box], [button("Back", "back", goBack), button("Add", "primary grow", add)]);
-  setTimeout(() => f.w.focus(), 60);
+  const addButton = button(inSheet ? "Add to New words" : "Add", "primary grow", add);
+  let close;
+  const entry = context?.lemma && context.book.dict[context.lemma];
+  const ready = suggestion || (entry ? {
+    word: original, en: entry[0], pos: entry[1], art: entry[2],
+    cefr: context.book.firstIn[original]?.level || (fromSong ? "" : context.t.level),
+    topic: classifyTopic(original, entry[0], lang)
+  } : null);
+  f.w.value = entered = ready?.word || original;
+  if (ready) {
+    looked = entered;
+    apply(withContextExample(ready, entered));
+  } else apply(withContextExample({}, entered));
+  if (inSheet) {
+    const sheet = openSheet([el("h2", "", sourceTitle), context && sentenceLine(context, true), box, partsBlock(parts)]);
+    close = sheet.close;
+    sheet.actions.append(button("Close", "soft", close), addButton);
+    sheet.primary(addButton);
+  } else {
+    const head = pageHead(sourceTitle, "Check the suggested details and add the word to New words for sorting.");
+    show([head, box], [button("Back", "back", goBack), addButton]);
+  }
+  if (entered && !ready) lookup();
+  if (!inSheet && !touchScreen) setTimeout(() => { if (f.w.isConnected) f.w.focus(); }, 60);
 }
 
 /* ------------------------------------------------------------ collections

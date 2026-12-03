@@ -214,6 +214,27 @@ function otherOrders(language, bare) {
     orders.push([low.length - 1, ...low.slice(0, -1).map((_, i) => i)]);
   return orders;
 }
+
+// Read the reviewed sentence against the final tiles, including multiword
+// tiles such as “ci sono”. Each original tile must be used exactly once.
+function reviewedOrder(item, alternative) {
+  const keyWords = value => words(fold(value, item.language));
+  const tokens = keyWords(alternative);
+  const tiles = item.pieces.map(keyWords);
+  const remaining = new Set(tiles.keys());
+  const order = [];
+  for (let offset = 0; offset < tokens.length;) {
+    const index = [...remaining].find(i =>
+      tiles[i].every((word, j) => tokens[offset + j] === word));
+    if (index === undefined) break;
+    remaining.delete(index);
+    order.push(index);
+    offset += tiles[index].length;
+  }
+  if (remaining.size || tiles.flat().length !== tokens.length || !alternative.endsWith(item.terminal))
+    throw new Error(`Alternative must use the same tiles and punctuation in ${item.id}: ${alternative}`);
+  return order;
+}
 /* What a sentence asks for under its topic: a word to type (a verb form, an
    article, a plural, a case form) or to choose (macchina or macchino, c’è or
    ci sono, var or yok), or only the order itself. A focus of two words
@@ -420,13 +441,25 @@ for (const extra of focusFile.items || []) {
   if (focus) item.focus = focus;
   items.push(item);
 }
-for (const id of Object.keys(focusFile.focus || {}))
-  if (!items.some(item => item.id === id)) throw new Error(`The focus file names a missing sentence: ${id}`);
-
-const ids = new Set();
+const ids = new Map();
 for (const item of items) {
   if (!item.id || ids.has(item.id)) throw new Error(`Missing or duplicate sentence ID: ${item.id}`);
-  ids.add(item.id);
+  ids.set(item.id, item);
+}
+for (const id of Object.keys(focusFile.focus || {}))
+  if (!ids.has(id)) throw new Error(`The focus file names a missing sentence: ${id}`);
+for (const [id, alternatives] of Object.entries(focusFile.alternative_orders || {})) {
+  const item = ids.get(id);
+  if (!item) throw new Error(`Unknown sentence for alternative word order: ${id}`);
+  for (const alternative of alternatives) {
+    const order = reviewedOrder(item, alternative);
+    if (order.every((index, position) => index === position) ||
+        item.orders?.some(existing => existing.every((index, position) => index === order[position]))) continue;
+    (item.orders ||= []).push(order);
+  }
+}
+
+for (const item of items) {
   if (!/^(it|tr)$/u.test(item.language)) throw new Error(`Unsupported language in ${item.id}`);
   if (item.pieces.length < 2 || item.pieces.length > 11)
     throw new Error(`Bad piece count in ${item.id}`);
@@ -438,7 +471,8 @@ for (const item of items) {
       throw new Error(`Incomplete form metadata in ${item.id}`);
   }
   for (const order of item.orders || [])
-    if (order.length !== item.pieces.length || new Set(order).size !== order.length)
+    if (order.length !== item.pieces.length || new Set(order).size !== order.length ||
+        order.some(index => !Number.isInteger(index) || index < 0 || index >= item.pieces.length))
       throw new Error(`Bad alternative order in ${item.id}`);
   if (item.focus && item.focus.kind !== "order" &&
       fold(barePiece(item.pieces[item.focus.piece_index] || ""), item.language) !== fold(item.focus.surface, item.language))

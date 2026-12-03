@@ -7315,7 +7315,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 13;
+const GRAMMAR_ASSET_VERSION = 14;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -8186,7 +8186,7 @@ function grammarFinalScreen(plan) {
   const needed = Math.round(100 * (plan.topic.mastery.required_score || .8));
   const productionNeeded = plan.topic.mastery.minimum_unaided_production_items || 0;
   const writingGoal = productionNeeded
-    ? ` and ${productionNeeded} matching writing self-check${productionNeeded === 1 ? "" : "s"}` : "";
+    ? ` and at least ${productionNeeded} matching writing self-check${productionNeeded === 1 ? "" : "s"}` : "";
   show([pageHead("Final test", plan.topic.topic.title_en),
     el("div", "card grammar-step-copy",
       `${count} scored questions${writing ? ` and ${writing} writing self-check${writing === 1 ? "" : "s"}` : ""}. ` +
@@ -8627,7 +8627,8 @@ function grammarSummary() {
   const run = grammarRun;
   const scored = run.results.filter(result => result.scored);
   const correct = scored.filter(result => result.correct).length;
-  const production = run.results.filter(result => result.self_correct && result.unaided).length;
+  const writing = run.results.filter(result => !result.scored);
+  const production = writing.filter(result => result.self_correct && result.unaided).length;
   const score = scored.length ? Math.round(100 * correct / scored.length) : 0;
   const needed = Math.round(100 * (run.topic.mastery.required_score || .8));
   const productionNeeded = run.topic.mastery.minimum_unaided_production_items || 0;
@@ -8668,14 +8669,15 @@ function grammarSummary() {
   head.appendChild(el("div", "done-mark", icon(mastered ? "check" : "grammar")));
   head.appendChild(el("h1", "", mastered ? "Lesson learned" : "One more round will help"));
   head.appendChild(el("div", "grammar-result-score", `${score}%`));
-  const writingGoal = productionNeeded ? ` and ${productionNeeded} matching writing self-check${productionNeeded === 1 ? "" : "s"}` : "";
+  const writingGoal = productionNeeded
+    ? ` and at least ${productionNeeded} matching writing self-check${productionNeeded === 1 ? "" : "s"}` : "";
   head.appendChild(el("div", "muted", mastered
     ? `Next review ${dueText(progress.next_due)}.`
     : `Aim for ${needed}%${writingGoal}.`));
   const stats = el("div", "stats"); stats.style.marginTop = "20px";
   for (const [name, value, label, colour] of [
     ["check", `${correct}/${scored.length}`, "right first try", "var(--s4)"],
-    ...(productionNeeded ? [["write", `${production}/${productionNeeded}`, "writing checks", "var(--s3)"]] : []),
+    ...(writing.length ? [["write", `${production}/${writing.length}`, "writing checks matched", "var(--s3)"]] : []),
     ["star", `${progress.best_score}%`, "best score", "var(--primary)"],
     ["turn", progress.attempts, progress.attempts === 1 ? "attempt" : "attempts", "var(--s1)"]
   ]) stats.appendChild(el("div", "stat", `${icobox(name, colour)}<b>${value}</b><span>${label}</span>`));
@@ -8996,6 +8998,7 @@ function sentenceScore(task, right) {
 
 function sentenceQuestion(task) {
   const focus = task.challenge === "form" ? focusOf(task) : null;
+  const locale = task.language === "tr" ? "tr-TR" : "it-IT";
   const formMode = !!focus, choosing = formMode && focus.kind === "choose";
   const canonical = task.pieces.map((text, index) => ({
     id: `${task.id}.piece.${index + 1}`, text, index, form: formMode && index === focus.piece_index,
@@ -9075,22 +9078,22 @@ function sentenceQuestion(task) {
   board.append(tray, tools, bankBox);
 
   function snapshot() { history.push({ bank: bank.slice(), placed: placed.slice() }); }
+  function pieceText(piece, text = piece.text) {
+    return piece.index === 0 && !task.first_is_name
+      ? text.charAt(0).toLocaleLowerCase(locale) + text.slice(1)
+      : text;
+  }
   function pieceLabel(piece) {
     // Tiles show words as they are inside a sentence: no comma, and the
     // first word in lower case unless it is a name, so neither gives away
     // where the sentence starts or a clause ends.
-    if (!piece.form) {
-      const text = piece.text.replace(/[,;:]+$/u, "");
-      return piece.index === 0 && !task.first_is_name
-        ? text.charAt(0).toLocaleLowerCase(task.language === "tr" ? "tr-TR" : "it-IT") + text.slice(1)
-        : text;
-    }
+    if (!piece.form) return pieceText(piece).replace(/[,;:]+$/u, "");
     const value = focusValue();
     const punctuation = (piece.text.match(/[,;:]$/u) || [""])[0];
     return `${focus.base} → ${value || "…"}${punctuation}`;
   }
   function movePiece(piece, fromTray) {
-    if (done) return;
+    if (done || (!fromTray && placed.length >= canonical.length)) return;
     snapshot();
     if (fromTray) {
       placed = placed.filter(item => item.id !== piece.id); bank.push(piece);
@@ -9106,7 +9109,7 @@ function sentenceQuestion(task) {
   function tile(piece, fromTray) {
     const control = button(esc(pieceLabel(piece)), "sentence-tile" + (piece.form ? " form" : ""),
       () => movePiece(piece, fromTray));
-    control.type = "button"; control.disabled = done;
+    control.type = "button"; control.disabled = done || (!fromTray && placed.length >= canonical.length);
     control.dataset.pieceId = piece.id;
     control.setAttribute("aria-label", `${pieceLabel(piece)}. Tap to ${fromTray ? "return it to the word bank" : "add it to your sentence"}.`);
     return control;
@@ -9134,9 +9137,9 @@ function sentenceQuestion(task) {
     if (done || !placed.length) return;
     snapshot(); bank = initialBank.slice(); placed = []; render();
   }
-  function orderCorrect() {
-    return placed.length === canonical.length && !placed.some(piece => piece.extra) &&
-      orders.some(order => placed.every((piece, index) =>
+  function matchingOrder() {
+    if (placed.length !== canonical.length || placed.some(piece => piece.extra)) return null;
+    return orders.find(order => placed.every((piece, index) =>
         sentenceFormKey(piece.text, task.language) === sentenceFormKey(order[index].text, task.language)));
   }
   function formCorrect() {
@@ -9144,6 +9147,8 @@ function sentenceQuestion(task) {
       sentenceFormKey(focusValue(), task.language) === sentenceFormKey(answer, task.language));
   }
   function firstPieceHint() {
+    if (orders.some(order => order[0] !== canonical[0]))
+      return canonical[0].form ? `Try starting with ${focus.base}.` : `Try starting with “${canonical[0].text}”.`;
     return canonical[0].form ? `${focus.base} goes first.` : `It starts with “${canonical[0].text}”.`;
   }
   function showHint() {
@@ -9164,8 +9169,8 @@ function sentenceQuestion(task) {
   }
   function checkAnswer() {
     if (done || check.disabled) return;
-    const goodOrder = orderCorrect(), goodForm = formCorrect();
-    if (goodOrder && goodForm) return settle(true);
+    const goodOrder = matchingOrder(), goodForm = formCorrect();
+    if (goodOrder && goodForm) return settle(true, goodOrder);
     attempts++;
     if (attempts >= 3) return settle(false);
     const left = 3 - attempts;
@@ -9185,7 +9190,17 @@ function sentenceQuestion(task) {
     }
     if (attempts === 2 && !goodOrder) feedback.textContent += " " + firstPieceHint();
   }
-  function settle(right) {
+  function resultSentence(order) {
+    if (!order || order === canonical) return task.target;
+    const text = order.map(piece => {
+      if (!piece.form) return pieceText(piece);
+      const answer = focus.answers.find(answer =>
+        sentenceFormKey(focusValue(), task.language) === sentenceFormKey(answer, task.language));
+      return pieceText(piece, answer + (piece.text.match(/[,;:]$/u)?.[0] || ""));
+    }).join(" ");
+    return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1) + (task.terminal || "");
+  }
+  function settle(right, order) {
     done = true;
     if (!right) {
       placed = canonical.slice(); bank = [];
@@ -9203,13 +9218,14 @@ function sentenceQuestion(task) {
     feedback.innerHTML = right
       ? `<b class="good">Correct.</b>${attempts || aided ? " You worked it out." : " First try."}`
       : `<b class="bad">Not this time.</b> Here is the reviewed sentence.`;
+    const answer = resultSentence(order);
     const result = el("div", "sentence-result");
-    result.appendChild(el("div", "text", esc(task.target) +
+    result.appendChild(el("div", "text", esc(answer) +
       (task.note_en ? `<div class="muted" style="font-size:13.5px;font-weight:500;margin-top:3px">${esc(task.note_en)}</div>` : "")));
-    const audio = sayPair(task.target);
+    const audio = sayPair(answer);
     if (audio) result.appendChild(audio);
     main.appendChild(result);
-    if (autoSay) say(task.target, audio && audio.firstElementChild, { auto: true });
+    if (autoSay) say(answer, audio && audio.firstElementChild, { auto: true });
     foot.innerHTML = "";
     foot.appendChild(button("Next", "primary grow", () => sentenceScore(task, right)));
     primaryButton = foot.querySelector("button.primary");

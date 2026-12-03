@@ -991,6 +991,18 @@
   body.typing #foot > button.primary { flex:1 1 auto; order:9; }
   body.typing #foot > button.ghost { padding:8px 4px; }
 
+  /* Keep the embed mounted while the song answer keyboard is up. */
+  body.song-gap-typing .song-video.playing { gap:0; margin-bottom:4px; padding-bottom:4px; }
+  body.song-gap-unpinned .song-video.playing { position:static; }
+  body.song-gap-typing .song-player { width:144px; min-height:0; align-self:center; border-radius:10px; }
+  body.song-gap-typing .song-player iframe { width:360px; height:203px; transform:scale(.4); transform-origin:top left; }
+  body.song-gap-typing .song-video-tools, body.song-gap-typing .song-timing { display:none; }
+  body.song-gap-typing .lyric:focus-within .ptext { font-size:17px; line-height:1.4; }
+  body.song-gap-typing .gap-ask { gap:4px; margin:4px 0 6px; }
+  body.song-gap-typing .gap-ask input { min-height:44px; padding:9px 12px; }
+  body.song-gap-typing .gap-ask .accent-keys { flex-wrap:nowrap; overflow-x:auto; margin-top:4px; }
+  body.song-gap-typing .gap-ask .accent-keys button { flex:none; min-height:32px; }
+
   .dbline { display:flex; align-items:center; gap:10px; margin:2px 0 14px; color:var(--muted);
     font-size:14px; }
   .dbline svg { width:18px; height:18px; flex:none; }
@@ -1917,6 +1929,7 @@ document.addEventListener("keydown", event => {
 });
 
 function show(nodes, buttons) {
+  stopSong();
   screenVersion++;
   main.innerHTML = ""; foot.innerHTML = "";
   nodes.filter(Boolean).forEach(n => main.appendChild(n));
@@ -1990,8 +2003,11 @@ function fitKeyboard() {
   tallest = Math.max(tallest, height);
   const field = document.activeElement;
   const typing = touchScreen && isField(field) && height < tallest * 0.82;
+  const songGapTyping = typing && !!field.closest(".gap-ask");
   document.documentElement.style.setProperty("--app-h", `${Math.round(height)}px`);
   document.body.classList.toggle("typing", typing);
+  document.body.classList.toggle("song-gap-typing", songGapTyping);
+  document.body.classList.toggle("song-gap-unpinned", songGapTyping && height < 260);
   if (window.scrollY) window.scrollTo(0, 0);
   if (typing) requestAnimationFrame(keepInView);
 }
@@ -2003,6 +2019,8 @@ function fitKeyboard() {
 function keepInView() {
   const field = document.activeElement;
   if (!document.body.classList.contains("typing") || !isField(field)) return;
+  const gap = field.closest(".gap-ask");
+  if (gap) return keepSongGapInView(field, gap);
   const entry = field.closest(".answer-entry") || field;
   if (entry.parentNode === main && document.body.classList.contains("session")) {
     const after = entry.nextElementSibling;
@@ -2014,6 +2032,27 @@ function keepInView() {
   } else {
     entry.scrollIntoView({ block: "nearest" });
   }
+}
+
+// Scroll the song's own pane, accounting for the sticky video that covers it.
+// Keep the lyric and answer together whenever there is room for both.
+function keepSongGapInView(field, gap) {
+  const area = main.getBoundingClientRect();
+  const video = main.querySelector(".song-video.playing");
+  const cover = document.body.classList.contains("song-gap-unpinned") ? 0 : video?.offsetHeight || 0;
+  const top = area.top + cover + 6;
+  const bottom = area.bottom - 6;
+  const input = field.getBoundingClientRect();
+  const row = gap.closest(".lyric");
+  const lineTop = row.querySelector(".ptext").getBoundingClientRect().top;
+  const blankTop = row.querySelector(".gap.active")?.getBoundingClientRect().top ?? lineTop;
+  const room = bottom - top;
+  const contextTop = input.bottom - lineTop <= room ? lineTop : blankTop;
+  const first = input.bottom - contextTop <= room ? contextTop : input.top;
+  const controlsBottom = gap.getBoundingClientRect().bottom;
+  const last = controlsBottom - first <= room ? controlsBottom : input.bottom;
+  if (first < top) main.scrollTop += first - top;
+  else if (last > bottom) main.scrollTop += last - bottom;
 }
 if (viewport) viewport.addEventListener("resize", fitKeyboard);
 window.addEventListener("resize", fitKeyboard);
@@ -4023,8 +4062,12 @@ function sposFor(pos) {
    texts' dictionary: in your words, due today, or known to the dictionary
    and a tap away from your list. */
 const LRCLIB = "https://lrclib.net/api";
-let songTimer = null;
-function stopSong() { clearInterval(songTimer); songTimer = null; }
+let songCleanup = null, songRequest = 0;
+function stopSong() {
+  const cleanup = songCleanup;
+  songCleanup = null;
+  cleanup?.();
+}
 
 async function lrclib(path) {
   const ask = headers => fetch(LRCLIB + path, headers ? { headers } : undefined);
@@ -4162,7 +4205,7 @@ function rememberSong(record) {
 }
 
 async function songScreen() {
-  stopSong(); chrome(false); setProgress("", 0); quitTo = null;
+  chrome(false); setProgress("", 0); quitTo = null;
   const language = languageName(speechLang()) || "your language";
   const input = el("input");
   input.type = "search"; input.placeholder = "Song title, artist or both";
@@ -4227,11 +4270,15 @@ async function songScreen() {
       const row = listItem({
         lead: icobox("music"), title: esc(song.track), detail: esc(song.artist || ""),
         onTap: async () => {
+          const view = screenVersion, request = ++songRequest;
           try {
             const record = await lrclib(`/get/${encodeURIComponent(song.id)}`);
+            if (view !== screenVersion || request !== songRequest) return;
             if (!record) return notify("These lyrics are no longer available.", "Not found");
             openSong(record);
-          } catch (error) { notify(error.message, "Could not open the song"); }
+          } catch (error) {
+            if (view === screenVersion && request === songRequest) notify(error.message, "Could not open the song");
+          }
         }
       });
       // the cross takes the song off this list; its scores and timing stay
@@ -4316,9 +4363,10 @@ function evenRuns(list, size) {
 }
 
 async function openSong(record) {
-  stopSong();
-  rememberSong(record);
+  const view = screenVersion, request = ++songRequest;
   const book = await loadBook();
+  if (view !== screenVersion || request !== songRequest) return;
+  rememberSong(record);
   const lang = speechLang() || book?.lang || "";
   const { lines, timed } = lyricLines(record);
   const glossary = book ? songGlossary(book) : { words: {}, longest: 1 };
@@ -4449,9 +4497,9 @@ async function openSong(record) {
   const controls = el("div", "song-controls");
   let start = null, paused = 0, current = -1;
   let player = null, videoReady = false, offset = 0;   // offset: lyrics time minus video time
-  // a game can play a stretch of the song (stopAt), hear each moment of it
-  // (onTick) and light the playing line without scrolling to it (follow)
-  let stopAt = null, spanAt = 0, onTick = null, follow = true;
+  let videoLoad = 0, timer = null, seek = null;
+  // Other games can play a short clip. Fill gaps manages its own pauses.
+  let stopAt = null, spanAt = 0, gapPlayback = null;
   // a tapped word pauses the video here, and it plays on when the word's
   // sheet closes (a song playing elsewhere cannot be paused from here)
   let pausedForWord = false;
@@ -4474,20 +4522,24 @@ async function openSong(record) {
   const back1 = button("−1s", "soft small", () => nudge(-1));
   const fwd1 = button("+1s", "soft small", () => nudge(1));
   const videoTime = () => { try { return player.getCurrentTime() || 0; } catch { return 0; } };
-  const playing = () => { try { return player.getPlayerState() === YT.PlayerState.PLAYING; } catch { return false; } };
+  const videoState = () => { try { return player.getPlayerState(); } catch { return null; } };
   function position() {
     if (videoReady) return videoTime() + offset;
     return start === null ? paused : (performance.now() - start) / 1000;
   }
+  function stopClock() { clearInterval(timer); timer = null; }
+  function pollClock() {
+    stopClock();
+    timer = setInterval(tick, 150);
+    tick();
+  }
   function begin() {
     start = performance.now() - paused * 1000;
     play.innerHTML = "Pause";
-    stopSong();
-    songTimer = setInterval(tick, 150);
-    tick();
+    pollClock();
   }
   function pause() {
-    paused = position(); start = null; stopSong();
+    paused = position(); start = null; stopClock();
     play.innerHTML = icon("start") + "Continue";
   }
   function nudge(seconds) {
@@ -4512,19 +4564,34 @@ async function openSong(record) {
   }
   // the games play lines of the song from the video here
   const canHear = () => timed && videoReady;
+  function playFrom(from = offset) {
+    const to = Math.max(0, from - offset), before = videoTime();
+    seek = { to, before, until: performance.now() + 2500 };
+    try { player.seekTo(to, true); player.playVideo(); }
+    catch { seek = null; }
+  }
   function playSpan(from, to) {
     if (!canHear()) return;
-    try { player.seekTo(Math.max(0, from - offset), true); player.playVideo(); } catch { return; }
     stopAt = to; spanAt = performance.now();
+    playFrom(from);
   }
 
   // the song's video, played here: found on YouTube by the learner, its
   // link pasted once and remembered on this device for this song
   const video = el("div", "song-video");
   const savedVideo = (prefs.songs?.videos || {})[record.id];
+  function releaseVideo() {
+    videoLoad++;
+    const previous = player;
+    if (videoReady) paused = Math.max(0, position());
+    player = null; videoReady = false; pausedForWord = false; seek = null; stopAt = null;
+    if (previous) { try { previous.destroy(); } catch { /* already gone */ } }
+  }
   function videoPicker(problem) {
-    if (player) { try { player.destroy(); } catch { /* already gone */ } }
-    player = null; videoReady = false; video.classList.remove("playing");
+    if (videoReady) pause();
+    releaseVideo();
+    gapPlayback?.reset();
+    video.classList.remove("playing");
     play.style.display = "";
     const link = el("input");
     link.type = "url"; link.placeholder = "Paste the YouTube link";
@@ -4565,14 +4632,14 @@ async function openSong(record) {
     timing.classList.add("hidden");
     flash(text);
   }
-  async function checkLength(id) {
+  async function checkLength(id, stillOpen) {
     if (!timed || !record.duration) return;
     let length = 0;
-    for (let n = 0; n < 20 && !length; n++) {
+    for (let n = 0; n < 20 && !length && stillOpen(); n++) {
       try { length = player.getDuration() || 0; } catch { return; }
       if (!length) await new Promise(r => setTimeout(r, 500));
     }
-    if (!length || videoId !== id || !timing.isConnected) return;
+    if (!length || !stillOpen()) return;
     const gap = length - record.duration;
     if (Math.abs(gap) <= 2.5) return;
     let other = null;
@@ -4583,7 +4650,7 @@ async function openSong(record) {
           Math.abs(row.duration - length) <= 2.5)
         .sort((a, b) => Math.abs(a.duration - length) - Math.abs(b.duration - length))[0] || null;
     } catch { /* LRCLIB is busy: the learner lines them up */ }
-    if (videoId !== id || !timing.isConnected) return;
+    if (!stillOpen()) return;
     const kept = (prefs.songs?.sync || {})[record.id]?.video === id;   // lined up before, or just now
     const first = lines.findIndex(line => line.text && line.time !== null);
     const firstNow = button("First line now", "soft small", () => {
@@ -4613,12 +4680,17 @@ async function openSong(record) {
     timing.classList.remove("hidden");
   }
   async function playVideo(id) {
+    if (videoReady) pause();
+    releaseVideo();
+    gapPlayback?.reset();
+    const load = videoLoad;
     prefs.songs = { ...(prefs.songs || {}), videos: { ...(prefs.songs?.videos || {}), [record.id]: id } };
     savePrefs();
     videoId = id;
     timing.classList.add("hidden");
     const holder = el("div");
     const frame = el("div", "song-player");
+    const stillOpen = () => load === videoLoad && frame.isConnected;
     frame.appendChild(holder);
     // the lyrics can start a little early or late even when the video is as
     // long as their timing: First line now is always here to line them up
@@ -4635,22 +4707,28 @@ async function openSong(record) {
     video.replaceChildren(frame, timing, tools);
     video.classList.add("playing");
     try { await loadYouTube(); }
-    catch (error) { return videoPicker(error.message); }
-    if (!frame.isConnected) return;
+    catch (error) { if (stillOpen()) videoPicker(error.message); return; }
+    if (!stillOpen()) return;
     player = new YT.Player(holder, {
       videoId: id, host: "https://www.youtube-nocookie.com", width: "100%", height: "100%",
       playerVars: { playsinline: 1, rel: 0 },
       events: {
         onReady: () => {
+          if (!stillOpen()) return;
           const kept = (prefs.songs?.sync || {})[record.id];
           videoReady = true; offset = kept && kept.video === id ? kept.offset : 0;
+          start = null;
           play.style.display = "none";
-          stopSong(); songTimer = setInterval(tick, 200); tick();
-          checkLength(id);
+          gapPlayback?.reset();
+          pollClock();
+          checkLength(id, stillOpen);
         },
-        onError: event => videoPicker([101, 150].includes(event.data)
-          ? "This video's owner does not allow it to play inside other apps. Try another link."
-          : "This video could not be played. Try another link.")
+        onStateChange: () => { if (stillOpen() && videoReady) tick(); },
+        onError: event => {
+          if (stillOpen()) videoPicker([101, 150].includes(event.data)
+            ? "This video's owner does not allow it to play inside other apps. Try another link."
+            : "This video could not be played. Try another link.");
+        }
       }
     });
   }
@@ -4658,6 +4736,11 @@ async function openSong(record) {
   // video leaves free (a game's card goes to the top of it). Centring it in
   // the whole page put it behind the video on a short screen.
   function showLine(row, atTop) {
+    // A playback update must not scroll away from a gap being typed on a phone.
+    if (document.body.classList.contains("song-gap-typing") && document.activeElement?.closest(".gap-ask")) {
+      requestAnimationFrame(keepInView);
+      return;
+    }
     const area = main.getBoundingClientRect();
     const cover = video.classList.contains("playing") ? video.offsetHeight : 0;
     const top = area.top + cover, free = area.bottom - top;
@@ -4668,9 +4751,11 @@ async function openSong(record) {
   // a minute of the song playing counts as having listened to it today
   let heard = 0, heardAt = 0, heardLogged = false;
   function tick() {
-    if (!stage.isConnected) return stopSong();
+    if (!stage.isConnected) return stopClock();
     const tickAt = performance.now();
-    if (heardAt && (videoReady ? playing() : start !== null)) heard += Math.min(1, (tickAt - heardAt) / 1000);
+    const playerState = videoReady ? videoState() : null;
+    if (heardAt && (videoReady ? playerState === YT.PlayerState.PLAYING : start !== null))
+      heard += Math.min(1, (tickAt - heardAt) / 1000);
     heardAt = tickAt;
     if (!heardLogged && heard >= 60) { heardLogged = true; logStudy("listening", 1, 1); save(); }
     if (pausedForWord && !document.querySelector(".veil")) {
@@ -4678,20 +4763,29 @@ async function openSong(record) {
       try { player.playVideo(); } catch { /* the player is gone */ }
     }
     const at = position();
+    // The player may still report its old position after we seek. Keep the
+    // current gap and highlight until the jump is reflected in the clock.
+    if (seek) {
+      const time = at - offset;
+      const arrived = Math.abs(time - seek.to) <= 0.4 || (seek.to < seek.before && time < seek.before - 0.4);
+      if (!arrived && tickAt < seek.until) return;
+      seek = null;
+    }
     clock.textContent = clockText(at);
     if (stopAt !== null && at >= stopAt && performance.now() - spanAt > 900) {
       stopAt = null;
       try { player.pauseVideo(); } catch { /* the player is gone */ }
     }
-    if (onTick) onTick(at);
-    let now = -1;
-    lines.forEach((line, i) => { if (line.text && line.time !== null && line.time <= at) now = i; });
+    const gapLine = gapPlayback?.tick(at, playerState);
+    let now = gapLine ?? -1;
+    if (gapLine == null)
+      lines.forEach((line, i) => { if (line.text && line.time !== null && line.time <= at) now = i; });
     if (now === current) return;
     if (rows[current]) rows[current].classList.remove("now");
     current = now;
     if (rows[current]) {
       rows[current].classList.add("now");
-      if (follow) showLine(rows[current]);
+      showLine(rows[current]);
     }
   }
 
@@ -4749,7 +4843,7 @@ async function openSong(record) {
   const modes = el("div", "segment song-modes");
   const modeButtons = MODES.map(([id, label]) => modes.appendChild(button(label, "", () => setMode(id))));
   function setMode(id) {
-    onTick = null; stopAt = null; follow = true;
+    gapPlayback = null; stopAt = null;
     rows.forEach(row => row?.classList.remove("now"));
     rows = []; current = -1;
     MODES.forEach(([mode], n) => modeButtons[n].classList.toggle("on", mode === id));
@@ -4847,7 +4941,7 @@ async function openSong(record) {
     stage.replaceChildren(status, list);
     // the page follows the line being sung, as in the lyrics; a gap further on
     // comes into view as the song reaches it
-    rows = gapRows; follow = true;
+    rows = gapRows;
 
     function optionsFor(g) {
       const key = foldText(g.word), size = g.word.length;
@@ -4856,8 +4950,17 @@ async function openSong(record) {
       return shuffle([lower(g.word), ...shuffle(near).slice(0, 3)]);
     }
     const ask = el("div", "gap-ask");
-    let k = -1, waiting = false;
-    let quietUntil = performance.now() + 1500;   // the video takes a moment to report a jump
+    ask.addEventListener("pointerdown", event => {
+      const field = document.activeElement;
+      if (event.button === 0 && field?.tagName === "INPUT" && ask.contains(field) &&
+          event.target.closest(".gap-tools button")) event.preventDefault();
+    });
+    let k = -1, waiting = false, lastPause = -Infinity, replayButton = null;
+    function refreshReplay() {
+      if (!replayButton) return;
+      replayButton.classList.toggle("hidden", !canHear());
+      if (level === "choose") replayButton.parentElement.classList.toggle("hidden", !canHear());
+    }
     function paintScore() {
       const done = gaps.filter(g => g.done).length;
       score.innerHTML = `<b>${done} of ${gaps.length}</b> filled · ${gaps.filter(g => g.done && !g.missed).length} right first time`;
@@ -4868,10 +4971,19 @@ async function openSong(record) {
       g.span.className = "gap " + (g.missed ? "gap-missed" : "gap-right");
     }
     function settle(g) {
+      if (g !== gaps[k]) return;
       const typing = ask.contains(document.activeElement);
+      const resume = waiting && canHear(), end = lineEnd(g.i);
+      waiting = false;
       reveal(g);
-      if (waiting) { waiting = false; try { player.playVideo(); } catch { /* the player is gone */ } }
       place(typing);
+      if (resume) {
+        // Recover from any overshoot before resuming so the next line is heard.
+        if (k >= 0 && position() > end + 0.2) playFrom(end);
+        else if (videoState() !== YT.PlayerState.ENDED) {
+          try { player.playVideo(); } catch { /* the player is gone */ }
+        }
+      }
     }
     function place(refocus) {
       ask.remove();
@@ -4881,6 +4993,7 @@ async function openSong(record) {
       if (k < 0) return finish();
       const g = gaps[k];
       const tools = el("div", "gap-tools");
+      let field = null;
       ask.replaceChildren();
       if (level === "choose") {
         const opts = el("div", "opts gap-opts");
@@ -4893,54 +5006,75 @@ async function openSong(record) {
         }
         ask.appendChild(opts);
       } else {
-        const field = el("input");
-        Object.assign(field, { type: "text", placeholder: "The missing word", autocomplete: "off", spellcheck: false });
+        field = el("input");
+        Object.assign(field, { type: "text", placeholder: "The missing word", autocomplete: "off",
+          autocorrect: "off", enterKeyHint: "go", spellcheck: false });
+        field.setAttribute("aria-label", "The missing word");
         field.setAttribute("autocapitalize", "none");
         if (lang) field.lang = lang;
         const verdict = el("div", "muted gap-verdict");
         const check = () => {
-          if (!foldText(field.value)) return field.focus();
+          if (!foldText(field.value)) return field.focus({ preventScroll: true });
           if (foldText(field.value) === foldText(g.word)) return settle(g);
           g.missed = true;
           verdict.textContent = "Not quite. Try again, hear the line or show the word.";
           field.select();
+          requestAnimationFrame(keepInView);
         };
-        field.addEventListener("keydown", event => { if (event.key === "Enter") check(); });
+        field.addEventListener("keydown", event => {
+          if (event.key !== "Enter" || event.isComposing) return;
+          event.preventDefault();
+          check();
+        });
         ask.append(answerWithLetters(field, lang), verdict);
         tools.append(button("Check", "primary small", check),
           button("Show it", "soft small", () => { g.missed = true; settle(g); }));
-        if (refocus) setTimeout(() => field.focus({ preventScroll: true }), 0);
       }
-      if (canHear()) tools.appendChild(button(icon("start") + "Hear the line", "ghost small", () => {
-        g.letGo = false; waiting = false; quietUntil = performance.now() + 1500;
-        playSpan(lines[g.i].time - 0.4, lineEnd(g.i) + 0.6);
-      }));
+      if (timed) {
+        replayButton = button(icon("start") + "Hear the line", "ghost small", () => {
+          if (!canHear() || g !== gaps[k]) return;
+          waiting = false;
+          lastPause = -Infinity;
+          playFrom(lines[g.i].time - 0.4);
+        });
+        tools.appendChild(replayButton);
+        refreshReplay();
+      }
       if (tools.childElementCount) ask.appendChild(tools);
       g.row.querySelector(".lyric-col").appendChild(ask);
+      if (refocus && field) field.focus({ preventScroll: true });
       // while an earlier line is still being sung, it stays where it is
-      const sung = current >= 0 && current < g.i ? rows[current] : null;
-      requestAnimationFrame(() => showLine(sung || g.row));
+      const sung = !refocus && current >= 0 && current < g.i ? rows[current] : null;
+      requestAnimationFrame(() => { if (g.row.isConnected) showLine(sung || g.row); });
     }
-    // with the video here: a pause at the end of a line still missing its
-    // word; a song played on past it shows the word and moves along
-    onTick = at => {
-      if (!canHear() || k < 0 || performance.now() < quietUntil) return;
-      const g = gaps[k];
-      if (waiting && playing()) { waiting = false; g.letGo = true; }
-      if (at > lineEnd(g.i) + 1.5 && !waiting) {
-        let late = g;
-        while (late && at > lineEnd(late.i) + 1.5) { late.missed = true; reveal(late); late = gaps.find(x => !x.done); }
-        return place(false);
-      }
-      if (!waiting && !g.letGo && at >= lineEnd(g.i) - 0.3 && playing()) {
-        stopAt = null;
-        try { player.pauseVideo(); } catch { /* the player is gone */ }
-        waiting = true;
-        showLine(g.row);
+    // Keep the active gap until the learner answers or reveals it. YouTube
+    // may report PLAYING for a while after pauseVideo or resume from buffering.
+    gapPlayback = {
+      reset() {
+        waiting = false;
+        lastPause = -Infinity;
+        refreshReplay();
+      },
+      tick(at, playerState) {
+        if (!canHear() || k < 0) return;
+        const g = gaps[k], { PLAYING, BUFFERING, ENDED } = YT.PlayerState;
+        const moving = playerState === PLAYING || playerState === BUFFERING;
+        const end = lineEnd(g.i);
+        if (!waiting && ((moving && at >= end - 0.18) || (playerState === ENDED && at >= lines[g.i].time))) {
+          waiting = true;
+          lastPause = -Infinity;
+          if (current === g.i) showLine(g.row);
+        }
+        if (!waiting) return;
+        if (moving && performance.now() - lastPause >= 300) {
+          lastPause = performance.now();
+          try { player.pauseVideo(); } catch { /* the player is gone */ }
+        }
+        return g.i;
       }
     };
     function finish() {
-      onTick = null;
+      gapPlayback = null;
       const missed = [], seen = new Set();
       for (const g of gaps) if (g.missed && !seen.has(foldText(g.word))) { seen.add(foldText(g.word)); missed.push(g); }
       const right = gaps.filter(g => !g.missed).length;
@@ -4949,7 +5083,7 @@ async function openSong(record) {
         { game: "gaps", right, total: gaps.length });
     }
     place(false);
-    if (canHear()) { try { player.seekTo(0, true); player.playVideo(); } catch { /* the player is gone */ } }
+    if (canHear()) playFrom();
   }
 
   // What Order works through, in the song's order from its start: the lines
@@ -5299,10 +5433,11 @@ async function openSong(record) {
   }
 
   setMode("lyrics");
-  if (savedVideo) playVideo(savedVideo); else videoPicker();
   const nodes = [head, video, card, modes, stage,
     el("div", "muted song-note", "Lyrics: LRCLIB (lrclib.net). Shown while the song is open; not kept.")];
-  show(nodes, [button("Back", "back", () => { stopSong(); songScreen(); }), timed ? controls : null]);
+  show(nodes, [button("Back", "back", songScreen), timed ? controls : null]);
+  songCleanup = () => { stopClock(); releaseVideo(); };
+  if (savedVideo) playVideo(savedVideo); else videoPicker();
   paintEnglish();
 }
 

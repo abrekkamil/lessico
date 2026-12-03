@@ -2653,8 +2653,7 @@ function studyScreen() {
     ["write", "Sentences", "Put words in order", "var(--a-practice)", sentencePracticeScreen],
     ["play", "Free practice", "Any words, any game", "#ffd166", practiceScreen],
     ["table", "Grammar tables", "Every rule in colour", "var(--a-grammar)", grammarTablesScreen],
-    ["search", "Find new words", "Browse vocabulary you haven't added", "var(--a-words)", discoverWordsScreen],
-    ["plus", "Add a word", "Something you met today", "var(--muted)", addWordScreen]
+    ["plus", "Add words", "Browse suggestions or add your own", "var(--a-words)", discoverWordsScreen]
   ]) {
     const tile = button(`<span class="sic">${icon(id)}</span><b>${label}</b><small>${esc(line)}</small>`, "stile", go);
     tile.style.setProperty("--c", colour);
@@ -9818,8 +9817,9 @@ async function discoverWordsScreen() {
   const collection = state;
   const lang = speechLang(collection);
   const head = pageHead("Find new words", "Browse vocabulary outside this collection. Review a word’s details before adding it to sorting.");
-  const back = button("Back", "back", goBack);
-  show([head, el("div", "card muted", "Loading vocabulary…")], [back]);
+  const actions = [button("Back", "back", goBack),
+    button(icon("plus") + "Add a word", "primary grow", () => wordEditor({ onBack: discoverWordsScreen }))];
+  show([head, el("div", "card muted", "Loading vocabulary…")], actions);
   const view = screenVersion;
   const [pack, book] = await Promise.all([loadDiscoveryPack().catch(() => null), loadBook().catch(() => null)]);
   if (view !== screenVersion || collection !== state) return;
@@ -9835,7 +9835,7 @@ async function discoverWordsScreen() {
   };
   const available = Object.keys(sources).filter(id => sources[id].rows.length);
   if (!available.length) {
-    show([head, el("div", "card muted", "Vocabulary suggestions are available for Italian and Turkish when their sources are loaded.")], [back]);
+    show([head, el("div", "card muted", "Vocabulary suggestions are available for Italian and Turkish when their sources are loaded.")], actions);
     return;
   }
 
@@ -9898,13 +9898,13 @@ async function discoverWordsScreen() {
   }
   resetTopics();
   paint();
-  show([head, filters, search, description, results], [back]);
+  show([head, filters, search, description, results], actions);
 }
 
 function addWordScreen() {
   wordEditor();
 }
-function wordEditor({ context, parts, suggestion, afterSave, inSheet = false } = {}) {
+function wordEditor({ context, parts, suggestion, afterSave, inSheet = false, onBack = goBack } = {}) {
   if (!inSheet) chrome(false);
   const collection = state;
   const lang = speechLang(collection);
@@ -10095,7 +10095,7 @@ function wordEditor({ context, parts, suggestion, afterSave, inSheet = false } =
     if (context && collection === state) readSession?.refresh?.();
     flash(`${w} added to New words for sorting.`);
     if (collection === state && afterSave) afterSave(card);
-    else if (!inSheet && collection === state && box.isConnected) addWordScreen();
+    else if (!inSheet && collection === state && box.isConnected) wordEditor({ onBack });
   }
 
   const addButton = button(inSheet ? "Add to New words" : "Add", "primary grow", add);
@@ -10118,7 +10118,7 @@ function wordEditor({ context, parts, suggestion, afterSave, inSheet = false } =
     sheet.primary(addButton);
   } else {
     const head = pageHead(sourceTitle, "Check the suggested details and add the word to New words for sorting.");
-    show([head, box], [button("Back", "back", goBack), addButton]);
+    show([head, box], [button("Back", "back", onBack), addButton]);
   }
   if (entered && !ready) lookup();
   if (!inSheet && !touchScreen) setTimeout(() => { if (f.w.isConnected) f.w.focus(); }, 60);

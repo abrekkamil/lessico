@@ -156,9 +156,10 @@ collection takes it in on its next sync too, without waiting for the desktop.
 Downloading the words again keeps words made on the phone that the desktop
 has not taken in yet, and keeps everything done in Reading.
 
-**Find new words** in Study or Words offers an offline Everyday extras pack
-with 71 original Italian cards and 71 original Turkish cards, plus words
-from the reading glossary. Browse by topic or search in either language.
+**Add words** in Study brings vocabulary suggestions and manual entry
+together. **Find new words** in Words opens the same browser, with an offline
+Everyday extras pack of 71 original Italian cards and 71 original Turkish
+cards, plus words from the reading glossary. Browse by topic or search in either language.
 Entries already in the open collection are filtered out. A word stays in
 the suggestion list until you choose to add it.
 

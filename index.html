@@ -371,6 +371,8 @@
   .reveal { background:var(--primary-soft); border-radius:var(--radius); padding:20px 18px;
     text-align:center; margin-bottom:14px; }
   .reveal .prompt { font-size:clamp(24px,7vw,32px); margin:0 0 6px; }
+  .reveal .reveal-note:not(.hidden) + div:not(.hidden) { margin-top:14px; padding-top:14px;
+    border-top:1px solid var(--border); }
   .reveal .sentence { font-size:18px; margin-top:10px; }
   .reveal > .accent, .feedback span.accent { display:inline-block; margin-top:12px;
     padding:6px 13px; border-radius:99px; font-size:14px; font-weight:650;
@@ -916,9 +918,18 @@
     align-items:center; gap:8px; }
   .sentence-tile { min-height:44px; width:auto; padding:9px 13px; border-radius:12px;
     background:var(--surface); border:1px solid var(--border-strong); box-shadow:var(--shadow-sm);
-    font-size:16px; font-weight:700; line-height:1.2; }
+    font-size:16px; font-weight:700; line-height:1.2;
+    /* a tile can be dragged to its place, so a finger on it moves the tile, not the page */
+    touch-action:none; -webkit-user-select:none; user-select:none; }
   .sentence-tile.form { border-style:dashed; color:var(--primary-text); }
-  .sentence-tile:disabled { opacity:1; cursor:default; }
+  .sentence-tile:disabled { opacity:1; cursor:default; touch-action:auto; }
+  .sentence-tile.tile-dragging { opacity:.3; }
+  .tile-ghost { position:fixed; z-index:1000; pointer-events:none; margin:0;
+    transform:translate(-50%, -60%) scale(1.06); box-shadow:0 10px 28px rgba(0,0,0,.4); }
+  /* where a dragged tile will go; its margins cancel its share of the gap, so
+     the words do not move as it travels between them */
+  .tile-caret { flex:none; width:4px; height:40px; margin:0 -6px; border-radius:2px;
+    background:var(--primary); }
   .sentence-terminal { font-size:23px; font-weight:800; color:var(--muted); margin-left:-4px; }
   .sentence-tools { display:flex; align-items:center; gap:8px; min-height:38px; }
   .sentence-tools button { min-height:36px; padding:6px 11px; font-size:13.5px; }
@@ -935,6 +946,7 @@
   @media (max-width:420px) {
     .sentence-zone, .sentence-bank { padding:9px; gap:6px; }
     .sentence-tile { padding:8px 11px; font-size:15.5px; }
+    .tile-caret { margin:0 -5px; }
   }
 
   /* ------------------------------------------------------------ typing
@@ -1556,15 +1568,39 @@ function makeHint(word) {
   };
 }
 
+/* The ways a word can be typed. A note in brackets is not part of it ('la
+   (pronome)' is typed 'la'), and a slash gives alternatives: a short one
+   is another ending ('perso/a' is perso or persa, 'bello/a/i/e' four
+   words), a longer one another word ('il/la', 'lui/lei'). The plain form
+   comes first. */
+function answerForms(word) {
+  const plain = String(word || "").replace(/\s*\([^)]*\)/gu, " ").replace(/\s+/gu, " ").trim();
+  if (!plain) return [String(word || "")];
+  let forms = [""];
+  for (const part of plain.split(" ")) {
+    const [first, ...others] = part.split("/").filter(Boolean);
+    if (!first) continue;
+    const options = [first, ...others.map(alt => alt.length <= 3 && first.length > alt.length + 1
+      ? first.slice(0, -alt.length) + alt : alt)];
+    forms = forms.flatMap(start => options.map(option => start ? `${start} ${option}` : option));
+  }
+  // and as it is written, which was always taken
+  return [...new Set([...forms.filter(Boolean), String(word)])];
+}
+// a typed answer that is the word: any of its forms, or with its article
+const isTheWord = (typed, card) =>
+  answerForms(card.w).some(form => looseEq(typed, form)) || looseEq(typed, wordText(card));
+
 /* Whether a sentence uses a word: every part of it, allowing a changed
    ending, so 'parlando' counts for 'parlare'. A phrase such as 'fare la
-   spesa' is looked for word by word; as one token it could never be found. */
+   spesa' is looked for word by word; as one token it could never be found.
+   Any one of the word's forms will do. */
 function usesWord(text, word) {
   const tokens = norm(text).split(" ");
-  return norm(word).split(" ").filter(Boolean).every(part => {
+  return answerForms(word).some(form => norm(form).split(" ").filter(Boolean).every(part => {
     const stem = part.slice(0, Math.max(4, part.length - 2));
     return tokens.some(t => t === part || t.startsWith(stem));
-  });
+  }));
 }
 
 /* --------------------------------------------------------------- rendering */
@@ -1826,9 +1862,17 @@ function mergeSong(mine, theirs) {
     games[game] = { plays: Math.max(a.plays || 0, b.plays || 0), last: later.last, at: later.at,
                     best: ratio(a.best) >= ratio(b.best) ? a.best : b.best };
   }
+  // what Order remembers (lines missed and done): the later of the two
+  const order = {};
+  for (const kind of ["words", "lines"]) {
+    const a = isRecord(mine.order) && isRecord(mine.order[kind]) ? mine.order[kind] : null;
+    const b = isRecord(theirs.order) && isRecord(theirs.order[kind]) ? theirs.order[kind] : null;
+    if (a || b) order[kind] = !a ? b : !b ? a : (a.at || "") >= (b.at || "") ? a : b;
+  }
   const newer = (mine.at || "") > (theirs.at || "") ? mine : theirs;
   return { id: newer.id || mine.id, track: newer.track || mine.track || theirs.track,
-           artist: newer.artist || mine.artist || theirs.artist, at: newer.at, games };
+           artist: newer.artist || mine.artist || theirs.artist, at: newer.at, games,
+           ...(Object.keys(order).length ? { order } : {}) };
 }
 // "today", "yesterday", "3 days ago", for a stamp from nowStr()
 function agoDay(stamp) {
@@ -1868,14 +1912,15 @@ function chrome(session) { document.body.classList.toggle("session", !!session);
    one place), Progress and More. Each says what waits there: the quests left
    today, the words due, a sync that failed. The button in the middle starts
    the next quest of the day from anywhere, in that quest's colour; once all
-   are done it offers the most useful extra round and says what it is: the
-   words still due (951 due), then the next lesson (Lesson 3), the next text,
-   a song. */
+   are done it offers the most useful extra round and says what it is: a
+   grammar lesson due for review (Review), the words still due (951 due),
+   then the next lesson (Lesson 3), the next text, a song. */
 function tabBar(active) {
   const steps = state && state.cards && state.cards.length ? todaysPath() : [];
   const left = steps.filter(step => step.have < step.goal);
   const next = left[0];
-  const bonus = !next && steps.find(step => step.bonus);
+  // a grammar lesson due for review comes first: it is not a quest of its own
+  const bonus = !next && (steps.find(step => step.reviewFirst && step.bonus) || steps.find(step => step.bonus));
   const due = state && state.cards ? counts().due : 0;
   const cfg = cloudSettings();
   const stuck = !!(cfg.url && pendingSync && autoFailedAt);
@@ -2193,22 +2238,30 @@ function todaysPath() {
     .filter(topic => topic.language === lang && topic.status === "ready")
     .sort((a, b) => a.sequence - b.sequence);
   if (topics.length) {
-    const review = topics.find(topic => grammarStatus(grammarProgressOf(topic.id))[0] === "Review due");
-    const begun = topics.find(topic => grammarProgressOf(topic.id) && !grammarProgressOf(topic.id).completed_at);
-    const entry = review || begun || topics.find(topic => !grammarProgressOf(topic.id)?.completed_at);
+    // the quest is something new: the lesson under way, else the next one.
+    // A lesson due for review is the quest only when every lesson is
+    // learned; otherwise it is what comes after, once the quest is done.
+    const progressOf = topic => grammarProgressOf(topic.id);
+    const begun = topics.find(topic => progressOf(topic) && !progressOf(topic).completed_at);
+    const lesson = begun || topics.find(topic => !progressOf(topic)?.completed_at);
+    const review = topics.find(topic => grammarStatus(progressOf(topic))[0] === "Review due");
+    const entry = lesson || review;
     const learned = did("grammar") > 0;
+    const open = topic => () => { grammarBackTo = home; grammarTopicScreen(topic); };
     steps.push({ kind: "Grammar", icon: "grammar", colour: "var(--a-grammar)",
-      next: entry ? `Next: ${entry.title_target}` : "Every lesson learned",
-      more: entry ? "Open the lesson" : "Grammar tables", bonus: entry ? `Next lesson: ${entry.title_target}` : "",
-      short: entry ? `Lesson ${entry.sequence}` : "",
-      moreGo: entry ? () => { grammarBackTo = home; grammarTopicScreen(entry); } : grammarTablesScreen,
-      title: !entry ? "Every lesson learned" : review ? `Review: ${entry.title_target}`
+      next: review ? `Review due: ${review.title_target}` : entry ? `Next: ${entry.title_target}` : "Every lesson learned",
+      more: review ? "Review it" : entry ? "Open the lesson" : "Grammar tables",
+      bonus: review ? `Review: ${review.title_target}` : entry ? `Next lesson: ${entry.title_target}` : "",
+      short: review ? "Review" : entry ? `Lesson ${entry.sequence}` : "",
+      reviewFirst: !!review,
+      moreGo: review ? open(review) : entry ? open(entry) : grammarTablesScreen,
+      title: !entry ? "Every lesson learned" : entry === review ? `Review: ${entry.title_target}`
         : `Lesson ${entry.sequence}: ${entry.title_target}`,
       detail: !entry ? "Open a table or a lesson to look back"
-        : learned ? `Next time: ${entry.title_en}`
-        : review ? "The lesson's review test" : begun === entry ? `${entry.title_en} · carry on` : entry.title_en,
+        : learned ? (review && review !== entry ? `Then a review: ${review.title_target}` : `Next time: ${entry.title_en}`)
+        : entry === review ? "The lesson's review test" : begun === entry ? `${entry.title_en} · carry on` : entry.title_en,
       have: learned || !entry ? 1 : 0, goal: 1, minutes: 8,
-      go: entry ? () => { grammarBackTo = home; grammarTopicScreen(entry); } : grammarScreen });
+      go: entry ? open(entry) : grammarScreen });
   }
 
   const book = books[lang];
@@ -3903,8 +3956,8 @@ const TR_VERB_ENDINGS = ["Iyor", "yor", "yorum", "yorsun", "yoruz", "yorsunuz", 
   "mIş", "mIşIm", "mIşsIn", "mIşlAr", "AcAk", "yAcAk", "AcAğIm", "yAcAğIm", "AcAklAr", "yAcAklAr",
   "Inca", "yInca", "ArAk", "yArAk", "ken", "yken", "mA", "mAz", "mAdAn", "IncA", "yIncA",
   "Ir", "Ar", "mAk", "mAlI", "Abil", "yAbil", "sA", "ysA", "mAyAn", "An", "yAn", "Ip", "yIp", "mIyor",
-  // the aorist after a vowel: oku-r
-  "r"];
+  // the aorist after a vowel: oku-r; the polite imperative: söyle-yin
+  "r", "yIn", "yInIz"];
 function harmonyForms(pattern) {
   const out = new Set();
   for (const high of ["ı", "i", "u", "ü"]) {
@@ -3977,6 +4030,13 @@ function turkishStems(word) {
 async function wiktionaryMeanings(word, lang) {
   const exact = await wiktionaryExact(word, lang);
   if (exact.length || !word) return exact;
+  // a name (Pietro, Venezia, Ayşe) has its page under its capital, and a
+  // word tapped in a text comes here in small letters
+  const capital = word.charAt(0).toLocaleUpperCase(lang === "tr" ? "tr-TR" : lang || undefined) + word.slice(1);
+  if (capital !== word) {
+    const named = await wiktionaryExact(capital, lang);
+    if (named.length) return named;
+  }
   const out = [], seen = new Set();
   const take = options => options.forEach(option => {
     if (!seen.has(option.word)) { seen.add(option.word); out.push({ ...option, guess: true }); }
@@ -5127,15 +5187,69 @@ async function openSong(record) {
   const share = list => list.slice(0, Math.ceil(list.length * amount() / 100));
   const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
+  // What Order remembers of this song: the lines (words) and sets of lines
+  // (lines) missed last time, which come first next time, and those done
+  // right at the first try, which are left out until the rest are done. So
+  // a round goes on into the song instead of starting at its first line.
+  const orderKey = {
+    words: pick => keyOf(pick.words.join(" ")),
+    lines: set => set.map(i => keyOf(lines[i].text)).join(" / ")
+  };
+  function orderMemory(kind) {
+    const song = isRecord(state?.songs) ? state.songs[String(record.id)] : null;
+    const mem = isRecord(song) && isRecord(song.order) && isRecord(song.order[kind]) ? song.order[kind] : {};
+    return { missed: Array.isArray(mem.missed) ? mem.missed : [], done: Array.isArray(mem.done) ? mem.done : [] };
+  }
+  function keepOrder(kind, missed, done) {
+    if (!state) return;
+    if (!isRecord(state.songs)) state.songs = {};
+    const id = String(record.id);
+    const song = isRecord(state.songs[id]) ? state.songs[id]
+      : (state.songs[id] = { id, track: record.trackName || "", artist: record.artistName || "", games: {} });
+    if (!isRecord(song.order)) song.order = {};
+    song.order[kind] = { missed, done, at: nowStr() };
+    song.at = song.order[kind].at;
+    save();
+  }
+  function rememberOrder(kind, key, right) {
+    const mem = orderMemory(kind);
+    const missed = mem.missed.filter(k => k !== key), done = mem.done.filter(k => k !== key);
+    (right ? done : missed).push(key);
+    keepOrder(kind, missed, done);
+  }
+  // a round: the ones missed last time, then those not yet done right, in
+  // the song's order, as many as the share of the song chosen. Once every
+  // one has been done right, the song starts again from the top.
+  function orderPlan(kind, starting) {
+    const all = kind === "words" ? linesToBuild() : verseSets();
+    const mem = orderMemory(kind);
+    const keyed = all.map(item => ({ item, key: orderKey[kind](item) }));
+    const missed = keyed.filter(x => mem.missed.includes(x.key));
+    let fresh = keyed.filter(x => !mem.missed.includes(x.key) && !mem.done.includes(x.key));
+    const restart = !missed.length && !fresh.length;
+    const doneRight = restart ? 0 : keyed.length - missed.length - fresh.length;
+    if (restart) {
+      fresh = keyed;
+      if (starting && mem.done.length) keepOrder(kind, [], []);
+    }
+    const picks = [...missed.map(x => ({ ...x, missed: true })), ...fresh].slice(0, Math.max(1, share(all).length));
+    return { picks, all: keyed.length, missed: missed.length, doneRight };
+  }
+
   // Order: the words of a line, or a few lines of a verse, put back in the
   // order they are sung
   function orderGame(kind) {
     if (kind === "words") return wordOrderGame();
     if (kind !== "lines") {
-      const built = linesToBuild(), sets = verseSets();
       const intro = el("div", "card song-game");
       const amounts = el("div", "segment song-amounts");
       const counts = el("div", "muted song-counts");
+      const memo = el("div", "muted song-counts");
+      // a fresh start: forget what was missed and what was done
+      const restart = button("Start the song again", "ghost small", () => {
+        keepOrder("words", [], []); keepOrder("lines", [], []);
+        paint();
+      });
       const amountButtons = AMOUNTS.map(([pct, label]) => amounts.appendChild(button(label, "", () => {
         prefs.songs = { ...(prefs.songs || {}), amount: pct };
         savePrefs();
@@ -5145,34 +5259,45 @@ async function openSong(record) {
       const verses = button("Lines of a verse", "soft", () => orderGame("lines"));
       function paint() {
         AMOUNTS.forEach(([pct], n) => amountButtons[n].classList.toggle("on", pct === amount()));
-        const lineCount = share(built).length, setCount = share(sets).length;
-        counts.textContent = (amount() === 100 ? "The whole song: " : "From the start of the song: ") +
-          `${count(lineCount, "line", "lines")} to build word by word, or ${count(setCount, "set", "sets")} of lines.`;
-        words.disabled = !lineCount;
-        verses.disabled = !setCount;
+        const w = orderPlan("words"), l = orderPlan("lines");
+        counts.textContent = `A round: ${count(w.picks.length, "line", "lines")} to build word by word, ` +
+          `or ${count(l.picks.length, "set", "sets")} of lines.`;
+        const missed = [w.missed && count(w.missed, "line", "lines"), l.missed && count(l.missed, "set", "sets")]
+          .filter(Boolean);
+        const right = [w.doneRight && `${w.doneRight} of ${count(w.all, "line", "lines")}`,
+          l.doneRight && `${l.doneRight} of ${count(l.all, "set", "sets")}`].filter(Boolean);
+        memo.textContent = (missed.length ? `Missed last time, so first: ${missed.join(" and ")}. ` : "") +
+          (right.length ? `Done right, so left out until the rest are done: ${right.join(" and ")}.` : "");
+        memo.classList.toggle("hidden", !memo.textContent);
+        restart.classList.toggle("hidden", !missed.length && !right.length);
+        words.disabled = !w.picks.length;
+        verses.disabled = !l.picks.length;
       }
       const start = el("div", "song-game-start");
       start.append(words, verses);
       intro.append(el("h2", "", "Put the song in order"),
         el("div", "muted", "Words: one line at a time, its words shuffled, built again as it is sung. " +
           "Lines: a few lines of a verse, shuffled, tapped in the order they are sung. " +
-          "Lines sung again, and lines of one or two words, are left out."),
-        el("div", "label", "How much of the song"), amounts, counts, start);
+          "Lines sung again, and lines of one or two words, are left out. What you miss comes " +
+          "back first next time, and what you get right waits, so each round goes on into the song."),
+        el("div", "label", "How much of the song a round"), amounts, counts, memo, restart, start);
       paint();
       return stage.replaceChildren(intro);
     }
     // lines of a verse; each line placed is played from the video here
     const box = el("div", "card song-game");
     stage.replaceChildren(box);
-    const rounds = share(verseSets());
+    const rounds = orderPlan("lines", true).picks;
     if (!rounds.length) {
       box.append(el("h2", "", "Put the lines in order"), el("div", "muted", "This song has too few different lines."));
       return;
     }
-    let r = 0, clean = 0;
+    // the score is in lines: those tapped in their place with no slip before
+    let r = 0, clean = 0, linesRight = 0, linesAll = 0;
     function round() {
-      const set = rounds[r];
+      const { item: set, key, missed: again } = rounds[r];
       let next = 0, slipped = false;
+      const slips = new Set();          // the places where a wrong line was tapped
       const placed = el("div", "order-lines"), tiles = el("div", "order-tiles");
       let order = shuffle(set);
       for (let tries = 0; tries < 6 && order.every((i, n) => lines[i].text === lines[set[n]].text); tries++)
@@ -5181,6 +5306,7 @@ async function openSong(record) {
         const tile = button(esc(lines[i].text), "", () => {
           if (lines[i].text !== lines[set[next]].text) {
             slipped = true;
+            slips.add(next);
             tile.classList.remove("wrong"); void tile.offsetWidth; tile.classList.add("wrong");
             setTimeout(() => tile.classList.remove("wrong"), 700);
             return;
@@ -5193,12 +5319,16 @@ async function openSong(record) {
           playSpan(lines[at].time - 0.2, lineEnd(at) + 0.3);
           if (next < set.length) return;
           if (!slipped) clean++;
+          linesAll += set.length;
+          linesRight += set.length - slips.size;
+          rememberOrder("lines", key, !slipped);
           tiles.replaceWith(button(r + 1 < rounds.length ? "Next lines" : "See how it went", "primary song-next", () => {
             r++;
             if (r < rounds.length) round();
-            else gameOver(box, "Put the lines in order", `<b>${clean} of ${rounds.length}</b> in order without a slip.` +
+            else gameOver(box, "Put the lines in order", `<b>${linesRight} of ${linesAll}</b> lines in place at the ` +
+              `first tap, ${clean} of ${count(rounds.length, "set", "sets")} without a slip.` +
               (clean === rounds.length ? " Every one!" : ""), [], () => orderGame("lines"),
-              { game: "lines", right: clean, total: rounds.length });
+              { game: "lines", right: linesRight, total: linesAll });
           }));
         });
         tiles.appendChild(tile);
@@ -5207,7 +5337,8 @@ async function openSong(record) {
       if (canHear()) tools.appendChild(button(icon("start") + "Hear these lines", "soft small",
         () => playSpan(lines[set[0]].time - 0.3, lineEnd(set[set.length - 1]) + 0.3)));
       box.replaceChildren(el("h2", "", "Put the lines in order"),
-        el("div", "muted", `Lines ${r + 1} of ${rounds.length}. Tap them in the order they are sung.`),
+        el("div", "muted", `Lines ${r + 1} of ${rounds.length}. ${again ? "Missed last time. " : ""}` +
+          "Tap them in the order they are sung."),
         tools, placed, tiles);
       requestAnimationFrame(() => showLine(box, true));
     }
@@ -5230,14 +5361,16 @@ async function openSong(record) {
       ? word.charAt(0).toLocaleLowerCase(locale) + word.slice(1) : word;
     const songWords = new Map();
     for (const line of lines) for (const word of wordsOf(line.text)) if (word.length > 1) songWords.set(keyOf(word), word);
-    const picks = share(linesToBuild());
+    const picks = orderPlan("words", true).picks.map(x => ({ ...x.item, key: x.key, missed: x.missed }));
     if (!picks.length) {
       box.append(el("h2", "", "Put the words in order"), el("div", "muted", "This song has no lines of three words or more."));
       return;
     }
-    let r = 0, clean = 0;
+    // the score is in words, as Fill gaps counts words: those in their place
+    // at the first Check (the hint gives the first one away)
+    let r = 0, clean = 0, wordsRight = 0, wordsAll = 0;
     function round() {
-      const { i, words } = picks[r];
+      const { i, words, key: lineKey, missed: again } = picks[r];
       const tiles = words.map((word, n) => ({ text: shown(word, n === 0), key: keyOf(word) }));
       if (words.length >= 4) {
         const inLine = new Set(tiles.map(tile => tile.key));
@@ -5246,7 +5379,7 @@ async function openSong(record) {
           .sort((a, b) => Math.abs(a[1].length - size) - Math.abs(b[1].length - size))[0];
         if (other) tiles.push({ text: shown(other[1], true), key: other[0], extra: true });
       }
-      let bank = shuffle(tiles), placed = [], attempts = 0, hinted = false, done = false;
+      let bank = shuffle(tiles), placed = [], attempts = 0, hinted = false, done = false, firstRight = null;
       const sungOrder = order => order.filter(tile => !tile.extra).every((tile, n) => tile.key === tiles[n].key);
       for (let tries = 0; tries < 6 && sungOrder(bank); tries++) bank = shuffle(tiles);
 
@@ -5269,15 +5402,34 @@ async function openSong(record) {
       const board = el("div", "sentence-board");
       board.append(tray, tools, bankBox);
       const check = button("Check", "primary song-next", checkLine);
+      // a word dragged to its place: between two others, or back to the words
+      tileDrag(board, tray, bankBox, (key, fromTray, at) => {
+        const tile = tiles[Number(key)];
+        if (done || !tile) return;
+        if (at.zone === "bank") {
+          if (fromTray) { placed = placed.filter(x => x !== tile); bank.push(tile); render(); }
+          return;
+        }
+        if (!fromTray && placed.length >= words.length) return;
+        placed = placed.filter(x => x !== tile); bank = bank.filter(x => x !== tile);
+        placed.splice(Math.min(at.index, placed.length), 0, tile);
+        render();
+      });
 
       function tileButton(tile, inTray) {
+        // as in Build sentences, the line takes as many words as it has, so
+        // the word that does not belong is left over rather than let in
+        const full = !inTray && placed.length >= words.length;
         const control = button(esc(tile.text), "sentence-tile", () => {
-          if (done) return;
+          if (done || (!inTray && placed.length >= words.length)) return;
+          // a tap on a tile that has just been dragged elsewhere is not a move
+          if (justDropped() || !(inTray ? placed : bank).includes(tile)) return;
           if (inTray) { placed = placed.filter(x => x !== tile); bank.push(tile); }
           else { bank = bank.filter(x => x !== tile); placed.push(tile); }
           render();
         });
-        control.type = "button"; control.disabled = done;
+        control.type = "button"; control.disabled = done || full;
+        control.dataset.tile = String(tiles.indexOf(tile));
         if (lang) control.lang = lang;
         return control;
       }
@@ -5295,6 +5447,8 @@ async function openSong(record) {
       }
       function checkLine() {
         if (done || check.disabled) return;
+        if (firstRight === null)
+          firstRight = Math.max(0, placed.filter((tile, n) => !tile.extra && tile.key === tiles[n].key).length - (hinted ? 1 : 0));
         if (!placed.some(tile => tile.extra) && placed.every((tile, n) => tile.key === tiles[n].key)) return settle(true);
         attempts++;
         if (attempts >= 3) return settle(false);
@@ -5306,6 +5460,9 @@ async function openSong(record) {
       function settle(right) {
         done = true;
         if (right && !attempts && !hinted) clean++;
+        wordsAll += words.length;
+        wordsRight += firstRight || 0;
+        rememberOrder("words", lineKey, right && !attempts && !hinted);
         if (!right) { placed = tiles.filter(tile => !tile.extra); bank = tiles.filter(tile => tile.extra); }
         render();
         feedback.innerHTML = right
@@ -5320,9 +5477,10 @@ async function openSong(record) {
         const next = button(r + 1 < picks.length ? "Next line" : "See how it went", "primary song-next", () => {
           r++;
           if (r < picks.length) return round();
-          gameOver(box, "Put the words in order", `<b>${clean} of ${picks.length}</b> lines right at the first try.` +
+          gameOver(box, "Put the words in order", `<b>${wordsRight} of ${wordsAll}</b> words in place at the first try, ` +
+            `${clean} of ${picks.length} ${picks.length === 1 ? "line" : "lines"} whole.` +
             (clean === picks.length ? " Every one!" : ""), [], () => orderGame("words"),
-            { game: "words", right: clean, total: picks.length });
+            { game: "words", right: wordsRight, total: wordsAll });
         });
         check.replaceWith(result, next);
         playSpan(lines[i].time - 0.2, lineEnd(i) + 0.3);
@@ -5330,7 +5488,8 @@ async function openSong(record) {
       const cue = el("div", "word-cue");
       cue.appendChild(englishSlot(i));
       box.replaceChildren(el("h2", "", "Put the words in order"),
-        el("div", "muted", `Line ${r + 1} of ${picks.length}. Build it as it is sung.`),
+        el("div", "muted", `Line ${r + 1} of ${picks.length}. ${again ? "Missed last time. " : ""}` +
+          "Build it as it is sung; drag a word to put it between two others."),
         cue, board, feedback, check);
       render();
       requestAnimationFrame(() => showLine(box, true));
@@ -5675,14 +5834,22 @@ function viewFlash(card, mode) {
     (itEn ? "native \u2192 English" : "English \u2192 native"));
   const prompt = el("div", "prompt", itEn ? withArticle(card) : esc(card.en));
   const sub = el("div", "sub", esc(card.pos || ""));
+  // one box for the answer and, above it, the explanation when asked for:
+  // asking what the word means must not take the answer's place
   const answer = el("div", "reveal hidden");
-  answer.innerHTML = `<div class="prompt">${
+  const said = el("div", "hidden");
+  said.innerHTML = `<div class="prompt">${
     itEn ? esc(card.en) : withArticle(card)}</div>` +
     (card.coll ? `<div class="muted">${esc(card.coll)}</div>` : "") +
     (card.ex ? `<div class="sentence">${esc(card.ex)}</div>` : "");
+  const explained = (card.explain || card.explain_native) ? el("div", "muted reveal-note hidden",
+    [card.explain_native, card.explain].filter(Boolean).map(esc).join("<br>")) : null;
+  if (explained) answer.appendChild(explained);
+  answer.appendChild(said);
 
   const reveal = button("Show answer", "primary grow", () => {
     answer.classList.remove("hidden");
+    said.classList.remove("hidden");
     if (!itEn) sayAnswer(wordText(card));
     offerDetails(card);
     foot.innerHTML = "";
@@ -5700,11 +5867,10 @@ function viewFlash(card, mode) {
     foot.appendChild(button("Next", "primary grow", () =>
       finish(card, message, correct, card.stage > before ? "level" : null)));
   }
-  const tip = (card.explain || card.explain_native)
+  const tip = explained
     ? button("What does it mean?", "ghost", () => {
         answer.classList.remove("hidden");
-        answer.innerHTML = `<div class="muted">${
-          esc(card.explain_native || "")}<br>${esc(card.explain || "")}</div>`;
+        explained.classList.remove("hidden");
       }) : null;
   // the word can be heard when it is the question, not when it is the answer
   const face = faceCard([prompt, sub]);
@@ -5818,7 +5984,7 @@ function viewMeanings(card) {
 
 function viewReverse(card) {
   const senses = meaningsOf(card);
-  const hint = makeHint(card.w);
+  const hint = makeHint(answerForms(card.w)[0]);
   let letters = 0, wrongs = 0, done = false, correct = false, gaveUp = false;
 
   const meta = metaLine(
@@ -5836,12 +6002,12 @@ function viewReverse(card) {
     if (done) return;
     const typed = input.value.trim();
     if (!typed) return;
-    if (looseEq(typed, card.w)) { correct = true; return settle(`<b class="good">Correct.</b> ${esc(card.w)}`); }
+    if (isTheWord(typed, card)) { correct = true; return settle(`<b class="good">Correct.</b> ${esc(card.w)}`); }
     wrongs++;
     input.value = "";
     const left = WRONG_LIMIT - wrongs;
     if (left > 0) {
-      const { score, verdict } = closeness(typed, [card.w]);
+      const { score, verdict } = closeness(typed, answerForms(card.w));
       feedback.textContent = `${verdict} (${Math.round(score * 100)}% match) \u00b7 ${left} tries left`;
       return;
     }
@@ -6026,7 +6192,7 @@ function viewCloze(card, blind) {
         shape.textContent = hint.pattern();
         shape.classList.remove("hidden");
       }
-      const dictionaryForm = looseEq(typed, card.w) && !looseEq(card.w, row.surface);
+      const dictionaryForm = answerForms(card.w).some(form => looseEq(typed, form) && !looseEq(form, row.surface));
       const { score } = closeness(typed, [row.surface]);
       const isVerb = /verb/i.test(card.pos || "");
       const advice = dictionaryForm
@@ -9130,6 +9296,101 @@ function sentenceScore(task, right) {
   sentenceNext();
 }
 
+/* Moving a word tile to its exact place, with a finger or the mouse: into
+   the sentence between two words (or first), to another place in it, or
+   back to the bank. A tap still adds a word at the end or takes it out, and
+   on a keyboard the arrow keys move a word of the sentence one place. Each
+   tile carries data-tile, its key; drop(key, fromTray, at) gets at as
+   { zone: "tray", index } (its place among the other words) or
+   { zone: "bank" }. */
+let tileDroppedAt = -1e9;
+// the click a browser may send at the end of a drag is not a tap
+const justDropped = () => performance.now() - tileDroppedAt < 400;
+function tileDrag(board, tray, bank, drop) {
+  let press = null;
+  const caret = el("span", "tile-caret");
+  caret.setAttribute("aria-hidden", "true");
+  const others = tile => [...tray.querySelectorAll(".sentence-tile")].filter(t => t !== tile);
+  const near = (node, x, y, pad) => {
+    const r = node.getBoundingClientRect();
+    return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+  };
+  function target(x, y, tile) {
+    if (near(tray, x, y, 14)) {
+      const list = others(tile);
+      let index = list.length;
+      for (let i = 0; i < list.length; i++) {
+        const r = list[i].getBoundingClientRect();
+        if (y < r.top || (y <= r.bottom && x < r.left + r.width / 2)) { index = i; break; }
+      }
+      return { zone: "tray", index };
+    }
+    return near(bank, x, y, 14) ? { zone: "bank" } : null;
+  }
+  function stop() {
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", up);
+    window.removeEventListener("pointercancel", stop);
+    if (press?.ghost) {
+      press.ghost.remove(); caret.remove(); press.tile.classList.remove("tile-dragging");
+      tileDroppedAt = performance.now();
+    }
+    press = null;
+  }
+  function move(event) {
+    if (!press || event.pointerId !== press.id) return;
+    if (!press.ghost) {
+      if (Math.hypot(event.clientX - press.x, event.clientY - press.y) < 8) return;
+      press.ghost = press.tile.cloneNode(true);
+      press.ghost.removeAttribute("data-tile");
+      press.ghost.classList.add("tile-ghost");
+      press.ghost.setAttribute("aria-hidden", "true");
+      document.body.appendChild(press.ghost);
+      press.tile.classList.add("tile-dragging");
+    }
+    event.preventDefault();
+    press.ghost.style.left = `${event.clientX}px`;
+    press.ghost.style.top = `${event.clientY}px`;
+    const at = target(event.clientX, event.clientY, press.tile);
+    if (at?.zone !== "tray") return caret.remove();
+    const list = others(press.tile);
+    if (at.index < list.length) list[at.index].before(caret);
+    else if (list.length) list[list.length - 1].after(caret);
+    else tray.prepend(caret);
+  }
+  function up(event) {
+    if (!press || event.pointerId !== press.id) return;
+    const { tile, fromTray, ghost } = press;
+    const at = ghost ? target(event.clientX, event.clientY, tile) : null;
+    stop();
+    if (at) drop(tile.dataset.tile, fromTray, at);
+  }
+  board.addEventListener("pointerdown", event => {
+    if (press || (event.pointerType === "mouse" && event.button !== 0)) return;
+    const tile = event.target.closest(".sentence-tile");
+    if (!tile || tile.disabled || !tile.dataset.tile || !board.contains(tile)) return;
+    press = { tile, id: event.pointerId, x: event.clientX, y: event.clientY, fromTray: tray.contains(tile), ghost: null };
+    window.addEventListener("pointermove", move, { passive: false });
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", stop);
+  });
+  board.addEventListener("click", event => {
+    if (justDropped() && event.target.closest?.(".sentence-tile")) { event.stopPropagation(); event.preventDefault(); }
+  }, true);
+  board.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const tile = event.target.closest?.(".sentence-tile");
+    if (!tile || tile.disabled || !tray.contains(tile)) return;
+    const list = [...tray.querySelectorAll(".sentence-tile")];
+    const index = list.indexOf(tile) + (event.key === "ArrowLeft" ? -1 : 1);
+    if (index < 0 || index >= list.length) return;
+    event.preventDefault();
+    const key = tile.dataset.tile;
+    drop(key, true, { zone: "tray", index });
+    requestAnimationFrame(() => tray.querySelector(`[data-tile="${CSS.escape(key)}"]`)?.focus({ preventScroll: true }));
+  });
+}
+
 function sentenceQuestion(task) {
   const focus = task.challenge === "form" ? focusOf(task) : null;
   const locale = task.language === "tr" ? "tr-TR" : "it-IT";
@@ -9158,12 +9419,13 @@ function sentenceQuestion(task) {
     /\.3pl\.(?:affirmative|negative)$/u.test(focus.form_key || "") &&
     focus.surface.match(/l[ae]r$/u)?.[0];
   const explicitPlural = pluralEnding && focus.answers.every(answer => answer.endsWith(pluralEnding));
-  const instruction = el("div", "instruction", formMode
+  const instruction = el("div", "instruction", (formMode
     ? `${choosing ? "Choose" : "Type"} <b>${esc(focus.cue_en)}</b>, then use every piece.` +
       (explicitPlural ? ` Include the plural ending -${pluralEnding}.` : "")
     : extras.length
       ? `Tap the pieces to build the sentence. ${extras.length === 1 ? "One piece does" : "Two pieces do"} not belong.`
-      : "Tap every piece to build the target-language sentence.");
+      : "Tap every piece to build the target-language sentence.") +
+    " Drag a piece to put it between two others.");
   const formCue = formMode && !choosing ? el("div", "sentence-form-cue",
     `<b>${esc(focus.base)}</b> → ${esc(focus.cue_en)}`) : null;
   const formInput = formMode && !choosing ? el("input") : null;
@@ -9210,6 +9472,7 @@ function sentenceQuestion(task) {
   const pieceCount = el("span", "count");
   tools.append(undo, reset, pieceCount);
   board.append(tray, tools, bankBox);
+  tileDrag(board, tray, bankBox, (key, fromTray, at) => dropPiece(key, fromTray, at));
 
   function snapshot() { history.push({ bank: bank.slice(), placed: placed.slice() }); }
   function pieceText(piece, text = piece.text) {
@@ -9228,6 +9491,8 @@ function sentenceQuestion(task) {
   }
   function movePiece(piece, fromTray) {
     if (done || (!fromTray && placed.length >= canonical.length)) return;
+    // a tap on a tile that has just been dragged elsewhere is not a move
+    if (justDropped() || !(fromTray ? placed : bank).includes(piece)) return;
     snapshot();
     if (fromTray) {
       placed = placed.filter(item => item.id !== piece.id); bank.push(piece);
@@ -9245,7 +9510,10 @@ function sentenceQuestion(task) {
       () => movePiece(piece, fromTray));
     control.type = "button"; control.disabled = done || (!fromTray && placed.length >= canonical.length);
     control.dataset.pieceId = piece.id;
-    control.setAttribute("aria-label", `${pieceLabel(piece)}. Tap to ${fromTray ? "return it to the word bank" : "add it to your sentence"}.`);
+    control.dataset.tile = piece.id;
+    control.setAttribute("aria-label", `${pieceLabel(piece)}. ` + (fromTray
+      ? "Tap to return it to the word bank, or move it with the arrow keys."
+      : "Tap to add it to your sentence, or drag it to its place."));
     return control;
   }
   function render() {
@@ -9270,6 +9538,21 @@ function sentenceQuestion(task) {
   function resetPieces() {
     if (done || !placed.length) return;
     snapshot(); bank = initialBank.slice(); placed = []; render();
+  }
+  // a piece dragged to its place: between two words, or back to the bank
+  function dropPiece(key, fromTray, at) {
+    const piece = [...placed, ...bank].find(item => item.id === key);
+    if (done || !piece) return;
+    if (at.zone === "bank") {
+      if (fromTray) { snapshot(); placed = placed.filter(item => item !== piece); bank.push(piece); render(); }
+      return;
+    }
+    if (!fromTray && placed.length >= canonical.length) return;
+    snapshot();
+    bank = bank.filter(item => item !== piece);
+    placed = placed.filter(item => item !== piece);
+    placed.splice(Math.min(at.index, placed.length), 0, piece);
+    render();
   }
   function matchingOrder() {
     if (placed.length !== canonical.length || placed.some(piece => piece.extra)) return null;
@@ -9604,9 +9887,9 @@ function playType(card) {
     if (right !== null) return;
     const typed = input.value.trim();
     if (!typed) return;
-    right = looseEq(typed, card.w) || looseEq(typed, wordText(card));
+    right = isTheWord(typed, card);
     input.disabled = true;
-    const { verdict } = closeness(typed, [card.w]);
+    const { verdict } = closeness(typed, answerForms(card.w));
     feedback.innerHTML = (right ? `<b class="good">Right.</b> ${withArticle(card)}`
       : `<b class="bad">Not quite</b> (${esc(verdict)}). The word is <b>${withArticle(card)}</b>.`) +
       (card.ex ? `<br><span class="muted">${esc(card.ex)}</span>` : "");

@@ -174,13 +174,17 @@ are done, each quest an arc in its colour (tap it for Progress). Below it,
 a card for each quest still to do, two to a row, the one to do next
 outlined. A finished quest moves under **Done today** as a smaller card that
 says what comes next in that study, with a button for it (40 still due:
-Another 30; Next: the next lesson or text; the last song: Another song):
+Another 30; Review due: a grammar lesson to review; Next: the next lesson
+or text; the last song: Another song):
 
 1. **New words**: learn 5 or 10 words still to sort, one topic at a time.
 2. **Words**: review the words that are due, one session (as many as the
    session size in Settings), as a usual session or as your Sort & filter
    (Settings).
-3. **Grammar**: the next lesson in course order, or a lesson whose review is due.
+3. **Grammar**: something new: the lesson under way, else the next lesson in
+   course order. A lesson whose review is due is the quest only when every
+   lesson is learned; otherwise it comes after the quest, on the done card
+   (**Review it**) and as the extra round once all six quests are done.
 4. **Reading**: the next text.
 5. **Sentences**: build five (free practice counts too).
 6. **Songs**: listen to a song, which counts once it has played for a minute,
@@ -201,9 +205,9 @@ colour: Words, Reading, Grammar, Songs, Sentences, Free practice, the grammar
 tables and Add a word; its badge is the words due, and it stays lit inside
 any study's page. **Next**, in the middle, starts the next quest of
 the day from anywhere, in that quest's colour. Once all six are done it
-offers the most useful extra round and names it: the words still due
-(**951 due**), then the next grammar lesson (**Lesson 3**), the **Next text**,
-or **A song**.
+offers the most useful extra round and names it: a grammar lesson due for
+review (**Review**), the words still due (**951 due**), then the next grammar
+lesson (**Lesson 3**), the **Next text**, or **A song**.
 **Progress** is the history (the ring on Today opens it too).
 **More** has sync, settings, languages and the guide, with a mark when a
 sync has failed. A screen opened from a page (songs, settings, sorting…)
@@ -288,6 +292,12 @@ counts them: a semicolon separates two meanings and a slash gives another
 wording of the same one, so *la visita*, "visit; appointment/examination",
 is two slots, *visit* and then *appointment* or *examination*. This holds for
 words added on the phone too, whose English comes as one line.
+
+A word written with alternatives or a note, such as *mi sono perso/a* or
+*la (pronome)*, is taken in any of its forms when you type it (in the
+English → word meanings, Gaps, Writing and free practice's Type): *mi sono
+perso*, *mi sono persa*, *la*. A short ending after a slash replaces the
+last letters (*perso/a*); a longer one is another word (*il/la*).
 
 **Gaps** say which form the missing word takes, in words: *noi (we) ·
 present*, *plural*, *dative (-e)*, from the form the desktop found in the
@@ -406,7 +416,8 @@ many are not in your list yet. A word
 the dictionary lacks, in a song or a reading text, is looked up on English
 Wiktionary (CC BY-SA): its meanings are offered, and an inflected form
 (*bülbüller*, *vedrai*) is offered as its dictionary form (*bülbül*,
-*vedere*) with that form's meaning; the reader can still write their own. When the
+*vedere*) with that form's meaning, and a name (*Pietro*, *Venezia*, *Ayşe*)
+is found under its capital; the reader can still write their own. When the
 lyrics are timed, **Start** runs a clock with the song and lights the line
 being sung; tapping a line's time jumps to it, and −1s/+1s fix a small
 drift. A line kept as an example is a short quote in your own words list;
@@ -436,14 +447,27 @@ games. Nothing in them changes when words are due.
   video; the next gap comes into view as the song reaches it. Playing on from the video itself
   shows the words passed. The end lists the words missed, each opening its
   word sheet.
-- **Order** puts the song back together in one of two ways, over 25%,
-  50%, 75% or all of it, counted from its start (the choice is remembered,
-  and the card says how many lines or sets that is). Lines the song repeats
-  and lines of one or two words are left out, so the next line is the next
-  new line of the song.
+- **Order** puts the song back together in one of two ways, a round being
+  25%, 50%, 75% or all of it (the choice is remembered, and the card says
+  how many lines or sets that is). Lines the song repeats and lines of one
+  or two words are left out, so the next line is the next new line of the
+  song. Order remembers each song: the lines and sets missed last time
+  (not right at the first try) come first in the next round, and those done
+  right are left out until the rest of the song has been done, so a round
+  goes on into the song instead of starting at its first line every time.
+  Once every one has been done right the song starts again from the top;
+  **Start the song again** does that at any time. The card says how many
+  were missed and how many are done; this travels with sync like the
+  scores.
+  The scores count what Fill gaps counts: *Words of a line* in words (those
+  in their place at the first Check; the hint gives the first one away),
+  *Lines of a verse* in lines (those tapped in their place with no wrong
+  tap before), so Progress and the day's count are fair between games.
   *Words of a line* works like Build sentences: each line of three to
   fourteen words in shuffled tiles (with one word from elsewhere in the
-  song when the line has four or more), built again as sung, with the
+  song when the line has four or more), built again as sung (the line
+  takes as many tiles as it has words, so the extra one is left over; a word
+  can be dragged between two others, as in Build sentences), with the
   line's English as the cue when English is on. The first word loses its
   capital unless the song writes it with one elsewhere too (a name). Three
   tries, a hint, and the finished line shown with its English and the
@@ -469,7 +493,10 @@ another case of the same noun (*okula / okulda*), the wrong question particle
 possessive, *no* for *non*, or the singular of a plural. Where a time word can
 also lead the sentence (*Bugün ben… / Ben bugün…*), both orders count. A
 placed piece can be returned to the bank, and the round has Undo, Reset and
-progressive hints. After checking, the complete sentence and its grammar note
+progressive hints. A tap adds a piece at the end; a piece can also be dragged
+(finger or mouse) to its exact place: between two pieces already placed, to
+another place in the sentence, or back to the bank. A line shows where it
+will go. On a keyboard, the arrow keys move a placed piece one place. After checking, the complete sentence and its grammar note
 are shown with normal and slow pronunciation.
 
 **Focus + order** asks for the word the sentence's grammar topic is about,
@@ -486,7 +513,8 @@ preposition, *bu / şu / o*, *var / yok*, *kitaplar / kitapler*, *evim / evım*,
 sentences are only put in order. **Mixed** gives half of a round each way.
 
 **On today's grammar.** The Sentences quest on Today practises the grammar
-topic studied today, or else the one the Grammar quest leads to: its button
+topic studied today, or else a lesson due for review, the lesson under way or
+the next one: its button
 starts a round of that topic's sentences in Focus + order. A finished lesson
 step offers **Build sentences on this** too, so a rule learned can be used in
 sentences straight away.

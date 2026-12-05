@@ -3595,6 +3595,256 @@
        }
       ]
      }
+    ],
+    "tr.a1.past.di_negative_question": [
+     {
+      "id": "tr.past.negative",
+      "title_en": "Didn't: -me or -ma before -di",
+      "title_target": "gelmedim, almadım",
+      "steps": [
+       0
+      ],
+      "columns": [
+       {
+        "head": "gelmek",
+        "en": "didn't come"
+       },
+       {
+        "head": "almak",
+        "en": "didn't take"
+       },
+       {
+        "head": "gitmek",
+        "en": "didn't go"
+       },
+       {
+        "head": "okumak",
+        "en": "didn't read"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "en": "I",
+        "cells": [
+         "gel{orange:me}{teal:di}{m}",
+         "al{orange:ma}{teal:dı}{m}",
+         "git{orange:me}{teal:di}{m}",
+         "oku{orange:ma}{teal:dı}{m}"
+        ]
+       },
+       {
+        "label": "sen",
+        "en": "you",
+        "cells": [
+         "gel{orange:me}{teal:di}{n}",
+         "al{orange:ma}{teal:dı}{n}",
+         "git{orange:me}{teal:di}{n}",
+         "oku{orange:ma}{teal:dı}{n}"
+        ]
+       },
+       {
+        "label": "o",
+        "en": "he/she/it",
+        "cells": [
+         "gel{orange:me}{teal:di}",
+         "al{orange:ma}{teal:dı}",
+         "git{orange:me}{teal:di}",
+         "oku{orange:ma}{teal:dı}"
+        ]
+       },
+       {
+        "label": "biz",
+        "en": "we",
+        "cells": [
+         "gel{orange:me}{teal:di}{k}",
+         "al{orange:ma}{teal:dı}{k}",
+         "git{orange:me}{teal:di}{k}",
+         "oku{orange:ma}{teal:dı}{k}"
+        ]
+       },
+       {
+        "label": "siz",
+        "en": "you all, polite you",
+        "cells": [
+         "gel{orange:me}{teal:di}{niz}",
+         "al{orange:ma}{teal:dı}{nız}",
+         "git{orange:me}{teal:di}{niz}",
+         "oku{orange:ma}{teal:dı}{nız}"
+        ]
+       },
+       {
+        "label": "onlar",
+        "en": "they",
+        "cells": [
+         "gel{orange:me}{teal:di}{ler}",
+         "al{orange:ma}{teal:dı}{lar}",
+         "git{orange:me}{teal:di}{ler}",
+         "oku{orange:ma}{teal:dı}{lar}"
+        ]
+       }
+      ],
+      "note_en": "Orange: -me/-ma (not). Teal: -di (past). Red: who. After -me or -ma the past is always -di or -dı: git{orange:me}{teal:di}."
+     },
+     {
+      "id": "tr.past.question",
+      "title_en": "Asking: the question word after the verb",
+      "title_target": "geldin mi?",
+      "steps": [
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "gelmek",
+        "en": "come?"
+       },
+       {
+        "head": "almak",
+        "en": "take?"
+       },
+       {
+        "head": "okumak",
+        "en": "read?"
+       },
+       {
+        "head": "görmek",
+        "en": "see?"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "en": "I",
+        "cells": [
+         "gel{teal:di}{m} {purple:mi}?",
+         "al{teal:dı}{m} {purple:mı}?",
+         "oku{teal:du}{m} {purple:mu}?",
+         "gör{teal:dü}{m} {purple:mü}?"
+        ]
+       },
+       {
+        "label": "sen",
+        "en": "you",
+        "cells": [
+         "gel{teal:di}{n} {purple:mi}?",
+         "al{teal:dı}{n} {purple:mı}?",
+         "oku{teal:du}{n} {purple:mu}?",
+         "gör{teal:dü}{n} {purple:mü}?"
+        ]
+       },
+       {
+        "label": "o",
+        "en": "he/she/it",
+        "cells": [
+         "gel{teal:di} {purple:mi}?",
+         "al{teal:dı} {purple:mı}?",
+         "oku{teal:du} {purple:mu}?",
+         "gör{teal:dü} {purple:mü}?"
+        ]
+       },
+       {
+        "label": "biz",
+        "en": "we",
+        "cells": [
+         "gel{teal:di}{k} {purple:mi}?",
+         "al{teal:dı}{k} {purple:mı}?",
+         "oku{teal:du}{k} {purple:mu}?",
+         "gör{teal:dü}{k} {purple:mü}?"
+        ]
+       },
+       {
+        "label": "siz",
+        "en": "you all, polite you",
+        "cells": [
+         "gel{teal:di}{niz} {purple:mi}?",
+         "al{teal:dı}{nız} {purple:mı}?",
+         "oku{teal:du}{nuz} {purple:mu}?",
+         "gör{teal:dü}{nüz} {purple:mü}?"
+        ]
+       },
+       {
+        "label": "onlar",
+        "en": "they",
+        "cells": [
+         "gel{teal:di}{ler} {purple:mi}?",
+         "al{teal:dı}{lar} {purple:mı}?",
+         "oku{teal:du}{lar} {purple:mı}?",
+         "gör{teal:dü}{ler} {purple:mi}?"
+        ]
+       }
+      ],
+      "note_en": "The question word is separate and copies the last vowel of the verb: after -lar it is mı, after -ler mi."
+     },
+     {
+      "id": "tr.past.negative_question",
+      "title_en": "Didn't …? Both together",
+      "title_target": "gelmedin mi?",
+      "steps": [
+       3
+      ],
+      "columns": [
+       {
+        "head": "gelmek",
+        "en": "didn't … come?"
+       },
+       {
+        "head": "almak",
+        "en": "didn't … take?"
+       }
+      ],
+      "rows": [
+       {
+        "label": "ben",
+        "en": "I",
+        "cells": [
+         "gel{orange:me}{teal:di}{m} {purple:mi}?",
+         "al{orange:ma}{teal:dı}{m} {purple:mı}?"
+        ]
+       },
+       {
+        "label": "sen",
+        "en": "you",
+        "cells": [
+         "gel{orange:me}{teal:di}{n} {purple:mi}?",
+         "al{orange:ma}{teal:dı}{n} {purple:mı}?"
+        ]
+       },
+       {
+        "label": "o",
+        "en": "he/she/it",
+        "cells": [
+         "gel{orange:me}{teal:di} {purple:mi}?",
+         "al{orange:ma}{teal:dı} {purple:mı}?"
+        ]
+       },
+       {
+        "label": "biz",
+        "en": "we",
+        "cells": [
+         "gel{orange:me}{teal:di}{k} {purple:mi}?",
+         "al{orange:ma}{teal:dı}{k} {purple:mı}?"
+        ]
+       },
+       {
+        "label": "siz",
+        "en": "you all, polite you",
+        "cells": [
+         "gel{orange:me}{teal:di}{niz} {purple:mi}?",
+         "al{orange:ma}{teal:dı}{nız} {purple:mı}?"
+        ]
+       },
+       {
+        "label": "onlar",
+        "en": "they",
+        "cells": [
+         "gel{orange:me}{teal:di}{ler} {purple:mi}?",
+         "al{orange:ma}{teal:dı}{lar} {purple:mı}?"
+        ]
+       }
+      ],
+      "note_en": "Build the negative verb first. After -me the question word is mi, after -ma it is mı."
+     }
     ]
    }
   },

@@ -1,0 +1,2117 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "tr.a2.sound_changes.suffixation",
+    "cefr": "A2",
+    "sequence": 29,
+    "module_id": "tr.a2.sound_changes",
+    "title_en": "Sound changes during suffixation",
+    "prerequisite_ids": [
+      "tr.a1.case.accusative",
+      "tr.a1.case.dative",
+      "tr.a1.case.locative",
+      "tr.a1.case.ablative",
+      "tr.a1.possession.basic",
+      "tr.a1.present_continuous.stem",
+      "tr.a1.present_continuous.persons",
+      "tr.a1.present_continuous.negative",
+      "tr.a1.present_continuous.question",
+      "tr.a1.past.di_affirmative",
+      "tr.a1.past.di_negative_question"
+    ],
+    "scope_included": [
+      "apply checked p, ç, t and k softening, devoicing and common vowel loss"
+    ],
+    "scope_excluded": [
+      "treating every change as freely productive"
+    ],
+    "title_target": "Ses Olayları",
+    "estimated_minutes": 15,
+    "learning_objectives": [
+      "Understand and use sound changes during suffixation.",
+      "Soften p, ç, t and k to b, c, d and ğ before a vowel ending in words that do so.",
+      "Keep the letter in one-syllable and borrowed words that do not soften, and use t in endings after ç, f, h, k, p, s, ş or t.",
+      "Drop the second vowel of oğul, isim, şehir and similar words before a vowel ending."
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "tr.a2.sound_changes.suffixation.skill.soften",
+      "description_en": "Soften p, ç, t and k before an ending that starts with a vowel.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.skill.keep",
+      "description_en": "Keep the final letter in words that do not soften.",
+      "capability": "recognition",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.skill.devoice",
+      "description_en": "Use t instead of d in an ending after ç, f, h, k, p, s, ş or t.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.skill.vowel_loss",
+      "description_en": "Drop the second vowel of checked words such as oğul and şehir before a vowel ending.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.skill.production",
+      "description_en": "Write short sentences with changed and unchanged words from memory.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "tr.a2.sound_changes.suffixation.step.01",
+      "title_en": "p, ç, t, k become b, c, d, ğ",
+      "explanation_en": "Before an ending that starts with a vowel, many words change their last letter: kitap → kitabı, çocuk → çocuğum. After n, k becomes g: renk → rengi.",
+      "example_ids": [
+        "tr.a2.sound_changes.suffixation.example.01",
+        "tr.a2.sound_changes.suffixation.example.02"
+      ],
+      "exercise_ids": [
+        "tr.a2.sound_changes.suffixation.exercise.01",
+        "tr.a2.sound_changes.suffixation.exercise.02"
+      ]
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.step.02",
+      "title_en": "Some words keep their letter",
+      "explanation_en": "One-syllable words such as süt and et keep their letter: sütü, eti. So do many borrowed words ending in t: bileti, marketi.",
+      "example_ids": [
+        "tr.a2.sound_changes.suffixation.example.03",
+        "tr.a2.sound_changes.suffixation.example.04"
+      ],
+      "exercise_ids": [
+        "tr.a2.sound_changes.suffixation.exercise.03",
+        "tr.a2.sound_changes.suffixation.exercise.04"
+      ]
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.step.03",
+      "title_en": "After a hard letter, d becomes t",
+      "explanation_en": "After ç, f, h, k, p, s, ş or t, endings that start with d start with t: sokakta, marketten. The word keeps its letter, because the ending starts with a consonant.",
+      "example_ids": [
+        "tr.a2.sound_changes.suffixation.example.05",
+        "tr.a2.sound_changes.suffixation.example.06"
+      ],
+      "exercise_ids": [
+        "tr.a2.sound_changes.suffixation.exercise.05",
+        "tr.a2.sound_changes.suffixation.exercise.06"
+      ]
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.step.04",
+      "title_en": "Some words drop a vowel",
+      "explanation_en": "Oğul, isim, şehir, burun and ağız drop their second vowel before a vowel ending: oğlum, ismim, şehri. Before a consonant the vowel stays: şehirde.",
+      "example_ids": [
+        "tr.a2.sound_changes.suffixation.example.07",
+        "tr.a2.sound_changes.suffixation.example.08"
+      ],
+      "exercise_ids": [
+        "tr.a2.sound_changes.suffixation.exercise.07",
+        "tr.a2.sound_changes.suffixation.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Some words change a little when an ending is added. Many words ending in p, ç, t or k soften that letter before a vowel: kitap → kitabı. Endings that start with d use t after a hard consonant: kitapta. A few two-syllable words drop a vowel before a vowel ending: oğul → oğlum. Each change belongs to the word, so learn the word with an ending.",
+    "rule_blocks": [
+      {
+        "id": "tr.a2.sound_changes.suffixation.rule.01",
+        "heading_en": "p, ç, t, k become b, c, d, ğ",
+        "explanation_en": "Many nouns that end in p, ç, t or k change that letter when an ending that starts with a vowel follows: kitap → kitabı, ağaç → ağacı, yoğurt → yoğurdu, çocuk → çocuğum. After n, k becomes g: renk → rengi.",
+        "example_ids": [
+          "tr.a2.sound_changes.suffixation.example.01",
+          "tr.a2.sound_changes.suffixation.example.02"
+        ],
+        "pattern": "p → b, ç → c, t → d, k → ğ (nk → ng) + vowel ending",
+        "usage_notes_en": [
+          "The change happens before -ı, -a, -ım, -ın and other endings that start with a vowel.",
+          "ğ is silent: it lengthens the vowel before it, so çocuğum sounds like “çocu-um”."
+        ],
+        "common_errors_en": [
+          "kitapı: kitap softens, so write kitabı.",
+          "renği: after n the k becomes g, not ğ: rengi."
+        ]
+      },
+      {
+        "id": "tr.a2.sound_changes.suffixation.rule.02",
+        "heading_en": "Some words keep their letter",
+        "explanation_en": "Most one-syllable words keep their last letter: süt → sütü, et → eti, saç → saçım. Many borrowed words ending in t keep it too: bilet → bileti, market → marketi. There is no rule that tells you which words soften, so learn each word with an ending.",
+        "example_ids": [
+          "tr.a2.sound_changes.suffixation.example.03",
+          "tr.a2.sound_changes.suffixation.example.04"
+        ],
+        "pattern": "süt + ü → sütü · bilet + i → bileti",
+        "usage_notes_en": [
+          "Some short words do soften, such as renk → rengi and cep → cebi. Check the word when you are unsure."
+        ],
+        "common_errors_en": [
+          "südü: süt has one syllable and keeps its t.",
+          "biledi: bilet keeps its t, so write bileti."
+        ]
+      },
+      {
+        "id": "tr.a2.sound_changes.suffixation.rule.03",
+        "heading_en": "Endings change too: d becomes t",
+        "explanation_en": "After ç, f, h, k, p, s, ş or t, an ending that starts with d starts with t instead: kitapta, sokakta, marketten. The word itself does not change here, because the ending starts with a consonant.",
+        "example_ids": [
+          "tr.a2.sound_changes.suffixation.example.05",
+          "tr.a2.sound_changes.suffixation.example.06"
+        ],
+        "pattern": "ç f h k p s ş t + ta / te / tan / ten",
+        "usage_notes_en": [
+          "Turkish learners remember these letters with the phrase “fıstıkçı şahap”.",
+          "The same change gives the past forms gitti and yaptı."
+        ],
+        "common_errors_en": [
+          "sokağta: the ending starts with a consonant, so sokak keeps its k: sokakta.",
+          "marketden: after t the ending is -ten: marketten."
+        ]
+      },
+      {
+        "id": "tr.a2.sound_changes.suffixation.rule.04",
+        "heading_en": "Some words drop a vowel",
+        "explanation_en": "A few two-syllable words drop their second vowel when an ending that starts with a vowel follows: oğul → oğlum, isim → ismim, şehir → şehri, burun → burnum, ağız → ağzım. Before a consonant ending the vowel stays: şehirde, oğullar.",
+        "example_ids": [
+          "tr.a2.sound_changes.suffixation.example.07",
+          "tr.a2.sound_changes.suffixation.example.08"
+        ],
+        "pattern": "oğul + um → oğlum · şehir + i → şehri",
+        "usage_notes_en": [
+          "Only some words do this. Okul, otel and öğretmen keep every vowel: okulum."
+        ],
+        "common_errors_en": [
+          "oğulum: write oğlum.",
+          "şehrde: before a consonant ending the vowel stays: şehirde."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a2.sound_changes.suffixation.table.soften",
+        "title_en": "Softening before a vowel ending",
+        "columns": [
+          "Word",
+          "With a vowel ending",
+          "With a consonant ending"
+        ],
+        "rows": [
+          [
+            "kitap",
+            "kitabı",
+            "kitapta"
+          ],
+          [
+            "ağaç",
+            "ağacı",
+            "ağaçta"
+          ],
+          [
+            "yoğurt",
+            "yoğurdu",
+            "yoğurtta"
+          ],
+          [
+            "çocuk",
+            "çocuğum",
+            "çocuklar"
+          ],
+          [
+            "renk",
+            "rengi",
+            "renkler"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "tr.a2.sound_changes.suffixation.table.keep_and_drop",
+        "title_en": "Words that keep their letter or drop a vowel",
+        "columns": [
+          "Word",
+          "With a vowel ending",
+          "What happens"
+        ],
+        "rows": [
+          [
+            "süt",
+            "sütü",
+            "one syllable: t stays"
+          ],
+          [
+            "et",
+            "eti",
+            "one syllable: t stays"
+          ],
+          [
+            "bilet",
+            "bileti",
+            "borrowed word: t stays"
+          ],
+          [
+            "market",
+            "marketi",
+            "borrowed word: t stays"
+          ],
+          [
+            "oğul",
+            "oğlum",
+            "u drops"
+          ],
+          [
+            "isim",
+            "ismim",
+            "i drops"
+          ],
+          [
+            "şehir",
+            "şehri",
+            "i drops"
+          ],
+          [
+            "burun",
+            "burnum",
+            "u drops"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a2.sound_changes.suffixation.context.01",
+      "type": "dialogue",
+      "setting_en": "Ayşe is looking for her things before work.",
+      "lines": [
+        {
+          "speaker": "Ayşe",
+          "target": "Kitabım nerede?",
+          "translation_en": "Where's my book?"
+        },
+        {
+          "speaker": "Mehmet",
+          "target": "Kitabın mutfakta, masada.",
+          "translation_en": "Your book's in the kitchen, on the table."
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Biletim de yok. Çantamda değil.",
+          "translation_en": "My ticket's gone too. It isn't in my bag."
+        },
+        {
+          "speaker": "Mehmet",
+          "target": "Biletin cebinde!",
+          "translation_en": "Your ticket's in your pocket!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kitap",
+          "nerede",
+          "mutfak",
+          "masa",
+          "bilet",
+          "de",
+          "yok",
+          "çanta",
+          "değil",
+          "cep"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.context.02",
+      "type": "note",
+      "setting_en": "Zeynep introduces her family in a short note.",
+      "lines": [
+        {
+          "speaker": "Zeynep",
+          "target": "Benim ismim Zeynep.",
+          "translation_en": "My name is Zeynep."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Oğlum Can yedi yaşında.",
+          "translation_en": "My son Can is seven."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Biz İzmir'de yaşıyoruz. Bu şehri çok seviyoruz.",
+          "translation_en": "We live in İzmir. We love this city."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "benim",
+          "isim",
+          "oğul",
+          "yedi",
+          "yaş",
+          "biz",
+          "yaşamak",
+          "bu",
+          "şehir",
+          "çok",
+          "sevmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a2.sound_changes.suffixation.example.01",
+      "target": "Kitabı masaya koydum.",
+      "translation_en": "I put the book on the table.",
+      "note_en": "Kitap + ı: p becomes b before the vowel, so kitabı.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.soften"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kitap",
+          "masa",
+          "koymak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "kitap"
+          ],
+          "label_en": "Start with kitap, “book”."
+        },
+        {
+          "parts": [
+            "kitab",
+            "ı"
+          ],
+          "label_en": "The ending starts with a vowel, so p becomes b."
+        },
+        {
+          "parts": [
+            "kitabı"
+          ],
+          "label_en": "Write the word and ending together."
+        },
+        {
+          "parts": [
+            "Kitabı masaya koydum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.example.02",
+      "target": "Çocuğum parkta oynuyor.",
+      "translation_en": "My child is playing in the park.",
+      "note_en": "Çocuk + um: k becomes ğ. Park has one syllable and keeps its k: parkta.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.soften",
+        "tr.a2.sound_changes.suffixation.skill.keep"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çocuk",
+          "park",
+          "oynamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "çocuk"
+          ],
+          "label_en": "Start with çocuk, “child”."
+        },
+        {
+          "parts": [
+            "çocuğ",
+            "um"
+          ],
+          "label_en": "The ending -um starts with a vowel, so k becomes ğ."
+        },
+        {
+          "parts": [
+            "çocuğum"
+          ],
+          "label_en": "Write çocuğum, “my child”."
+        },
+        {
+          "parts": [
+            "Çocuğum parkta oynuyor."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.example.03",
+      "target": "Sütü içtin mi?",
+      "translation_en": "Did you drink the milk?",
+      "note_en": "Süt has one syllable, so it keeps its t: sütü.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.keep"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "süt",
+          "içmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "mi"
+        ],
+        "cefr_ceiling": "A2"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "süt"
+          ],
+          "label_en": "Start with süt, “milk”."
+        },
+        {
+          "parts": [
+            "süt",
+            "ü"
+          ],
+          "label_en": "Süt has one syllable, so t stays."
+        },
+        {
+          "parts": [
+            "sütü"
+          ],
+          "label_en": "Write sütü, “the milk”."
+        },
+        {
+          "parts": [
+            "Sütü içtin mi?"
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.example.04",
+      "target": "Bileti unuttum.",
+      "translation_en": "I forgot the ticket.",
+      "note_en": "Bilet is a borrowed word that keeps its t: bileti.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.keep"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bilet",
+          "unutmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "bilet"
+          ],
+          "label_en": "Start with bilet, “ticket”."
+        },
+        {
+          "parts": [
+            "bilet",
+            "i"
+          ],
+          "label_en": "Bilet keeps its t before the vowel."
+        },
+        {
+          "parts": [
+            "bileti"
+          ],
+          "label_en": "Write bileti, “the ticket”."
+        },
+        {
+          "parts": [
+            "Bileti unuttum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.example.05",
+      "target": "Çocuklar sokakta oynuyor.",
+      "translation_en": "The children are playing in the street.",
+      "note_en": "After k the ending -da becomes -ta. Sokak keeps its k, because -ta starts with a consonant.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.devoice"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çocuk",
+          "sokak",
+          "oynamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "sokak"
+          ],
+          "label_en": "Start with sokak, “street”."
+        },
+        {
+          "parts": [
+            "sokak",
+            "ta"
+          ],
+          "label_en": "After k, -da becomes -ta. The k stays."
+        },
+        {
+          "parts": [
+            "sokakta"
+          ],
+          "label_en": "Write sokakta, “in the street”."
+        },
+        {
+          "parts": [
+            "Çocuklar sokakta oynuyor."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.example.06",
+      "target": "Ekmeği marketten aldım.",
+      "translation_en": "I bought the bread at the supermarket.",
+      "note_en": "Market + ten: after t the ending starts with t. Ekmek + i: k becomes ğ.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.devoice",
+        "tr.a2.sound_changes.suffixation.skill.soften"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ekmek",
+          "market",
+          "almak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "market"
+          ],
+          "label_en": "Start with market, “supermarket”."
+        },
+        {
+          "parts": [
+            "market",
+            "ten"
+          ],
+          "label_en": "After t, -den becomes -ten."
+        },
+        {
+          "parts": [
+            "marketten"
+          ],
+          "label_en": "Write marketten, “from the supermarket”."
+        },
+        {
+          "parts": [
+            "Ekmeği marketten aldım."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.example.07",
+      "target": "Oğlum İzmir'de yaşıyor.",
+      "translation_en": "My son lives in İzmir.",
+      "note_en": "Oğul + um: the u of oğul drops before the vowel ending, so oğlum.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.vowel_loss"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "oğul",
+          "yaşamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "oğul"
+          ],
+          "label_en": "Start with oğul, “son”."
+        },
+        {
+          "parts": [
+            "oğl",
+            "um"
+          ],
+          "label_en": "Before -um the second vowel u drops."
+        },
+        {
+          "parts": [
+            "oğlum"
+          ],
+          "label_en": "Write oğlum, “my son”."
+        },
+        {
+          "parts": [
+            "Oğlum İzmir'de yaşıyor."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.example.08",
+      "target": "Bu şehri çok seviyorum.",
+      "translation_en": "I love this city.",
+      "note_en": "Şehir + i: the second i drops, so şehri.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.vowel_loss"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "şehir",
+          "çok",
+          "sevmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "şehir"
+          ],
+          "label_en": "Start with şehir, “city”."
+        },
+        {
+          "parts": [
+            "şehr",
+            "i"
+          ],
+          "label_en": "Before the vowel ending the second i drops."
+        },
+        {
+          "parts": [
+            "şehri"
+          ],
+          "label_en": "Write şehri, “this city” as the object."
+        },
+        {
+          "parts": [
+            "Bu şehri çok seviyorum."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My child is at school.” using çocuk.",
+      "context_target": "çocuk",
+      "prompt_target": "___ okulda.",
+      "options": [],
+      "accepted_answers": [
+        "Çocuğum"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Add -um for “my”. Does the last letter change before a vowel?",
+        "k becomes ğ: çocuğ…"
+      ],
+      "feedback_correct_en": "Çocuk + um gives çocuğum: k becomes ğ before the vowel.",
+      "feedback_wrong_en": "Check the last letter of çocuk. Çocuk + um gives çocuğum: k becomes ğ before the vowel.",
+      "explanation_en": "Çocuk + um gives çocuğum: k becomes ğ before the vowel.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.soften"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çocuk",
+          "okul"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I'm eating the yoghurt.” using yoğurt.",
+      "context_target": "yoğurt",
+      "prompt_target": "___ yiyorum.",
+      "options": [
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.02.option.01",
+          "text": "yoğurtu",
+          "correct": false,
+          "error_type": "missed_softening",
+          "explanation_en": "Yoğurt softens: t becomes d before a vowel."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.02.option.02",
+          "text": "yoğurdu",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Yoğurt + u: t becomes d, so yoğurdu."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.02.option.03",
+          "text": "yoğurdi",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The last vowel is u, so the ending is -u."
+        }
+      ],
+      "accepted_answers": [
+        "yoğurdu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The object is a particular yoghurt, so it takes an ending.",
+        "The last letter t changes before the vowel."
+      ],
+      "feedback_correct_en": "Yoğurt + u gives yoğurdu: t becomes d before the vowel.",
+      "feedback_wrong_en": "Look again at the ending. Yoğurt + u gives yoğurdu: t becomes d before the vowel.",
+      "explanation_en": "Yoğurt + u gives yoğurdu: t becomes d before the vowel.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.soften"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yoğurt",
+          "yemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.03",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I drank the milk.” using süt.",
+      "context_target": "süt",
+      "prompt_target": "___ içtim.",
+      "options": [
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.03.option.01",
+          "text": "südü",
+          "correct": false,
+          "error_type": "wrong_softening",
+          "explanation_en": "Süt has one syllable and keeps its t."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.03.option.02",
+          "text": "sütu",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The last vowel is ü, so the ending is -ü."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.03.option.03",
+          "text": "sütü",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Süt keeps its t: sütü."
+        }
+      ],
+      "accepted_answers": [
+        "sütü"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Count the syllables in süt.",
+        "One-syllable words like süt keep their last letter."
+      ],
+      "feedback_correct_en": "Süt has one syllable, so it keeps its t: sütü.",
+      "feedback_wrong_en": "Look again at the ending. Süt has one syllable, so it keeps its t: sütü.",
+      "explanation_en": "Süt has one syllable, so it keeps its t: sütü.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.keep"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "süt",
+          "içmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.04",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My ticket is in my bag.” using bilet.",
+      "context_target": "bilet",
+      "prompt_target": "___ çantamda.",
+      "options": [],
+      "accepted_answers": [
+        "Biletim"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Add the ending for “my”. Is bilet a word that softens?",
+        "Bilet keeps its t; the ending is -im."
+      ],
+      "feedback_correct_en": "Bilet keeps its t: biletim.",
+      "feedback_wrong_en": "Bilet does not soften. Bilet keeps its t: biletim.",
+      "explanation_en": "Bilet keeps its t: biletim.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.keep"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bilet",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The book is in the kitchen.” using mutfak.",
+      "context_target": "mutfak",
+      "prompt_target": "Kitap ___.",
+      "options": [],
+      "accepted_answers": [
+        "mutfakta"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the ending for “in”. Look at the last letter of mutfak.",
+        "After k, the ending starts with t."
+      ],
+      "feedback_correct_en": "Mutfak ends in k, so the ending is -ta: mutfakta. The k stays, because -ta starts with a consonant.",
+      "feedback_wrong_en": "Check the first letter of the ending. Mutfak ends in k, so the ending is -ta: mutfakta. The k stays, because -ta starts with a consonant.",
+      "explanation_en": "Mutfak ends in k, so the ending is -ta: mutfakta. The k stays, because -ta starts with a consonant.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.devoice"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mutfak",
+          "kitap"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My mother is coming from the park.” using park.",
+      "context_target": "park",
+      "prompt_target": "Annem ___ geliyor.",
+      "options": [
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.06.option.01",
+          "text": "parkdan",
+          "correct": false,
+          "error_type": "missed_devoicing",
+          "explanation_en": "After k the ending starts with t: -tan."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.06.option.02",
+          "text": "parktan",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "After k, -dan becomes -tan: parktan."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.06.option.03",
+          "text": "parkten",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The last vowel is a, so the ending is -tan."
+        }
+      ],
+      "accepted_answers": [
+        "parktan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the ending for “from”, and look at the letter before it.",
+        "k is one of the hard letters ç f h k p s ş t."
+      ],
+      "feedback_correct_en": "After k, -dan becomes -tan: parktan.",
+      "feedback_wrong_en": "Look again at the ending. After k, -dan becomes -tan: parktan.",
+      "explanation_en": "After k, -dan becomes -tan: parktan.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.devoice"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "park",
+          "anne",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My nose is running.” using burun.",
+      "context_target": "burun",
+      "prompt_target": "___ akıyor.",
+      "options": [],
+      "accepted_answers": [
+        "Burnum"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Add the ending for “my”. Burun is one of the words that drop a vowel.",
+        "The second u drops: burn…"
+      ],
+      "feedback_correct_en": "Burun + um gives burnum: the second u drops.",
+      "feedback_wrong_en": "Burun drops its second vowel. Burun + um gives burnum: the second u drops.",
+      "explanation_en": "Burun + um gives burnum: the second u drops.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.vowel_loss"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "burun",
+          "akmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “What's your name?” using isim.",
+      "context_target": "isim",
+      "prompt_target": "___ ne?",
+      "options": [
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.08.option.01",
+          "text": "İsimin",
+          "correct": false,
+          "error_type": "missed_vowel_loss",
+          "explanation_en": "İsim drops its second i before a vowel ending."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.08.option.02",
+          "text": "İsmın",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The vowel is i, so the ending is -in."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.08.option.03",
+          "text": "İsmin",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "İsim + in: the second i drops, so ismin."
+        }
+      ],
+      "accepted_answers": [
+        "İsmin"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Add the ending for “your”.",
+        "İsim behaves like şehir: one vowel drops."
+      ],
+      "feedback_correct_en": "İsim + in gives ismin: the second i drops.",
+      "feedback_wrong_en": "Look again at the ending. İsim + in gives ismin: the second i drops.",
+      "explanation_en": "İsim + in gives ismin: the second i drops.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.vowel_loss"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "isim",
+          "ne"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I washed the glass.” using bardak.",
+      "context_target": "bardak",
+      "prompt_target": "___ yıkadım.",
+      "options": [],
+      "accepted_answers": [
+        "Bardağı"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The glass is a particular one, so add the object ending.",
+        "k becomes ğ before the vowel."
+      ],
+      "feedback_correct_en": "Bardak + ı gives bardağı: k becomes ğ.",
+      "feedback_wrong_en": "Look again at the ending. Bardak + ı gives bardağı: k becomes ğ.",
+      "explanation_en": "Bardak + ı gives bardağı: k becomes ğ.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.soften"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bardak",
+          "yıkamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.10",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I like this colour.” using renk.",
+      "context_target": "renk",
+      "prompt_target": "Bu ___ seviyorum.",
+      "options": [],
+      "accepted_answers": [
+        "rengi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Add the object ending. Look at the two last letters of renk.",
+        "After n, k becomes g."
+      ],
+      "feedback_correct_en": "Renk + i gives rengi: after n, k becomes g.",
+      "feedback_wrong_en": "After n, k becomes g, not ğ. Renk + i gives rengi: after n, k becomes g.",
+      "explanation_en": "Renk + i gives rengi: after n, k becomes g.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.soften"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "renk",
+          "bu",
+          "sevmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.11",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I'm eating the meat.” using et.",
+      "context_target": "et",
+      "prompt_target": "___ yiyorum.",
+      "options": [
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.11.option.01",
+          "text": "Edi",
+          "correct": false,
+          "error_type": "wrong_softening",
+          "explanation_en": "Et has one syllable and keeps its t."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.11.option.02",
+          "text": "Eti",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Et keeps its t: eti."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.11.option.03",
+          "text": "Etı",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The vowel is e, so the ending is -i."
+        }
+      ],
+      "accepted_answers": [
+        "Eti"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "How many syllables does et have?",
+        "One-syllable words keep their letter."
+      ],
+      "feedback_correct_en": "Et has one syllable, so it keeps its t: eti.",
+      "feedback_wrong_en": "Look again at the ending. Et has one syllable, so it keeps its t: eti.",
+      "explanation_en": "Et has one syllable, so it keeps its t: eti.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.keep"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "et",
+          "yemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.12",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The children are in the park.” using park.",
+      "context_target": "park",
+      "prompt_target": "Çocuklar ___.",
+      "options": [],
+      "accepted_answers": [
+        "parkta"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the ending for “in”.",
+        "After k, the ending starts with t."
+      ],
+      "feedback_correct_en": "Park + ta gives parkta: after k, -da becomes -ta.",
+      "feedback_wrong_en": "Look again at the ending. Park + ta gives parkta: after k, -da becomes -ta.",
+      "explanation_en": "Park + ta gives parkta: after k, -da becomes -ta.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.devoice",
+        "tr.a2.sound_changes.suffixation.skill.keep"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "park",
+          "çocuk"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I like this picture.” using resim.",
+      "context_target": "resim",
+      "prompt_target": "Bu ___ seviyorum.",
+      "options": [],
+      "accepted_answers": [
+        "resmi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Add the object ending. Resim behaves like isim.",
+        "The second i drops: resm…"
+      ],
+      "feedback_correct_en": "Resim + i gives resmi: the second i drops.",
+      "feedback_wrong_en": "Look again at the ending. Resim + i gives resmi: the second i drops.",
+      "explanation_en": "Resim + i gives resmi: the second i drops.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.vowel_loss"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "resim",
+          "bu",
+          "sevmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I put the bread on the table.” using ekmek.",
+      "context_target": "ekmek",
+      "prompt_target": "___ masaya koydum.",
+      "options": [
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.14.option.01",
+          "text": "Ekmeki",
+          "correct": false,
+          "error_type": "missed_softening",
+          "explanation_en": "Ekmek softens: k becomes ğ before a vowel."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.14.option.02",
+          "text": "Ekmeğe",
+          "correct": false,
+          "error_type": "wrong_case",
+          "explanation_en": "The bread is the object, so it needs -i, not -e."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.14.option.03",
+          "text": "Ekmeği",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Ekmek + i: k becomes ğ, so ekmeği."
+        }
+      ],
+      "accepted_answers": [
+        "Ekmeği"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The bread is the object of koydum.",
+        "k changes before the vowel ending."
+      ],
+      "feedback_correct_en": "Ekmek + i gives ekmeği: k becomes ğ.",
+      "feedback_wrong_en": "Look again at the ending. Ekmek + i gives ekmeği: k becomes ğ.",
+      "explanation_en": "Ekmek + i gives ekmeği: k becomes ğ.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.soften"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ekmek",
+          "masa",
+          "koymak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.15",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “My jacket is in the wardrobe.” using ceket.",
+      "context_target": "ceket",
+      "prompt_target": "___ dolapta.",
+      "options": [],
+      "accepted_answers": [
+        "Ceketim"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Add the ending for “my”. Does ceket soften?",
+        "Ceket keeps its t, like bilet."
+      ],
+      "feedback_correct_en": "Ceket keeps its t: ceketim. Dolap + ta also keeps its p.",
+      "feedback_wrong_en": "Ceket does not soften. Ceket keeps its t: ceketim. Dolap + ta also keeps its p.",
+      "explanation_en": "Ceket keeps its t: ceketim. Dolap + ta also keeps its p.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.keep"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ceket",
+          "dolap"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The cat is sleeping on the bed.” using yatak.",
+      "context_target": "yatak",
+      "prompt_target": "Kedi ___ uyuyor.",
+      "options": [],
+      "accepted_answers": [
+        "yatakta"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the ending for “on, in”. Does it start with a vowel or a consonant?",
+        "After k the ending is -ta, and k stays."
+      ],
+      "feedback_correct_en": "Yatak + ta gives yatakta. The ending starts with a consonant, so k does not change.",
+      "feedback_wrong_en": "The ending starts with a consonant here. Yatak + ta gives yatakta. The ending starts with a consonant, so k does not change.",
+      "explanation_en": "Yatak + ta gives yatakta. The ending starts with a consonant, so k does not change.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.devoice"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yatak",
+          "kedi",
+          "uyumak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Can you see the tree?” using ağaç.",
+      "context_target": "ağaç",
+      "prompt_target": "___ görüyor musun?",
+      "options": [],
+      "accepted_answers": [
+        "Ağacı"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The tree is the object, so add -ı.",
+        "ç becomes c before the vowel."
+      ],
+      "feedback_correct_en": "Ağaç + ı gives ağacı: ç becomes c.",
+      "feedback_wrong_en": "Look again at the ending. Ağaç + ı gives ağacı: ç becomes c.",
+      "explanation_en": "Ağaç + ı gives ağacı: ç becomes c.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.soften"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ağaç",
+          "görmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [
+          "musun"
+        ],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I'm hungry.” using karın.",
+      "context_target": "karın",
+      "prompt_target": "___ aç.",
+      "options": [],
+      "accepted_answers": [
+        "Karnım"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Turkish says “my stomach is hungry”. Add the ending for “my”.",
+        "Karın drops its second vowel, like burun."
+      ],
+      "feedback_correct_en": "Karın + ım gives karnım: the second ı drops. Karnım aç means “I'm hungry”.",
+      "feedback_wrong_en": "Look again at the ending. Karın + ım gives karnım: the second ı drops. Karnım aç means “I'm hungry”.",
+      "explanation_en": "Karın + ım gives karnım: the second ı drops. Karnım aç means “I'm hungry”.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.vowel_loss"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "karın",
+          "aç"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.19",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I washed the dog.” using köpek.",
+      "context_target": "köpek",
+      "prompt_target": "___ yıkadım.",
+      "options": [],
+      "accepted_answers": [
+        "Köpeği"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The dog is the object, so add the ending.",
+        "k becomes ğ before the vowel."
+      ],
+      "feedback_correct_en": "Köpek + i gives köpeği: k becomes ğ.",
+      "feedback_wrong_en": "Look again at the ending. Köpek + i gives köpeği: k becomes ğ.",
+      "explanation_en": "Köpek + i gives köpeği: k becomes ğ.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.soften"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "köpek",
+          "yıkamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.20",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Your idea is very good.” using fikir.",
+      "context_target": "fikir",
+      "prompt_target": "___ çok iyi.",
+      "options": [
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.20.option.01",
+          "text": "Fikirin",
+          "correct": false,
+          "error_type": "missed_vowel_loss",
+          "explanation_en": "Fikir drops its second i before a vowel ending."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.20.option.02",
+          "text": "Fikrin",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Fikir + in: the second i drops, so fikrin."
+        },
+        {
+          "id": "tr.a2.sound_changes.suffixation.exercise.20.option.03",
+          "text": "Fikrün",
+          "correct": false,
+          "error_type": "wrong_harmony",
+          "explanation_en": "The vowel is i, so the ending is -in."
+        }
+      ],
+      "accepted_answers": [
+        "Fikrin"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Add the ending for “your”. Fikir is like şehir.",
+        "One vowel drops."
+      ],
+      "feedback_correct_en": "Fikir + in gives fikrin: the second i drops.",
+      "feedback_wrong_en": "Look again at the ending. Fikir + in gives fikrin: the second i drops.",
+      "explanation_en": "Fikir + in gives fikrin: the second i drops.",
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.vowel_loss"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "fikir",
+          "çok",
+          "iyi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write a sentence about where something in your home is. Use a word that ends in p, ç, t or k.",
+      "context_target": "",
+      "prompt_target": "___",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Choose kitap, dolap, bardak, yatak or tabak.",
+        "Check the last letter before a vowel ending, and use -ta after a hard letter."
+      ],
+      "feedback_correct_en": "Compare your sentence with the criteria and the model.",
+      "feedback_wrong_en": "Check the ending and read your sentence aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentence.",
+      "model_answer_target": "Kitabım dolapta.",
+      "rubric": {
+        "criteria_en": [
+          "A word ending in p, ç, t or k softens before a vowel ending when it should: kitabım.",
+          "An ending after ç, f, h, k, p, s, ş or t starts with t: dolapta."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.production",
+        "tr.a2.sound_changes.suffixation.skill.soften",
+        "tr.a2.sound_changes.suffixation.skill.devoice"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kitap",
+          "dolap"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.sound_changes.suffixation.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Introduce yourself or someone in your family in two short sentences. Use isim, oğul or şehir with an ending.",
+      "context_target": "",
+      "prompt_target": "___",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use ismim for “my name” or oğlum for “my son”.",
+        "Drop the second vowel before a vowel ending."
+      ],
+      "feedback_correct_en": "Compare your sentence with the criteria and the model.",
+      "feedback_wrong_en": "Check the ending and read your sentence aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentence.",
+      "model_answer_target": "Benim ismim Can. Şehrim İzmir.",
+      "rubric": {
+        "criteria_en": [
+          "İsim, oğul or şehir drops its second vowel before a vowel ending: ismim, oğlum, şehrim.",
+          "Each sentence is short and complete."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.sound_changes.suffixation.skill.production",
+        "tr.a2.sound_changes.suffixation.skill.vowel_loss"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "benim",
+          "isim",
+          "şehir"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "aç",
+      "ağaç",
+      "akmak",
+      "almak",
+      "anne",
+      "bardak",
+      "benim",
+      "bilet",
+      "biz",
+      "bu",
+      "burun",
+      "ceket",
+      "cep",
+      "çanta",
+      "çocuk",
+      "çok",
+      "de",
+      "değil",
+      "dolap",
+      "ekmek",
+      "et",
+      "fikir",
+      "gelmek",
+      "görmek",
+      "içmek",
+      "isim",
+      "iyi",
+      "karın",
+      "kedi",
+      "kitap",
+      "koymak",
+      "köpek",
+      "market",
+      "masa",
+      "mutfak",
+      "ne",
+      "nerede",
+      "oğul",
+      "okul",
+      "oynamak",
+      "park",
+      "renk",
+      "resim",
+      "sevmek",
+      "sokak",
+      "süt",
+      "şehir",
+      "unutmak",
+      "uyumak",
+      "yaş",
+      "yaşamak",
+      "yatak",
+      "yedi",
+      "yemek",
+      "yıkamak",
+      "yoğurt",
+      "yok"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Can",
+      "Zeynep",
+      "İzmir"
+    ],
+    "grammar_only_tokens": [
+      "mi",
+      "musun"
+    ],
+    "above_level_words": [],
+    "a2_headwords": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A2",
+    "maximum_sentence_length_observed": 7,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "turkish_casing_and_diacritic_check": "pass",
+    "harmony_check": "pass",
+    "suffix_order_check": "pass",
+    "stem_change_check": "pass",
+    "question_particle_check": "pass",
+    "apostrophe_check": "pass",
+    "conjugation_form_check": "not_applicable",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 8,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "reference_sources": [
+      {
+        "publisher": "Türkiye Maarif Vakfı",
+        "title": "Turkish as a Foreign Language Teaching Programme",
+        "url": "https://turkiyemaarif.org/uploads/168b69b2349aed.pdf"
+      },
+      {
+        "publisher": "Türk Dil Kurumu",
+        "title": "Yazım Kılavuzu",
+        "url": "https://yazim.tdk.gov.tr/"
+      },
+      {
+        "publisher": "Yunus Emre Enstitüsü",
+        "title": "Yedi İklim Türkçe",
+        "url": "https://www.yee.org.tr/tr/yayinlar"
+      }
+    ],
+    "method_en": "Every verb form was generated from its checked aorist or future form and compared with the lesson text by script; every word was matched to the reviewed vocabulary list.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

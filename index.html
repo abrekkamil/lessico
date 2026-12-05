@@ -7666,7 +7666,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 15;
+const GRAMMAR_ASSET_VERSION = 16;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -8294,10 +8294,13 @@ async function grammarScreen() {
   }
 
   const completed = topics.filter(topic => grammarProgressOf(topic.id)?.completed_at).length;
+  // the course in levels, in lesson order: A1 · Foundations, A2 · Elementary …
+  const levelOf = topic => topic.cefr || "A1";
+  const levels = [...new Set(topics.map(levelOf))];
   const hero = el("div", "grammar-hero");
   hero.innerHTML = `<span class="badge">${esc(language)}</span><h1>${completed} of ${topics.length}</h1>` +
     `<div class="subtitle">lesson${topics.length === 1 ? "" : "s"} learned</div>` +
-    `<div class="grammar-meta"><span class="badge">A1 course</span>` +
+    `<div class="grammar-meta"><span class="badge">${esc(levels[0])}${levels.length > 1 ? `–${esc(levels.at(-1))}` : ""} course</span>` +
     `<span class="badge">Progress stays with this collection</span></div>`;
   nodes.push(hero);
   const tables = grammarChartList(lang, index);
@@ -8314,22 +8317,27 @@ async function grammarScreen() {
     end: icon("chevron"), onTap: sentencePracticeScreen
   }));
   nodes.push(tools);
-  nodes.push(sectionHead("A1 · Foundations"));
-  const list = el("div", "list");
-  for (const entry of topics) {
-    const progress = grammarProgressOf(entry.id);
-    const [status, colour] = grammarStatus(progress);
-    list.appendChild(listItem({
-      lead: icobox("grammar", colour),
-      title: `${esc(entry.title_target)} <span class="muted">· ${esc(entry.title_en)}</span>`,
-      detail: `${entry.estimated_minutes} min · ${entry.exercise_count} exercises` +
-        (progress ? ` · ${esc(grammarProgressDetail(progress))}` : ""),
-      end: `<span class="badge" style="--c:${colour}">${esc(status)}</span>${icon("chevron")}`,
-      onTap: () => grammarTopicScreen(entry)
-    }));
+  const LEVEL_NAMES = { A1: "Foundations", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate" };
+  for (const level of levels) {
+    const mine = topics.filter(topic => levelOf(topic) === level);
+    nodes.push(sectionHead(`${level} · ${LEVEL_NAMES[level] || "Course"}`));
+    const list = el("div", "list");
+    for (const entry of mine) {
+      const progress = grammarProgressOf(entry.id);
+      const [status, colour] = grammarStatus(progress);
+      list.appendChild(listItem({
+        lead: icobox("grammar", colour),
+        title: `${esc(entry.title_target)} <span class="muted">· ${esc(entry.title_en)}</span>`,
+        detail: `${entry.estimated_minutes} min · ${entry.exercise_count} exercises` +
+          (progress ? ` · ${esc(grammarProgressDetail(progress))}` : ""),
+        end: `<span class="badge" style="--c:${colour}">${esc(status)}</span>${icon("chevron")}`,
+        onTap: () => grammarTopicScreen(entry)
+      }));
+    }
+    nodes.push(list);
   }
   const cfg = cloudSettings();
-  nodes.push(list, el("div", "guide-note", `${icon("info")}<span>` + (cfg.url && cfg.reading_missing
+  nodes.push(el("div", "guide-note", `${icon("info")}<span>` + (cfg.url && cfg.reading_missing
     ? "Grammar progress stays on this device until supabase-upgrade.sql has been run in Supabase; " +
       "then it syncs with your other devices, like reading."
     : cfg.url ? "Grammar progress syncs with your other devices along with reading."

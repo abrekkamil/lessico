@@ -533,9 +533,9 @@ starts a round of that topic's sentences in Focus + order. A finished lesson
 step offers **Build sentences on this** too, so a rule learned can be used in
 sentences straight away.
 
-Every grammar topic has at least ten sentences. 393 come from the published
-grammar examples and 92 more were written for the topics that had too few,
-485 in all (202 Italian, 283 Turkish). `grammar/sentence-focus.json` is kept
+Every grammar topic has at least ten sentences. 441 come from the published
+grammar examples and 110 more were written for the topics that had too few,
+551 in all (202 Italian, 349 Turkish). `grammar/sentence-focus.json` is kept
 by hand: the focus of each lesson example whose focus is not its verb or case
 form, and the written sentences with theirs. `prepare-sentence-practice.mjs`
 merges it into the generated `grammar/sentence-practice.json`, refuses a topic
@@ -593,7 +593,8 @@ text, the later result wins.
 
 ## Grammar
 
-The **Grammar** tab has short A1 lessons, in order. Italian has all 20 A1 topics: noun
+The **Grammar** tab has short lessons in order, grouped by level (A1 · Foundations,
+then A2 · Elementary). Italian has all 20 A1 topics: noun
 gender, the articles, regular plurals, adjective agreement, subject pronouns,
 *essere* and its uses, *avere*, negation with *non*, basic questions, *c'è*
 and *ci sono*, regular *-are*, *-ere* and *-ire* verbs, *-isc* verbs, modal
@@ -606,7 +607,13 @@ yes/no questions, *kim/ne/hangi*, the locative, *var/yok*, possession, the
 present continuous with *-yor* (forms, persons, negative and questions), the
 accusative, dative, ablative and *ile*, *nerede/nereye/nereden*, case endings
 after names, and the past in *-di*: statements, then negatives and questions
-(*gitmedim*, *geldin mi?*, *içmediniz mi?*). A lesson opens with its title and learning goals. The guided
+(*gitmedim*, *geldin mi?*, *içmediniz mi?*). Turkish A2 has begun with the
+first six topics of its plan: sound changes when an ending is added
+(*kitabı*, *ağacı*, *ağzı*), specific and nonspecific objects (*bir kitap
+aldım* / *kitabı okudum*), the aorist for habits, facts and offers (*her gün
+çay içerim*, *kahve içer misin?*) with its negatives and questions (*içmem*,
+*gelmez mi?*), and the future in *-ecek* with its negatives and questions
+(*yarın geleceğim*, *gelmeyecek misin?*). A lesson opens with its title and learning goals. The guided
 steps pair a short rule with a replayable build and one worked example with
 audio. The practice questions appear one at a time with hints and feedback.
 Choose a question format that tests the skill. Noun gender uses choices to

@@ -496,8 +496,9 @@ placed piece can be returned to the bank, and the round has Undo, Reset and
 progressive hints. A tap adds a piece at the end; a piece can also be dragged
 (finger or mouse) to its exact place: between two pieces already placed, to
 another place in the sentence, or back to the bank. A line shows where it
-will go. On a keyboard, the arrow keys move a placed piece one place. After checking, the complete sentence and its grammar note
-are shown with normal and slow pronunciation.
+will go. On a keyboard, the arrow keys move a placed piece one place. The
+message after Check or Hint shows right under the sentence. After checking, the complete sentence and its grammar note
+are shown with normal and slow pronunciation, and the bank and its tools are put away.
 
 **Focus + order** asks for the word the sentence's grammar topic is about,
 then where it belongs, and the feedback checks the two separately. Each
@@ -511,6 +512,19 @@ one of a few to choose (*c’è / ci sono*, *non / no*, the question word or the
 preposition, *bu / şu / o*, *var / yok*, *kitaplar / kitapler*, *evim / evım*,
 *kız / kiz*, *iki kitap / iki kitaplar*). Word order is its own focus: those
 sentences are only put in order. **Mixed** gives half of a round each way.
+
+A word to type is typed in its own piece, in the sentence: the piece shows
+the word it comes from (*the → …*, *okumak → …*); a tap puts it in the
+sentence with the keyboard up and the box ready, and the other pieces can
+still be tapped in while typing. With the keyboard up the English stays
+pinned at the top in a smaller size, and the sentence being built, the row of
+extra letters (*à è é…*, *ç ğ ı…*, on one line) and the message after Check
+stay in view under it. The typed piece is moved by dragging it (a finger in
+its box types, it does not drag). Go on the keyboard checks the answer once
+every piece is in, and otherwise puts the keyboard away to reach the bank.
+
+On every screen with a typing box, Enter (Go) checks the answer and the next
+Enter goes on: one press never does both.
 
 **On today's grammar.** The Sentences quest on Today practises the grammar
 topic studied today, or else a lesson due for review, the lesson under way or

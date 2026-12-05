@@ -934,8 +934,27 @@
   .sentence-tools { display:flex; align-items:center; gap:8px; min-height:38px; }
   .sentence-tools button { min-height:36px; padding:6px 11px; font-size:13.5px; }
   .sentence-tools .count { margin-left:auto; color:var(--faint); font-size:13px; font-weight:650; }
-  .sentence-form-cue { margin:2px 4px -2px; color:var(--muted); font-size:14px; line-height:1.45; }
-  .sentence-form-cue b { color:var(--primary-text); }
+  /* the word to type, typed in its own piece: the word it comes from small
+     above, the box under it, as wide as what is typed */
+  .sentence-tile.form-entry { display:inline-flex; flex-direction:column; align-items:flex-start;
+    gap:1px; padding:5px 11px 6px; cursor:grab; }
+  .form-entry .form-base { font-size:11.5px; font-weight:700; line-height:1.15; color:var(--muted); }
+  .form-entry input { width:4ch; max-width:min(70vw, 340px); min-height:0; padding:0 1px 1px;
+    border:0; border-bottom:2px solid var(--primary); border-radius:0; background:transparent;
+    box-shadow:none; color:var(--text); font-size:16px; font-weight:700; line-height:1.25;
+    touch-action:manipulation; -webkit-user-select:text; user-select:text; cursor:text; }
+  .form-entry input:focus { box-shadow:none; }
+  .form-entry input::placeholder { font-weight:600; }
+  .form-entry:focus-within { border-style:solid; border-color:var(--primary);
+    box-shadow:0 0 0 3px var(--primary-soft); }
+  .form-entry input:disabled { opacity:1; border-bottom-color:transparent; }
+  /* the extra letters on one line (it scrolls sideways), to leave room for the sentence */
+  .accent-keys.sentence-letters { margin-top:-4px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+  .accent-keys.sentence-letters button { flex:none; }
+  #main .sentence-board > .feedback { margin:-4px 2px 0; }
+  #main .sentence-board > .feedback:empty { margin-top:-12px; }      /* no gap for an empty line */
+  /* once answered, the bank and its tools have nothing left to do */
+  .sentence-board.settled > .sentence-tools, .sentence-board.settled > .sentence-bank { display:none; }
   .sentence-result { display:flex; align-items:center; gap:10px; margin-top:10px;
     padding:12px 14px; border-radius:var(--radius-sm); background:var(--surface2); }
   .sentence-result .text { flex:1; min-width:0; font-size:17px; font-weight:700; line-height:1.45; }
@@ -981,6 +1000,13 @@
   body.typing #main .sub { font-size:13px; }
   body.typing #main .sentence { font-size:18px; line-height:1.45; }
   body.typing #main .face.text .muted { margin-top:6px; font-size:14px; }
+  /* building a sentence: the English stays small enough at the top to leave
+     room for the whole sentence under it */
+  body.typing #main .sentence-face .prompt { font-size:20px; line-height:1.3; }
+  body.typing #main .sentence-face .sub { display:none; }
+  body.typing #main .sentence-board { gap:8px; }
+  body.typing #main .sentence-board > .feedback { margin:-2px 2px 0; }
+  body.typing #main .sentence-board > .feedback:empty { margin-top:-8px; }
   body.typing #main .slots { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
   body.typing #main .slots .slot { flex:1 1 40%; min-width:0; margin:0; padding:7px 8px;
     font-size:15px; letter-spacing:2px; overflow-wrap:anywhere; }
@@ -1962,10 +1988,12 @@ let screenVersion = 0;
 document.addEventListener("keydown", event => {
   if (event.key !== "Enter" || event.isComposing) return;
   const node = document.activeElement;
-  const typing = node && !node.disabled &&
-    (node.tagName === "INPUT" || node.tagName === "TEXTAREA");
-  if (typing && node.tagName === "TEXTAREA" && !event.ctrlKey && !event.metaKey) return;
-  if (typing && node.tagName === "INPUT") return;      // its own handler fires
+  // An Enter typed in a box is that box's own (its handler fires). Asked of
+  // the key's target, not of what has focus now: a box that checks the answer
+  // closes itself, and the same Enter must not then press Next as well.
+  const from = event.target;
+  if (from?.tagName === "TEXTAREA" && !event.ctrlKey && !event.metaKey) return;
+  if (from?.tagName === "INPUT") return;
   if (node?.closest("button:not(:disabled), a[href], select, summary")) return;
   if (primaryButton && document.contains(primaryButton)) {
     event.preventDefault();
@@ -2066,6 +2094,8 @@ function keepInView() {
   if (!document.body.classList.contains("typing") || !isField(field)) return;
   const gap = field.closest(".gap-ask");
   if (gap) return keepSongGapInView(field, gap);
+  const zone = field.closest(".sentence-zone");
+  if (zone) return keepSentenceInView(zone);
   const entry = field.closest(".answer-entry") || field;
   if (entry.parentNode === main && document.body.classList.contains("session")) {
     const after = entry.nextElementSibling;
@@ -2076,6 +2106,27 @@ function keepInView() {
     if (hidden > 0) main.scrollTop -= hidden;
   } else {
     entry.scrollIntoView({ block: "nearest" });
+  }
+}
+
+/* A word typed in a sentence being built: the English (pinned at the top
+   while typing) and the whole sentence stay in sight, and the line of
+   feedback under it too when there is room; never the sentence under the
+   English. */
+function keepSentenceInView(zone) {
+  const face = main.querySelector(".face");
+  const board = zone.closest(".sentence-board");
+  const said = board && board.querySelector(":scope > .feedback");
+  for (let n = 0; n < 3; n++) {          // the English sticks once scrolled, so measure again
+    const top = (face ? face.getBoundingClientRect().bottom : main.getBoundingClientRect().top) + 6;
+    const bottom = main.getBoundingClientRect().bottom - 6;
+    const box = zone.getBoundingClientRect();
+    const end = said && said.textContent.trim() ? said.getBoundingClientRect().bottom : box.bottom;
+    let shift = 0;
+    if (box.top < top) shift = box.top - top;
+    else if (end > bottom) shift = Math.min(end - bottom, box.top - top);
+    if (Math.abs(shift) < 2) break;
+    main.scrollTop += shift;
   }
 }
 
@@ -9367,6 +9418,8 @@ function tileDrag(board, tray, bank, drop) {
   }
   board.addEventListener("pointerdown", event => {
     if (press || (event.pointerType === "mouse" && event.button !== 0)) return;
+    // a word typed in its tile: a finger in the box types, it does not drag
+    if (event.target.closest("input")) return;
     const tile = event.target.closest(".sentence-tile");
     if (!tile || tile.disabled || !tile.dataset.tile || !board.contains(tile)) return;
     press = { tile, id: event.pointerId, x: event.clientX, y: event.clientY, fromTray: tray.contains(tile), ghost: null };
@@ -9379,6 +9432,7 @@ function tileDrag(board, tray, bank, drop) {
   }, true);
   board.addEventListener("keydown", event => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (event.target.closest?.("input")) return;               // the caret moves, not the tile
     const tile = event.target.closest?.(".sentence-tile");
     if (!tile || tile.disabled || !tray.contains(tile)) return;
     const list = [...tray.querySelectorAll(".sentence-tile")];
@@ -9414,26 +9468,43 @@ function sentenceQuestion(task) {
   const meta = metaLine(`Sentence practice · ${formMode ? "focus + order" : "put in order"}`);
   const prompt = el("div", "prompt", esc(task.meaning_en));
   const sub = el("div", "sub", esc(`${task.cefr} · ${task.topic_title_en || "Grammar example"}`));
-  const face = faceCard([prompt, sub], "text compact");
+  const face = faceCard([prompt, sub], "text compact sentence-face");
   const pluralEnding = formMode && task.language === "tr" &&
     /\.3pl\.(?:affirmative|negative)$/u.test(focus.form_key || "") &&
     focus.surface.match(/l[ae]r$/u)?.[0];
   const explicitPlural = pluralEnding && focus.answers.every(answer => answer.endsWith(pluralEnding));
   const instruction = el("div", "instruction", (formMode
-    ? `${choosing ? "Choose" : "Type"} <b>${esc(focus.cue_en)}</b>, then use every piece.` +
+    ? (choosing
+        ? `Choose <b>${esc(focus.cue_en)}</b>, then use every piece.`
+        : `Type <b>${esc(focus.cue_en)}</b> in the piece marked “${esc(focus.base)}”, and use every piece.`) +
       (explicitPlural ? ` Include the plural ending -${pluralEnding}.` : "")
     : extras.length
       ? `Tap the pieces to build the sentence. ${extras.length === 1 ? "One piece does" : "Two pieces do"} not belong.`
       : "Tap every piece to build the target-language sentence.") +
     " Drag a piece to put it between two others.");
-  const formCue = formMode && !choosing ? el("div", "sentence-form-cue",
-    `<b>${esc(focus.base)}</b> → ${esc(focus.cue_en)}`) : null;
+  // The word to type is typed in its own piece, in the sentence: tap it in
+  // the bank and it goes into the sentence with the keyboard up, so the
+  // English and the sentence stay in sight while typing.
   const formInput = formMode && !choosing ? el("input") : null;
+  const formPiece = formInput ? canonical[focus.piece_index] : null;
+  let formBox = null, letters = null;
   if (formInput) {
-    formInput.placeholder = `type ${focus.cue_en}`;
-    formInput.setAttribute("aria-label", focus.cue_en);
+    formInput.placeholder = "type";
+    formInput.setAttribute("aria-label", `${focus.base}: type ${focus.cue_en}`);
     formInput.autocapitalize = "none"; formInput.autocomplete = "off";
     formInput.autocorrect = "off"; formInput.spellcheck = false; formInput.enterKeyHint = "go";
+    const entry = answerWithLetters(formInput, task.language);
+    if (entry !== formInput) letters = entry.querySelector(".accent-keys");
+    letters?.classList.add("sentence-letters");
+    formBox = el("span", "sentence-tile form form-entry");
+    const base = el("span", "form-base", esc(focus.base));
+    base.setAttribute("aria-hidden", "true");
+    formBox.append(base, formInput);
+    formBox.dataset.pieceId = formBox.dataset.tile = formPiece.id;
+    // a tap anywhere on the piece is a tap in its box; it is moved by dragging
+    formBox.addEventListener("click", event => {
+      if (event.target !== formInput && !done && !justDropped()) formInput.focus();
+    });
   }
   // a choice of a few words instead of typing (macchina or macchino)
   let chosen = "";
@@ -9471,7 +9542,8 @@ function sentenceQuestion(task) {
   const reset = button("Reset", "ghost", resetPieces);
   const pieceCount = el("span", "count");
   tools.append(undo, reset, pieceCount);
-  board.append(tray, tools, bankBox);
+  // what the app says comes right under the sentence, where the eyes are
+  board.append(tray, ...(letters ? [letters] : []), feedback, tools, bankBox);
   tileDrag(board, tray, bankBox, (key, fromTray, at) => dropPiece(key, fromTray, at));
 
   function snapshot() { history.push({ bank: bank.slice(), placed: placed.slice() }); }
@@ -9500,6 +9572,11 @@ function sentenceQuestion(task) {
       bank = bank.filter(item => item.id !== piece.id); placed.push(piece);
     }
     render();
+    // the word to type: straight into its box, while the tap still counts
+    // as one (so a phone brings its keyboard up)
+    if (!fromTray && piece === formPiece) return formInput.focus({ preventScroll: true });
+    // typing in the word's box: the keyboard stays, the focus is not moved
+    if (formInput && document.activeElement === formInput) return;
     requestAnimationFrame(() => {
       const moved = board.querySelector(`[data-piece-id="${CSS.escape(piece.id)}"]`);
       if (moved) moved.focus({ preventScroll: true });
@@ -9517,18 +9594,39 @@ function sentenceQuestion(task) {
     return control;
   }
   function render() {
-    tray.innerHTML = ""; bankBox.innerHTML = "";
+    const typing = !!formInput && document.activeElement === formInput;
+    // the box being typed in is never taken out of the page (that would
+    // put the keyboard away): the other words are laid around it
+    const formAt = formPiece ? placed.indexOf(formPiece) : -1;
+    for (const node of [...tray.childNodes]) if (node !== formBox || formAt < 0) node.remove();
+    bankBox.innerHTML = "";
     if (!placed.length) tray.appendChild(el("div", "empty", "Your sentence appears here"));
     else {
-      placed.forEach(piece => tray.appendChild(tile(piece, true)));
+      placed.forEach((piece, index) => {
+        if (piece === formPiece) { if (formBox.parentNode !== tray) tray.appendChild(formBox); return; }
+        const node = tile(piece, true);
+        if (index < formAt && formBox.parentNode === tray) formBox.before(node);
+        else tray.appendChild(node);
+      });
       if (placed.length === canonical.length && task.terminal)
         tray.appendChild(el("span", "sentence-terminal", esc(task.terminal)));
     }
     bank.forEach(piece => bankBox.appendChild(tile(piece, false)));
     if (!bank.length) bankBox.appendChild(el("div", "empty", "Every piece is in your sentence"));
     tray.classList.toggle("answering", !!placed.length);
+    board.classList.toggle("settled", done);
+    if (formBox) {
+      if (done) delete formBox.dataset.tile;              // nothing more to drag
+      if (letters) letters.style.display = done || formAt < 0 ? "none" : "";
+      if (typing && formAt >= 0 && document.activeElement !== formInput) formInput.focus({ preventScroll: true });
+    }
     undo.disabled = done || !history.length; reset.disabled = done || !placed.length;
     pieceCount.textContent = `${placed.length} of ${canonical.length}`;
+    refresh();
+  }
+  // what typing changes: the box's width and whether it can be checked
+  function refresh() {
+    if (formInput) formInput.style.width = `${Math.max(4, Array.from(formInput.value).length + 1)}ch`;
     check.disabled = done || placed.length !== canonical.length || (formMode && !focusValue());
   }
   function undoMove() {
@@ -9553,6 +9651,7 @@ function sentenceQuestion(task) {
     placed = placed.filter(item => item !== piece);
     placed.splice(Math.min(at.index, placed.length), 0, piece);
     render();
+    if (!fromTray && piece === formPiece && !formInput.value) formInput.focus({ preventScroll: true });
   }
   function matchingOrder() {
     if (placed.length !== canonical.length || placed.some(piece => piece.extra)) return null;
@@ -9649,15 +9748,20 @@ function sentenceQuestion(task) {
   }
 
   if (formInput) {
-    formInput.addEventListener("input", render);
+    formInput.addEventListener("input", refresh);
     formInput.addEventListener("keydown", event => {
-      if (event.key === "Enter" && !check.disabled) { event.preventDefault(); checkAnswer(); }
+      if (event.key !== "Enter" || event.isComposing) return;
+      event.preventDefault();
+      // Go with pieces still in the bank puts the keyboard away to reach them
+      if (check.disabled) { formInput.blur(); event.stopPropagation(); return; }
+      checkAnswer();
+      // answered: the box is closed, and the same Go must not also press Next
+      if (done) event.stopPropagation();
     });
   }
   const nodes = [meta, face, instruction];
-  if (formCue) nodes.push(formCue, answerWithLetters(formInput, task.language));
   if (choice) nodes.push(choice);
-  nodes.push(board, feedback);
+  nodes.push(board);
   show(nodes, [hint, check]);
   render();
 }

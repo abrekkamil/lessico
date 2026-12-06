@@ -181,10 +181,10 @@ or text; the last song: Another song):
 2. **Words**: review the words that are due, one session (as many as the
    session size in Settings), as a usual session or as your Sort & filter
    (Settings).
-3. **Grammar**: something new: the lesson under way, else the next lesson in
-   course order. A lesson whose review is due is the quest only when every
-   lesson is learned; otherwise it comes after the quest, on the done card
-   (**Review it**) and as the extra round once all six quests are done.
+3. **Grammar**: the first unfinished lesson in course order, continuing from
+   its saved step if you have started it. A lesson whose review is due is
+   the quest only when every lesson is learned. Reviews are also available on
+   the done card (**Review it**) and in the dock after the daily quests.
 4. **Reading**: the next text.
 5. **Sentences**: build five (free practice counts too).
 6. **Songs**: listen to a song, which counts once it has played for a minute,
@@ -527,8 +527,7 @@ On every screen with a typing box, Enter (Go) checks the answer and the next
 Enter goes on: one press never does both.
 
 **On today's grammar.** The Sentences quest on Today practises the grammar
-topic studied today, or else a lesson due for review, the lesson under way or
-the next one: its button
+topic studied today or the topic chosen for the Grammar quest. Its button
 starts a round of that topic's sentences in Focus + order. A finished lesson
 step offers **Build sentences on this** too, so a rule learned can be used in
 sentences straight away.
@@ -628,7 +627,9 @@ and a Shift key to enter uppercase letters.
 The final test uses separate questions and shows corrections afterward. A
 lesson is learned at 80% with its
 required writing checks done, and comes back for review after 1, 3, 7, 14,
-30 and 60 days. Completed step bookmarks are stored on the current device.
+30 and 60 days. **Reset lesson progress** on a started lesson clears that
+lesson's step bookmarks, scores and review date and marks it as new. The
+reset travels with grammar progress when the collection syncs.
 Tables, dialogues and additional examples are in **Lesson options → Lesson reference**.
 
 **Grammar tables** (Turkish and Italian) show every rule as a coloured table,

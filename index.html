@@ -526,6 +526,7 @@
   .grammar-lesson-options { margin-top:16px; }
   .grammar-lesson-options > summary { color:var(--muted); cursor:pointer; }
   .grammar-lesson-options .row { margin-top:10px; }
+  .grammar-progress-reset { margin-top:8px; }
   .grammar-disclosure > summary { cursor:pointer; font-weight:650; }
   .grammar-disclosure[open] > summary { margin-bottom:12px; }
   .grammar-disclosure > .gchart + .gchart { margin-top:12px; }
@@ -2289,13 +2290,7 @@ function todaysPath() {
     .filter(topic => topic.language === lang && topic.status === "ready")
     .sort((a, b) => a.sequence - b.sequence);
   if (topics.length) {
-    // the quest is something new: the lesson under way, else the next one.
-    // A lesson due for review is the quest only when every lesson is
-    // learned; otherwise it is what comes after, once the quest is done.
-    const progressOf = topic => grammarProgressOf(topic.id);
-    const begun = topics.find(topic => progressOf(topic) && !progressOf(topic).completed_at);
-    const lesson = begun || topics.find(topic => !progressOf(topic)?.completed_at);
-    const review = topics.find(topic => grammarStatus(progressOf(topic))[0] === "Review due");
+    const { lesson, review } = grammarQuestTopics(topics);
     const entry = lesson || review;
     const learned = did("grammar") > 0;
     const open = topic => () => { grammarBackTo = home; grammarTopicScreen(topic); };
@@ -2310,7 +2305,8 @@ function todaysPath() {
         : `Lesson ${entry.sequence}: ${entry.title_target}`,
       detail: !entry ? "Open a table or a lesson to look back"
         : learned ? (review && review !== entry ? `Then a review: ${review.title_target}` : `Next time: ${entry.title_en}`)
-        : entry === review ? "The lesson's review test" : begun === entry ? `${entry.title_en} · carry on` : entry.title_en,
+        : entry === review ? "The lesson's review test"
+        : grammarProgressOf(entry.id) ? `${entry.title_en} · carry on` : entry.title_en,
       have: learned || !entry ? 1 : 0, goal: 1, minutes: 8,
       go: entry ? open(entry) : grammarScreen });
   }
@@ -2560,14 +2556,22 @@ function sortFilterScreen() {
        [button("Back", "back", goBack), go]);
 }
 
+/* Topics arrive in course order. A later lesson can be studied freely
+   without jumping ahead of the first unfinished lesson on Today. */
+function grammarQuestTopics(topics) {
+  return {
+    lesson: topics.find(topic => !grammarProgressOf(topic.id)?.completed_at),
+    review: topics.find(topic => grammarStatus(grammarProgressOf(topic.id))[0] === "Review due")
+  };
+}
+
 /* The grammar topic the sentences of the day practise: the one studied
    today, or else the one the grammar quest leads to. */
 function sentenceTopicToday(topics) {
   const studied = topics.filter(topic => agoDay(grammarProgressOf(topic.id)?.last_studied || "") === "today")
     .sort((a, b) => grammarProgressOf(b.id).last_studied.localeCompare(grammarProgressOf(a.id).last_studied))[0];
-  return studied || topics.find(topic => grammarStatus(grammarProgressOf(topic.id))[0] === "Review due") ||
-    topics.find(topic => grammarProgressOf(topic.id) && !grammarProgressOf(topic.id).completed_at) ||
-    topics.find(topic => !grammarProgressOf(topic.id)?.completed_at) || null;
+  const { lesson, review } = grammarQuestTopics(topics);
+  return studied || lesson || review || null;
 }
 // a round of sentences on one grammar topic, each asking for that topic's word
 async function sentenceTopicRound(entry) {
@@ -6427,7 +6431,7 @@ let cameFrom = "";
 // what the bookmarks go back to when the exchange has to start from scratch
 const NO_MARKERS = { pulled_to: "", pushed_to: "", reviews_to: "", reviews_sent: "",
                      pulled_seq: "", reviews_seq: "",
-                     reading_sent: "", reading_to: "", reading_seq: "" };
+                     reading_sent: "", reading_to: "", reading_seq: "", grammar_sent: {} };
 
 /* The settings are passed in rather than read from `state`, because you can
    switch collection while a sync is still talking to the database. */
@@ -6787,29 +6791,42 @@ async function syncReading(target, cfg) {
   const index = new Map(target.cards.map(c => [key(c.w), c]));
   // what to send is settled before the pull, so what comes in is not sent back
   const cutoff = cfg.reading_sent || "";
+  const grammarSent = { ...cfg.grammar_sent };
+  const grammarStamps = new Map();
   let sentTo = cutoff;
   const out = [];
   const add = (item, at, state) => {
-    if (cutoff && at && at <= cutoff) return;
+    const resetAt = item.startsWith("grammar-") && grammarResetAt(state);
+    if (!resetAt && cutoff && at && at <= cutoff) return;
     const stamp = at || nowStr();
-    if (stamp > sentTo) sentTo = stamp;
+    if (resetAt) {
+      // A reset imported from backup, or a restarted lesson on a slow
+      // device, can have a timestamp behind the collection's send cursor.
+      const marker = `${resetAt}/${stamp}`;
+      if (grammarSent[item] === marker) return;
+      grammarStamps.set(item, marker);
+    } else if (stamp > sentTo) sentTo = stamp;
     out.push({ collection: cfg.collection, item, updated_at: stamp, state });
   };
   for (const [id, d] of Object.entries(r.done)) add("text:" + id, d.at, d);
   for (const [k, w] of Object.entries(r.words))
     add("word:" + k, w.at, { ...w, card: cardData(index.get(k)) || undefined });
-  // Keep guided steps on their own device's row so that an offline step
-  // cannot overwrite a final assessment from another device.
+  // Steps and resets have their own rows so they cannot overwrite a test.
+  // After a reset the test has its own row too, beyond the reach of older clients.
   const grammarTopics = (target.grammar && target.grammar.topics) || {};
   // this device's study counts, a row a day, and each song's scores
   const me = okDevice(prefs.device) ? prefs.device
-    : Object.values(grammarTopics).some(g => g?.steps_done) ? deviceId() : "";
+    : Object.values(grammarTopics).some(g => g?.steps_done || grammarResetAt(g)) ? deviceId() : "";
   for (const [id, g] of Object.entries(grammarTopics)) {
+    const resetAt = grammarResetAt(g);
+    if (resetAt) add(`grammar-reset:${me}:${id}`, resetAt, { reset_at: resetAt });
     const assessment = grammarAssessment(g);
-    if (assessment) add("grammar:" + id, assessment.last_tested, assessment);
+    if (assessment) add(resetAt ? `grammar-test:${me}:${id}` : "grammar:" + id, assessment.last_tested, assessment);
     const stepsAt = me && (g?.step_updates ? g.step_updates[me] : g?.last_studied);
     if (stepsAt && g.steps_done)
-      add(`grammar-steps:${me}:${id}`, stepsAt, { last_studied: stepsAt, steps_done: g.steps_done });
+      add(`grammar-steps:${me}:${id}`, stepsAt, {
+        last_studied: stepsAt, steps_done: g.steps_done, ...(resetAt ? { reset_at: resetAt } : {})
+      });
   }
   const myDays = me && isRecord(target.studies) && isRecord(target.studies[me]) ? target.studies[me] : {};
   for (const [day, rec] of Object.entries(myDays))
@@ -6833,18 +6850,25 @@ async function syncReading(target, cfg) {
                        ...(Array.isArray(st.answers) ? { answers: st.answers } : {}) };
         took++;
       }
-    } else if (kind === "grammar" || kind === "grammar-steps") {
-      const separator = kind === "grammar-steps" ? id.indexOf(":") : -1;
-      const stepDevice = separator < 0 ? "" : id.slice(0, separator);
+    } else if (["grammar", "grammar-steps", "grammar-reset", "grammar-test"].includes(kind)) {
+      const separator = kind === "grammar" ? -1 : id.indexOf(":");
+      const device = separator < 0 ? "" : id.slice(0, separator);
       const topicId = separator < 0 ? id : id.slice(separator + 1);
-      if (kind === "grammar-steps" && (!okDevice(stepDevice) || stepDevice === me)) continue;
+      if (kind !== "grammar" && !okDevice(device)) continue;
+      if (kind === "grammar-steps" && device === me) continue;
       if (!topicId || ["__proto__", "constructor", "prototype"].includes(topicId) || !isRecord(st)) continue;
+      const resetAt = grammarResetAt(st);
+      if ((kind === "grammar-reset" || kind === "grammar-test") && !resetAt) continue;
       if (!target.grammar) target.grammar = { version: 1, topics: {} };
       if (!target.grammar.topics) target.grammar.topics = {};
       const mine = target.grammar.topics[topicId];
       const stepsAt = st.last_studied || row.updated_at;
-      const incoming = kind === "grammar-steps"
-        ? { last_studied: stepsAt, steps_done: st.steps_done, step_updates: { [stepDevice]: stepsAt } } : st;
+      let incoming = st;
+      if (kind === "grammar-reset") incoming = { reset_at: resetAt };
+      if (kind === "grammar-steps") incoming = {
+        last_studied: stepsAt, steps_done: st.steps_done, step_updates: { [device]: stepsAt },
+        ...(resetAt ? { reset_at: resetAt } : {})
+      };
       const merged = mergeGrammarTopic(mine, incoming);
       if (JSON.stringify(merged) !== JSON.stringify(mine)) {
         target.grammar.topics[topicId] = merged;
@@ -6895,16 +6919,23 @@ async function syncReading(target, cfg) {
   const send = out.flatMap(row => {
     if (row.item.startsWith("text:") && r.done[row.item.slice(5)]?.at !== row.state.at) return [];
     if (row.item.startsWith("song:") && target.songs?.[row.item.slice(5)]?.at !== row.state.at) return [];
-    if (row.item.startsWith("grammar:")) {
-      const assessment = grammarAssessment(target.grammar?.topics?.[row.item.slice(8)]);
+    const [kind, id, topicId] = row.item.split(":");
+    if (kind === "grammar" || kind === "grammar-test") {
+      const assessment = grammarAssessment(target.grammar?.topics?.[topicId || id]);
       if (assessment?.last_tested !== row.state.last_tested) return [];
+      if (grammarResetAt(assessment) !== grammarResetAt(row.state)) return [];
       return [{ ...row, state: assessment }];
     }
+    if ((kind === "grammar-steps" || kind === "grammar-reset") &&
+        grammarResetAt(target.grammar?.topics?.[topicId]) !== grammarResetAt(row.state)) return [];
     return [row];
   });
   for (let i = 0; i < send.length; i += 300)
     await cloudRequest("POST", "reading", send.slice(i, i + 300), cfg);
-  target.cloud = { ...target.cloud, reading_sent: sentTo, reading_to: latest, reading_seq: pulled.seq };
+  for (const row of send)
+    if (grammarStamps.has(row.item)) grammarSent[row.item] = grammarStamps.get(row.item);
+  target.cloud = { ...target.cloud, reading_sent: sentTo, reading_to: latest, reading_seq: pulled.seq,
+                   grammar_sent: grammarSent };
   if (target === state && readSession && readSession.refresh) readSession.refresh();
   return { sent: send.length, took };
 }
@@ -7945,8 +7976,9 @@ function grammarChartScreen(tables, i) {
     i < tables.length - 1 ? button("Next table", "primary grow", () => grammarChartScreen(tables, i + 1)) : null]);
 }
 function grammarProgressOf(topicId) {
-  return state && state.grammar && state.grammar.topics
-    ? state.grammar.topics[topicId] || null : null;
+  const progress = state?.grammar?.topics?.[topicId];
+  if (!progress || (grammarResetAt(progress) && Object.keys(progress).length === 1)) return null;
+  return progress;
 }
 function grammarProgressDetail(progress) {
   const best = progress.best_score === undefined ? "" : ` · best ${progress.best_score}%`;
@@ -7962,6 +7994,10 @@ function grammarProgressRecord(topicId) {
   if (!state.grammar.topics[topicId]) state.grammar.topics[topicId] = {};
   return state.grammar.topics[topicId];
 }
+function grammarResetAt(progress) {
+  const stamp = progress?.reset_at;
+  return typeof stamp === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}$/.test(stamp) ? stamp : "";
+}
 function grammarAssessment(progress) {
   if (!isRecord(progress)) return null;
   // Older records had one clock. A step-only record has no test result,
@@ -7970,15 +8006,19 @@ function grammarAssessment(progress) {
     ((progress.attempts || progress.completed_at || progress.last_score !== undefined)
       ? (progress.last_studied || progress.completed_at) : "");
   if (!lastTested) return null;
-  const { steps_done, step_updates, ...assessment } = progress;
+  const { steps_done, step_updates, reset_at, ...assessment } = progress;
+  if (grammarResetAt(progress)) assessment.reset_at = reset_at;
   return { ...assessment, last_studied: lastTested, last_tested: lastTested };
 }
 function mergeGrammarTopic(local, incoming) {
-  const a = isRecord(local) ? local : {};
-  const b = isRecord(incoming) ? incoming : {};
+  const resetAt = [grammarResetAt(local), grammarResetAt(incoming)].sort().at(-1);
+  // A device that has not seen this reset may still be updating old scores
+  // and steps. Its newer timestamps do not make them part of this attempt.
+  const [a, b] = [local, incoming].map(progress =>
+    isRecord(progress) && grammarResetAt(progress) === resetAt ? progress : {});
   const tests = [grammarAssessment(a), grammarAssessment(b)].filter(Boolean)
     .sort((x, y) => y.last_tested.localeCompare(x.last_tested) || (y.last_score || 0) - (x.last_score || 0));
-  const result = { ...(tests[0] || {}) };
+  const result = { ...(resetAt ? { reset_at: resetAt } : {}), ...(tests[0] || {}) };
   const lastStudied = [a.last_studied, b.last_studied, result.last_tested].filter(Boolean).sort().pop();
   if (lastStudied) result.last_studied = lastStudied;
   const steps = mergeStepsDone(a.steps_done, b.steps_done);
@@ -8394,11 +8434,46 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   if (progress?.completed_at && next >= 0)
     actions.append(button("Retake final test", "soft", () => grammarFinalScreen(plan)));
   options.appendChild(actions); objectives.appendChild(options);
+  if (progress || done.length)
+    objectives.appendChild(button("Reset lesson progress", "ghost small grammar-progress-reset",
+      () => resetGrammarLesson(entry, topic)));
   show([grammarLessonHero(topic, progress), objectives, grammarTablesDisclosure(plan.charts)],
     [button("Back", "back", grammarBackTo || grammarScreen),
     next < 0 ? button("Final test", "primary grow", () => grammarFinalScreen(plan))
       : button(next === 0 ? "Start lesson" : "Continue lesson", "primary grow", () => grammarStepScreen(plan, next))]);
   grammarAppendContextTexts(entry, screenVersion, true);
+}
+
+async function resetGrammarLesson(entry, topic) {
+  const collection = state, view = screenVersion;
+  const confirmed = await ask("Reset lesson progress?",
+    `Clear the finished steps, test scores and review date for <b>${esc(entry.title_target)}</b>? ` +
+    "This lesson will appear as new.", [["Cancel", false, "primary"], ["Reset progress", true]]);
+  if (!confirmed || collection !== state || view !== screenVersion) return;
+  await syncIdle();
+  if (collection !== state || view !== screenVersion) return;
+
+  const previous = grammarProgressRecord(entry.id);
+  const topics = collection.grammar.topics;
+  const now = nowStr(), afterPrevious = shiftStamp(grammarResetAt(previous), -1);
+  const reset = { reset_at: now > afterPrevious ? now : afterPrevious };
+  topics[entry.id] = reset;
+  try { await save(collection); }
+  catch {
+    if (topics[entry.id] === reset) topics[entry.id] = previous;
+    return notify("Lesson progress could not be reset. Try again.");
+  }
+  const bookmarks = prefs.grammarSteps?.[stateKey(collection)];
+  if (bookmarks) {
+    for (const key of Object.keys(bookmarks))
+      if (key === entry.id || key.startsWith(`${entry.id}@`)) delete bookmarks[key];
+    savePrefs();
+  }
+  if (collection === state && view === screenVersion) {
+    grammarTopicScreen(entry, topic);
+    flash("Lesson progress reset.");
+  }
+  if (collection === state) syncIfPending("grammar reset");
 }
 
 function grammarStepBookmarkKey(plan) {
@@ -8409,8 +8484,9 @@ function grammarStepBookmarkKey(plan) {
 // well as in this device's settings, where earlier versions kept them.
 function grammarStepsDone(plan) {
   const key = grammarStepBookmarkKey(plan);
-  const local = prefs.grammarSteps?.[stateKey(state)]?.[key] || [];
-  const synced = grammarProgressOf(plan.entry.id)?.steps_done?.[key] || [];
+  const progress = state?.grammar?.topics?.[plan.entry.id];
+  const local = grammarResetAt(progress) ? [] : prefs.grammarSteps?.[stateKey(state)]?.[key] || [];
+  const synced = progress?.steps_done?.[key] || [];
   return [...new Set([...local, ...synced])];
 }
 // Two devices' finished steps for one lesson, combined.
@@ -8681,7 +8757,8 @@ function grammarStart(plan, stepIndex = null) {
   const items = isTest
     ? [...plan.test.filter(exercise => exercise.scored), ...plan.test.filter(exercise => !exercise.scored)]
     : plan.steps[stepIndex].exercises;
-  grammarRun = { plan, entry: plan.entry, topic: plan.topic, stepIndex, isTest, items, index: 0, results: [] };
+  grammarRun = { plan, entry: plan.entry, topic: plan.topic, stepIndex, isTest, items, index: 0, results: [],
+    resetAt: grammarResetAt(state?.grammar?.topics?.[plan.entry.id]) };
   quitTo = isTest ? () => grammarFinalScreen(plan)
     : () => grammarStepScreen(plan, stepIndex, plan.steps[stepIndex].examples.length - 1);
   chrome(true);
@@ -8743,8 +8820,13 @@ function grammarAdvance(result) {
 }
 function grammarNext() {
   if (!grammarRun) return;
-  if (grammarRun.index >= grammarRun.items.length)
+  if (grammarRun.index >= grammarRun.items.length) {
+    if (grammarRun.resetAt !== grammarResetAt(state?.grammar?.topics?.[grammarRun.entry.id])) {
+      flash("Lesson progress was reset. Open a new round to start again.");
+      return grammarTopicScreen(grammarRun.entry, grammarRun.topic);
+    }
     return grammarRun.isTest ? grammarSummary() : grammarStepSummary();
+  }
   const exercise = grammarRun.items[grammarRun.index];
   setProgress(`${grammarRun.index + 1} of ${grammarRun.items.length}`,
     grammarRun.index / grammarRun.items.length);

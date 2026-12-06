@@ -1,0 +1,2273 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.a1.demonstratives.questo_quello",
+    "cefr": "A1",
+    "sequence": 24,
+    "module_id": "it.a1.demonstratives",
+    "title_target": "Questo e quello",
+    "title_en": "Questo and quello: this and that",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.a1.articles.definite_plural",
+      "it.a1.adjectives.agreement"
+    ],
+    "learning_objectives": [
+      "Point to people and things near you and far from you with questo and quello.",
+      "Make questo agree with its noun: questo, questa, questi, queste.",
+      "Choose the form of quello that matches the noun's article: quel, quello, quell', quella, quei, quegli, quelle.",
+      "Use questo and quello alone for “this one” and “that one”."
+    ],
+    "scope_included": [
+      "questo, questa, questi, queste",
+      "quel, quello, quell', quella, quei, quegli, quelle before a noun",
+      "quest' and quell' before a vowel",
+      "questo and quello alone, without a noun"
+    ],
+    "scope_excluded": [
+      "codesto",
+      "ciò",
+      "quello che",
+      "questo and quello in time expressions beyond questa sera"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.a1.demonstratives.questo_quello.skill.near",
+      "description_en": "Use questo, questa, questi, queste for things near you.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.skill.far",
+      "description_en": "Use quel, quello, quella, quei, quegli, quelle for things far from you.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.skill.article",
+      "description_en": "Choose the form of quello from the noun's article.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.skill.alone",
+      "description_en": "Use questo and quello alone, without a noun.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.skill.production",
+      "description_en": "Point to things and people near you and far from you.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.a1.demonstratives.questo_quello.step.01",
+      "title_en": "Questo, questa",
+      "explanation_en": "Questo goes in place of the article and agrees like an adjective: questo libro, questa borsa.",
+      "example_ids": [
+        "it.a1.demonstratives.questo_quello.example.01",
+        "it.a1.demonstratives.questo_quello.example.02"
+      ],
+      "exercise_ids": [
+        "it.a1.demonstratives.questo_quello.exercise.01",
+        "it.a1.demonstratives.questo_quello.exercise.02"
+      ]
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.step.02",
+      "title_en": "Questi, queste",
+      "explanation_en": "For more than one: questi for masculine nouns, queste for feminine nouns.",
+      "example_ids": [
+        "it.a1.demonstratives.questo_quello.example.03",
+        "it.a1.demonstratives.questo_quello.example.04"
+      ],
+      "exercise_ids": [
+        "it.a1.demonstratives.questo_quello.exercise.03",
+        "it.a1.demonstratives.questo_quello.exercise.04"
+      ]
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.step.03",
+      "title_en": "Quel, quello, quella",
+      "explanation_en": "Quello follows the article: il → quel, lo → quello, l' → quell', la → quella.",
+      "example_ids": [
+        "it.a1.demonstratives.questo_quello.example.05",
+        "it.a1.demonstratives.questo_quello.example.06"
+      ],
+      "exercise_ids": [
+        "it.a1.demonstratives.questo_quello.exercise.05",
+        "it.a1.demonstratives.questo_quello.exercise.06"
+      ]
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.step.04",
+      "title_en": "Quei, quegli, quelle",
+      "explanation_en": "In the plural too: i → quei, gli → quegli, le → quelle.",
+      "example_ids": [
+        "it.a1.demonstratives.questo_quello.example.07",
+        "it.a1.demonstratives.questo_quello.example.08"
+      ],
+      "exercise_ids": [
+        "it.a1.demonstratives.questo_quello.exercise.07",
+        "it.a1.demonstratives.questo_quello.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Questo means “this” and points to something near you; quello means “that” and points to something far from you. They go before the noun instead of the article: questa borsa, quel ristorante. Questo changes its ending like an adjective: questo, questa, questi, queste. Quello changes like the article: il libro → quel libro, lo zaino → quello zaino, la ragazza → quella ragazza, i ragazzi → quei ragazzi, gli studenti → quegli studenti, le case → quelle case.",
+    "rule_blocks": [
+      {
+        "id": "it.a1.demonstratives.questo_quello.rule.01",
+        "heading_en": "Questo, questa: this",
+        "explanation_en": "Questo points to something near you. It goes before the noun, in place of the article, and changes its ending like an adjective: questo libro, questa borsa. Alone, questo means “this one” or “this”: questo è il mio amico Marco.",
+        "example_ids": [
+          "it.a1.demonstratives.questo_quello.example.01",
+          "it.a1.demonstratives.questo_quello.example.02"
+        ],
+        "pattern": "questo + masculine noun · questa + feminine noun",
+        "usage_notes_en": [
+          "Before a vowel you can write quest': quest'albero, quest'anno.",
+          "Questa sera means “this evening”."
+        ],
+        "common_errors_en": [
+          "Questo il libro: questo replaces the article: questo libro.",
+          "Questo borsa: borsa is feminine: questa borsa."
+        ]
+      },
+      {
+        "id": "it.a1.demonstratives.questo_quello.rule.02",
+        "heading_en": "Questi, queste: these",
+        "explanation_en": "For more than one thing, questo ends in -i for masculine nouns and -e for feminine nouns, like an adjective: questi biscotti, queste scarpe.",
+        "example_ids": [
+          "it.a1.demonstratives.questo_quello.example.03",
+          "it.a1.demonstratives.questo_quello.example.04"
+        ],
+        "pattern": "questi + masculine plural · queste + feminine plural",
+        "usage_notes_en": [
+          "Questi and queste never drop their vowel: questi alberi, queste amiche."
+        ],
+        "common_errors_en": [
+          "Questi scarpe: scarpe is feminine: queste scarpe."
+        ]
+      },
+      {
+        "id": "it.a1.demonstratives.questo_quello.rule.03",
+        "heading_en": "Quel, quello, quella: that",
+        "explanation_en": "Quello points to something far from you. Before a noun it changes like the article: il → quel, lo → quello, l' → quell', la → quella. So quel ristorante (il ristorante), quello zaino (lo zaino), quell'albero (l'albero), quella ragazza (la ragazza).",
+        "example_ids": [
+          "it.a1.demonstratives.questo_quello.example.05",
+          "it.a1.demonstratives.questo_quello.example.06"
+        ],
+        "pattern": "il → quel · lo → quello · l' → quell' · la → quella",
+        "usage_notes_en": [
+          "Think of the article first, then build quello on it.",
+          "Alone, without a noun, it is quello or quella: preferisco quella."
+        ],
+        "common_errors_en": [
+          "Quello ristorante: il ristorante, so quel ristorante.",
+          "Quel zaino: lo zaino, so quello zaino."
+        ]
+      },
+      {
+        "id": "it.a1.demonstratives.questo_quello.rule.04",
+        "heading_en": "Quei, quegli, quelle: those",
+        "explanation_en": "In the plural quello still follows the article: i → quei, gli → quegli, le → quelle. So quei ragazzi (i ragazzi), quegli studenti (gli studenti), quegli amici (gli amici), quelle case (le case).",
+        "example_ids": [
+          "it.a1.demonstratives.questo_quello.example.07",
+          "it.a1.demonstratives.questo_quello.example.08"
+        ],
+        "pattern": "i → quei · gli → quegli · le → quelle",
+        "usage_notes_en": [
+          "Alone, the masculine plural is quelli: prova quelli!"
+        ],
+        "common_errors_en": [
+          "Quelli ragazzi: before a noun say quei ragazzi.",
+          "Quei studenti: gli studenti, so quegli studenti."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.a1.demonstratives.questo_quello.table.questo",
+        "title_en": "Questo: this and these",
+        "columns": [
+          "Italian",
+          "English",
+          "Noun"
+        ],
+        "rows": [
+          [
+            "questo libro",
+            "this book",
+            "masculine"
+          ],
+          [
+            "questa borsa",
+            "this bag",
+            "feminine"
+          ],
+          [
+            "questi libri",
+            "these books",
+            "masculine, more"
+          ],
+          [
+            "queste borse",
+            "these bags",
+            "feminine, more"
+          ],
+          [
+            "quest'albero",
+            "this tree",
+            "before a vowel"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      },
+      {
+        "id": "it.a1.demonstratives.questo_quello.table.quello",
+        "title_en": "Quello follows the article",
+        "columns": [
+          "Article",
+          "Quello",
+          "English"
+        ],
+        "rows": [
+          [
+            "il libro",
+            "quel libro",
+            "that book"
+          ],
+          [
+            "lo zaino",
+            "quello zaino",
+            "that rucksack"
+          ],
+          [
+            "l'albero",
+            "quell'albero",
+            "that tree"
+          ],
+          [
+            "la borsa",
+            "quella borsa",
+            "that bag"
+          ],
+          [
+            "i libri",
+            "quei libri",
+            "those books"
+          ],
+          [
+            "gli zaini",
+            "quegli zaini",
+            "those rucksacks"
+          ],
+          [
+            "le borse",
+            "quelle borse",
+            "those bags"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.a1.demonstratives.questo_quello.context.01",
+      "type": "dialogue",
+      "setting_en": "Giulia and Anna are shopping for clothes.",
+      "lines": [
+        {
+          "speaker": "Giulia",
+          "target": "Ti piace questa giacca?",
+          "translation_en": "Do you like this jacket?"
+        },
+        {
+          "speaker": "Anna",
+          "target": "Sì, ma preferisco quella giacca rossa.",
+          "translation_en": "Yes, but I prefer that red jacket."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "E questi pantaloni?",
+          "translation_en": "And these trousers?"
+        },
+        {
+          "speaker": "Anna",
+          "target": "Questi no, sono troppo lunghi. Prova quelli!",
+          "translation_en": "Not these, they are too long. Try those!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ti",
+          "piacere",
+          "questa",
+          "giacca",
+          "sì",
+          "ma",
+          "preferire",
+          "quella",
+          "rosso",
+          "e",
+          "questo",
+          "pantaloni",
+          "no",
+          "essere",
+          "troppo",
+          "lungo",
+          "provare",
+          "quello"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.context.02",
+      "type": "note",
+      "setting_en": "Marco shows his photos to a friend.",
+      "lines": [
+        {
+          "speaker": "Marco",
+          "target": "Questa è mia madre e questo è mio padre.",
+          "translation_en": "This is my mother and this is my father."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Quella è la casa di mia nonna.",
+          "translation_en": "That is my grandmother's house."
+        },
+        {
+          "speaker": "Marco",
+          "target": "E quel cane bianco è nostro!",
+          "translation_en": "And that white dog is ours!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questa",
+          "essere",
+          "mio",
+          "madre",
+          "e",
+          "questo",
+          "padre",
+          "quella",
+          "la",
+          "casa",
+          "di",
+          "nonno",
+          "quello",
+          "cane",
+          "bianco",
+          "nostro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.a1.demonstratives.questo_quello.example.01",
+      "target": "Questo è il mio amico Marco.",
+      "translation_en": "This is my friend Marco.",
+      "note_en": "Alone, questo introduces someone near you.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near",
+        "it.a1.demonstratives.questo_quello.skill.alone"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "essere",
+          "il",
+          "mio",
+          "amico"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "il mio amico Marco"
+          ],
+          "label_en": "Start with the person: il mio amico Marco."
+        },
+        {
+          "parts": [
+            "questo",
+            "è"
+          ],
+          "label_en": "Questo alone: “this”, someone near you."
+        },
+        {
+          "parts": [
+            "questo è il mio amico Marco"
+          ],
+          "label_en": "Questo è … introduces a person."
+        },
+        {
+          "parts": [
+            "Questo è il mio amico Marco."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.example.02",
+      "target": "Questa borsa è nuova.",
+      "translation_en": "This bag is new.",
+      "note_en": "Borsa is feminine: questa.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questa",
+          "borsa",
+          "essere",
+          "nuovo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "la borsa"
+          ],
+          "label_en": "Borsa is feminine: la borsa."
+        },
+        {
+          "parts": [
+            "questa",
+            "borsa"
+          ],
+          "label_en": "Questa takes the place of la."
+        },
+        {
+          "parts": [
+            "questa borsa è nuova"
+          ],
+          "label_en": "Nuova agrees with borsa too."
+        },
+        {
+          "parts": [
+            "Questa borsa è nuova."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.example.03",
+      "target": "Questi biscotti sono molto buoni.",
+      "translation_en": "These biscuits are very good.",
+      "note_en": "Biscotti is masculine and plural: questi.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "biscotto",
+          "essere",
+          "molto",
+          "buono"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "i biscotti"
+          ],
+          "label_en": "Biscotti: masculine, more than one."
+        },
+        {
+          "parts": [
+            "questi",
+            "biscotti"
+          ],
+          "label_en": "Masculine plural: questi."
+        },
+        {
+          "parts": [
+            "questi biscotti sono molto buoni"
+          ],
+          "label_en": "Buoni agrees with biscotti."
+        },
+        {
+          "parts": [
+            "Questi biscotti sono molto buoni."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.example.04",
+      "target": "Queste scarpe costano troppo.",
+      "translation_en": "These shoes cost too much.",
+      "note_en": "Scarpe is feminine and plural: queste.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "scarpa",
+          "costare",
+          "troppo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "le scarpe"
+          ],
+          "label_en": "Scarpe: feminine, more than one."
+        },
+        {
+          "parts": [
+            "queste",
+            "scarpe"
+          ],
+          "label_en": "Feminine plural: queste."
+        },
+        {
+          "parts": [
+            "queste scarpe costano troppo"
+          ],
+          "label_en": "Costano: they cost."
+        },
+        {
+          "parts": [
+            "Queste scarpe costano troppo."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.example.05",
+      "target": "Quel ristorante è caro.",
+      "translation_en": "That restaurant is expensive.",
+      "note_en": "Il ristorante, so quel ristorante.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "ristorante",
+          "essere",
+          "caro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "il ristorante"
+          ],
+          "label_en": "Ristorante takes il."
+        },
+        {
+          "parts": [
+            "quel",
+            "ristorante"
+          ],
+          "label_en": "Il becomes quel."
+        },
+        {
+          "parts": [
+            "quel ristorante è caro"
+          ],
+          "label_en": "That restaurant, over there."
+        },
+        {
+          "parts": [
+            "Quel ristorante è caro."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.example.06",
+      "target": "Quella ragazza è mia cugina.",
+      "translation_en": "That girl is my cousin.",
+      "note_en": "La ragazza, so quella ragazza.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quella",
+          "ragazzo",
+          "essere",
+          "mio",
+          "cugino"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "la ragazza"
+          ],
+          "label_en": "Ragazza takes la."
+        },
+        {
+          "parts": [
+            "quella",
+            "ragazza"
+          ],
+          "label_en": "La becomes quella."
+        },
+        {
+          "parts": [
+            "quella ragazza è mia cugina"
+          ],
+          "label_en": "That girl, over there."
+        },
+        {
+          "parts": [
+            "Quella ragazza è mia cugina."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.example.07",
+      "target": "Quei ragazzi sono simpatici.",
+      "translation_en": "Those boys are nice.",
+      "note_en": "I ragazzi, so quei ragazzi.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "ragazzo",
+          "essere",
+          "simpatico"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "i ragazzi"
+          ],
+          "label_en": "Ragazzi takes i."
+        },
+        {
+          "parts": [
+            "quei",
+            "ragazzi"
+          ],
+          "label_en": "I becomes quei."
+        },
+        {
+          "parts": [
+            "quei ragazzi sono simpatici"
+          ],
+          "label_en": "Simpatici agrees with ragazzi."
+        },
+        {
+          "parts": [
+            "Quei ragazzi sono simpatici."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.example.08",
+      "target": "Quegli studenti sono molto bravi.",
+      "translation_en": "Those students are very good.",
+      "note_en": "Gli studenti, so quegli studenti.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "studente",
+          "essere",
+          "molto",
+          "bravo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "gli studenti"
+          ],
+          "label_en": "Studenti starts with s + a consonant: gli."
+        },
+        {
+          "parts": [
+            "quegli",
+            "studenti"
+          ],
+          "label_en": "Gli becomes quegli."
+        },
+        {
+          "parts": [
+            "quegli studenti sono molto bravi"
+          ],
+          "label_en": "Bravi agrees with studenti."
+        },
+        {
+          "parts": [
+            "Quegli studenti sono molto bravi."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “This house is big.” using questo.",
+      "context_target": "questo · casa",
+      "prompt_target": "___ casa è grande.",
+      "options": [],
+      "accepted_answers": [
+        "Questa"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is casa masculine or feminine?",
+        "Feminine nouns take the form ending in -a."
+      ],
+      "feedback_correct_en": "Casa is feminine: questa casa.",
+      "feedback_wrong_en": "Questo agrees with its noun. Casa is feminine: questa casa.",
+      "explanation_en": "Casa is feminine: questa casa.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "casa",
+          "questa",
+          "essere",
+          "grande"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “This book is mine.” using questo.",
+      "context_target": "questo · libro",
+      "prompt_target": "___ libro è mio.",
+      "options": [
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.02.option.01",
+          "text": "Questa",
+          "correct": false,
+          "error_type": "wrong_gender",
+          "explanation_en": "Questa goes with feminine nouns: questa borsa."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.02.option.02",
+          "text": "Questo",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Libro is masculine and singular."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.02.option.03",
+          "text": "Questi",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "Questi is plural: questi libri."
+        }
+      ],
+      "accepted_answers": [
+        "Questo"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is libro masculine or feminine, one or more?",
+        "Masculine and singular keeps the -o."
+      ],
+      "feedback_correct_en": "Libro is masculine: questo libro.",
+      "feedback_wrong_en": "Look again at the form. Libro is masculine: questo libro.",
+      "explanation_en": "Libro is masculine: questo libro.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "libro",
+          "essere",
+          "mio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.03",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “These apples are good.” using questo.",
+      "context_target": "questo · mele",
+      "prompt_target": "___ mele sono buone.",
+      "options": [],
+      "accepted_answers": [
+        "Queste"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Mele is feminine and plural.",
+        "Feminine plural ends in -e."
+      ],
+      "feedback_correct_en": "Mele is feminine plural: queste mele.",
+      "feedback_wrong_en": "Questo agrees with its noun. Mele is feminine plural: queste mele.",
+      "explanation_en": "Mele is feminine plural: queste mele.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "mela",
+          "essere",
+          "buono"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “These children play in the garden.” using questo.",
+      "context_target": "questo · bambini",
+      "prompt_target": "___ bambini giocano in giardino.",
+      "options": [
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.04.option.01",
+          "text": "Questi",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Bambini is masculine plural: questi."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.04.option.02",
+          "text": "Queste",
+          "correct": false,
+          "error_type": "wrong_gender",
+          "explanation_en": "Queste goes with feminine nouns: queste ragazze."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.04.option.03",
+          "text": "Questo",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "Bambini is plural: questi."
+        }
+      ],
+      "accepted_answers": [
+        "Questi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Bambini: masculine or feminine, one or more?",
+        "Masculine plural ends in -i."
+      ],
+      "feedback_correct_en": "Bambini is masculine plural: questi bambini.",
+      "feedback_wrong_en": "Look again at the form. Bambini is masculine plural: questi bambini.",
+      "explanation_en": "Bambini is masculine plural: questi bambini.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "bambino",
+          "giocare",
+          "in",
+          "giardino"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.05",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “That boy is my brother.” using quello.",
+      "context_target": "quello · ragazzo",
+      "prompt_target": "___ ragazzo è mio fratello.",
+      "options": [
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.05.option.01",
+          "text": "Quel",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Il ragazzo, so quel ragazzo."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.05.option.02",
+          "text": "Quello",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Quello goes where the article is lo: quello zaino."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.05.option.03",
+          "text": "Quella",
+          "correct": false,
+          "error_type": "wrong_gender",
+          "explanation_en": "Ragazzo is masculine."
+        }
+      ],
+      "accepted_answers": [
+        "Quel"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does ragazzo take?",
+        "Il ragazzo: build quello on il."
+      ],
+      "feedback_correct_en": "Il ragazzo → quel ragazzo.",
+      "feedback_wrong_en": "Look again at the form. Il ragazzo → quel ragazzo.",
+      "explanation_en": "Il ragazzo → quel ragazzo.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "ragazzo",
+          "essere",
+          "mio",
+          "fratello"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.06",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “That rucksack is new.” using quello.",
+      "context_target": "quello · zaino",
+      "prompt_target": "___ zaino è nuovo.",
+      "options": [],
+      "accepted_answers": [
+        "Quello"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does zaino take?",
+        "Lo zaino: build quello on lo."
+      ],
+      "feedback_correct_en": "Lo zaino → quello zaino.",
+      "feedback_wrong_en": "Quello follows the article. Lo zaino → quello zaino.",
+      "explanation_en": "Lo zaino → quello zaino.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "zaino",
+          "essere",
+          "nuovo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Those girls are Italian.” using quello.",
+      "context_target": "quello · ragazze",
+      "prompt_target": "___ ragazze sono italiane.",
+      "options": [],
+      "accepted_answers": [
+        "Quelle"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does ragazze take?",
+        "Le ragazze: build quello on le."
+      ],
+      "feedback_correct_en": "Le ragazze → quelle ragazze.",
+      "feedback_wrong_en": "Quello follows the article. Le ragazze → quelle ragazze.",
+      "explanation_en": "Le ragazze → quelle ragazze.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "ragazzo",
+          "essere",
+          "italiano"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Those friends are very nice.” using quello.",
+      "context_target": "quello · amici",
+      "prompt_target": "___ amici sono molto simpatici.",
+      "options": [
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.08.option.01",
+          "text": "Quei",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Quei goes where the article is i: quei ragazzi."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.08.option.02",
+          "text": "Quelli",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Quelli stands alone, without a noun."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.08.option.03",
+          "text": "Quegli",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Gli amici, so quegli amici."
+        }
+      ],
+      "accepted_answers": [
+        "Quegli"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Amici starts with a vowel. Which article does it take?",
+        "Gli amici: build quello on gli."
+      ],
+      "feedback_correct_en": "Gli amici → quegli amici.",
+      "feedback_wrong_en": "Look again at the form. Gli amici → quegli amici.",
+      "explanation_en": "Gli amici → quegli amici.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "amico",
+          "essere",
+          "molto",
+          "simpatico"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “This coffee is cold.” using questo.",
+      "context_target": "questo · caffè",
+      "prompt_target": "___ caffè è freddo.",
+      "options": [],
+      "accepted_answers": [
+        "Questo"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is caffè masculine or feminine?",
+        "Masculine and singular keeps the -o."
+      ],
+      "feedback_correct_en": "Il caffè is masculine: questo caffè.",
+      "feedback_wrong_en": "Look again at the form. Il caffè is masculine: questo caffè.",
+      "explanation_en": "Il caffè is masculine: questo caffè.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "caffè",
+          "essere",
+          "freddo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “That car is Paolo's.” using quello.",
+      "context_target": "quello · macchina",
+      "prompt_target": "___ macchina è di Paolo.",
+      "options": [
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.10.option.01",
+          "text": "Quel",
+          "correct": false,
+          "error_type": "wrong_gender",
+          "explanation_en": "Quel is masculine: quel ristorante."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.10.option.02",
+          "text": "Quella",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "La macchina, so quella macchina."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.10.option.03",
+          "text": "Questa",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Questa means “this”, for something near you."
+        }
+      ],
+      "accepted_answers": [
+        "Quella"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The car is far away. Which article does macchina take?",
+        "La macchina: build quello on la."
+      ],
+      "feedback_correct_en": "La macchina → quella macchina.",
+      "feedback_wrong_en": "Look again at the form. La macchina → quella macchina.",
+      "explanation_en": "La macchina → quella macchina.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "macchina",
+          "quella",
+          "essere",
+          "di"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Those trees are tall.” using quello.",
+      "context_target": "quello · alberi",
+      "prompt_target": "___ alberi sono alti.",
+      "options": [],
+      "accepted_answers": [
+        "Quegli"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Alberi starts with a vowel. Which article does it take?",
+        "Gli alberi: build quello on gli."
+      ],
+      "feedback_correct_en": "Gli alberi → quegli alberi.",
+      "feedback_wrong_en": "Quello follows the article. Gli alberi → quegli alberi.",
+      "explanation_en": "Gli alberi → quegli alberi.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "albero",
+          "essere",
+          "alto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “These shoes are new.” using questo.",
+      "context_target": "questo · scarpe",
+      "prompt_target": "___ scarpe sono nuove.",
+      "options": [
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.12.option.01",
+          "text": "Questi",
+          "correct": false,
+          "error_type": "wrong_gender",
+          "explanation_en": "Questi is masculine: questi pantaloni."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.12.option.02",
+          "text": "Quelle",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Quelle means “those”, for things far from you."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.12.option.03",
+          "text": "Queste",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Scarpe is feminine plural."
+        }
+      ],
+      "accepted_answers": [
+        "Queste"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The shoes are near you. Is scarpe masculine or feminine?",
+        "Feminine plural ends in -e."
+      ],
+      "feedback_correct_en": "Scarpe is feminine plural: queste scarpe.",
+      "feedback_wrong_en": "Look again at the form. Scarpe is feminine plural: queste scarpe.",
+      "explanation_en": "Scarpe is feminine plural: queste scarpe.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "scarpa",
+          "essere",
+          "nuovo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.13",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “That man is my uncle.” using quello.",
+      "context_target": "quello · uomo",
+      "prompt_target": "___ è mio zio.",
+      "options": [
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.13.option.01",
+          "text": "Quel uomo",
+          "correct": false,
+          "error_type": "elision",
+          "explanation_en": "Uomo starts with a vowel, so quello drops its vowel: quell'uomo."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.13.option.02",
+          "text": "Quell'uomo",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "L'uomo, so quell'uomo."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.13.option.03",
+          "text": "Quello uomo",
+          "correct": false,
+          "error_type": "elision",
+          "explanation_en": "Before a vowel quello becomes quell'."
+        }
+      ],
+      "accepted_answers": [
+        "Quell'uomo"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Uomo starts with a vowel. What happens to the article?",
+        "L'uomo: build quello on l'."
+      ],
+      "feedback_correct_en": "L'uomo → quell'uomo.",
+      "feedback_wrong_en": "Look again at the form. L'uomo → quell'uomo.",
+      "explanation_en": "L'uomo → quell'uomo.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "uomo",
+          "essere",
+          "mio",
+          "zio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.14",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Those flowers are beautiful.” using quello.",
+      "context_target": "quello · fiori",
+      "prompt_target": "___ fiori sono belli.",
+      "options": [],
+      "accepted_answers": [
+        "Quei"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does fiori take?",
+        "I fiori: build quello on i."
+      ],
+      "feedback_correct_en": "I fiori → quei fiori.",
+      "feedback_wrong_en": "Quello follows the article. I fiori → quei fiori.",
+      "explanation_en": "I fiori → quei fiori.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "fiore",
+          "essere",
+          "bello"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.15",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Choose the word for “this one” (il libro).",
+      "context_target": "questo · il libro",
+      "prompt_target": "Prendo ___.",
+      "options": [
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.15.option.01",
+          "text": "questa",
+          "correct": false,
+          "error_type": "wrong_gender",
+          "explanation_en": "Libro is masculine: questo."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.15.option.02",
+          "text": "quel",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Quel always needs a noun after it."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.15.option.03",
+          "text": "questo",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Alone, questo means “this one”."
+        }
+      ],
+      "accepted_answers": [
+        "questo"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The book is near you and the noun is not repeated.",
+        "Libro is masculine."
+      ],
+      "feedback_correct_en": "Prendo questo: I'll take this one.",
+      "feedback_wrong_en": "Look again at the form. Prendo questo: I'll take this one.",
+      "explanation_en": "Prendo questo: I'll take this one.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.alone",
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "il",
+          "libro",
+          "prendere"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “No, I prefer that one.” about la giacca, far away.",
+      "context_target": "quello · la giacca",
+      "prompt_target": "No, preferisco ___.",
+      "options": [],
+      "accepted_answers": [
+        "quella"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "La giacca is feminine, one thing, and far away.",
+        "Alone, quello agrees like an adjective."
+      ],
+      "feedback_correct_en": "La giacca → quella: preferisco quella.",
+      "feedback_wrong_en": "Look again at the form. La giacca → quella: preferisco quella.",
+      "explanation_en": "La giacca → quella: preferisco quella.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.alone",
+        "it.a1.demonstratives.questo_quello.skill.far"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "la",
+          "giacca",
+          "no",
+          "preferire",
+          "quella"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “This evening I'm going out with Anna.” using questo.",
+      "context_target": "questo · sera",
+      "prompt_target": "___ sera esco con Anna.",
+      "options": [],
+      "accepted_answers": [
+        "Questa"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is sera masculine or feminine?",
+        "Feminine nouns take the form ending in -a."
+      ],
+      "feedback_correct_en": "La sera is feminine: questa sera, this evening.",
+      "feedback_wrong_en": "Look again at the form. La sera is feminine: questa sera, this evening.",
+      "explanation_en": "La sera is feminine: questa sera, this evening.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "sera",
+          "questa",
+          "uscire",
+          "con"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.18",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “How much does that dress cost?” using quello.",
+      "context_target": "quello · vestito",
+      "prompt_target": "Quanto costa ___ vestito?",
+      "options": [
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.18.option.01",
+          "text": "quello",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Quello goes where the article is lo: quello zaino."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.18.option.02",
+          "text": "quel",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Il vestito, so quel vestito."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.18.option.03",
+          "text": "quella",
+          "correct": false,
+          "error_type": "wrong_gender",
+          "explanation_en": "Vestito is masculine."
+        }
+      ],
+      "accepted_answers": [
+        "quel"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does vestito take?",
+        "Il vestito: build quello on il."
+      ],
+      "feedback_correct_en": "Il vestito → quel vestito.",
+      "feedback_wrong_en": "Look again at the form. Il vestito → quel vestito.",
+      "explanation_en": "Il vestito → quel vestito.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "vestito",
+          "quanto costa?"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.19",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Make the sentence plural: more than one student.",
+      "context_target": "questo · studenti",
+      "prompt_target": "Questo studente è bravo.",
+      "options": [],
+      "accepted_answers": [
+        "Questi studenti sono bravi."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Three words change with the noun, and the verb changes too.",
+        "Studente → studenti, è → sono, bravo → bravi."
+      ],
+      "feedback_correct_en": "Questi studenti sono bravi: everything agrees with studenti.",
+      "feedback_wrong_en": "Look again at the form. Questi studenti sono bravi: everything agrees with studenti.",
+      "explanation_en": "Questi studenti sono bravi: everything agrees with studenti.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "studente",
+          "essere",
+          "bravo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.20",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Those rucksacks are red.” using quello.",
+      "context_target": "quello · zaini",
+      "prompt_target": "___ zaini sono rossi.",
+      "options": [
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.20.option.01",
+          "text": "Quegli",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Gli zaini, so quegli zaini."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.20.option.02",
+          "text": "Quei",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Quei goes where the article is i: quei ragazzi."
+        },
+        {
+          "id": "it.a1.demonstratives.questo_quello.exercise.20.option.03",
+          "text": "Quelli",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Quelli stands alone, without a noun."
+        }
+      ],
+      "accepted_answers": [
+        "Quegli"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does zaini take?",
+        "Gli zaini: build quello on gli."
+      ],
+      "feedback_correct_en": "Gli zaini → quegli zaini.",
+      "feedback_wrong_en": "Look again at the form. Gli zaini → quegli zaini.",
+      "explanation_en": "Gli zaini → quegli zaini.",
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.far",
+        "it.a1.demonstratives.questo_quello.skill.article"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "zaino",
+          "essere",
+          "rosso"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Describe three things in your room: one near you, one far away, and a few of something.",
+      "context_target": "",
+      "prompt_target": "Questo ___",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Questo and questa for things near you, quel, quello, quella for things far away.",
+        "For more than one: questi, queste, quei, quegli, quelle."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Questo libro è nuovo. Quella finestra è grande. Queste sedie sono vecchie.",
+      "rubric": {
+        "criteria_en": [
+          "Questo and quello agree with the noun.",
+          "Quello follows the article: quel, quello, quell', quella."
+        ]
+      },
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.production",
+        "it.a1.demonstratives.questo_quello.skill.near",
+        "it.a1.demonstratives.questo_quello.skill.far"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "libro",
+          "essere",
+          "nuovo",
+          "quella",
+          "finestra",
+          "grande",
+          "sedia",
+          "vecchio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.demonstratives.questo_quello.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "You are in a shop. Say what you like and what you prefer, pointing near and far.",
+      "context_target": "",
+      "prompt_target": "Mi piace ___",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use questa or questo for the thing in your hand.",
+        "Use quella or quello alone for the one over there."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Mi piace questa borsa, ma preferisco quella. Quelle scarpe sono belle!",
+      "rubric": {
+        "criteria_en": [
+          "Questo and quello agree with the noun.",
+          "Alone, without a noun, quello becomes quello, quella, quelli or quelle."
+        ]
+      },
+      "skill_ids": [
+        "it.a1.demonstratives.questo_quello.skill.production",
+        "it.a1.demonstratives.questo_quello.skill.alone",
+        "it.a1.demonstratives.questo_quello.skill.far"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mi",
+          "piacere",
+          "questa",
+          "borsa",
+          "ma",
+          "preferire",
+          "quella",
+          "quello",
+          "scarpa",
+          "essere",
+          "bello"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1"
+    ],
+    "used_headwords": [
+      "albero",
+      "alto",
+      "amico",
+      "bambino",
+      "bello",
+      "bianco",
+      "biscotto",
+      "borsa",
+      "bravo",
+      "buono",
+      "caffè",
+      "cane",
+      "caro",
+      "casa",
+      "con",
+      "costare",
+      "cugino",
+      "di",
+      "e",
+      "essere",
+      "finestra",
+      "fiore",
+      "fratello",
+      "freddo",
+      "giacca",
+      "giardino",
+      "giocare",
+      "gli",
+      "grande",
+      "i",
+      "il",
+      "in",
+      "italiano",
+      "l'",
+      "la",
+      "le",
+      "libro",
+      "lo",
+      "lungo",
+      "ma",
+      "macchina",
+      "madre",
+      "mela",
+      "mi",
+      "mio",
+      "molto",
+      "no",
+      "nonno",
+      "nostro",
+      "nuovo",
+      "padre",
+      "pantaloni",
+      "piacere",
+      "preferire",
+      "prendere",
+      "provare",
+      "quanto costa?",
+      "quella",
+      "quello",
+      "questa",
+      "questo",
+      "ragazzo",
+      "ristorante",
+      "rosso",
+      "scarpa",
+      "sedia",
+      "sera",
+      "sì",
+      "simpatico",
+      "studente",
+      "ti",
+      "troppo",
+      "uomo",
+      "uscire",
+      "vecchio",
+      "vestito",
+      "zaino",
+      "zio"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Anna",
+      "Marco",
+      "Paolo"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A1",
+    "maximum_sentence_length_observed": 12,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "article_and_elision_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "not_applicable",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 8,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "reference_sources": [
+      {
+        "publisher": "Treccani",
+        "title": "Aggettivi dimostrativi (La grammatica italiana)",
+        "url": "https://www.treccani.it/enciclopedia/aggettivi-dimostrativi_(La-grammatica-italiana)/"
+      },
+      {
+        "publisher": "Treccani",
+        "title": "Grammatica (Domande e risposte, Lingua italiana)",
+        "url": "https://www.treccani.it/magazine/lingua_italiana/domande_e_risposte/grammatica/grammatica_1462.html"
+      }
+    ],
+    "method_en": "Every verb form was taken from a checked present-tense table and compared with the lesson text by script; every word was matched to the reviewed A1 vocabulary list.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

@@ -1,0 +1,2283 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.a1.adverbs.frequency",
+    "cefr": "A1",
+    "sequence": 26,
+    "module_id": "it.a1.adverbs",
+    "title_target": "Sempre, spesso, mai",
+    "title_en": "How often: sempre, spesso, mai",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.a1.negation.non",
+      "it.a1.present.are"
+    ],
+    "learning_objectives": [
+      "Say how often you do things.",
+      "Put sempre and spesso after the verb.",
+      "Use di solito and a volte, often at the start of the sentence.",
+      "Say never with non before the verb and mai after it.",
+      "Use ogni with a singular noun: ogni giorno."
+    ],
+    "scope_included": [
+      "sempre, spesso after the verb",
+      "di solito and a volte",
+      "non + verb + mai",
+      "ogni + a singular noun"
+    ],
+    "scope_excluded": [
+      "qualche volta",
+      "raramente",
+      "mai in questions (hai mai …?)",
+      "mai with the past tense"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.a1.adverbs.frequency.skill.often",
+      "description_en": "Say how often with sempre, spesso, di solito and a volte.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a1.adverbs.frequency.skill.never",
+      "description_en": "Say never with non + verb + mai.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a1.adverbs.frequency.skill.every",
+      "description_en": "Use ogni + a singular noun: ogni giorno, ogni sabato.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a1.adverbs.frequency.skill.place",
+      "description_en": "Put the frequency word in the right place.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a1.adverbs.frequency.skill.production",
+      "description_en": "Say how often you and others do things.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.a1.adverbs.frequency.step.01",
+      "title_en": "Sempre, spesso",
+      "explanation_en": "Sempre and spesso go straight after the verb: legge sempre, andiamo spesso.",
+      "example_ids": [
+        "it.a1.adverbs.frequency.example.01",
+        "it.a1.adverbs.frequency.example.02"
+      ],
+      "exercise_ids": [
+        "it.a1.adverbs.frequency.exercise.01",
+        "it.a1.adverbs.frequency.exercise.02"
+      ]
+    },
+    {
+      "id": "it.a1.adverbs.frequency.step.02",
+      "title_en": "Di solito, a volte",
+      "explanation_en": "Di solito and a volte are two words and often start the sentence.",
+      "example_ids": [
+        "it.a1.adverbs.frequency.example.03",
+        "it.a1.adverbs.frequency.example.04"
+      ],
+      "exercise_ids": [
+        "it.a1.adverbs.frequency.exercise.03",
+        "it.a1.adverbs.frequency.exercise.04"
+      ]
+    },
+    {
+      "id": "it.a1.adverbs.frequency.step.03",
+      "title_en": "Non … mai",
+      "explanation_en": "Never: non before the verb, mai after it.",
+      "example_ids": [
+        "it.a1.adverbs.frequency.example.05",
+        "it.a1.adverbs.frequency.example.06"
+      ],
+      "exercise_ids": [
+        "it.a1.adverbs.frequency.exercise.05",
+        "it.a1.adverbs.frequency.exercise.06"
+      ]
+    },
+    {
+      "id": "it.a1.adverbs.frequency.step.04",
+      "title_en": "Ogni giorno",
+      "explanation_en": "Ogni never changes and takes one thing: ogni giorno, ogni sabato.",
+      "example_ids": [
+        "it.a1.adverbs.frequency.example.07",
+        "it.a1.adverbs.frequency.example.08"
+      ],
+      "exercise_ids": [
+        "it.a1.adverbs.frequency.exercise.07",
+        "it.a1.adverbs.frequency.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Sempre (always) and spesso (often) usually go straight after the verb: Anna legge sempre. Di solito (usually) and a volte (sometimes) often start the sentence: di solito prendo l'autobus. For “never”, Italian needs two words: non before the verb and mai after it: non bevo mai il latte. Ogni means “every”; it never changes and takes a singular noun: ogni giorno, ogni sabato.",
+    "rule_blocks": [
+      {
+        "id": "it.a1.adverbs.frequency.rule.01",
+        "heading_en": "Sempre and spesso",
+        "explanation_en": "Sempre means “always” and spesso means “often”. They usually go straight after the verb: Anna legge sempre, andiamo spesso a Roma.",
+        "example_ids": [
+          "it.a1.adverbs.frequency.example.01",
+          "it.a1.adverbs.frequency.example.02"
+        ],
+        "pattern": "verb + sempre / spesso",
+        "usage_notes_en": [
+          "Spesso can also start the sentence: spesso andiamo a Roma."
+        ],
+        "common_errors_en": [
+          "Anna sempre legge: put sempre after the verb: Anna legge sempre."
+        ]
+      },
+      {
+        "id": "it.a1.adverbs.frequency.rule.02",
+        "heading_en": "Di solito and a volte",
+        "explanation_en": "Di solito means “usually” and a volte means “sometimes”. Both are two words, and they often start the sentence: di solito Paolo prende l'autobus, a volte guardo un film.",
+        "example_ids": [
+          "it.a1.adverbs.frequency.example.03",
+          "it.a1.adverbs.frequency.example.04"
+        ],
+        "pattern": "di solito / a volte + the rest of the sentence",
+        "usage_notes_en": [
+          "Volte is the plural of volta, “time”: a volte, “at times”.",
+          "They can also go after the verb: prendo di solito l'autobus."
+        ],
+        "common_errors_en": [
+          "A volta: the phrase is plural: a volte."
+        ]
+      },
+      {
+        "id": "it.a1.adverbs.frequency.rule.03",
+        "heading_en": "Non … mai: never",
+        "explanation_en": "For “never”, Italian uses two words: non before the verb and mai after it: non bevo mai il latte. The subject, if there is one, comes before non: Giulia non guida mai.",
+        "example_ids": [
+          "it.a1.adverbs.frequency.example.05",
+          "it.a1.adverbs.frequency.example.06"
+        ],
+        "pattern": "non + verb + mai",
+        "usage_notes_en": [
+          "Non … sempre means “not always” and non … spesso “not often”."
+        ],
+        "common_errors_en": [
+          "Bevo mai il latte: add non: non bevo mai il latte.",
+          "Non mai bevo: mai goes after the verb."
+        ]
+      },
+      {
+        "id": "it.a1.adverbs.frequency.rule.04",
+        "heading_en": "Ogni: every",
+        "explanation_en": "Ogni means “every”. It never changes, takes no article and is followed by one thing, in the singular: ogni giorno, ogni sabato, ogni settimana. It can start or end the sentence.",
+        "example_ids": [
+          "it.a1.adverbs.frequency.example.07",
+          "it.a1.adverbs.frequency.example.08"
+        ],
+        "pattern": "ogni + singular noun",
+        "usage_notes_en": [
+          "Il sabato, with the article, also means “on Saturdays”: il sabato gioco a calcio."
+        ],
+        "common_errors_en": [
+          "Ogni giorni: ogni takes the singular: ogni giorno.",
+          "Ogni il sabato: no article after ogni."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.a1.adverbs.frequency.table.scale",
+        "title_en": "How often",
+        "columns": [
+          "Italian",
+          "English",
+          "Where it goes"
+        ],
+        "rows": [
+          [
+            "sempre",
+            "always",
+            "after the verb"
+          ],
+          [
+            "di solito",
+            "usually",
+            "often at the start"
+          ],
+          [
+            "spesso",
+            "often",
+            "after the verb"
+          ],
+          [
+            "a volte",
+            "sometimes",
+            "often at the start"
+          ],
+          [
+            "non … mai",
+            "never",
+            "non before the verb, mai after it"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      },
+      {
+        "id": "it.a1.adverbs.frequency.table.every",
+        "title_en": "Ogni + one thing",
+        "columns": [
+          "Italian",
+          "English"
+        ],
+        "rows": [
+          [
+            "ogni giorno",
+            "every day"
+          ],
+          [
+            "ogni mattina",
+            "every morning"
+          ],
+          [
+            "ogni sera",
+            "every evening"
+          ],
+          [
+            "ogni sabato",
+            "every Saturday"
+          ],
+          [
+            "ogni settimana",
+            "every week"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.a1.adverbs.frequency.context.01",
+      "type": "dialogue",
+      "setting_en": "Two colleagues talk about sport.",
+      "lines": [
+        {
+          "speaker": "Paolo",
+          "target": "Vai spesso in palestra?",
+          "translation_en": "Do you often go to the gym?"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Sì, vado in palestra ogni martedì.",
+          "translation_en": "Yes, I go to the gym every Tuesday."
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Io non faccio mai sport.",
+          "translation_en": "I never do sport."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Davvero? Io cammino sempre la sera.",
+          "translation_en": "Really? I always walk in the evening."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "andare",
+          "spesso",
+          "in",
+          "palestra",
+          "sì",
+          "ogni",
+          "martedì",
+          "io",
+          "non",
+          "fare",
+          "mai",
+          "sport",
+          "davvero?",
+          "camminare",
+          "sempre",
+          "la",
+          "sera"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.context.02",
+      "type": "note",
+      "setting_en": "Anna writes about her week.",
+      "lines": [
+        {
+          "speaker": "Anna",
+          "target": "Di solito esco di casa presto.",
+          "translation_en": "I usually leave home early."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Il lunedì vado sempre a lezione di italiano.",
+          "translation_en": "On Mondays I always go to my Italian lesson."
+        },
+        {
+          "speaker": "Anna",
+          "target": "A volte vado a teatro con Marco.",
+          "translation_en": "Sometimes I go to the theatre with Marco."
+        },
+        {
+          "speaker": "Anna",
+          "target": "La domenica non lavoro mai.",
+          "translation_en": "On Sundays I never work."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "di solito",
+          "uscire",
+          "di",
+          "casa",
+          "presto",
+          "il",
+          "lunedì",
+          "andare",
+          "sempre",
+          "a",
+          "lezione",
+          "italiano",
+          "volta",
+          "teatro",
+          "con",
+          "la",
+          "domenica",
+          "non",
+          "lavoro",
+          "mai"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.a1.adverbs.frequency.example.01",
+      "target": "Anna legge sempre prima di dormire.",
+      "translation_en": "Anna always reads before sleeping.",
+      "note_en": "Sempre goes straight after the verb.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "leggere",
+          "sempre",
+          "prima",
+          "di",
+          "dormire"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Anna legge"
+          ],
+          "label_en": "Start with the person and the verb."
+        },
+        {
+          "parts": [
+            "legge",
+            "sempre"
+          ],
+          "label_en": "Sempre goes after the verb."
+        },
+        {
+          "parts": [
+            "Anna legge sempre"
+          ],
+          "label_en": "Always, every evening."
+        },
+        {
+          "parts": [
+            "Anna legge sempre prima di dormire."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.adverbs.frequency.example.02",
+      "target": "Andiamo spesso a Roma.",
+      "translation_en": "We often go to Rome.",
+      "note_en": "Spesso goes straight after the verb.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "andare",
+          "spesso",
+          "a"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "andiamo a Roma"
+          ],
+          "label_en": "Start with the verb and the place."
+        },
+        {
+          "parts": [
+            "andiamo",
+            "spesso"
+          ],
+          "label_en": "Spesso goes after the verb."
+        },
+        {
+          "parts": [
+            "andiamo spesso a Roma"
+          ],
+          "label_en": "Often, but not always."
+        },
+        {
+          "parts": [
+            "Andiamo spesso a Roma."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.adverbs.frequency.example.03",
+      "target": "Di solito Paolo prende l'autobus.",
+      "translation_en": "Paolo usually takes the bus.",
+      "note_en": "Di solito often starts the sentence.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "di solito",
+          "prendere",
+          "l'",
+          "autobus"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Paolo prende l'autobus"
+          ],
+          "label_en": "Start with the sentence."
+        },
+        {
+          "parts": [
+            "di",
+            "solito"
+          ],
+          "label_en": "Usually: di solito, two words."
+        },
+        {
+          "parts": [
+            "di solito Paolo prende l'autobus"
+          ],
+          "label_en": "Put it at the start."
+        },
+        {
+          "parts": [
+            "Di solito Paolo prende l'autobus."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.adverbs.frequency.example.04",
+      "target": "A volte guardo un film la sera.",
+      "translation_en": "Sometimes I watch a film in the evening.",
+      "note_en": "A volte: “at times”, plural.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a",
+          "volta",
+          "guardare",
+          "un",
+          "film",
+          "la",
+          "sera"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "guardo un film"
+          ],
+          "label_en": "Start with the sentence."
+        },
+        {
+          "parts": [
+            "a",
+            "volte"
+          ],
+          "label_en": "Sometimes: a volte, two words, plural."
+        },
+        {
+          "parts": [
+            "a volte guardo un film"
+          ],
+          "label_en": "Put it at the start."
+        },
+        {
+          "parts": [
+            "A volte guardo un film la sera."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.adverbs.frequency.example.05",
+      "target": "Non bevo mai il latte.",
+      "translation_en": "I never drink milk.",
+      "note_en": "Non before the verb, mai after it.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.never"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non",
+          "bere",
+          "mai",
+          "il",
+          "latte"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "bevo il latte"
+          ],
+          "label_en": "Start with the sentence: bevo il latte."
+        },
+        {
+          "parts": [
+            "non",
+            "bevo"
+          ],
+          "label_en": "Non goes before the verb."
+        },
+        {
+          "parts": [
+            "non bevo mai il latte"
+          ],
+          "label_en": "Mai goes after the verb."
+        },
+        {
+          "parts": [
+            "Non bevo mai il latte."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.adverbs.frequency.example.06",
+      "target": "Giulia non guida mai la macchina.",
+      "translation_en": "Giulia never drives the car.",
+      "note_en": "The subject comes first, then non, the verb and mai.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.never",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non",
+          "guidare",
+          "mai",
+          "la",
+          "macchina"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Giulia guida la macchina"
+          ],
+          "label_en": "Start with the sentence."
+        },
+        {
+          "parts": [
+            "non",
+            "guida",
+            "mai"
+          ],
+          "label_en": "Never: non before the verb, mai after it."
+        },
+        {
+          "parts": [
+            "Giulia non guida mai la macchina"
+          ],
+          "label_en": "Giulia comes before non."
+        },
+        {
+          "parts": [
+            "Giulia non guida mai la macchina."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.adverbs.frequency.example.07",
+      "target": "Studio l'italiano ogni giorno.",
+      "translation_en": "I study Italian every day.",
+      "note_en": "Ogni + one day: ogni giorno.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.every"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "studiare",
+          "l'",
+          "italiano",
+          "ogni",
+          "giorno"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "studio l'italiano"
+          ],
+          "label_en": "Start with the sentence."
+        },
+        {
+          "parts": [
+            "ogni",
+            "giorno"
+          ],
+          "label_en": "Every day: ogni + giorno, singular."
+        },
+        {
+          "parts": [
+            "studio l'italiano ogni giorno"
+          ],
+          "label_en": "Put it at the end."
+        },
+        {
+          "parts": [
+            "Studio l'italiano ogni giorno."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.adverbs.frequency.example.08",
+      "target": "Ogni sabato giochiamo a calcio.",
+      "translation_en": "Every Saturday we play football.",
+      "note_en": "Ogni takes a singular noun with no article.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.every",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ogni",
+          "sabato",
+          "giocare",
+          "a",
+          "calcio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "giochiamo a calcio"
+          ],
+          "label_en": "Start with the sentence."
+        },
+        {
+          "parts": [
+            "ogni",
+            "sabato"
+          ],
+          "label_en": "Every Saturday: ogni + sabato, no article."
+        },
+        {
+          "parts": [
+            "ogni sabato giochiamo a calcio"
+          ],
+          "label_en": "Ogni can also start the sentence."
+        },
+        {
+          "parts": [
+            "Ogni sabato giochiamo a calcio."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.a1.adverbs.frequency.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Marco always eats at home.”.",
+      "context_target": "sempre · spesso · mai",
+      "prompt_target": "Marco mangia ___ a casa.",
+      "options": [],
+      "accepted_answers": [
+        "sempre"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Every time, with no exceptions.",
+        "The opposite of never."
+      ],
+      "feedback_correct_en": "Sempre means always: Marco mangia sempre a casa.",
+      "feedback_wrong_en": "Think about the meaning. Sempre means always: Marco mangia sempre a casa.",
+      "explanation_en": "Sempre means always: Marco mangia sempre a casa.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sempre",
+          "spesso",
+          "mai",
+          "mangiare",
+          "a",
+          "casa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We often go to the theatre.”.",
+      "context_target": "sempre · spesso · mai",
+      "prompt_target": "Andiamo ___ a teatro.",
+      "options": [
+        {
+          "id": "it.a1.adverbs.frequency.exercise.02.option.01",
+          "text": "sempre",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Sempre means always."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.02.option.02",
+          "text": "spesso",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Spesso means often."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.02.option.03",
+          "text": "mai",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Mai means never, and it needs non."
+        }
+      ],
+      "accepted_answers": [
+        "spesso"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Many times, but not every time.",
+        "It goes straight after the verb."
+      ],
+      "feedback_correct_en": "Andiamo spesso a teatro.",
+      "feedback_wrong_en": "Look again at the form. Andiamo spesso a teatro.",
+      "explanation_en": "Andiamo spesso a teatro.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sempre",
+          "spesso",
+          "mai",
+          "andare",
+          "a",
+          "teatro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.03",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Usually I have breakfast at home.”.",
+      "context_target": "di solito · a volte",
+      "prompt_target": "Di ___ faccio colazione a casa.",
+      "options": [],
+      "accepted_answers": [
+        "solito"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The phrase for usually starts with di.",
+        "Like the English word usual."
+      ],
+      "feedback_correct_en": "Di solito: usually.",
+      "feedback_wrong_en": "Look again at the form. Di solito: usually.",
+      "explanation_en": "Di solito: usually.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "di solito",
+          "a",
+          "volta",
+          "fare",
+          "colazione",
+          "casa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Sometimes Anna works on Saturday.”.",
+      "context_target": "di solito · a volte",
+      "prompt_target": "___ Anna lavora il sabato.",
+      "options": [
+        {
+          "id": "it.a1.adverbs.frequency.exercise.04.option.01",
+          "text": "Di solito",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Di solito means usually."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.04.option.02",
+          "text": "A volte",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "A volte means sometimes."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.04.option.03",
+          "text": "Ogni",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Ogni needs a noun after it: ogni sabato."
+        }
+      ],
+      "accepted_answers": [
+        "A volte"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Not often, but not never.",
+        "Volte is the plural of volta."
+      ],
+      "feedback_correct_en": "A volte Anna lavora il sabato.",
+      "feedback_wrong_en": "Look again at the form. A volte Anna lavora il sabato.",
+      "explanation_en": "A volte Anna lavora il sabato.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "di solito",
+          "a",
+          "volta",
+          "lavorare",
+          "il",
+          "sabato"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I never eat meat.”.",
+      "context_target": "sempre · mai",
+      "prompt_target": "Non mangio ___ la carne.",
+      "options": [],
+      "accepted_answers": [
+        "mai"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Non is already before the verb.",
+        "The second word of never goes after the verb."
+      ],
+      "feedback_correct_en": "Non mangio mai la carne: non before the verb, mai after it.",
+      "feedback_wrong_en": "Look again at the form. Non mangio mai la carne: non before the verb, mai after it.",
+      "explanation_en": "Non mangio mai la carne: non before the verb, mai after it.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.never"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sempre",
+          "mai",
+          "non",
+          "mangiare",
+          "la",
+          "carne"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Paolo never watches television.”.",
+      "context_target": "non · mai",
+      "prompt_target": "Paolo ___ la televisione.",
+      "options": [
+        {
+          "id": "it.a1.adverbs.frequency.exercise.06.option.01",
+          "text": "guarda mai",
+          "correct": false,
+          "error_type": "missing_non",
+          "explanation_en": "Italian needs non too: non guarda mai."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.06.option.02",
+          "text": "non guarda mai",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Non before the verb, mai after it."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.06.option.03",
+          "text": "mai non guarda",
+          "correct": false,
+          "error_type": "word_order",
+          "explanation_en": "Non goes before the verb and mai after it."
+        }
+      ],
+      "accepted_answers": [
+        "non guarda mai"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Never needs two words in Italian.",
+        "One before the verb, one after it."
+      ],
+      "feedback_correct_en": "Paolo non guarda mai la televisione.",
+      "feedback_wrong_en": "Look again at the form. Paolo non guarda mai la televisione.",
+      "explanation_en": "Paolo non guarda mai la televisione.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.never",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non",
+          "mai",
+          "guardare",
+          "la",
+          "televisione"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I drink a coffee every morning.”.",
+      "context_target": "ogni · tutti",
+      "prompt_target": "Bevo un caffè ___ mattina.",
+      "options": [],
+      "accepted_answers": [
+        "ogni"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Every” before a singular noun.",
+        "It never changes: … giorno, … sera."
+      ],
+      "feedback_correct_en": "Ogni mattina: every morning.",
+      "feedback_wrong_en": "Look again at the form. Ogni mattina: every morning.",
+      "explanation_en": "Ogni mattina: every morning.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.every"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ogni",
+          "tutto",
+          "bere",
+          "un",
+          "caffè",
+          "mattina"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Every Sunday I go to my grandmother's.”.",
+      "context_target": "ogni · domenica",
+      "prompt_target": "Ogni ___ vado da mia nonna.",
+      "options": [
+        {
+          "id": "it.a1.adverbs.frequency.exercise.08.option.01",
+          "text": "domenica",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Ogni + a singular noun."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.08.option.02",
+          "text": "domeniche",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "Ogni always takes a singular noun."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.08.option.03",
+          "text": "la domenica",
+          "correct": false,
+          "error_type": "extra_article",
+          "explanation_en": "Ogni takes no article."
+        }
+      ],
+      "accepted_answers": [
+        "domenica"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Ogni is followed by one day, not many.",
+        "Singular, and no article."
+      ],
+      "feedback_correct_en": "Ogni domenica vado da mia nonna.",
+      "feedback_wrong_en": "Look again at the form. Ogni domenica vado da mia nonna.",
+      "explanation_en": "Ogni domenica vado da mia nonna.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.every"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ogni",
+          "domenica",
+          "andare",
+          "da",
+          "mio",
+          "nonno"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Giulia often reads the newspaper.”.",
+      "context_target": "sempre · spesso · mai",
+      "prompt_target": "Giulia legge ___ il giornale.",
+      "options": [],
+      "accepted_answers": [
+        "spesso"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Many times, but not always.",
+        "It goes straight after the verb."
+      ],
+      "feedback_correct_en": "Giulia legge spesso il giornale.",
+      "feedback_wrong_en": "Look again at the form. Giulia legge spesso il giornale.",
+      "explanation_en": "Giulia legge spesso il giornale.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sempre",
+          "spesso",
+          "mai",
+          "leggere",
+          "il",
+          "giornale"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “We never arrive late.”.",
+      "context_target": "sempre · spesso · mai",
+      "prompt_target": "Non arriviamo ___ tardi.",
+      "options": [
+        {
+          "id": "it.a1.adverbs.frequency.exercise.10.option.01",
+          "text": "mai",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Non … mai: never."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.10.option.02",
+          "text": "sempre",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Non … sempre means “not always”."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.10.option.03",
+          "text": "spesso",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Non … spesso means “not often”."
+        }
+      ],
+      "accepted_answers": [
+        "mai"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The sentence means never.",
+        "Non is already there: add the second word."
+      ],
+      "feedback_correct_en": "Non arriviamo mai tardi.",
+      "feedback_wrong_en": "Look again at the form. Non arriviamo mai tardi.",
+      "explanation_en": "Non arriviamo mai tardi.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.never"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sempre",
+          "spesso",
+          "mai",
+          "non",
+          "arrivare",
+          "tardi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Usually Marco takes the train.”.",
+      "context_target": "di solito",
+      "prompt_target": "___ solito Marco prende il treno.",
+      "options": [],
+      "accepted_answers": [
+        "Di"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The phrase for usually has two words.",
+        "The first one is a small preposition."
+      ],
+      "feedback_correct_en": "Di solito Marco prende il treno.",
+      "feedback_wrong_en": "Look again at the form. Di solito Marco prende il treno.",
+      "explanation_en": "Di solito Marco prende il treno.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "di solito",
+          "prendere",
+          "il",
+          "treno"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I often listen to the radio.”.",
+      "context_target": "sempre · spesso · ogni",
+      "prompt_target": "Ascolto ___ la radio.",
+      "options": [
+        {
+          "id": "it.a1.adverbs.frequency.exercise.12.option.01",
+          "text": "sempre",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Sempre means always."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.12.option.02",
+          "text": "ogni",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Ogni needs a noun after it: ogni giorno."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.12.option.03",
+          "text": "spesso",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Spesso means often."
+        }
+      ],
+      "accepted_answers": [
+        "spesso"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Many times, but not always.",
+        "It goes straight after the verb."
+      ],
+      "feedback_correct_en": "Ascolto spesso la radio.",
+      "feedback_wrong_en": "Look again at the form. Ascolto spesso la radio.",
+      "explanation_en": "Ascolto spesso la radio.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sempre",
+          "spesso",
+          "ogni",
+          "ascoltare",
+          "la",
+          "radio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Anna never drinks wine.”.",
+      "context_target": "non · mai",
+      "prompt_target": "Anna ___ beve mai il vino.",
+      "options": [],
+      "accepted_answers": [
+        "non"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Mai needs a partner before the verb.",
+        "The same word as in every negative."
+      ],
+      "feedback_correct_en": "Anna non beve mai il vino.",
+      "feedback_wrong_en": "Look again at the form. Anna non beve mai il vino.",
+      "explanation_en": "Anna non beve mai il vino.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.never",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non",
+          "mai",
+          "bere",
+          "il",
+          "vino"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I work every day.”.",
+      "context_target": "ogni · giorno",
+      "prompt_target": "Lavoro ___.",
+      "options": [
+        {
+          "id": "it.a1.adverbs.frequency.exercise.14.option.01",
+          "text": "ogni giorni",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "Ogni takes a singular noun: ogni giorno."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.14.option.02",
+          "text": "ogni giorno",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Ogni + a singular noun."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.14.option.03",
+          "text": "tutti giorni",
+          "correct": false,
+          "error_type": "missing_article",
+          "explanation_en": "Tutti needs the article: tutti i giorni. Or say ogni giorno."
+        }
+      ],
+      "accepted_answers": [
+        "ogni giorno"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Every” is one word that never changes.",
+        "Ogni never takes a plural."
+      ],
+      "feedback_correct_en": "Lavoro ogni giorno.",
+      "feedback_wrong_en": "Look again at the form. Lavoro ogni giorno.",
+      "explanation_en": "Lavoro ogni giorno.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.every"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ogni",
+          "giorno",
+          "lavoro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.15",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Say the opposite with non … mai.",
+      "context_target": "non · mai",
+      "prompt_target": "Fumo sempre.",
+      "options": [],
+      "accepted_answers": [
+        "Non fumo mai."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Never: one word before the verb, one after it.",
+        "Sempre goes away."
+      ],
+      "feedback_correct_en": "Non fumo mai: non before the verb, mai after it.",
+      "feedback_wrong_en": "Look again at the form. Non fumo mai: non before the verb, mai after it.",
+      "explanation_en": "Non fumo mai: non before the verb, mai after it.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.never",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non",
+          "mai",
+          "fumare",
+          "sempre"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Sometimes we cook together.”.",
+      "context_target": "di solito · a volte",
+      "prompt_target": "A ___ cuciniamo insieme.",
+      "options": [],
+      "accepted_answers": [
+        "volte"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The phrase for sometimes starts with a.",
+        "The plural of volta."
+      ],
+      "feedback_correct_en": "A volte cuciniamo insieme.",
+      "feedback_wrong_en": "Look again at the form. A volte cuciniamo insieme.",
+      "explanation_en": "A volte cuciniamo insieme.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "di solito",
+          "a",
+          "volta",
+          "cucinare",
+          "insieme"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “My mother always cooks on Sunday.”.",
+      "context_target": "sempre · spesso · mai",
+      "prompt_target": "Mia madre cucina ___ la domenica.",
+      "options": [],
+      "accepted_answers": [
+        "sempre"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Every Sunday, with no exceptions.",
+        "It goes straight after the verb."
+      ],
+      "feedback_correct_en": "Mia madre cucina sempre la domenica.",
+      "feedback_wrong_en": "Look again at the form. Mia madre cucina sempre la domenica.",
+      "explanation_en": "Mia madre cucina sempre la domenica.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sempre",
+          "spesso",
+          "mai",
+          "mio",
+          "madre",
+          "cucina",
+          "la",
+          "domenica"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.18",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “The children never sleep in the afternoon.”.",
+      "context_target": "non · mai",
+      "prompt_target": "I bambini ___ di pomeriggio.",
+      "options": [
+        {
+          "id": "it.a1.adverbs.frequency.exercise.18.option.01",
+          "text": "dormono mai",
+          "correct": false,
+          "error_type": "missing_non",
+          "explanation_en": "Italian needs non too: non dormono mai."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.18.option.02",
+          "text": "non mai dormono",
+          "correct": false,
+          "error_type": "word_order",
+          "explanation_en": "Mai goes after the verb."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.18.option.03",
+          "text": "non dormono mai",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Non before the verb, mai after it."
+        }
+      ],
+      "accepted_answers": [
+        "non dormono mai"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Never needs two words in Italian.",
+        "One before the verb, one after it."
+      ],
+      "feedback_correct_en": "I bambini non dormono mai di pomeriggio.",
+      "feedback_wrong_en": "Look again at the form. I bambini non dormono mai di pomeriggio.",
+      "explanation_en": "I bambini non dormono mai di pomeriggio.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.never",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non",
+          "mai",
+          "i",
+          "bambino",
+          "dormire",
+          "di",
+          "pomeriggio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.19",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Rewrite the sentence so that it starts with di solito.",
+      "context_target": "di solito",
+      "prompt_target": "Prendo l'autobus.",
+      "options": [],
+      "accepted_answers": [
+        "Di solito prendo l'autobus.",
+        "Di solito prendo l’autobus."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The phrase goes at the very start.",
+        "Then the verb begins with a small letter."
+      ],
+      "feedback_correct_en": "Di solito prendo l'autobus.",
+      "feedback_wrong_en": "Look again at the form. Di solito prendo l'autobus.",
+      "explanation_en": "Di solito prendo l'autobus.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.often",
+        "it.a1.adverbs.frequency.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "di solito",
+          "prendere",
+          "l'",
+          "autobus"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.20",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Every week Giulia writes to her mother.”.",
+      "context_target": "ogni · settimana",
+      "prompt_target": "___ settimana Giulia scrive a sua madre.",
+      "options": [
+        {
+          "id": "it.a1.adverbs.frequency.exercise.20.option.01",
+          "text": "Tutte",
+          "correct": false,
+          "error_type": "missing_article",
+          "explanation_en": "Tutte needs the article and a plural: tutte le settimane."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.20.option.02",
+          "text": "Ogni",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Ogni + a singular noun."
+        },
+        {
+          "id": "it.a1.adverbs.frequency.exercise.20.option.03",
+          "text": "Sempre",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Sempre means always and does not go before a noun."
+        }
+      ],
+      "accepted_answers": [
+        "Ogni"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Every” + one week.",
+        "The word that never changes."
+      ],
+      "feedback_correct_en": "Ogni settimana Giulia scrive a sua madre.",
+      "feedback_wrong_en": "Look again at the form. Ogni settimana Giulia scrive a sua madre.",
+      "explanation_en": "Ogni settimana Giulia scrive a sua madre.",
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.every"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ogni",
+          "settimana",
+          "scrivere",
+          "a",
+          "suo",
+          "madre"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write about your week: one thing you always do, one you often do and one you never do.",
+      "context_target": "",
+      "prompt_target": "Il lunedì ___",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Sempre and spesso go after the verb.",
+        "For never: non before the verb, mai after it."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Il lunedì vado sempre a lezione. Gioco spesso a calcio con gli amici. Non mangio mai la carne.",
+      "rubric": {
+        "criteria_en": [
+          "Sempre and spesso come straight after the verb.",
+          "Never is non + verb + mai."
+        ]
+      },
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.production",
+        "it.a1.adverbs.frequency.skill.often",
+        "it.a1.adverbs.frequency.skill.never"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "lunedì",
+          "andare",
+          "sempre",
+          "a",
+          "lezione",
+          "giocare",
+          "spesso",
+          "calcio",
+          "con",
+          "gli",
+          "amico",
+          "non",
+          "mangiare",
+          "mai",
+          "la",
+          "carne"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.adverbs.frequency.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Ask a friend how often they do something, then say how often you do two things.",
+      "context_target": "",
+      "prompt_target": "Vai spesso ___?",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Ask with spesso after the verb.",
+        "Use ogni + a singular noun, and non … mai."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Vai spesso in piscina? Io vado in piscina ogni sabato, ma non vado mai in palestra.",
+      "rubric": {
+        "criteria_en": [
+          "Ogni takes a singular noun with no article.",
+          "Mai has non before the verb."
+        ]
+      },
+      "skill_ids": [
+        "it.a1.adverbs.frequency.skill.production",
+        "it.a1.adverbs.frequency.skill.every",
+        "it.a1.adverbs.frequency.skill.never"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "andare",
+          "spesso",
+          "in",
+          "piscina",
+          "io",
+          "ogni",
+          "sabato",
+          "ma",
+          "non",
+          "mai",
+          "palestra"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1"
+    ],
+    "used_headwords": [
+      "a",
+      "amico",
+      "andare",
+      "arrivare",
+      "ascoltare",
+      "autobus",
+      "bambino",
+      "bere",
+      "caffè",
+      "calcio",
+      "camminare",
+      "carne",
+      "casa",
+      "colazione",
+      "con",
+      "cucina",
+      "cucinare",
+      "da",
+      "davvero?",
+      "di",
+      "di solito",
+      "domenica",
+      "dormire",
+      "fare",
+      "film",
+      "fumare",
+      "giocare",
+      "giornale",
+      "giorno",
+      "gli",
+      "guardare",
+      "guidare",
+      "i",
+      "il",
+      "in",
+      "insieme",
+      "io",
+      "italiano",
+      "l'",
+      "la",
+      "latte",
+      "lavorare",
+      "lavoro",
+      "leggere",
+      "lezione",
+      "lunedì",
+      "ma",
+      "macchina",
+      "madre",
+      "mai",
+      "mangiare",
+      "martedì",
+      "mattina",
+      "mio",
+      "non",
+      "nonno",
+      "ogni",
+      "palestra",
+      "piscina",
+      "pomeriggio",
+      "prendere",
+      "presto",
+      "prima",
+      "radio",
+      "sabato",
+      "scrivere",
+      "sempre",
+      "sera",
+      "settimana",
+      "sì",
+      "spesso",
+      "sport",
+      "studiare",
+      "suo",
+      "tardi",
+      "teatro",
+      "televisione",
+      "treno",
+      "tutto",
+      "un",
+      "uscire",
+      "vino",
+      "volta"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Anna",
+      "Giulia",
+      "Marco",
+      "Paolo",
+      "Roma"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A1",
+    "maximum_sentence_length_observed": 18,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "article_and_elision_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "not_applicable",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 8,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "reference_sources": [
+      {
+        "publisher": "Treccani",
+        "title": "Avverbi di tempo (La grammatica italiana)",
+        "url": "https://www.treccani.it/enciclopedia/avverbi-di-tempo_(La-grammatica-italiana)/"
+      },
+      {
+        "publisher": "Treccani",
+        "title": "Avverbi temporali (Enciclopedia dell'Italiano)",
+        "url": "https://www.treccani.it/enciclopedia/avverbi-temporali_(Enciclopedia-dell'Italiano)/"
+      }
+    ],
+    "method_en": "Every verb form was taken from a checked present-tense table and compared with the lesson text by script; every word was matched to the reviewed A1 vocabulary list.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

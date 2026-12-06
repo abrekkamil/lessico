@@ -533,9 +533,9 @@ starts a round of that topic's sentences in Focus + order. A finished lesson
 step offers **Build sentences on this** too, so a rule learned can be used in
 sentences straight away.
 
-Every grammar topic has at least ten sentences. 441 come from the published
-grammar examples and 110 more were written for the topics that had too few,
-551 in all (202 Italian, 349 Turkish). `grammar/sentence-focus.json` is kept
+Every grammar topic has at least ten sentences. 489 come from the published
+grammar examples and 128 more were written for the topics that had too few,
+617 in all (268 Italian, 349 Turkish). `grammar/sentence-focus.json` is kept
 by hand: the focus of each lesson example whose focus is not its verb or case
 form, and the written sentences with theirs. `prepare-sentence-practice.mjs`
 merges it into the generated `grammar/sentence-practice.json`, refuses a topic
@@ -594,11 +594,16 @@ text, the later result wins.
 ## Grammar
 
 The **Grammar** tab has short lessons in order, grouped by level (A1 · Foundations,
-then A2 · Elementary). Italian has all 20 A1 topics: noun
-gender, the articles, regular plurals, adjective agreement, subject pronouns,
-*essere* and its uses, *avere*, negation with *non*, basic questions, *c'è*
-and *ci sono*, regular *-are*, *-ere* and *-ire* verbs, *-isc* verbs, modal
-verbs, simple prepositions and possessives. Turkish has all 28 A1 topics of
+then A2 · Elementary). Italian has 26 A1 topics: the 20 of
+its plan (noun gender, the articles, regular plurals, adjective agreement,
+subject pronouns, *essere* and its uses, *avere*, negation with *non*, basic
+questions, *c'è* and *ci sono*, regular *-are*, *-ere* and *-ire* verbs,
+*-isc* verbs, modal verbs, simple prepositions and possessives) and six more
+A1 basics: the irregular present of *andare*, *venire*, *uscire* and *stare*,
+then of *fare*, *dire*, *dare*, *sapere* and *bere*, *mi piace* and *mi
+piacciono*, *questo* and *quello* (*quel ristorante*, *quegli studenti*),
+telling the time (*che ore sono?*, *è l'una*, *alle otto e un quarto*) and
+how often (*sempre*, *spesso*, *di solito*, *non … mai*, *ogni giorno*). Turkish has all 28 A1 topics of
 its course plan, starting with vowels and capital
 letters (I/ı, İ/i), two-way and four-way vowel harmony, plurals, nouns after
 numbers, personal and demonstrative pronouns, nominal sentences and basic

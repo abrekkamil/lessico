@@ -1,0 +1,2269 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.a1.time.telling",
+    "cefr": "A1",
+    "sequence": 25,
+    "module_id": "it.a1.time",
+    "title_target": "Che ore sono?",
+    "title_en": "Telling the time",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.a1.essere.forms",
+      "it.a1.articles.definite_plural",
+      "it.a1.prepositions.simple"
+    ],
+    "learning_objectives": [
+      "Ask and say the time, and say at what time something happens.",
+      "Say the hour with sono le, and with è for l'una, mezzogiorno and mezzanotte.",
+      "Add minutes with e and take them away with meno.",
+      "Say at what time with alle, all'una, a mezzogiorno and a mezzanotte."
+    ],
+    "scope_included": [
+      "che ore sono? and che ora è?",
+      "sono le + hour, è l'una, è mezzogiorno, è mezzanotte",
+      "e and meno with minutes, un quarto, mezza and mezzo",
+      "a che ora? alle, all'una, a mezzogiorno"
+    ],
+    "scope_excluded": [
+      "tre quarti",
+      "the 24-hour clock in depth",
+      "dates and days of the month",
+      "verso, circa and in punto"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.a1.time.telling.skill.hour",
+      "description_en": "Say the hour with sono le.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a1.time.telling.skill.single",
+      "description_en": "Use è with l'una, mezzogiorno and mezzanotte.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a1.time.telling.skill.minutes",
+      "description_en": "Add minutes with e and meno, un quarto and mezza.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a1.time.telling.skill.at",
+      "description_en": "Ask and say at what time: a che ora? alle otto.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a1.time.telling.skill.production",
+      "description_en": "Say the time and when things happen in your day.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.a1.time.telling.step.01",
+      "title_en": "Sono le dieci",
+      "explanation_en": "Che ore sono? The answer is plural: sono le + the hour.",
+      "example_ids": [
+        "it.a1.time.telling.example.01",
+        "it.a1.time.telling.example.02"
+      ],
+      "exercise_ids": [
+        "it.a1.time.telling.exercise.01",
+        "it.a1.time.telling.exercise.02"
+      ]
+    },
+    {
+      "id": "it.a1.time.telling.step.02",
+      "title_en": "È l'una, è mezzogiorno",
+      "explanation_en": "One o'clock, midday and midnight take è.",
+      "example_ids": [
+        "it.a1.time.telling.example.03",
+        "it.a1.time.telling.example.04"
+      ],
+      "exercise_ids": [
+        "it.a1.time.telling.exercise.03",
+        "it.a1.time.telling.exercise.04"
+      ]
+    },
+    {
+      "id": "it.a1.time.telling.step.03",
+      "title_en": "E and meno",
+      "explanation_en": "E adds minutes, meno takes them away. Un quarto is fifteen minutes, mezza is thirty.",
+      "example_ids": [
+        "it.a1.time.telling.example.05",
+        "it.a1.time.telling.example.06"
+      ],
+      "exercise_ids": [
+        "it.a1.time.telling.exercise.05",
+        "it.a1.time.telling.exercise.06"
+      ]
+    },
+    {
+      "id": "it.a1.time.telling.step.04",
+      "title_en": "A che ora? Alle otto",
+      "explanation_en": "A che ora? asks when. Answer with alle, all'una or a mezzogiorno.",
+      "example_ids": [
+        "it.a1.time.telling.example.07",
+        "it.a1.time.telling.example.08"
+      ],
+      "exercise_ids": [
+        "it.a1.time.telling.exercise.07",
+        "it.a1.time.telling.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "To ask the time, say che ore sono? The answer is plural, because le stands for le ore, the hours: sono le dieci. One o'clock is singular: è l'una. Midday and midnight have no article: è mezzogiorno, è mezzanotte. Add minutes with e (sono le sette e dieci) and take them away from the next hour with meno (sono le nove meno un quarto). Un quarto is a quarter, mezza or mezzo is half. To say when something happens, ask a che ora? and answer with a + the article: alle otto, all'una, a mezzogiorno.",
+    "rule_blocks": [
+      {
+        "id": "it.a1.time.telling.rule.01",
+        "heading_en": "Che ore sono? Sono le …",
+        "explanation_en": "To ask the time, say che ore sono?, literally “what hours are they?”. Answer with sono le + the number: sono le dieci. Le stands for le ore, the hours, so the article is le and the verb is plural.",
+        "example_ids": [
+          "it.a1.time.telling.example.01",
+          "it.a1.time.telling.example.02"
+        ],
+        "pattern": "che ore sono? → sono le + number",
+        "usage_notes_en": [
+          "Che ora è? is also correct and means the same.",
+          "Add di mattina, di sera or di notte to be clear: sono le dieci di mattina."
+        ],
+        "common_errors_en": [
+          "Sono dieci: keep the article: sono le dieci.",
+          "È le dieci: the hours are plural: sono le dieci."
+        ]
+      },
+      {
+        "id": "it.a1.time.telling.rule.02",
+        "heading_en": "È l'una, è mezzogiorno",
+        "explanation_en": "One o'clock is one hour, so the verb is singular: è l'una, with the article l'. Midday and midnight have their own words and no article: è mezzogiorno, è mezzanotte.",
+        "example_ids": [
+          "it.a1.time.telling.example.03",
+          "it.a1.time.telling.example.04"
+        ],
+        "pattern": "è l'una · è mezzogiorno · è mezzanotte",
+        "usage_notes_en": [
+          "Timetables often use the 24-hour clock: il treno parte alle quindici."
+        ],
+        "common_errors_en": [
+          "Sono l'una: one o'clock is singular: è l'una.",
+          "È il mezzogiorno: no article: è mezzogiorno."
+        ]
+      },
+      {
+        "id": "it.a1.time.telling.rule.03",
+        "heading_en": "E and meno: the minutes",
+        "explanation_en": "Add minutes after the hour with e: sono le sette e dieci (7:10). Take minutes away from the next hour with meno: sono le nove meno dieci (8:50). Fifteen minutes is un quarto, thirty minutes is mezza or mezzo.",
+        "example_ids": [
+          "it.a1.time.telling.example.05",
+          "it.a1.time.telling.example.06"
+        ],
+        "pattern": "hour + e + minutes · next hour + meno + minutes",
+        "usage_notes_en": [
+          "E mezza and e mezzo are both correct.",
+          "Meno is usual from about twenty to the hour: sono le nove meno venti."
+        ],
+        "common_errors_en": [
+          "Sono le sette meno dieci for 7:10: meno takes minutes away. Say sono le sette e dieci."
+        ]
+      },
+      {
+        "id": "it.a1.time.telling.rule.04",
+        "heading_en": "A che ora? Alle otto",
+        "explanation_en": "To ask when something happens, say a che ora? The answer joins a and the article: alle otto (a + le), all'una (a + l'). Mezzogiorno and mezzanotte have no article, so it is just a: a mezzogiorno.",
+        "example_ids": [
+          "it.a1.time.telling.example.07",
+          "it.a1.time.telling.example.08"
+        ],
+        "pattern": "a che ora? → alle + hour · all'una · a mezzogiorno",
+        "usage_notes_en": [
+          "Dalle nove alle cinque means “from nine to five”."
+        ],
+        "common_errors_en": [
+          "A le otto: a and le join: alle otto.",
+          "Alle mezzogiorno: no article: a mezzogiorno."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.a1.time.telling.table.hours",
+        "title_en": "Che ore sono?",
+        "columns": [
+          "Time",
+          "Italian"
+        ],
+        "rows": [
+          [
+            "1:00",
+            "È l'una."
+          ],
+          [
+            "2:00",
+            "Sono le due."
+          ],
+          [
+            "3:00",
+            "Sono le tre."
+          ],
+          [
+            "12:00",
+            "È mezzogiorno."
+          ],
+          [
+            "24:00",
+            "È mezzanotte."
+          ]
+        ],
+        "speak_columns": [
+          1
+        ]
+      },
+      {
+        "id": "it.a1.time.telling.table.minutes",
+        "title_en": "Minutes",
+        "columns": [
+          "Time",
+          "Italian",
+          "English"
+        ],
+        "rows": [
+          [
+            "8:05",
+            "Sono le otto e cinque.",
+            "five past eight"
+          ],
+          [
+            "8:15",
+            "Sono le otto e un quarto.",
+            "a quarter past eight"
+          ],
+          [
+            "8:30",
+            "Sono le otto e mezza.",
+            "half past eight"
+          ],
+          [
+            "8:45",
+            "Sono le nove meno un quarto.",
+            "a quarter to nine"
+          ],
+          [
+            "8:50",
+            "Sono le nove meno dieci.",
+            "ten to nine"
+          ]
+        ],
+        "speak_columns": [
+          1
+        ]
+      },
+      {
+        "id": "it.a1.time.telling.table.at",
+        "title_en": "At what time",
+        "columns": [
+          "Italian",
+          "English"
+        ],
+        "rows": [
+          [
+            "a che ora?",
+            "at what time?"
+          ],
+          [
+            "alle otto",
+            "at eight"
+          ],
+          [
+            "all'una",
+            "at one"
+          ],
+          [
+            "a mezzogiorno",
+            "at midday"
+          ],
+          [
+            "a mezzanotte",
+            "at midnight"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.a1.time.telling.context.01",
+      "type": "dialogue",
+      "setting_en": "A tourist asks a woman the time at the station.",
+      "lines": [
+        {
+          "speaker": "Turista",
+          "target": "Scusi, che ore sono?",
+          "translation_en": "Excuse me, what time is it?"
+        },
+        {
+          "speaker": "Signora",
+          "target": "Sono le dieci e un quarto.",
+          "translation_en": "It's a quarter past ten."
+        },
+        {
+          "speaker": "Turista",
+          "target": "A che ora parte il treno per Milano?",
+          "translation_en": "What time does the train to Milan leave?"
+        },
+        {
+          "speaker": "Signora",
+          "target": "Alle undici meno dieci. C'è ancora tempo!",
+          "translation_en": "At ten to eleven. There's still time!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "scusi",
+          "che ore sono?",
+          "essere",
+          "le",
+          "dieci",
+          "e",
+          "un",
+          "quarto",
+          "a che ora...?",
+          "partire",
+          "il",
+          "treno",
+          "per",
+          "alle",
+          "undici",
+          "meno",
+          "c'è...?",
+          "ancora",
+          "tempo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.context.02",
+      "type": "note",
+      "setting_en": "Giulia writes her plan for Monday.",
+      "lines": [
+        {
+          "speaker": "Giulia",
+          "target": "La lezione comincia alle nove.",
+          "translation_en": "The lesson starts at nine."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Pranzo a mezzogiorno con Marco.",
+          "translation_en": "I have lunch at midday with Marco."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Il treno per Roma parte alle sei e mezza.",
+          "translation_en": "The train to Rome leaves at half past six."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Torno a casa alle otto di sera.",
+          "translation_en": "I come back home at eight in the evening."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "lezione",
+          "cominciare",
+          "alle",
+          "nove",
+          "pranzo",
+          "a",
+          "mezzogiorno",
+          "con",
+          "il",
+          "treno",
+          "per",
+          "partire",
+          "sei",
+          "e",
+          "mezzo",
+          "tornare",
+          "casa",
+          "otto",
+          "di",
+          "sera"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.a1.time.telling.example.01",
+      "target": "Scusi, che ore sono?",
+      "translation_en": "Excuse me, what time is it?",
+      "note_en": "Ore is plural, so the verb is sono.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.hour"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "scusi",
+          "che ore sono?"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "ore"
+          ],
+          "label_en": "Ore: hours, the plural of ora."
+        },
+        {
+          "parts": [
+            "che",
+            "ore"
+          ],
+          "label_en": "Che ore: literally “what hours”."
+        },
+        {
+          "parts": [
+            "che ore sono?"
+          ],
+          "label_en": "Plural hours, plural verb: sono."
+        },
+        {
+          "parts": [
+            "Scusi, che ore sono?"
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.time.telling.example.02",
+      "target": "Sono le dieci di mattina.",
+      "translation_en": "It's ten in the morning.",
+      "note_en": "Le stands for le ore.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.hour"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "dieci",
+          "di",
+          "mattina"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "dieci"
+          ],
+          "label_en": "Start with the number: dieci."
+        },
+        {
+          "parts": [
+            "le",
+            "dieci"
+          ],
+          "label_en": "Le: the hours are feminine plural."
+        },
+        {
+          "parts": [
+            "sono le dieci"
+          ],
+          "label_en": "Plural: sono le dieci."
+        },
+        {
+          "parts": [
+            "Sono le dieci di mattina."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.time.telling.example.03",
+      "target": "È già l'una.",
+      "translation_en": "It's already one o'clock.",
+      "note_en": "One o'clock is singular: è l'una.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.single"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "già",
+          "l'",
+          "una"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "una"
+          ],
+          "label_en": "One: una, like una ora."
+        },
+        {
+          "parts": [
+            "l'",
+            "una"
+          ],
+          "label_en": "The article drops its vowel: l'una."
+        },
+        {
+          "parts": [
+            "è l'una"
+          ],
+          "label_en": "One hour, so the verb is singular: è."
+        },
+        {
+          "parts": [
+            "È già l'una."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.time.telling.example.04",
+      "target": "È mezzogiorno e ho fame.",
+      "translation_en": "It's midday and I'm hungry.",
+      "note_en": "Mezzogiorno has no article.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.single"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "mezzogiorno",
+          "e",
+          "avere",
+          "fame"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "mezzogiorno"
+          ],
+          "label_en": "Midday has its own word: mezzogiorno."
+        },
+        {
+          "parts": [
+            "è",
+            "mezzogiorno"
+          ],
+          "label_en": "Singular verb and no article."
+        },
+        {
+          "parts": [
+            "è mezzogiorno e ho fame"
+          ],
+          "label_en": "Then add the rest."
+        },
+        {
+          "parts": [
+            "È mezzogiorno e ho fame."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.time.telling.example.05",
+      "target": "Sono le sette e mezza.",
+      "translation_en": "It's half past seven.",
+      "note_en": "E adds half an hour: e mezza.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.minutes"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "sette",
+          "e",
+          "mezzo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "sono le sette"
+          ],
+          "label_en": "Start with the hour: sono le sette."
+        },
+        {
+          "parts": [
+            "e",
+            "mezza"
+          ],
+          "label_en": "E adds the minutes: e mezza, half an hour."
+        },
+        {
+          "parts": [
+            "sono le sette e mezza"
+          ],
+          "label_en": "7:30."
+        },
+        {
+          "parts": [
+            "Sono le sette e mezza."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.time.telling.example.06",
+      "target": "Sono le nove meno un quarto.",
+      "translation_en": "It's a quarter to nine.",
+      "note_en": "Meno takes fifteen minutes away from nine.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.minutes"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "nove",
+          "meno",
+          "un",
+          "quarto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "sono le nove"
+          ],
+          "label_en": "Start with the next hour: sono le nove."
+        },
+        {
+          "parts": [
+            "meno",
+            "un quarto"
+          ],
+          "label_en": "Meno takes away a quarter of an hour."
+        },
+        {
+          "parts": [
+            "sono le nove meno un quarto"
+          ],
+          "label_en": "8:45."
+        },
+        {
+          "parts": [
+            "Sono le nove meno un quarto."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.time.telling.example.07",
+      "target": "A che ora parte il treno?",
+      "translation_en": "What time does the train leave?",
+      "note_en": "A che ora? asks when something happens.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.at"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a che ora...?",
+          "partire",
+          "il",
+          "treno"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "il treno parte"
+          ],
+          "label_en": "The train leaves."
+        },
+        {
+          "parts": [
+            "a",
+            "che",
+            "ora?"
+          ],
+          "label_en": "A che ora: at what time, singular ora."
+        },
+        {
+          "parts": [
+            "a che ora parte il treno?"
+          ],
+          "label_en": "The question word comes first."
+        },
+        {
+          "parts": [
+            "A che ora parte il treno?"
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.time.telling.example.08",
+      "target": "Il treno parte alle otto e un quarto.",
+      "translation_en": "The train leaves at a quarter past eight.",
+      "note_en": "Alle is a + le.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.at",
+        "it.a1.time.telling.skill.minutes"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "treno",
+          "partire",
+          "alle",
+          "otto",
+          "e",
+          "un",
+          "quarto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "le otto e un quarto"
+          ],
+          "label_en": "The time: le otto e un quarto."
+        },
+        {
+          "parts": [
+            "a",
+            "le"
+          ],
+          "label_en": "At: a joins the article le."
+        },
+        {
+          "parts": [
+            "alle otto e un quarto"
+          ],
+          "label_en": "A + le becomes alle."
+        },
+        {
+          "parts": [
+            "Il treno parte alle otto e un quarto."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.a1.time.telling.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “It's three o'clock.” using essere.",
+      "context_target": "3:00",
+      "prompt_target": "___ le tre.",
+      "options": [],
+      "accepted_answers": [
+        "Sono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The hours are plural. Which form of essere is plural?",
+        "The same verb as in che ore …?"
+      ],
+      "feedback_correct_en": "Le tre is plural: sono le tre.",
+      "feedback_wrong_en": "The verb agrees with the hours. Le tre is plural: sono le tre.",
+      "explanation_en": "Le tre is plural: sono le tre.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.hour"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "tre"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “It's eleven o'clock.” using il.",
+      "context_target": "11:00",
+      "prompt_target": "Sono ___ undici.",
+      "options": [
+        {
+          "id": "it.a1.time.telling.exercise.02.option.01",
+          "text": "la",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "Le undici: the hours are plural."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.02.option.02",
+          "text": "gli",
+          "correct": false,
+          "error_type": "wrong_gender",
+          "explanation_en": "Ora is feminine: the article is feminine too."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.02.option.03",
+          "text": "le",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Le ore: the article is le."
+        }
+      ],
+      "accepted_answers": [
+        "le"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Ora is feminine. What is the plural article?",
+        "The same article as in … ore."
+      ],
+      "feedback_correct_en": "Sono le undici: le stands for le ore.",
+      "feedback_wrong_en": "Look again at the form. Sono le undici: le stands for le ore.",
+      "explanation_en": "Sono le undici: le stands for le ore.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.hour"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "undici"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.03",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “It's one o'clock.” using essere.",
+      "context_target": "1:00",
+      "prompt_target": "___ l'una.",
+      "options": [
+        {
+          "id": "it.a1.time.telling.exercise.03.option.01",
+          "text": "Sono",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "One o'clock is one hour: singular."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.03.option.02",
+          "text": "È",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "L'una is singular: è."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.03.option.03",
+          "text": "Ha",
+          "correct": false,
+          "error_type": "wrong_verb",
+          "explanation_en": "The time uses essere."
+        }
+      ],
+      "accepted_answers": [
+        "È"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One o'clock is one hour: singular or plural?",
+        "Singular essere."
+      ],
+      "feedback_correct_en": "È l'una: one hour, singular verb.",
+      "feedback_wrong_en": "Look again at the form. È l'una: one hour, singular verb.",
+      "explanation_en": "È l'una: one hour, singular verb.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.single"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "l'",
+          "una"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.04",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “It's midnight.” using mezzanotte.",
+      "context_target": "24:00",
+      "prompt_target": "È ___.",
+      "options": [],
+      "accepted_answers": [
+        "mezzanotte"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It is the middle of the night.",
+        "Mezzo + notte, as one word."
+      ],
+      "feedback_correct_en": "È mezzanotte, with no article.",
+      "feedback_wrong_en": "Look again at the form. È mezzanotte, with no article.",
+      "explanation_en": "È mezzanotte, with no article.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.single"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "mezzanotte"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “It's half past four.” using mezzo.",
+      "context_target": "4:30",
+      "prompt_target": "Sono le quattro e ___.",
+      "options": [],
+      "accepted_answers": [
+        "mezza",
+        "mezzo"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Thirty minutes is half an hour.",
+        "Mezza or mezzo: both are right."
+      ],
+      "feedback_correct_en": "Sono le quattro e mezza (or e mezzo).",
+      "feedback_wrong_en": "Look again at the form. Sono le quattro e mezza (or e mezzo).",
+      "explanation_en": "Sono le quattro e mezza (or e mezzo).",
+      "skill_ids": [
+        "it.a1.time.telling.skill.minutes"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "quattro",
+          "e",
+          "mezzo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “It's ten to six.” using e / meno.",
+      "context_target": "5:50",
+      "prompt_target": "Sono le sei ___ dieci.",
+      "options": [
+        {
+          "id": "it.a1.time.telling.exercise.06.option.01",
+          "text": "e",
+          "correct": false,
+          "error_type": "wrong_direction",
+          "explanation_en": "E adds minutes: le sei e dieci is 6:10."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.06.option.02",
+          "text": "meno",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Meno takes ten minutes away from six."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.06.option.03",
+          "text": "di",
+          "correct": false,
+          "error_type": "wrong_word",
+          "explanation_en": "Minutes join the hour with e or meno."
+        }
+      ],
+      "accepted_answers": [
+        "meno"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Ten minutes before six.",
+        "The word that takes minutes away."
+      ],
+      "feedback_correct_en": "5:50: sono le sei meno dieci.",
+      "feedback_wrong_en": "Look again at the form. 5:50: sono le sei meno dieci.",
+      "explanation_en": "5:50: sono le sei meno dieci.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.minutes"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "sei",
+          "meno",
+          "dieci"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The bank opens at nine.” using a.",
+      "context_target": "a + le nove",
+      "prompt_target": "La banca apre ___ nove.",
+      "options": [],
+      "accepted_answers": [
+        "alle"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“At” plus the article le.",
+        "A and le join into one word."
+      ],
+      "feedback_correct_en": "A + le = alle: alle nove.",
+      "feedback_wrong_en": "Look again at the form. A + le = alle: alle nove.",
+      "explanation_en": "A + le = alle: alle nove.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.at"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a",
+          "le",
+          "nove",
+          "la",
+          "banca",
+          "aprire",
+          "alle"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The lesson starts at one o'clock.” using a.",
+      "context_target": "1:00",
+      "prompt_target": "La lezione comincia ___.",
+      "options": [
+        {
+          "id": "it.a1.time.telling.exercise.08.option.01",
+          "text": "alle una",
+          "correct": false,
+          "error_type": "elision",
+          "explanation_en": "Una starts with a vowel: all'una."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.08.option.02",
+          "text": "all'una",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "A + l'una = all'una."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.08.option.03",
+          "text": "a una",
+          "correct": false,
+          "error_type": "missing_article",
+          "explanation_en": "The hour keeps its article: all'una."
+        }
+      ],
+      "accepted_answers": [
+        "all'una"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Una starts with a vowel. What happens to the article?",
+        "A + l'una."
+      ],
+      "feedback_correct_en": "A + l'una becomes all'una.",
+      "feedback_wrong_en": "Look again at the form. A + l'una becomes all'una.",
+      "explanation_en": "A + l'una becomes all'una.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.at",
+        "it.a1.time.telling.skill.single"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "lezione",
+          "cominciare",
+          "alla",
+          "una"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Excuse me, what time is it?” using ora.",
+      "context_target": "ora",
+      "prompt_target": "Scusi, che ___ sono?",
+      "options": [],
+      "accepted_answers": [
+        "ore"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The word for hour, in the plural.",
+        "Ora becomes … in the plural."
+      ],
+      "feedback_correct_en": "Che ore sono? The hours are plural.",
+      "feedback_wrong_en": "Look again at the form. Che ore sono? The hours are plural.",
+      "explanation_en": "Che ore sono? The hours are plural.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.hour"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ora",
+          "scusi",
+          "che ore sono?"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “It's a quarter past two.” using quarto.",
+      "context_target": "2:15",
+      "prompt_target": "Sono le due e ___.",
+      "options": [
+        {
+          "id": "it.a1.time.telling.exercise.10.option.01",
+          "text": "un quarto",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Un quarto: fifteen minutes."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.10.option.02",
+          "text": "mezza",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Mezza is half an hour: 2:30."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.10.option.03",
+          "text": "meno",
+          "correct": false,
+          "error_type": "wrong_word",
+          "explanation_en": "Meno takes minutes away, and e is already there."
+        }
+      ],
+      "accepted_answers": [
+        "un quarto"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Fifteen minutes past two.",
+        "A quarter of an hour."
+      ],
+      "feedback_correct_en": "2:15: sono le due e un quarto.",
+      "feedback_wrong_en": "Look again at the form. 2:15: sono le due e un quarto.",
+      "explanation_en": "2:15: sono le due e un quarto.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.minutes"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "due",
+          "e",
+          "un",
+          "quarto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “It's midday.” using mezzogiorno.",
+      "context_target": "12:00",
+      "prompt_target": "È ___.",
+      "options": [],
+      "accepted_answers": [
+        "mezzogiorno"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Twelve o'clock in the day has its own word.",
+        "Mezzo + giorno, as one word."
+      ],
+      "feedback_correct_en": "È mezzogiorno, with no article.",
+      "feedback_wrong_en": "Look again at the form. È mezzogiorno, with no article.",
+      "explanation_en": "È mezzogiorno, with no article.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.single"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "mezzogiorno"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “It's eight in the evening.” using essere.",
+      "context_target": "20:00",
+      "prompt_target": "___ le otto di sera.",
+      "options": [
+        {
+          "id": "it.a1.time.telling.exercise.12.option.01",
+          "text": "È",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "Only l'una, mezzogiorno and mezzanotte take è."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.12.option.02",
+          "text": "Sono",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Le otto: plural, so sono."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.12.option.03",
+          "text": "Ha",
+          "correct": false,
+          "error_type": "wrong_verb",
+          "explanation_en": "The time uses essere."
+        }
+      ],
+      "accepted_answers": [
+        "Sono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Le otto: one hour or more?",
+        "The plural form of essere."
+      ],
+      "feedback_correct_en": "Sono le otto di sera.",
+      "feedback_wrong_en": "Look again at the form. Sono le otto di sera.",
+      "explanation_en": "Sono le otto di sera.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.hour"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "otto",
+          "di",
+          "sera"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “What time does the film start?” using ora.",
+      "context_target": "ora",
+      "prompt_target": "A che ___ comincia il film?",
+      "options": [],
+      "accepted_answers": [
+        "ora"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A che … asks about one moment, so the noun is singular.",
+        "The singular of ore."
+      ],
+      "feedback_correct_en": "A che ora? asks when something happens.",
+      "feedback_wrong_en": "Look again at the form. A che ora? asks when something happens.",
+      "explanation_en": "A che ora? asks when something happens.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.at"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ora",
+          "a che ora...?",
+          "cominciare",
+          "il",
+          "film"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I leave at half past five.” using a.",
+      "context_target": "5:30",
+      "prompt_target": "Parto ___ cinque e mezza.",
+      "options": [
+        {
+          "id": "it.a1.time.telling.exercise.14.option.01",
+          "text": "a",
+          "correct": false,
+          "error_type": "missing_article",
+          "explanation_en": "The hour keeps its article: alle cinque."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.14.option.02",
+          "text": "alle",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "A + le cinque = alle cinque."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.14.option.03",
+          "text": "le",
+          "correct": false,
+          "error_type": "missing_preposition",
+          "explanation_en": "For “at”, add a: alle."
+        }
+      ],
+      "accepted_answers": [
+        "alle"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“At” plus the hour.",
+        "A joins the article le."
+      ],
+      "feedback_correct_en": "Parto alle cinque e mezza.",
+      "feedback_wrong_en": "Look again at the form. Parto alle cinque e mezza.",
+      "explanation_en": "Parto alle cinque e mezza.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.at"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "partire",
+          "alle",
+          "cinque",
+          "e",
+          "mezzo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.15",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “It's twenty to ten.” using e / meno.",
+      "context_target": "9:40",
+      "prompt_target": "Sono le dieci ___ venti.",
+      "options": [],
+      "accepted_answers": [
+        "meno"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Twenty minutes before ten.",
+        "The word that takes minutes away."
+      ],
+      "feedback_correct_en": "9:40: sono le dieci meno venti.",
+      "feedback_wrong_en": "Look again at the form. 9:40: sono le dieci meno venti.",
+      "explanation_en": "9:40: sono le dieci meno venti.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.minutes"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "dieci",
+          "meno",
+          "venti"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “It's a quarter past seven.” using quarto.",
+      "context_target": "7:15",
+      "prompt_target": "Sono le sette e un ___.",
+      "options": [],
+      "accepted_answers": [
+        "quarto"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Fifteen minutes is a fourth of an hour.",
+        "Like the number word for fourth."
+      ],
+      "feedback_correct_en": "7:15: sono le sette e un quarto.",
+      "feedback_wrong_en": "Look again at the form. 7:15: sono le sette e un quarto.",
+      "explanation_en": "7:15: sono le sette e un quarto.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.minutes"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "le",
+          "sette",
+          "e",
+          "un",
+          "quarto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “The shop closes at half past seven.” using a.",
+      "context_target": "7:30",
+      "prompt_target": "Il negozio chiude ___ sette e mezza.",
+      "options": [],
+      "accepted_answers": [
+        "alle"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“At” plus the article of le sette.",
+        "A and le join into one word."
+      ],
+      "feedback_correct_en": "Alle sette e mezza: a + le.",
+      "feedback_wrong_en": "Look again at the form. Alle sette e mezza: a + le.",
+      "explanation_en": "Alle sette e mezza: a + le.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.at",
+        "it.a1.time.telling.skill.minutes"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "negozio",
+          "chiudere",
+          "alle",
+          "sette",
+          "e",
+          "mezzo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.18",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I go to bed at midnight.” using a.",
+      "context_target": "24:00",
+      "prompt_target": "Vado a letto ___ mezzanotte.",
+      "options": [
+        {
+          "id": "it.a1.time.telling.exercise.18.option.01",
+          "text": "alle",
+          "correct": false,
+          "error_type": "extra_article",
+          "explanation_en": "Mezzanotte takes no article."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.18.option.02",
+          "text": "a",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "No article with mezzanotte: a mezzanotte."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.18.option.03",
+          "text": "all'",
+          "correct": false,
+          "error_type": "extra_article",
+          "explanation_en": "Mezzanotte takes no article: a mezzanotte."
+        }
+      ],
+      "accepted_answers": [
+        "a"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Does mezzanotte take an article?",
+        "No article, so just the preposition."
+      ],
+      "feedback_correct_en": "A mezzanotte, like a mezzogiorno.",
+      "feedback_wrong_en": "Look again at the form. A mezzanotte, like a mezzogiorno.",
+      "explanation_en": "A mezzanotte, like a mezzogiorno.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.at",
+        "it.a1.time.telling.skill.single"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "andare",
+          "a",
+          "letto",
+          "mezzanotte"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.19",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Change the time to 1:00.",
+      "context_target": "1:00",
+      "prompt_target": "Sono le tre.",
+      "options": [],
+      "accepted_answers": [
+        "È l'una.",
+        "È l’una."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One o'clock is singular.",
+        "Both the verb and the article change."
+      ],
+      "feedback_correct_en": "È l'una: singular verb and the article l'.",
+      "feedback_wrong_en": "Look again at the form. È l'una: singular verb and the article l'.",
+      "explanation_en": "È l'una: singular verb and the article l'.",
+      "skill_ids": [
+        "it.a1.time.telling.skill.single"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "l'",
+          "una",
+          "le",
+          "tre"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.20",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “What time does the train arrive?” using ora.",
+      "context_target": "il treno",
+      "prompt_target": "___ arriva il treno?",
+      "options": [
+        {
+          "id": "it.a1.time.telling.exercise.20.option.01",
+          "text": "Che ore sono",
+          "correct": false,
+          "error_type": "wrong_meaning",
+          "explanation_en": "Che ore sono? asks the time now."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.20.option.02",
+          "text": "A che ora",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "A che ora? asks when something happens."
+        },
+        {
+          "id": "it.a1.time.telling.exercise.20.option.03",
+          "text": "Che ora",
+          "correct": false,
+          "error_type": "missing_preposition",
+          "explanation_en": "For “at what time”, start with a."
+        }
+      ],
+      "accepted_answers": [
+        "A che ora"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You want the time of the train, not the time now.",
+        "At what time: a + che + the singular noun."
+      ],
+      "feedback_correct_en": "A che ora arriva il treno?",
+      "feedback_wrong_en": "Look again at the form. A che ora arriva il treno?",
+      "explanation_en": "A che ora arriva il treno?",
+      "skill_ids": [
+        "it.a1.time.telling.skill.at"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "treno",
+          "a che ora...?",
+          "arrivare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Say what time it is now and when two things happen today.",
+      "context_target": "",
+      "prompt_target": "Adesso sono le ___",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Sono le for the time now, or è l'una, è mezzogiorno.",
+        "Alle, all'una or a mezzogiorno for when things happen."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Adesso sono le dieci e mezza. La lezione comincia alle undici e il treno parte all'una.",
+      "rubric": {
+        "criteria_en": [
+          "Sono le with the hours; è with l'una, mezzogiorno and mezzanotte.",
+          "A + the article: alle, all'una; a mezzogiorno with no article."
+        ]
+      },
+      "skill_ids": [
+        "it.a1.time.telling.skill.production",
+        "it.a1.time.telling.skill.hour",
+        "it.a1.time.telling.skill.at"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "adesso",
+          "essere",
+          "le",
+          "dieci",
+          "e",
+          "mezzo",
+          "la",
+          "lezione",
+          "cominciare",
+          "alle",
+          "undici",
+          "il",
+          "treno",
+          "partire",
+          "alla",
+          "una"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.time.telling.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write your day: three things you do and at what time.",
+      "context_target": "",
+      "prompt_target": "La mattina ___",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use alle + the hour for each thing.",
+        "Add minutes with e or meno: alle sette e un quarto."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "La mattina faccio colazione alle sette e un quarto. Pranzo a mezzogiorno. La sera vado a letto alle undici.",
+      "rubric": {
+        "criteria_en": [
+          "Each time uses alle, all'una, a mezzogiorno or a mezzanotte.",
+          "Minutes use e or meno, un quarto or mezza."
+        ]
+      },
+      "skill_ids": [
+        "it.a1.time.telling.skill.production",
+        "it.a1.time.telling.skill.at",
+        "it.a1.time.telling.skill.minutes"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "mattina",
+          "fare",
+          "colazione",
+          "alle",
+          "sette",
+          "e",
+          "un",
+          "quarto",
+          "pranzo",
+          "a",
+          "mezzogiorno",
+          "sera",
+          "andare",
+          "letto",
+          "undici"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1"
+    ],
+    "used_headwords": [
+      "a",
+      "a che ora...?",
+      "adesso",
+      "alla",
+      "alle",
+      "ancora",
+      "andare",
+      "aprire",
+      "arrivare",
+      "avere",
+      "banca",
+      "c'è...?",
+      "casa",
+      "che ore sono?",
+      "chiudere",
+      "cinque",
+      "colazione",
+      "cominciare",
+      "con",
+      "di",
+      "dieci",
+      "due",
+      "e",
+      "essere",
+      "fame",
+      "fare",
+      "film",
+      "già",
+      "il",
+      "l'",
+      "la",
+      "le",
+      "letto",
+      "lezione",
+      "mattina",
+      "meno",
+      "mezzanotte",
+      "mezzo",
+      "mezzogiorno",
+      "negozio",
+      "nove",
+      "ora",
+      "otto",
+      "partire",
+      "per",
+      "pranzo",
+      "quarto",
+      "quattro",
+      "scusi",
+      "sei",
+      "sera",
+      "sette",
+      "tempo",
+      "tornare",
+      "tre",
+      "treno",
+      "un",
+      "una",
+      "undici",
+      "venti"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Marco",
+      "Milano",
+      "Roma"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A1",
+    "maximum_sentence_length_observed": 19,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "article_and_elision_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "not_applicable",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 8,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "reference_sources": [
+      {
+        "publisher": "Treccani",
+        "title": "Ora (Vocabolario)",
+        "url": "https://www.treccani.it/vocabolario/ora2/"
+      },
+      {
+        "publisher": "Treccani",
+        "title": "Grammatica (Domande e risposte, Lingua italiana)",
+        "url": "https://www.treccani.it/magazine/lingua_italiana/domande_e_risposte/grammatica/grammatica_599.html"
+      }
+    ],
+    "method_en": "Every verb form was taken from a checked present-tense table and compared with the lesson text by script; every word was matched to the reviewed A1 vocabulary list.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

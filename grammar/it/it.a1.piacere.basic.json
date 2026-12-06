@@ -1,0 +1,2351 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": true,
+    "required_form_keys": [
+      "indicative.present.3sg.affirmative",
+      "indicative.present.3pl.affirmative"
+    ],
+    "verbs": [
+      {
+        "id": "it:piacere",
+        "lemma": "piacere",
+        "meaning_en": "to please, to be liked",
+        "regularity": "irregular",
+        "conjugation_class": "irregular present: piacc- before -o and -iono",
+        "auxiliary": null,
+        "governed_cases_or_prepositions": [
+          "a + the person who likes it"
+        ],
+        "forms": [
+          {
+            "form_key": "indicative.present.3sg.affirmative",
+            "surface": "piace",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 3,
+              "number": "singular",
+              "polarity": "affirmative",
+              "person_pronoun": "lui / lei"
+            }
+          },
+          {
+            "form_key": "indicative.present.3pl.affirmative",
+            "surface": "piacciono",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 3,
+              "number": "plural",
+              "polarity": "affirmative",
+              "person_pronoun": "loro"
+            }
+          }
+        ],
+        "exercise_ids": [
+          "it.a1.piacere.basic.exercise.01",
+          "it.a1.piacere.basic.exercise.02",
+          "it.a1.piacere.basic.exercise.03",
+          "it.a1.piacere.basic.exercise.04",
+          "it.a1.piacere.basic.exercise.08",
+          "it.a1.piacere.basic.exercise.09",
+          "it.a1.piacere.basic.exercise.10",
+          "it.a1.piacere.basic.exercise.12",
+          "it.a1.piacere.basic.exercise.13",
+          "it.a1.piacere.basic.exercise.15",
+          "it.a1.piacere.basic.exercise.16",
+          "it.a1.piacere.basic.exercise.17",
+          "it.a1.piacere.basic.exercise.18",
+          "it.a1.piacere.basic.exercise.20",
+          "it.a1.piacere.basic.exercise.21",
+          "it.a1.piacere.basic.exercise.22"
+        ],
+        "note_en": "Only the forms for the thing liked are taught here: piace and piacciono."
+      }
+    ]
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.a1.piacere.basic",
+    "cefr": "A1",
+    "sequence": 23,
+    "module_id": "it.a1.piacere",
+    "title_target": "Mi piace, mi piacciono",
+    "title_en": "Piacere: mi piace and mi piacciono",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.a1.nouns.plural",
+      "it.a1.articles.definite_plural",
+      "it.a1.negation.non"
+    ],
+    "learning_objectives": [
+      "Say what you and other people like with piacere.",
+      "Make piacere agree with the thing liked: piace for one thing or an activity, piacciono for more than one thing.",
+      "Put the person who likes it first: mi, ti, ci, vi, or a + a name.",
+      "Put non before mi, ti, ci or vi."
+    ],
+    "scope_included": [
+      "mi, ti, ci, vi + piace or piacciono",
+      "piace + one thing or an infinitive",
+      "piacciono + more than one thing",
+      "a + a name or a person: a Marco piace …",
+      "non mi piace and ti piace?"
+    ],
+    "scope_excluded": [
+      "gli and le as pronouns",
+      "piacere in the past",
+      "the forms piaccio, piaci, piacciamo, piacete",
+      "a me, a te in depth"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.a1.piacere.basic.skill.one",
+      "description_en": "Use piace with one thing or an infinitive.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a1.piacere.basic.skill.more",
+      "description_en": "Use piacciono with more than one thing.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a1.piacere.basic.skill.person",
+      "description_en": "Choose mi, ti, ci, vi or a + a name for the person who likes it.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a1.piacere.basic.skill.negative",
+      "description_en": "Ask and say no with ti piace? and non mi piace.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a1.piacere.basic.skill.production",
+      "description_en": "Say what you and others like and don't like.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.a1.piacere.basic.step.01",
+      "title_en": "Mi piace + one thing",
+      "explanation_en": "The thing you like is the subject. One thing or an activity takes piace: mi piace il caffè, mi piace leggere.",
+      "example_ids": [
+        "it.a1.piacere.basic.example.01",
+        "it.a1.piacere.basic.example.02"
+      ],
+      "exercise_ids": [
+        "it.a1.piacere.basic.exercise.01",
+        "it.a1.piacere.basic.exercise.02"
+      ]
+    },
+    {
+      "id": "it.a1.piacere.basic.step.02",
+      "title_en": "Mi piacciono + more things",
+      "explanation_en": "More than one thing takes piacciono, with a double c: mi piacciono i gatti.",
+      "example_ids": [
+        "it.a1.piacere.basic.example.03",
+        "it.a1.piacere.basic.example.04"
+      ],
+      "exercise_ids": [
+        "it.a1.piacere.basic.exercise.03",
+        "it.a1.piacere.basic.exercise.04"
+      ]
+    },
+    {
+      "id": "it.a1.piacere.basic.step.03",
+      "title_en": "Ti, ci, vi, a Marco",
+      "explanation_en": "Mi, ti, ci and vi say who likes it. For another person use a + the name: a Marco piace il calcio.",
+      "example_ids": [
+        "it.a1.piacere.basic.example.05",
+        "it.a1.piacere.basic.example.06"
+      ],
+      "exercise_ids": [
+        "it.a1.piacere.basic.exercise.05",
+        "it.a1.piacere.basic.exercise.06"
+      ]
+    },
+    {
+      "id": "it.a1.piacere.basic.step.04",
+      "title_en": "Non mi piace, ti piace?",
+      "explanation_en": "Non goes before mi, ti, ci or vi. A question keeps the same order: ti piace?",
+      "example_ids": [
+        "it.a1.piacere.basic.example.07",
+        "it.a1.piacere.basic.example.08"
+      ],
+      "exercise_ids": [
+        "it.a1.piacere.basic.exercise.07",
+        "it.a1.piacere.basic.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Italian says what you like the other way round: the thing you like is the subject. Mi piace il caffè means “coffee pleases me”, so “I like coffee”. Use piace with one thing or with an activity (mi piace leggere) and piacciono with more than one thing (mi piacciono i gatti). The person who likes it comes first: mi (me), ti (you), ci (us), vi (you all), or a + a name: a Marco piace il calcio. For “not”, put non first: non mi piace.",
+    "rule_blocks": [
+      {
+        "id": "it.a1.piacere.basic.rule.01",
+        "heading_en": "Mi piace + one thing or an activity",
+        "explanation_en": "With piacere the thing you like is the subject, and the person who likes it comes first: mi piace il caffè, “I like coffee” (literally “coffee pleases me”). Use piace when the thing is one thing or an activity in the infinitive: mi piace leggere.",
+        "example_ids": [
+          "it.a1.piacere.basic.example.01",
+          "it.a1.piacere.basic.example.02"
+        ],
+        "pattern": "mi + piace + one thing / infinitive",
+        "usage_notes_en": [
+          "The article stays: mi piace il caffè, not mi piace caffè.",
+          "Two activities are still piace: mi piace leggere e cucinare."
+        ],
+        "common_errors_en": [
+          "Io piaccio il caffè: say mi piace il caffè.",
+          "Mi piace caffè: keep the article: il caffè."
+        ]
+      },
+      {
+        "id": "it.a1.piacere.basic.rule.02",
+        "heading_en": "Mi piacciono + more than one thing",
+        "explanation_en": "When you like more than one thing, the verb is plural: piacciono, with a double c. The verb agrees with the things liked, not with the person: mi piacciono i gatti, ci piacciono gli spaghetti.",
+        "example_ids": [
+          "it.a1.piacere.basic.example.03",
+          "it.a1.piacere.basic.example.04"
+        ],
+        "pattern": "mi + piacciono + plural noun",
+        "usage_notes_en": [
+          "Spaghetti is plural in Italian: mi piacciono gli spaghetti."
+        ],
+        "common_errors_en": [
+          "Mi piace i gatti: i gatti is plural, so piacciono.",
+          "Ci piacciamo le fragole: the verb agrees with le fragole: piacciono."
+        ]
+      },
+      {
+        "id": "it.a1.piacere.basic.rule.03",
+        "heading_en": "Who likes it: ti, ci, vi, a Marco",
+        "explanation_en": "Mi means “to me”, ti “to you”, ci “to us”, vi “to you all”. For another person, put a before the name or the noun: a Marco piace il calcio, a mia madre piace cucinare. Before a name that starts with a, you can write ad: ad Anna.",
+        "example_ids": [
+          "it.a1.piacere.basic.example.05",
+          "it.a1.piacere.basic.example.06"
+        ],
+        "pattern": "mi · ti · ci · vi · a Marco + piace / piacciono",
+        "usage_notes_en": [
+          "Piace stays piace even with two people: a Giulia e Paolo piace ballare."
+        ],
+        "common_errors_en": [
+          "Marco piace il calcio: this means Marco pleases football. Say a Marco piace il calcio."
+        ]
+      },
+      {
+        "id": "it.a1.piacere.basic.rule.04",
+        "heading_en": "Non mi piace, ti piace?",
+        "explanation_en": "For “not”, put non before mi, ti, ci or vi: non mi piace il latte. For a question, keep the same order and raise your voice: ti piace la musica? ti piacciono le fragole?",
+        "example_ids": [
+          "it.a1.piacere.basic.example.07",
+          "it.a1.piacere.basic.example.08"
+        ],
+        "pattern": "non + mi + piace … · ti piace …?",
+        "usage_notes_en": [
+          "Answer with sì, mi piace or no, non mi piace."
+        ],
+        "common_errors_en": [
+          "Mi non piace: non goes first: non mi piace."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.a1.piacere.basic.table.who",
+        "title_en": "Who likes it",
+        "columns": [
+          "Italian",
+          "English"
+        ],
+        "rows": [
+          [
+            "mi piace",
+            "I like it"
+          ],
+          [
+            "ti piace",
+            "you like it"
+          ],
+          [
+            "a Marco piace",
+            "Marco likes it"
+          ],
+          [
+            "ci piace",
+            "we like it"
+          ],
+          [
+            "vi piace",
+            "you all like it"
+          ],
+          [
+            "non mi piace",
+            "I don't like it"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      },
+      {
+        "id": "it.a1.piacere.basic.table.number",
+        "title_en": "One thing or more",
+        "columns": [
+          "Italian",
+          "English",
+          "Why"
+        ],
+        "rows": [
+          [
+            "mi piace il caffè",
+            "I like coffee",
+            "one thing: piace"
+          ],
+          [
+            "mi piace leggere",
+            "I like reading",
+            "an activity: piace"
+          ],
+          [
+            "mi piacciono i gatti",
+            "I like cats",
+            "more than one: piacciono"
+          ],
+          [
+            "mi piacciono gli spaghetti",
+            "I like spaghetti",
+            "plural noun: piacciono"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.a1.piacere.basic.context.01",
+      "type": "dialogue",
+      "setting_en": "Anna and Marco plan a dinner with friends.",
+      "lines": [
+        {
+          "speaker": "Anna",
+          "target": "Marco, ti piace la pizza?",
+          "translation_en": "Marco, do you like pizza?"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Sì, mi piace molto! E mi piacciono anche gli spaghetti.",
+          "translation_en": "Yes, I love it! And I like spaghetti too."
+        },
+        {
+          "speaker": "Anna",
+          "target": "A Giulia piace il pesce. Andiamo in un ristorante di pesce?",
+          "translation_en": "Giulia likes fish. Shall we go to a fish restaurant?"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Va bene, ma non mi piace molto il pesce.",
+          "translation_en": "OK, but I don't really like fish."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ti",
+          "piacere",
+          "la",
+          "pizza",
+          "sì",
+          "mi",
+          "molto",
+          "e",
+          "anche",
+          "gli",
+          "spaghetti",
+          "a",
+          "il",
+          "pesce",
+          "andare",
+          "in",
+          "un",
+          "ristorante",
+          "di",
+          "va bene",
+          "ma",
+          "non"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.context.02",
+      "type": "note",
+      "setting_en": "Paolo writes about his family's tastes.",
+      "lines": [
+        {
+          "speaker": "Paolo",
+          "target": "A mia madre piace cucinare.",
+          "translation_en": "My mother likes cooking."
+        },
+        {
+          "speaker": "Paolo",
+          "target": "A mio padre piacciono i film italiani.",
+          "translation_en": "My father likes Italian films."
+        },
+        {
+          "speaker": "Paolo",
+          "target": "A mia sorella piace il calcio.",
+          "translation_en": "My sister likes football."
+        },
+        {
+          "speaker": "Paolo",
+          "target": "E a me piacciono i libri.",
+          "translation_en": "And I like books."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a",
+          "mio",
+          "madre",
+          "piacere",
+          "cucinare",
+          "padre",
+          "i",
+          "film",
+          "italiano",
+          "sorella",
+          "il",
+          "calcio",
+          "e",
+          "me",
+          "libro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.a1.piacere.basic.example.01",
+      "target": "Mi piace il caffè.",
+      "translation_en": "I like coffee.",
+      "note_en": "Il caffè is one thing: piace.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.one"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mi",
+          "piacere",
+          "il",
+          "caffè"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "il caffè"
+          ],
+          "label_en": "Start with what you like: il caffè."
+        },
+        {
+          "parts": [
+            "mi",
+            "piace"
+          ],
+          "label_en": "One thing: piace. Mi says it pleases me."
+        },
+        {
+          "parts": [
+            "mi piace il caffè"
+          ],
+          "label_en": "Who likes it, piace, then the thing."
+        },
+        {
+          "parts": [
+            "Mi piace il caffè."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.piacere.basic.example.02",
+      "target": "Mi piace leggere la sera.",
+      "translation_en": "I like reading in the evening.",
+      "note_en": "An activity counts as one thing: piace.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.one"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mi",
+          "piacere",
+          "leggere",
+          "la",
+          "sera"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "leggere"
+          ],
+          "label_en": "Start with the activity: leggere."
+        },
+        {
+          "parts": [
+            "mi",
+            "piace"
+          ],
+          "label_en": "An infinitive takes piace."
+        },
+        {
+          "parts": [
+            "mi piace leggere"
+          ],
+          "label_en": "Mi piace + infinitive."
+        },
+        {
+          "parts": [
+            "Mi piace leggere la sera."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.piacere.basic.example.03",
+      "target": "Mi piacciono i gatti.",
+      "translation_en": "I like cats.",
+      "note_en": "I gatti is plural: piacciono.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.more"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mi",
+          "piacere",
+          "i",
+          "gatto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "i gatti"
+          ],
+          "label_en": "Start with what you like: i gatti, plural."
+        },
+        {
+          "parts": [
+            "mi",
+            "piacciono"
+          ],
+          "label_en": "More than one thing: piacciono."
+        },
+        {
+          "parts": [
+            "mi piacciono i gatti"
+          ],
+          "label_en": "The verb agrees with i gatti."
+        },
+        {
+          "parts": [
+            "Mi piacciono i gatti."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.piacere.basic.example.04",
+      "target": "Ci piacciono gli spaghetti.",
+      "translation_en": "We like spaghetti.",
+      "note_en": "Gli spaghetti is plural, so piacciono. Ci means “to us”.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.more",
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ci",
+          "piacere",
+          "gli",
+          "spaghetti"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "gli spaghetti"
+          ],
+          "label_en": "Spaghetti is plural in Italian."
+        },
+        {
+          "parts": [
+            "ci",
+            "piacciono"
+          ],
+          "label_en": "Ci: to us. Plural thing: piacciono."
+        },
+        {
+          "parts": [
+            "ci piacciono gli spaghetti"
+          ],
+          "label_en": "Ci, piacciono, then the thing."
+        },
+        {
+          "parts": [
+            "Ci piacciono gli spaghetti."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.piacere.basic.example.05",
+      "target": "A Marco piace il calcio.",
+      "translation_en": "Marco likes football.",
+      "note_en": "A + the name says who likes it.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.person",
+        "it.a1.piacere.basic.skill.one"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a",
+          "piacere",
+          "il",
+          "calcio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "Marco"
+          ],
+          "label_en": "Start with the person: Marco."
+        },
+        {
+          "parts": [
+            "a",
+            "Marco"
+          ],
+          "label_en": "Put a before the person who likes it."
+        },
+        {
+          "parts": [
+            "a Marco piace il calcio"
+          ],
+          "label_en": "Il calcio is one thing: piace."
+        },
+        {
+          "parts": [
+            "A Marco piace il calcio."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.piacere.basic.example.06",
+      "target": "Vi piace la musica italiana?",
+      "translation_en": "Do you all like Italian music?",
+      "note_en": "Vi means “to you all”. La musica is one thing: piace.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.person",
+        "it.a1.piacere.basic.skill.one"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "vi",
+          "piacere",
+          "la",
+          "musica",
+          "italiano"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "la musica italiana"
+          ],
+          "label_en": "Start with the thing: la musica italiana."
+        },
+        {
+          "parts": [
+            "vi",
+            "piace"
+          ],
+          "label_en": "Vi: to you all. One thing: piace."
+        },
+        {
+          "parts": [
+            "vi piace la musica italiana?"
+          ],
+          "label_en": "A question keeps the same order."
+        },
+        {
+          "parts": [
+            "Vi piace la musica italiana?"
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.piacere.basic.example.07",
+      "target": "Non mi piace il latte.",
+      "translation_en": "I don't like milk.",
+      "note_en": "Non goes before mi.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.negative",
+        "it.a1.piacere.basic.skill.one"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non",
+          "mi",
+          "piacere",
+          "il",
+          "latte"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "mi piace il latte"
+          ],
+          "label_en": "Start from mi piace il latte."
+        },
+        {
+          "parts": [
+            "non",
+            "mi piace"
+          ],
+          "label_en": "Put non before mi."
+        },
+        {
+          "parts": [
+            "non mi piace il latte"
+          ],
+          "label_en": "Non, mi, piace, then the thing."
+        },
+        {
+          "parts": [
+            "Non mi piace il latte."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "it.a1.piacere.basic.example.08",
+      "target": "Ti piacciono le fragole?",
+      "translation_en": "Do you like strawberries?",
+      "note_en": "Ti means “to you”. Le fragole is plural: piacciono.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.negative",
+        "it.a1.piacere.basic.skill.more"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ti",
+          "piacere",
+          "le",
+          "fragola"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "le fragole"
+          ],
+          "label_en": "Start with the thing: le fragole, plural."
+        },
+        {
+          "parts": [
+            "ti",
+            "piacciono"
+          ],
+          "label_en": "Ti: to you. Plural thing: piacciono."
+        },
+        {
+          "parts": [
+            "ti piacciono le fragole?"
+          ],
+          "label_en": "Raise your voice for the question."
+        },
+        {
+          "parts": [
+            "Ti piacciono le fragole?"
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.a1.piacere.basic.exercise.01",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I like coffee in the morning.” using piacere.",
+      "context_target": "piacere · una cosa",
+      "prompt_target": "La mattina mi ___ il caffè.",
+      "options": [],
+      "accepted_answers": [
+        "piace"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "What is liked here: one thing or more?",
+        "One thing takes the singular form."
+      ],
+      "feedback_correct_en": "Il caffè is one thing, so piace.",
+      "feedback_wrong_en": "The verb agrees with the thing liked. Il caffè is one thing, so piace.",
+      "explanation_en": "Il caffè is one thing, so piace.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.one"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "una",
+          "cosa",
+          "la",
+          "mattina",
+          "mi",
+          "il",
+          "caffè"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I like cooking.” using piacere.",
+      "context_target": "piacere · cucinare",
+      "prompt_target": "Mi ___ cucinare.",
+      "options": [
+        {
+          "id": "it.a1.piacere.basic.exercise.02.option.01",
+          "text": "piacciono",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "An infinitive counts as one thing: piace."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.02.option.02",
+          "text": "piace",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "An activity takes piace."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.02.option.03",
+          "text": "piaccio",
+          "correct": false,
+          "error_type": "wrong_person",
+          "explanation_en": "Piaccio means “I am liked”. The subject here is cucinare."
+        }
+      ],
+      "accepted_answers": [
+        "piace"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "What is liked here is an activity.",
+        "An infinitive counts as one thing."
+      ],
+      "feedback_correct_en": "Mi piace + infinitive: mi piace cucinare.",
+      "feedback_wrong_en": "Look again at the form. Mi piace + infinitive: mi piace cucinare.",
+      "explanation_en": "Mi piace + infinitive: mi piace cucinare.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.one"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "cucinare",
+          "mi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.03",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I like dogs.” using piacere.",
+      "context_target": "piacere · i cani",
+      "prompt_target": "Mi ___ i cani.",
+      "options": [],
+      "accepted_answers": [
+        "piacciono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is the thing liked one or more than one?",
+        "More than one thing takes the plural form, with a double c."
+      ],
+      "feedback_correct_en": "I cani is plural, so piacciono.",
+      "feedback_wrong_en": "Look again at the form. I cani is plural, so piacciono.",
+      "explanation_en": "I cani is plural, so piacciono.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.more"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "i",
+          "cane",
+          "mi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We like strawberries.” using piacere.",
+      "context_target": "piacere · le fragole",
+      "prompt_target": "Ci ___ le fragole.",
+      "options": [
+        {
+          "id": "it.a1.piacere.basic.exercise.04.option.01",
+          "text": "piace",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "Le fragole is plural: piacciono."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.04.option.02",
+          "text": "piacciamo",
+          "correct": false,
+          "error_type": "wrong_person",
+          "explanation_en": "Piacciamo means “we are liked”. The verb agrees with le fragole."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.04.option.03",
+          "text": "piacciono",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Le fragole is plural: piacciono."
+        }
+      ],
+      "accepted_answers": [
+        "piacciono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The verb agrees with the thing liked, not with ci.",
+        "Le fragole is plural."
+      ],
+      "feedback_correct_en": "Ci piacciono le fragole.",
+      "feedback_wrong_en": "Look again at the form. Ci piacciono le fragole.",
+      "explanation_en": "Ci piacciono le fragole.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.more",
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "le",
+          "fragola",
+          "ci"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Do you all like the sea?” with the word for “to you all”.",
+      "context_target": "voi",
+      "prompt_target": "___ piace il mare?",
+      "options": [],
+      "accepted_answers": [
+        "Vi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You are asking a group of people.",
+        "It is two letters and starts with v."
+      ],
+      "feedback_correct_en": "Voi → vi: vi piace il mare?",
+      "feedback_wrong_en": "Look again at the form. Voi → vi: vi piace il mare?",
+      "explanation_en": "Voi → vi: vi piace il mare?",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "voi",
+          "vi",
+          "piacere",
+          "il",
+          "mare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Choose the start of “Marco likes the theatre.”",
+      "context_target": "Marco",
+      "prompt_target": "___ piace il teatro.",
+      "options": [
+        {
+          "id": "it.a1.piacere.basic.exercise.06.option.01",
+          "text": "Marco",
+          "correct": false,
+          "error_type": "missing_a",
+          "explanation_en": "Without a it means Marco pleases the theatre. Say a Marco."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.06.option.02",
+          "text": "A Marco",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "A + the person who likes it."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.06.option.03",
+          "text": "Di Marco",
+          "correct": false,
+          "error_type": "wrong_preposition",
+          "explanation_en": "Use a, not di: a Marco piace."
+        }
+      ],
+      "accepted_answers": [
+        "A Marco"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The person who likes it needs a small word in front.",
+        "It is the preposition of vado a Roma."
+      ],
+      "feedback_correct_en": "A + a name: a Marco piace il teatro.",
+      "feedback_wrong_en": "Look again at the form. A + a name: a Marco piace il teatro.",
+      "explanation_en": "A + a name: a Marco piace il teatro.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a",
+          "piacere",
+          "il",
+          "teatro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I don't like the cold.” with the word for “not”.",
+      "context_target": "io",
+      "prompt_target": "___ mi piace il freddo.",
+      "options": [],
+      "accepted_answers": [
+        "Non"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Where does the negative go with piacere?",
+        "It comes before mi."
+      ],
+      "feedback_correct_en": "Non goes before mi: non mi piace.",
+      "feedback_wrong_en": "Look again at the form. Non goes before mi: non mi piace.",
+      "explanation_en": "Non goes before mi: non mi piace.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.negative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "io",
+          "non",
+          "mi",
+          "piacere",
+          "il",
+          "freddo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Do you like spaghetti?” using piacere.",
+      "context_target": "piacere · gli spaghetti",
+      "prompt_target": "Ti ___ gli spaghetti?",
+      "options": [
+        {
+          "id": "it.a1.piacere.basic.exercise.08.option.01",
+          "text": "piacciono",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Gli spaghetti is plural: piacciono."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.08.option.02",
+          "text": "piace",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "Spaghetti is plural in Italian."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.08.option.03",
+          "text": "piaci",
+          "correct": false,
+          "error_type": "wrong_person",
+          "explanation_en": "Piaci means “you are liked”. The verb agrees with gli spaghetti."
+        }
+      ],
+      "accepted_answers": [
+        "piacciono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is spaghetti one thing or more in Italian?",
+        "Gli is a plural article."
+      ],
+      "feedback_correct_en": "Ti piacciono gli spaghetti?",
+      "feedback_wrong_en": "Look again at the form. Ti piacciono gli spaghetti?",
+      "explanation_en": "Ti piacciono gli spaghetti?",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.negative",
+        "it.a1.piacere.basic.skill.more"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "gli",
+          "spaghetti",
+          "ti"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.09",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Anna likes the sea.” using piacere.",
+      "context_target": "piacere · il mare",
+      "prompt_target": "Ad Anna ___ il mare.",
+      "options": [],
+      "accepted_answers": [
+        "piace"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Il mare: one thing or more?",
+        "One thing takes the singular form."
+      ],
+      "feedback_correct_en": "Il mare is one thing: piace.",
+      "feedback_wrong_en": "Look again at the form. Il mare is one thing: piace.",
+      "explanation_en": "Il mare is one thing: piace.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.one",
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "il",
+          "mare",
+          "a"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.10",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “We like the museums in Rome.” using piacere.",
+      "context_target": "piacere · i musei",
+      "prompt_target": "Ci ___ i musei di Roma.",
+      "options": [],
+      "accepted_answers": [
+        "piacciono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "I musei: one thing or more?",
+        "More than one: the form with a double c."
+      ],
+      "feedback_correct_en": "I musei is plural: piacciono.",
+      "feedback_wrong_en": "Look again at the form. I musei is plural: piacciono.",
+      "explanation_en": "I musei is plural: piacciono.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.more"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "i",
+          "museo",
+          "ci",
+          "di"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Do you like Milan?” with the word for “to you”.",
+      "context_target": "tu",
+      "prompt_target": "___ piace Milano?",
+      "options": [],
+      "accepted_answers": [
+        "Ti"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You are asking one friend.",
+        "It rhymes with mi."
+      ],
+      "feedback_correct_en": "Tu → ti: ti piace Milano?",
+      "feedback_wrong_en": "Look again at the form. Tu → ti: ti piace Milano?",
+      "explanation_en": "Tu → ti: ti piace Milano?",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "tu",
+          "ti",
+          "piacere"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “My mother likes flowers.” using piacere.",
+      "context_target": "piacere · i fiori",
+      "prompt_target": "A mia madre ___ i fiori.",
+      "options": [
+        {
+          "id": "it.a1.piacere.basic.exercise.12.option.01",
+          "text": "piace",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "I fiori is plural: piacciono."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.12.option.02",
+          "text": "piacciono",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "I fiori is plural."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.12.option.03",
+          "text": "piacciamo",
+          "correct": false,
+          "error_type": "wrong_person",
+          "explanation_en": "The verb agrees with i fiori, not with a person."
+        }
+      ],
+      "accepted_answers": [
+        "piacciono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The verb agrees with i fiori.",
+        "I fiori is plural."
+      ],
+      "feedback_correct_en": "A mia madre piacciono i fiori.",
+      "feedback_wrong_en": "Look again at the form. A mia madre piacciono i fiori.",
+      "explanation_en": "A mia madre piacciono i fiori.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.more",
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "i",
+          "fiore",
+          "a",
+          "mio",
+          "madre"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.13",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Giulia and Paolo like dancing.” using piacere.",
+      "context_target": "piacere · ballare",
+      "prompt_target": "A Giulia e Paolo ___ ballare.",
+      "options": [],
+      "accepted_answers": [
+        "piace"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The verb agrees with the thing liked, not with the people.",
+        "Ballare is an activity: one thing."
+      ],
+      "feedback_correct_en": "Ballare counts as one thing: piace, even for two people.",
+      "feedback_wrong_en": "Look again at the form. Ballare counts as one thing: piace, even for two people.",
+      "explanation_en": "Ballare counts as one thing: piace, even for two people.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.one",
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "ballare",
+          "a",
+          "e"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.14",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “We like pizza.” with the word for “to us”.",
+      "context_target": "noi",
+      "prompt_target": "___ piace la pizza.",
+      "options": [],
+      "accepted_answers": [
+        "Ci"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Who likes it here: noi.",
+        "It is two letters and starts with c."
+      ],
+      "feedback_correct_en": "Noi → ci: ci piace la pizza.",
+      "feedback_wrong_en": "Look again at the form. Noi → ci: ci piace la pizza.",
+      "explanation_en": "Noi → ci: ci piace la pizza.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "noi",
+          "ci",
+          "piacere",
+          "la",
+          "pizza"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.15",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I don't like onions.” using piacere.",
+      "context_target": "piacere · le cipolle",
+      "prompt_target": "Non mi ___ le cipolle.",
+      "options": [
+        {
+          "id": "it.a1.piacere.basic.exercise.15.option.01",
+          "text": "piace",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "Le cipolle is plural: piacciono."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.15.option.02",
+          "text": "piacciono",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Le cipolle is plural."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.15.option.03",
+          "text": "piacio",
+          "correct": false,
+          "error_type": "spelling",
+          "explanation_en": "The plural form is piacciono, with a double c."
+        }
+      ],
+      "accepted_answers": [
+        "piacciono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Le cipolle: one or more?",
+        "Plural, with a double c."
+      ],
+      "feedback_correct_en": "Non mi piacciono le cipolle.",
+      "feedback_wrong_en": "Look again at the form. Non mi piacciono le cipolle.",
+      "explanation_en": "Non mi piacciono le cipolle.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.negative",
+        "it.a1.piacere.basic.skill.more"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "le",
+          "cipolla",
+          "non",
+          "mi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.16",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Do you all like the hotel?” using piacere.",
+      "context_target": "piacere · l'albergo",
+      "prompt_target": "Vi ___ l'albergo?",
+      "options": [],
+      "accepted_answers": [
+        "piace"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "L'albergo: one or more?",
+        "One thing takes the singular form."
+      ],
+      "feedback_correct_en": "L'albergo is one thing: vi piace l'albergo?",
+      "feedback_wrong_en": "Look again at the form. L'albergo is one thing: vi piace l'albergo?",
+      "explanation_en": "L'albergo is one thing: vi piace l'albergo?",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.one",
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "l'",
+          "albergo",
+          "vi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.17",
+      "type": "conjugate",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Paolo likes going to the theatre.” using piacere.",
+      "context_target": "piacere · andare a teatro",
+      "prompt_target": "A Paolo ___ andare a teatro.",
+      "options": [],
+      "accepted_answers": [
+        "piace"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The thing liked is an activity.",
+        "An infinitive phrase counts as one thing."
+      ],
+      "feedback_correct_en": "Andare a teatro is one activity: piace.",
+      "feedback_wrong_en": "Look again at the form. Andare a teatro is one activity: piace.",
+      "explanation_en": "Andare a teatro is one activity: piace.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.one",
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "andare",
+          "a",
+          "teatro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.18",
+      "type": "conjugate",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I like Italian shoes.” using piacere.",
+      "context_target": "piacere · le scarpe",
+      "prompt_target": "Mi ___ le scarpe italiane.",
+      "options": [],
+      "accepted_answers": [
+        "piacciono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Le scarpe: one or more?",
+        "More than one: the form with a double c."
+      ],
+      "feedback_correct_en": "Le scarpe is plural: piacciono.",
+      "feedback_wrong_en": "Look again at the form. Le scarpe is plural: piacciono.",
+      "explanation_en": "Le scarpe is plural: piacciono.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.more"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "le",
+          "scarpa",
+          "mi",
+          "italiano"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.19",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I don't like the rain.” with the word for “to me”.",
+      "context_target": "io",
+      "prompt_target": "Non ___ piace la pioggia.",
+      "options": [],
+      "accepted_answers": [
+        "mi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Who doesn't like it: io.",
+        "The word for “to me” comes after non."
+      ],
+      "feedback_correct_en": "Io → mi: non mi piace la pioggia.",
+      "feedback_wrong_en": "Look again at the form. Io → mi: non mi piace la pioggia.",
+      "explanation_en": "Io → mi: non mi piace la pioggia.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.person",
+        "it.a1.piacere.basic.skill.negative"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "io",
+          "non",
+          "mi",
+          "piacere",
+          "la",
+          "pioggia"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.20",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “My grandfather really likes Rome.” using piacere.",
+      "context_target": "piacere · Roma",
+      "prompt_target": "A mio nonno ___ molto Roma.",
+      "options": [
+        {
+          "id": "it.a1.piacere.basic.exercise.20.option.01",
+          "text": "piacciono",
+          "correct": false,
+          "error_type": "wrong_number",
+          "explanation_en": "Roma is one place: piace."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.20.option.02",
+          "text": "piaccio",
+          "correct": false,
+          "error_type": "wrong_person",
+          "explanation_en": "Piaccio means “I am liked”."
+        },
+        {
+          "id": "it.a1.piacere.basic.exercise.20.option.03",
+          "text": "piace",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Roma is one place: piace."
+        }
+      ],
+      "accepted_answers": [
+        "piace"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "What is liked here: one place or more?",
+        "One place takes the singular form."
+      ],
+      "feedback_correct_en": "A mio nonno piace molto Roma.",
+      "feedback_wrong_en": "Look again at the form. A mio nonno piace molto Roma.",
+      "explanation_en": "A mio nonno piace molto Roma.",
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.one",
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "piacere",
+          "a",
+          "mio",
+          "nonno",
+          "molto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write three things you like and one thing you don't like.",
+      "context_target": "",
+      "prompt_target": "Mi piace ___",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use piace with one thing or an activity, piacciono with more than one thing.",
+        "For something you don't like, put non before mi."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Mi piace il caffè e mi piace leggere. Mi piacciono i gatti, ma non mi piace il latte.",
+      "rubric": {
+        "criteria_en": [
+          "Piace goes with one thing or an infinitive; piacciono with a plural noun.",
+          "Non comes before mi."
+        ]
+      },
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.production",
+        "it.a1.piacere.basic.skill.one",
+        "it.a1.piacere.basic.skill.more"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mi",
+          "piacere",
+          "il",
+          "caffè",
+          "e",
+          "leggere",
+          "i",
+          "gatto",
+          "ma",
+          "non",
+          "latte"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "it.a1.piacere.basic.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Ask a friend if they like something, then say what someone in your family likes.",
+      "context_target": "",
+      "prompt_target": "Ti piace ___?",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Ti piace or ti piacciono asks a friend.",
+        "A + a person says who likes it in your family."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Ti piace la musica italiana? A mia sorella piacciono i film italiani.",
+      "rubric": {
+        "criteria_en": [
+          "The question starts with ti piace or ti piacciono.",
+          "A comes before the family member: a mia sorella."
+        ]
+      },
+      "skill_ids": [
+        "it.a1.piacere.basic.skill.production",
+        "it.a1.piacere.basic.skill.person"
+      ],
+      "verb_ids": [
+        "it:piacere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ti",
+          "piacere",
+          "la",
+          "musica",
+          "italiano",
+          "a",
+          "mio",
+          "sorella",
+          "i",
+          "film"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1"
+    ],
+    "used_headwords": [
+      "a",
+      "albergo",
+      "anche",
+      "andare",
+      "ballare",
+      "caffè",
+      "calcio",
+      "cane",
+      "ci",
+      "cipolla",
+      "cosa",
+      "cucinare",
+      "di",
+      "e",
+      "film",
+      "fiore",
+      "fragola",
+      "freddo",
+      "gatto",
+      "gli",
+      "i",
+      "il",
+      "in",
+      "io",
+      "italiano",
+      "l'",
+      "la",
+      "latte",
+      "le",
+      "leggere",
+      "libro",
+      "ma",
+      "madre",
+      "mare",
+      "mattina",
+      "me",
+      "mi",
+      "mio",
+      "molto",
+      "museo",
+      "musica",
+      "noi",
+      "non",
+      "nonno",
+      "padre",
+      "pesce",
+      "piacere",
+      "pioggia",
+      "pizza",
+      "ristorante",
+      "scarpa",
+      "sera",
+      "sì",
+      "sorella",
+      "spaghetti",
+      "teatro",
+      "ti",
+      "tu",
+      "un",
+      "una",
+      "va bene",
+      "vi",
+      "voi"
+    ],
+    "target_headwords": [
+      "piacere"
+    ],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Anna",
+      "Giulia",
+      "Marco",
+      "Milano",
+      "Paolo",
+      "Roma"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A1",
+    "maximum_sentence_length_observed": 18,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "article_and_elision_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 8,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 1,
+      "checked_verb_forms": 2
+    },
+    "reference_sources": [
+      {
+        "publisher": "Treccani",
+        "title": "Piacere (Vocabolario)",
+        "url": "https://www.treccani.it/vocabolario/piacere2/"
+      },
+      {
+        "publisher": "Treccani",
+        "title": "Verbi psicologici (Enciclopedia dell'Italiano)",
+        "url": "https://www.treccani.it/enciclopedia/verbi-psicologici_(Enciclopedia-dell'Italiano)/"
+      }
+    ],
+    "method_en": "Every verb form was taken from a checked present-tense table and compared with the lesson text by script; every word was matched to the reviewed A1 vocabulary list.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

@@ -871,14 +871,55 @@
   .song-next { width:100%; margin-top:12px; }
   .song-amounts { margin:4px 0 6px; }
   .song-counts { font-size:13.5px; }
-  .song-timing { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:8px 10px;
+  .song-timing { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:8px 10px; margin:0 0 12px;
     border-radius:12px; background:var(--surface2); font-size:13.5px; line-height:1.4; }
   .song-timing > span { flex:1 1 100%; }
   .song-timing button { min-height:34px; padding:5px 12px; }
   .song-game .sentence-board { margin-top:12px; }
-  .word-cue .lyric-en { margin:10px 0 0; font-size:17px; line-height:1.4; color:var(--text); font-weight:600; }
+  .song-word-order :is(.song-head,.song-card,.song-modes,.song-source) { display:none; }
+  .song-word-order .song-video:not(.playing):not(.editing) { display:none; }
+  .song-view[data-mode="order"] .song-video.playing { position:static; }
+  .song-word-order .song-video.playing { padding:0; margin-bottom:4px; }
+  .song-word-order .song-video-tools { display:none; }
+  .song-word-round { padding:0 0 4px; }
+  .song-word-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 6px; }
+  .song-word-progress { padding:4px 10px; border-radius:99px; font-size:13px; font-weight:750;
+    color:var(--text); background:color-mix(in srgb, var(--a-songs) 22%, var(--surface));
+    font-variant-numeric:tabular-nums; }
+  .song-word-order:not(:has(.song-video.ready)) .song-word-hear { display:none; }
+  .song-word-hear { min-height:34px; padding:4px 10px; font-size:13px; }
+  .song-word-hear svg { width:16px; height:16px; }
+  .song-word-round .word-cue .lyric-en { margin:0 0 6px; font-size:16px; line-height:1.3; color:var(--text); font-weight:600; }
+  .song-word-round .sentence-board { gap:6px; margin:0; }
+  .song-word-round :is(.sentence-zone,.sentence-bank) { min-height:0; padding:6px; gap:5px; border-radius:12px; }
+  .song-word-round .sentence-zone { min-height:54px; }
+  .song-word-round .sentence-bank:empty { display:none; }
+  .song-word-round .sentence-tile { max-width:100%; padding:6px 9px; font-size:15px; overflow-wrap:anywhere; }
+  .song-word-round .sentence-result { margin:0; }
+  #foot:has(> .song-word-footer) { padding-top:7px; padding-bottom:calc(7px + env(safe-area-inset-bottom)); }
+  .song-word-footer { flex:1 1 100%; min-width:0; display:flex; flex-direction:column; gap:5px; }
+  .song-word-footer .feedback { margin:0; font-size:13.5px; }
+  .song-word-footer .feedback:empty { display:none; }
+  .song-word-actions { display:flex; gap:8px; }
+  .song-word-actions button { min-height:44px; padding:7px 12px; }
+  @media (max-width:600px), (max-height:720px) {
+    .song-word-order .song-player { --song-video-scale:.75; position:relative; align-self:center;
+      width:min(100%, calc(360px * var(--song-video-scale))); min-height:0; aspect-ratio:360/203; }
+    .song-word-order .song-player iframe { position:absolute; top:0; left:50%; width:360px; height:203px;
+      transform:translateX(-50%) scale(var(--song-video-scale)); transform-origin:top center; }
+  }
+  @media (max-height:650px), (max-width:350px) {
+    .song-word-order .song-player { --song-video-scale:.64; }
+  }
+  @media (max-width:420px) {
+    #main:has(.song-word-order) { padding:6px 8px 12px; }
+    .song-word-round .sentence-tile { padding-inline:7px; }
+  }
+  @media (max-width:350px) and (max-height:650px) {
+    .song-word-order .song-player { --song-video-scale:.53; }
+    .song-word-round .sentence-tile { min-height:40px; padding:5px 6px; font-size:14.5px; }
+  }
   .song-game .feedback:empty { display:none; }
-  .song-game .sentence-result .lyric-en { margin:3px 0 0; font-weight:500; }
   @keyframes song-shake { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
   .qcard .qtext { font-size:19px; font-weight:600; line-height:1.45; }
   .qcard .prompt { margin-bottom:6px; }
@@ -4699,13 +4740,17 @@ async function openSong(record) {
     const previous = player;
     if (videoReady) paused = Math.max(0, position());
     player = null; videoReady = false; pausedForWord = false; seek = null; stopAt = null;
+    video.classList.remove("ready");
     if (previous) { try { previous.destroy(); } catch { /* already gone */ } }
   }
-  function videoPicker(problem) {
+  function videoPicker(problem, editing = false) {
     if (videoReady) pause();
     releaseVideo();
     gapPlayback?.reset();
     video.classList.remove("playing");
+    video.classList.toggle("editing", editing || !!problem);
+    timing.replaceChildren();
+    paintTiming();
     play.style.display = "";
     const link = el("input");
     link.type = "url"; link.placeholder = "Paste the YouTube link";
@@ -4734,17 +4779,23 @@ async function openSong(record) {
   // timed to, LRCLIB is asked for the same song timed to the video's length.
   // Failing that, a longer video is taken to open with an intro: the lyrics
   // wait the difference, and the learner says they keep time or taps First
-  // line now as the singing starts. The bar sits with the pinned video, so it
-  // stays in view as the lyrics move, and what is settled is remembered for
-  // the song and video.
+  // line now as the singing starts. The notice scrolls with the lyrics,
+  // while the timing buttons stay with the player.
   const timing = el("div", "song-timing hidden");
-  // once used, the bar goes at once and gives the lyrics their room back;
-  // a toast says what was kept
+  let lyricsMode = true;
+  function paintTiming() {
+    timing.classList.toggle("hidden", !lyricsMode || !timing.childElementCount);
+  }
   function settleTiming(text) {
-    keepSync();
     timing.replaceChildren();
-    timing.classList.add("hidden");
+    paintTiming();
     flash(text);
+  }
+  const firstLyric = lines.findIndex(line => line.text && line.time !== null);
+  function alignFirstLine() {
+    if (!videoReady) return flash("Wait for the video to load, then tap it as the singing starts.");
+    syncTo(firstLyric);
+    settleTiming("Lined up and remembered for this video.");
   }
   async function checkLength(id, stillOpen) {
     if (!timed || !record.duration) return;
@@ -4766,11 +4817,6 @@ async function openSong(record) {
     } catch { /* LRCLIB is busy: the learner lines them up */ }
     if (!stillOpen()) return;
     const kept = (prefs.songs?.sync || {})[record.id]?.video === id;   // lined up before, or just now
-    const first = lines.findIndex(line => line.text && line.time !== null);
-    const firstNow = button("First line now", "soft small", () => {
-      syncTo(first);
-      settleTiming("Lined up and remembered for this video.");
-    });
     const lengths = `This video is ${clockText(length)}, the lyrics ${clockText(record.duration)}.`;
     if (other) {
       timing.replaceChildren(el("span", "", esc(lengths) + ` LRCLIB has them timed to ${clockText(other.duration)}` +
@@ -4779,19 +4825,21 @@ async function openSong(record) {
           prefs.songs = { ...(prefs.songs || {}), videos: { ...(prefs.songs?.videos || {}), [other.id]: id } };
           savePrefs();
           openSong(other);
-        }),
-        kept ? null : firstNow);
+        }));
     } else if (kept) return;
     else if (gap > 0) {
       offset = -gap;
       tick();
       timing.replaceChildren(el("span", "", `${esc(lengths)} The lyrics wait <b>${clockText(gap)}</b> for its intro. ` +
         "As the singing starts, tap <b>Right</b> if they keep time, or <b>First line now</b>."),
-        button("Right", "soft small", () => settleTiming("Remembered for this video.")), firstNow);
+        button("Right", "soft small", () => {
+          keepSync();
+          settleTiming("Remembered for this video.");
+        }));
     } else {
-      timing.replaceChildren(el("span", "", esc(lengths) + " Tap <b>First line now</b> as the singing starts."), firstNow);
+      timing.replaceChildren(el("span", "", esc(lengths) + " Tap <b>First line now</b> as the singing starts."));
     }
-    timing.classList.remove("hidden");
+    paintTiming();
   }
   async function playVideo(id) {
     if (videoReady) pause();
@@ -4801,7 +4849,8 @@ async function openSong(record) {
     prefs.songs = { ...(prefs.songs || {}), videos: { ...(prefs.songs?.videos || {}), [record.id]: id } };
     savePrefs();
     videoId = id;
-    timing.classList.add("hidden");
+    timing.replaceChildren();
+    paintTiming();
     const holder = el("div");
     const frame = el("div", "song-player");
     const stillOpen = () => load === videoLoad && frame.isConnected;
@@ -4809,16 +4858,11 @@ async function openSong(record) {
     // the lyrics can start a little early or late even when the video is as
     // long as their timing: First line now is always here to line them up
     const tools = el("div", "song-video-tools");
-    const first = lines.findIndex(line => line.text && line.time !== null);
-    if (timed && first >= 0)
-      tools.appendChild(button("First line now", "ghost small", () => {
-        if (!videoReady) return flash("Wait for the video to load, then tap it as the singing starts.");
-        syncTo(first);
-        if (!timing.classList.contains("hidden")) settleTiming("Lined up and remembered for this video.");
-        else flash("Lined up and remembered for this video.");
-      }));
-    tools.appendChild(button("Change video", "ghost small", () => videoPicker()));
-    video.replaceChildren(frame, timing, tools);
+    if (timed && firstLyric >= 0)
+      tools.appendChild(button("First line now", "ghost small", alignFirstLine));
+    tools.appendChild(button("Change video", "ghost small", () => videoPicker(null, true)));
+    video.replaceChildren(frame, tools);
+    video.classList.remove("editing");
     video.classList.add("playing");
     try { await loadYouTube(); }
     catch (error) { if (stillOpen()) videoPicker(error.message); return; }
@@ -4831,6 +4875,7 @@ async function openSong(record) {
           if (!stillOpen()) return;
           const kept = (prefs.songs?.sync || {})[record.id];
           videoReady = true; offset = kept && kept.video === id ? kept.offset : 0;
+          video.classList.add("ready");
           start = null;
           play.style.display = "none";
           gapPlayback?.reset();
@@ -4856,7 +4901,8 @@ async function openSong(record) {
       return;
     }
     const area = main.getBoundingClientRect();
-    const cover = video.classList.contains("playing") ? video.offsetHeight : 0;
+    const cover = video.classList.contains("playing") && getComputedStyle(video).position === "sticky"
+      ? video.offsetHeight : 0;
     const top = area.top + cover, free = area.bottom - top;
     const box = row.getBoundingClientRect();
     const room = atTop ? 8 : Math.max(8, (free - box.height) / 3);
@@ -4937,11 +4983,13 @@ async function openSong(record) {
     englishNote.classList.toggle("hidden", !englishCheck.checked);
     if (englishCheck.checked) getEnglish();
   }
-  englishCheck.addEventListener("change", () => {
-    prefs.songs = { ...(prefs.songs || {}), english: englishCheck.checked };
+  function setSongEnglish(visible) {
+    englishCheck.checked = visible;
+    prefs.songs = { ...(prefs.songs || {}), english: visible };
     savePrefs();
     paintEnglish();
-  });
+  }
+  englishCheck.addEventListener("change", () => setSongEnglish(englishCheck.checked));
   card.append(englishSwitch, englishNote);
   if (timed) {
     controls.append(play, back1, fwd1, clock);
@@ -4951,12 +4999,24 @@ async function openSong(record) {
   }
 
   /* ---- learning the song: the lyrics, or one of three games */
+  const songView = el("div", "song-view");
   const stage = el("div", "song-stage");
+  const songFooter = [button("Back", "back", songScreen), ...(timed ? [controls] : [])];
+  function leaveWordOrder() {
+    if (!songView.classList.contains("song-word-order")) return;
+    songView.classList.remove("song-word-order");
+    foot.replaceChildren(...songFooter);
+    primaryButton = foot.querySelector("button.primary");
+  }
   stage.appendChild(body);
   const MODES = [["lyrics", "Lyrics"], ["gaps", "Fill gaps"], ["order", "Order"], ["match", "Match"]];
   const modes = el("div", "segment song-modes");
   const modeButtons = MODES.map(([id, label]) => modes.appendChild(button(label, "", () => setMode(id))));
   function setMode(id) {
+    leaveWordOrder();
+    songView.dataset.mode = id;
+    lyricsMode = id === "lyrics";
+    paintTiming();
     gapPlayback = null; stopAt = null;
     rows.forEach(row => row?.classList.remove("now"));
     rows = []; current = -1;
@@ -5405,7 +5465,7 @@ async function openSong(record) {
   // order sung, as in Build sentences. Its English (when shown) is the cue,
   // and the line can be heard from the video here.
   function wordOrderGame() {
-    const box = el("div", "card song-game");
+    const box = el("div", "song-word-round");
     stage.replaceChildren(box);
     const locale = lang === "tr" ? "tr-TR" : lang || undefined;
     // a word the song writes with a capital inside a line is a name and keeps
@@ -5418,6 +5478,7 @@ async function openSong(record) {
     for (const line of lines) for (const word of wordsOf(line.text)) if (word.length > 1) songWords.set(keyOf(word), word);
     const picks = orderPlan("words", true).picks.map(x => ({ ...x.item, key: x.key, missed: x.missed }));
     if (!picks.length) {
+      box.className = "card song-game";
       box.append(el("h2", "", "Put the words in order"), el("div", "muted", "This song has no lines of three words or more."));
       return;
     }
@@ -5425,7 +5486,7 @@ async function openSong(record) {
     // at the first Check (the hint gives the first one away)
     let r = 0, clean = 0, wordsRight = 0, wordsAll = 0;
     function round() {
-      const { i, words, key: lineKey, missed: again } = picks[r];
+      const { i, words, key: lineKey } = picks[r];
       const tiles = words.map((word, n) => ({ text: shown(word, n === 0), key: keyOf(word) }));
       if (words.length >= 4) {
         const inLine = new Set(tiles.map(tile => tile.key));
@@ -5442,21 +5503,43 @@ async function openSong(record) {
       tray.setAttribute("role", "group"); tray.setAttribute("aria-label", "Your line");
       const bankBox = el("div", "sentence-bank");
       bankBox.setAttribute("role", "group"); bankBox.setAttribute("aria-label", "Words");
-      const tools = el("div", "sentence-tools");
-      const count = el("span", "count");
       const feedback = el("div", "feedback left");
       feedback.setAttribute("aria-live", "polite");
-      const hint = button("Hint", "ghost", () => {
-        hinted = true;
-        feedback.textContent = `It starts with “${tiles[0].text}”.`;
-      });
-      const reset = button("Reset", "ghost", () => { bank = bank.concat(placed); placed = []; render(); });
-      if (canHear()) tools.appendChild(button(icon("start") + "Hear it", "ghost",
-        () => playSpan(lines[i].time - 0.3, lineEnd(i) + 0.3)));
-      tools.append(hint, reset, count);
       const board = el("div", "sentence-board");
-      board.append(tray, tools, bankBox);
-      const check = button("Check", "primary song-next", checkLine);
+      board.append(tray, bankBox);
+      const check = button("Check", "primary grow", checkLine);
+      const more = button(icon("more"), "ghost", async () => {
+        const options = [[englishCheck.checked ? "Hide English" : "Show English", "english"]];
+        if (!done) {
+          options.push(["Hint", "hint"]);
+          if (placed.length) options.push(["Reset words", "reset"]);
+        }
+        if (video.classList.contains("playing")) {
+          if (timed && firstLyric >= 0) options.push(["First line now", "align"]);
+          options.push(["Change video", "video"]);
+        }
+        options.push(["Close", "", "primary"]);
+        const choice = await ask("Line options", "", options);
+        if (!more.isConnected) return;
+        if (choice === "english") setSongEnglish(!englishCheck.checked);
+        if (choice === "hint") {
+          hinted = true;
+          feedback.textContent = `It starts with “${tiles[0].text}”.`;
+        }
+        if (choice === "reset") {
+          bank = bank.concat(placed);
+          placed = [];
+          feedback.textContent = "";
+          render();
+        }
+        if (choice === "align") alignFirstLine();
+        if (choice === "video") {
+          videoPicker(null, true);
+          main.scrollTop = 0;
+        }
+        more.focus({ preventScroll: true });
+      });
+      more.setAttribute("aria-label", "Line options");
       // a word dragged to its place: between two others, or back to the words
       tileDrag(board, tray, bankBox, (key, fromTray, at) => {
         const tile = tiles[Number(key)];
@@ -5490,15 +5573,12 @@ async function openSong(record) {
       }
       function render() {
         tray.replaceChildren(); bankBox.replaceChildren();
-        if (!placed.length) tray.appendChild(el("div", "empty", "Tap the words in the order they are sung"));
+        if (!placed.length) tray.appendChild(el("div", "empty", "Your line"));
         placed.forEach(tile => tray.appendChild(tileButton(tile, true)));
         bank.forEach(tile => bankBox.appendChild(tileButton(tile, false)));
-        if (!bank.length) bankBox.appendChild(el("div", "empty", "Every word is in your line"));
         tray.classList.toggle("answering", !!placed.length);
-        count.textContent = `${placed.length} of ${words.length}`;
+        tray.setAttribute("aria-label", `Your line, ${placed.length} of ${words.length} words`);
         check.disabled = done || placed.length !== words.length;
-        reset.disabled = done || !placed.length;
-        hint.disabled = done;
       }
       function checkLine() {
         if (done || check.disabled) return;
@@ -5518,36 +5598,50 @@ async function openSong(record) {
         wordsAll += words.length;
         wordsRight += firstRight || 0;
         rememberOrder("words", lineKey, right && !attempts && !hinted);
-        if (!right) { placed = tiles.filter(tile => !tile.extra); bank = tiles.filter(tile => tile.extra); }
-        render();
         feedback.innerHTML = right
           ? `<b class="good">Right.</b>${attempts || hinted ? " You worked it out." : " First try."}`
           : `<b class="bad">Not this time.</b> Here is the line.`;
         const result = el("div", "sentence-result");
-        const said = el("div", "text");
-        said.append(document.createTextNode(lines[i].text), englishSlot(i));
-        result.appendChild(said);
+        result.appendChild(el("div", "text", esc(lines[i].text)));
         const audio = sayPair(lines[i].text);
         if (audio) result.appendChild(audio);
-        const next = button(r + 1 < picks.length ? "Next line" : "See how it went", "primary song-next", () => {
+        const next = button(r + 1 < picks.length ? "Next line" : "See how it went", "primary grow", () => {
           r++;
           if (r < picks.length) return round();
+          leaveWordOrder();
+          box.className = "card song-game";
           gameOver(box, "Put the words in order", `<b>${wordsRight} of ${wordsAll}</b> words in place at the first try, ` +
             `${clean} of ${picks.length} ${picks.length === 1 ? "line" : "lines"} whole.` +
             (clean === picks.length ? " Every one!" : ""), [], () => orderGame("words"),
             { game: "words", right: wordsRight, total: wordsAll });
         });
-        check.replaceWith(result, next);
+        board.replaceWith(result);
+        check.replaceWith(next);
+        primaryButton = next;
         playSpan(lines[i].time - 0.2, lineEnd(i) + 0.3);
       }
       const cue = el("div", "word-cue");
       cue.appendChild(englishSlot(i));
-      box.replaceChildren(el("h2", "", "Put the words in order"),
-        el("div", "muted", `Line ${r + 1} of ${picks.length}. ${again ? "Missed last time. " : ""}` +
-          "Build it as it is sung; drag a word to put it between two others."),
-        cue, board, feedback, check);
+      const meta = el("div", "song-word-meta");
+      const progress = el("span", "song-word-progress", `${r + 1}/${picks.length}`);
+      progress.setAttribute("aria-label", `Line ${r + 1} of ${picks.length}`);
+      meta.appendChild(progress);
+      if (timed) meta.appendChild(button(icon("start") + "Hear the line", "soft song-word-hear",
+        () => playSpan(lines[i].time - 0.3, lineEnd(i) + 0.3)));
+      box.replaceChildren(meta, cue, board);
+      const actions = el("div", "song-word-actions");
+      const back = button("Back", "back", () => {
+        setMode("order");
+        requestAnimationFrame(() => { if (modes.isConnected) showLine(modes, true); });
+      });
+      actions.append(back, more, check);
+      const footer = el("div", "song-word-footer");
+      footer.append(feedback, actions);
+      songView.classList.add("song-word-order");
+      foot.replaceChildren(footer);
+      primaryButton = check;
       render();
-      requestAnimationFrame(() => showLine(box, true));
+      main.scrollTop = 0;
     }
     round();
   }
@@ -5646,9 +5740,9 @@ async function openSong(record) {
   }
 
   setMode("lyrics");
-  const nodes = [head, video, card, modes, stage,
-    el("div", "muted song-note", "Lyrics: LRCLIB (lrclib.net). Shown while the song is open; not kept.")];
-  show(nodes, [button("Back", "back", songScreen), timed ? controls : null]);
+  songView.append(head, modes, video, timing, card, stage,
+    el("div", "muted song-note song-source", "Lyrics: LRCLIB (lrclib.net). Shown while the song is open; not kept."));
+  show([songView], songFooter);
   songCleanup = () => { stopClock(); releaseVideo(); };
   if (savedVideo) playVideo(savedVideo); else videoPicker();
   paintEnglish();

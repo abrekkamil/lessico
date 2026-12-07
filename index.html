@@ -897,7 +897,12 @@
     color:var(--text); background:color-mix(in srgb, var(--a-songs) 22%, var(--surface));
     font-variant-numeric:tabular-nums; }
   .song-word-order:not(:has(.song-video.ready)) .song-word-hear { display:none; }
-  .song-word-hear { min-height:34px; padding:4px 10px; font-size:13px; }
+  .song-word-audio { display:flex; align-items:center; gap:5px; }
+  .song-word-playback { margin:0; }
+  .song-word-playback button { white-space:nowrap; }
+  .song-word-meta .song-word-playback { padding:2px; gap:2px; border-radius:10px; }
+  .song-word-meta .song-word-playback button { min-height:34px; padding:4px 7px; font-size:12px; }
+  .song-word-hear { min-height:36px; min-width:36px; padding:4px; }
   .song-word-hear svg { width:16px; height:16px; }
   .song-word-round .word-cue .lyric-en { margin:0 0 6px; font-size:16px; line-height:1.3; color:var(--text); font-weight:600; }
   .song-word-round .sentence-board { gap:6px; margin:0; }
@@ -1910,13 +1915,22 @@ const seriesOf = (rec, key) => !rec ? 0 : key === "practice"
   : key === "songs" ? ((rec.songs || [0])[0] + (rec.listening || [0])[0]) : (rec[key] || [0])[0];
 /* A song keeps its best and its last score for each game. */
 const SONG_GAMES = [["gaps", "Fill gaps"], ["lines", "Lines"], ["words", "Words"], ["match", "Match"]];
+function songProgressRecord(record) {
+  if (!isRecord(state.songs)) state.songs = {};
+  const id = String(record.id);
+  if (!isRecord(state.songs[id]))
+    state.songs[id] = { id, track: record.trackName || "", artist: record.artistName || "", games: {} };
+  return state.songs[id];
+}
+function songWordOrderTried(song) {
+  const { done, missed } = song?.order?.words || {};
+  return song?.word_order_tried === true || song?.games?.words?.plays > 0 ||
+    (Array.isArray(done) && done.length > 0) || (Array.isArray(missed) && missed.length > 0);
+}
 function logSong(record, game, right, total) {
   if (!state || !total) return;
   logStudy("songs", total, right);
-  if (!isRecord(state.songs)) state.songs = {};
-  const id = String(record.id), at = nowStr();
-  const song = isRecord(state.songs[id]) ? state.songs[id]
-    : (state.songs[id] = { id, track: record.trackName || "", artist: record.artistName || "", games: {} });
+  const song = songProgressRecord(record), at = nowStr();
   if (!isRecord(song.games)) song.games = {};
   const g = isRecord(song.games[game]) ? song.games[game] : (song.games[game] = { plays: 0 });
   g.plays = (g.plays || 0) + 1;
@@ -1950,6 +1964,7 @@ function mergeSong(mine, theirs) {
   const newer = (mine.at || "") > (theirs.at || "") ? mine : theirs;
   return { id: newer.id || mine.id, track: newer.track || mine.track || theirs.track,
            artist: newer.artist || mine.artist || theirs.artist, at: newer.at, games,
+           ...(songWordOrderTried(mine) || songWordOrderTried(theirs) ? { word_order_tried: true } : {}),
            ...(Object.keys(order).length ? { order } : {}) };
 }
 // "today", "yesterday", "3 days ago", for a stamp from nowStr()
@@ -4740,6 +4755,7 @@ async function openSong(record) {
   let videoLoad = 0, timer = null, seek = null;
   // Other games can play a short clip. Fill gaps manages its own pauses.
   let stopAt = null, spanAt = 0, gapPlayback = null;
+  let wordClipWhenReady = null;
   // a tapped word pauses the video here, and it plays on when the word's
   // sheet closes (a song playing elsewhere cannot be paused from here)
   let pausedForWord = false;
@@ -4815,6 +4831,17 @@ async function openSong(record) {
     stopAt = to; spanAt = performance.now();
     playFrom(from);
   }
+  function pauseWordOrderVideo() {
+    wordClipWhenReady = null;
+    if (!canHear()) return;
+    const status = videoState();
+    const wasPlaying = stopAt !== null || status === YT.PlayerState.PLAYING || status === YT.PlayerState.BUFFERING;
+    stopAt = null;
+    seek = null;
+    if (wasPlaying) {
+      try { player.pauseVideo(); } catch { /* the player is gone */ }
+    }
+  }
 
   // the song's video, played here: found on YouTube by the learner, its
   // link pasted once and remembered on this device for this song
@@ -4825,6 +4852,7 @@ async function openSong(record) {
     const previous = player;
     if (videoReady) paused = Math.max(0, position());
     player = null; videoReady = false; pausedForWord = false; seek = null; stopAt = null;
+    wordClipWhenReady = null;
     video.classList.remove("ready");
     if (previous) { try { previous.destroy(); } catch { /* already gone */ } }
   }
@@ -4965,9 +4993,19 @@ async function openSong(record) {
           play.style.display = "none";
           gapPlayback?.reset();
           pollClock();
+          const playWordClip = wordClipWhenReady;
+          wordClipWhenReady = null;
+          playWordClip?.();
           checkLength(id, stillOpen);
         },
         onStateChange: () => { if (stillOpen() && videoReady) tick(); },
+        onAutoplayBlocked: () => {
+          if (stillOpen() && songView.classList.contains("song-word-order")) {
+            stopAt = null;
+            seek = null;
+            flash("Tap Hear the line to play it.");
+          }
+        },
         onError: event => {
           if (stillOpen()) videoPicker([101, 150].includes(event.data)
             ? "This video's owner does not allow it to play inside other apps. Try another link."
@@ -5089,6 +5127,7 @@ async function openSong(record) {
   const songFooter = [button("Back", "back", songScreen), ...(timed ? [controls] : [])];
   function leaveWordOrder() {
     if (!songView.classList.contains("song-word-order")) return;
+    pauseWordOrderVideo();
     songView.classList.remove("song-word-order");
     foot.replaceChildren(...songFooter);
     primaryButton = foot.querySelector("button.primary");
@@ -5402,10 +5441,8 @@ async function openSong(record) {
   }
   function keepOrder(kind, missed, done) {
     if (!state) return;
-    if (!isRecord(state.songs)) state.songs = {};
-    const id = String(record.id);
-    const song = isRecord(state.songs[id]) ? state.songs[id]
-      : (state.songs[id] = { id, track: record.trackName || "", artist: record.artistName || "", games: {} });
+    const song = songProgressRecord(record);
+    if (kind === "words" && songWordOrderTried(song)) song.word_order_tried = true;
     if (!isRecord(song.order)) song.order = {};
     song.order[kind] = { missed, done, at: nowStr() };
     song.at = song.order[kind].at;
@@ -5436,10 +5473,35 @@ async function openSong(record) {
     return { picks, all: keyed.length, missed: missed.length, doneRight };
   }
 
+  const defaultWordPlayback = () => songWordOrderTried(state?.songs?.[String(record.id)]) ? "after" : "before";
+  function wordPlaybackToggle(selected, onChange) {
+    const group = el("div", "segment song-word-playback");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "When to play the line");
+    const choices = [["before", "Play before"], ["after", "After Check"]].map(([value, label]) => {
+      const pick = button(label, "", () => {
+        if (value === selected) return;
+        selected = value;
+        paint();
+        onChange(value);
+      });
+      group.appendChild(pick);
+      return [value, pick];
+    });
+    function paint() {
+      for (const [value, pick] of choices) {
+        pick.classList.toggle("on", value === selected);
+        pick.setAttribute("aria-pressed", String(value === selected));
+      }
+    }
+    paint();
+    return group;
+  }
+
   // Order: the words of a line, or a few lines of a verse, put back in the
   // order they are sung
-  function orderGame(kind) {
-    if (kind === "words") return wordOrderGame();
+  function orderGame(kind, playback = defaultWordPlayback()) {
+    if (kind === "words") return wordOrderGame(playback);
     if (kind !== "lines") {
       const intro = el("div", "card song-game");
       const amounts = el("div", "segment song-amounts");
@@ -5455,7 +5517,7 @@ async function openSong(record) {
         savePrefs();
         paint();
       })));
-      const words = button("Words of a line", "primary", () => orderGame("words"));
+      const words = button("Words of a line", "primary", () => orderGame("words", playback));
       const verses = button("Lines of a verse", "soft", () => orderGame("lines"));
       function paint() {
         AMOUNTS.forEach(([pct], n) => amountButtons[n].classList.toggle("on", pct === amount()));
@@ -5481,6 +5543,8 @@ async function openSong(record) {
           "Lines sung again, and lines of one or two words, are left out. What you miss comes " +
           "back first next time, and what you get right waits, so each round goes on into the song."),
         el("div", "label", "How much of the song a round"), amounts, counts, memo, restart, start);
+      if (timed) start.before(el("div", "label", "Word-order playback"),
+        wordPlaybackToggle(playback, value => { playback = value; }));
       paint();
       return stage.replaceChildren(intro);
     }
@@ -5549,7 +5613,7 @@ async function openSong(record) {
   // elsewhere in the song when it has four or more, built again in the
   // order sung, as in Build sentences. Its English (when shown) is the cue,
   // and the line can be heard from the video here.
-  function wordOrderGame() {
+  function wordOrderGame(playback) {
     const box = el("div", "song-word-round");
     stage.replaceChildren(box);
     const locale = lang === "tr" ? "tr-TR" : lang || undefined;
@@ -5571,6 +5635,7 @@ async function openSong(record) {
     // at the first Check (the hint gives the first one away)
     let r = 0, clean = 0, wordsRight = 0, wordsAll = 0;
     function round() {
+      wordClipWhenReady = null;
       const { i, words, key: lineKey } = picks[r];
       const tiles = words.map((word, n) => ({ text: shown(word, n === 0), key: keyOf(word) }));
       if (words.length >= 4) {
@@ -5665,8 +5730,19 @@ async function openSong(record) {
         tray.setAttribute("aria-label", `Your line, ${placed.length} of ${words.length} words`);
         check.disabled = done || placed.length !== words.length;
       }
+      function playWordLine() {
+        if (canHear()) playSpan(lines[i].time - 0.3, lineEnd(i) + 0.3);
+        else if (timed && video.classList.contains("playing")) wordClipWhenReady = playWordLine;
+      }
       function checkLine() {
         if (done || check.disabled) return;
+        if (playback === "after") playWordLine();
+        const song = songProgressRecord(record);
+        if (song.word_order_tried !== true) {
+          song.word_order_tried = true;
+          song.at = nowStr();
+          save();
+        }
         if (firstRight === null)
           firstRight = Math.max(0, placed.filter((tile, n) => !tile.extra && tile.key === tiles[n].key).length - (hinted ? 1 : 0));
         if (!placed.some(tile => tile.extra) && placed.every((tile, n) => tile.key === tiles[n].key)) return settle(true);
@@ -5703,7 +5779,6 @@ async function openSong(record) {
         board.replaceWith(result);
         check.replaceWith(next);
         primaryButton = next;
-        playSpan(lines[i].time - 0.2, lineEnd(i) + 0.3);
       }
       const cue = el("div", "word-cue");
       cue.appendChild(englishSlot(i));
@@ -5711,8 +5786,20 @@ async function openSong(record) {
       const progress = el("span", "song-word-progress", `${r + 1}/${picks.length}`);
       progress.setAttribute("aria-label", `Line ${r + 1} of ${picks.length}`);
       meta.appendChild(progress);
-      if (timed) meta.appendChild(button(icon("start") + "Hear the line", "soft song-word-hear",
-        () => playSpan(lines[i].time - 0.3, lineEnd(i) + 0.3)));
+      if (timed) {
+        const audio = el("div", "song-word-audio");
+        const toggle = wordPlaybackToggle(playback, value => {
+          playback = value;
+          if (done) return;
+          if (playback === "before") playWordLine();
+          else pauseWordOrderVideo();
+        });
+        const hear = button(icon("start"), "soft song-word-hear", playWordLine);
+        hear.setAttribute("aria-label", "Hear the line");
+        hear.title = "Hear the line";
+        audio.append(toggle, hear);
+        meta.appendChild(audio);
+      }
       box.replaceChildren(meta, cue, board);
       const actions = el("div", "song-word-actions");
       const back = button("Back", "back", () => {
@@ -5727,6 +5814,8 @@ async function openSong(record) {
       primaryButton = check;
       render();
       main.scrollTop = 0;
+      if (playback === "before") playWordLine();
+      else pauseWordOrderVideo();
     }
     round();
   }

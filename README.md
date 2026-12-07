@@ -472,8 +472,11 @@ games. Nothing in them changes when words are due.
   can be dragged between two others, as in Build sentences), with the
   line's English as the cue when English is on. The first word loses its
   capital unless the song writes it with one elsewhere too (a name). Three
-  tries, a hint, and the finished line shown with its English and the
-  device's voice, and played from the video.
+  tries, a hint, and the finished line with its English and the device's
+  voice. With a timed video, **Play before** automatically plays each line
+  in your first round of a song. Later rounds default to **After Check**.
+  You can change the setting before or during a round and replay the line
+  with **Hear the line**.
   *Lines of a verse* takes sets of three to five lines, each from one
   verse, shuffled; they are tapped in the order sung, and each line placed
   plays from the video, with its English under it.

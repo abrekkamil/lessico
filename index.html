@@ -790,6 +790,7 @@
   .w { cursor:pointer; border-radius:5px; padding:1px 0; -webkit-user-select:none; user-select:none; }
   .k-new { box-shadow:inset 0 -2px var(--primary); }
   .k-old { background:color-mix(in srgb, var(--warn) 22%, transparent); }
+  .reading-text .k-old, .reading-key .k-old { background:var(--surface3); }
   .k-mine { color:var(--good); font-weight:650; }
   .k-due { background:color-mix(in srgb, var(--warn) 24%, transparent); }
   .w.tapped { background:var(--primary-soft); }
@@ -798,10 +799,12 @@
   .reader-grammar-controls select { flex:1 1 190px; min-width:0; width:auto; padding:8px 10px; font-size:15px; }
   .reader-grammar [aria-pressed="true"] { color:var(--primary-text); border-color:var(--a-grammar); }
   .reader-grammar .muted { margin:7px 0 0; }
-  .reader-grammar-hit { cursor:pointer; color:inherit; border-radius:4px;
-    background:color-mix(in srgb, var(--a-grammar) 25%, transparent);
-    text-decoration:underline dotted var(--a-grammar); text-underline-offset:4px; }
-  .reader-grammar-hit:focus-visible { outline:2px solid var(--a-grammar); outline-offset:2px; }
+  /* An outer grammar stroke stays visible around a vocabulary fill. */
+  .reader-grammar-hit, .reader-grammar-sample { border-radius:4px;
+    box-shadow:0 0 0 2px var(--a-grammar);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .reading-text .reader-grammar-hit { cursor:pointer; color:inherit; background:transparent; }
+  .reader-grammar-hit:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
   .reader-grammar-note > .line, .reader-grammar-note .grammar-disclosure { margin-top:12px; }
   /* songs: one lyric line per row, the playing one lit */
   .song-head { margin:4px 4px 12px; }
@@ -2289,7 +2292,7 @@ function onRung(stage) { return state.cards.filter(x => (x.stage ?? 1) === stage
    that are due, the next grammar lesson, the next text, a few sentences and a
    song. Whatever is studied counts, from a quest card or from anywhere else
    in the app, so choosing something else still moves the day along. */
-const PATH_PRACTICE = 5;
+const PATH_REVIEWS = 30, PATH_PRACTICE = 5;
 const HELLO = { tr: "Merhaba!", it: "Ciao!" };
 function todaysPath() {
   const rec = activityDays().get(todayStr()) || {};
@@ -2318,17 +2321,7 @@ function todaysPath() {
     next: "No new words waiting", more: "Add a word", moreGo: addWordScreen, have: 1, goal: 1, go: addWordScreen });
 
   // then the words that are due, as a session or as your sort & filter
-  const filtered = prefs.questReview === "filter";
-  const options = filtered ? sortFilterPrefs() : null;
-  const reviewed = reviewedToday(met, options);
-  const answered = reviewed.size;
-  const dueCards = filtered ? filteredWords(options) : state.cards.filter(card => card.stage && due(card));
-  const dueNow = dueCards.length;
-  const remaining = dueCards.filter(card => {
-    const key = wordKey(card.w);
-    return !met.has(key) && !reviewed.has(key);
-  }).length;
-  const review = () => start({ todayReview: true, filtered, omit: new Set([...met, ...reviewed]) });
+  const { filtered, dueNow, goal, have } = todayWordReview(met);
   const extraReview = filtered ? () => start({ filtered: true }) : () => start(null);
   const tomorrow = state.cards.filter(card => !card.suspended && card.stage && card.stage < 4 &&
     card.due === plusDays(1)).length;
@@ -2336,14 +2329,11 @@ function todaysPath() {
     ? { next: `${dueNow} still due`, more: `Another ${Math.min(sessionSize(), dueNow)}`, moreGo: extraReview,
         bonus: `Another ${Math.min(sessionSize(), dueNow)} words`, short: `${dueNow > 999 ? "999+" : dueNow} due` }
     : { next: `Tomorrow: ${tomorrow} due`, more: "Your words", moreGo: wordsHub };
-  if (remaining || answered) {
-    const goal = Math.max(1, Math.min(sessionSize(), answered + remaining));
-    const have = Math.min(answered, goal);
+  if (goal) {
+    const left = goal - have;
     steps.push({ ...words, title: `Review ${goal} word${goal === 1 ? "" : "s"}`,
-      detail: remaining ? `${remaining} still to review` + (filtered ? " \u00b7 your sort & filter" : "")
-        : filtered && !dueNow && c.due ? "No due words match your filters"
-        : filtered ? "Every matching word reviewed today" : "Every due word reviewed today",
-      ...wordsNext, have, goal, minutes: Math.max(1, Math.ceil((goal - have) / 6)), go: review });
+      detail: `${left} left for today's goal` + (filtered ? " \u00b7 your sort & filter" : ""),
+      ...wordsNext, have, goal, minutes: Math.max(1, Math.ceil(left / 6)), go: startTodayReview });
   } else if (filtered && c.due) {
     steps.push({ ...words, title: "No due words match your filters", detail: `${c.due} due \u00b7 change the filters`,
       next: `${c.due} due`, more: "Sort & filter", moreGo: sortFilterScreen,
@@ -2464,6 +2454,22 @@ function reviewedToday(met, options = null) {
     keys.add(key);
   }
   return keys;
+}
+function todayWordReview(met = sortedToday()) {
+  const filtered = prefs.questReview === "filter";
+  const options = filtered ? sortFilterPrefs() : null;
+  const reviewed = reviewedToday(met, options);
+  const omit = new Set([...met, ...reviewed]);
+  const dueCards = filtered ? filteredWords(options) : state.cards.filter(card => card.stage && due(card));
+  const pending = dueCards.filter(card => !omit.has(wordKey(card.w))).length;
+  const goal = Math.min(PATH_REVIEWS, reviewed.size + pending);
+  return { filtered, omit, dueNow: dueCards.length, goal, have: Math.min(reviewed.size, goal) };
+}
+function startTodayReview() {
+  const { filtered, omit, goal, have } = todayWordReview();
+  const limit = goal - have;
+  if (limit > 0) return start({ todayReview: true, filtered, omit, limit });
+  home();
 }
 function lastSortedTopic() {
   const reviews = state.reviews || [];
@@ -2942,11 +2948,12 @@ function moreScreen() {
 function buildQueue(kind) {
   // the size is the learner's to choose; up to half of it can be new words
   const size = sessionSize(), ration = Math.max(5, Math.round(size / 2));
+  const take = kind?.todayReview ? Math.min(size, kind.limit) : size;
   if (kind && kind.learn) return learnQueue(kind.learn.book, kind.learn.t);
   if (kind && kind.newWords) return newWordsBatch(kind.size || newWordsPerDay()).cards;
   if (kind && kind.filtered) {
     const cards = filteredWords(sortFilterPrefs());
-    return (kind.omit ? cards.filter(card => !kind.omit.has(wordKey(card.w))) : cards).slice(0, size);
+    return (kind.omit ? cards.filter(card => !kind.omit.has(wordKey(card.w))) : cards).slice(0, take);
   }
   let pool = state.cards.filter(c => due(c) && !c.suspended);
   if (kind && kind.sorting) {
@@ -2976,7 +2983,7 @@ function buildQueue(kind) {
   const fresh = pool.filter(c => !c.reviews).sort(() => Math.random() - 0.5).slice(0, ration);
   const all = seen.concat(fresh);
   all.sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999"));
-  const chosen = all.slice(0, size);
+  const chosen = all.slice(0, take);
   return !kind || kind.todayReview ? byTopic(chosen) : chosen;
 }
 
@@ -3097,6 +3104,16 @@ function summary(title) {
         `It opens at ${Math.ceil(words.total * OPEN_AT)}.`));
     return show(nodes, [button("Today", "back", home),
       button("Back to the text" + icon("chevron"), "primary grow", () => openText(book, t, learnt.options))]);
+  }
+  if (filter?.todayReview) {
+    const { have, goal } = todayWordReview();
+    if (goal) {
+      const left = goal - have;
+      nodes.push(el("div", "card center", `<b>Today's word quest · ${have}/${goal}</b>` +
+        `<div class="muted">${left ? `${left} left for today` : "Goal reached"}</div>`));
+      return show(nodes, [button("Back to today", left ? "back" : "primary grow", home),
+        left ? button(`Review ${Math.min(left, sessionSize())} more`, "primary grow", startTodayReview) : null]);
+    }
   }
   const more = filter && filter.newWords && state.cards.some(c => !c.stage && !c.suspended);
   show(nodes, [more ? button("More new words", "", () => startNewWords(newWordsPerDay())) : null,
@@ -3870,11 +3887,13 @@ function readText(book, t, { grammarTopic } = {}) {
     line.appendChild(button("Review them first", "small soft", () => start({ learn: { book, t } })));
     before.appendChild(line);
   }
-  const key = el("div", "key",
+  const key = el("div", "key reading-key",
     '<span><i class="k-new">new</i>key word</span><span><i class="k-old">met</i>from before</span>' +
     '<span><i class="k-mine">word</i>in your words</span><span>Tap any word</span>');
+  const grammarKey = el("span", "hidden", '<i class="reader-grammar-sample">rule</i>grammar');
+  key.insertBefore(grammarKey, key.lastElementChild);
 
-  const body = el("div", "reader");
+  const body = el("div", "reader reading-text");
   const passages = new Map(), marks = new WeakMap();
   t.p.forEach((para, i) => {
     const block = el("div", "para");
@@ -3927,6 +3946,7 @@ function readText(book, t, { grammarTopic } = {}) {
     const changed = new Set();
     for (const hit of selected?.hits || []) changed.add(`${hit[0]}:${hit[1]}`);
     selected = enabled ? row : null;
+    grammarKey.classList.toggle("hidden", !selected);
     const ranges = new Map();
     for (const [i, j, from, to] of selected?.hits || []) {
       const key = `${i}:${j}`;
@@ -7855,7 +7875,8 @@ function settingsScreen() {
   const sizes = el("div", "card");
   sizes.appendChild(el("h2", "", "Words in a session"));
   sizes.appendChild(el("div", "muted", "How many cards a session, a sorting round or free " +
-    "practice holds. Up to half of a session can be words you have not studied yet."));
+    "practice holds. Up to half of a session can be words you have not studied yet. " +
+    `Today's review goal is up to ${PATH_REVIEWS} words across sessions.`));
   const seg = el("div", "segment");
   seg.style.margin = "14px 0 0";
   const sizeButtons = SESSION_SIZES.map(n => button(String(n), n === sessionSize() ? "on" : "", () => {
@@ -8584,7 +8605,7 @@ function readingGrammarControls(panel, topics, settings, apply) {
   });
   select.setAttribute("aria-label", "Grammar topic");
   select.value = settings.topic;
-  const hint = el("div", "muted", "Tap a highlight for the rule and its tables.");
+  const hint = el("div", "muted", "Tap a purple outline for the rule and its tables.");
   const controls = el("div", "reader-grammar-controls");
   controls.append(toggle, select);
   panel.append(controls, hint);

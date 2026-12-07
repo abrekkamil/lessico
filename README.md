@@ -178,9 +178,9 @@ Another 30; Review due: a grammar lesson to review; Next: the next lesson
 or text; the last song: Another song):
 
 1. **New words**: learn 5 or 10 words still to sort, one topic at a time.
-2. **Words**: review the words that are due, one session (as many as the
-   session size in Settings), as a usual session or as your Sort & filter
-   (Settings).
+2. **Words**: review up to 30 different due words today, across as many
+   sessions as needed. Session size controls how many words you see per
+   round. Reviews can use the usual order or your Sort & filter in Settings.
 3. **Grammar**: the first unfinished lesson in course order, continuing from
    its saved step if you have started it. A lesson whose review is due is
    the quest only when every lesson is learned. Reviews are also available on

@@ -793,6 +793,16 @@
   .k-mine { color:var(--good); font-weight:650; }
   .k-due { background:color-mix(in srgb, var(--warn) 24%, transparent); }
   .w.tapped { background:var(--primary-soft); }
+  .reader-grammar { margin:0 0 16px; padding:12px; }
+  .reader-grammar-controls { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .reader-grammar-controls select { flex:1 1 190px; min-width:0; width:auto; padding:8px 10px; font-size:15px; }
+  .reader-grammar [aria-pressed="true"] { color:var(--primary-text); border-color:var(--a-grammar); }
+  .reader-grammar .muted { margin:7px 0 0; }
+  .reader-grammar-hit { cursor:pointer; color:inherit; border-radius:4px;
+    background:color-mix(in srgb, var(--a-grammar) 25%, transparent);
+    text-decoration:underline dotted var(--a-grammar); text-underline-offset:4px; }
+  .reader-grammar-hit:focus-visible { outline:2px solid var(--a-grammar); outline-offset:2px; }
+  .reader-grammar-note > .line, .reader-grammar-note .grammar-disclosure { margin-top:12px; }
   /* songs: one lyric line per row, the playing one lit */
   .song-head { margin:4px 4px 12px; }
   .song-head h1 { margin:0 0 2px; font-size:26px; line-height:1.2; }
@@ -2354,18 +2364,21 @@ function todaysPath() {
 
   const book = books[lang];
   if (book) {
-    const next = book.texts.find(t => !reading().done[t.id]);
+    const grammarTopic = grammarReadingTopicToday(topics);
+    const cards = cardIndex();
+    const related = grammarTopic && grammarReadingChoices(book, grammarTopic, grammarData.index, cards)[0];
+    const next = related?.t || book.texts.find(t => !reading().done[t.id]);
     const read = did("reading") > 0;
-    const known = next && textWords(book, next, cardIndex());
-    const open = next && textOpen(next, known);
+    const open = related ? related.open : next && textOpen(next, textWords(book, next, cards));
     steps.push({ kind: "Reading", icon: "read", colour: "var(--a-reading)",
       title: next ? next.title : "Every text read",
       next: next ? `Next: ${next.title}` : "Every text read", more: next ? "Read it" : "All texts",
       bonus: next ? `Next text: ${next.title}` : "", short: "Next text",
       detail: !next ? "Open any text to read it again"
-        : `${next.level} · ${next.title_en}` + (open ? "" : " · meet its words first"),
+        : `${next.level} · ${related ? `Practise ${grammarTopic.title_en}` : next.title_en}` +
+          (open ? "" : " · meet its words first"),
       have: read || !next ? 1 : 0, goal: 1, minutes: next ? Math.max(1, Math.round(next.size / 90)) + 2 : 0,
-      go: !next ? () => readScreen() : open ? () => readText(book, next) : () => learnFirst(book, next, known) });
+      go: !next ? () => readScreen() : () => openText(book, next, related ? { grammarTopic: grammarTopic.id } : undefined) });
   }
 
   const practised = did("sentences") + did("practice");
@@ -2984,7 +2997,7 @@ function start(kind) {
   queue = buildQueue(kind);
   index = 0; queueTag = []; retries = new Map(); practising = false; lastMiss = false;
   results = { seen: 0, correct: 0, boxes: 0, levels: 0, again: 0, met: [] };
-  quitTo = kind && kind.learn ? () => openText(kind.learn.book, kind.learn.t) : null;
+  quitTo = kind && kind.learn ? () => openText(kind.learn.book, kind.learn.t, kind.learn.options) : null;
   chrome(true);
   if (!queue.length) return summary(kind && kind.newWords ? "No new words waiting" : "Nothing is due");
   next();
@@ -3068,7 +3081,7 @@ function summary(title) {
       : `You have met ${words.seen} of the ${words.total} words in “${esc(t.title)}”. ` +
         `It opens at ${Math.ceil(words.total * OPEN_AT)}.`));
     return show(nodes, [button("Today", "back", home),
-      button("Back to the text" + icon("chevron"), "primary grow", () => openText(book, t))]);
+      button("Back to the text" + icon("chevron"), "primary grow", () => openText(book, t, learnt.options))]);
   }
   const more = filter && filter.newWords && state.cards.some(c => !c.stage && !c.suspended);
   show(nodes, [more ? button("More new words", "", () => startNewWords(newWordsPerDay())) : null,
@@ -3553,7 +3566,7 @@ function pieces(book, t, sentence) {
   return out;
 }
 function markToken(book, t, span, index) {
-  const { lemma, base } = lookupToken(book, t, span.textContent);
+  const { lemma, base } = lookupToken(book, t, span.dataset.token || span.textContent);
   span.className = "w";
   if (lemma) span.classList.add(t.fresh.includes(lemma) ? "k-new" : "k-old");
   if (index.has(wordKey(lemma || base))) span.classList.add("k-mine");
@@ -3650,9 +3663,9 @@ function textWords(book, t, index) {
            due: rows.filter(x => met(x.card) && due(x.card)) };
 }
 const textOpen = (t, words) => !!reading().done[t.id] || words.share >= OPEN_AT - 1e-9;
-function openText(book, t) {
+function openText(book, t, options) {
   const words = textWords(book, t, cardIndex());
-  return textOpen(t, words) ? readText(book, t) : learnFirst(book, t, words);
+  return textOpen(t, words) ? readText(book, t, options) : learnFirst(book, t, words, options);
 }
 /* The words the text explains that the learner's list does not have yet go
    in, waiting to be sorted, with their sentence from the text. */
@@ -3679,7 +3692,7 @@ function learnQueue(book, t) {
   return unseen.concat(words.due.map(x => x.card)).slice(0, Math.max(sessionSize(), need));
 }
 
-function learnFirst(book, t, words) {
+function learnFirst(book, t, words, options) {
   setProgress("", 0); chrome(false);
   words = words || textWords(book, t, cardIndex());
   const pct = Math.round(100 * words.share);
@@ -3709,7 +3722,7 @@ function learnFirst(book, t, words) {
     chips.appendChild(row);
   }
   // its grammar can be looked at while the words are being met
-  grammarInText(book, t).then(node => { if (node && intro.isConnected) intro.appendChild(node); });
+  grammarInText(book, t, options?.grammarTopic).then(node => { if (node && intro.isConnected) intro.appendChild(node); });
   // the same count the session will have once the missing words are in
   const deck = Math.min(words.unseen.length + words.due.length,
                         Math.max(sessionSize(), target - words.seen));
@@ -3717,7 +3730,7 @@ function learnFirst(book, t, words) {
         sectionHead("Its words"), chips], [
     button("All texts", "back", () => readScreen()),
     button(`Learn ${deck} word${deck === 1 ? "" : "s"}` + icon("chevron"),
-           "primary grow", () => start({ learn: { book, t } }))
+           "primary grow", () => start({ learn: { book, t, options } }))
   ]);
 }
 
@@ -3806,9 +3819,11 @@ async function readScreen(view) {
   show(nodes, tabBar("study"));
 }
 
-function readText(book, t) {
+function readText(book, t, { grammarTopic } = {}) {
   setProgress("", 0); chrome(false);
   if (!readSession || readSession.t !== t) readSession = { t, recall: {}, answers: [] };
+  if (grammarTopic) readSession.grammar = { enabled: true, topic: grammarTopic };
+  const grammar = readSession.grammar ||= { enabled: false, topic: "" };
   const index = cardIndex();
   const before = el("div", "card before",
     `<div class="label">Before you read</div><div>${esc(t.before)}</div>`);
@@ -3840,30 +3855,22 @@ function readText(book, t) {
     line.appendChild(button("Review them first", "small soft", () => start({ learn: { book, t } })));
     before.appendChild(line);
   }
-  // the grammar this text uses most, each a tap away; the lessons load
-  // after the text, so the chips arrive a moment later
-  grammarInText(book, t).then(node => { if (node && before.isConnected) before.appendChild(node); });
   const key = el("div", "key",
     '<span><i class="k-new">new</i>key word</span><span><i class="k-old">met</i>from before</span>' +
     '<span><i class="k-mine">word</i>in your words</span><span>Tap any word</span>');
 
   const body = el("div", "reader");
+  const passages = new Map(), marks = new WeakMap();
   t.p.forEach((para, i) => {
     const block = el("div", "para");
     block.appendChild(el("span", "pnum", String(i + 1)));
     const text = el("div", "ptext");
-    para.forEach(([sentence], j) => {
-      let last = 0;
-      for (const m of pieces(book, t, sentence)) {
-        if (m.index > last) text.appendChild(document.createTextNode(sentence.slice(last, m.index)));
-        const span = el("span", "w");
-        span.textContent = m.text;
-        Object.assign(span.dataset, { i, j, a: m.index });
-        markToken(book, t, span, index);
-        text.appendChild(span);
-        last = m.index + m.text.length;
-      }
-      text.appendChild(document.createTextNode(sentence.slice(last) + " "));
+    para.forEach(([sentence, english], j) => {
+      const node = el("span");
+      const passage = { node, sentence, english, i, j, tokens: pieces(book, t, sentence) };
+      passages.set(`${i}:${j}`, passage);
+      paintReadingSentence(book, t, passage, [], index, marks);
+      text.append(node, " ");
     });
     block.appendChild(text);
     const tools = el("div", "ptools");
@@ -3875,25 +3882,102 @@ function readText(book, t) {
     block.append(tools, english);
     body.appendChild(block);
   });
-  body.addEventListener("click", event => {
-    const span = event.target.closest(".w");
-    if (!span) return;
+  function inspectWord(span) {
     body.querySelectorAll(".w.tapped").forEach(s => s.classList.remove("tapped"));
     span.classList.add("tapped");
     tapWord(book, t, span);
+  }
+  body.addEventListener("click", event => {
+    const mark = event.target.closest(".reader-grammar-hit");
+    const span = event.target.closest(".w") || mark?.querySelector(".w");
+    if (mark && selected) {
+      const example = marks.get(mark);
+      openReadingGrammarNote(selected.entry, example, mark, span ? () => inspectWord(span) : null);
+    } else if (span) inspectWord(span);
+  });
+  body.addEventListener("keydown", event => {
+    if (!event.target.matches(".reader-grammar-hit") || !["Enter", " "].includes(event.key)) return;
+    event.preventDefault(); event.stopPropagation();
+    event.target.click();
   });
   readSession.refresh = () => {
     const now = cardIndex();
     body.querySelectorAll(".w").forEach(span => markToken(book, t, span, now));
   };
-  show([metaLine(`${t.level} · ${esc(t.title_en)}`), pageHead(esc(t.title)), before, key, body], [
+  const grammarPanel = el("div", "card reader-grammar hidden");
+  grammarPanel.setAttribute("role", "group");
+  grammarPanel.setAttribute("aria-label", "Grammar in this text");
+  let selected;
+  function paintGrammar(row, enabled) {
+    const changed = new Set();
+    for (const hit of selected?.hits || []) changed.add(`${hit[0]}:${hit[1]}`);
+    selected = enabled ? row : null;
+    const ranges = new Map();
+    for (const [i, j, from, to] of selected?.hits || []) {
+      const key = `${i}:${j}`;
+      if (!ranges.has(key)) ranges.set(key, []);
+      ranges.get(key).push([from, to]);
+      changed.add(key);
+    }
+    const cards = cardIndex();
+    for (const key of changed) {
+      const passage = passages.get(key);
+      if (passage) paintReadingSentence(book, t, passage, ranges.get(key) || [], cards, marks);
+    }
+  }
+  show([metaLine(`${t.level} · ${esc(t.title_en)}`), pageHead(esc(t.title)), before, grammarPanel, key, body], [
     button("All texts", "back", () => readScreen()),
     button("Questions" + icon("chevron"), "primary grow", () => startQuestions(book, t))
   ]);
+  readingGrammarTopics(book, t).then(topics => {
+    if (grammarPanel.isConnected && topics.length) readingGrammarControls(grammarPanel, topics, grammar, paintGrammar);
+  });
+}
+
+/* Grammar ranges can cut through a vocabulary token or span several tokens.
+   Keep the original token and its position on every visible fragment. */
+function paintReadingSentence(book, t, passage, ranges, index, marks) {
+  const { node, sentence, english, i, j, tokens } = passage;
+  const ordered = [];
+  for (const [a, b] of ranges.slice().sort((x, y) => x[0] - y[0])) {
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b <= a || b > sentence.length) continue;
+    const prev = ordered.at(-1);
+    if (prev && a < prev[1]) prev[1] = Math.max(b, prev[1]);
+    else ordered.push([a, b]);
+  }
+  function appendRange(parent, from, to) {
+    let at = from;
+    for (const token of tokens) {
+      const a = Math.max(from, token.index), b = Math.min(to, token.index + token.text.length);
+      if (a >= b) continue;
+      if (a > at) parent.append(sentence.slice(at, a));
+      const span = el("span", "w");
+      span.textContent = sentence.slice(a, b);
+      Object.assign(span.dataset, { i, j, a: token.index, token: token.text });
+      markToken(book, t, span, index);
+      parent.appendChild(span);
+      at = b;
+    }
+    if (at < to) parent.append(sentence.slice(at, to));
+  }
+  node.replaceChildren();
+  let at = 0;
+  for (const [a, b] of ordered) {
+    appendRange(node, at, a);
+    const mark = el("mark", "reader-grammar-hit");
+    mark.tabIndex = 0;
+    mark.setAttribute("role", "button");
+    mark.setAttribute("aria-label", `${sentence.slice(a, b)} · grammar note`);
+    appendRange(mark, a, b);
+    marks.set(mark, { sentence, english, a, b });
+    node.appendChild(mark);
+    at = b;
+  }
+  appendRange(node, at, sentence.length);
 }
 
 /* A bottom sheet for the reader's small questions. */
-function openSheet(nodes) {
+function openSheet(nodes, returnFocus) {
   const before = primaryButton;
   const veil = el("div", "veil");
   const box = el("div", "sheet details");
@@ -3912,6 +3996,7 @@ function openSheet(nodes) {
     document.removeEventListener("keydown", onKey, true);
     veil.remove();
     primaryButton = before;
+    if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
   }
   document.addEventListener("keydown", onKey, true);
   veil.addEventListener("click", event => { if (event.target === veil) close(); });
@@ -3941,7 +4026,7 @@ function sentenceLine(ctx, withEnglish) {
 
 function tapWord(book, t, span) {
   const [sentence, sentenceEn] = t.p[span.dataset.i][span.dataset.j];
-  const token = span.textContent;
+  const token = span.dataset.token || span.textContent;
   const hit = lookupToken(book, t, token);
   const ctx = { book, t, token, sentence, sentenceEn, at: Number(span.dataset.a), ...hit };
   const card = findCard(hit.lemma || hit.base);
@@ -7791,7 +7876,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 17;
+const GRAMMAR_ASSET_VERSION = 18;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -8209,6 +8294,62 @@ function grammarSpeakableColumn(table, index) {
    topics it uses most, and a topic knows the texts that use it, with a few
    of their sentences as examples. These are links to follow, not gates. */
 const foldApos = s => s.replace(/[’‘ʼ]/gu, "'");
+const itCliticVerb = word => word.replace(/^(?:l|m|t|s|v|c|n)'/u, "");
+const IT_AUXILIARIES = new Set("ho hai ha abbiamo avete hanno sono sei è siamo siete era eri eravamo eravate erano stato stata stati state".split(" "));
+const IT_AUX_ADVERBS = new Set("addirittura anche ancora appena certamente comunque davvero dunque finalmente già invece mai neanche neppure però poi probabilmente proprio purtroppo sempre sicuramente solo soltanto spesso veramente".split(" "));
+// Regular -ato/-uto/-ito plus irregular participles used with an auxiliary.
+// A construction such as “ha un gelato” stops at the article, not the noun.
+const IT_IRREGULAR_PARTICIPLES = [
+  "acceso aggiunto aperto apparso appeso appreso arso atteso chiesto chiuso cinto colto commesso commosso compreso concesso coperto corso cotto",
+  "deciso dedotto deluso descritto detto difeso diffuso dimesso dipinto diretto disceso disfatto disperso disteso distinto distratto distrutto diviso",
+  "eletto emerso emesso espulso espresso esteso estratto fatto finto fuso giunto imposto incluso indotto inteso interrotto introdotto invaso",
+  "letto messo morso morto mosso nascosto offerto omesso opposto parso perso pianto posto preso preteso prodotto promesso proposto protetto",
+  "raccolto raso redatto reso rimasto rimosso risolto risposto rotto sceso scelto sciolto scomparso sconfitto scoperto scorso scosso scritto sepolto",
+  "smesso sofferto sommerso soppresso sorto sorpreso sorriso sospeso sparso spento speso spinto sporto steso stretto successo svolto",
+  "teso tinto tolto tradotto tratto ucciso vinto visto volto"
+].join(" ").split(" ").map(form => form.slice(0, -1));
+const IT_IRREGULAR_PARTICIPLE = new RegExp(`(?:${IT_IRREGULAR_PARTICIPLES.join("|")})[oaie]$`, "u");
+function italianParticiple(word) {
+  return !/^(?:aiuto|appetito|fiato|marito|torto)$/u.test(word) &&
+    (/[aiu]t[oaie]$/u.test(word) || IT_IRREGULAR_PARTICIPLE.test(word));
+}
+function italianAuxiliaryContext(toks, sentence) {
+  const auxiliaries = new Set(), participles = new Set();
+  for (let k = 0; k < toks.length; k++) {
+    const tok = toks[k];
+    if (!IT_AUXILIARIES.has(itCliticVerb(tok.low))) continue;
+    for (let n = k + 1; n < toks.length; n++) {
+      const before = toks[n - 1], next = toks[n];
+      if (!/^[\s,]+$/u.test(sentence.slice(before.at + before.text.length, next.at))) break;
+      if (IT_AUX_ADVERBS.has(next.low)) continue;
+      if (italianParticiple(next.low)) {
+        auxiliaries.add(tok.at);
+        participles.add(next.at);
+      }
+      break;
+    }
+  }
+  return { auxiliaries, participles };
+}
+
+const IT_PRESENT_ENDINGS = { are: ["o", "i", "a", "iamo", "ate", "ano"],
+  ere: ["o", "i", "e", "iamo", "ete", "ono"], ire: ["o", "i", "e", "iamo", "ite", "ono"] };
+const IT_ISC_VERBS = new Set("agire capire colpire costruire definire digerire fallire finire fornire garantire guarire obbedire preferire proibire pulire reagire restituire spedire starnutire suggerire unire".split(" "));
+function italianPresentForm(lemma, form, conjugation) {
+  const family = lemma.slice(-3), stem = lemma.slice(0, -3);
+  if (!stem || !IT_PRESENT_ENDINGS[family] || /\s/u.test(lemma)) return false;
+  const isc = conjugation === "isc";
+  if (isc) return family === "ire" && (
+    ["isco", "isci", "isce", "iscono"].some(ending => form === stem + ending) ||
+    (IT_ISC_VERBS.has(lemma) && (form === stem + "iamo" || form === stem + "ite")));
+  if (IT_ISC_VERBS.has(lemma) || /^(?:andare|avere|dare|dire|dovere|essere|fare|morire|potere|riuscire|sapere|stare|uscire|venire|volere)$/u.test(lemma)) return false;
+  return IT_PRESENT_ENDINGS[family].some(ending => {
+    if (!ending.startsWith("i")) return form === stem + ending;
+    if (family === "are" && /[cg]$/u.test(stem)) return form === stem + "h" + ending;
+    if (family === "are" && stem.endsWith("i") && form === stem + ending.slice(1)) return true;
+    return form === stem + ending;
+  });
+}
 function grammarHits(book, t, spec) {
   const lang = book.lang;
   const low = s => foldApos(s.toLocaleLowerCase(lang));
@@ -8221,14 +8362,21 @@ function grammarHits(book, t, spec) {
   t.p.forEach((para, i) => para.forEach(([sentence], j) => {
     const toks = [...sentence.matchAll(WORD_RE)].map(m => ({ at: m.index, text: m[0], low: low(m[0]) }));
     const end = tok => tok.at + tok.text.length;
+    const verbContext = lang === "it" && (spec.exclude_auxiliaries || spec.present_conjugation)
+      ? italianAuxiliaryContext(toks, sentence) : null;
     // a question word counts in a question: the next . ! or ? after it is a ?
     // («Come stai?» chiede Anna.)
     const asks = at => { const stop = /[.!?]/u.exec(sentence.slice(at)); return !!stop && stop[0] === "?"; };
     toks.forEach((tok, k) => {
-      if ((words.has(tok.low) || prefixes.some(p => tok.low.startsWith(p) && tok.low.length > p.length) ||
+      const form = spec.exclude_auxiliaries ? itCliticVerb(tok.low) : tok.low;
+      const numberSix = form === "sei" && (/^(?:le|alle|dalle|delle|fino|ho|hai|ha|abbiamo|avete|hanno)$/u.test(toks[k - 1]?.low || "") ||
+        /^(?:anni|giorni|ore|mesi|minuti|secondi|settimane)$/u.test(toks[k + 1]?.low || ""));
+      const direct = words.has(form) && (!spec.exclude_auxiliaries ||
+        (!verbContext?.auxiliaries.has(tok.at) && !numberSix && tok.low !== "c'è"));
+      if ((direct || prefixes.some(p => tok.low.startsWith(p) && tok.low.length > p.length) ||
            infixes.some(x => tok.low.length > x.length + 2 && tok.low.slice(2).includes(x))) &&
           (!spec.question || asks(tok.at)))
-        return hits.push([i, j, tok.at, end(tok)]);
+        return hits.push([i, j, direct ? end(tok) - form.length : tok.at, end(tok)]);
       for (const phrase of phrases) {
         if (phrase.length < 2 || k + phrase.length > toks.length) continue;
         let same = true;
@@ -8247,6 +8395,8 @@ function grammarHits(book, t, spec) {
       if (spec.lemma_endings && !spec.lemma_endings.some(e => lemma.endsWith(e))) continue;
       if (spec.inflected && form === lemma) continue;
       if (spec.form_endings && !spec.form_endings.some(e => form.endsWith(e))) continue;
+      if (spec.present_conjugation && (verbContext?.participles.has(m.index) ||
+          !italianPresentForm(lemma, form, spec.present_conjugation))) continue;
       // the word is its dictionary form plus exactly this ending, allowing
       // the Turkish softening of a final p, ç, t or k (kitap → kitabı)
       if (spec.suffixes) {
@@ -8272,31 +8422,135 @@ function grammarLinks(book, index) {
     for (const row of rows) {
       if (!byText.has(row.t.id)) byText.set(row.t.id, []);
       // how strongly the text uses the topic, against what counts as using it
-      byText.get(row.t.id).push({ entry, weight: spec.first ? 0.5 : row.count / min });
+      byText.get(row.t.id).push({ entry, hits: row.hits, weight: spec.first ? 0.5 : row.count / min });
     }
   }
   book.grammarLinks = { index, byTopic, byText };
   return book.grammarLinks;
 }
-// where a grammar topic opened from a text goes back to
+
+function highGrammarScore(correct, total) {
+  return total > 0 && 10 * correct > 9 * total;
+}
+function grammarReadingTopicToday(topics) {
+  const today = todayStr();
+  let latest = null, latestTime = -Infinity;
+  for (const entry of topics) {
+    const test = grammarAssessment(grammarProgressOf(entry.id));
+    if (!test || localDayFromStamp(test.last_tested) !== today) continue;
+    const above90 = Number.isFinite(test.last_scored_correct) && Number.isFinite(test.last_scored_total)
+      ? highGrammarScore(test.last_scored_correct, test.last_scored_total) : test.last_score > 90;
+    const time = utcStampTime(test.last_tested);
+    if (!above90 || time <= latestTime) continue;
+    latest = entry;
+    latestTime = time;
+  }
+  return latest;
+}
+
+/* Keep a follow-up at or below the lesson's level. A topic attached to
+   starter texts without any matched examples is not a reading suggestion. */
+function grammarReadingChoices(book, entry, index, cards = cardIndex()) {
+  if (!book || !index || book.lang !== entry.language) return [];
+  const levelRank = level => LEVELS.findIndex(([id]) => id === level);
+  const ceiling = levelRank(entry.cefr);
+  const { byTopic, byText } = grammarLinks(book, index);
+  const finished = reading().done;
+  return (byTopic.get(entry.id) || []).flatMap(row => {
+    const { t, hits } = row;
+    const level = levelRank(t.level);
+    if (finished[t.id] || !hits.length || level < 0 || level > ceiling) return [];
+    const words = textWords(book, t, cards);
+    const need = Math.max(0, Math.ceil(words.total * OPEN_AT - 1e-9) - words.seen);
+    const laterRules = (byText.get(t.id) || []).filter(({ entry: other, hits }) =>
+      hits.length && other.sequence > entry.sequence && !grammarProgressOf(other.id)?.completed_at).length;
+    return [{ ...row, open: textOpen(t, words), level, need, laterRules }];
+  }).sort((a, b) => Number(b.open) - Number(a.open) || a.level - b.level ||
+    a.laterRules - b.laterRules || a.need - b.need || a.t.size - b.t.size || b.count - a.count);
+}
+
+async function grammarReadingBook(entry) {
+  const [book, index] = await Promise.all([loadBook(), loadGrammarIndex()]);
+  return book?.lang === entry.language ? { book, index } : null;
+}
+// Where a lesson opened from another screen goes back to.
 let grammarBackTo = null;
-/* The few grammar topics a text uses most, as chips that open the topic. */
-async function grammarInText(book, t) {
+async function readingGrammarTopics(book, t) {
   let index;
-  try { index = await loadGrammarIndex(); } catch { return null; }
-  const found = (grammarLinks(book, index).byText.get(t.id) || [])
-    .slice().sort((a, b) => b.weight - a.weight || a.entry.sequence - b.entry.sequence)
-    .slice(0, 4).sort((a, b) => a.entry.sequence - b.entry.sequence);
+  try { index = await loadGrammarIndex(); } catch { return []; }
+  return (grammarLinks(book, index).byText.get(t.id) || []).filter(row => row.hits?.length)
+    .sort((a, b) => b.weight - a.weight || a.entry.sequence - b.entry.sequence);
+}
+function readingGrammarControls(panel, topics, settings, apply) {
+  if (settings.topic && !topics.some(row => row.entry.id === settings.topic)) settings.enabled = false;
+  settings.topic = topics.find(row => row.entry.id === settings.topic)?.entry.id || topics[0].entry.id;
+  const toggle = button("Highlight grammar", "soft small", () => {
+    settings.enabled = !settings.enabled;
+    paint();
+  });
+  const entries = topics.slice().sort((a, b) => a.entry.sequence - b.entry.sequence);
+  const select = selectFrom(entries.map(({ entry }) => [entry.id, entry.title_en]), id => {
+    settings.topic = id;
+    paint();
+  });
+  select.setAttribute("aria-label", "Grammar topic");
+  select.value = settings.topic;
+  const hint = el("div", "muted", "Tap a highlight for the rule and its tables.");
+  const controls = el("div", "reader-grammar-controls");
+  controls.append(toggle, select);
+  panel.append(controls, hint);
+  panel.classList.remove("hidden");
+  function paint() {
+    toggle.setAttribute("aria-pressed", String(settings.enabled));
+    select.classList.toggle("hidden", !settings.enabled);
+    hint.classList.toggle("hidden", !settings.enabled);
+    apply(topics.find(row => row.entry.id === settings.topic), settings.enabled);
+  }
+  paint();
+}
+function openReadingGrammarNote(entry, example, trigger, inspectWord) {
+  const rule = el("div", "grammar-step-copy", "Loading the rule…");
+  let sample;
+  if (example) {
+    const { sentence, english, a, b } = example;
+    sample = el("div", "line");
+    const text = el("div", "txt");
+    text.appendChild(el("div", "it", markIn(sentence, a, b - a)));
+    if (english) text.appendChild(el("div", "en", esc(english)));
+    sample.appendChild(text);
+    const audio = sayButton(sentence);
+    if (audio) sample.appendChild(audio);
+  }
+  const sheet = openSheet([el("h2", "", esc(entry.title_en)), rule, sample], trigger);
+  sheet.box.classList.add("reader-grammar-note");
+  sheet.box.setAttribute("aria-label", entry.title_en);
+  if (inspectWord) sheet.actions.appendChild(button("Word meaning", "soft", () => {
+    sheet.close();
+    inspectWord();
+  }));
+  const close = button("Keep reading", "primary", sheet.close);
+  sheet.actions.appendChild(close);
+  sheet.primary(close);
+  close.focus({ preventScroll: true });
+  Promise.allSettled([loadGrammarTopic(entry), loadGrammarCharts()]).then(([topic]) => {
+    if (!sheet.box.isConnected) return;
+    rule.textContent = topic.value?.lesson?.short_explanation_en || "The brief explanation could not be loaded.";
+    const tables = grammarTablesDisclosure(grammarChartsFor(entry));
+    if (tables) sheet.actions.before(tables);
+  });
+}
+/* The topic chips on the vocabulary gate open the same in-place notes. */
+async function grammarInText(book, t, grammarTopic) {
+  const found = (await readingGrammarTopics(book, t))
+    .sort((a, b) => Number(b.entry.id === grammarTopic) - Number(a.entry.id === grammarTopic)).slice(0, 4);
   if (!found.length) return null;
   const wrap = el("div", "grammar-links");
   wrap.appendChild(el("div", "label", "Grammar in this text"));
   const row = el("div", "recall");
   for (const { entry } of found) {
     const learned = grammarProgressOf(entry.id)?.completed_at;
-    const chip = button((learned ? icon("check") : "") + esc(entry.title_target), learned ? "learned" : "", () => {
-      grammarBackTo = () => openText(book, t);
-      grammarTopicScreen(entry);
-    });
+    const chip = button((learned ? icon("check") : "") + esc(entry.title_target), learned ? "learned" : "",
+      () => openReadingGrammarNote(entry, null, chip));
     chip.title = `${entry.title_en}${learned ? " · learned" : ""}`;
     row.appendChild(chip);
   }
@@ -8314,7 +8568,7 @@ function markedSentence(sentence, ranges) {
   return html + esc(sentence.slice(at));
 }
 /* One reading text that uses a topic, as a row that opens it. */
-function grammarTextRow(book, t, count, index) {
+function grammarTextRow(book, t, count, index, entry) {
   const words = textWords(book, t, index);
   const done = reading().done[t.id];
   const colour = (LEVELS.find(([l]) => l === t.level) || [, , "var(--s1)"])[2];
@@ -8325,23 +8579,21 @@ function grammarTextRow(book, t, count, index) {
     end: done ? `<span class="badge" style="--c:var(--good)">${icon("check")}read</span>`
       : textOpen(t, words) ? icon("chevron")
       : `<span class="badge" style="--c:var(--muted)">${icon("lock")}${Math.round(100 * words.share)}%</span>`,
-    onTap: () => openText(book, t)
+    onTap: () => openText(book, t, count ? { grammarTopic: entry.id } : undefined)
   });
 }
 /* Suggest a few texts that use the topic, with readable and unread texts first. */
 async function grammarAppendContextTexts(entry, view, collapsed = false) {
   try {
-    const book = await loadBook();
-    if (view !== screenVersion || !book || book.lang !== entry.language) return;
-    grammarLinks(book, await loadGrammarIndex());
-    if (view !== screenVersion) return;
-    const rows = (book.grammarLinks && book.grammarLinks.byTopic.get(entry.id)) || [];
+    const context = await grammarReadingBook(entry);
+    if (view !== screenVersion || !context) return;
+    const { book, index } = context;
+    const cards = cardIndex();
+    const rows = grammarReadingChoices(book, entry, index, cards);
     if (!rows.length) return;
-    const index = cardIndex();
-    const rank = ({ t }) => reading().done[t.id] ? 1 : textOpen(t, textWords(book, t, index)) ? 0 : 2;
     const list = el("div", "list");
-    for (const { t, count } of [...rows].sort((a, b) => rank(a) - rank(b)).slice(0, 3))
-      list.appendChild(grammarTextRow(book, t, count, index));
+    for (const { t, count } of rows.slice(0, 3))
+      list.appendChild(grammarTextRow(book, t, count, cards, entry));
     if (collapsed) {
       const details = el("details", "card grammar-disclosure");
       details.append(el("summary", "", "Read it in context"), list);
@@ -8353,11 +8605,11 @@ async function grammarAppendContextTexts(entry, view, collapsed = false) {
 function grammarReadingNodes(book, entry) {
   const rows = (book.grammarLinks && book.grammarLinks.byTopic.get(entry.id)) || [];
   if (!rows.length) return [];
-  const nodes = [sectionHead("In your reading texts")];
+  const nodes = [sectionHead(entry.reading?.first ? "Starter texts" : "In your reading texts")];
   const index = cardIndex();
   const list = el("div", "list");
   for (const { t, count } of rows.slice(0, 6))
-    list.appendChild(grammarTextRow(book, t, count, index));
+    list.appendChild(grammarTextRow(book, t, count, index, entry));
   nodes.push(list);
   if (rows.length > 6)
     nodes.push(el("div", "muted read-note", `<span>${rows.length - 6} more texts use it too.</span>`));
@@ -9232,12 +9484,37 @@ function grammarSummary() {
       if (exercise.explanation_en) review.append(el("div", "muted", esc(exercise.explanation_en)));
     }
   }
-  show([head, stats, review], [
+  const followReading = highGrammarScore(correct, scored.length);
+  let suggested = null;
+  const readingPanel = followReading ? el("div", "card muted", "Looking for an unread text that uses this rule…") : null;
+  const next = followReading ? button("Reading", "primary grow", () => {
+    if (suggested && !reading().done[suggested.t.id])
+      return openText(suggested.book, suggested.t, { grammarTopic: run.entry.id });
+    readScreen();
+  }) : button("Retake test", "primary grow", () => grammarFinalScreen(run.plan));
+  show([head, stats, readingPanel, review], [
     button("Grammar", "back", grammarScreen),
     button("Review lesson", "", () => grammarTopicScreen(run.entry, run.topic)),
-    button("Retake test", "primary grow", () => grammarFinalScreen(run.plan))
+    next
   ]);
-  grammarAppendContextTexts(run.entry, screenVersion);
+  if (!followReading) return;
+  const view = screenVersion, collection = state;
+  grammarReadingBook(run.entry).catch(() => null).then(context => {
+    if (view !== screenVersion || collection !== state) return;
+    const row = context && grammarReadingChoices(context.book, run.entry, context.index)[0];
+    if (!row) {
+      readingPanel.textContent = context
+        ? "There are no unread texts at this level or below with a matching example."
+        : "Related readings are unavailable right now.";
+      return;
+    }
+    suggested = { book: context.book, t: row.t };
+    readingPanel.classList.remove("muted");
+    readingPanel.replaceChildren(el("h2", "", "Read in context"),
+      el("div", "", esc(row.t.title)),
+      el("div", "muted", `${esc(row.t.level)} · ${row.count} ${row.count === 1 ? "example" : "examples"} of this rule`));
+    next.textContent = row.open ? "Read this text" : "Meet its words";
+  });
 }
 
 /* --------------------------------------------------------------- guide

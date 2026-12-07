@@ -185,7 +185,9 @@ or text; the last song: Another song):
    its saved step if you have started it. A lesson whose review is due is
    the quest only when every lesson is learned. Reviews are also available on
    the done card (**Review it**) and in the dock after the daily quests.
-4. **Reading**: the next text.
+4. **Reading**: an unread text using the grammar from a final test scored
+   above 90% today, when a match is available. Otherwise it offers the next
+   text in reading order.
 5. **Sentences**: build five (free practice counts too).
 6. **Songs**: listen to a song, which counts once it has played for a minute,
    or play one of its games.
@@ -646,12 +648,16 @@ the object (-ı) purple, whose (-ın) amber, with (-la) pink.
 In Italian, masculine is blue and feminine pink, and the prepositions take the
 colour of the matching meaning: a blue, in green, da orange, di amber, con pink.
 
-Grammar and reading are linked, not gated. A text shows the grammar it uses
-most under **Grammar in this text**, one tap from the lesson, and Back
-returns to the text. The lesson reference lists the reading texts that use it, closed
-ones with their lock, and a few of their sentences with the grammar marked.
-The lesson cover and the test result also list a few texts that use the
-topic under **Read it in context**, the ones you can open first.
+**Highlight grammar** in a reading marks examples of a rule. Tap a
+highlight to see a short explanation and a table from the lesson when
+available. A reading opened from a grammar recommendation starts with the
+matching rule selected.
+
+After a final test score above 90%, **Read in context** suggests an unread
+text at the lesson's CEFR level or below with examples of that rule. The
+app favours texts you can already open and looks for fewer unfamiliar
+grammar topics later in the course. The usual vocabulary requirement
+applies. The lesson reference lists related texts and sample sentences.
 Grammar progress travels with reading through the `reading` table, so every
 device shows the same lessons learned and due, and continues a lesson from
 the last finished step.

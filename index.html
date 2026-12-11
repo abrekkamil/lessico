@@ -836,6 +836,11 @@
   .song-card .key { margin:10px 0 0; }
   .song-summary { font-size:15px; }
   .song-note { font-size:13px; margin:8px 4px; }
+  /* Videos: the saved key, and the search under the link */
+  .video-find { margin:4px 0 8px; }
+  .video-key-row { display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin:18px 0 4px; padding:10px 14px; border-radius:16px; background:var(--surface); font-size:14px; }
+  .video-key .field { margin-top:14px; }
   .lyrics .lyric { display:flex; gap:10px; align-items:baseline; padding:3px 8px; border-radius:10px;
     transition:background .2s; }
   .lyrics .lyric .ptext { font-size:18px; line-height:1.6; }
@@ -1230,6 +1235,9 @@
   .stile .sic svg { width:24px; height:24px; }
   .stile b { margin-top:16px; font-size:16.5px; font-weight:750; }
   .stile small { color:var(--muted); font-size:13px; line-height:1.35; overflow-wrap:anywhere; }
+  /* an odd last tile takes the whole row */
+  .sgrid > .stile:last-child:nth-child(odd) { grid-column:1 / -1; min-height:0; }
+  .sgrid > .stile:last-child:nth-child(odd) b { margin-top:10px; }
   /* the dock: floating, with what waits on each tab, and the next quest in the middle */
   #foot.tabs { gap:2px; margin:0 max(10px, calc(var(--gutter) - 6px)) calc(10px + env(safe-area-inset-bottom));
     padding:6px; border-radius:26px; background:var(--surface2); box-shadow:0 14px 30px -12px #000;
@@ -1797,6 +1805,7 @@ const ICONS = {
   turn: '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/>' +
         '<path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/>',
   read: '<path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5"/><path d="M9 12h7M9 15.5h7M9 8.5h3"/>',
+  video: '<rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m10.2 9.4 4.6 2.6-4.6 2.6z"/>',
   music: '<path d="M9 18V5.5l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
   start: '<path d="M7.5 4.5v15l12-7.5z"/>',
   grammar: '<path d="M4 5.5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4z"/>' +
@@ -2857,6 +2866,7 @@ function studyScreen() {
      "var(--a-grammar)", grammarScreen],
     ["music", "Songs", played ? `${played} song${played === 1 ? "" : "s"} played` : "Follow lyrics, play games",
      "var(--a-songs)", songScreen],
+    ["video", "Videos", "Follow subtitles, play games", "var(--a-songs)", videoScreen],
     ["write", "Sentences", "Put words in order", "var(--a-practice)", sentencePracticeScreen],
     ["play", "Free practice", "Any words, any game", "#ffd166", practiceScreen],
     ["table", "Grammar tables", "Every rule in colour", "var(--a-grammar)", grammarTablesScreen],
@@ -3810,6 +3820,9 @@ async function readScreen(view) {
     listen.appendChild(listItem({ lead: icobox("music", "var(--a-songs)"), title: "Songs",
       detail: "Follow a song's lyrics with your words marked, then play its games",
       end: icon("chevron"), onTap: songScreen }));
+    listen.appendChild(listItem({ lead: icobox("video", "var(--a-songs)"), title: "Videos",
+      detail: "Follow a YouTube video's subtitles line by line, then play its games",
+      end: icon("chevron"), onTap: videoScreen }));
     nodes.push(listen);
   }
 
@@ -4665,7 +4678,9 @@ async function openSong(record) {
   const view = screenVersion, request = ++songRequest;
   const book = await loadBook();
   if (view !== screenVersion || request !== songRequest) return;
-  rememberSong(record);
+  // a video's subtitles are its lines, played and practised as a song's lyrics
+  const isVideo = !!record.video, noun = isVideo ? "video" : "song", spoken = isVideo ? "said" : "sung";
+  if (!isVideo) rememberSong(record);
   const lang = speechLang() || book?.lang || "";
   const { lines, timed } = lyricLines(record);
   const glossary = book ? songGlossary(book) : { words: {}, longest: 1 };
@@ -4747,12 +4762,12 @@ async function openSong(record) {
     const mine = [...words.values()].filter(Boolean);
     const dueNow = mine.filter(due).length, missing = words.size - mine.length;
     summary.innerHTML = words.size
-      ? `This song uses <b>${words.size}</b> different words. <b>${mine.length}</b> ` +
+      ? `This ${noun} uses <b>${words.size}</b> different words. <b>${mine.length}</b> ` +
         `${mine.length === 1 ? "is" : "are"} already in your list ` +
         `(${Math.round(100 * mine.length / words.size)}%)` +
         (dueNow ? `, and <b>${dueNow}</b> of ${mine.length === 1 ? "it is" : "them are"} due today` : "") + ". " +
         (missing ? `<b>${missing}</b> ${missing === 1 ? "is" : "are"} not in your list yet.` : "Every one is in your list.")
-      : "The words of this song could not be read.";
+      : `The words of this ${noun} could not be read.`;
   }
   // a word of the song, opened as in the reader: yours, or one to add
   function openWord(i, at, token) {
@@ -4785,7 +4800,7 @@ async function openSong(record) {
   card.appendChild(summary);
   if (book && tokens >= 15 && found / tokens < 0.25)
     card.appendChild(el("div", "warm", `Few of these words are in the ${esc(languageName(book.lang))} dictionary. ` +
-      `Is this song in ${esc(languageName(book.lang))}?`));
+      `Is this ${noun} in ${esc(languageName(book.lang))}?`));
   if (!book) card.appendChild(el("div", "warm", "The reading dictionary is not available offline yet, so words are not marked."));
   card.appendChild(el("div", "key",
     '<span><i class="k-mine">word</i>in your words</span><span><i class="k-mine k-due">word</i>due today</span>' +
@@ -4890,7 +4905,7 @@ async function openSong(record) {
   // the song's video, played here: found on YouTube by the learner, its
   // link pasted once and remembered on this device for this song
   const video = el("div", "song-video");
-  const savedVideo = (prefs.songs?.videos || {})[record.id];
+  const savedVideo = record.video || (prefs.songs?.videos || {})[record.id];
   function releaseVideo() {
     videoLoad++;
     const previous = player;
@@ -4909,6 +4924,14 @@ async function openSong(record) {
     timing.replaceChildren();
     paintTiming();
     play.style.display = "";
+    if (isVideo) {
+      video.replaceChildren(el("div", "label", "The video"),
+        el("div", "warm", esc(problem || "The video is not playing.")),
+        button(icon("start") + "Try again", "soft small", () => playVideo(record.video)),
+        button("Open it on YouTube", "soft small", () =>
+          window.open(`https://www.youtube.com/watch?v=${record.video}`, "_blank", "noopener")));
+      return;
+    }
     const link = el("input");
     link.type = "url"; link.placeholder = "Paste the YouTube link";
     link.autocapitalize = "none"; link.autocomplete = "off"; link.spellcheck = false;
@@ -5015,9 +5038,11 @@ async function openSong(record) {
     // the lyrics can start a little early or late even when the video is as
     // long as their timing: First line now is always here to line them up
     const tools = el("div", "song-video-tools");
-    if (timed && firstLyric >= 0)
-      tools.appendChild(button("First line now", "ghost small", alignFirstLine));
-    tools.appendChild(button("Change video", "ghost small", () => videoPicker(null, true)));
+    if (!isVideo) {
+      if (timed && firstLyric >= 0)
+        tools.appendChild(button("First line now", "ghost small", alignFirstLine));
+      tools.appendChild(button("Change video", "ghost small", () => videoPicker(null, true)));
+    }
     video.replaceChildren(frame, tools);
     video.classList.remove("editing");
     video.classList.add("playing");
@@ -5160,15 +5185,16 @@ async function openSong(record) {
   card.append(englishSwitch, englishNote);
   if (timed) {
     controls.append(play, back1, fwd1, clock);
-    card.appendChild(el("div", "muted song-note",
-      "With the video here the lyrics follow it. Playing the song elsewhere, press Start as it begins. " +
-      "If the lyrics drift, tap the time of the line you hear."));
+    card.appendChild(el("div", "muted song-note", isVideo
+      ? "The subtitles follow the video. If they drift, tap the time of the line you hear, or use −1s and +1s."
+      : "With the video here the lyrics follow it. Playing the song elsewhere, press Start as it begins. " +
+        "If the lyrics drift, tap the time of the line you hear."));
   }
 
   /* ---- learning the song: the lyrics, or one of three games */
   const songView = el("div", "song-view");
   const stage = el("div", "song-stage");
-  const songFooter = [button("Back", "back", songScreen), ...(timed ? [controls] : [])];
+  const songFooter = [button("Back", "back", isVideo ? videoScreen : songScreen), ...(timed ? [controls] : [])];
   function leaveWordOrder() {
     if (!songView.classList.contains("song-word-order")) return;
     pauseWordOrderVideo();
@@ -5177,7 +5203,7 @@ async function openSong(record) {
     primaryButton = foot.querySelector("button.primary");
   }
   stage.appendChild(body);
-  const MODES = [["lyrics", "Lyrics"], ["gaps", "Fill gaps"], ["order", "Order"], ["match", "Match"]];
+  const MODES = [["lyrics", isVideo ? "Subtitles" : "Lyrics"], ["gaps", "Fill gaps"], ["order", "Order"], ["match", "Match"]];
   const modes = el("div", "segment song-modes");
   const modeButtons = MODES.map(([id, label]) => modes.appendChild(button(label, "", () => setMode(id))));
   function setMode(id) {
@@ -5210,7 +5236,7 @@ async function openSong(record) {
     }
     const next = el("div", "song-game-start");
     next.append(button(icon("turn") + "Play again", "primary", again),
-      button("Back to the lyrics", "soft", () => setMode("lyrics")));
+      button(isVideo ? "Back to the subtitles" : "Back to the lyrics", "soft", () => setMode("lyrics")));
     box.appendChild(next);
     requestAnimationFrame(() => showLine(box, true));
   }
@@ -5227,7 +5253,8 @@ async function openSong(record) {
       status.append(el("h2", "", "Fill the gaps"),
         el("div", "muted", "A word is missing from each line, your words first. " +
           (!timed ? "Fill them in from the top." : videoReady
-            ? "The song starts again and waits at the end of a line for its word."
+            ? `The ${noun} starts again and waits at the end of a line for its word.`
+            : isVideo ? "With the video playing here, it waits at the end of a line for its word."
             : "With the song's video playing here, it waits at the end of a line for its word.")),
         start);
       stage.replaceChildren(status);
@@ -5258,7 +5285,7 @@ async function openSong(record) {
       gaps.push({ i, at: best.index, word: best.text, token: best.text, done: false, missed: false });
     });
     if (!gaps.length) {
-      status.append(el("h2", "", "Fill the gaps"), el("div", "muted", "This song has no words to hide."));
+      status.append(el("h2", "", "Fill the gaps"), el("div", "muted", `This ${noun} has no words to hide.`));
       return stage.replaceChildren(status);
     }
     const list = el("div", "reader lyrics");
@@ -5552,7 +5579,7 @@ async function openSong(record) {
       const counts = el("div", "muted song-counts");
       const memo = el("div", "muted song-counts");
       // a fresh start: forget what was missed and what was done
-      const restart = button("Start the song again", "ghost small", () => {
+      const restart = button(`Start the ${noun} again`, "ghost small", () => {
         keepOrder("words", [], []); keepOrder("lines", [], []);
         paint();
       });
@@ -5562,7 +5589,7 @@ async function openSong(record) {
         paint();
       })));
       const words = button("Words of a line", "primary", () => orderGame("words", playback));
-      const verses = button("Lines of a verse", "soft", () => orderGame("lines"));
+      const verses = button(isVideo ? "A few lines" : "Lines of a verse", "soft", () => orderGame("lines"));
       function paint() {
         AMOUNTS.forEach(([pct], n) => amountButtons[n].classList.toggle("on", pct === amount()));
         const w = orderPlan("words"), l = orderPlan("lines");
@@ -5581,12 +5608,12 @@ async function openSong(record) {
       }
       const start = el("div", "song-game-start");
       start.append(words, verses);
-      intro.append(el("h2", "", "Put the song in order"),
-        el("div", "muted", "Words: one line at a time, its words shuffled, built again as it is sung. " +
-          "Lines: a few lines of a verse, shuffled, tapped in the order they are sung. " +
-          "Lines sung again, and lines of one or two words, are left out. What you miss comes " +
-          "back first next time, and what you get right waits, so each round goes on into the song."),
-        el("div", "label", "How much of the song a round"), amounts, counts, memo, restart, start);
+      intro.append(el("h2", "", `Put the ${noun} in order`),
+        el("div", "muted", `Words: one line at a time, its words shuffled, built again as it is ${spoken}. ` +
+          `Lines: a few lines${isVideo ? " in a row" : " of a verse"}, shuffled, tapped in the order they are ${spoken}. ` +
+          `Lines ${spoken} again, and lines of one or two words, are left out. What you miss comes ` +
+          `back first next time, and what you get right waits, so each round goes on into the ${noun}.`),
+        el("div", "label", `How much of the ${noun} a round`), amounts, counts, memo, restart, start);
       if (timed) start.before(el("div", "label", "Word-order playback"),
         wordPlaybackToggle(playback, value => { playback = value; }));
       paint();
@@ -5597,7 +5624,7 @@ async function openSong(record) {
     stage.replaceChildren(box);
     const rounds = orderPlan("lines", true).picks;
     if (!rounds.length) {
-      box.append(el("h2", "", "Put the lines in order"), el("div", "muted", "This song has too few different lines."));
+      box.append(el("h2", "", "Put the lines in order"), el("div", "muted", `This ${noun} has too few different lines.`));
       return;
     }
     // the score is in lines: those tapped in their place with no slip before
@@ -5646,7 +5673,7 @@ async function openSong(record) {
         () => playSpan(lines[set[0]].time - 0.3, lineEnd(set[set.length - 1]) + 0.3)));
       box.replaceChildren(el("h2", "", "Put the lines in order"),
         el("div", "muted", `Lines ${r + 1} of ${rounds.length}. ${again ? "Missed last time. " : ""}` +
-          "Tap them in the order they are sung."),
+          `Tap them in the order they are ${spoken}.`),
         tools, placed, tiles);
       requestAnimationFrame(() => showLine(box, true));
     }
@@ -5672,7 +5699,7 @@ async function openSong(record) {
     const picks = orderPlan("words", true).picks.map(x => ({ ...x.item, key: x.key, missed: x.missed }));
     if (!picks.length) {
       box.className = "card song-game";
-      box.append(el("h2", "", "Put the words in order"), el("div", "muted", "This song has no lines of three words or more."));
+      box.append(el("h2", "", "Put the words in order"), el("div", "muted", `This ${noun} has no lines of three words or more.`));
       return;
     }
     // the score is in words, as Fill gaps counts words: those in their place
@@ -5900,7 +5927,7 @@ async function openSong(record) {
       if (chosen.length === 12) break;
     }
     if (chosen.length < 3) {
-      box.append(el("h2", "", "Match the words"), el("div", "muted", "Too few of this song's words have a meaning here."));
+      box.append(el("h2", "", "Match the words"), el("div", "muted", `Too few of this ${noun}'s words have a meaning here.`));
       return;
     }
     const rounds = evenRuns(shuffle(chosen), 4);
@@ -5959,11 +5986,257 @@ async function openSong(record) {
 
   setMode("lyrics");
   songView.append(head, modes, video, timing, card, stage,
-    el("div", "muted song-note song-source", "Lyrics: LRCLIB (lrclib.net). Shown while the song is open; not kept."));
+    el("div", "muted song-note song-source", isVideo
+      ? "Subtitles: the video's own, read through Supadata (supadata.ai) and kept on this device only."
+      : "Lyrics: LRCLIB (lrclib.net). Shown while the song is open; not kept."));
   show([songView], songFooter);
   songCleanup = () => { stopClock(); releaseVideo(); };
   if (savedVideo) playVideo(savedVideo); else videoPicker();
   paintEnglish();
+}
+
+/* --------------------------------------------------------------- videos
+   A YouTube video in the language, followed and practised like a song:
+   its subtitles are its lines. They come through Supadata (supadata.ai),
+   which reads the subtitles a video already has: one credit a video, about
+   a hundred a month on its free plan. Only existing subtitles are asked
+   for (mode=native); making them with AI costs far more. The learner's own
+   key and the subtitles fetched stay in this device's storage: never in
+   the app, its repository or the synced collection. Opening a video again
+   uses what is kept here and costs nothing. */
+const SUPADATA = "https://api.supadata.ai/v1";
+const VIDEO_LIMIT = 40;                         // videos whose subtitles are kept here
+async function videoKey() {
+  try { return String((await idbGet("supadataKey")) || ""); } catch { return ""; }
+}
+async function savedVideos() {
+  try { const all = await idbGet("videos"); return isRecord(all) ? all : {}; } catch { return {}; }
+}
+async function keepVideo(record) {
+  const all = await savedVideos();
+  all[record.id] = { ...record, at: nowStr() };
+  const ids = Object.keys(all).sort((a, b) => (all[b].at || "").localeCompare(all[a].at || ""));
+  for (const id of ids.slice(VIDEO_LIMIT)) delete all[id];
+  await idbSet("videos", all).catch(() => {});
+}
+async function dropVideo(id) {
+  const all = await savedVideos();
+  delete all[id];
+  await idbSet("videos", all).catch(() => {});
+}
+async function supadataGet(path, key) {
+  let response;
+  try { response = await fetch(SUPADATA + path, { headers: { "x-api-key": key } }); }
+  catch { throw new Error("Supadata could not be reached. Check the connection and try again."); }
+  const data = await response.json().catch(() => null);
+  const status = response.status;
+  if (status === 401) throw new Error("Supadata did not accept the key. Check it under Supadata key below.");
+  if (status === 429) throw new Error(data?.upgradeUrl || /usage/i.test(data?.details || "")
+    ? "This month's free Supadata credits are used up. They come back next month."
+    : "Supadata is busy. Wait a minute and try again.");
+  if (status === 402) throw new Error("Your Supadata plan does not allow this. Check your account at supadata.ai.");
+  if (status === 403) throw new Error("This video is restricted (sign-in, age or country), so its subtitles cannot be read.");
+  if (status === 404) throw new Error("This video was not found. It may be private or deleted.");
+  if (status === 206) throw new Error("This video has no subtitles to read. Try one with subtitles (CC on YouTube).");
+  if (!response.ok || !data) throw new Error(`Supadata answered with an error (${status}). Try again in a moment.`);
+  return { status, data };
+}
+// the video's own subtitles in this language: [{ text, offset, duration }] in milliseconds
+async function videoSubtitles(id, lang, key) {
+  const url = encodeURIComponent(`https://www.youtube.com/watch?v=${id}`);
+  let { status, data } = await supadataGet(`/transcript?url=${url}&lang=${encodeURIComponent(lang)}&mode=native`, key);
+  // a long video can come back as a job, asked after every second and a half
+  for (let n = 0; status === 202 && data?.jobId && n < 80; n++) {
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    const job = (await supadataGet(`/transcript/${encodeURIComponent(data.jobId)}`, key)).data;
+    if (job?.status === "failed") throw new Error("Supadata could not read this video's subtitles.");
+    if (job?.status === "completed") { status = 200; data = job; }
+  }
+  if (status !== 200 || !Array.isArray(data?.content))
+    throw new Error("The subtitles did not arrive. Try again in a moment.");
+  return data;
+}
+// the video's title and channel, from YouTube's own public description of it
+async function videoAbout(id) {
+  try {
+    const response = await fetch("https://www.youtube.com/oembed?format=json&url=" +
+      encodeURIComponent(`https://www.youtube.com/watch?v=${id}`));
+    if (!response.ok) return null;
+    const data = await response.json();
+    return { title: String(data.title || ""), channel: String(data.author_name || "") };
+  } catch { return null; }
+}
+/* Subtitle pieces become lines like a song's, in its timed-lyrics form: a
+   line ends with its sentence (or, in subtitles without full stops, after
+   about a dozen words), a pause in the speech leaves a gap between lines,
+   and a long line is cut at its sentences, each given its share of the time. */
+function videoLyrics(content) {
+  const clean = text => plainEntities(String(text || ""))
+    .replace(/\[[^\]]*\]|\([^)]*\)|♪+|>>+/gu, " ").replace(/^\s*[-–—]\s*/u, "")
+    .replace(/\s+/gu, " ").trim();
+  const count = text => (text.match(/[\p{L}\p{N}]+/gu) || []).length;
+  const ends = /[.!?…]["»”’)]*$/u;
+  const lines = [];
+  let line = null;
+  const close = () => { if (line) lines.push(line); line = null; };
+  for (const piece of content || []) {
+    const text = clean(piece.text);
+    if (!text) continue;
+    const from = Math.max(0, Number(piece.offset) || 0) / 1000;
+    const to = from + Math.max(0, Number(piece.duration) || 0) / 1000;
+    if (line && from - line.to > 2.5) { close(); lines.push({ from, gap: true }); }
+    if (line) {
+      const words = count(line.text);
+      if ((ends.test(line.text) && words >= 3) || words >= 12 || (/[,;:]$/u.test(line.text) && words >= 8)) close();
+    }
+    if (!line) line = { from, to, text };
+    else { line.text += " " + text; line.to = Math.max(line.to, to); }
+  }
+  close();
+  const out = [];
+  for (const l of lines) {
+    if (l.gap || count(l.text) <= 16) { out.push(l); continue; }
+    const words = l.text.split(" ");
+    const parts = [];
+    let part = [];
+    words.forEach((word, n) => {
+      part.push(word);
+      const left = words.length - n - 1;
+      if ((ends.test(word) && part.length >= 3 && left >= 3) || part.length >= 12) { parts.push(part.join(" ")); part = []; }
+    });
+    if (part.length) parts.push(part.join(" "));
+    let at = 0;
+    for (const text of parts) {
+      out.push({ from: l.from + (l.to - l.from) * at / l.text.length, text });
+      at += text.length + 1;
+    }
+  }
+  const stamp = seconds => `[${String(Math.floor(seconds / 60)).padStart(2, "0")}:` +
+    `${(seconds % 60).toFixed(2).padStart(5, "0")}]`;
+  return out.map(l => stamp(l.from) + (l.gap ? "" : l.text)).join("\n");
+}
+// a kept video as the song screen takes it
+function openVideo(saved) {
+  keepVideo(saved);
+  return openSong({ id: saved.id, video: saved.video, trackName: saved.title || "A YouTube video",
+    artistName: saved.channel || "YouTube", albumName: "", duration: 0,
+    syncedLyrics: saved.lyrics, plainLyrics: "" });
+}
+
+async function videoScreen() {
+  stopSong();
+  chrome(false); setProgress("", 0); quitTo = null;
+  const loading = screenVersion;
+  const lang = speechLang();
+  const language = languageName(lang) || "your language";
+  const [key, saved] = await Promise.all([videoKey(), savedVideos()]);
+  if (loading !== screenVersion) return;
+  const nodes = [pageHead("Videos",
+    `Follow a YouTube video in ${esc(language)} line by line, with your words marked, then play its games.`)];
+  let primary;
+
+  if (!key) {
+    // the learner's own Supadata key, pasted once and kept on this device
+    const keyInput = el("input");
+    keyInput.type = "password"; keyInput.placeholder = "Paste your Supadata API key";
+    keyInput.autocapitalize = "none"; keyInput.autocomplete = "off"; keyInput.spellcheck = false;
+    const saveKey = async () => {
+      const value = keyInput.value.trim();
+      if (!/^\S{8,}$/u.test(value)) return flash("That does not look like an API key.");
+      await idbSet("supadataKey", value);
+      flash("Key saved on this device.");
+      videoScreen();
+    };
+    keyInput.addEventListener("keydown", event => { if (event.key === "Enter") saveKey(); });
+    const card = el("div", "card video-key");
+    card.append(el("h2", "", "Connect Supadata"),
+      el("div", "muted", "Lessico reads a video's subtitles through Supadata (supadata.ai). Its free plan " +
+        "covers about 100 videos a month. Make a free account, copy your API key and paste it here. " +
+        "The key stays on this device: it is not synced and not shared."),
+      button(icon("globe") + "Open Supadata", "soft small", () => window.open("https://dash.supadata.ai", "_blank", "noopener")),
+      field("API key", keyInput));
+    nodes.push(card);
+    primary = button("Save key", "primary grow", saveKey);
+  } else {
+    const link = el("input");
+    link.type = "url"; link.placeholder = "Paste a YouTube link";
+    link.autocapitalize = "none"; link.autocomplete = "off"; link.spellcheck = false;
+    const status = el("div");
+    async function getSubtitles() {
+      const id = youTubeId(link.value);
+      if (!id) return flash("That does not look like a YouTube link.");
+      if (!lang) return flash("Choose the language you are learning first.");
+      const known = saved[`yt-${id}`];
+      if (known?.lyrics && known.lang === lang) return openVideo(known);
+      const view = screenVersion;
+      primary.disabled = true;
+      status.replaceChildren(el("div", "muted song-note", "Reading the video's subtitles…"));
+      try {
+        const [subs, about] = await Promise.all([videoSubtitles(id, lang, key), videoAbout(id)]);
+        const got = String(subs.lang || lang).split("-")[0];
+        if (got !== lang)
+          throw new Error(`This video has no ${language} subtitles` +
+            (subs.lang ? ` (only ${languageName(got) || got})` : "") + ". Try another video.");
+        const lyrics = videoLyrics(subs.content);
+        if (!/\]\s*\S/u.test(lyrics)) throw new Error("This video's subtitles have no words in them.");
+        const record = { id: `yt-${id}`, video: id, title: about?.title || "", channel: about?.channel || "", lang, lyrics };
+        await keepVideo(record);
+        if (view !== screenVersion) return;
+        openVideo(record);
+      } catch (error) {
+        if (view !== screenVersion) return;
+        status.replaceChildren(el("div", "card muted", esc(error.message)));
+        primary.disabled = false;
+      }
+    }
+    link.addEventListener("keydown", event => { if (event.key === "Enter") getSubtitles(); });
+    primary = button(icon("search") + "Get the subtitles", "primary grow", getSubtitles);
+    // YouTube's search with its own Subtitles/CC filter, for videos made for learners
+    const query = { it: "Easy Italian", tr: "Easy Turkish" }[lang] || `${language} for learners`;
+    nodes.push(field("Video", link),
+      button(icon("search") + "Find videos with subtitles", "soft small video-find", () => window.open(
+        `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&sp=EgIoAQ%253D%253D`,
+        "_blank", "noopener")),
+      status);
+  }
+
+  const kept = Object.values(saved).filter(isRecord).filter(v => !lang || v.lang === lang)
+    .sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+  if (kept.length) {
+    const head = sectionHead("Your videos");
+    const list = el("div", "list");
+    for (const v of kept) {
+      const count = String(v.lyrics || "").split("\n").filter(line => /\]\s*\S/u.test(line)).length;
+      const row = listItem({
+        lead: icobox("video", "var(--a-songs)"), title: esc(v.title || "A YouTube video"),
+        detail: esc([v.channel, `${count} lines`, agoDay(v.at)].filter(Boolean).join(" · ")),
+        onTap: () => openVideo(v)
+      });
+      // the cross forgets the subtitles kept here; the scores stay
+      const remove = button(icon("close"), "song-remove", async event => {
+        event.stopPropagation();
+        await dropVideo(v.id);
+        row.remove();
+        if (!list.children.length) { list.remove(); head.remove(); }
+        flash("The video is off this list. Its link brings it back (one credit).");
+      });
+      remove.setAttribute("aria-label", `Remove ${v.title || "this video"}`);
+      remove.title = "Remove from your videos";
+      row.appendChild(remove);
+      list.appendChild(row);
+    }
+    nodes.push(head, list);
+  }
+  if (key) {
+    const keyRow = el("div", "video-key-row");
+    keyRow.append(el("span", "muted", "Supadata key saved on this device"),
+      button("Change key", "ghost small", async () => { await idbDelete("supadataKey"); videoScreen(); }));
+    nodes.push(keyRow);
+  }
+  nodes.push(el("div", "muted song-note", "Subtitles are the video's own, read through Supadata (supadata.ai): " +
+    "one credit for each new video. They are kept on this device only, so opening a video again is free. " +
+    "Videos with real subtitles work best; automatic ones often lack full stops."));
+  show(nodes, [button("Back", "back", goBack), primary]);
 }
 
 /* -------------------------------------------------------- reading questions
@@ -7803,10 +8076,16 @@ function songsProgress() {
   for (const song of songs.slice(0, 8)) {
     const best = SONG_GAMES.filter(([game]) => Array.isArray((song.games || {})[game]?.best))
       .map(([game, name]) => `${name} ${song.games[game].best[0]}/${song.games[game].best[1]}`);
-    list.appendChild(listItem({ lead: icobox("music", "var(--a-songs)"), title: esc(song.track || "A song"),
+    const isVideo = String(song.id).startsWith("yt-");
+    list.appendChild(listItem({ lead: icobox(isVideo ? "video" : "music", "var(--a-songs)"), title: esc(song.track || "A song"),
       detail: esc([song.artist, best.join(" · ")].filter(Boolean).join(" — ")),
       end: `<small class="muted">${esc(agoDay(song.at))}</small>`,
       onTap: async () => {
+        if (isVideo) {
+          const saved = (await savedVideos())[song.id];
+          return saved ? openVideo(saved)
+            : flash("This video's subtitles are not on this device. Paste its link in Videos to get them again.");
+        }
         try { await openSong(await lrclib(`/get/${encodeURIComponent(song.id)}`)); }
         catch (e) { flash("That song could not be opened: " + e.message); }
       } }));

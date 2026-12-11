@@ -189,8 +189,8 @@ or text; the last song: Another song):
    above 90% today, when a match is available. Otherwise it offers the next
    text in reading order.
 5. **Sentences**: build five (free practice counts too).
-6. **Songs**: listen to a song, which counts once it has played for a minute,
-   or play one of its games.
+6. **Songs**: listen to a song or a video, which counts once it has played for
+   a minute, or play one of its games.
 
 Whatever you study counts, from a card or from anywhere else: a lesson picked
 on the Grammar page, a text from Reading or a song ticks the same quest, so
@@ -203,7 +203,7 @@ The language and the sync button sit at the top of Today.
 
 **The dock** along the bottom has five places. **Today** shows how many
 quests are left. **Study** holds every study on one page, a tile each in its
-colour: Words, Reading, Grammar, Songs, Sentences, Free practice, the grammar
+colour: Words, Reading, Grammar, Songs, Videos, Sentences, Free practice, the grammar
 tables and Add a word; its badge is the words due, and it stays lit inside
 any study's page. **Next**, in the middle, starts the next quest of
 the day from anywhere, in that quest's colour. Once all six are done it
@@ -229,7 +229,7 @@ language, and answers move boxes as in any session; it is not free
 practice. In both, and in the single-exercise rounds, a word you miss comes
 back at the end of the session, up to three more times, until it is right.
 Those goes are practice: the box keeps what the first answer did. **Reading**
-has the texts, your reading words and Songs. **Grammar** has the lessons, the
+has the texts, your reading words, Songs and Videos. **Grammar** has the lessons, the
 grammar tables and Build sentences.
 
 ## Words, progress and sorting on the phone
@@ -247,7 +247,7 @@ numbers. Below the word ladder and boxes come **Reading** (texts finished per
 level, questions right, words added while reading, the last text), **Grammar**
 (lessons learned, due for review and in progress, average best test),
 **Sentences & practice** (sentences built and free practice answers, with how
-many were right) and **Songs** (each song played, with its best score in
+many were right) and **Songs** (each song or video played, with its best score in
 every game). Sentences, free practice and song games are counted from this
 version on. The counts sync through the `reading` table, a row per device per
 day, so two phones add up rather than overwrite each other.
@@ -484,6 +484,32 @@ games. Nothing in them changes when words are due.
   four or five at a time: your own words (with your meaning) and due words
   first, then nouns, verbs, adjectives and adverbs from the dictionary.
   Each word matched plays its line from the video.
+
+## Videos
+
+**Videos**, under Study and on the Reading page, turns a YouTube video in
+the language you are learning into lines to follow and practise, like a
+song. Paste the video's link and tap **Get the subtitles**: its own subtitles
+are read through [Supadata](https://supadata.ai) and joined into whole lines
+(a sentence each, or about a dozen words when the subtitles have no full
+stops), with a gap where the speaker pauses. The video then plays pinned
+above them, the line being said is lit, words are marked and tapped as in
+a song, English can go under each line, and **Fill gaps**, **Order** and
+**Match** work as they do for songs. **Find videos with subtitles** opens
+YouTube's search with its Subtitles/CC filter (*Easy Italian*, *Easy
+Turkish*). Videos with real subtitles work best, as automatic ones often
+lack full stops.
+
+Supadata needs your own key. Its free plan covers about 100 videos a
+month: make a free account at supadata.ai, copy the API key and paste it
+into **Videos** once. The key is kept in this device's storage only. It is
+not in the app, its repository or the synced collection, and **Change key**
+forgets it. Lessico asks only for subtitles a video already has (one credit
+each), never for AI transcription, which costs two credits a minute. A
+video with no subtitles, or none in your language, says so. The subtitles
+fetched are kept on this device (the last 40 videos), so opening a video
+again from **Your videos** or from Progress uses no credit. The cross
+beside one forgets its subtitles; its scores stay with your songs' scores.
 
 ## Sentence building
 

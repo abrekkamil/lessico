@@ -1,29 +1,70 @@
 {
   "schema_version": "lessico-grammar-v1",
-  "content_version": "1.0.2",
+  "content_version": "1.0.1",
   "status": "ready",
   "mode": "topic_pack",
   "language": "tr",
+  "explanation_language": "en",
   "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
   "topic": {
     "id": "tr.a1.pronouns.demonstratives",
     "cefr": "A1",
     "sequence": 7,
     "module_id": "tr.a1.pronouns",
     "title_target": "Bu, Şu ve O ile İşaret Etme",
-    "title_en": "Bu, şu and o",
+    "title_en": "Bu, şu and o: this and that",
     "estimated_minutes": 15,
     "prerequisite_ids": [
       "tr.a1.pronouns.personal"
     ],
     "learning_objectives": [
-      "Understand and use bu, şu and o."
+      "Point to people and things with bu, şu and o.",
+      "Use bu for something near you: in your hand or right beside you.",
+      "Use şu for something a little further away that you point at.",
+      "Use o for something far away or not here, and for he, she or it.",
+      "Use bu, şu and o alone: bu bir elma, şu bir okul."
     ],
     "scope_included": [
-      "use the three basic demonstratives for nearby, indicated and more distant referents in short third-person nominal sentences"
+      "bu, şu, o before a noun: bu çay, şu masa, o film",
+      "bu, şu, o alone: bu bir elma",
+      "o for he, she and it"
     ],
     "scope_excluded": [
-      "case-inflected demonstratives and discourse-anaphoric nuance"
+      "bunlar, şunlar, onlar",
+      "case endings: bunu, şuna, ondan",
+      "burada, şurada, orada",
+      "questions: bu ne?, o kim? (topic 13)",
+      "questions with mı"
     ],
     "new_terms": [],
     "reading_links": [
@@ -34,162 +75,232 @@
       {
         "title": "Türkiye Maarif Vakfı: Türkçenin Yabancı Dil Olarak Öğretimi Programı",
         "url": "https://turkiyemaarif.org/uploads/editions/files/168c7bcc93c524.pdf"
-      },
-      {
-        "title": "Türk Dil Kurumu: Noktalama İşaretleri (Açıklamalar)",
-        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/noktalama-isaretleri-aciklamalar/"
       }
     ]
   },
   "skills": [
     {
-      "id": "tr.a1.pronouns.demonstratives.identify_near",
-      "description_en": "Identify bu for a referent near the speaker.",
-      "capability": "recognition",
-      "critical": true
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.direct_attention",
-      "description_en": "Use şu to point out a particular referent and direct the listener’s attention to it.",
-      "capability": "contextual",
-      "critical": true
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.identify_distant",
-      "description_en": "Use o for a referent described as away from the speaker and addressee.",
-      "capability": "recognition",
-      "critical": true
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.before_noun",
-      "description_en": "Place bu, şu or o directly before a noun in a simple third-person nominal sentence.",
+      "id": "tr.a1.pronouns.demonstratives.skill.near",
+      "description_en": "Use bu for something near you.",
       "capability": "controlled",
       "critical": true
     },
     {
-      "id": "tr.a1.pronouns.demonstratives.produce_description",
-      "description_en": "Produce a short affirmative third-person nominal sentence with an appropriate demonstrative and noun.",
+      "id": "tr.a1.pronouns.demonstratives.skill.point",
+      "description_en": "Use şu for something a little further away that you point at.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.skill.far",
+      "description_en": "Use o for something far away or not here, and for he, she or it.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.skill.alone",
+      "description_en": "Use bu, şu and o alone: bu bir elma.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.skill.production",
+      "description_en": "Point to things near you, a little further away and far away.",
       "capability": "production",
       "critical": true
     }
   ],
+  "learning_steps": [
+    {
+      "id": "tr.a1.pronouns.demonstratives.step.01",
+      "title_en": "Bu: near you",
+      "explanation_en": "Use bu for something near you: in your hand or right beside you. Bu comes straight before the noun.",
+      "example_ids": [
+        "tr.a1.pronouns.demonstratives.example.01",
+        "tr.a1.pronouns.demonstratives.example.02"
+      ],
+      "exercise_ids": [
+        "tr.a1.pronouns.demonstratives.exercise.01",
+        "tr.a1.pronouns.demonstratives.exercise.02"
+      ]
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.step.02",
+      "title_en": "Şu: that one there",
+      "explanation_en": "Use şu for something a little further away that you can see. You usually point at it as you speak.",
+      "example_ids": [
+        "tr.a1.pronouns.demonstratives.example.03",
+        "tr.a1.pronouns.demonstratives.example.04"
+      ],
+      "exercise_ids": [
+        "tr.a1.pronouns.demonstratives.exercise.03",
+        "tr.a1.pronouns.demonstratives.exercise.04"
+      ]
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.step.03",
+      "title_en": "O: far away or not here",
+      "explanation_en": "Use o for something far away, or for something that is not here at all. O also means he, she or it.",
+      "example_ids": [
+        "tr.a1.pronouns.demonstratives.example.05",
+        "tr.a1.pronouns.demonstratives.example.06"
+      ],
+      "exercise_ids": [
+        "tr.a1.pronouns.demonstratives.exercise.05",
+        "tr.a1.pronouns.demonstratives.exercise.06"
+      ]
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.step.04",
+      "title_en": "Alone: bu bir elma",
+      "explanation_en": "Without a noun, bu, şu and o mean “this” or “that”: bu bir elma, “this is an apple”.",
+      "example_ids": [
+        "tr.a1.pronouns.demonstratives.example.07",
+        "tr.a1.pronouns.demonstratives.example.08"
+      ],
+      "exercise_ids": [
+        "tr.a1.pronouns.demonstratives.exercise.07",
+        "tr.a1.pronouns.demonstratives.exercise.08"
+      ]
+    }
+  ],
   "lesson": {
-    "short_explanation_en": "Use bu for a person or thing near you; use şu when you point something out or direct someone’s attention to it; use o for something farther away. These are useful before nouns: Bu kitap yeni. (This book is new.) As in the earlier singular nominal sentences, the third-person present-tense adjective or noun predicate needs no added personal ending. Unlike a strict three-step distance scale, şu can point something out even when it is quite close. Earlier you saw o meaning “he/she/it”; before a noun, o can mean “that”.",
+    "short_explanation_en": "Turkish has three pointing words. Bu is for something near you: in your hand or right beside you. Şu is for something a little further away that you can see; you usually point at it as you speak. O is for something far away, or for something that is not here at all: a film you saw, a restaurant you went to. Put the word straight before the noun: bu çay, şu masa, o film. There is no word for “is”: bu çay sıcak means “this tea is hot”. Alone, without a noun, they mean “this” or “that”: bu bir elma, “this is an apple”. And as you know, o also means “he”, “she” or “it”.",
     "rule_blocks": [
       {
         "id": "tr.a1.pronouns.demonstratives.rule.01",
-        "heading_en": "Choose the referent: bu, şu or o",
-        "explanation_en": "Bu identifies someone or something close to the speaker. Şu directs the listener to a particular person or thing the speaker indicates; it is not restricted to one fixed distance. O typically identifies a farther referent. The physical or pointing situation determines the intended form.",
-        "pattern": "bu + noun | şu + noun | o + noun",
-        "usage_notes_en": [
-          "When you hold or stand beside something, bu is the ordinary choice.",
-          "Use şu when drawing attention to a specific item, including one at a short distance.",
-          "Use o for something away from both people; it can also be a personal pronoun in another context."
-        ],
-        "common_errors_en": [
-          "Do not treat şu as an obligatory middle-distance form. Its attention-directing function matters.",
-          "Do not read o before a noun as the English pronoun “he/she”; o kitap means “that book”."
-        ],
+        "heading_en": "Bu: near you",
+        "explanation_en": "Use bu for something near you: in your hand, on your table, right beside you. Bu goes straight before the noun: bu çay, bu çanta. There is no word for “is”: bu çanta yeni means “this bag is new”.",
         "example_ids": [
           "tr.a1.pronouns.demonstratives.example.01",
-          "tr.a1.pronouns.demonstratives.example.02",
-          "tr.a1.pronouns.demonstratives.example.03",
-          "tr.a1.pronouns.demonstratives.example.04",
-          "tr.a1.pronouns.demonstratives.example.05",
-          "tr.a1.pronouns.demonstratives.example.06"
+          "tr.a1.pronouns.demonstratives.example.02"
+        ],
+        "pattern": "bu + noun + adjective",
+        "usage_notes_en": [
+          "If you can touch it, it is bu.",
+          "Word order matters: bu çanta yeni is “this bag is new”, but bu yeni çanta is “this new bag”."
+        ],
+        "common_errors_en": [
+          "Çanta bu yeni: bu comes before the noun: bu çanta yeni."
         ]
       },
       {
         "id": "tr.a1.pronouns.demonstratives.rule.02",
-        "heading_en": "A demonstrative comes before its noun",
-        "explanation_en": "In these simple affirmative descriptions, place bu, şu or o immediately before the noun. The adjective predicate follows the noun. The third-person singular present nominal predicate has no visible personal ending.",
-        "pattern": "bu / şu / o + noun + adjective",
+        "heading_en": "Şu: that one there",
+        "explanation_en": "Use şu for something a little further away that you can see, often near the person you are talking to. You usually point at it while you speak: şu masa boş, “that table there is free”.",
+        "example_ids": [
+          "tr.a1.pronouns.demonstratives.example.03",
+          "tr.a1.pronouns.demonstratives.example.04"
+        ],
+        "pattern": "şu + noun + adjective",
         "usage_notes_en": [
-          "Bu kalem mavi. is a complete simple present description: “This pen is blue.”",
-          "There is no adjective agreement for distance, gender or singular number.",
-          "These sentences do not need a personal pronoun before the demonstrative."
+          "Şu is the pointing word: when you say it, people look where you point.",
+          "Bu and şu often go together: bu çanta küçük, şu çanta büyük, “this bag is small, that one is big”."
         ],
         "common_errors_en": [
-          "Do not put the demonstrative after the noun in the neutral pattern: kalem bu mavi is not the model.",
-          "Do not add an English-style “is” as a separate Turkish word."
+          "Şu for something in your hand: it is near you, so say bu."
+        ]
+      },
+      {
+        "id": "tr.a1.pronouns.demonstratives.rule.03",
+        "heading_en": "O: far away or not here",
+        "explanation_en": "Use o for something far away from both of you, or for something that is not here at all: a film you saw, a city you talked about. You cannot point at it, so it is o: o film çok güzel, “that film is very good”.",
+        "example_ids": [
+          "tr.a1.pronouns.demonstratives.example.05",
+          "tr.a1.pronouns.demonstratives.example.06"
         ],
+        "pattern": "o + noun + adjective",
+        "usage_notes_en": [
+          "For something far away that you can see and point at, şu is possible too.",
+          "O also means “he”, “she” or “it”: o öğretmen, “he is a teacher” or “she is a teacher”."
+        ],
+        "common_errors_en": [
+          "Şu film çok güzel, about a film you saw last week: the film is not here, so say o film."
+        ]
+      },
+      {
+        "id": "tr.a1.pronouns.demonstratives.rule.04",
+        "heading_en": "Alone: this is a …",
+        "explanation_en": "Without a noun, bu, şu and o mean “this” or “that”: bu bir elma, “this is an apple”, şu bir okul, “that (there) is a school”. Compare the two patterns: bu bir elma, “this is an apple”, and bu elma kırmızı, “this apple is red”.",
         "example_ids": [
           "tr.a1.pronouns.demonstratives.example.07",
-          "tr.a1.pronouns.demonstratives.example.08",
-          "tr.a1.pronouns.demonstratives.example.09",
-          "tr.a1.pronouns.demonstratives.example.10"
+          "tr.a1.pronouns.demonstratives.example.08"
+        ],
+        "pattern": "bu / şu / o + bir + noun",
+        "usage_notes_en": [
+          "The same three distances apply: bu bir elma (in your hand), şu bir okul (you point at it), o bir dağ (far away).",
+          "Questions such as bu ne? come in the lesson on question words."
+        ],
+        "common_errors_en": [
+          "Bu elma bir: bir comes before the noun: bu bir elma."
         ]
       }
     ],
     "form_tables": [
       {
-        "id": "tr.a1.pronouns.demonstratives.table.choice",
-        "title_en": "Which demonstrative fits?",
+        "id": "tr.a1.pronouns.demonstratives.table.which",
+        "title_en": "Which word?",
         "columns": [
-          "Form",
-          "Typical signal",
+          "Word",
+          "Where it is",
           "Example",
           "English"
         ],
         "rows": [
           [
             "bu",
-            "near the speaker",
-            "Bu kitap yeni.",
-            "This book is new."
+            "near you: you can touch it",
+            "Bu çay çok sıcak.",
+            "This tea is very hot."
           ],
           [
             "şu",
-            "speaker points it out",
-            "Şu defter eski.",
-            "That notebook is old."
+            "a little further: you point at it",
+            "Şu masa boş.",
+            "That table there is free."
           ],
           [
             "o",
-            "farther away",
-            "O çanta büyük.",
-            "That bag over there is big."
+            "far away, or not here",
+            "O film çok güzel.",
+            "That film is very good."
           ]
         ],
         "speak_columns": [
-          0,
           2
         ]
       },
       {
-        "id": "tr.a1.pronouns.demonstratives.table.order",
-        "title_en": "Simple affirmative nominal pattern",
+        "id": "tr.a1.pronouns.demonstratives.table.alone",
+        "title_en": "With a noun or alone",
         "columns": [
-          "Demonstrative",
-          "Noun",
-          "Adjective predicate",
-          "Full sentence"
+          "Turkish",
+          "English"
         ],
         "rows": [
           [
-            "Bu",
-            "kalem",
-            "mavi",
-            "Bu kalem mavi."
+            "bu elma",
+            "this apple"
           ],
           [
-            "Şu",
-            "elma",
-            "kırmızı",
-            "Şu elma kırmızı."
+            "Bu elma kırmızı.",
+            "This apple is red."
           ],
           [
-            "O",
-            "araba",
-            "pahalı",
-            "O araba pahalı."
+            "Bu bir elma.",
+            "This is an apple."
+          ],
+          [
+            "Şu bir okul.",
+            "That (there) is a school."
+          ],
+          [
+            "O bir dağ.",
+            "That (far away) is a mountain."
           ]
         ],
         "speak_columns": [
-          0,
-          1,
-          2,
-          3
+          0
         ]
       }
     ]
@@ -198,40 +309,44 @@
     {
       "id": "tr.a1.pronouns.demonstratives.context.01",
       "type": "dialogue",
-      "setting_en": "In a bookshop, Ayşe holds one book, Mehmet points out another on a shelf, and a third book is displayed in a distant window.",
+      "setting_en": "Ayşe and Mehmet are in a shop. Ayşe holds a bag; another bag hangs on the wall a few steps away.",
       "lines": [
         {
           "speaker": "Ayşe",
-          "target": "Bu kitap yeni.",
-          "translation_en": "This book is new."
+          "target": "Bu çanta çok güzel.",
+          "translation_en": "This bag is very nice."
         },
         {
           "speaker": "Mehmet",
-          "target": "Şu kitap güzel.",
-          "translation_en": "That book I’m pointing out is nice."
+          "target": "Şu çanta da güzel.",
+          "translation_en": "That bag there is nice too."
         },
         {
           "speaker": "Ayşe",
-          "target": "O kitap pahalı.",
-          "translation_en": "That book over there is expensive."
+          "target": "Evet, ama çok pahalı.",
+          "translation_en": "Yes, but it is very expensive."
         },
         {
           "speaker": "Mehmet",
-          "target": "Evet, o kitap pahalı.",
-          "translation_en": "Yes, that book over there is expensive."
+          "target": "Bu bir şapka. Çok ucuz!",
+          "translation_en": "This is a hat. Very cheap!"
         }
       ],
       "translation_hidden_by_default": true,
       "vocabulary": {
         "vocab_lemmas": [
           "bu",
-          "kitap",
-          "yeni",
-          "şu",
+          "çanta",
+          "çok",
           "güzel",
-          "o",
+          "şu",
+          "da",
+          "evet",
+          "ama",
           "pahalı",
-          "evet"
+          "bir",
+          "şapka",
+          "ucuz"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
@@ -241,36 +356,37 @@
     {
       "id": "tr.a1.pronouns.demonstratives.context.02",
       "type": "note",
-      "setting_en": "In a street-scene picture, the car is beside the viewer, the taxi is pointed out, and the bus is far away. Ayşe writes three short captions.",
+      "setting_en": "Mehmet stands at his window and writes three lines: about his room, the building across the street and the sea far away.",
       "lines": [
         {
-          "speaker": "Ayşe",
-          "target": "Bu araba küçük.",
-          "translation_en": "This car is small."
+          "speaker": "Mehmet",
+          "target": "Bu oda çok büyük.",
+          "translation_en": "This room is very big."
         },
         {
-          "speaker": "Ayşe",
-          "target": "Şu taksi sarı.",
-          "translation_en": "That taxi I’m pointing out is yellow."
+          "speaker": "Mehmet",
+          "target": "Şu bina çok eski.",
+          "translation_en": "That building there is very old."
         },
         {
-          "speaker": "Ayşe",
-          "target": "O otobüs büyük.",
-          "translation_en": "That bus over there is big."
+          "speaker": "Mehmet",
+          "target": "O deniz çok mavi.",
+          "translation_en": "That sea, far away, is very blue."
         }
       ],
       "translation_hidden_by_default": true,
       "vocabulary": {
         "vocab_lemmas": [
           "bu",
-          "araba",
-          "küçük",
+          "oda",
+          "çok",
+          "büyük",
           "şu",
-          "taksi",
-          "sarı",
+          "bina",
+          "eski",
           "o",
-          "otobüs",
-          "büyük"
+          "deniz",
+          "mavi"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
@@ -281,12 +397,11 @@
   "examples": [
     {
       "id": "tr.a1.pronouns.demonstratives.example.01",
-      "target": "Bu kitap yeni.",
-      "translation_en": "This book is new.",
-      "note_en": "The book is right by the speaker; bu directly precedes kitap.",
+      "target": "Bu çay çok sıcak.",
+      "translation_en": "This tea is very hot.",
+      "note_en": "The tea is in your hand: bu.",
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun"
+        "tr.a1.pronouns.demonstratives.skill.near"
       ],
       "verb_ids": [],
       "form_keys": [],
@@ -294,22 +409,98 @@
       "vocabulary": {
         "vocab_lemmas": [
           "bu",
-          "kitap",
+          "çay",
+          "çok",
+          "sıcak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "çay"
+          ],
+          "label_en": "Start with the noun: çay, tea."
+        },
+        {
+          "parts": [
+            "bu",
+            "çay"
+          ],
+          "label_en": "The tea is in your hand, so bu goes before it."
+        },
+        {
+          "parts": [
+            "bu çay çok sıcak"
+          ],
+          "label_en": "Then say what it is like. There is no word for “is”."
+        },
+        {
+          "parts": [
+            "Bu çay çok sıcak."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.example.02",
+      "target": "Bu çanta yeni.",
+      "translation_en": "This bag is new.",
+      "note_en": "The bag is on your shoulder: near you, so bu.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "çanta",
           "yeni"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
-      }
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "çanta"
+          ],
+          "label_en": "Start with the noun: çanta, bag."
+        },
+        {
+          "parts": [
+            "bu",
+            "çanta"
+          ],
+          "label_en": "Near you: bu."
+        },
+        {
+          "parts": [
+            "bu çanta yeni"
+          ],
+          "label_en": "Bu, the noun, then the adjective."
+        },
+        {
+          "parts": [
+            "Bu çanta yeni."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
     },
     {
-      "id": "tr.a1.pronouns.demonstratives.example.02",
-      "target": "Şu defter eski.",
-      "translation_en": "That notebook is old.",
-      "note_en": "The speaker points out a particular notebook to the listener; şu draws attention to it.",
+      "id": "tr.a1.pronouns.demonstratives.example.03",
+      "target": "Şu masa boş.",
+      "translation_en": "That table there is free.",
+      "note_en": "In a café you point at a table a few steps away: şu.",
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.direct_attention",
-        "tr.a1.pronouns.demonstratives.before_noun"
+        "tr.a1.pronouns.demonstratives.skill.point"
       ],
       "verb_ids": [],
       "form_keys": [],
@@ -317,22 +508,98 @@
       "vocabulary": {
         "vocab_lemmas": [
           "şu",
-          "defter",
-          "eski"
+          "masa",
+          "boş"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
-      }
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "masa"
+          ],
+          "label_en": "Start with the noun: masa, table."
+        },
+        {
+          "parts": [
+            "şu",
+            "masa"
+          ],
+          "label_en": "A few steps away, and you point at it: şu."
+        },
+        {
+          "parts": [
+            "şu masa boş"
+          ],
+          "label_en": "Boş: free, empty."
+        },
+        {
+          "parts": [
+            "Şu masa boş."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
     },
     {
-      "id": "tr.a1.pronouns.demonstratives.example.03",
-      "target": "O çanta büyük.",
-      "translation_en": "That bag over there is big.",
-      "note_en": "The bag is at a distance from both people; o marks the distant referent.",
+      "id": "tr.a1.pronouns.demonstratives.example.04",
+      "target": "Şu ev çok güzel.",
+      "translation_en": "That house there is very beautiful.",
+      "note_en": "You point at a house across the road: şu.",
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_distant",
-        "tr.a1.pronouns.demonstratives.before_noun"
+        "tr.a1.pronouns.demonstratives.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şu",
+          "ev",
+          "çok",
+          "güzel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "ev"
+          ],
+          "label_en": "Start with the noun: ev, house."
+        },
+        {
+          "parts": [
+            "şu",
+            "ev"
+          ],
+          "label_en": "You can see it and you point at it: şu."
+        },
+        {
+          "parts": [
+            "şu ev çok güzel"
+          ],
+          "label_en": "Then say what it is like."
+        },
+        {
+          "parts": [
+            "Şu ev çok güzel."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.example.05",
+      "target": "O dağ çok yüksek.",
+      "translation_en": "That mountain, far away, is very high.",
+      "note_en": "The mountain is far away on the horizon: o.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.far"
       ],
       "verb_ids": [],
       "form_keys": [],
@@ -340,26 +607,229 @@
       "vocabulary": {
         "vocab_lemmas": [
           "o",
-          "çanta",
-          "büyük"
+          "dağ",
+          "çok",
+          "yüksek"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
-      }
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "dağ"
+          ],
+          "label_en": "Start with the noun: dağ, mountain."
+        },
+        {
+          "parts": [
+            "o",
+            "dağ"
+          ],
+          "label_en": "Far away from you both: o."
+        },
+        {
+          "parts": [
+            "o dağ çok yüksek"
+          ],
+          "label_en": "Then say what it is like."
+        },
+        {
+          "parts": [
+            "O dağ çok yüksek."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
     },
     {
-      "id": "tr.a1.pronouns.demonstratives.example.04",
-      "target": "Bu kalem mavi.",
-      "translation_en": "This pen is blue.",
-      "note_en": "The speaker is holding the pen; bu fits a nearby object.",
+      "id": "tr.a1.pronouns.demonstratives.example.06",
+      "target": "O film çok güzel.",
+      "translation_en": "That film is very good.",
+      "note_en": "You saw the film last week. It is not here and you cannot point at it: o.",
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun"
+        "tr.a1.pronouns.demonstratives.skill.far"
       ],
       "verb_ids": [],
       "form_keys": [],
       "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "o",
+          "film",
+          "çok",
+          "güzel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "film"
+          ],
+          "label_en": "Start with the noun: film."
+        },
+        {
+          "parts": [
+            "o",
+            "film"
+          ],
+          "label_en": "Not here: o."
+        },
+        {
+          "parts": [
+            "o film çok güzel"
+          ],
+          "label_en": "That film, the one you saw, is very good."
+        },
+        {
+          "parts": [
+            "O film çok güzel."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.example.07",
+      "target": "Bu bir elma.",
+      "translation_en": "This is an apple.",
+      "note_en": "The apple is in your hand. Bu bir elma: “this is an apple”. Compare bu elma kırmızı: “this apple is red”.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.alone",
+        "tr.a1.pronouns.demonstratives.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "bir",
+          "elma"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "elma"
+          ],
+          "label_en": "Start with the noun: elma, apple."
+        },
+        {
+          "parts": [
+            "bir",
+            "elma"
+          ],
+          "label_en": "An apple: bir elma."
+        },
+        {
+          "parts": [
+            "bu bir elma"
+          ],
+          "label_en": "Bu alone first: this is an apple."
+        },
+        {
+          "parts": [
+            "Bu bir elma."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.example.08",
+      "target": "Şu bir okul.",
+      "translation_en": "That (there) is a school.",
+      "note_en": "You point at a building a little further away: şu bir okul.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.alone",
+        "tr.a1.pronouns.demonstratives.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şu",
+          "bir",
+          "okul"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      },
+      "build_steps": [
+        {
+          "parts": [
+            "okul"
+          ],
+          "label_en": "Start with the noun: okul, school."
+        },
+        {
+          "parts": [
+            "bir",
+            "okul"
+          ],
+          "label_en": "A school: bir okul."
+        },
+        {
+          "parts": [
+            "şu bir okul"
+          ],
+          "label_en": "You point at it: şu comes first."
+        },
+        {
+          "parts": [
+            "Şu bir okul."
+          ],
+          "label_en": "Read the complete sentence."
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "The pen is in your hand. Complete “This pen is blue.”",
+      "context_target": "",
+      "prompt_target": "___ kalem mavi.",
+      "options": [],
+      "accepted_answers": [
+        "Bu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The pen is in your hand: is it near you or far away?",
+        "The word for “this”."
+      ],
+      "feedback_correct_en": "The pen is in your hand: bu kalem mavi.",
+      "feedback_wrong_en": "Think about where the pen is. The pen is in your hand: bu kalem mavi.",
+      "explanation_en": "The pen is in your hand: bu kalem mavi.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
       "vocabulary": {
         "vocab_lemmas": [
           "bu",
@@ -372,17 +842,570 @@
       }
     },
     {
-      "id": "tr.a1.pronouns.demonstratives.example.05",
-      "target": "Şu elma kırmızı.",
-      "translation_en": "That apple is red.",
-      "note_en": "The speaker points out one particular apple; şu does not mean only “medium distance”.",
+      "id": "tr.a1.pronouns.demonstratives.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Your phone is in your hand. Say “This phone is new.”",
+      "context_target": "",
+      "prompt_target": "___ telefon yeni.",
+      "options": [
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.02.option.01",
+          "text": "O",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "O is for something far away or not here."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.02.option.02",
+          "text": "Bu",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The phone is in your hand: bu."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.02.option.03",
+          "text": "Şu",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "Şu is for something a little further away that you point at."
+        }
+      ],
+      "accepted_answers": [
+        "Bu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Can you touch the phone?",
+        "Near you: the word for “this”."
+      ],
+      "feedback_correct_en": "Bu telefon yeni.",
+      "feedback_wrong_en": "Look again at the form. Bu telefon yeni.",
+      "explanation_en": "Bu telefon yeni.",
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.direct_attention",
-        "tr.a1.pronouns.demonstratives.before_noun"
+        "tr.a1.pronouns.demonstratives.skill.near"
       ],
       "verb_ids": [],
       "form_keys": [],
-      "translation_hidden_by_default": true,
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "telefon",
+          "yeni"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.03",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "In a café you point at a table a few steps away. Say “That table is free.”",
+      "context_target": "",
+      "prompt_target": "___ masa boş.",
+      "options": [
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.03.option.01",
+          "text": "Bu",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "Bu is for something right beside you. This table is a few steps away."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.03.option.02",
+          "text": "Şu",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "A few steps away, and you point at it: şu."
+        }
+      ],
+      "accepted_answers": [
+        "Şu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The table is not beside you, but you can point at it.",
+        "The pointing word."
+      ],
+      "feedback_correct_en": "Şu masa boş.",
+      "feedback_wrong_en": "Look again at the form. Şu masa boş.",
+      "explanation_en": "Şu masa boş.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şu",
+          "masa",
+          "boş"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.04",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "You point at a house across the road. Complete “That house is very beautiful.”",
+      "context_target": "",
+      "prompt_target": "___ ev çok güzel.",
+      "options": [],
+      "accepted_answers": [
+        "Şu",
+        "O"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You can see the house and you point at it.",
+        "The pointing word, for something a little further away."
+      ],
+      "feedback_correct_en": "Şu ev çok güzel: you point at it. O ev is also possible if the house is far away.",
+      "feedback_wrong_en": "The house is not near you. Şu ev çok güzel: you point at it. O ev is also possible if the house is far away.",
+      "explanation_en": "Şu ev çok güzel: you point at it. O ev is also possible if the house is far away.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şu",
+          "ev",
+          "çok",
+          "güzel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.05",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "A friend asks about the film you saw last week. Say “That film is very good.”",
+      "context_target": "",
+      "prompt_target": "___ film çok güzel.",
+      "options": [
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.05.option.01",
+          "text": "Şu",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "You cannot point at the film: it is not here."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.05.option.02",
+          "text": "O",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "The film is not here: o."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.05.option.03",
+          "text": "Bu",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "Bu is for something here, near you."
+        }
+      ],
+      "accepted_answers": [
+        "O"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Is the film here? Can you point at it?",
+        "Not here: the same word as “he” or “she”."
+      ],
+      "feedback_correct_en": "O film çok güzel.",
+      "feedback_wrong_en": "Look again at the form. O film çok güzel.",
+      "explanation_en": "O film çok güzel.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.far"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "o",
+          "film",
+          "çok",
+          "güzel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.06",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Your friend Can is not here. Say “He is a doctor.”",
+      "context_target": "",
+      "prompt_target": "___ doktor.",
+      "options": [],
+      "accepted_answers": [
+        "O"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You need the word for “he”.",
+        "It is also the word for “that, far away”."
+      ],
+      "feedback_correct_en": "O doktor: o means “he”, “she” or “it”.",
+      "feedback_wrong_en": "Which word means he or she? O doktor: o means “he”, “she” or “it”.",
+      "explanation_en": "O doktor: o means “he”, “she” or “it”.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.far"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "o",
+          "doktor"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.07",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "You hold up an orange and tell a child “This is an orange.”",
+      "context_target": "",
+      "prompt_target": "___ bir portakal.",
+      "options": [
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.07.option.01",
+          "text": "Bu",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "It is in your hand: bu bir portakal."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.07.option.02",
+          "text": "O",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "O is for something far away or not here."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.07.option.03",
+          "text": "Şu",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "Şu is for something a little further away that you point at."
+        }
+      ],
+      "accepted_answers": [
+        "Bu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The orange is in your hand.",
+        "Near you: the word for “this”."
+      ],
+      "feedback_correct_en": "Bu bir portakal: this is an orange.",
+      "feedback_wrong_en": "Look again at the form. Bu bir portakal: this is an orange.",
+      "explanation_en": "Bu bir portakal: this is an orange.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.alone",
+        "tr.a1.pronouns.demonstratives.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "bir",
+          "portakal"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.08",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “This is an apple.”",
+      "context_target": "",
+      "prompt_target": "Bu ___ elma.",
+      "options": [],
+      "accepted_answers": [
+        "bir"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“An apple”: Turkish uses the number one.",
+        "The word for one."
+      ],
+      "feedback_correct_en": "Bu bir elma: this is an apple.",
+      "feedback_wrong_en": "“An” is the number one. Bu bir elma: this is an apple.",
+      "explanation_en": "Bu bir elma: this is an apple.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.alone"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "bir",
+          "elma"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "A cat is sitting on your lap. Complete “This cat is very small.”",
+      "context_target": "",
+      "prompt_target": "___ kedi çok küçük.",
+      "options": [],
+      "accepted_answers": [
+        "Bu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The cat is on your lap: near you.",
+        "The word for “this”."
+      ],
+      "feedback_correct_en": "Bu kedi çok küçük.",
+      "feedback_wrong_en": "Look again at the form. Bu kedi çok küçük.",
+      "explanation_en": "Bu kedi çok küçük.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "kedi",
+          "çok",
+          "küçük"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "A friend asks about the restaurant you went to last week. Say “That restaurant is expensive.”",
+      "context_target": "",
+      "prompt_target": "___ restoran pahalı.",
+      "options": [
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.10.option.01",
+          "text": "Bu",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "You are not in the restaurant now."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.10.option.02",
+          "text": "Şu",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "The restaurant is not here: you cannot point at it."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.10.option.03",
+          "text": "O",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "Not here: o."
+        }
+      ],
+      "accepted_answers": [
+        "O"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Are you in the restaurant now?",
+        "Not here: the word for “that”, far away."
+      ],
+      "feedback_correct_en": "O restoran pahalı.",
+      "feedback_wrong_en": "Look again at the form. O restoran pahalı.",
+      "explanation_en": "O restoran pahalı.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.far"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "o",
+          "restoran",
+          "pahalı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.11",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "At the market you point at a red apple on the next stall. Say “That apple is red.”",
+      "context_target": "",
+      "prompt_target": "___ elma kırmızı.",
+      "options": [
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.11.option.01",
+          "text": "Şu",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "A little further away, and you point at it: şu."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.11.option.02",
+          "text": "Bu",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "Bu is for an apple in your hand."
+        }
+      ],
+      "accepted_answers": [
+        "Şu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The apple is not in your hand. You point at it.",
+        "The pointing word."
+      ],
+      "feedback_correct_en": "Şu elma kırmızı.",
+      "feedback_wrong_en": "Look again at the form. Şu elma kırmızı.",
+      "explanation_en": "Şu elma kırmızı.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
       "vocabulary": {
         "vocab_lemmas": [
           "şu",
@@ -395,157 +1418,16 @@
       }
     },
     {
-      "id": "tr.a1.pronouns.demonstratives.example.06",
-      "target": "O portakal büyük.",
-      "translation_en": "That orange over there is big.",
-      "note_en": "The orange is farther away; o is the demonstrative before portakal.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_distant",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "translation_hidden_by_default": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "o",
-          "portakal",
-          "büyük"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.example.07",
-      "target": "Bu masa küçük.",
-      "translation_en": "This table is small.",
-      "note_en": "The speaker is beside the table; the third-person adjective predicate is küçük with no personal ending.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "translation_hidden_by_default": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "bu",
-          "masa",
-          "küçük"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.example.08",
-      "target": "Şu sandalye güzel.",
-      "translation_en": "That chair is nice.",
-      "note_en": "The speaker directs the listener’s attention to a chair.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.direct_attention",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "translation_hidden_by_default": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "şu",
-          "sandalye",
-          "güzel"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.example.09",
-      "target": "O araba pahalı.",
-      "translation_en": "That car over there is expensive.",
-      "note_en": "The car is far away and not being newly singled out with şu.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_distant",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "translation_hidden_by_default": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "o",
-          "araba",
-          "pahalı"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.example.10",
-      "target": "Bu kedi küçük.",
-      "translation_en": "This cat is small.",
-      "note_en": "The cat is near the speaker; no gender or article ending is needed.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "translation_hidden_by_default": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "bu",
-          "kedi",
-          "küçük"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    }
-  ],
-  "exercises": [
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.01",
-      "type": "multiple_choice",
-      "stage": "notice",
-      "difficulty": 1,
-      "instruction_target": "Elinizde tuttuğunuz kitap için uygun işaret sözcüğünü seçin.",
-      "instruction_en": "Choose the best answer for this pointing situation.",
-      "context_target": "Kitap",
-      "prompt_target": "bu / şu / o",
-      "prompt_en": "You are holding a book. Which demonstrative normally identifies the book right by you?",
-      "options": [
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.01.option.01",
-          "text": "o",
-          "correct": false,
-          "error_type": "distant_referent",
-          "explanation_en": "O is used for something farther away."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.01.option.02",
-          "text": "şu",
-          "correct": false,
-          "error_type": "attention_directing",
-          "explanation_en": "Şu points out an item to the listener; the prompt asks for the ordinary near-speaker word."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.01.option.03",
-          "text": "bu",
-          "correct": true,
-          "error_type": null,
-          "explanation_en": "Bu is the ordinary near-speaker demonstrative."
-        }
-      ],
+      "id": "tr.a1.pronouns.demonstratives.exercise.12",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Mehmet holds a book and says “Bu kitap çok güzel.” The next day he talks about the same book at work; the book is at home. What does he say?",
+      "context_target": "",
+      "prompt_target": "Bu kitap çok güzel.",
+      "options": [],
       "accepted_answers": [
-        "bu"
+        "O kitap çok güzel."
       ],
       "normalization": {
         "trim": true,
@@ -556,27 +1438,27 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Use the form for something in your hand.",
-        "It begins with b."
+        "The book is not with him any more.",
+        "Something not here: the word for “that”, far away."
       ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "For an item you are holding, bu is the usual choice.",
-      "explanation_en": "Bu is the direct near-speaker demonstrative.",
+      "feedback_correct_en": "O kitap çok güzel: the book is not here.",
+      "feedback_wrong_en": "Look again at the form. O kitap çok güzel: the book is not here.",
+      "explanation_en": "O kitap çok güzel: the book is not here.",
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near"
+        "tr.a1.pronouns.demonstratives.skill.far"
       ],
       "verb_ids": [],
       "form_keys": [],
-      "scoring_mode": "choice",
+      "scoring_mode": "exact",
       "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
       "vocabulary": {
         "vocab_lemmas": [
-          "doğru",
-          "cevap",
+          "o",
           "kitap",
-          "bu",
-          "şu",
-          "o"
+          "çok",
+          "güzel",
+          "bu"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
@@ -584,36 +1466,229 @@
       }
     },
     {
-      "id": "tr.a1.pronouns.demonstratives.exercise.02",
+      "id": "tr.a1.pronouns.demonstratives.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "You point at a building a few steps away. Complete “That is a bank.”",
+      "context_target": "",
+      "prompt_target": "___ bir banka.",
+      "options": [],
+      "accepted_answers": [
+        "Şu",
+        "O"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The building is not near you, and you point at it.",
+        "The pointing word."
+      ],
+      "feedback_correct_en": "Şu bir banka: you point at it. O bir banka is also possible if it is far away.",
+      "feedback_wrong_en": "Look again at the form. Şu bir banka: you point at it. O bir banka is also possible if it is far away.",
+      "explanation_en": "Şu bir banka: you point at it. O bir banka is also possible if it is far away.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.alone",
+        "tr.a1.pronouns.demonstratives.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şu",
+          "bir",
+          "banka"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.14",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Turn “This is a pen.” into “This pen is blue.”",
+      "context_target": "",
+      "prompt_target": "Bu bir kalem.",
+      "options": [],
+      "accepted_answers": [
+        "Bu kalem mavi."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Bir goes away: bu comes straight before the noun.",
+        "Then add the colour at the end: mavi."
+      ],
+      "feedback_correct_en": "Bu kalem mavi: this pen is blue.",
+      "feedback_wrong_en": "Look again at the form. Bu kalem mavi: this pen is blue.",
+      "explanation_en": "Bu kalem mavi: this pen is blue.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.alone",
+        "tr.a1.pronouns.demonstratives.skill.near"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "kalem",
+          "mavi",
+          "bir"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.15",
+      "type": "reorder",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Put the words in order: “That bag, far away, is expensive.”",
+      "context_target": "",
+      "prompt_target": "pahalı / çanta / o",
+      "options": [],
+      "accepted_answers": [
+        "O çanta pahalı."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The pointing word comes first.",
+        "Then the noun, then the adjective."
+      ],
+      "feedback_correct_en": "O çanta pahalı: o, the noun, then the adjective.",
+      "feedback_wrong_en": "Look again at the form. O çanta pahalı: o, the noun, then the adjective.",
+      "explanation_en": "O çanta pahalı: o, the noun, then the adjective.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.far"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "o",
+          "çanta",
+          "pahalı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.16",
       "type": "multiple_choice",
-      "stage": "notice",
-      "difficulty": 1,
-      "instruction_target": "Arkadaşınıza işaret ettiğiniz defter için uygun işaret sözcüğünü seçin.",
-      "instruction_en": "Choose the best answer for this pointing situation.",
-      "context_target": "Defter",
-      "prompt_target": "bu / şu / o",
-      "prompt_en": "You point to a particular notebook on a shelf to direct your friend’s attention to it. Which demonstrative expresses that?",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Your friend points at a woman a few steps away and says “That woman is a doctor.”",
+      "context_target": "",
+      "prompt_target": "___ kadın doktor.",
       "options": [
         {
-          "id": "tr.a1.pronouns.demonstratives.exercise.02.option.01",
-          "text": "o",
+          "id": "tr.a1.pronouns.demonstratives.exercise.16.option.01",
+          "text": "Bu",
           "correct": false,
-          "error_type": "distant_focus",
-          "explanation_en": "O tends to identify a more distant referent, rather than itself signalling an attention-directing gesture."
+          "error_type": "wrong_distance",
+          "explanation_en": "The woman is not right beside you."
         },
         {
-          "id": "tr.a1.pronouns.demonstratives.exercise.02.option.02",
+          "id": "tr.a1.pronouns.demonstratives.exercise.16.option.02",
+          "text": "Şu",
+          "correct": true,
+          "error_type": null,
+          "explanation_en": "A few steps away, and your friend points at her: şu."
+        }
+      ],
+      "accepted_answers": [
+        "Şu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The woman is a few steps away.",
+        "The pointing word."
+      ],
+      "feedback_correct_en": "Şu kadın doktor.",
+      "feedback_wrong_en": "Look again at the form. Şu kadın doktor.",
+      "explanation_en": "Şu kadın doktor.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şu",
+          "kadın",
+          "doktor"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "In a shop you hold one bag; another hangs on the wall a few steps away. Say “This bag is small, that bag is big.”",
+      "context_target": "",
+      "prompt_target": "Bu çanta küçük, ___ çanta büyük.",
+      "options": [
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.17.option.01",
+          "text": "bu",
+          "correct": false,
+          "error_type": "wrong_distance",
+          "explanation_en": "Bu is the bag in your hand."
+        },
+        {
+          "id": "tr.a1.pronouns.demonstratives.exercise.17.option.02",
           "text": "şu",
           "correct": true,
           "error_type": null,
-          "explanation_en": "Şu draws attention to the particular notebook."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.02.option.03",
-          "text": "bu",
-          "correct": false,
-          "error_type": "near_focus",
-          "explanation_en": "Bu simply identifies something close to the speaker; the question asks for pointing it out."
+          "explanation_en": "The bag on the wall is a little further away: şu."
         }
       ],
       "accepted_answers": [
@@ -628,14 +1703,15 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Think about drawing the listener’s attention to one item.",
-        "Its first letter is ş."
+        "The second bag is on the wall, not in your hand.",
+        "Bu and its partner for pointing."
       ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "Use şu when you point out one particular notebook to your friend.",
-      "explanation_en": "Şu has an attention-directing function, not a fixed middle-distance value.",
+      "feedback_correct_en": "Bu çanta küçük, şu çanta büyük.",
+      "feedback_wrong_en": "Look again at the form. Bu çanta küçük, şu çanta büyük.",
+      "explanation_en": "Bu çanta küçük, şu çanta büyük.",
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.direct_attention"
+        "tr.a1.pronouns.demonstratives.skill.point",
+        "tr.a1.pronouns.demonstratives.skill.near"
       ],
       "verb_ids": [],
       "form_keys": [],
@@ -643,866 +1719,11 @@
       "scored": true,
       "vocabulary": {
         "vocab_lemmas": [
-          "doğru",
-          "cevap",
-          "defter",
           "bu",
-          "şu",
-          "o"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.03",
-      "type": "multiple_choice",
-      "stage": "notice",
-      "difficulty": 1,
-      "instruction_target": "İkinizden de uzaktaki otobüs için uygun işaret sözcüğünü seçin.",
-      "instruction_en": "Choose the best answer for this pointing situation.",
-      "context_target": "Otobüs",
-      "prompt_target": "bu / şu / o",
-      "prompt_en": "A bus is far away across the road, away from both speakers, and no special pointing-out function is intended. Which demonstrative fits?",
-      "options": [
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.03.option.01",
-          "text": "o",
-          "correct": true,
-          "error_type": null,
-          "explanation_en": "O identifies that distant bus."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.03.option.02",
-          "text": "bu",
-          "correct": false,
-          "error_type": "near_referent",
-          "explanation_en": "Bu is the ordinary choice for something close to the speaker."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.03.option.03",
-          "text": "şu",
-          "correct": false,
-          "error_type": "attention_directing",
-          "explanation_en": "Şu is useful when directing attention to a specific item, but the prompt asks for the ordinary distant word."
-        }
-      ],
-      "accepted_answers": [
-        "o"
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Use the ordinary distal form rather than the near or pointing-out form.",
-        "The answer is one letter."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "For an ordinary far-away referent, choose o.",
-      "explanation_en": "O can point to a distant item; before a noun it means “that”.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_distant"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "choice",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "doğru",
-          "cevap",
-          "otobüs",
-          "bu",
-          "şu",
-          "o"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.04",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 1,
-      "instruction_target": "Elinizdeki kalem için boşluğa uygun işaret sözcüğünü yazın.",
-      "instruction_en": "Write only the missing demonstrative.",
-      "context_target": "Kalem",
-      "prompt_target": "___ kalem mavi.",
-      "prompt_en": "You are holding this pen in your hand. Fill in the demonstrative only.",
-      "options": [],
-      "accepted_answers": [
-        "Bu"
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "The pen is directly with the speaker.",
-        "The missing word has two letters."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "For a pen in your hand, write Bu: Bu kalem mavi.",
-      "explanation_en": "Bu comes immediately before kalem; the adjective predicate is mavi.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "kelime",
-          "kalem",
-          "mavi",
-          "bu"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.05",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 1,
-      "instruction_target": "İşaret ederek gösterdiğiniz defter için boşluğu tamamlayın.",
-      "instruction_en": "Write only the missing demonstrative.",
-      "context_target": "Defter",
-      "prompt_target": "___ defter eski.",
-      "prompt_en": "You are drawing your friend’s attention to a particular notebook by pointing. Write the attention-directing demonstrative.",
-      "options": [],
-      "accepted_answers": [
-        "Şu"
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "You are actively indicating one object to someone else.",
-        "It begins with ş."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "Use Şu to point out the notebook: Şu defter eski.",
-      "explanation_en": "Şu precedes defter and highlights the identified item.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.direct_attention",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "kelime",
-          "defter",
-          "eski",
-          "şu"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.06",
-      "type": "fill_gap",
-      "stage": "controlled",
-      "difficulty": 1,
-      "instruction_target": "Dükkânın öbür ucundaki çanta için boşluğu tamamlayın.",
-      "instruction_en": "Write only the missing demonstrative.",
-      "context_target": "Çanta",
-      "prompt_target": "___ çanta büyük.",
-      "prompt_en": "The bag is at the far end of the shop, away from both people. Use the ordinary far-away demonstrative.",
-      "options": [],
-      "accepted_answers": [
-        "O"
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "The bag is not beside the speaker or listener.",
-        "The missing word has one letter."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "Use O for the bag at a distance: O çanta büyük.",
-      "explanation_en": "O + noun + adjective gives a normal third-person nominal sentence.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_distant",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "kelime",
           "çanta",
-          "büyük",
-          "o"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.07",
-      "type": "transform",
-      "stage": "controlled",
-      "difficulty": 2,
-      "instruction_target": "Masayı işaret ederek göstermek için yalnızca ilk sözcüğü değiştirin.",
-      "instruction_en": "Rewrite the full sentence for the changed pointing situation.",
-      "context_target": "Masa",
-      "prompt_target": "Bu masa küçük.",
-      "prompt_en": "The table is now the particular one you are pointing out for a listener. Replace only the demonstrative with the attention-directing form; keep the other words unchanged.",
-      "options": [],
-      "accepted_answers": [
-        "Şu masa küçük."
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Only the first word changes.",
-        "The new demonstrative begins with ş."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "Keep masa küçük unchanged and replace Bu with Şu.",
-      "explanation_en": "Şu masa küçük. means “That table I’m pointing out is small.”",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.direct_attention",
-        "tr.a1.pronouns.demonstratives.before_noun",
-        "tr.a1.pronouns.demonstratives.produce_description"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "cümle",
-          "masa",
-          "bu",
           "küçük",
-          "şu"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the complete answer"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.08",
-      "type": "transform",
-      "stage": "controlled",
-      "difficulty": 2,
-      "instruction_target": "Artık yanında durduğunuz bisiklet için yalnızca ilk sözcüğü değiştirin.",
-      "instruction_en": "Rewrite the full sentence for the changed pointing situation.",
-      "context_target": "Bisiklet",
-      "prompt_target": "O bisiklet pahalı.",
-      "prompt_en": "Now you are standing beside that same bike. Change only the first word to the ordinary near-speaker demonstrative.",
-      "options": [],
-      "accepted_answers": [
-        "Bu bisiklet pahalı."
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "The bike is now close to you.",
-        "Use the two-letter near-speaker word."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "For a bike beside you, write “Bu bisiklet pahalı.” rather than “O bisiklet pahalı.”",
-      "explanation_en": "Only the demonstrative changes when the referent becomes near.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun",
-        "tr.a1.pronouns.demonstratives.produce_description"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "cümle",
-          "bisiklet",
-          "o",
-          "pahalı",
-          "bu"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the complete answer"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.09",
-      "type": "multiple_choice",
-      "stage": "contextual",
-      "difficulty": 1,
-      "instruction_target": "Ayşe’nin elinde tuttuğu çantayı anlatan doğru cümleyi seçin.",
-      "instruction_en": "Choose the best answer for this pointing situation.",
-      "context_target": "Çanta",
-      "prompt_target": "bu / şu / o",
-      "prompt_en": "In a shop, Ayşe is holding a bag. Which is a complete affirmative description meaning “This bag is nice”?",
-      "options": [
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.09.option.01",
-          "text": "Şu çanta güzel.",
-          "correct": false,
-          "error_type": "attention_directing",
-          "explanation_en": "Şu points out a bag to someone; the intended referent is the bag in Ayşe’s hands."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.09.option.02",
-          "text": "O çanta güzel.",
-          "correct": false,
-          "error_type": "distant_referent",
-          "explanation_en": "O identifies a more distant bag."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.09.option.03",
-          "text": "Bu çanta güzel.",
-          "correct": true,
-          "error_type": null,
-          "explanation_en": "The bag is in Ayşe’s hands; bu is appropriate."
-        }
-      ],
-      "accepted_answers": [
-        "Bu çanta güzel."
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Use the demonstrative for a bag held by the speaker.",
-        "The correct demonstrative has two letters and begins with b."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "The bag is in Ayşe’s hands: Bu çanta güzel.",
-      "explanation_en": "Bu precedes çanta and güzel is the predicate.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "choice",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "doğru",
-          "cümle",
-          "çanta",
-          "bu",
           "şu",
-          "o",
-          "güzel"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.10",
-      "type": "multiple_choice",
-      "stage": "contextual",
-      "difficulty": 1,
-      "instruction_target": "Gözlemciden uzaktaki otobüsü anlatan doğru cümleyi seçin.",
-      "instruction_en": "Choose the best answer for this pointing situation.",
-      "context_target": "Otobüs",
-      "prompt_target": "bu / şu / o",
-      "prompt_en": "In the street-scene picture, the bus is far from the observer. Which complete description says “That bus over there is big”?",
-      "options": [
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.10.option.01",
-          "text": "O otobüs büyük.",
-          "correct": true,
-          "error_type": null,
-          "explanation_en": "O matches the distant bus."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.10.option.02",
-          "text": "Bu otobüs büyük.",
-          "correct": false,
-          "error_type": "near_referent",
-          "explanation_en": "Bu implies the bus is close to the observer."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.10.option.03",
-          "text": "Şu otobüs büyük.",
-          "correct": false,
-          "error_type": "attention_directing",
-          "explanation_en": "Şu directs attention to a particular bus, rather than giving the ordinary distant description requested."
-        }
-      ],
-      "accepted_answers": [
-        "O otobüs büyük."
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Recall which item is far away in the picture.",
-        "The sentence starts with the one-letter demonstrative."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "The bus is far away: O otobüs büyük.",
-      "explanation_en": "The demonstrative is followed by the noun otobüs and predicate büyük.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_distant",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "choice",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "doğru",
-          "cümle",
-          "otobüs",
-          "bu",
-          "şu",
-          "o",
           "büyük"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      }
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.11",
-      "type": "fill_gap",
-      "stage": "contextual",
-      "difficulty": 1,
-      "instruction_target": "Ayşe’nin işaret ederek gösterdiği taksi için boşluğu tamamlayın.",
-      "instruction_en": "Write only the missing demonstrative.",
-      "context_target": "Taksi",
-      "prompt_target": "___ taksi sarı.",
-      "prompt_en": "In the street scene, Ayşe points out one taxi to Mehmet to draw his attention to it. Write the pointing-out demonstrative only.",
-      "options": [],
-      "accepted_answers": [
-        "Şu"
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "The speaker directs the other person’s attention.",
-        "Use the word with ş."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "Şu taksi sarı. points out the yellow taxi.",
-      "explanation_en": "Şu fits the attention-directing gesture.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.direct_attention",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "kelime",
-          "taksi",
-          "sarı",
-          "şu"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.12",
-      "type": "fill_gap",
-      "stage": "contextual",
-      "difficulty": 1,
-      "instruction_target": "Ayşe’nin elindeki yeni kitap için boşluğu tamamlayın.",
-      "instruction_en": "Write only the missing demonstrative.",
-      "context_target": "Kitap",
-      "prompt_target": "___ kitap yeni.",
-      "prompt_en": "In the bookshop, Ayşe holds a new book. Fill the blank using the ordinary near-speaker word.",
-      "options": [],
-      "accepted_answers": [
-        "Bu"
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "The book is in Ayşe’s hands.",
-        "The two-letter answer begins b."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "The book is close to Ayşe: Bu kitap yeni.",
-      "explanation_en": "Bu is the usual choice for a book held by the speaker.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "kelime",
-          "kitap",
-          "yeni",
-          "bu"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.13",
-      "type": "reorder",
-      "stage": "contextual",
-      "difficulty": 2,
-      "instruction_target": "Uzaktaki pahalı çantayı anlatmak için kelimeleri doğru sıraya koyun.",
-      "instruction_en": "Put the supplied words into a neutral, affirmative Turkish sentence.",
-      "context_target": "Çanta",
-      "prompt_target": "pahalı / çanta / O",
-      "prompt_en": "At the far end of the shop there is an expensive bag. Put the given words in neutral demonstrative + noun + predicate order; include a full stop.",
-      "options": [],
-      "accepted_answers": [
-        "O çanta pahalı."
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "The demonstrative comes immediately before the noun.",
-        "The first word is a single letter, followed by çanta."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "The ordinary order is O çanta pahalı.",
-      "explanation_en": "O + çanta + pahalı gives “That bag over there is expensive.”",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_distant",
-        "tr.a1.pronouns.demonstratives.before_noun",
-        "tr.a1.pronouns.demonstratives.produce_description"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "cümle",
-          "çanta",
-          "pahalı",
-          "o"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the complete sentence"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.14",
-      "type": "transform",
-      "stage": "production",
-      "difficulty": 2,
-      "instruction_target": "Artık elinizde olan armut için yalnızca ilk sözcüğü değiştirin.",
-      "instruction_en": "Rewrite the full sentence for the changed pointing situation.",
-      "context_target": "Armut",
-      "prompt_target": "Şu armut sarı.",
-      "prompt_en": "The same pear is now in your hand rather than an object you are pointing out. Replace only Şu with the ordinary near-speaker demonstrative.",
-      "options": [],
-      "accepted_answers": [
-        "Bu armut sarı."
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Keep armut sarı unchanged.",
-        "Use the word beginning with b."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "For the pear in your hand, write Bu armut sarı.",
-      "explanation_en": "Bu armut sarı. means “This pear is yellow.”",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun",
-        "tr.a1.pronouns.demonstratives.produce_description"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "cümle",
-          "armut",
-          "şu",
-          "sarı",
-          "bu"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the complete answer"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.15",
-      "type": "translate_to_target",
-      "stage": "production",
-      "difficulty": 2,
-      "instruction_target": "Uzaktaki pahalı arabayı anlatan tam Türkçe cümleyi yazın.",
-      "instruction_en": "Write one short Turkish sentence using the specified A1 words.",
-      "context_target": "Araba",
-      "prompt_target": "araba / pahalı",
-      "prompt_en": "Translate “That car over there is expensive.” The car is far away, no pointing-out gesture is intended. Use only the reviewed words araba and pahalı plus the appropriate demonstrative. Use neutral word order.",
-      "options": [],
-      "accepted_answers": [
-        "O araba pahalı."
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Start with the ordinary far-away demonstrative.",
-        "Follow it with araba, then pahalı."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "For a far-away car use O araba pahalı.",
-      "explanation_en": "This is the neutral pattern: O + noun + adjective predicate.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_distant",
-        "tr.a1.pronouns.demonstratives.before_noun",
-        "tr.a1.pronouns.demonstratives.produce_description"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "cümle",
-          "araba",
-          "pahalı",
-          "o"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type your translation"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.16",
-      "type": "transform",
-      "stage": "production",
-      "difficulty": 2,
-      "instruction_target": "Artık sizden uzakta olan ceket için yalnızca ilk sözcüğü değiştirin.",
-      "instruction_en": "Rewrite the full sentence for the changed pointing situation.",
-      "context_target": "Ceket",
-      "prompt_target": "Bu ceket yeni.",
-      "prompt_en": "You move away from the same jacket until it is far from you and your listener. Use the ordinary far-away demonstrative; change only the first word.",
-      "options": [],
-      "accepted_answers": [
-        "O ceket yeni."
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Only the demonstrative changes.",
-        "The new word has one letter."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "At a distance, the same sentence becomes O ceket yeni.",
-      "explanation_en": "O ceket yeni. identifies a distant jacket and describes it as new.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_distant",
-        "tr.a1.pronouns.demonstratives.before_noun",
-        "tr.a1.pronouns.demonstratives.produce_description"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "cümle",
-          "ceket",
-          "bu",
-          "yeni",
-          "o"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the complete answer"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.17",
-      "type": "multiple_choice",
-      "stage": "transfer",
-      "difficulty": 2,
-      "instruction_target": "Ayakkabınızın yanındaki küçük köpeği anlatan doğru cümleyi seçin.",
-      "instruction_en": "Choose the best answer for this pointing situation.",
-      "context_target": "Köpek",
-      "prompt_target": "bu / şu / o",
-      "prompt_en": "A small dog is right beside your shoes. Which is the normal neutral description of this dog?",
-      "options": [
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.17.option.01",
-          "text": "O köpek küçük.",
-          "correct": false,
-          "error_type": "distant_referent",
-          "explanation_en": "O normally refers to a dog farther away."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.17.option.02",
-          "text": "Bu köpek küçük.",
-          "correct": true,
-          "error_type": null,
-          "explanation_en": "Bu matches the dog beside you."
-        },
-        {
-          "id": "tr.a1.pronouns.demonstratives.exercise.17.option.03",
-          "text": "Şu köpek küçük.",
-          "correct": false,
-          "error_type": "attention_directing",
-          "explanation_en": "Şu points out a dog, but the task asks for the ordinary close-to-speaker form."
-        }
-      ],
-      "accepted_answers": [
-        "Bu köpek küçük."
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "The dog is directly beside you.",
-        "Use the near-speaker word that starts with b."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "The dog is beside the speaker: Bu köpek küçük.",
-      "explanation_en": "Bu köpek küçük. is an unseen transfer of the near demonstrative to köpek.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "choice",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "doğru",
-          "cümle",
-          "köpek",
-          "bu",
-          "şu",
-          "o",
-          "küçük"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
@@ -1514,11 +1735,57 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_target": "Parkın öbür ucundaki çiçek için boşluğu tamamlayın.",
-      "instruction_en": "Write only the missing demonstrative.",
-      "context_target": "Çiçek",
-      "prompt_target": "___ çiçek güzel.",
-      "prompt_en": "A flower is far away on the other side of the park; you are not specially drawing attention to it. Supply the ordinary far-away demonstrative.",
+      "instruction_en": "From a hill you see the sea far away. Complete “That sea is very blue.”",
+      "context_target": "",
+      "prompt_target": "___ deniz çok mavi.",
+      "options": [],
+      "accepted_answers": [
+        "O",
+        "Şu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The sea is far away from you.",
+        "Far away: the same word as “he” or “she”."
+      ],
+      "feedback_correct_en": "O deniz çok mavi. Şu deniz is also possible if you point at it.",
+      "feedback_wrong_en": "The sea is far away. O deniz çok mavi. Şu deniz is also possible if you point at it.",
+      "explanation_en": "O deniz çok mavi. Şu deniz is also possible if you point at it.",
+      "skill_ids": [
+        "tr.a1.pronouns.demonstratives.skill.far"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "o",
+          "deniz",
+          "çok",
+          "mavi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A1"
+      }
+    },
+    {
+      "id": "tr.a1.pronouns.demonstratives.exercise.19",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "On the phone you tell a friend about the café you went to yesterday. Complete “That café is very small.”",
+      "context_target": "",
+      "prompt_target": "___ kafe çok küçük.",
       "options": [],
       "accepted_answers": [
         "O"
@@ -1532,98 +1799,43 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "The flower is away from both people.",
-        "Use the one-letter demonstrative."
+        "You are not in the café now.",
+        "Not here: the same word as “he” or “she”."
       ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "The ordinary far-away word is O: O çiçek güzel.",
-      "explanation_en": "O + çiçek + güzel is a new, natural distant-referent combination.",
+      "feedback_correct_en": "O kafe çok küçük: the café is not here.",
+      "feedback_wrong_en": "Look again at the form. O kafe çok küçük: the café is not here.",
+      "explanation_en": "O kafe çok küçük: the café is not here.",
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_distant",
-        "tr.a1.pronouns.demonstratives.before_noun"
+        "tr.a1.pronouns.demonstratives.skill.far"
       ],
       "verb_ids": [],
       "form_keys": [],
       "scoring_mode": "exact",
       "scored": true,
+      "answer_placeholder_en": "Type the missing word",
       "vocabulary": {
         "vocab_lemmas": [
-          "kelime",
-          "çiçek",
-          "güzel",
-          "o"
+          "o",
+          "kafe",
+          "çok",
+          "küçük"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the missing word or phrase"
-    },
-    {
-      "id": "tr.a1.pronouns.demonstratives.exercise.19",
-      "type": "transform",
-      "stage": "transfer",
-      "difficulty": 2,
-      "instruction_target": "Artık yanında durduğunuz ev için yalnızca ilk sözcüğü değiştirin.",
-      "instruction_en": "Rewrite the full sentence for the changed pointing situation.",
-      "context_target": "Ev",
-      "prompt_target": "Şu ev büyük.",
-      "prompt_en": "You have walked up to stand right beside that same house. Replace only the demonstrative to express the house now close to you.",
-      "options": [],
-      "accepted_answers": [
-        "Bu ev büyük."
-      ],
-      "normalization": {
-        "trim": true,
-        "locale": "tr-TR",
-        "unicode": "NFC",
-        "case_sensitive": false,
-        "accent_sensitive": true,
-        "ignore_terminal_punctuation": true
-      },
-      "hint_steps": [
-        "Use the ordinary word for something directly beside you.",
-        "Keep ev büyük unchanged."
-      ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "When you stand beside the house, say Bu ev büyük.",
-      "explanation_en": "Bu ev büyük. describes the house near the speaker.",
-      "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.before_noun",
-        "tr.a1.pronouns.demonstratives.produce_description"
-      ],
-      "verb_ids": [],
-      "form_keys": [],
-      "scoring_mode": "exact",
-      "scored": true,
-      "vocabulary": {
-        "vocab_lemmas": [
-          "cümle",
-          "ev",
-          "şu",
-          "büyük",
-          "bu"
-        ],
-        "out_of_list_lemmas": [],
-        "grammar_only_tokens": [],
-        "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the complete answer"
+      }
     },
     {
       "id": "tr.a1.pronouns.demonstratives.exercise.20",
-      "type": "reorder",
+      "type": "transform",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_target": "Arkadaşınıza işaret ettiğiniz sarı otobüs için kelimeleri doğru sıraya koyun.",
-      "instruction_en": "Put the supplied words into a neutral, affirmative Turkish sentence.",
-      "context_target": "Otobüs",
-      "prompt_target": "sarı / otobüs / Şu",
-      "prompt_en": "You point out a yellow bus to a friend. Reorder only these three words into the neutral affirmative sentence, with the demonstrative first.",
+      "instruction_en": "Ayşe talks about her friend Zeynep, who is not here. Say it again with the word for “she”.",
+      "context_target": "",
+      "prompt_target": "Zeynep öğretmen.",
       "options": [],
       "accepted_answers": [
-        "Şu otobüs sarı."
+        "O öğretmen."
       ],
       "normalization": {
         "trim": true,
@@ -1634,44 +1846,38 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Start with the attention-directing demonstrative.",
-        "Put the adjective after otobüs."
+        "Zeynep is not here.",
+        "The word for “she” takes her place."
       ],
-      "feedback_correct_en": "Correct: the demonstrative and sentence pattern fit the described situation.",
-      "feedback_wrong_en": "The neutral sentence is Şu otobüs sarı.",
-      "explanation_en": "Şu otobüs sarı. is the new target combination with an indicated bus.",
+      "feedback_correct_en": "O öğretmen: she is a teacher.",
+      "feedback_wrong_en": "Look again at the form. O öğretmen: she is a teacher.",
+      "explanation_en": "O öğretmen: she is a teacher.",
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.direct_attention",
-        "tr.a1.pronouns.demonstratives.before_noun",
-        "tr.a1.pronouns.demonstratives.produce_description"
+        "tr.a1.pronouns.demonstratives.skill.far"
       ],
       "verb_ids": [],
       "form_keys": [],
       "scoring_mode": "exact",
       "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
       "vocabulary": {
         "vocab_lemmas": [
-          "cümle",
-          "otobüs",
-          "sarı",
-          "şu"
+          "o",
+          "öğretmen"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
-      },
-      "answer_placeholder_en": "Type the complete sentence"
+      }
     },
     {
       "id": "tr.a1.pronouns.demonstratives.exercise.21",
       "type": "guided_production",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "Elinizdeki, işaret ettiğiniz ve uzaktaki üç nesne için bu, şu ve o ile üç cümle yazın.",
-      "instruction_en": "Write your own short A1 sentences, then check them against the criteria.",
-      "context_target": "Kitap / kalem / defter",
-      "prompt_target": "bu / şu / o",
-      "prompt_en": "Without looking at the examples, write three short affirmative descriptions: one of a thing in your hand (bu), one thing you point out (şu), and one thing far away (o). Use familiar A1 nouns and adjectives; then self-check.",
+      "instruction_en": "Look around you. Write three sentences: something near you with bu, something you can point at with şu, and something far away or not here with o.",
+      "context_target": "",
+      "prompt_target": "Bu ___",
       "options": [],
       "accepted_answers": [],
       "normalization": {
@@ -1683,18 +1889,24 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Use demonstrative + noun + adjective predicate in each sentence.",
-        "Ensure the first words are Bu, Şu and O, one per sentence."
+        "Bu for what you can touch, şu for what you point at.",
+        "O for something far away or not here."
       ],
-      "feedback_correct_en": "Check your own sentences against the criteria.",
-      "feedback_wrong_en": "Use one appropriate referent in each of the three situations and check the spelling.",
-      "explanation_en": "Models only: Bu kitap yeni. Şu defter eski. O çanta büyük.",
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Bu kalem mavi. Şu pencere büyük. O deniz çok güzel.",
+      "rubric": {
+        "criteria_en": [
+          "Bu, şu or o comes straight before the noun.",
+          "The word fits where the thing is: near, pointed at, or far away."
+        ]
+      },
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.direct_attention",
-        "tr.a1.pronouns.demonstratives.identify_distant",
-        "tr.a1.pronouns.demonstratives.before_noun",
-        "tr.a1.pronouns.demonstratives.produce_description"
+        "tr.a1.pronouns.demonstratives.skill.production",
+        "tr.a1.pronouns.demonstratives.skill.near",
+        "tr.a1.pronouns.demonstratives.skill.point",
+        "tr.a1.pronouns.demonstratives.skill.far"
       ],
       "verb_ids": [],
       "form_keys": [],
@@ -1702,37 +1914,30 @@
       "scored": false,
       "vocabulary": {
         "vocab_lemmas": [
-          "cümle",
-          "kitap",
-          "kalem",
-          "defter",
           "bu",
+          "kalem",
+          "mavi",
           "şu",
-          "o"
+          "pencere",
+          "büyük",
+          "o",
+          "deniz",
+          "çok",
+          "güzel"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
-      },
-      "rubric": {
-        "criteria_en": [
-          "Write exactly three affirmative sentences in demonstrative + noun + adjective order.",
-          "Use bu for the near object, şu for the object being pointed out, and o for the far object.",
-          "Use reviewed A1 vocabulary and correct Turkish letters; do not use question, negation, or case suffixes."
-        ]
-      },
-      "model_answer_target": "Bu kitap yeni. Şu defter eski. O çanta büyük."
+      }
     },
     {
       "id": "tr.a1.pronouns.demonstratives.exercise.22",
       "type": "guided_production",
       "stage": "production",
       "difficulty": 2,
-      "instruction_target": "Yakındaki bir nesne için bu, işaret ettiğiniz başka bir nesne için şu kullanan iki satırlık bir diyalog yazın.",
-      "instruction_en": "Write your own short A1 sentences, then check them against the criteria.",
-      "context_target": "Araba / çanta",
-      "prompt_target": "bu / şu / o",
-      "prompt_en": "Create a two-line mini-dialogue in a shop or street picture. One speaker describes a nearby item with bu; the other points out another item with şu. Use a short affirmative sentence in each line. Check both lines yourself.",
+      "instruction_en": "Show a friend three things: one in your hand, one you point at and one far away. Say what each one is.",
+      "context_target": "",
+      "prompt_target": "Bu bir ___",
       "options": [],
       "accepted_answers": [],
       "normalization": {
@@ -1744,17 +1949,22 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "Each line can use the three-word pattern: demonstrative + noun + adjective.",
-        "Start one line with Bu and one line with Şu."
+        "Bu bir … for the thing in your hand, şu bir … for the thing you point at.",
+        "O bir … for the thing far away."
       ],
-      "feedback_correct_en": "Check your own sentences against the criteria.",
-      "feedback_wrong_en": "Check both the choice of demonstrative and the noun-before-predicate order.",
-      "explanation_en": "Models only: Bu çanta güzel. Şu araba büyük.",
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Bu bir elma. Şu bir çanta. O bir dağ.",
+      "rubric": {
+        "criteria_en": [
+          "Bir comes straight before the noun: bu bir elma.",
+          "Bu, şu or o fits where the thing is."
+        ]
+      },
       "skill_ids": [
-        "tr.a1.pronouns.demonstratives.identify_near",
-        "tr.a1.pronouns.demonstratives.direct_attention",
-        "tr.a1.pronouns.demonstratives.before_noun",
-        "tr.a1.pronouns.demonstratives.produce_description"
+        "tr.a1.pronouns.demonstratives.skill.production",
+        "tr.a1.pronouns.demonstratives.skill.alone"
       ],
       "verb_ids": [],
       "form_keys": [],
@@ -1762,57 +1972,20 @@
       "scored": false,
       "vocabulary": {
         "vocab_lemmas": [
-          "cümle",
-          "araba",
-          "çanta",
           "bu",
+          "bir",
+          "elma",
           "şu",
-          "o"
+          "çanta",
+          "o",
+          "dağ"
         ],
         "out_of_list_lemmas": [],
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
-      },
-      "rubric": {
-        "criteria_en": [
-          "There are two natural short A1 affirmative sentences.",
-          "One describes an item near its speaker with bu; the other draws attention to an indicated item with şu.",
-          "Both use demonstrative + noun + adjective and only reviewed A1 lemmas."
-        ]
-      },
-      "model_answer_target": "Bu çanta güzel. Şu araba büyük."
+      }
     }
   ],
-  "verb_application": {
-    "applicable": false,
-    "required_form_keys": [],
-    "verbs": []
-  },
-  "mastery": {
-    "required_score": 0.8,
-    "minimum_unaided_production_items": 2,
-    "required_stages": [
-      "notice",
-      "controlled",
-      "contextual",
-      "production",
-      "transfer"
-    ],
-    "review_intervals_days": [
-      1,
-      3,
-      7,
-      14,
-      30,
-      60
-    ]
-  },
-  "answer_normalization": {
-    "locale": "tr-TR",
-    "unicode": "NFC",
-    "case_sensitive": false,
-    "accent_sensitive": true
-  },
   "vocabulary_audit": {
     "status": "pass",
     "manifest_id": "tr-reviewed-a6bc562da7a2",
@@ -1820,92 +1993,68 @@
       "A1"
     ],
     "used_headwords": [
-      "araba",
+      "ama",
+      "banka",
+      "bina",
+      "bir",
+      "boş",
       "bu",
       "büyük",
-      "cevap",
-      "cümle",
-      "defter",
-      "doğru",
+      "çanta",
+      "çay",
+      "çok",
+      "da",
+      "dağ",
+      "deniz",
+      "doktor",
       "elma",
       "eski",
       "ev",
       "evet",
+      "film",
       "güzel",
+      "kadın",
+      "kafe",
       "kalem",
       "kedi",
-      "kelime",
       "kitap",
-      "köpek",
-      "küçük",
       "kırmızı",
+      "küçük",
       "masa",
       "mavi",
       "o",
-      "otobüs",
+      "oda",
+      "öğretmen",
+      "okul",
       "pahalı",
+      "pencere",
       "portakal",
-      "sandalye",
-      "sarı",
-      "taksi",
+      "restoran",
+      "şapka",
+      "sıcak",
+      "şu",
+      "telefon",
+      "ucuz",
       "yeni",
-      "çanta",
-      "çiçek",
-      "şu"
+      "yüksek"
     ],
-    "target_headwords": [
-      "araba",
-      "bu",
-      "büyük",
-      "cevap",
-      "cümle",
-      "defter",
-      "doğru",
-      "elma",
-      "eski",
-      "ev",
-      "evet",
-      "güzel",
-      "kalem",
-      "kedi",
-      "kelime",
-      "kitap",
-      "köpek",
-      "küçük",
-      "kırmızı",
-      "masa",
-      "mavi",
-      "o",
-      "otobüs",
-      "pahalı",
-      "portakal",
-      "sandalye",
-      "sarı",
-      "taksi",
-      "yeni",
-      "çanta",
-      "çiçek",
-      "şu"
-    ],
+    "target_headwords": [],
     "outside_allowlist_words": [],
     "introduced_terms": [],
     "proper_names": [
-      "Ayşe",
-      "Mehmet"
+      "Zeynep"
     ],
     "grammar_only_tokens": [],
     "above_level_words": [],
-    "tests_with_unknown_vocabulary": [],
-    "note": "Every learner-facing Turkish token in the contexts, examples, exercise instructions, prompts, options and accepted answers maps to a reviewed A1 headword, except the whitelisted personal names. Demonstrative forms are independent words, not suffixes."
+    "tests_with_unknown_vocabulary": []
   },
   "level_audit": {
     "status": "pass",
     "target_cefr": "A1",
-    "maximum_sentence_length_observed": 4,
+    "maximum_sentence_length_observed": 10,
     "unapproved_grammar_features": [],
     "unmet_prerequisites": [],
-    "scope_violations": [],
-    "note": "Short affirmative third-person nominal sentences only. Demonstratives are not case-inflected; no question, negative, or discourse-anaphoric construction is introduced."
+    "scope_violations": []
   },
   "quality_audit": {
     "status": "pass",
@@ -1915,51 +2064,33 @@
     "scope_check": "pass",
     "answer_check": "pass",
     "single_best_answer_check": "pass",
-    "turkish_casing_and_diacritic_check": "pass",
-    "harmony_check": "not_applicable_no_suffix_variants",
-    "suffix_order_check": "pass_no_new_suffixes",
-    "stem_change_check": "not_applicable",
-    "question_particle_check": "not_applicable",
-    "apostrophe_check": "not_applicable",
-    "conjugation_form_check": "not_applicable",
+    "article_and_elision_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "not_applicable",
+    "animation_frame_check": "pass",
     "naturalness_and_translation_check": "pass",
     "requested_count_check": "pass",
     "counts": {
       "contexts": 2,
-      "teaching_examples": 10,
+      "teaching_examples": 8,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
       "scored_exercises": 20,
       "transfer_exercises": 4,
       "unaided_production_self_checks": 2,
-      "multiple_choice_exercises": 6,
-      "typed_scored_exercises": 14
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
     },
-    "authoritative_sources_consulted": [
+    "reference_sources": [
       {
         "publisher": "Yunus Emre Enstitüsü",
-        "title": "A1 – 02 Bu, Şu, O | Turkish demonstratives",
-        "url": "https://www.yee.org.tr/en/medya/videolar?page=6",
-        "verified_rule": "Bu, şu and o are presented as an A1 demonstrative lesson."
-      },
-      {
-        "publisher": "Türkiye Maarif Vakfı",
-        "title": "Türkçenin Yabancı Dil Olarak Öğretimi Programı",
-        "url": "https://turkiyemaarif.org/uploads/editions/files/168c7bcc93c524.pdf",
-        "verified_rule": "The programme identifies bu, şu and o as demonstrative pronouns used for basic communication."
-      },
-      {
-        "publisher": "Türk Dil Kurumu",
-        "title": "Noktalama İşaretleri (Açıklamalar)",
-        "url": "https://tdk.gov.tr/icerik/yazim-kurallari/noktalama-isaretleri-aciklamalar/",
-        "verified_rule": "Bu, şu and o can function as pronouns; punctuation with subject pronouns differs from the demonstrative-before-noun construction taught here."
+        "title": "A1 – 02 Bu, Şu, O",
+        "url": "https://www.yee.org.tr/en/medya/videolar?page=6"
       }
     ],
-    "requires_human_review": [],
-    "notes": [
-      "Şu is taught as attention-directing, not as a rigid middle-distance term.",
-      "All scored referent choices specify near, explicit pointing-out, or ordinary distant meaning to make answers determinate.",
-      "Exact-match transformations explicitly require unchanged wording or neutral order; open composition is self-checked.",
-      "Each of the six multiple-choice items has three demonstrative options with correct positions balanced two per position.",
-      "Previous six topic files are present and user requested continuation; formal website approval is a separate publishing step."
+    "method_en": "Every word was matched to the reviewed A1 vocabulary list by script, and every question states the situation that decides its answer.",
+    "requires_human_review": [
+      "A native speaker should read the sentences and situations once."
     ]
   }
 }

@@ -637,6 +637,14 @@ lesson's step bookmarks, scores and review date and marks it as new. The
 reset travels with grammar progress when the collection syncs.
 Tables, dialogues and additional examples are in **Lesson options → Lesson reference**.
 
+**Colour in lesson text.** Rules, steps, hints and feedback show Italian or Turkish
+words in teal (*bu*, *şu masa boş*), endings such as *-lar* or *-isc* in amber, and
+wrong forms in red, struck through. English meanings in quotes are in italics. The
+words come from each lesson’s own sentences, tables and vocabulary list, so English
+words such as *film* or *a* are coloured only next to other target words. In the
+Lesson reference each rule card has its own colour and number, and its common
+mistakes are listed under **Watch out**.
+
 **Grammar tables** (Turkish and Italian) show every rule as a coloured table,
 like a printed grammar chart: words down the side, their forms across, the
 ending in colour and an added or changed letter (the y in masaya, the b in

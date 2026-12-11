@@ -494,11 +494,35 @@
   .grammar-objectives ul, .grammar-notes { margin:12px 0 0; padding-left:21px; }
   .grammar-objectives li, .grammar-notes li { margin:7px 0; color:var(--muted);
     font-size:14.5px; line-height:1.5; }
-  .grammar-rule { border-left:4px solid var(--primary); }
+  /* a coloured edge per step and rule (cards have no border, so a shadow draws it) */
+  .card.grammar-rule, .card.grammar-idea { box-shadow:inset 4px 0 0 var(--tc, var(--primary)); }
+  .grammar-rule h2 { display:flex; align-items:center; gap:9px; }
+  .grammar-rule-n { flex:none; display:grid; place-items:center; width:26px; height:26px; border-radius:50%;
+    color:var(--tc, var(--primary-text)); background:color-mix(in srgb, var(--tc, var(--primary)) 16%, transparent);
+    font-size:14px; font-weight:800; }
+  .grammar-rule .rule-text, .grammar-overview { line-height:1.55; }
   .grammar-rule .pattern { margin:12px 0; padding:11px 13px; border-radius:12px;
     color:var(--primary-text); background:var(--primary-soft); font-family:var(--mono);
     font-size:14px; font-weight:650; line-height:1.5; overflow-wrap:anywhere; }
-  .grammar-rule .error { margin-top:10px; color:var(--muted); font-size:13.5px; line-height:1.45; }
+  .grammar-rule .pattern .g-tw { background:var(--surface); }
+  .grammar-rule .grammar-notes li::marker { color:var(--tc, var(--primary)); }
+  .grammar-watch { margin-top:12px; padding:10px 13px; border-radius:12px; background:var(--bad-soft);
+    font-size:13.5px; line-height:1.5; }
+  .grammar-watch > b { color:var(--bad); }
+  .grammar-watch ul { margin:4px 0 0; padding-left:19px; }
+  .grammar-watch li { margin:4px 0; }
+  .grammar-watch li::marker { color:var(--bad); }
+  /* lesson text: words of the language in colour, endings as chips, wrong
+     forms struck through, English meanings in italics */
+  .g-tw { --gw:#0a7472; color:var(--gw); background:color-mix(in srgb, var(--gw) 14%, transparent);
+    font-weight:650; padding:0 .2em; border-radius:6px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .g-tw.g-end { --gw:#8a5a00; font-family:var(--mono); font-size:.92em; }
+  .g-tw.g-bad { --gw:#c62828; text-decoration:line-through; text-decoration-thickness:1.5px; }
+  @media all {
+    .g-tw { --gw:#4fd6cf; } .g-tw.g-end { --gw:#f0c552; } .g-tw.g-bad { --gw:#ff7b7b; }
+  }
+  .g-gloss { font-style:italic; }
+  .g-op { color:var(--faint); font-weight:800; }
   .grammar-table-wrap { overflow-x:auto; margin:14px -18px -18px; }
   .grammar-table { width:100%; border-collapse:collapse; min-width:430px; font-size:14px; }
   .grammar-table th, .grammar-table td { padding:11px 14px; border-top:1px solid var(--border);
@@ -7986,7 +8010,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 18;
+const GRAMMAR_ASSET_VERSION = 19;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -8644,7 +8668,7 @@ function openReadingGrammarNote(entry, example, trigger, inspectWord) {
   close.focus({ preventScroll: true });
   Promise.allSettled([loadGrammarTopic(entry), loadGrammarCharts()]).then(([topic]) => {
     if (!sheet.box.isConnected) return;
-    rule.textContent = topic.value?.lesson?.short_explanation_en || "The brief explanation could not be loaded.";
+    rule.innerHTML = grammarRich(topic.value?.lesson?.short_explanation_en || "The brief explanation could not be loaded.", topic.value);
     const tables = grammarTablesDisclosure(grammarChartsFor(entry));
     if (tables) sheet.actions.before(tables);
   });
@@ -8959,7 +8983,7 @@ function mergeStepsDone(a, b) {
   }
   return out;
 }
-function grammarExampleBuild(frames) {
+function grammarExampleBuild(frames, topic) {
   const panel = el("section", "card grammar-build");
   const count = el("span", "grammar-build-count");
   const top = el("div", "row");
@@ -8990,7 +9014,7 @@ function grammarExampleBuild(frames) {
       group.appendChild(el("span", "grammar-build-piece" + (changed ? " enter" : ""), esc(part)));
       return group;
     }));
-    caption.textContent = step.label_en;
+    caption.innerHTML = grammarRich(step.label_en, topic);
     count.textContent = `${current + 1} of ${frames.length}`;
     previous.disabled = current === 0;
     next.disabled = current === frames.length - 1;
@@ -9033,18 +9057,168 @@ function grammarExampleBuild(frames) {
   return panel;
 }
 
+/* Lesson text in colour: words of the language being learnt (bu, şu,
+   mi piace, -lar) stand out from the English around them, and English
+   meanings in “quotes” are set in italics. Which words count comes from
+   the lesson itself: its examples, contexts, answers, tables and forms.
+   English words that are also target words (a, in, film) only count next
+   to other target words, as in “a Marco piace”. */
+const GRAMMAR_ENGLISH_TOO = {
+  it: new Set(["a", "in", "come", "do", "so", "me", "ha", "per", "no", "fine", "male", "idea", "case", "data", "area",
+    "camera", "sale", "dove", "film", "sport", "bar", "radio", "pizza", "taxi", "computer", "menu", "hotel", "tennis",
+    "video", "pasta", "piano", "auto", "foto", "zero", "solo", "opera", "are", "ere", "ire"]),
+  tr: new Set(["a", "on", "an", "at", "her", "can", "ten", "film", "bar", "son", "ok", "pasta", "not"]),
+};
+// English that turns up in answer options and table cells; never a target word there
+const GRAMMAR_ENGLISH_LABELS = new Set(["the", "and", "or", "is", "are", "it", "its", "one", "both", "all", "only",
+  "can", "have", "either", "ending", "end", "ends", "noun", "nouns", "verb", "verbs", "place", "exception",
+  "masculine", "feminine", "gender", "word", "words", "label", "dictionary", "count", "syllables", "read",
+  "choose", "because", "not", "of", "to", "with", "for", "s"]);
+const GRAMMAR_LETTERS = { tr: /[çğıöşüâîûÇĞİÖŞÜ]/u, it: /[àèéìòùÀÈÉÌÒÙ]/u };
+const GRAMMAR_TOKEN = /-[\p{L}\p{M}()]+|[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*['’]?/gu;
+const grammarLexicons = new WeakMap();
+function grammarLexicon(topic) {
+  if (!topic?.language) return null;
+  let lexicon = grammarLexicons.get(topic);
+  if (lexicon) return lexicon;
+  const lang = topic.language, words = new Set();
+  const split = text => [...String(text || "").matchAll(/[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu)]
+    .map(match => match[0].toLocaleLowerCase(lang).replace(/’/gu, "'"));
+  // sure sources first: sentences, verb forms, the vocabulary list
+  const add = (text, labels) => {
+    for (const word of split(text)) {
+      if (labels && GRAMMAR_ENGLISH_LABELS.has(word)) continue;
+      words.add(word);
+      // l'arancia and c'è also give l', arancia, c', è; Ayşe'nin gives only Ayşe
+      const pieces = word.split("'");
+      if (lang === "tr") words.add(pieces[0]);
+      else pieces.forEach((piece, i) => { if (piece) words.add(i < pieces.length - 1 ? piece + "'" : piece); });
+    }
+  };
+  add(topic.topic?.title_target);
+  for (const example of topic.examples || []) add(example.target);
+  for (const context of topic.contexts || []) for (const line of context.lines || []) add(line.target);
+  for (const verb of topic.verb_application?.verbs || []) {
+    add(verb.lemma);
+    for (const form of verb.forms || []) add(form.surface);
+  }
+  for (const word of topic.vocabulary_audit?.used_headwords || []) add(word);
+  // then prompts, answers and table cells, which mix in a little English
+  for (const exercise of topic.exercises || []) {
+    add(exercise.prompt_target, true);
+    if (exercise.type !== "multiple_choice") {
+      add(exercise.model_answer_target, true);
+      for (const answer of exercise.accepted_answers || []) add(answer, true);
+    }
+  }
+  for (const table of topic.lesson?.form_tables || [])
+    for (const row of table.rows || []) for (const column of table.speak_columns || []) add(row[column], true);
+  // an option counts when most of its words are already known, or when it
+  // has no English in it: bu, şu, contente count, “It is masculine.” does not
+  for (const exercise of topic.exercises || []) {
+    if (exercise.type !== "multiple_choice") continue;
+    for (const option of exercise.options || []) {
+      const list = split(option.text);
+      if (list.length && (list.filter(word => words.has(word)).length * 2 >= list.length ||
+        !list.some(word => GRAMMAR_ENGLISH_LABELS.has(word)))) add(option.text, true);
+    }
+  }
+  lexicon = { lang, words, english: GRAMMAR_ENGLISH_TOO[lang] || new Set(), letters: GRAMMAR_LETTERS[lang] };
+  grammarLexicons.set(topic, lexicon);
+  return lexicon;
+}
+// 2: a target word; 1: a target word that is also English; 0: English
+function grammarWordKind(lexicon, word) {
+  if (word.startsWith("-")) return word.length > 1 ? 2 : 0;
+  if (word === "I") return 0;
+  // a single letter in Italian text is a word only if it is e, a, i, o or è
+  if (lexicon.lang === "it" && /^[a-z]$/iu.test(word) && !/^[eaio]$/iu.test(word)) return 0;
+  const key = word.toLocaleLowerCase(lexicon.lang).replace(/’/gu, "'").replace(/'$/u, "");
+  if (lexicon.english.has(key)) return lexicon.words.has(key) ? 1 : 0;
+  if (lexicon.words.has(key) || lexicon.words.has(key + "'") || lexicon.words.has(word.toLocaleLowerCase(lexicon.lang).replace(/’/gu, "'"))) return 2;
+  return lexicon.letters?.test(word) ? 2 : 0;
+}
+function grammarMarkWords(text, lexicon, { bad = false, pattern = false } = {}) {
+  const tokens = [...text.matchAll(GRAMMAR_TOKEN)].map(match => {
+    let word = match[0], at = match.index;
+    // an ending is written -lar; a hyphen inside a word (well-known) is English
+    if (word.startsWith("-") && at > 0 && /[\p{L}\p{M}]/u.test(text[at - 1])) { word = word.slice(1); at++; }
+    // a closing quote after a word is not part of it; nor is an English ’s
+    if (/['’]$/u.test(word) && !(lexicon.lang === "it" && grammarWordKind(lexicon, word) === 2)) word = word.slice(0, -1);
+    if (/['’]s$/u.test(word) && grammarWordKind(lexicon, word.slice(0, -2))) word = word.slice(0, -2);
+    return { word, at, end: at + word.length, kind: grammarWordKind(lexicon, word) };
+  });
+  // runs of target words with single spaces between them
+  const runs = [];
+  for (let i = 0; i < tokens.length; i++) {
+    if (!tokens[i].kind) continue;
+    let j = i;
+    while (j + 1 < tokens.length && tokens[j + 1].kind && text.slice(tokens[j].end, tokens[j + 1].at) === " ") j++;
+    let first = i, last = j;
+    const strong = tokens.slice(i, j + 1).filter(token => token.kind === 2).length;
+    if (strong < 2) {
+      while (first <= last && tokens[first].kind === 1) first++;
+      // Turkish puts the noun last (o film, bu otel), so a noun that is also
+      // English stays with the word before it; in Italian it is often English
+      while (last >= first && tokens[last].kind === 1 &&
+        !(lexicon.lang === "tr" && last > first && tokens[last - 1].kind === 2)) last--;
+    }
+    if (first <= last && strong) runs.push([tokens[first].at, tokens[last].end, tokens[first].word.startsWith("-")]);
+    i = j;
+  }
+  const plain = value => pattern
+    ? esc(value).replace(/(\s|^)([+·\/→=]|&#x2F;)(?=\s|$)/gu, '$1<span class="g-op">$2</span>') : esc(value);
+  let out = "", at = 0;
+  for (const [start, end, ending] of runs) {
+    out += plain(text.slice(at, start)) +
+      `<span class="g-tw${ending ? " g-end" : ""}${bad ? " g-bad" : ""}">${esc(text.slice(start, end))}</span>`;
+    at = end;
+  }
+  return out + plain(text.slice(at));
+}
+function grammarRich(text, topic, options = {}) {
+  text = String(text ?? "");
+  const lexicon = grammarLexicon(topic);
+  if (!lexicon || !text) return esc(text);
+  return text.split(/(“[^”]*”|\*[^*\s][^*]*\*)/u).map(part => {
+    // *la penna nuovo* is a wrong form, written as one
+    if (/^\*[^*]+\*$/u.test(part))
+      return `<span class="g-tw g-bad">${esc(part.slice(1, -1))}</span>`;
+    if (!/^“[^”]*”$/u.test(part)) return grammarMarkWords(part, lexicon, options);
+    // “…” is an English meaning, unless every word in it is a target word
+    const inner = part.slice(1, -1);
+    const words = [...inner.matchAll(GRAMMAR_TOKEN)].map(match => grammarWordKind(lexicon, match[0]));
+    return words.length && words.every(kind => kind === 2)
+      ? `“${grammarMarkWords(inner, lexicon, options)}”` : `<i class="g-gloss">${esc(part)}</i>`;
+  }).join("");
+}
+// a “Watch out” line: the wrong form before the colon is shown in red
+function grammarRichError(text, topic) {
+  text = String(text ?? "");
+  const lexicon = grammarLexicon(topic), colon = text.indexOf(":");
+  if (!lexicon || colon < 1) return grammarRich(text, topic);
+  const head = text.slice(0, colon);
+  const kinds = [...head.matchAll(GRAMMAR_TOKEN)].map(match => grammarWordKind(lexicon, match[0]));
+  const wrong = kinds.length && kinds.every(Boolean) && kinds.includes(2);
+  return wrong ? grammarMarkWords(head, lexicon, { bad: true }) + grammarRich(text.slice(colon), topic)
+    : grammarRich(text, topic);
+}
+// one colour per step and per rule card, so the lesson does not look the same throughout
+const GRAMMAR_TONES = ["t-teal", "t-blue", "t-purple", "t-orange", "t-pink", "t-green"];
+const grammarTone = index => GRAMMAR_TONES[index % GRAMMAR_TONES.length];
+
 function grammarStepScreen(plan, index, exampleIndex = 0) {
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
   const step = plan.steps[index];
   const example = step.examples[exampleIndex];
   const stepLabel = `Step ${index + 1} of ${plan.steps.length}`;
-  const heading = pageHead(index === 0 ? "The idea" : esc(step.title), stepLabel);
-  const idea = el("div", "card grammar-step-copy");
-  if (index === 0) idea.appendChild(el("h2", "", esc(step.title)));
-  idea.appendChild(el("div", "", esc(step.explanation)));
+  const heading = pageHead(index === 0 ? "The idea" : grammarRich(step.title, plan.topic), stepLabel);
+  const idea = el("div", `card grammar-step-copy grammar-idea ${grammarTone(index)}`);
+  if (index === 0) idea.appendChild(el("h2", "", grammarRich(step.title, plan.topic)));
+  idea.appendChild(el("div", "", grammarRich(step.explanation, plan.topic)));
 
   const frames = example.build_steps || plan.builds?.[example.id];
-  const build = frames?.length > 1 ? grammarExampleBuild(frames) : null;
+  const build = frames?.length > 1 ? grammarExampleBuild(frames, plan.topic) : null;
   const card = el("div", "card grammar-worked-example");
   const exampleLabel = step.examples.length === 1 ? "Worked example"
     : `Worked example ${exampleIndex + 1} of ${step.examples.length}`;
@@ -9054,7 +9228,7 @@ function grammarStepScreen(plan, index, exampleIndex = 0) {
   if (!build && example.parts_target?.length)
     card.appendChild(el("div", "grammar-parts", esc(example.parts_target.join(" + "))));
   if (example.note_en)
-    card.appendChild(el("div", "note grammar-step-copy", esc(example.note_en)));
+    card.appendChild(el("div", "note grammar-step-copy", grammarRich(example.note_en, plan.topic)));
   const nextExample = exampleIndex + 1;
   const back = exampleIndex > 0 ? () => grammarStepScreen(plan, index, exampleIndex - 1)
     : () => grammarTopicScreen(plan.entry, plan.topic);
@@ -9100,7 +9274,7 @@ function grammarObjectives(topic) {
   objectives.appendChild(el("h2", "", "What you will learn"));
   const objectiveList = el("ul");
   for (const objective of topic.topic.learning_objectives || [])
-    objectiveList.appendChild(el("li", "", esc(objective)));
+    objectiveList.appendChild(el("li", "", grammarRich(objective, topic)));
   objectives.appendChild(objectiveList);
   return objectives;
 }
@@ -9112,22 +9286,27 @@ async function grammarReferenceScreen(entry, topic) {
   nodes.push(sectionHead("The idea"));
 
   const overview = el("div", "card");
-  overview.appendChild(el("div", "muted", esc(topic.lesson.short_explanation_en)));
+  overview.appendChild(el("div", "grammar-overview", grammarRich(topic.lesson.short_explanation_en, topic)));
   nodes.push(overview);
-  for (const rule of topic.lesson.rule_blocks || []) {
-    const card = el("div", "card grammar-rule");
-    card.append(el("h2", "", esc(rule.heading_en)),
-      el("div", "muted", esc(rule.explanation_en)),
-      el("div", "pattern", esc(rule.pattern)));
+  (topic.lesson.rule_blocks || []).forEach((rule, index) => {
+    const card = el("div", `card grammar-rule ${grammarTone(index)}`);
+    card.append(el("h2", "", `<span class="grammar-rule-n">${index + 1}</span><span>${grammarRich(rule.heading_en, topic)}</span>`),
+      el("div", "rule-text", grammarRich(rule.explanation_en, topic)));
+    if (rule.pattern) card.appendChild(el("div", "pattern", grammarRich(rule.pattern, topic, { pattern: true })));
     if ((rule.usage_notes_en || []).length) {
       const notes = el("ul", "grammar-notes");
-      for (const note of rule.usage_notes_en) notes.appendChild(el("li", "", esc(note)));
+      for (const note of rule.usage_notes_en) notes.appendChild(el("li", "", grammarRich(note, topic)));
       card.appendChild(notes);
     }
-    if ((rule.common_errors_en || []).length)
-      card.appendChild(el("div", "error", `<b>Watch out:</b> ${esc(rule.common_errors_en.join(" "))}`));
+    if ((rule.common_errors_en || []).length) {
+      const watch = el("div", "grammar-watch", "<b>Watch out</b>");
+      const list = el("ul");
+      for (const error of rule.common_errors_en) list.appendChild(el("li", "", grammarRichError(error, topic)));
+      watch.appendChild(list);
+      card.appendChild(watch);
+    }
     nodes.push(card);
-  }
+  });
 
   for (const table of topic.lesson.form_tables || []) {
     nodes.push(sectionHead(table.title_en));
@@ -9181,7 +9360,7 @@ async function grammarReferenceScreen(entry, topic) {
   for (const example of topic.examples || []) {
     const row = el("div", "item grammar-example");
     const body = el("div", "body");
-    body.append(el("div", "target", esc(example.target)), el("div", "note", esc(example.note_en || "")));
+    body.append(el("div", "target", esc(example.target)), el("div", "note", grammarRich(example.note_en || "", topic)));
     const translation = el("div", "grammar-translation hidden", esc(example.translation_en || ""));
     body.appendChild(translation);
     const actions = el("div", "row");
@@ -9245,7 +9424,7 @@ function grammarQuestionCard(exercise) {
   if (instructionTarget)
     card.appendChild(grammarAudioRow(instructionTarget, "instruction"));
   else if (instructionEn)
-    card.appendChild(el("div", "instruction", esc(instructionEn)));
+    card.appendChild(el("div", "instruction", grammarRich(instructionEn, grammarRun?.topic)));
   if (exercise.context_target)
     card.appendChild(grammarAudioRow(exercise.context_target, "context"));
   if (exercise.prompt_target)
@@ -9265,7 +9444,7 @@ function grammarHint(exercise, feedback, at) {
   const text = hints[Math.min(at, Math.max(0, hints.length - 1))];
   if (!text) return at;
   feedback.className = "grammar-feedback hint";
-  feedback.textContent = `Hint: ${text}`;
+  feedback.innerHTML = `<b>Hint:</b> ${grammarRich(text, grammarRun?.topic)}`;
   feedback.classList.remove("hidden");
   return Math.min(at + 1, hints.length);
 }
@@ -9334,14 +9513,14 @@ function grammarChoiceQuestion(exercise) {
         answered = true; choice.classList.add("correct-choice");
         options.querySelectorAll("button").forEach(control => { control.disabled = true; });
         feedback.className = "grammar-feedback good";
-        feedback.textContent = exercise.feedback_correct_en || option.explanation_en || "Correct.";
+        feedback.innerHTML = grammarRich(exercise.feedback_correct_en || option.explanation_en || "Correct.", grammarRun.topic);
         grammarFooter([button("Next", "primary grow", next)]);
       } else {
         attempts++; aided = true; choice.disabled = true; choice.classList.add("wrong-choice");
         feedback.className = "grammar-feedback bad";
         const hint = (exercise.hint_steps || [])[Math.min(attempts - 1, (exercise.hint_steps || []).length - 1)];
-        feedback.textContent = `${option.explanation_en || exercise.feedback_wrong_en || "Not quite."}` +
-          (hint ? ` Hint: ${hint}` : " Try the other answer.");
+        feedback.innerHTML = grammarRich(option.explanation_en || exercise.feedback_wrong_en || "Not quite.", grammarRun.topic) +
+          (hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic)}` : " Try the other answer.");
       }
       feedback.classList.remove("hidden");
     });
@@ -9414,7 +9593,7 @@ function grammarTypedQuestion(exercise) {
     if (isAccepted(typed)) {
       answered = true; input.disabled = true;
       feedback.className = "grammar-feedback good";
-      feedback.textContent = exercise.feedback_correct_en || "Correct.";
+      feedback.innerHTML = grammarRich(exercise.feedback_correct_en || "Correct.", grammarRun.topic);
       feedback.classList.remove("hidden");
       return grammarFooter([button("Next", "primary grow", () =>
         grammarAdvance({ scored: true, correct: attempts === 0 && !aided }))]);
@@ -9423,8 +9602,8 @@ function grammarTypedQuestion(exercise) {
     if (attempts >= 3) {
       answered = true; input.disabled = true;
       feedback.className = "grammar-feedback bad";
-      feedback.textContent = `${exercise.feedback_wrong_en || "Not quite."} ` +
-        `Answer: ${(exercise.accepted_answers || []).join(" / ")}.`;
+      feedback.innerHTML = `${grammarRich(exercise.feedback_wrong_en || "Not quite.", grammarRun.topic)} ` +
+        `Answer: <span class="g-tw">${esc((exercise.accepted_answers || []).join(" / "))}</span>`;
       feedback.classList.remove("hidden");
       return grammarFooter([button("Next", "primary grow", () =>
         grammarAdvance({ scored: true, correct: false }))]);
@@ -9435,7 +9614,7 @@ function grammarTypedQuestion(exercise) {
     const hint = hints[Math.min(hintAt, hints.length - 1)];
     if (hint) hintAt = Math.min(hintAt + 1, hints.length);
     feedback.className = "grammar-feedback bad";
-    feedback.textContent = `Not quite — try again.${hint ? ` Hint: ${hint}` : ""} ` +
+    feedback.innerHTML = `Not quite — try again.${hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic)}` : ""} ` +
       `${3 - attempts} ${3 - attempts === 1 ? "try" : "tries"} left.`;
     feedback.classList.remove("hidden");
     input.focus({ preventScroll:true });
@@ -9468,7 +9647,7 @@ function grammarProductionQuestion(exercise) {
     revealed = true; input.disabled = true;
     const rubric = el("div", "grammar-rubric");
     rubric.append(el("b", "", "Model and checklist"),
-      el("div", "muted", esc(exercise.explanation_en || "Compare your answer with the model.")));
+      el("div", "muted", grammarRich(exercise.explanation_en || "Compare your answer with the model.", grammarRun.topic)));
     const model = exercise.model_answer_target || exercise.rubric?.example_response || exercise.rubric?.model_answer;
     if (model) rubric.appendChild(grammarAudioRow(model, "target"));
     const list = el("ul", "grammar-notes");
@@ -9591,7 +9770,7 @@ function grammarSummary() {
         el("div", "muted", `Your answer: ${esc(result.answer)}`));
       const solution = (exercise.accepted_answers || []).join(" / ");
       review.append(grammarAudioRow(solution, "target"));
-      if (exercise.explanation_en) review.append(el("div", "muted", esc(exercise.explanation_en)));
+      if (exercise.explanation_en) review.append(el("div", "muted", grammarRich(exercise.explanation_en, run.topic)));
     }
   }
   const followReading = highGrammarScore(correct, scored.length);

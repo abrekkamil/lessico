@@ -1338,68 +1338,166 @@
       "title_target": "bu · şu · o",
       "steps": [
        0,
-       1
+       1,
+       2
       ],
       "columns": [
        {
         "head": "bu",
-        "en": "this, near me",
+        "sub": "near me",
+        "en": "this",
         "tone": "teal"
        },
        {
         "head": "şu",
-        "en": "that one I'm pointing at",
+        "sub": "I point at it",
+        "en": "that one there",
         "tone": "blue"
        },
        {
         "head": "o",
-        "en": "that, over there",
+        "sub": "far away or not here",
+        "en": "that",
         "tone": "purple"
        }
       ],
       "rows": [
        {
-        "label": "kalem",
+        "label": "çanta",
+        "en": "bag",
         "cells": [
-         "{bu} kalem",
-         "{şu} kalem",
-         "{o} kalem"
-        ],
-        "en": "pen"
+         "{bu} çanta",
+         "{şu} çanta",
+         "{o} çanta"
+        ]
        },
        {
-        "label": "kitap",
+        "label": "masa",
+        "en": "table",
         "cells": [
-         "{bu} kitap",
-         "{şu} kitap",
-         "{o} kitap"
-        ],
-        "en": "book"
+         "{bu} masa",
+         "{şu} masa",
+         "{o} masa"
+        ]
        },
        {
-        "label": "araba",
+        "label": "ev",
+        "en": "house",
         "cells": [
-         "{bu} araba",
-         "{şu} araba",
-         "{o} araba"
-        ],
-        "en": "car"
+         "{bu} ev",
+         "{şu} ev",
+         "{o} ev"
+        ]
        }
       ],
       "examples": [
        {
-        "t": "{teal:Bu} kitap yeni.",
-        "en": "This book is new."
+        "t": "{teal:Bu} çay çok sıcak.",
+        "en": "This tea is very hot."
        },
        {
-        "t": "{blue:Şu} defter eski.",
-        "en": "That notebook is old."
+        "t": "{blue:Şu} masa boş.",
+        "en": "That table there is free."
        },
        {
-        "t": "{purple:O} çanta büyük.",
-        "en": "That bag over there is big."
+        "t": "{purple:O} film çok güzel.",
+        "en": "That film is very good."
        }
-      ]
+      ],
+      "note_en": "{teal:bu}: you can touch it · {blue:şu}: you point at it · {purple:o}: far away, or not here"
+     },
+     {
+      "id": "tr.demonstratives.alone",
+      "kind": "strips",
+      "title_en": "With a noun or alone",
+      "title_target": "bu bir elma",
+      "steps": [
+       3
+      ],
+      "legend": [
+       {
+        "tone": "teal",
+        "en": "bu, şu, o"
+       },
+       {
+        "tone": "orange",
+        "en": "bir: a, an"
+       },
+       {
+        "tone": "blue",
+        "en": "the noun"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "bu",
+          "tone": "teal"
+         },
+         {
+          "t": "bir",
+          "tone": "orange"
+         },
+         {
+          "t": "elma",
+          "tone": "blue"
+         }
+        ],
+        "en": "this is an apple"
+       },
+       {
+        "parts": [
+         {
+          "t": "bu",
+          "tone": "teal"
+         },
+         {
+          "t": "elma",
+          "tone": "blue"
+         },
+         {
+          "t": "kırmızı"
+         }
+        ],
+        "en": "this apple is red"
+       },
+       {
+        "parts": [
+         {
+          "t": "şu",
+          "tone": "teal"
+         },
+         {
+          "t": "bir",
+          "tone": "orange"
+         },
+         {
+          "t": "okul",
+          "tone": "blue"
+         }
+        ],
+        "en": "that (there) is a school"
+       },
+       {
+        "parts": [
+         {
+          "t": "o",
+          "tone": "teal"
+         },
+         {
+          "t": "bir",
+          "tone": "orange"
+         },
+         {
+          "t": "dağ",
+          "tone": "blue"
+         }
+        ],
+        "en": "that (far away) is a mountain"
+       }
+      ],
+      "note_en": "Alone, bu, şu and o mean “this” or “that”. Before a noun they point at it."
      }
     ],
     "tr.a1.nominal.affirmative": [

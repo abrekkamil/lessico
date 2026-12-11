@@ -837,7 +837,8 @@
   .song-summary { font-size:15px; }
   .song-note { font-size:13px; margin:8px 4px; }
   /* Videos: the saved key, and the search under the link */
-  .video-find { margin:4px 0 8px; }
+  .video-finds { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 8px; }
+  .video-ai { display:flex; margin-top:10px; }
   .video-key-row { display:flex; align-items:center; justify-content:space-between; gap:10px;
     margin:18px 0 4px; padding:10px 14px; border-radius:16px; background:var(--surface); font-size:14px; }
   .video-key .field { margin-top:14px; }
@@ -863,6 +864,11 @@
   .song-video.playing { position:sticky; top:0; z-index:3; background:var(--bg); padding-bottom:6px; }
   .song-player { width:100%; aspect-ratio:16/9; min-height:200px; background:#000; border-radius:14px; overflow:hidden; }
   .song-player iframe { width:100%; height:100%; display:block; border:0; }
+  /* a TikTok stands upright: narrower, centred, at most two fifths of the screen high */
+  .song-player.tall { width:auto; height:min(40vh, 380px); min-height:0; aspect-ratio:9/16; align-self:center; }
+  .song-word-order .song-player.tall, body.song-gap-typing .song-player.tall { width:auto; height:min(24vh, 200px); aspect-ratio:9/16; }
+  .song-word-order .song-player.tall iframe, body.song-gap-typing .song-player.tall iframe {
+    position:static; width:100%; height:100%; transform:none; }
   .song-link { display:flex; gap:8px; }
   .song-link input { flex:1 1 auto; min-width:0; }
   .wiki { margin:10px 0; }
@@ -3822,7 +3828,7 @@ async function readScreen(view) {
       detail: "Follow a song's lyrics with your words marked, then play its games",
       end: icon("chevron"), onTap: songScreen }));
     listen.appendChild(listItem({ lead: icobox("video", "var(--a-songs)"), title: "Videos",
-      detail: "Follow a YouTube video's subtitles line by line, then play its games",
+      detail: "Follow a YouTube or TikTok video's subtitles line by line, then play its games",
       end: icon("chevron"), onTap: videoScreen }));
     nodes.push(listen);
   }
@@ -4495,6 +4501,73 @@ function youTubeId(text) {
     /^([\w-]{11})$/u.exec(value);
   return match ? match[1] : "";
 }
+/* A TikTok video's ID from its full link, or a short share link (vm.tiktok.com,
+   tiktok.com/t/…), which has to be looked up. Text around the link is fine. */
+function tikTokLink(text) {
+  const found = /(?:https?:\/\/)?(?:[\w-]+\.)?tiktok\.com\/[^\s"'<>]+/iu.exec(String(text || ""));
+  if (!found) return null;
+  const url = (/^https?:/i.test(found[0]) ? found[0] : "https://" + found[0]).split(/[?#]/)[0];
+  const full = /^https?:\/\/(?:www\.|m\.)?tiktok\.com\/(?:@[\w.-]*\/video\/|v\/|embed\/(?:v2\/)?|player\/v1\/)(\d{8,22})/iu.exec(url);
+  if (full) return { id: full[1], url };
+  if (/^https?:\/\/(?:(?:vm|vt)\.tiktok\.com\/[\w-]+|(?:www\.|m\.)?tiktok\.com\/t\/[\w-]+)/iu.test(url))
+    return { id: "", url };
+  return null;
+}
+// the states of a video player: YouTube's numbers, which TikTok's player shares
+const PLAYER_STATE = { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 };
+/* TikTok's embed player (developers.tiktok.com/doc/embed-player) behind the
+   few calls the song screen makes of YouTube's. It reports its state and
+   time by message and takes play, pause and seekTo the same way. Between its
+   reports the time runs on while it plays, so the lit line moves smoothly. */
+let tikTokPlayerBase = "https://www.tiktok.com/player/v1/";
+function tikTokPlayer(holder, { videoId, events = {} }) {
+  const frame = document.createElement("iframe");
+  frame.src = tikTokPlayerBase + videoId + "?" + new URLSearchParams({ autoplay: 0, loop: 0, rel: 0,
+    music_info: 0, description: 0, native_context_menu: 0, closed_caption: 0, fullscreen_button: 0 });
+  frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+  frame.title = "TikTok video";
+  holder.appendChild(frame);
+  let time = 0, length = 0, state = PLAYER_STATE.UNSTARTED, reportedAt = 0, ready = false, gone = false;
+  const send = (type, value) => {
+    try { frame.contentWindow.postMessage({ type, value, "x-tiktok-player": true }, "*"); } catch { /* gone */ }
+  };
+  function hear(event) {
+    if (gone || event.source !== frame.contentWindow) return;
+    let data = event.data;
+    if (typeof data === "string") { try { data = JSON.parse(data); } catch { return; } }
+    if (!isRecord(data) || !data["x-tiktok-player"]) return;
+    const { type, value } = data;
+    if (type === "onPlayerReady") {
+      if (!ready) { ready = true; events.onReady?.({ target: api }); }
+    } else if (type === "onStateChange") {
+      const next = Number(value);
+      if (state === PLAYER_STATE.PLAYING && next !== PLAYER_STATE.PLAYING) time = api.getCurrentTime();
+      state = next; reportedAt = performance.now();
+      events.onStateChange?.({ data: state });
+    } else if (type === "onCurrentTime") {
+      const at = isRecord(value) ? value : { currentTime: value };
+      if (Number.isFinite(Number(at.currentTime))) { time = Number(at.currentTime); reportedAt = performance.now(); }
+      if (Number(at.duration) > 0) length = Number(at.duration);
+    } else if (type === "onPlayerError") {
+      events.onError?.({ data: Number(isRecord(value) ? value.errorCode : value) || 0 });
+    }
+  }
+  addEventListener("message", hear);
+  const api = {
+    getCurrentTime() {
+      if (state !== PLAYER_STATE.PLAYING || !reportedAt) return time;
+      const at = time + Math.min(1, (performance.now() - reportedAt) / 1000);
+      return length ? Math.min(at, length) : at;
+    },
+    getDuration: () => length,
+    getPlayerState: () => state,
+    seekTo(to) { time = Math.max(0, Number(to) || 0); reportedAt = performance.now(); send("seekTo", time); },
+    playVideo() { send("play"); },
+    pauseVideo() { send("pause"); },
+    destroy() { gone = true; removeEventListener("message", hear); frame.remove(); }
+  };
+  return api;
+}
 // YouTube's player script, loaded once when a song's video is first played
 let youTubeLoading = null;
 function loadYouTube() {
@@ -4681,6 +4754,10 @@ async function openSong(record) {
   if (view !== screenVersion || request !== songRequest) return;
   // a video's subtitles are its lines, played and practised as a song's lyrics
   const isVideo = !!record.video, noun = isVideo ? "video" : "song", spoken = isVideo ? "said" : "sung";
+  const isTikTok = isVideo && record.platform === "tiktok";
+  const siteName = isTikTok ? "TikTok" : "YouTube";
+  const videoLink = record.link || (isTikTok ? `https://www.tiktok.com/@/video/${record.video}`
+    : `https://www.youtube.com/watch?v=${record.video}`);
   if (!isVideo) rememberSong(record);
   const lang = speechLang() || book?.lang || "";
   const { lines, timed } = lyricLines(record);
@@ -4830,7 +4907,7 @@ async function openSong(record) {
   function pauseForWord() {
     if (!videoReady) return;
     try {
-      if (player.getPlayerState() === YT.PlayerState.PLAYING) { player.pauseVideo(); pausedForWord = true; }
+      if (player.getPlayerState() === PLAYER_STATE.PLAYING) { player.pauseVideo(); pausedForWord = true; }
     } catch { /* the player is gone */ }
   }
   const clock = el("span", "song-clock", "0:00");
@@ -4895,7 +4972,7 @@ async function openSong(record) {
     wordClipWhenReady = null;
     if (!canHear()) return;
     const status = videoState();
-    const wasPlaying = stopAt !== null || status === YT.PlayerState.PLAYING || status === YT.PlayerState.BUFFERING;
+    const wasPlaying = stopAt !== null || status === PLAYER_STATE.PLAYING || status === PLAYER_STATE.BUFFERING;
     stopAt = null;
     seek = null;
     if (wasPlaying) {
@@ -4929,8 +5006,7 @@ async function openSong(record) {
       video.replaceChildren(el("div", "label", "The video"),
         el("div", "warm", esc(problem || "The video is not playing.")),
         button(icon("start") + "Try again", "soft small", () => playVideo(record.video)),
-        button("Open it on YouTube", "soft small", () =>
-          window.open(`https://www.youtube.com/watch?v=${record.video}`, "_blank", "noopener")));
+        button(`Open it on ${siteName}`, "soft small", () => window.open(videoLink, "_blank", "noopener")));
       return;
     }
     const link = el("input");
@@ -5047,13 +5123,7 @@ async function openSong(record) {
     video.replaceChildren(frame, tools);
     video.classList.remove("editing");
     video.classList.add("playing");
-    try { await loadYouTube(); }
-    catch (error) { if (stillOpen()) videoPicker(error.message); return; }
-    if (!stillOpen()) return;
-    player = new YT.Player(holder, {
-      videoId: id, host: "https://www.youtube-nocookie.com", width: "100%", height: "100%",
-      playerVars: { playsinline: 1, rel: 0 },
-      events: {
+    const events = {
         onReady: () => {
           if (!stillOpen()) return;
           const kept = (prefs.songs?.sync || {})[record.id];
@@ -5081,8 +5151,34 @@ async function openSong(record) {
             ? "This video's owner does not allow it to play inside other apps. Try another link."
             : "This video could not be played. Try another link.");
         }
-      }
-    });
+    };
+    if (isTikTok) {
+      // an upright video, in TikTok's own player
+      frame.classList.add("tall");
+      player = tikTokPlayer(holder, { videoId: id, events: { ...events, onError: event => {
+        if (!stillOpen()) return;
+        const code = event.data;
+        if (code === 3002) {
+          // the browser would not start it without a tap on the video itself
+          if (songView.classList.contains("song-word-order")) events.onAutoplayBlocked();
+          else flash("Tap play on the video to start it.");
+          return;
+        }
+        videoPicker(code === 1001 ? "TikTok cannot find this video. It may be private or deleted."
+          : code >= 2000 && code < 2100 ? "TikTok is not playing videos here right now. Try again later, or open it on TikTok."
+          : "This video could not be played here. Try again, or open it on TikTok.");
+      } } });
+      setTimeout(() => {
+        if (stillOpen() && !videoReady) videoPicker("The TikTok video did not load. Try again, or open it on TikTok.");
+      }, 20000);
+      return;
+    }
+    try { await loadYouTube(); }
+    catch (error) { if (stillOpen()) videoPicker(error.message); return; }
+    if (!stillOpen()) return;
+    player = new YT.Player(holder, {
+      videoId: id, host: "https://www.youtube-nocookie.com", width: "100%", height: "100%",
+      playerVars: { playsinline: 1, rel: 0 }, events });
   }
   // A line goes a third of the way down the part of the page the pinned
   // video leaves free (a game's card goes to the top of it). Centring it in
@@ -5107,7 +5203,7 @@ async function openSong(record) {
     if (!stage.isConnected) return stopClock();
     const tickAt = performance.now();
     const playerState = videoReady ? videoState() : null;
-    if (heardAt && (videoReady ? playerState === YT.PlayerState.PLAYING : start !== null))
+    if (heardAt && (videoReady ? playerState === PLAYER_STATE.PLAYING : start !== null))
       heard += Math.min(1, (tickAt - heardAt) / 1000);
     heardAt = tickAt;
     if (!heardLogged && heard >= 60) { heardLogged = true; logStudy("listening", 1, 1); save(); }
@@ -5350,7 +5446,7 @@ async function openSong(record) {
       if (resume) {
         // Recover from any overshoot before resuming so the next line is heard.
         if (k >= 0 && position() > end + 0.2) playFrom(end);
-        else if (videoState() !== YT.PlayerState.ENDED) {
+        else if (videoState() !== PLAYER_STATE.ENDED) {
           try { player.playVideo(); } catch { /* the player is gone */ }
         }
       }
@@ -5427,7 +5523,7 @@ async function openSong(record) {
       },
       tick(at, playerState) {
         if (!canHear() || k < 0) return;
-        const g = gaps[k], { PLAYING, BUFFERING, ENDED } = YT.PlayerState;
+        const g = gaps[k], { PLAYING, BUFFERING, ENDED } = PLAYER_STATE;
         const moving = playerState === PLAYING || playerState === BUFFERING;
         const end = lineEnd(g.i);
         if (!waiting && ((moving && at >= end - 0.18) || (playerState === ENDED && at >= lines[g.i].time))) {
@@ -5988,7 +6084,8 @@ async function openSong(record) {
   setMode("lyrics");
   songView.append(head, modes, video, timing, card, stage,
     el("div", "muted song-note song-source", isVideo
-      ? "Subtitles: the video's own, read through Supadata (supadata.ai). They are kept on this device and synced to your others."
+      ? `Subtitles: the video's own, or made by AI from its speech, read through Supadata (supadata.ai). ` +
+        `They are kept on this device and synced to your others. Video: ${siteName}.`
       : "Lyrics: LRCLIB (lrclib.net). Shown while the song is open; not kept."));
   show([songView], songFooter);
   songCleanup = () => { stopClock(); releaseVideo(); };
@@ -6017,7 +6114,8 @@ async function videoKey() {
    is when it was last opened, for the order of the list. `synced` holds,
    per collection, the stamp the database already has. */
 const VIDEO_GONE_LIMIT = 200;
-const okVideoId = id => /^yt-[A-Za-z0-9_-]{11}$/.test(String(id));
+const okVideoId = id => /^(?:yt-[A-Za-z0-9_-]{11}|tt-\d{8,22})$/.test(String(id));
+const okVideoLink = link => /^https:\/\/(?:www\.)?(?:tiktok\.com|youtube\.com)\/[^\s"'<>]{1,300}$/.test(String(link || ""));
 const videoStamp = v => (isRecord(v) && (v.removed || v.got || v.at)) || "";
 async function videoStore() {
   try { const all = await idbGet("videos"); return isRecord(all) ? all : {}; } catch { return {}; }
@@ -6061,36 +6159,63 @@ async function dropVideo(id) {
   noteChange();
 }
 async function supadataGet(path, key) {
+  const fail = (message, status) => Object.assign(new Error(message), { status });
   let response;
   try { response = await fetch(SUPADATA + path, { headers: { "x-api-key": key } }); }
   catch { throw new Error("Supadata could not be reached. Check the connection and try again."); }
   const data = await response.json().catch(() => null);
   const status = response.status;
-  if (status === 401) throw new Error("Supadata did not accept the key. Check it under Supadata key below.");
-  if (status === 429) throw new Error(data?.upgradeUrl || /usage/i.test(data?.details || "")
+  if (status === 401) throw fail("Supadata did not accept the key. Check it under Supadata key below.", 401);
+  if (status === 429) throw fail(data?.upgradeUrl || /usage/i.test(data?.details || "")
     ? "This month's free Supadata credits are used up. They come back next month."
-    : "Supadata is busy. Wait a minute and try again.");
-  if (status === 402) throw new Error("Your Supadata plan does not allow this. Check your account at supadata.ai.");
-  if (status === 403) throw new Error("This video is restricted (sign-in, age or country), so its subtitles cannot be read.");
-  if (status === 404) throw new Error("This video was not found. It may be private or deleted.");
-  if (status === 206) throw new Error("This video has no subtitles to read. Try one with subtitles (CC on YouTube).");
+    : "Supadata is busy. Wait a minute and try again.", 429);
+  if (status === 402) throw fail("Your Supadata plan does not allow this. Check your account at supadata.ai.", 402);
+  if (status === 403) throw fail("This video is restricted (sign-in, age or country), so its subtitles cannot be read.", 403);
+  if (status === 404) throw fail("This video was not found. It may be private or deleted.", 404);
+  if (status === 206) throw fail("This video has no subtitles to read. Try one with subtitles (CC on YouTube).", 206);
   if (!response.ok || !data) throw new Error(`Supadata answered with an error (${status}). Try again in a moment.`);
   return { status, data };
 }
-// the video's own subtitles in this language: [{ text, offset, duration }] in milliseconds
-async function videoSubtitles(id, lang, key) {
-  const url = encodeURIComponent(`https://www.youtube.com/watch?v=${id}`);
-  let { status, data } = await supadataGet(`/transcript?url=${url}&lang=${encodeURIComponent(lang)}&mode=native`, key);
+/* A video's subtitles in this language: [{ text, offset, duration }] in
+   milliseconds. "native" asks for the ones it has (one credit, or one for
+   finding there are none); "generate" has AI make them from the speech,
+   two credits a minute, only ever when the learner asks. */
+async function videoSubtitles(link, lang, key, mode = "native") {
+  const url = encodeURIComponent(link);
+  let { status, data } = await supadataGet(`/transcript?url=${url}&lang=${encodeURIComponent(lang)}&mode=${mode}`, key);
   // a long video can come back as a job, asked after every second and a half
   for (let n = 0; status === 202 && data?.jobId && n < 80; n++) {
     await new Promise(resolve => setTimeout(resolve, 1500));
     const job = (await supadataGet(`/transcript/${encodeURIComponent(data.jobId)}`, key)).data;
-    if (job?.status === "failed") throw new Error("Supadata could not read this video's subtitles.");
+    if (job?.status === "failed") throw new Error(mode === "generate"
+      ? "Supadata could not make subtitles for this video." : "Supadata could not read this video's subtitles.");
     if (job?.status === "completed") { status = 200; data = job; }
   }
   if (status !== 200 || !Array.isArray(data?.content))
     throw new Error("The subtitles did not arrive. Try again in a moment.");
   return data;
+}
+/* A TikTok's ID, caption and author, from TikTok's own public description of
+   it (free). A short share link TikTok will not describe is looked up
+   through Supadata instead, which costs a credit: only when a key is given. */
+const tikTokTitle = text => String(text || "").replace(/#[\p{L}\p{N}_]+/gu, "").replace(/\s+/g, " ").trim().slice(0, 90);
+async function tikTokAbout(url, key) {
+  try {
+    const response = await fetch("https://www.tiktok.com/oembed?url=" + encodeURIComponent(url));
+    if (response.ok) {
+      const data = await response.json();
+      const id = String(data.embed_product_id || "");
+      if (/^\d{8,22}$/.test(id))
+        return { id, title: tikTokTitle(data.title), channel: String(data.author_name || ""),
+                 user: String(data.author_unique_id || "") };
+    }
+  } catch { /* not described: a short link, or no connection */ }
+  if (!key) return null;
+  const { data } = await supadataGet("/metadata?url=" + encodeURIComponent(url), key);
+  const id = String(data?.id || "");
+  if (data?.platform !== "tiktok" || !/^\d{8,22}$/.test(id)) return null;
+  return { id, title: tikTokTitle(data.title || data.description), channel: String(data.author?.displayName || ""),
+           user: String(data.author?.username || "") };
 }
 // the video's title and channel, from YouTube's own public description of it
 async function videoAbout(id) {
@@ -6154,8 +6279,11 @@ function videoLyrics(content) {
 // a kept video as the song screen takes it
 function openVideo(saved) {
   keepVideo(saved);
-  return openSong({ id: saved.id, video: saved.video, trackName: saved.title || "A YouTube video",
-    artistName: saved.channel || "YouTube", albumName: "", duration: 0,
+  const tiktok = saved.id.startsWith("tt-");
+  return openSong({ id: saved.id, video: saved.video, platform: tiktok ? "tiktok" : "youtube",
+    link: okVideoLink(saved.link) ? saved.link : "",
+    trackName: saved.title || (tiktok ? "A TikTok video" : "A YouTube video"),
+    artistName: saved.channel || (tiktok ? "TikTok" : "YouTube"), albumName: "", duration: 0,
     syncedLyrics: saved.lyrics, plainLyrics: "" });
 }
 
@@ -6168,7 +6296,7 @@ async function videoScreen() {
   const [key, saved] = await Promise.all([videoKey(), savedVideos()]);
   if (loading !== screenVersion) return;
   const nodes = [pageHead("Videos",
-    `Follow a YouTube video in ${esc(language)} line by line, with your words marked, then play its games.`)];
+    `Follow a YouTube or TikTok video in ${esc(language)} line by line, with your words marked, then play its games.`)];
   let primary;
 
   if (!key) {
@@ -6195,45 +6323,92 @@ async function videoScreen() {
     primary = button("Save key", "primary grow", saveKey);
   } else {
     const link = el("input");
-    link.type = "url"; link.placeholder = "Paste a YouTube link";
+    link.type = "url"; link.placeholder = "Paste a YouTube or TikTok link";
     link.autocapitalize = "none"; link.autocomplete = "off"; link.spellcheck = false;
     const status = el("div");
-    async function getSubtitles() {
-      const id = youTubeId(link.value);
-      if (!id) return flash("That does not look like a YouTube link.");
+    const usable = v => v?.lyrics && v.lang === lang;
+    const looked = new Map();          // short links looked up on this screen, not paid for twice
+    /* "native": the video's own subtitles. "generate": a TikTok with none
+       has them made by AI, asked for by the learner after seeing the price. */
+    async function getSubtitles(mode = "native") {
+      const typed = link.value;
+      const yt = youTubeId(typed), tt = yt ? null : tikTokLink(typed);
+      if (!yt && !tt) return flash("That does not look like a YouTube or TikTok link.");
       if (!lang) return flash("Choose the language you are learning first.");
-      const known = saved[`yt-${id}`];
-      if (known?.lyrics && known.lang === lang) return openVideo(known);
+      // a video kept here (or synced) opens for nothing: by its ID, or by the
+      // short link it was first pasted as
+      const kept = yt ? saved[`yt-${yt}`] : tt.id ? saved[`tt-${tt.id}`]
+        : Object.values(saved).find(v => Array.isArray(v.links) && v.links.includes(tt.url));
+      if (usable(kept)) return openVideo(kept);
       const view = screenVersion;
       primary.disabled = true;
-      status.replaceChildren(el("div", "muted song-note", "Reading the video's subtitles…"));
+      status.replaceChildren(el("div", "muted song-note", mode === "generate"
+        ? "Supadata is making the subtitles from what is said. This can take a minute…"
+        : "Reading the video's subtitles…"));
+      let record = null;
       try {
-        const [subs, about] = await Promise.all([videoSubtitles(id, lang, key), videoAbout(id)]);
+        let subs;
+        if (yt) {
+          const [found, about] = await Promise.all([videoSubtitles(`https://www.youtube.com/watch?v=${yt}`, lang, key), videoAbout(yt)]);
+          subs = found;
+          record = { id: `yt-${yt}`, video: yt, title: about?.title || "", channel: about?.channel || "" };
+        } else {
+          // a short link is looked up first, so a video kept here costs nothing
+          const about = tt.id ? null : looked.get(tt.url) || await tikTokAbout(tt.url, key);
+          if (about) looked.set(tt.url, about);
+          if (!tt.id && !about) throw new Error("This TikTok link could not be read. Open it, copy the full address " +
+            "(tiktok.com/@…/video/…) and paste that.");
+          const id = tt.id || about.id;
+          if (usable(saved[`tt-${id}`])) {
+            if (view === screenVersion) openVideo({ ...saved[`tt-${id}`], links: [...new Set([...(saved[`tt-${id}`].links || []), tt.url])] });
+            return;
+          }
+          const [found, described] = await Promise.all([videoSubtitles(tt.url, lang, key, mode),
+            about || tikTokAbout(tt.url)]);
+          subs = found;
+          const user = described?.user || "";
+          record = { id: `tt-${id}`, video: id, title: described?.title || "", channel: described?.channel || "",
+            link: user ? `https://www.tiktok.com/@${user}/video/${id}` : tt.url, links: [tt.url] };
+        }
         const got = String(subs.lang || lang).split("-")[0];
         if (got !== lang)
-          throw new Error(`This video has no ${language} subtitles` +
-            (subs.lang ? ` (only ${languageName(got) || got})` : "") + ". Try another video.");
+          throw new Error(mode === "generate"
+            ? `This video does not seem to be in ${language}` + (subs.lang ? ` (Supadata heard ${languageName(got) || got})` : "") + "."
+            : `This video has no ${language} subtitles` + (subs.lang ? ` (only ${languageName(got) || got})` : "") + ". Try another video.");
         const lyrics = videoLyrics(subs.content);
         if (!/\]\s*\S/u.test(lyrics)) throw new Error("This video's subtitles have no words in them.");
-        const record = { id: `yt-${id}`, video: id, title: about?.title || "", channel: about?.channel || "", lang, lyrics };
+        record = { ...record, lang, lyrics };
         await keepVideo(record);
         if (view !== screenVersion) return;
         openVideo(record);
       } catch (error) {
         if (view !== screenVersion) return;
-        status.replaceChildren(el("div", "card muted", esc(error.message)));
+        const note = el("div", "card muted");
+        if (tt && mode === "native" && error.status === 206) {
+          // a TikTok with no captions of its own: AI can make them, if wanted
+          note.innerHTML = "This TikTok has no captions of its own (finding that out took one credit). " +
+            "Supadata can make them with AI from what is said: <b>two credits a minute</b> of video, " +
+            "and most TikToks are under a minute.";
+          note.appendChild(button("Make subtitles with AI", "soft small video-ai", () => getSubtitles("generate")));
+        } else note.textContent = error.message;
+        status.replaceChildren(note);
         primary.disabled = false;
       }
     }
     link.addEventListener("keydown", event => { if (event.key === "Enter") getSubtitles(); });
-    primary = button(icon("search") + "Get the subtitles", "primary grow", getSubtitles);
+    primary = button(icon("search") + "Get the subtitles", "primary grow", () => getSubtitles());
     // YouTube's search with its own Subtitles/CC filter, for videos made for learners
     const query = { it: "Easy Italian", tr: "Easy Turkish" }[lang] || `${language} for learners`;
-    nodes.push(field("Video", link),
-      button(icon("search") + "Find videos with subtitles", "soft small video-find", () => window.open(
+    // TikTok's search, for short videos in the language
+    const tikTokQuery = { it: "italiano per stranieri", tr: "yabancılar için türkçe" }[lang] || `learn ${language}`;
+    const finds = el("div", "video-finds");
+    finds.append(
+      button(icon("search") + "YouTube videos with subtitles", "soft small", () => window.open(
         `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}&sp=EgIoAQ%253D%253D`,
         "_blank", "noopener")),
-      status);
+      button(icon("search") + "TikTok", "soft small", () => window.open(
+        `https://www.tiktok.com/search/video?q=${encodeURIComponent(tikTokQuery)}`, "_blank", "noopener")));
+    nodes.push(field("Video", link), finds, status);
   }
 
   const kept = Object.values(saved).filter(isRecord).filter(v => !lang || v.lang === lang)
@@ -6244,8 +6419,9 @@ async function videoScreen() {
     for (const v of kept) {
       const count = String(v.lyrics || "").split("\n").filter(line => /\]\s*\S/u.test(line)).length;
       const row = listItem({
-        lead: icobox("video", "var(--a-songs)"), title: esc(v.title || "A YouTube video"),
-        detail: esc([v.channel, `${count} lines`, agoDay(v.at)].filter(Boolean).join(" · ")),
+        lead: icobox("video", "var(--a-songs)"),
+        title: esc(v.title || (v.id.startsWith("tt-") ? "A TikTok video" : "A YouTube video")),
+        detail: esc([v.id.startsWith("tt-") ? "TikTok" : "", v.channel, `${count} lines`, agoDay(v.at)].filter(Boolean).join(" · ")),
         onTap: () => openVideo(v)
       });
       // the cross forgets the subtitles kept here; the scores stay
@@ -6289,7 +6465,9 @@ async function videoScreen() {
     });
   }
   nodes.push(el("div", "muted song-note", "Subtitles are the video's own, read through Supadata (supadata.ai): " +
-    "one credit for each new video. They are kept on this device and synced to your others with your words, " +
+    "one credit for each new video. A TikTok with no captions can have them made by AI, two credits a minute, " +
+    "only when you ask. A short TikTok link (vm.tiktok.com) can cost one more credit; the full link does not. " +
+    "Subtitles are kept on this device and synced to your others with your words, " +
     "so opening a video again, on any of them, is free. " +
     "Videos with real subtitles work best; automatic ones often lack full stops."));
   show(nodes, [button("Back", "back", goBack), primary]);
@@ -7487,7 +7665,7 @@ async function syncReading(target, cfg) {
     videoRows.push({ collection: cfg.collection, item: "video:" + v.id, updated_at: stamp,
       state: v.removed ? { id: v.id, lang: v.lang, removed: v.removed }
         : { id: v.id, video: v.video, title: v.title || "", channel: v.channel || "",
-            lang: v.lang, lyrics: v.lyrics, got: stamp } });
+            ...(okVideoLink(v.link) ? { link: v.link } : {}), lang: v.lang, lyrics: v.lyrics, got: stamp } });
   }
 
   const pulled = await pullChanged(cfg, "reading", "item,updated_at,state", "updated_at",
@@ -7583,7 +7761,8 @@ async function syncReading(target, cfg) {
       const lyrics = typeof st.lyrics === "string" ? st.lyrics.slice(0, 400000) : "";
       if (st.video !== id.slice(3) || !/\]\s*\S/u.test(lyrics)) continue;
       all[id] = { id, video: st.video, title: String(st.title || "").slice(0, 300),
-        channel: String(st.channel || "").slice(0, 300), lang: st.lang, lyrics, got: theirs,
+        channel: String(st.channel || "").slice(0, 300), ...(okVideoLink(st.link) ? { link: st.link } : {}),
+        lang: st.lang, lyrics, got: theirs,
         at: isRecord(mine) && !mine.removed && mine.at ? mine.at : theirs, synced };
       n++;
     }
@@ -8192,7 +8371,7 @@ function songsProgress() {
   for (const song of songs.slice(0, 8)) {
     const best = SONG_GAMES.filter(([game]) => Array.isArray((song.games || {})[game]?.best))
       .map(([game, name]) => `${name} ${song.games[game].best[0]}/${song.games[game].best[1]}`);
-    const isVideo = String(song.id).startsWith("yt-");
+    const isVideo = okVideoId(song.id);
     list.appendChild(listItem({ lead: icobox(isVideo ? "video" : "music", "var(--a-songs)"), title: esc(song.track || "A song"),
       detail: esc([song.artist, best.join(" · ")].filter(Boolean).join(" — ")),
       end: `<small class="muted">${esc(agoDay(song.at))}</small>`,

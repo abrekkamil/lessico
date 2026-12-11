@@ -487,18 +487,29 @@ games. Nothing in them changes when words are due.
 
 ## Videos
 
-**Videos**, under Study and on the Reading page, turns a YouTube video in
-the language you are learning into lines to follow and practise, like a
+**Videos**, under Study and on the Reading page, turns a YouTube or TikTok
+video in the language you are learning into lines to follow and practise, like a
 song. Paste the video's link and tap **Get the subtitles**: its own subtitles
 are read through [Supadata](https://supadata.ai) and joined into whole lines
 (a sentence each, or about a dozen words when the subtitles have no full
 stops), with a gap where the speaker pauses. The video then plays pinned
 above them, the line being said is lit, words are marked and tapped as in
 a song, English can go under each line, and **Fill gaps**, **Order** and
-**Match** work as they do for songs. **Find videos with subtitles** opens
+**Match** work as they do for songs. **YouTube videos with subtitles** opens
 YouTube's search with its Subtitles/CC filter (*Easy Italian*, *Easy
-Turkish*). Videos with real subtitles work best, as automatic ones often
-lack full stops.
+Turkish*), and **TikTok** opens TikTok's search. Videos with real subtitles
+work best, as automatic ones often lack full stops.
+
+A TikTok plays upright in TikTok's own embed player, smaller above the
+lines, which follow it as they follow a YouTube video. Its full link
+(*tiktok.com/@…/video/…*) and the short one from the app's Share button
+(*vm.tiktok.com/…*) both work. TikTok describes a full link for free; a short
+one it will not describe is looked up through Supadata, one more credit,
+once: pasting it again opens the video kept. Many TikToks have no captions
+of their own (finding that out costs a credit). For those, **Make subtitles
+with AI** has Supadata make them from what is said, two credits a minute of
+video, and only when you tap it. TikTok may limit its player when a site
+uses it heavily; the video then says so and **Open it on TikTok** is there.
 
 Supadata needs your own key. Its free plan covers about 100 videos a
 month: make a free account at supadata.ai, copy the API key and paste it

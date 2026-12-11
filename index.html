@@ -894,8 +894,10 @@
   /* a TikTok stands upright: narrower, centred, at most two fifths of the screen high */
   .song-player.tall { width:auto; aspect-ratio:9/16; align-self:center;
     height:min(40vh, 380px, max(160px, 100vh - var(--song-room))); }
+  .song-view[data-mode="gaps"] .song-player.tall, .song-view[data-mode="match"] .song-player.tall { height:min(32vh, 380px, max(160px, 100vh - var(--song-room))); }
   @supports (height:100dvh) {
     .song-player { width:min(100%, calc(max(120px, 100dvh - var(--song-room)) * 16 / 9)); }
+    .song-view[data-mode="gaps"] .song-player.tall, .song-view[data-mode="match"] .song-player.tall { height:min(32dvh, 380px, max(160px, 100dvh - var(--song-room))); }
     .song-player.tall { height:min(40dvh, 380px, max(160px, 100dvh - var(--song-room))); }
   }
   /* a screen too short for a game's two lines under any video (a phone on its
@@ -903,7 +905,7 @@
   @media (max-height:500px) {
     .song-view:not([data-mode="lyrics"]) .song-video.playing { position:static; }
   }
-  .song-word-order .song-player.tall, body.song-gap-typing .song-player.tall { width:auto; height:min(24vh, 200px); aspect-ratio:9/16; }
+  .song-word-order .song-player.tall, body.song-gap-typing .song-view .song-player.tall { width:auto; height:min(24vh, 200px); aspect-ratio:9/16; }
   .song-word-order .song-player.tall iframe, body.song-gap-typing .song-player.tall iframe {
     position:static; width:100%; height:100%; transform:none; }
   .song-link { display:flex; gap:8px; }
@@ -931,12 +933,15 @@
   .song-game-start button { flex:1 1 140px; }
   .gap { display:inline-block; min-width:2.5em; padding:0 2px; border-bottom:2px solid var(--primary);
     color:var(--primary-text); font-weight:700; text-align:center; line-height:1.25; }
+  /* a song's gap grows to the word put in it, which never breaks inside it */
+  .lyrics .gap { width:auto; height:auto; vertical-align:baseline; white-space:nowrap; }
   .gap.active { background:var(--primary-soft); border-radius:6px 6px 0 0; }
   .gap.gap-right { border-color:var(--good); color:var(--good); }
   .gap.gap-missed { border-color:var(--bad); color:var(--bad); }
-  .gap-ask { display:flex; flex-direction:column; gap:8px; margin:6px 0 12px; }
-  .opts.gap-opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0; }
-  .opts.gap-opts button { min-height:46px; justify-content:center; text-align:center; }
+  .gap-ask { display:flex; flex-direction:column; gap:6px; margin:6px 0 10px; }
+  .opts.gap-opts { display:grid; grid-template-columns:repeat(auto-fit, minmax(112px, 1fr)); gap:6px; margin:0; }
+  .opts.gap-opts button { min-height:38px; padding:6px 10px; font-size:15px; border-radius:12px;
+    justify-content:center; text-align:center; }
   .gap-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
   .gap-verdict:empty { display:none; }
   .song-game .gap-tools { margin-top:12px; }
@@ -5339,20 +5344,44 @@ async function openSong(record) {
   // A line goes a third of the way down the part of the page the pinned
   // video leaves free (a game's card goes to the top of it). Centring it in
   // the whole page put it behind the video on a short screen.
-  function showLine(row, atTop) {
-    // A playback update must not scroll away from a gap being typed on a phone.
-    if (document.body.classList.contains("song-gap-typing") && document.activeElement?.closest(".gap-ask")) {
-      requestAnimationFrame(keepInView);
-      return;
-    }
+  // the part of the page under the pinned video: a pinned video stops below
+  // the page's top padding, not at its very top
+  function freeArea() {
     const area = main.getBoundingClientRect();
     const cover = video.classList.contains("playing") && getComputedStyle(video).position === "sticky"
-      ? video.offsetHeight : 0;
-    const top = area.top + cover, free = area.bottom - top;
+      ? (parseFloat(getComputedStyle(main).paddingTop) || 0) + video.offsetHeight : 0;
+    const top = area.top + cover;
+    return { top, free: area.bottom - top };
+  }
+  // A playback update must not scroll away from a gap being typed on a phone.
+  const typingGap = () => document.body.classList.contains("song-gap-typing") &&
+    !!document.activeElement?.closest(".gap-ask");
+  function showLine(row, atTop) {
+    if (typingGap()) { requestAnimationFrame(keepInView); return; }
+    const { top, free } = freeArea();
     const box = row.getBoundingClientRect();
     const room = atTop ? 8 : Math.max(8, (free - box.height) / 3);
     main.scrollTo({ top: Math.max(0, main.scrollTop + box.top - top - room), behavior: "smooth" });
   }
+  /* Two lines in sight together: in Fill gaps the line just heard or just
+     filled stays above the next one, rather than going behind the video.
+     When the two do not fit, lead (the later one unless said) is shown. */
+  function showSpan(first, last, lead = last) {
+    if (!first || first === last) return showLine(last);
+    if (typingGap()) { requestAnimationFrame(keepInView); return; }
+    const { top, free } = freeArea();
+    const a = first.getBoundingClientRect(), b = last.getBoundingClientRect();
+    const span = b.bottom - a.top;
+    if (span + 12 > free) return showLine(lead, lead === last);
+    const room = Math.max(8, (free - span) / 3);
+    main.scrollTo({ top: Math.max(0, main.scrollTop + a.top - top - room), behavior: "smooth" });
+  }
+  // the line with words above a row, past any pause
+  const lineBefore = row => {
+    let r = row && row.previousElementSibling;
+    while (r && !r.classList.contains("lyric")) r = r.previousElementSibling;
+    return r;
+  };
   // a minute of the song playing (or all of a short video) counts as having listened today
   let heard = 0, heardAt = 0, heardLogged = false;
   function tick() {
@@ -5393,7 +5422,8 @@ async function openSong(record) {
     current = now;
     if (rows[current]) {
       rows[current].classList.add("now");
-      showLine(rows[current]);
+      if (songView.dataset.mode === "gaps") showSpan(lineBefore(rows[current]), rows[current]);
+      else showLine(rows[current]);
     }
   }
 
@@ -5601,7 +5631,7 @@ async function openSong(record) {
       const resume = waiting && canHear(), end = lineEnd(g.i);
       waiting = false;
       reveal(g);
-      place(typing);
+      place(typing, resume);
       if (resume) {
         // Recover from any overshoot before resuming so the next line is heard.
         if (k >= 0 && position() > end + 0.2) playFrom(end);
@@ -5610,7 +5640,7 @@ async function openSong(record) {
         }
       }
     }
-    function place(refocus) {
+    function place(refocus, resuming) {
       ask.remove();
       k = gaps.findIndex(g => !g.done);
       paintScore();
@@ -5668,9 +5698,17 @@ async function openSong(record) {
       if (tools.childElementCount) ask.appendChild(tools);
       g.row.querySelector(".lyric-col").appendChild(ask);
       if (refocus && field) field.focus({ preventScroll: true });
-      // while an earlier line is still being sung, it stays where it is
-      const sung = !refocus && current >= 0 && current < g.i ? rows[current] : null;
-      requestAnimationFrame(() => { if (g.row.isConnected) showLine(sung || g.row); });
+      // While the video plays on, the line being heard stays in sight with
+      // the next gap under it, and the list follows the video. Stopped, the
+      // list moves on to the next gap, with the line before it still above.
+      const following = !refocus && canHear() && (resuming ||
+        [PLAYER_STATE.PLAYING, PLAYER_STATE.BUFFERING].includes(videoState()));
+      const sung = following && current >= 0 && current < g.i ? rows[current] : null;
+      requestAnimationFrame(() => {
+        if (!g.row.isConnected) return;
+        if (sung) showSpan(sung, g.row, sung);
+        else showSpan(lineBefore(g.row), g.row);
+      });
     }
     // Keep the active gap until the learner answers or reveals it. YouTube
     // may report PLAYING for a while after pauseVideo or resume from buffering.
@@ -5688,7 +5726,7 @@ async function openSong(record) {
         if (!waiting && ((moving && at >= end - 0.18) || (playerState === ENDED && at >= lines[g.i].time))) {
           waiting = true;
           lastPause = -Infinity;
-          if (current === g.i) showLine(g.row);
+          if (current === g.i) showSpan(lineBefore(g.row), g.row);
         }
         if (!waiting) return;
         if (moving && performance.now() - lastPause >= 300) {

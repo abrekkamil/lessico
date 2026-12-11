@@ -456,10 +456,15 @@ games. Nothing in them changes when words are due.
   word without accents or capitals mattering, with the language's letter
   keys. With the video on the page the song starts again and pauses at the
   end of any line whose word is still missing, and plays on when it is in;
-  **Hear the line** plays that line again. The page follows the line being
-  sung, so answering a gap further on leaves that line in view under the
-  video; the next gap comes into view as the song reaches it. Playing on from the video itself
-  shows the words passed. The end lists the words missed, each opening its
+  **Hear the line** plays that line again. The four choices are small
+  buttons, four in a row where they fit and two on a phone. The page follows
+  the line being sung, always with the line before it still in view under
+  the video, so a line just filled stays readable while the next one plays;
+  answering a gap further on leaves the line being sung in view, and the
+  next gap comes into view as the song reaches it. With the video stopped,
+  each answer moves the page on to the next gap, the filled line above it.
+  A filled word grows its gap rather than breaking inside it. Playing on
+  from the video itself shows the words passed. The end lists the words missed, each opening its
   word sheet.
 - **Order** puts the song back together in one of two ways, a round being
   25%, 50%, 75% or all of it (the choice is remembered, and the card says

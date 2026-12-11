@@ -841,6 +841,7 @@
   .video-key-row { display:flex; align-items:center; justify-content:space-between; gap:10px;
     margin:18px 0 4px; padding:10px 14px; border-radius:16px; background:var(--surface); font-size:14px; }
   .video-key .field { margin-top:14px; }
+  .video-key-row button { flex:none; white-space:nowrap; }
   .lyrics .lyric { display:flex; gap:10px; align-items:baseline; padding:3px 8px; border-radius:10px;
     transition:background .2s; }
   .lyrics .lyric .ptext { font-size:18px; line-height:1.6; }
@@ -6228,10 +6229,27 @@ async function videoScreen() {
     nodes.push(head, list);
   }
   if (key) {
+    // the credits left this month, from Supadata's account endpoint, asked
+    // each time this screen opens (never on a timer)
+    const credits = el("span", "muted", "Supadata key saved on this device");
     const keyRow = el("div", "video-key-row");
-    keyRow.append(el("span", "muted", "Supadata key saved on this device"),
+    keyRow.append(credits,
       button("Change key", "ghost small", async () => { await idbDelete("supadataKey"); videoScreen(); }));
     nodes.push(keyRow);
+    supadataGet("/me", key).then(({ data }) => {
+      const max = Number(data?.maxCredits), used = Number(data?.usedCredits);
+      if (!credits.isConnected || !Number.isFinite(max) || !Number.isFinite(used) || max <= 0) return;
+      const left = Math.max(0, Math.round(max - used));
+      credits.className = left > 5 ? "muted" : "warm";
+      credits.innerHTML = left
+        ? `<b>${left}</b> of ${Math.round(max)} Supadata credits left this month`
+        : "No Supadata credits left this month. They come back next month.";
+    }).catch(error => {
+      if (credits.isConnected && /did not accept/.test(error.message)) {
+        credits.className = "warm";
+        credits.textContent = "Supadata does not accept this key. Tap Change key to paste it again.";
+      }
+    });
   }
   nodes.push(el("div", "muted song-note", "Subtitles are the video's own, read through Supadata (supadata.ai): " +
     "one credit for each new video. They are kept on this device only, so opening a video again is free. " +

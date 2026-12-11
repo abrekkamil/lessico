@@ -504,7 +504,9 @@ Supadata needs your own key. Its free plan covers about 100 videos a
 month: make a free account at supadata.ai, copy the API key and paste it
 into **Videos** once. The key is kept in this device's storage only. It is
 not in the app, its repository or the synced collection, and **Change key**
-forgets it. Lessico asks only for subtitles a video already has (one credit
+forgets it. Under the key, the screen shows how many of the month's credits
+are left (*97 of 100*), from Supadata's account information, asked each time
+the screen opens. Lessico asks only for subtitles a video already has (one credit
 each), never for AI transcription, which costs two credits a minute. A
 video with no subtitles, or none in your language, says so. The subtitles
 fetched are kept on this device (the last 40 videos), so opening a video

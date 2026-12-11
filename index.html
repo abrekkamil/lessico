@@ -779,6 +779,21 @@
   .details .actions { position:sticky; bottom:0; margin:14px -20px 0; padding:12px 20px 18px;
     background:var(--surface); border-top:1px solid var(--border); }
   .details .field { margin-top:14px; }
+  .details .tags .own { color:var(--primary-text); }
+  .details .actions.two { flex-direction:row; }
+  .details .actions.two button { flex:1; }
+  /* the learner's own meanings for a word, one a row */
+  .meaning-edit .label { margin-top:16px; }
+  .meaning-row { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+  .meaning-row input { flex:1; min-width:0; }
+  .meaning-row button { flex:none; width:46px; min-height:46px; padding:0; display:grid; place-items:center; }
+  .meaning-row button svg { width:18px; height:18px; }
+  .meaning-hints { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 2px 4px; }
+  .meaning-hints .muted { font-size:13.5px; }
+  .meaning-edit .note { color:var(--faint); font-size:13.5px; margin:10px 2px 0; line-height:1.45; }
+  .meaning-edit .was { color:var(--muted); font-size:13.5px; margin:14px 2px 6px; }
+  .meaning-edit .buttons { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .meaning-edit .buttons button { flex:1 1 auto; }
   .tag-read { color:var(--warn); font-weight:700; }
 
   /* ------------------------------------------------------------ reading */
@@ -1631,8 +1646,11 @@ function splitGlosses(text) {
   }
   return out;
 }
+/* A word's meanings can be the learner's own (Edit meanings in its details):
+   card.en is then theirs, and base_en keeps what the words came with. */
+const ownMeanings = card => typeof card.base_en === "string";
 function meaningsOf(card) {
-  const glosses = card.senses && card.senses.length
+  const glosses = ownMeanings(card) ? splitGlosses(card.en) : card.senses && card.senses.length
     ? card.senses.flatMap(sense => splitGlosses(sense.gloss)) : splitGlosses(card.en);
   return glosses.length ? glosses : [card.en || ""];
 }
@@ -3433,8 +3451,12 @@ function wordSheet(card, extra) {
   const tags = [card.pos || card.spos, card.cefr,
                 isReadingWord(card) ? "from reading"
                   : card.topic && card.topic !== "general" ? card.topic : ""].filter(Boolean);
-  if (tags.length) box.appendChild(el("div", "tags", esc(tags.join(" · "))));
-  if (card.en) box.appendChild(el("div", "gloss", esc(card.en)));
+  if (tags.length || ownMeanings(card))
+    box.appendChild(el("div", "tags", esc(tags.join(" · ")) +
+      (ownMeanings(card) ? `${tags.length ? " · " : ""}<span class="own">your meanings</span>` : "")));
+  const glossLine = el("div", "gloss", esc(card.en || ""));
+  if (card.en) box.appendChild(glossLine);
+  else box.appendChild(glossLine).classList.add("hidden");
 
   // a line in the language, its English, a note, and a button to hear it
   const line = (text, en, note, marked) => {
@@ -3460,7 +3482,9 @@ function wordSheet(card, extra) {
     return esc(text.slice(0, a)) + `<mark>${esc(text.slice(a, b))}</mark>` + esc(text.slice(b));
   };
 
-  const senses = (card.senses || []).filter(s => s.gloss);
+  // the dictionary's senses, unless the learner gave their own meanings:
+  // then those are the meanings, and the senses' examples are examples
+  const senses = ownMeanings(card) ? [] : (card.senses || []).filter(s => s.gloss);
   const shown = new Set();
   if (senses.length > 1 || senses.some(s => s.ex || s.note)) {
     section(senses.length === 1 ? "Meaning" : "Meanings");
@@ -3472,8 +3496,11 @@ function wordSheet(card, extra) {
       } else if (s.note) box.appendChild(el("div", "note-only", esc(s.note)));
     });
   }
-  const examples = (card.sentences || []).filter(s => s.it && !shown.has(s.it.trim()));
-  examples.forEach(s => shown.add(s.it.trim()));
+  const examples = [];
+  const senseExamples = ownMeanings(card)
+    ? (card.senses || []).filter(x => x.ex).map(x => ({ it: x.ex, en: x.ex_en || "" })) : [];
+  for (const x of [...senseExamples, ...(card.sentences || [])])
+    if (x.it && !shown.has(x.it.trim())) { shown.add(x.it.trim()); examples.push(x); }
   if (card.ex && !shown.has(card.ex.trim())) examples.push({ it: card.ex, en: "" });
   if (examples.length) {
     section(examples.length === 1 ? "Example" : "Examples");
@@ -3527,11 +3554,96 @@ function wordSheet(card, extra) {
     veil.remove();
     primaryButton = before;
   }
-  const row = el("div", "actions");
+  const row = el("div", "actions two");
   const close = button("Close", "primary", done);
-  row.appendChild(close);
+  const edit = button("Edit meanings", "soft", () => editMeanings());
+  row.append(edit, close);
   box.appendChild(row);
   document.addEventListener("keydown", onKey, true);
+
+  /* The meanings as rows to change, add to or remove; each is an answer the
+     games take. The reading dictionary's other meanings are offered. */
+  function editMeanings() {
+    if (box.querySelector(".meaning-edit")) return;
+    const form = el("div", "meaning-edit");
+    form.appendChild(el("div", "label", "Meanings"));
+    const rows = el("div", "rows");
+    const hints = el("div", "meaning-hints");
+    let fromDictionary = [];
+    const typed = () => [...rows.querySelectorAll("input")].map(i => i.value.trim()).filter(Boolean);
+    const addRow = (value, focus) => {
+      const empty = [...rows.querySelectorAll("input")].find(i => !i.value.trim());
+      if (value && empty) { empty.value = value; paintHints(); return; }
+      const line = el("div", "meaning-row");
+      const input = el("input");
+      input.value = value || "";
+      input.placeholder = "a meaning in English";
+      input.autocapitalize = "none"; input.autocomplete = "off"; input.spellcheck = true;
+      input.enterKeyHint = "done";
+      input.setAttribute("aria-label", "Meaning");
+      input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); keep(); } });
+      input.addEventListener("input", paintHints);
+      const drop = button(icon("close"), "ghost", () => {
+        line.remove();
+        if (!rows.children.length) addRow("", true);
+        paintHints();
+      });
+      drop.setAttribute("aria-label", "Remove this meaning");
+      line.append(input, drop);
+      rows.appendChild(line);
+      if (focus) input.focus();
+    };
+    function paintHints() {
+      const have = new Set(typed().map(g => g.toLowerCase()));
+      const missing = fromDictionary.filter(g => !have.has(g.toLowerCase()));
+      hints.innerHTML = "";
+      if (!missing.length) return;
+      hints.appendChild(el("span", "muted", "In the reading dictionary too:"));
+      for (const gloss of missing) hints.appendChild(button("+ " + esc(gloss), "soft small", () => addRow(gloss)));
+    }
+    const current = meaningsOf(card).filter(Boolean);
+    (current.length ? current : [""]).forEach(g => addRow(g));
+    form.append(rows, hints);
+    const more = button(icon("plus") + " Add a meaning", "ghost small", () => addRow("", true));
+    more.style.alignSelf = "flex-start";
+    form.appendChild(more);
+    form.appendChild(el("div", "note",
+      "Each meaning is an answer the games take. Your meanings sync to your other phones and " +
+      "laptops; the desktop app keeps its own."));
+    if (ownMeanings(card) && card.base_en !== card.en)
+      form.appendChild(el("div", "was", `It came with: <b>${esc(card.base_en || "no meaning")}</b>`));
+    const buttons = el("div", "buttons");
+    const save_ = button("Save", "primary", keep);
+    buttons.appendChild(save_);
+    if (ownMeanings(card))
+      buttons.appendChild(button("Back to the original", "soft", () => change(null)));
+    buttons.appendChild(button("Cancel", "ghost", () => {
+      form.remove(); glossLine.classList.toggle("hidden", !card.en); row.classList.remove("hidden");
+      primaryButton = close;
+    }));
+    form.appendChild(buttons);
+    glossLine.classList.add("hidden");
+    row.classList.add("hidden");
+    glossLine.after(form);
+    primaryButton = save_;
+    rows.querySelector("input").focus({ preventScroll: true });
+    loadBook().then(book => {
+      const entry = book && (book.dict[wordKey(card.w)] || book.dict[card.w]);
+      fromDictionary = entry ? splitGlosses(entry[0]) : [];
+      if (form.isConnected) paintHints();
+    });
+    function keep() {
+      const list = splitGlosses(typed().join("; "));
+      if (!list.length) return flash("Keep at least one meaning, or tap Back to the original.");
+      change(list.join("; "));
+    }
+    async function change(en) {
+      await setMeanings(card, en);
+      done();
+      wordSheet(card, extra);
+      flash(en === null ? "Back to the meaning it came with." : "Saved. The games take any of these meanings.");
+    }
+  }
   veil.addEventListener("click", event => { if (event.target === veil) done(); });
   veil.appendChild(box);
   document.body.appendChild(veil);
@@ -7515,6 +7627,40 @@ function cardState(card) {
   return out;
 }
 
+/* The learner's own meanings, one record a word in state.meanings: { w, en,
+   at }, where an empty en means back to the meaning the word came with. They
+   are laid over the cards here, after downloading the words again and after
+   a sync, and travel as "meaning:<word>" rows of the reading table, which the
+   desktop app does not use, so its sync never undoes them. */
+const UNSAFE_KEYS = ["__proto__", "constructor", "prototype"];
+function applyMeanings(target) {
+  const edits = isRecord(target.meanings) ? target.meanings : {};
+  const key = keyIn(target);
+  for (const card of target.cards || []) {
+    const edit = edits[key(card.w)];
+    const own = isRecord(edit) && typeof edit.en === "string" ? edit.en.trim() : "";
+    if (own) {
+      if (!ownMeanings(card)) card.base_en = card.en || "";
+      card.en = own;
+    } else if (ownMeanings(card)) {
+      card.en = card.base_en;
+      delete card.base_en;
+    }
+  }
+}
+async function setMeanings(card, en) {
+  const k = wordKey(card.w);
+  if (!k || UNSAFE_KEYS.includes(k)) return;
+  const base = ownMeanings(card) ? card.base_en : card.en || "";
+  const same = (a, b) => splitGlosses(a).join(";").toLowerCase() === splitGlosses(b).join(";").toLowerCase();
+  const own = en && !same(en, base) ? en : "";
+  if (!own && !ownMeanings(card)) return;            // nothing to change
+  if (!isRecord(state.meanings)) state.meanings = {};
+  state.meanings[k] = { w: card.w, en: own, at: nowStr() };
+  applyMeanings(state);
+  await save();
+}
+
 /* A card row's progress, taken onto the card here. */
 function takeState(card, row) {
   const st = row.state || {};
@@ -7681,7 +7827,7 @@ function readingOf(s) {
   return s.reading;
 }
 const keyIn = s => w => (w || "").trim().toLocaleLowerCase(speechLang(s) || undefined);
-const cardData = c => c && { w: c.w, en: c.en, pos: c.pos || "", spos: c.spos || "", art: c.art || "",
+const cardData = c => c && { w: c.w, en: ownMeanings(c) ? c.base_en : c.en, pos: c.pos || "", spos: c.spos || "", art: c.art || "",
   coll: c.coll || "", ex: c.ex || "", topic: c.topic || "general", cefr: c.cefr || "", sentences: c.sentences || [] };
 
 async function syncReading(target, cfg) {
@@ -7732,6 +7878,8 @@ async function syncReading(target, cfg) {
     if (okDay(day) && isRecord(rec) && rec.at) add(`day:${me}:${day}`, rec.at, rec);
   for (const [id, song] of Object.entries(isRecord(target.songs) ? target.songs : {}))
     if (isRecord(song) && song.at) add("song:" + id, song.at, song);
+  for (const [k, m] of Object.entries(isRecord(target.meanings) ? target.meanings : {}))
+    if (isRecord(m) && m.at && !UNSAFE_KEYS.includes(k)) add("meaning:" + k, m.at, m);
   // the videos kept here in this language that the database does not have
   // yet: their subtitles, or that they were removed. Each carries its own
   // mark of what was sent, so a video from before this version goes once.
@@ -7805,6 +7953,17 @@ async function syncReading(target, cfg) {
       if (JSON.stringify(target.songs[id]) !== before) took++;
     } else if (kind === "video") {
       if (okVideoId(id) && isRecord(st) && st.lang === videoLang) videosIn.push([id, st]);
+    } else if (kind === "meaning") {
+      // a word's meanings changed on another device: the later change wins
+      if (!id || id.length > 200 || UNSAFE_KEYS.includes(id) || !isRecord(st) ||
+          typeof st.en !== "string" || typeof st.at !== "string") continue;
+      if (!isRecord(target.meanings)) target.meanings = {};
+      const mine = target.meanings[id];
+      if (!isRecord(mine) || st.at > (mine.at || "")) {
+        target.meanings[id] = { w: String(st.w || "").slice(0, 200), en: st.en.slice(0, 600),
+                                at: st.at.slice(0, 40) };
+        took++;
+      }
     } else if (kind === "word") {
       if (!r.words[id]) { r.words[id] = { text: st.text || "", at: st.at || row.updated_at }; took++; }
       const card = index.get(id);
@@ -7861,10 +8020,13 @@ async function syncReading(target, cfg) {
     for (const data of batch)
       if (!index.has(key(data.w))) index.set(key(data.w), adoptCard(target, data, byWord.get(data.w)));
   }
+  // the learner's meanings, over the cards adopted just now too
+  applyMeanings(target);
   // a finished text that just came in newer than this device's copy is not
   // sent back over itself
   const send = out.flatMap(row => {
     if (row.item.startsWith("text:") && r.done[row.item.slice(5)]?.at !== row.state.at) return [];
+    if (row.item.startsWith("meaning:") && target.meanings?.[row.item.slice(8)]?.at !== row.state.at) return [];
     if (row.item.startsWith("song:") && target.songs?.[row.item.slice(5)]?.at !== row.state.at) return [];
     const [kind, id, topicId] = row.item.split(":");
     if (kind === "grammar" || kind === "grammar-test") {
@@ -12304,6 +12466,8 @@ async function importFile(payload, quiet) {
               // and so do the other studies' counts and the songs' scores
               ...(base && base.studies ? { studies: base.studies } : {}),
               ...(base && base.songs ? { songs: base.songs } : {}),
+              // and the meanings given to words here
+              ...(base && base.meanings ? { meanings: base.meanings } : {}),
               cloud };
     // a re-imported collection must not undo progress made here
     let kept = 0;
@@ -12333,6 +12497,7 @@ async function importFile(payload, quiet) {
     const inSnapshot = new Set(state.cards.map(c => c.w));
     for (const mine of keep.values())
       if (mine.manual && !inSnapshot.has(mine.w)) state.cards.push(mine);
+    applyMeanings(state);
     await save();
     if (!quiet)
       notify(`Loaded ${state.cards.length} ${state.language_name || ""} words.` +

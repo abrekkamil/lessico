@@ -290,6 +290,17 @@ example and note, the example sentences with the word marked, the
 explanations and the common phrases. Tapping a word in the **Words** tab
 opens the same sheet.
 
+**Edit meanings**, at the bottom of the sheet, is for a meaning that is wrong
+or missing (*tahta* came as "board", but it is also "wood"). Each meaning is
+a row: change it, remove it with ×, or **Add a meaning**; the reading
+dictionary's other meanings for the word are offered to add with a tap. On
+**Save** every meaning is an answer the games take, Meaning writing asks for
+each, and the sheet marks them as *your meanings*. **Back to the original**
+returns to the meaning the word came with. Your meanings stay through
+downloading the words again and sync to your other phones and laptops (as
+rows of the `reading` table); the desktop app keeps its own meaning, as its
+sync takes only progress from the phone.
+
 **Meaning writing** asks for each meaning on its own, counted as the desktop
 counts them: a semicolon separates two meanings and a slash gives another
 wording of the same one, so *la visita*, "visit; appointment/examination",

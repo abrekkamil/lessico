@@ -5988,7 +5988,7 @@ async function openSong(record) {
   setMode("lyrics");
   songView.append(head, modes, video, timing, card, stage,
     el("div", "muted song-note song-source", isVideo
-      ? "Subtitles: the video's own, read through Supadata (supadata.ai) and kept on this device only."
+      ? "Subtitles: the video's own, read through Supadata (supadata.ai). They are kept on this device and synced to your others."
       : "Lyrics: LRCLIB (lrclib.net). Shown while the song is open; not kept."));
   show([songView], songFooter);
   songCleanup = () => { stopClock(); releaseVideo(); };
@@ -6002,28 +6002,63 @@ async function openSong(record) {
    which reads the subtitles a video already has: one credit a video, about
    a hundred a month on its free plan. Only existing subtitles are asked
    for (mode=native); making them with AI costs far more. The learner's own
-   key and the subtitles fetched stay in this device's storage: never in
-   the app, its repository or the synced collection. Opening a video again
-   uses what is kept here and costs nothing. */
+   key stays in this device's storage: never in the app, its repository or
+   the synced collection. The subtitles fetched are kept here and travel to
+   the other devices with sync (a "video:" row in the reading table), so
+   opening a video again, on any of them, costs nothing. */
 const SUPADATA = "https://api.supadata.ai/v1";
 const VIDEO_LIMIT = 40;                         // videos whose subtitles are kept here
 async function videoKey() {
   try { return String((await idbGet("supadataKey")) || ""); } catch { return ""; }
 }
-async function savedVideos() {
+/* Everything kept here: each video's subtitles, and each video removed (its
+   removal time, no subtitles), which tells the other devices to forget it
+   too. A video's stamp is when its subtitles were fetched, or removed; `at`
+   is when it was last opened, for the order of the list. `synced` holds,
+   per collection, the stamp the database already has. */
+const VIDEO_GONE_LIMIT = 200;
+const okVideoId = id => /^yt-[A-Za-z0-9_-]{11}$/.test(String(id));
+const videoStamp = v => (isRecord(v) && (v.removed || v.got || v.at)) || "";
+async function videoStore() {
   try { const all = await idbGet("videos"); return isRecord(all) ? all : {}; } catch { return {}; }
 }
+/* Every change goes through one queue, so a sync taking videos in and a
+   video just fetched cannot overwrite each other. */
+let videoQueue = Promise.resolve();
+function changeVideos(fn) {
+  const run = videoQueue.then(async () => {
+    const all = await videoStore();
+    const result = fn(all);
+    const byStamp = (ids, key) => ids.sort((a, b) => String(all[b][key] || "").localeCompare(String(all[a][key] || "")));
+    const ids = Object.keys(all).filter(id => isRecord(all[id]));
+    for (const id of byStamp(ids.filter(id => !all[id].removed), "at").slice(VIDEO_LIMIT)) delete all[id];
+    for (const id of byStamp(ids.filter(id => all[id].removed), "removed").slice(VIDEO_GONE_LIMIT)) delete all[id];
+    await idbSet("videos", all).catch(() => {});
+    return result;
+  });
+  videoQueue = run.catch(() => {});
+  return run;
+}
+async function savedVideos() {
+  const all = await videoStore();
+  return Object.fromEntries(Object.entries(all).filter(([, v]) => isRecord(v) && !v.removed && v.lyrics));
+}
 async function keepVideo(record) {
-  const all = await savedVideos();
-  all[record.id] = { ...record, at: nowStr() };
-  const ids = Object.keys(all).sort((a, b) => (all[b].at || "").localeCompare(all[a].at || ""));
-  for (const id of ids.slice(VIDEO_LIMIT)) delete all[id];
-  await idbSet("videos", all).catch(() => {});
+  const fetched = await changeVideos(all => {
+    const before = all[record.id];
+    const same = isRecord(before) && !before.removed && before.lyrics === record.lyrics;
+    all[record.id] = { ...(same ? before : {}), ...record,
+      got: same ? (before.got || before.at || nowStr()) : nowStr(), at: nowStr() };
+    return !same;
+  });
+  if (fetched) noteChange();          // new subtitles: on to the other devices
 }
 async function dropVideo(id) {
-  const all = await savedVideos();
-  delete all[id];
-  await idbSet("videos", all).catch(() => {});
+  await changeVideos(all => {
+    const before = all[id];
+    all[id] = { id, lang: (isRecord(before) && before.lang) || "", removed: nowStr() };
+  });
+  noteChange();
 }
 async function supadataGet(path, key) {
   let response;
@@ -6219,7 +6254,9 @@ async function videoScreen() {
         await dropVideo(v.id);
         row.remove();
         if (!list.children.length) { list.remove(); head.remove(); }
-        flash("The video is off this list. Its link brings it back (one credit).");
+        flash(cloudSettings().url
+          ? "The video is off your list, on your other devices too. Its link brings it back (one credit)."
+          : "The video is off this list. Its link brings it back (one credit).");
       });
       remove.setAttribute("aria-label", `Remove ${v.title || "this video"}`);
       remove.title = "Remove from your videos";
@@ -6252,7 +6289,8 @@ async function videoScreen() {
     });
   }
   nodes.push(el("div", "muted song-note", "Subtitles are the video's own, read through Supadata (supadata.ai): " +
-    "one credit for each new video. They are kept on this device only, so opening a video again is free. " +
+    "one credit for each new video. They are kept on this device and synced to your others with your words, " +
+    "so opening a video again, on any of them, is free. " +
     "Videos with real subtitles work best; automatic ones often lack full stops."));
   show(nodes, [button("Back", "back", goBack), primary]);
 }
@@ -7436,11 +7474,27 @@ async function syncReading(target, cfg) {
     if (okDay(day) && isRecord(rec) && rec.at) add(`day:${me}:${day}`, rec.at, rec);
   for (const [id, song] of Object.entries(isRecord(target.songs) ? target.songs : {}))
     if (isRecord(song) && song.at) add("song:" + id, song.at, song);
+  // the videos kept here in this language that the database does not have
+  // yet: their subtitles, or that they were removed. Each carries its own
+  // mark of what was sent, so a video from before this version goes once.
+  const videoLang = speechLang(target);
+  const videoRows = [];
+  for (const v of videoLang ? Object.values(await videoStore()) : []) {
+    const stamp = videoStamp(v);
+    if (!stamp || !okVideoId(v.id) || v.lang !== videoLang ||
+        (isRecord(v.synced) && v.synced[cfg.collection] === stamp)) continue;
+    if (!v.removed && !v.lyrics) continue;
+    videoRows.push({ collection: cfg.collection, item: "video:" + v.id, updated_at: stamp,
+      state: v.removed ? { id: v.id, lang: v.lang, removed: v.removed }
+        : { id: v.id, video: v.video, title: v.title || "", channel: v.channel || "",
+            lang: v.lang, lyrics: v.lyrics, got: stamp } });
+  }
 
   const pulled = await pullChanged(cfg, "reading", "item,updated_at,state", "updated_at",
                                    "reading_seq", "reading_to", "", "item");
   let latest = cfg.reading_to || "", took = 0;
   const wanted = [];                   // words this device has never had
+  const videosIn = [];                 // videos from the other devices
   for (const row of pulled.rows) {
     if ((row.updated_at || "") > latest) latest = row.updated_at;
     const cut = row.item.indexOf(":");
@@ -7485,11 +7539,13 @@ async function syncReading(target, cfg) {
       const theirs = isRecord(target.studies[device]) ? target.studies[device] : (target.studies[device] = {});
       if (!isRecord(theirs[day]) || (st.at || "") > (theirs[day].at || "")) { theirs[day] = st; took++; }
     } else if (kind === "song") {
-      if (!/^\d{1,12}$/.test(id) || !isRecord(st)) continue;
+      if (!/^\d{1,12}$/.test(id) && !okVideoId(id) || !isRecord(st)) continue;
       if (!isRecord(target.songs)) target.songs = {};
       const before = JSON.stringify(target.songs[id] || null);
       target.songs[id] = mergeSong(target.songs[id], { ...st, id });
       if (JSON.stringify(target.songs[id]) !== before) took++;
+    } else if (kind === "video") {
+      if (okVideoId(id) && isRecord(st) && st.lang === videoLang) videosIn.push([id, st]);
     } else if (kind === "word") {
       if (!r.words[id]) { r.words[id] = { text: st.text || "", at: st.at || row.updated_at }; took++; }
       const card = index.get(id);
@@ -7506,6 +7562,33 @@ async function syncReading(target, cfg) {
       }
     }
   }
+  // the later of two copies of a video wins: its subtitles, or its removal
+  if (videosIn.length) took += await changeVideos(all => {
+    let n = 0;
+    for (const [id, st] of videosIn) {
+      const mine = all[id], theirs = st.removed || st.got || "";
+      if (!theirs) continue;
+      const mineAt = videoStamp(mine);
+      if (mineAt && theirs <= mineAt) {
+        // the same copy as here: the database has it, so it is not sent back
+        if (theirs === mineAt) mine.synced = { ...(isRecord(mine.synced) ? mine.synced : {}), [cfg.collection]: theirs };
+        continue;
+      }
+      const synced = { [cfg.collection]: theirs };
+      if (st.removed) {
+        if (isRecord(mine) && !mine.removed) n++;
+        all[id] = { id, lang: st.lang, removed: st.removed, synced };
+        continue;
+      }
+      const lyrics = typeof st.lyrics === "string" ? st.lyrics.slice(0, 400000) : "";
+      if (st.video !== id.slice(3) || !/\]\s*\S/u.test(lyrics)) continue;
+      all[id] = { id, video: st.video, title: String(st.title || "").slice(0, 300),
+        channel: String(st.channel || "").slice(0, 300), lang: st.lang, lyrics, got: theirs,
+        at: isRecord(mine) && !mine.removed && mine.at ? mine.at : theirs, synced };
+      n++;
+    }
+    return n;
+  });
   // a reading word made on another device: its card, with that card's
   // progress from the database where there is a row for it
   for (let i = 0; i < wanted.length; i += 40) {
@@ -7539,6 +7622,21 @@ async function syncReading(target, cfg) {
     if (grammarStamps.has(row.item)) grammarSent[row.item] = grammarStamps.get(row.item);
   target.cloud = { ...target.cloud, reading_sent: sentTo, reading_to: latest, reading_seq: pulled.seq,
                    grammar_sent: grammarSent };
+  // the videos last, once the bookmarks above are set: a video that cannot be
+  // sent is then tried again without the rest being sent again
+  if (videoRows.length) {
+    const now = await videoStore();
+    const videoSend = videoRows.filter(row => videoStamp(now[row.item.slice(6)]) === row.updated_at);
+    for (let i = 0; i < videoSend.length; i += 10)
+      await cloudRequest("POST", "reading", videoSend.slice(i, i + 10), cfg);
+    if (videoSend.length) await changeVideos(all => {
+      for (const row of videoSend) {
+        const v = all[row.item.slice(6)];
+        if (isRecord(v) && videoStamp(v) === row.updated_at)
+          v.synced = { ...(isRecord(v.synced) ? v.synced : {}), [cfg.collection]: row.updated_at };
+      }
+    });
+  }
   if (target === state && readSession && readSession.refresh) readSession.refresh();
   return { sent: send.length, took };
 }

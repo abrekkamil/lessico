@@ -508,10 +508,16 @@ forgets it. Under the key, the screen shows how many of the month's credits
 are left (*97 of 100*), from Supadata's account information, asked each time
 the screen opens. Lessico asks only for subtitles a video already has (one credit
 each), never for AI transcription, which costs two credits a minute. A
-video with no subtitles, or none in your language, says so. The subtitles
-fetched are kept on this device (the last 40 videos), so opening a video
-again from **Your videos** or from Progress uses no credit. The cross
-beside one forgets its subtitles; its scores stay with your songs' scores.
+video with no subtitles, or none in your language, says so.
+
+The subtitles fetched are kept on the device (the last 40 videos) and, with
+sync set up, travel to your other devices with your words, so a video
+fetched on the phone opens on the laptop from **Your videos** or Progress
+without another credit, and without a key there. Each video is one row in
+the `reading` table (`video:yt-<id>`), sent once. Its game scores sync like
+a song's. The cross beside a video removes it from every device; its scores
+stay. The Supadata key never syncs: paste it on each device that fetches
+new videos.
 
 ## Sentence building
 
@@ -621,7 +627,8 @@ reading or song source in **My reading words**.
 With `supabase-upgrade.sql` run, reading syncs like the cards: each finished
 text with its score and every answer, and each reading word, which another
 phone makes into a card if it has never had it. If both phones read the same
-text, the later result wins.
+text, the later result wins. Song and video scores and the subtitles of
+videos (see **Videos**) travel the same way.
 
 ## Grammar
 

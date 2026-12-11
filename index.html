@@ -862,10 +862,32 @@
   .item .song-remove svg { width:18px; height:18px; }
   /* the player stays in view while the lyrics scroll under it */
   .song-video.playing { position:sticky; top:0; z-index:3; background:var(--bg); padding-bottom:6px; }
-  .song-player { width:100%; aspect-ratio:16/9; min-height:200px; background:#000; border-radius:14px; overflow:hidden; }
+  .song-player { width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; }
   .song-player iframe { width:100%; height:100%; display:block; border:0; }
+  /* The pinned video leaves room for two lines under it on any screen. It is
+     no taller than the screen less the bar, its margins and two lines (in a
+     game, a gap with its choices and one more line), and never under 120px.
+     A YouTube box under 200px high holds a 200px player scaled down, as
+     YouTube will not play in a smaller one (.scaled, set by fitPlayer). */
+  .song-view { --song-room:290px; }
+  .song-view:not([data-mode="lyrics"]) { --song-room:410px; }
+  .song-player { min-height:0; align-self:center;
+    width:min(100%, calc(max(120px, 100vh - var(--song-room)) * 16 / 9)); }
+  .song-player.scaled { position:relative; }
+  .song-player.scaled iframe { position:absolute; top:0; left:0; width:calc(100% / var(--fit));
+    height:calc(100% / var(--fit)); transform:scale(var(--fit)); transform-origin:top left; }
   /* a TikTok stands upright: narrower, centred, at most two fifths of the screen high */
-  .song-player.tall { width:auto; height:min(40vh, 380px); min-height:0; aspect-ratio:9/16; align-self:center; }
+  .song-player.tall { width:auto; aspect-ratio:9/16; align-self:center;
+    height:min(40vh, 380px, max(160px, 100vh - var(--song-room))); }
+  @supports (height:100dvh) {
+    .song-player { width:min(100%, calc(max(120px, 100dvh - var(--song-room)) * 16 / 9)); }
+    .song-player.tall { height:min(40dvh, 380px, max(160px, 100dvh - var(--song-room))); }
+  }
+  /* a screen too short for a game's two lines under any video (a phone on its
+     side): the video scrolls with the lines instead of staying pinned */
+  @media (max-height:500px) {
+    .song-view:not([data-mode="lyrics"]) .song-video.playing { position:static; }
+  }
   .song-word-order .song-player.tall, body.song-gap-typing .song-player.tall { width:auto; height:min(24vh, 200px); aspect-ratio:9/16; }
   .song-word-order .song-player.tall iframe, body.song-gap-typing .song-player.tall iframe {
     position:static; width:100%; height:100%; transform:none; }
@@ -2434,16 +2456,26 @@ function todaysPath() {
     have: Math.min(practised, PATH_PRACTICE), goal: PATH_PRACTICE, minutes: 4,
     go: theme ? () => sentenceTopicRound(theme) : sentencePracticeScreen });
 
+  // a song or a video: either counts once it has played a minute, or with a game
   const listened = did("listening") + did("songs") > 0;
   const songs = Object.values(isRecord(state.songs) ? state.songs : {})
     .sort((a, b) => (b.at || "").localeCompare(a.at || ""));
-  steps.push({ kind: "Songs", icon: "music", colour: "var(--a-songs)", title: "Listen to a song",
-    next: songs[0]?.track ? `Last: ${songs[0].track}` : "Find another to follow", more: "Another song",
-    bonus: "Another song", short: "A song",
+  steps.push({ kind: "Listening", icon: "music", colour: "var(--a-songs)", title: "Listen to a song or a video",
+    next: songs[0]?.track ? `Last: ${songs[0].track}` : "Find another to follow", more: "Another one",
+    bonus: "Another song or video", short: "Listening",
     detail: listened ? "Listened today · there is always another"
-      : songs[0]?.track ? `Last time: ${songs[0].track}` : "Follow the lyrics and sing along",
-    have: listened ? 1 : 0, goal: 1, minutes: 4, go: songScreen });
+      : songs[0]?.track ? `Last time: ${songs[0].track}` : "Follow the lyrics or the subtitles line by line",
+    have: listened ? 1 : 0, goal: 1, minutes: 4, go: listeningChoice });
   return steps;
+}
+
+/* The Listening quest: a song with its lyrics, or a video with its subtitles. */
+async function listeningChoice() {
+  const pick = await ask("Listening", "A song with its lyrics, or a YouTube or TikTok video with its subtitles. " +
+    "Either counts once it has played for a minute (a short video, all of it), or when you play one of its games.",
+    [["Songs", "songs", "primary"], ["Videos", "videos", "soft"], ["Cancel", "", "ghost"]]);
+  if (pick === "songs") songScreen();
+  else if (pick === "videos") videoScreen();
 }
 
 /* New words: a few a day from the words still to sort, one topic at a time,
@@ -2758,7 +2790,7 @@ function todaySoFar(rec) {
     ["Grammar lessons", lessons, "var(--a-grammar)"],
     ["Texts read", textsReadToday(), "var(--a-reading)"],
     ["Sentences", did("sentences"), "var(--a-practice)"],
-    ["Songs", Math.max(did("listening"), songsPlayedToday()), "var(--a-songs)"]];
+    ["Listening", Math.max(did("listening"), songsPlayedToday()), "var(--a-songs)"]];
   card.innerHTML = `<span class="num">today</span><div class="ic">${icon("bolt")}</div>` +
     `<div class="k">Today so far</div><ul>` + rows.map(([name, n, colour]) =>
       `<li class="${n ? "" : "zero"}"><i style="--c:${colour}"></i><span>${name}</span><b>${n}</b></li>`).join("") +
@@ -4513,6 +4545,17 @@ function tikTokLink(text) {
     return { id: "", url };
   return null;
 }
+/* YouTube plays only in a player at least 200px high, so a smaller box shows
+   a 200px-high player scaled down to fit it. */
+function fitPlayer(frame) {
+  const watch = new ResizeObserver(() => {
+    if (!frame.isConnected) return watch.disconnect();
+    const height = frame.clientHeight, scale = height && height < 200 ? height / 200 : 1;
+    frame.classList.toggle("scaled", scale < 1);
+    frame.style.setProperty("--fit", scale.toFixed(3));
+  });
+  watch.observe(frame);
+}
 // the states of a video player: YouTube's numbers, which TikTok's player shares
 const PLAYER_STATE = { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 };
 /* TikTok's embed player (developers.tiktok.com/doc/embed-player) behind the
@@ -5176,6 +5219,7 @@ async function openSong(record) {
     try { await loadYouTube(); }
     catch (error) { if (stillOpen()) videoPicker(error.message); return; }
     if (!stillOpen()) return;
+    fitPlayer(frame);
     player = new YT.Player(holder, {
       videoId: id, host: "https://www.youtube-nocookie.com", width: "100%", height: "100%",
       playerVars: { playsinline: 1, rel: 0 }, events });
@@ -5197,7 +5241,7 @@ async function openSong(record) {
     const room = atTop ? 8 : Math.max(8, (free - box.height) / 3);
     main.scrollTo({ top: Math.max(0, main.scrollTop + box.top - top - room), behavior: "smooth" });
   }
-  // a minute of the song playing counts as having listened to it today
+  // a minute of the song playing (or all of a short video) counts as having listened today
   let heard = 0, heardAt = 0, heardLogged = false;
   function tick() {
     if (!stage.isConnected) return stopClock();
@@ -5206,7 +5250,10 @@ async function openSong(record) {
     if (heardAt && (videoReady ? playerState === PLAYER_STATE.PLAYING : start !== null))
       heard += Math.min(1, (tickAt - heardAt) / 1000);
     heardAt = tickAt;
-    if (!heardLogged && heard >= 60) { heardLogged = true; logStudy("listening", 1, 1); save(); }
+    // a minute counts, or the whole of a video shorter than that (most TikToks)
+    let enough = 60;
+    if (videoReady) { try { const length = player.getDuration() || 0; if (length > 0) enough = Math.min(60, Math.max(8, length - 2)); } catch { /* gone */ } }
+    if (!heardLogged && heard >= enough) { heardLogged = true; logStudy("listening", 1, 1); save(); }
     if (pausedForWord && !document.querySelector(".veil")) {
       pausedForWord = false;
       try { player.playVideo(); } catch { /* the player is gone */ }
@@ -6227,57 +6274,90 @@ async function videoAbout(id) {
     return { title: String(data.title || ""), channel: String(data.author_name || "") };
   } catch { return null; }
 }
-/* Subtitle pieces become lines like a song's, in its timed-lyrics form: a
-   line ends with its sentence (or, in subtitles without full stops, after
-   about a dozen words), a pause in the speech leaves a gap between lines,
-   and a long line is cut at its sentences, each given its share of the time. */
+/* Subtitle pieces become lines like a song's, in its timed-lyrics form.
+   Pieces are cut wherever the subtitles were timed, often mid-sentence, so
+   they are first undone into words, each given its share of its piece's
+   time, and the words are made into lines that end where sentences end: one
+   sentence a line (a very short one goes with the next). A sentence of over
+   eighteen words is cut at a comma, or else after twenty-two words, never
+   leaving a scrap of four or fewer. Automatic subtitles without full stops
+   are cut at a dozen words, or eight at a comma. A pause of over two and a
+   half seconds between sentences leaves a gap. */
+const VIDEO_FLOW = 2;                        // how the kept lines were cut: 2 = by sentence
 function videoLyrics(content) {
   const clean = text => plainEntities(String(text || ""))
     .replace(/\[[^\]]*\]|\([^)]*\)|♪+|>>+/gu, " ").replace(/^\s*[-–—]\s*/u, "")
     .replace(/\s+/gu, " ").trim();
-  const count = text => (text.match(/[\p{L}\p{N}]+/gu) || []).length;
-  const ends = /[.!?…]["»”’)]*$/u;
-  const lines = [];
-  let line = null;
-  const close = () => { if (line) lines.push(line); line = null; };
+  const ends = /[.!?…]["»”’)]*$/u, pauseMark = /[,;:]["»”’)]*$/u;
+  const words = [];                          // { text, at, pause }: pause, the silence before it
+  let lastEnd = 0;
   for (const piece of content || []) {
     const text = clean(piece.text);
     if (!text) continue;
     const from = Math.max(0, Number(piece.offset) || 0) / 1000;
-    const to = from + Math.max(0, Number(piece.duration) || 0) / 1000;
-    if (line && from - line.to > 2.5) { close(); lines.push({ from, gap: true }); }
-    if (line) {
-      const words = count(line.text);
-      if ((ends.test(line.text) && words >= 3) || words >= 12 || (/[,;:]$/u.test(line.text) && words >= 8)) close();
-    }
-    if (!line) line = { from, to, text };
-    else { line.text += " " + text; line.to = Math.max(line.to, to); }
-  }
-  close();
-  const out = [];
-  for (const l of lines) {
-    if (l.gap || count(l.text) <= 16) { out.push(l); continue; }
-    const words = l.text.split(" ");
-    const parts = [];
-    let part = [];
-    words.forEach((word, n) => {
-      part.push(word);
-      const left = words.length - n - 1;
-      if ((ends.test(word) && part.length >= 3 && left >= 3) || part.length >= 12) { parts.push(part.join(" ")); part = []; }
+    const span = Math.max(0, Number(piece.duration) || 0) / 1000;
+    let chars = 0;
+    text.split(" ").forEach((word, n) => {
+      const pause = n || !words.length ? 0 : piece.gapBefore ? Math.max(3, from - lastEnd) : from - lastEnd;
+      words.push({ text: word, at: from + span * chars / text.length, pause });
+      chars += word.length + 1;
     });
-    if (part.length) parts.push(part.join(" "));
-    let at = 0;
-    for (const text of parts) {
-      out.push({ from: l.from + (l.to - l.from) * at / l.text.length, text });
-      at += text.length + 1;
-    }
+    lastEnd = Math.max(lastEnd, from + span);
   }
+  const punctuated = words.filter(w => ends.test(w.text)).length * 25 >= words.length;
+  // words left in this sentence after word n
+  const leftInSentence = n => {
+    let k = 0;
+    for (let j = n + 1; j < words.length && k < 40; j++) { k++; if (ends.test(words[j].text)) break; }
+    return k;
+  };
+  const lines = [];
+  let line = [];
+  const close = () => { if (line.length) lines.push({ from: line[0].at, text: line.map(w => w.text).join(" ") }); line = []; };
+  words.forEach((w, n) => {
+    const last = line[line.length - 1];
+    if (w.pause > 2.5 && (last ? !punctuated || ends.test(last.text) : lines.length)) {
+      close();
+      lines.push({ from: Math.max(0, w.at - w.pause + 0.3), gap: true });
+    }
+    line.push(w);
+    const size = line.length;
+    if (ends.test(w.text)) { if (size >= 3 || !punctuated) close(); return; }
+    if (punctuated) {
+      // a long sentence (over 18 words) is cut at a comma, or at 22 words
+      const left = leftInSentence(n);
+      if (left > 4 && (size >= 22 || (size >= 8 && size + left > 18 && pauseMark.test(w.text)))) close();
+    } else if (size >= 12 || (size >= 8 && pauseMark.test(w.text))) close();
+  });
+  close();
   const stamp = seconds => `[${String(Math.floor(seconds / 60)).padStart(2, "0")}:` +
     `${(seconds % 60).toFixed(2).padStart(5, "0")}]`;
-  return out.map(l => stamp(l.from) + (l.gap ? "" : l.text)).join("\n");
+  return lines.map(l => stamp(l.from) + (l.gap ? "" : l.text)).join("\n");
+}
+/* Kept lines back into pieces, to be cut again: each line lasts until the
+   next one starts, and a line after a gap keeps its gap. */
+function lyricPieces(lyrics) {
+  const timed = String(lyrics || "").split("\n").map(row => {
+    const m = /^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/u.exec(row.trim());
+    return m && { at: Number(m[1]) * 60 + Number(m[2]), text: m[3].trim() };
+  }).filter(Boolean);
+  const pieces = [];
+  timed.forEach((row, i) => {
+    if (!row.text) return;
+    const next = timed[i + 1];
+    pieces.push({ text: row.text, offset: row.at * 1000,
+      duration: Math.max(0.5, (next ? next.at : row.at + 3) - row.at) * 1000,
+      gapBefore: i > 0 && !timed[i - 1].text });
+  });
+  return pieces;
 }
 // a kept video as the song screen takes it
 function openVideo(saved) {
+  if (saved.flow !== VIDEO_FLOW && saved.lyrics) {
+    const lyrics = videoLyrics(lyricPieces(saved.lyrics));
+    if (/\]\s*\S/u.test(lyrics)) saved = { ...saved, lyrics };
+    saved = { ...saved, flow: VIDEO_FLOW };
+  }
   keepVideo(saved);
   const tiktok = saved.id.startsWith("tt-");
   return openSong({ id: saved.id, video: saved.video, platform: tiktok ? "tiktok" : "youtube",
@@ -6377,7 +6457,7 @@ async function videoScreen() {
             : `This video has no ${language} subtitles` + (subs.lang ? ` (only ${languageName(got) || got})` : "") + ". Try another video.");
         const lyrics = videoLyrics(subs.content);
         if (!/\]\s*\S/u.test(lyrics)) throw new Error("This video's subtitles have no words in them.");
-        record = { ...record, lang, lyrics };
+        record = { ...record, lang, lyrics, flow: VIDEO_FLOW };
         await keepVideo(record);
         if (view !== screenVersion) return;
         openVideo(record);
@@ -7665,7 +7745,8 @@ async function syncReading(target, cfg) {
     videoRows.push({ collection: cfg.collection, item: "video:" + v.id, updated_at: stamp,
       state: v.removed ? { id: v.id, lang: v.lang, removed: v.removed }
         : { id: v.id, video: v.video, title: v.title || "", channel: v.channel || "",
-            ...(okVideoLink(v.link) ? { link: v.link } : {}), lang: v.lang, lyrics: v.lyrics, got: stamp } });
+            ...(okVideoLink(v.link) ? { link: v.link } : {}), ...(v.flow ? { flow: v.flow } : {}),
+            lang: v.lang, lyrics: v.lyrics, got: stamp } });
   }
 
   const pulled = await pullChanged(cfg, "reading", "item,updated_at,state", "updated_at",
@@ -7762,6 +7843,7 @@ async function syncReading(target, cfg) {
       if (st.video !== id.slice(3) || !/\]\s*\S/u.test(lyrics)) continue;
       all[id] = { id, video: st.video, title: String(st.title || "").slice(0, 300),
         channel: String(st.channel || "").slice(0, 300), ...(okVideoLink(st.link) ? { link: st.link } : {}),
+        ...(Number.isInteger(st.flow) ? { flow: st.flow } : {}),
         lang: st.lang, lyrics, got: theirs,
         at: isRecord(mine) && !mine.removed && mine.at ? mine.at : theirs, synced };
       n++;

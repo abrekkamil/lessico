@@ -189,8 +189,9 @@ or text; the last song: Another song):
    above 90% today, when a match is available. Otherwise it offers the next
    text in reading order.
 5. **Sentences**: build five (free practice counts too).
-6. **Songs**: listen to a song or a video, which counts once it has played for
-   a minute, or play one of its games.
+6. **Listening**: a song or a video (its Start asks which). It counts once it
+   has played for a minute, or all of a video shorter than that, or when you
+   play one of its games.
 
 Whatever you study counts, from a card or from anywhere else: a lesson picked
 on the Grammar page, a text from Reading or a song ticks the same quest, so
@@ -490,11 +491,21 @@ games. Nothing in them changes when words are due.
 **Videos**, under Study and on the Reading page, turns a YouTube or TikTok
 video in the language you are learning into lines to follow and practise, like a
 song. Paste the video's link and tap **Get the subtitles**: its own subtitles
-are read through [Supadata](https://supadata.ai) and joined into whole lines
-(a sentence each, or about a dozen words when the subtitles have no full
-stops), with a gap where the speaker pauses. The video then plays pinned
-above them, the line being said is lit, words are marked and tapped as in
-a song, English can go under each line, and **Fill gaps**, **Order** and
+are read through [Supadata](https://supadata.ai) and made into whole lines.
+Subtitles are timed in pieces that often stop mid-sentence, so the pieces
+are undone into words, each with its share of the time, and every line ends
+where a sentence ends: one sentence a line, a very short one with the next,
+and a sentence of over eighteen words cut at a comma (or at twenty-two
+words), never leaving a scrap. Automatic subtitles without full stops are cut
+at about a dozen words. A pause of over two and a half seconds between
+sentences leaves a gap. Videos kept before this are cut again this way the
+first time they open.
+
+The video then plays pinned above the lines, never so large that fewer than
+two lines fit under it (in a game, the gap with its choices and one more
+line): on a short screen it is smaller, and on one too short even for that,
+such as a phone on its side, a game's video scrolls with the lines. The line
+being said is lit, words are marked and tapped as in a song, English can go under each line, and **Fill gaps**, **Order** and
 **Match** work as they do for songs. **YouTube videos with subtitles** opens
 YouTube's search with its Subtitles/CC filter (*Easy Italian*, *Easy
 Turkish*), and **TikTok** opens TikTok's search. Videos with real subtitles

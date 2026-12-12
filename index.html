@@ -3635,7 +3635,7 @@ function wordSheet(card, extra) {
     form.appendChild(more);
     form.appendChild(el("div", "note",
       "Each meaning is an answer the games take. Your meanings sync to your other phones and " +
-      "laptops; the desktop app keeps its own."));
+      "laptops, and the desktop app takes them when it syncs."));
     if (ownMeanings(card) && card.base_en !== card.en)
       form.appendChild(el("div", "was", `It came with: <b>${esc(card.base_en || "no meaning")}</b>`));
     const buttons = el("div", "buttons");

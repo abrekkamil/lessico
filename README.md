@@ -306,8 +306,9 @@ dictionary's other meanings for the word are offered to add with a tap. On
 each, and the sheet marks them as *your meanings*. **Back to the original**
 returns to the meaning the word came with. Your meanings stay through
 downloading the words again and sync to your other phones and laptops (as
-rows of the `reading` table); the desktop app keeps its own meaning, as its
-sync takes only progress from the phone.
+rows of the `reading` table). The desktop app takes them in its automatic
+sync too: the word's English and senses follow the phone, and Back to the
+original puts back what it had there.
 
 **Meaning writing** asks for each meaning on its own, counted as the desktop
 counts them: a semicolon separates two meanings and a slash gives another

@@ -782,6 +782,14 @@
   .details .tags .own { color:var(--primary-text); }
   .details .actions.two { flex-direction:row; }
   .details .actions.two button { flex:1; }
+  /* Check meanings: a word, its meanings, the dictionary's others */
+  .meaning-top { display:flex; align-items:center; gap:12px; margin:0 0 12px; }
+  .meaning-top .meaning-count { flex:1; }
+  .meaning-check .item { flex-wrap:wrap; }
+  .meaning-check .item .title { cursor:pointer; }
+  .meaning-check .add-gloss { color:var(--primary-text); }
+  .meaning-actions { display:flex; gap:6px; flex:none; }
+  .meaning-more { margin:12px 2px; }
   /* the learner's own meanings for a word, one a row */
   .meaning-edit .label { margin-top:16px; }
   .meaning-row { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
@@ -3006,6 +3014,10 @@ function wordsHub() {
   tools.appendChild(listItem({ lead: icobox("play", "var(--k-gaps)"), title: "Free practice",
     detail: "Any words, by level, kind or topic. Your boxes stay as they are.",
     end: icon("chevron"), onTap: practiceScreen }));
+  const checkItem = listItem({ lead: icobox("check", "var(--s2)"), title: "Check meanings",
+    detail: "Meanings the reading dictionary has that your words lack", end: icon("chevron"),
+    onTap: meaningCheckScreen });
+  tools.appendChild(checkItem);
   tools.appendChild(listItem({ lead: icobox("search", "var(--a-words)"), title: "Find new words",
     detail: "Browse everyday vocabulary and the reading glossary",
     end: icon("chevron"), onTap: discoverWordsScreen }));
@@ -3014,6 +3026,15 @@ function wordsHub() {
 
   show([pageHead("Words"), hero, sectionHead("Practise one kind"), grid, tools,
         sectionHead("Where your words are", "Details", progressScreen), ladder], tabBar("study"));
+  // how many words the dictionary knows more meanings of, once it is here
+  const hubView = screenVersion;
+  loadBook().then(book => {
+    if (hubView !== screenVersion || !book) return;
+    const n = missingMeanings(book).length;
+    const detail = checkItem.querySelector(".detail");
+    if (detail) detail.textContent = n ? `${n} word${n === 1 ? " has" : "s have"} more meanings in the reading dictionary`
+      : "Your words have every meaning the reading dictionary gives";
+  }).catch(() => {});
 }
 
 /* Settings, sync, languages and help, behind the gear on Today. */
@@ -4852,7 +4873,8 @@ async function songScreen() {
 /* English under each line: a machine translation from MyMemory
    (mymemory.translated.net), free without a key for a few thousand
    characters a day. A few lines go in each request, a line the song repeats
-   only once, and the English is kept only while the app is open. */
+   only once, and the English is kept with the song or video (englishStore),
+   so each line is translated once, on whichever device opens it first. */
 const MYMEMORY = "https://api.mymemory.translated.net/get";
 const songEnglish = new Map();                  // LRCLIB id → Map(line → English)
 const utf8Size = text => new TextEncoder().encode(text).length;
@@ -4926,6 +4948,8 @@ async function openSong(record) {
               words: glossary.words, longest: glossary.longest, fresh: [], again: [] };
   const english = songEnglish.get(record.id) || new Map();
   songEnglish.set(record.id, english);
+  await loadEnglish(String(record.id), lang, english);
+  if (view !== screenVersion || request !== songRequest) return;
 
   // a line as every part of the page shows it: its time (tap it when the
   // line is heard), its words and the English under it
@@ -5434,7 +5458,7 @@ async function openSong(record) {
   const englishSwitch = el("label", "switch song-switch");
   englishSwitch.append(el("span", "", "English under each line"), englishCheck);
   const englishNote = el("div", "muted song-en-note");
-  const ENGLISH_NOTE = "English by machine translation (MyMemory): a rough guide to the meaning.";
+  const ENGLISH_NOTE = "English by machine translation (MyMemory): a rough guide to the meaning. It is kept, and synced.";
   let translating = false;
   async function getEnglish() {
     if (translating) return;
@@ -5454,6 +5478,8 @@ async function openSong(record) {
         button("Try again", "ghost small", getEnglish));
     }
     translating = false;
+    // what came, all of it or part, is kept: it is never asked for again
+    keepEnglish(String(record.id), lang, english, [...new Set(lines.map(line => line.text).filter(Boolean))]);
     fillEnglish();
   }
   function paintEnglish() {
@@ -6333,6 +6359,52 @@ function changeVideos(fn) {
   });
   videoQueue = run.catch(() => {});
   return run;
+}
+/* The English under the lines of each song and video, kept once translated:
+   one record a song or video, { id, lang, lines: { line: English }, at (when
+   its English last changed), used (when last translated here), synced (per
+   collection, the at the database has) }. They travel as "english:<id>" rows
+   of the reading table. The least recently used go past ENGLISH_LIMIT. */
+const ENGLISH_LIMIT = 150;
+const okEnglishId = id => /^\d{1,12}$/.test(String(id)) || okVideoId(id);
+const okLineKey = text => typeof text === "string" && text.length <= 600 && !UNSAFE_KEYS.includes(text);
+async function englishStore() {
+  try { const all = await idbGet("english"); return isRecord(all) ? all : {}; } catch { return {}; }
+}
+let englishQueue = Promise.resolve();
+function changeEnglish(fn) {
+  const run = englishQueue.then(async () => {
+    const all = await englishStore();
+    const result = fn(all);
+    const when = id => String(all[id].used || all[id].at || "");
+    const ids = Object.keys(all).filter(id => isRecord(all[id])).sort((a, b) => when(b).localeCompare(when(a)));
+    for (const id of ids.slice(ENGLISH_LIMIT)) delete all[id];
+    await idbSet("english", all).catch(() => {});
+    return result;
+  });
+  englishQueue = run.catch(() => {});
+  return run;
+}
+// the kept English of a song or video, into the song screen's map
+async function loadEnglish(id, lang, into) {
+  const kept = (await englishStore())[id];
+  if (!isRecord(kept) || kept.lang !== lang || !isRecord(kept.lines)) return;
+  for (const [text, en] of Object.entries(kept.lines))
+    if (!into.has(text) && typeof en === "string" && en) into.set(text, en);
+}
+// the English of the song's lines as they are now, kept and on its way
+async function keepEnglish(id, lang, english, texts) {
+  if (!okEnglishId(id) || !lang) return;
+  const lines = {};
+  for (const text of texts) { const en = english.get(text); if (en && okLineKey(text)) lines[text] = en.slice(0, 1200); }
+  if (!Object.keys(lines).length) return;
+  const changed = await changeEnglish(all => {
+    const before = isRecord(all[id]) && all[id].lang === lang ? all[id] : null;
+    const same = before && isRecord(before.lines) && JSON.stringify(before.lines) === JSON.stringify(lines);
+    all[id] = { ...(before || {}), id, lang, lines, at: same ? before.at : nowStr(), used: nowStr() };
+    return !same;
+  });
+  if (changed) noteChange();
 }
 async function savedVideos() {
   const all = await videoStore();
@@ -7686,18 +7758,110 @@ function applyMeanings(target) {
     }
   }
 }
-async function setMeanings(card, en) {
-  const k = wordKey(card.w);
-  if (!k || UNSAFE_KEYS.includes(k)) return;
-  const base = ownMeanings(card) ? card.base_en : card.en || "";
+// en null: back to the meaning the word came with
+async function setMeanings(card, en) { return setManyMeanings([[card, en]]); }
+async function setManyMeanings(pairs) {
   const same = (a, b) => splitGlosses(a).join(";").toLowerCase() === splitGlosses(b).join(";").toLowerCase();
-  const own = en && !same(en, base) ? en : "";
-  if (!own && !ownMeanings(card)) return;            // nothing to change
-  if (!isRecord(state.meanings)) state.meanings = {};
-  state.meanings[k] = { w: card.w, en: own, at: nowStr() };
+  let changed = 0;
+  for (const [card, en] of pairs) {
+    const k = wordKey(card.w);
+    if (!k || UNSAFE_KEYS.includes(k)) continue;
+    const base = ownMeanings(card) ? card.base_en : card.en || "";
+    const own = en && !same(en, base) ? en : "";
+    if (!own && !ownMeanings(card)) continue;        // nothing to change
+    if (!isRecord(state.meanings)) state.meanings = {};
+    state.meanings[k] = { w: card.w, en: own, at: nowStr() };
+    changed++;
+  }
+  if (!changed) return 0;
   applyMeanings(state);
   await save();
+  return changed;
 }
+
+/* Words whose reading-dictionary entry has a meaning the word lacks (tahta
+   came as "board", and the dictionary also has "wood"). A meaning the word
+   already has in other words, by the games' own matching, is not missing.
+   A word skipped stays skipped until the dictionary offers something else. */
+function missingMeanings(book) {
+  if (!book || !state) return [];
+  const skips = isRecord(state.meaning_skips) ? state.meaning_skips : {};
+  const out = [];
+  for (const card of state.cards) {
+    const entry = book.dict[wordKey(card.w)] || book.dict[card.w];
+    if (!entry || !entry[0]) continue;
+    const have = meaningsOf(card).filter(Boolean);
+    const missing = splitGlosses(entry[0]).filter(gloss => {
+      const match = matchGloss(gloss, have);
+      return !match.hit && !match.partial;
+    });
+    if (missing.length && skips[wordKey(card.w)] !== missing.join("; ")) out.push({ card, missing });
+  }
+  return out;
+}
+async function meaningCheckScreen() {
+  chrome(false); setProgress("", 0);
+  const view = ++screenVersion;
+  const book = await loadBook();
+  if (view !== screenVersion) return;
+  const back = button("Back", "back", wordsHub);
+  if (!book) return show([pageHead("Check meanings"),
+    el("div", "card muted", "The reading dictionary did not load. Are you online?")], [back]);
+  const found = missingMeanings(book);
+  const head = pageHead("Check meanings", "Your words whose reading dictionary has a meaning they lack. " +
+    "Add it, and the games take it as an answer too, or skip it. Added meanings are your meanings: " +
+    "they sync, and Back to the original in the word's details undoes them.");
+  if (!found.length) return show([head, el("div", "card muted",
+    "Every word has the meanings the reading dictionary gives it.")], [back]);
+  const list = el("div", "list meaning-check");
+  const handled = new Set();                // added or skipped on this page
+  const count = el("div", "muted meaning-count");
+  const paintCount = () => {
+    const left = list.querySelectorAll(".item").length;
+    count.textContent = left ? `${left} word${left === 1 ? "" : "s"} to look at` : "All done.";
+    addAll.textContent = `Add all ${found.length - handled.size}`;
+    addAll.classList.toggle("hidden", left < 2);
+  };
+  const rowFor = ({ card, missing }) => {
+    const row = listItem({ title: `<b>${esc(card.w)}</b>`,
+      detail: `Yours: ${esc(card.en || "(no meaning)")}<br>Dictionary also: <b class="add-gloss">${esc(missing.join("; "))}</b>` });
+    row.querySelector(".title").addEventListener("click", () => wordSheet(card));
+    const actions = el("div", "end meaning-actions");
+    actions.append(
+      button("Add", "primary small", async () => {
+        await setMeanings(card, [...meaningsOf(card).filter(Boolean), ...missing].join("; "));
+        handled.add(card); row.remove(); paintCount();
+        flash(`${card.w}: ${card.en}`);
+      }),
+      button("Skip", "ghost small", async () => {
+        if (!isRecord(state.meaning_skips)) state.meaning_skips = {};
+        state.meaning_skips[wordKey(card.w)] = missing.join("; ");
+        await save();
+        handled.add(card); row.remove(); paintCount();
+      }));
+    row.appendChild(actions);
+    return row;
+  };
+  const SHOWN = 80;
+  found.slice(0, SHOWN).forEach(item => list.appendChild(rowFor(item)));
+  const addAll = button(`Add all ${found.length}`, "soft", async () => {
+    const left = found.filter(({ card }) => !handled.has(card));
+    const answer = await ask("Add them all?", `The dictionary's other meanings go onto ${left.length} words, ` +
+      "and each is then an answer the games take. Each word's details can still take them off.",
+      [["Add all", "yes", "primary"], ["Cancel", "", "ghost"]]);
+    if (answer !== "yes") return;
+    const n = await setManyMeanings(left.map(({ card, missing }) => [card, [...meaningsOf(card).filter(Boolean), ...missing].join("; ")]));
+    flash(`Meanings added to ${n} word${n === 1 ? "" : "s"}.`);
+    meaningCheckScreen();
+  });
+  const top = el("div", "meaning-top");
+  top.append(count, addAll);
+  const more = found.length > SHOWN ? el("div", "muted meaning-more", `And ${found.length - SHOWN} more: add or skip these to see them.`) : null;
+  show([head, top, list, ...(more ? [more] : [])], [back]);
+  paintCount();
+}
+
+
 
 /* A card row's progress, taken onto the card here. */
 function takeState(card, row) {
@@ -7935,11 +8099,21 @@ async function syncReading(target, cfg) {
             lang: v.lang, lyrics: v.lyrics, got: stamp } });
   }
 
+  // and the English of songs and videos translated here that it does not have
+  const englishRows = [];
+  for (const e of videoLang ? Object.values(await englishStore()) : []) {
+    if (!isRecord(e) || !okEnglishId(e.id) || e.lang !== videoLang || !e.at || !isRecord(e.lines) ||
+        (isRecord(e.synced) && e.synced[cfg.collection] === e.at)) continue;
+    englishRows.push({ collection: cfg.collection, item: "english:" + e.id, updated_at: e.at,
+      state: { id: e.id, lang: e.lang, lines: e.lines, at: e.at } });
+  }
+
   const pulled = await pullChanged(cfg, "reading", "item,updated_at,state", "updated_at",
                                    "reading_seq", "reading_to", "", "item");
   let latest = cfg.reading_to || "", took = 0;
   const wanted = [];                   // words this device has never had
   const videosIn = [];                 // videos from the other devices
+  const englishIn = [];                // and English translated there
   for (const row of pulled.rows) {
     if ((row.updated_at || "") > latest) latest = row.updated_at;
     const cut = row.item.indexOf(":");
@@ -7991,6 +8165,9 @@ async function syncReading(target, cfg) {
       if (JSON.stringify(target.songs[id]) !== before) took++;
     } else if (kind === "video") {
       if (okVideoId(id) && isRecord(st) && st.lang === videoLang) videosIn.push([id, st]);
+    } else if (kind === "english") {
+      if (okEnglishId(id) && isRecord(st) && st.lang === videoLang && isRecord(st.lines) &&
+          typeof st.at === "string") englishIn.push([id, st]);
     } else if (kind === "meaning") {
       // a word's meanings changed on another device: the later change wins
       if (!id || id.length > 200 || UNSAFE_KEYS.includes(id) || !isRecord(st) ||
@@ -8047,6 +8224,32 @@ async function syncReading(target, cfg) {
     }
     return n;
   });
+  // English from another device joins what is here; lines only this device
+  // has make a newer copy, which goes back up
+  if (englishIn.length) took += await changeEnglish(all => {
+    let n = 0;
+    for (const [id, st] of englishIn) {
+      const theirs = {};
+      let count = 0;
+      for (const [text, en] of Object.entries(st.lines)) {
+        if (count >= 3000) break;
+        if (okLineKey(text) && typeof en === "string" && en && en.length <= 1200) { theirs[text] = en; count++; }
+      }
+      const mine = isRecord(all[id]) && all[id].lang === st.lang && isRecord(all[id].lines) ? all[id] : null;
+      const mineLines = mine ? mine.lines : {};
+      const extra = Object.keys(mineLines).some(text => !(text in theirs));
+      if (mine && !extra && st.at <= (mine.at || "")) {
+        if (st.at === mine.at) mine.synced = { ...(isRecord(mine.synced) ? mine.synced : {}), [cfg.collection]: st.at };
+        continue;
+      }
+      const lines = Object.assign(Object.create(null), theirs, mineLines);
+      all[id] = { id, lang: st.lang, lines: { ...lines }, at: extra ? nowStr() : st.at,
+        used: (mine && mine.used) || st.at,
+        synced: extra ? { ...(mine && isRecord(mine.synced) ? mine.synced : {}) } : { [cfg.collection]: st.at } };
+      n++;
+    }
+    return n;
+  });
   // a reading word made on another device: its card, with that card's
   // progress from the database where there is a row for it
   for (let i = 0; i < wanted.length; i += 40) {
@@ -8095,6 +8298,20 @@ async function syncReading(target, cfg) {
         const v = all[row.item.slice(6)];
         if (isRecord(v) && videoStamp(v) === row.updated_at)
           v.synced = { ...(isRecord(v.synced) ? v.synced : {}), [cfg.collection]: row.updated_at };
+      }
+    });
+  }
+  // the English last too, ten songs or videos a request
+  if (englishRows.length) {
+    const now = await englishStore();
+    const englishSend = englishRows.filter(row => now[row.item.slice(8)]?.at === row.updated_at);
+    for (let i = 0; i < englishSend.length; i += 10)
+      await cloudRequest("POST", "reading", englishSend.slice(i, i + 10), cfg);
+    if (englishSend.length) await changeEnglish(all => {
+      for (const row of englishSend) {
+        const e = all[row.item.slice(8)];
+        if (isRecord(e) && e.at === row.updated_at)
+          e.synced = { ...(isRecord(e.synced) ? e.synced : {}), [cfg.collection]: row.updated_at };
       }
     });
   }

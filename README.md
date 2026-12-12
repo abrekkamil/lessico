@@ -290,6 +290,14 @@ example and note, the example sentences with the word marked, the
 explanations and the common phrases. Tapping a word in the **Words** tab
 opens the same sheet.
 
+**Check meanings**, on the Words page, lists your words whose entry in the
+reading dictionary has a meaning they lack, with how many on the Words page
+itself. Each shows your meanings and the dictionary's others, with **Add**
+(they become your meanings, as below) and **Skip** (it stays skipped until
+the dictionary offers something else); **Add all** adds them to every word
+left. A meaning you already have in other words, by the games' own
+matching, does not count as missing.
+
 **Edit meanings**, at the bottom of the sheet, is for a meaning that is wrong
 or missing (*tahta* came as "board", but it is also "wood"). Each meaning is
 a row: change it, remove it with ×, or **Add a meaning**; the reading
@@ -441,10 +449,13 @@ the lyrics themselves are not copied into the app or its repository.
 a small machine translation under every lyric line, from
 [MyMemory](https://mymemory.translated.net)'s free service, which also
 answers the browser directly. A few lines go in each request and a line the
-song repeats only once; the English is kept only while the app is open.
+song repeats only once. The English is kept with the song or video (the
+last 150 opened), so each line is translated once: opening it again asks
+MyMemory nothing, and it syncs to your other devices (as `english:<id>`
+rows of the `reading` table), which then show it without translating.
 Without a key MyMemory allows a few thousand characters a day from one
-connection, about three or four songs; when they are used up the card says
-so and the lyrics carry on without English.
+connection, about three or four new songs; when they are used up the card
+says so and the lyrics carry on without English, and what had come is kept.
 
 Under the card, **Lyrics · Fill gaps · Order · Match** turns the song into
 games. Nothing in them changes when words are due.

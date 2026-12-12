@@ -522,6 +522,9 @@
     .g-tw { --gw:#4fd6cf; } .g-tw.g-end { --gw:#f0c552; } .g-tw.g-bad { --gw:#ff7b7b; }
   }
   .g-gloss { font-style:italic; }
+  /* in a typed answer, the word that differs from the right answer */
+  .g-miss { text-decoration:underline wavy #ff7b7b; text-decoration-thickness:1.5px; text-underline-offset:4px;
+    color:var(--text); }
   .g-op { color:var(--faint); font-weight:800; }
   .grammar-table-wrap { overflow-x:auto; margin:14px -18px -18px; }
   .grammar-table { width:100%; border-collapse:collapse; min-width:430px; font-size:14px; }
@@ -10620,6 +10623,97 @@ function grammarNormalize(value, rules) {
     out = out.normalize("NFD").replace(/\p{M}+/gu, "").normalize("NFC");
   return out.replace(/\s+/gu, " ");
 }
+// An answer word by word: what was typed, and the form compared (punctuation
+// around a word goes; l'amica stays one word).
+function grammarWords(text, rules) {
+  return String(text || "").split(/\s+/u).map(raw => ({
+    raw, key: grammarNormalize(raw, rules).replace(/^[.,!?;:…«»"“”()¿¡]+|[.,!?;:…«»"“”()¿¡]+$/gu, "")
+  })).filter(word => word.key);
+}
+// Letters changed, added, dropped or swapped side by side: guilia and giulia
+// are one apart.
+function grammarTypoDistance(a, b) {
+  a = [...a]; b = [...b];
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  return d[a.length][b.length];
+}
+// The right answers as typed: the accepted ones, and for a one-gap prompt
+// the whole sentence with the gap filled.
+function grammarAnswerForms(exercise) {
+  const answers = exercise.accepted_answers || [];
+  const gaps = (exercise.prompt_target || "").match(/_{2,}/gu) || [];
+  return gaps.length === 1
+    ? [...answers, ...answers.map(value => exercise.prompt_target.replace(/_{2,}/u, value))] : answers;
+}
+// A slip in a word the question itself gives (a name, a noun to copy) is not
+// the grammar being tested: [{ typed, right }] when that is all that differs,
+// else null. Words the question asks for must be exact, and so must short
+// words (non, il, mi, de) and every word's ending (bianco, bianca; bilet,
+// bileti), where one letter is the grammar.
+function grammarSlips(exercise, typedText) {
+  const rules = exercise.normalization;
+  const given = new Set([exercise.instruction_en, exercise.instruction_target, exercise.prompt_en,
+    exercise.prompt_target, exercise.context_target].flatMap(text => grammarWords(text, rules).map(word => word.key)));
+  const typed = grammarWords(typedText, rules);
+  let best = null;
+  for (const form of grammarAnswerForms(exercise)) {
+    const right = grammarWords(form, rules);
+    if (right.length !== typed.length) continue;
+    const slips = [];
+    let near = true;
+    for (let i = 0; near && i < right.length; i++) {
+      if (right[i].key === typed[i].key) continue;
+      const letters = [...right[i].key].length;
+      near = letters >= 4 && given.has(right[i].key) &&
+        [...typed[i].key].slice(-2).join("") === [...right[i].key].slice(-2).join("") &&
+        grammarTypoDistance(typed[i].key, right[i].key) <= (letters >= 8 ? 2 : 1);
+      if (near) slips.push({ typed: typed[i].raw, right: right[i].raw });
+    }
+    if (near && slips.length && (!best || slips.length < best.length)) best = slips;
+  }
+  return best;
+}
+function grammarSlipNote(slips) {
+  return "Check the spelling: " + slips.map(slip =>
+    `<span class="g-tw">${esc(slip.right.replace(/[.,!?;:…]+$/u, ""))}</span>, not ` +
+    `<span class="g-tw g-bad">${esc(slip.typed.replace(/[.,!?;:…]+$/u, ""))}</span>`).join("; ") + ".";
+}
+// The typed answer with the words that differ from the nearest right answer
+// underlined, so one wrong word in a sentence is easy to find. A one-word
+// answer, or one with nothing in common, is shown as it is.
+function grammarMarkedAnswer(exercise, typedText) {
+  const rules = exercise.normalization;
+  const typed = grammarWords(typedText, rules);
+  if (typed.length < 2) return esc(typedText);
+  let best = null;
+  for (const form of grammarAnswerForms(exercise)) {
+    const right = grammarWords(form, rules).map(word => word.key);
+    const common = Array.from({ length: typed.length + 1 }, () => Array(right.length + 1).fill(0));
+    for (let i = typed.length - 1; i >= 0; i--)
+      for (let j = right.length - 1; j >= 0; j--)
+        common[i][j] = typed[i].key === right[j] ? common[i + 1][j + 1] + 1
+          : Math.max(common[i + 1][j], common[i][j + 1]);
+    const kept = new Set();
+    for (let i = 0, j = 0; i < typed.length && j < right.length;) {
+      if (typed[i].key === right[j]) { kept.add(i); i++; j++; }
+      else if (common[i + 1][j] >= common[i][j + 1]) i++;
+      else j++;
+    }
+    const apart = typed.length + right.length - 2 * kept.size;
+    if (!best || apart < best.apart) best = { apart, kept };
+  }
+  if (!best || !best.kept.size) return esc(typedText);
+  return typed.map((word, i) => best.kept.has(i) ? esc(word.raw)
+    : `<span class="g-miss">${esc(word.raw)}</span>`).join(" ");
+}
 function grammarTypedQuestion(exercise) {
   const card = grammarQuestionCard(exercise);
   const answer = el("div", "grammar-answer");
@@ -10659,14 +10753,17 @@ function grammarTypedQuestion(exercise) {
       feedback.className = "grammar-feedback hint";
       feedback.textContent = "Write an answer first."; feedback.classList.remove("hidden"); return;
     }
+    const slips = isAccepted(typed) ? null : grammarSlips(exercise, input.value);
     if (isTest) {
       answered = true;
-      return grammarAdvance({ scored: true, correct: isAccepted(typed), answer: input.value.trim() });
+      return grammarAdvance({ scored: true, correct: isAccepted(typed) || !!slips, answer: input.value.trim(),
+        ...(slips ? { slips } : {}) });
     }
-    if (isAccepted(typed)) {
+    if (isAccepted(typed) || slips) {
       answered = true; input.disabled = true;
       feedback.className = "grammar-feedback good";
-      feedback.innerHTML = grammarRich(exercise.feedback_correct_en || "Correct.", grammarRun.topic);
+      feedback.innerHTML = grammarRich(exercise.feedback_correct_en || "Correct.", grammarRun.topic) +
+        (slips ? ` <b>${grammarSlipNote(slips)}</b>` : "");
       feedback.classList.remove("hidden");
       return grammarFooter([button("Next", "primary grow", () =>
         grammarAdvance({ scored: true, correct: attempts === 0 && !aided }))]);
@@ -10675,7 +10772,9 @@ function grammarTypedQuestion(exercise) {
     if (attempts >= 3) {
       answered = true; input.disabled = true;
       feedback.className = "grammar-feedback bad";
+      const marked = grammarMarkedAnswer(exercise, input.value);
       feedback.innerHTML = `${grammarRich(exercise.feedback_wrong_en || "Not quite.", grammarRun.topic)} ` +
+        (marked.includes("g-miss") ? `You wrote: ${marked}. ` : "") +
         `Answer: <span class="g-tw">${esc((exercise.accepted_answers || []).join(" / "))}</span>`;
       feedback.classList.remove("hidden");
       return grammarFooter([button("Next", "primary grow", () =>
@@ -10686,8 +10785,11 @@ function grammarTypedQuestion(exercise) {
     const hints = exercise.hint_steps || [];
     const hint = hints[Math.min(hintAt, hints.length - 1)];
     if (hint) hintAt = Math.min(hintAt + 1, hints.length);
+    const marked = grammarMarkedAnswer(exercise, input.value);
     feedback.className = "grammar-feedback bad";
-    feedback.innerHTML = `Not quite — try again.${hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic)}` : ""} ` +
+    feedback.innerHTML = `Not quite — try again.` +
+      (marked.includes("g-miss") ? ` Look again at the underlined: ${marked}.` : "") +
+      `${hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic)}` : ""} ` +
       `${3 - attempts} ${3 - attempts === 1 ? "try" : "tries"} left.`;
     feedback.classList.remove("hidden");
     input.focus({ preventScroll:true });
@@ -10840,12 +10942,16 @@ function grammarSummary() {
       const exercise = exercises.get(result.id);
       review.append(el("h3", "prompt", esc([exercise.prompt_target, exercise.prompt_en].filter(Boolean).join(" · ")
         || exercise.instruction_en || exercise.instruction_target)),
-        el("div", "muted", `Your answer: ${esc(result.answer)}`));
+        el("div", "muted", `Your answer: ${grammarMarkedAnswer(exercise, result.answer)}`));
       const solution = (exercise.accepted_answers || []).join(" / ");
       review.append(grammarAudioRow(solution, "target"));
       if (exercise.explanation_en) review.append(el("div", "muted", grammarRich(exercise.explanation_en, run.topic)));
     }
   }
+  const slipped = scored.filter(result => result.correct && result.slips?.length);
+  const spelling = slipped.length ? el("div", "card muted grammar-slips",
+    `<b>Counted right.</b> ` +
+    slipped.map(result => grammarSlipNote(result.slips)).join(" ")) : null;
   const followReading = highGrammarScore(correct, scored.length);
   let suggested = null;
   const readingPanel = followReading ? el("div", "card muted", "Looking for an unread text that uses this rule…") : null;
@@ -10854,7 +10960,7 @@ function grammarSummary() {
       return openText(suggested.book, suggested.t, { grammarTopic: run.entry.id });
     readScreen();
   }) : button("Retake test", "primary grow", () => grammarFinalScreen(run.plan));
-  show([head, stats, readingPanel, review], [
+  show([head, stats, spelling, readingPanel, review], [
     button("Grammar", "back", grammarScreen),
     button("Review lesson", "", () => grammarTopicScreen(run.entry, run.topic)),
     next

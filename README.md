@@ -715,6 +715,11 @@ check classification and dictionary labels. Verb conjugation can ask for
 the form itself. Italian and Turkish writing fields offer clickable letters
 and a Shift key to enter uppercase letters.
 The final test uses separate questions and shows corrections afterward. A
+wrong typed sentence has the words that differ underlined, in practice and in
+the corrections. A slip in a word the question gives (a name, a noun to copy)
+counts as right with a note to check the spelling; the words the question asks
+for, short words and every word ending must be exact, since one letter there
+is the grammar. A
 lesson is learned at 80% with its
 required writing checks done, and comes back for review after 1, 3, 7, 14,
 30 and 60 days. **Reset lesson progress** on a started lesson clears that

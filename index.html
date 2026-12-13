@@ -5360,9 +5360,33 @@ async function openSong(record) {
     if (previous) { try { previous.destroy(); } catch { /* already gone */ } }
   }
   /* A post on X plays its video in X's own embed, which says nothing of
-     where it is playing: the lines run on this page's clock, started with
-     the video, as a song's do when it plays elsewhere. The post is not
-     pinned (it is tall), and its video plays on when scrolled past. */
+     where it is playing: the lines run on this page's clock, as a song's do
+     when it plays elsewhere. The post is not pinned (it is tall), and its
+     video plays on when scrolled past.
+     Nor does the embed say when its video starts or pauses, but a tap on the
+     post moves the focus into it, and that the page can see. So the first
+     tap starts the lines with the video, the next pauses them, the next goes
+     on; the focus is handed back straight away so that the next tap shows
+     too. A tap on a link takes X to another tab, and the page goes out of
+     sight: that tap is taken back. Start and Pause below still work, for a
+     tap that did something else (the sound, the video's bar). */
+  const X_PLAY_LAG = 0.3;                // seconds the video takes to start
+  let xTap = null;
+  function xTapped(frame) {
+    if (document.activeElement !== frame) return;
+    setTimeout(() => { if (document.activeElement === frame) frame.blur(); }, 250);
+    if (!timed || videoReady) return;
+    xTap = { time: performance.now(), running: start !== null, at: position() };
+    if (start !== null) pause();
+    else { if (paused <= 0) paused = -X_PLAY_LAG; begin(); }
+  }
+  function xTapUndo() {
+    if (!document.hidden || !xTap || performance.now() - xTap.time > 1000) return;
+    const { time, running, at } = xTap;
+    xTap = null;
+    if (running) { paused = at + (performance.now() - time) / 1000; begin(); }
+    else { pause(); paused = Math.max(0, at); play.innerHTML = icon("start") + (paused ? "Continue" : "Start"); tick(); }
+  }
   function showXPost() {
     const frame = document.createElement("iframe");
     frame.className = "x-post";
@@ -5382,10 +5406,14 @@ async function openSong(record) {
       if (height > 80 && height < 3000) frame.style.height = Math.ceil(height) + "px";
     };
     addEventListener("message", fit);
+    const tapped = () => frame.isConnected ? xTapped(frame) : removeEventListener("blur", tapped);
+    const away = () => frame.isConnected ? xTapUndo() : document.removeEventListener("visibilitychange", away);
+    addEventListener("blur", tapped);
+    document.addEventListener("visibilitychange", away);
     video.replaceChildren(frame,
       el("div", "muted song-note", timed
-        ? "Tap play on the post, and <b>Start</b> below as the video starts. Pause there too when you pause it. " +
-          "If the lines drift, tap the time of the line you hear."
+        ? "Tap play on the post: the lines start with it, and pause when you tap the video again. " +
+          "If they drift, tap the time of the line you hear."
         : "Tap play on the post to watch it."),
       button(`Open it on X`, "soft small", () => window.open(videoLink, "_blank", "noopener")));
   }
@@ -5711,7 +5739,7 @@ async function openSong(record) {
   if (timed) {
     controls.append(play, back1, fwd1, clock);
     card.appendChild(el("div", "muted song-note", isX
-      ? "The subtitles run on the clock: press Start as the video starts. If they drift, tap the time of the line you hear, or use −1s and +1s."
+      ? "The subtitles start and pause with your taps on the video. If a tap did something else (the sound, the video's bar), use Start and Pause here; if they drift, tap the time of the line you hear, or use −1s and +1s."
       : isVideo
       ? "The subtitles follow the video. If they drift, tap the time of the line you hear, or use −1s and +1s."
       : "With the video here the lyrics follow it. Playing the song elsewhere, press Start as it begins. " +

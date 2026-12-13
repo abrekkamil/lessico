@@ -580,8 +580,16 @@ works too, with one difference: X's embedded post plays the video but does
 not tell the page where it is playing, and X does not let other sites play
 its video file. So the post sits at the top of the page, not pinned (it is
 tall), and the lines run on the page's own clock, as a song's do when it
-plays elsewhere: tap play on the post and **Start** as the video starts,
-pause both together, and tap the time of a line you hear if they drift. The
+plays elsewhere. Nor does the post say when its video starts or pauses, but a
+tap on it moves the page's focus into it, which the page can see, and the
+focus is handed straight back so the next tap shows too: the first tap (play)
+starts the lines, the next (pause) pauses them, the next goes on. The lines
+start 0.3 s after the tap, as the video takes a moment to begin. A tap on a
+link in the post opens X in another tab; the page goes out of sight within a
+second and that tap is taken back. **Start** and **Pause** still work, for a
+tap that did something else (the sound, the video's bar), and tapping the
+time of a line you hear puts them back in step. The page follows the playing
+line, so the post scrolls up out of sight once the lines start. The
 video plays on when scrolled past. The games have no clips to play for it.
 X videos seldom have subtitles of their own, so before anything is spent the
 screen says so and gives the price: **Get the subtitles** then takes the

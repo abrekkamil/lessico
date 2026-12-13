@@ -44,7 +44,8 @@ create index if not exists cards_synced   on cards   (collection, synced_at, wor
 create index if not exists reviews_synced on reviews (collection, synced_at, word);
 
 -- item is 'text:<text id>' for a finished text, 'word:<word>' for a word
--- added from a text; state holds what the phone keeps for it
+-- added from a text, 'gcheck:<unit or challenge id>' for a grammar unit
+-- review or challenge; state holds what the phone keeps for it
 create table if not exists reading (
   collection  text not null,
   item        text not null,

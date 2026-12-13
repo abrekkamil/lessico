@@ -181,11 +181,14 @@ or text; the last song: Another song):
 2. **Words**: review up to 30 different due words today, across as many
    sessions as needed. Session size controls how many words you see per
    round. Reviews can use the usual order or your Sort & filter in Settings.
-3. **Grammar**: the first unfinished lesson in course order, continuing from
-   its saved step if you have started it. The grammar review (every lesson
-   due, in one mixed test) is the quest only when every lesson is learned.
-   It is also on the done card (**Review**), on the Grammar page and in the
-   dock after the daily quests.
+3. **Grammar**: two parts. When lessons are due, first the grammar review
+   (every lesson due, in one mixed test); then a step forward: a unit review
+   waiting (see Grammar), else the first unfinished lesson in course order,
+   continuing from its saved step. The card names both (*3 due · then
+   Lesson 9*) and fills by halves. A review alone does not finish it while
+   there is a lesson to learn, so a day of reviews still moves the course on;
+   a step of any lesson, its test, a unit review or a challenge counts as the
+   step forward. Mixed practice does not.
 4. **Reading**: an unread text using the grammar from a final test scored
    above 90% today, when a match is available. Otherwise it offers the next
    text in reading order.
@@ -230,7 +233,8 @@ not reviewed yet), with each topic's words side by side. In every session
 the words answered by tapping (sorting, flashcards) come first and the ones
 to type after them, so the keyboard comes up once; each group keeps the
 session's order, and a missed flashcard comes back before the typing
-starts. **Sort & filter**
+starts. The first word to type says so above the card (*Typing from here:
+20 words*). **Sort & filter**
 takes the same due words in the order you choose (oldest due, newest due,
 A–Z, or by topic) from the boxes you choose (each flashcard box, each
 Level 2 box and Writing, with *Just learned* for box 1 and *Higher boxes*
@@ -253,7 +257,9 @@ Progress are tappable too.
 Progress covers every study, not only words. The streak counts a day with
 any practice. **Last 14 days** stacks each day's answers by study (words,
 reading, sentences and free practice, grammar, listening to songs and videos); tap a day for its
-numbers. Below the word ladder and boxes come **Reading** (texts finished per
+numbers and what they were: the texts finished, the lessons (steps, tests,
+reviews), unit reviews and challenges, and the songs and videos played that
+day, each opening with a tap. Below the word ladder and boxes come **Reading** (texts finished per
 level, questions right, words added while reading, the last text), **Grammar**
 (lessons learned, due for review and in progress, average best test),
 **Sentences & practice** (sentences built and free practice answers, with how
@@ -603,7 +609,12 @@ new videos.
 
 ## Sentence building
 
-**Build sentences** (Sentences under Study, and on the Grammar page) starts with the
+**Build sentences** (Sentences under Study, and on the Grammar page) lists its
+topics in course order (*1. Noun gender*, *2. Indefinite articles*…), with
+*not learned yet* after the lessons still to learn. It starts on **Lessons you
+have learned**, or **Every lesson** before any is learned; once a day it
+starts on the lesson learned (or being learned) that day, and after that
+keeps what you choose. A round starts with the
 English meaning and asks the learner to tap reviewed target-language pieces
 into a natural order. Tiles show words as they appear inside a sentence: in
 lower case unless they are names, and without commas, so neither gives away
@@ -784,6 +795,37 @@ practice** on the Grammar page (once two lessons are learned) mixes questions
 from the learned lessons and moves no dates. **Reset lesson progress** on a started lesson clears that
 lesson's step bookmarks, scores and review date and marks it as new. The
 reset travels with grammar progress when the collection syncs.
+
+**Unit reviews and challenges.** The lesson list has two kinds of mixed test
+between the lessons, each after the last lesson it takes and in its own
+colour, with a coloured edge: **unit reviews** in teal and **challenges** in
+rose. A unit review takes lessons that belong together: in Italian nouns,
+articles and adjectives (lessons 1–6); subjects, essere and avere (7–10); non,
+questions and c’è (11–13); the regular present, -are, -ere, -ire and -isc
+(14–17); modal and irregular verbs (18, 21, 22); possessives, piacere and
+questo/quello (20, 23, 24); prepositions, the time and how often (19, 25, 26).
+In Turkish vowel harmony and plurals (1–5); nominal sentences, is, is not, is
+it? (6, 8, 11, 12); this and that, word order and question words (7, 9, 10,
+13); where, var and yok, and possession (14–16); the present continuous
+(17–20); the cases (14, 21–26); the definite past (27–28); objects and sound
+changes (21, 29, 30); the aorist (31–32); every tense together (18–20, 27,
+28, 31–34). Its questions come mixed, about 18–21 of them, the same number
+from each lesson, so each lesson has to be told from the others rather than
+remembered on its own. It opens once all its lessons are learned (until then
+it shows **Locked** and how many lessons are left), and Today asks for it as
+the step forward, before the next new lesson. 80% passes; under that, Today
+asks again in three days. A **challenge** comes after every fifth lesson: 2–4
+questions from each of those five and one from each of up to ten lessons
+learned before them (picked at random), about 20 in all; Today never asks for
+it. Neither puts a review off: a lesson due for review counts three or more
+of its questions there as its review (its date moves by them, as in a
+review), and a lesson with two slips or more (a third of its questions) comes
+back for review tomorrow. The Grammar page shows the ones ready at the top;
+Progress counts the unit reviews passed and the challenges taken, and lists
+each try under **Lessons by day**. Each unit review and challenge syncs as
+its own `gcheck:` row in the `reading` table: the latest try, the best score,
+the first pass and the last 20 tries.
+
 Tables, dialogues and additional examples are in **Lesson options → Lesson reference**.
 
 **Colour in lesson text.** Rules, steps, hints and feedback show Italian or Turkish

@@ -174,7 +174,7 @@ are done, each quest an arc in its colour (tap it for Progress). Below it,
 a card for each quest still to do, two to a row, the one to do next
 outlined. A finished quest moves under **Done today** as a smaller card that
 says what comes next in that study, with a button for it (40 still due:
-Another 30; Review due: a grammar lesson to review; Next: the next lesson
+Another 30; Review due: the grammar lessons to review; Next: the next lesson
 or text; the last song: Another song):
 
 1. **New words**: learn 5 or 10 words still to sort, one topic at a time.
@@ -182,9 +182,10 @@ or text; the last song: Another song):
    sessions as needed. Session size controls how many words you see per
    round. Reviews can use the usual order or your Sort & filter in Settings.
 3. **Grammar**: the first unfinished lesson in course order, continuing from
-   its saved step if you have started it. A lesson whose review is due is
-   the quest only when every lesson is learned. Reviews are also available on
-   the done card (**Review it**) and in the dock after the daily quests.
+   its saved step if you have started it. The grammar review (every lesson
+   due, in one mixed test) is the quest only when every lesson is learned.
+   It is also on the done card (**Review**), on the Grammar page and in the
+   dock after the daily quests.
 4. **Reading**: an unread text using the grammar from a final test scored
    above 90% today, when a match is available. Otherwise it offers the next
    text in reading order.
@@ -256,8 +257,10 @@ day, so two phones add up rather than overwrite each other.
 
 **How Lessico works** (under More) is the in-app guide. It explains the
 recommended first steps, every box exercise and interval, the actual dates a
-clean pass would produce today, reading unlocks, the three different reading
-lists, and the difference between graded sessions and Free practice.
+clean pass would produce today, grammar lessons and their review waits (all
+right or a pass), reading unlocks, the three different reading lists, songs
+and videos and what counts as listening, and the difference between graded
+sessions and Free practice.
 
 **Box dates.** A flashcard box asks one direction, then the other the next
 day; with both right the word comes back 2, 4, 8, 16, 32 and 32 days later as
@@ -736,6 +739,13 @@ Choose a question format that tests the skill. Noun gender uses choices to
 check classification and dictionary labels. Verb conjugation can ask for
 the form itself. Italian and Turkish writing fields offer clickable letters
 and a Shift key to enter uppercase letters.
+In every step, final test and review, the questions answered by tapping come
+first, then the typed ones, then the writing, so the keyboard comes up once
+and stays. Where a sentence's subject pronoun may be left out, an answer
+counts with it or without it (*Voi siete al parco* and *Siete al parco*,
+*Siz sabah okulda Can'ı gördünüz mü?* and *Sabah okulda Can'ı gördünüz
+mü?*), unless the question asks to keep, add or leave out the pronoun, or
+the lesson is about leaving it out.
 The final test uses separate questions and shows corrections afterward. A
 wrong typed sentence has the words that differ underlined, in practice and in
 the corrections. A slip in a word the question gives (a name, a noun to copy)
@@ -743,8 +753,23 @@ counts as right with a note to check the spelling; the words the question asks
 for, short words and every word ending must be exact, since one letter there
 is the grammar. A
 lesson is learned at 80% with its
-required writing checks done, and comes back for review after 1, 3, 7, 14,
-30 and 60 days. **Reset lesson progress** on a started lesson clears that
+required writing checks done.
+
+**Grammar reviews.** A learned lesson comes back after 1, 3, 7, 14, 30 and
+60 days, one wait more each time it passes. A test or review with every
+scored answer right skips a wait, so a lesson you know comes back after 3,
+then 14, then 60 days. The lessons due come back together as one **grammar
+review**: a mixed test of four questions from each (three when there are
+five or six; at most six lessons, the most overdue first), taps first, then
+typing, with no writing. A lesson due within the next two days after a wait
+of a week or more joins it too, so reviews come in batches rather than one a
+day. Each lesson's date moves by its own answers: all right, it skips a wait;
+one slip, it moves on as planned; two or more, it comes back tomorrow, a
+wait shorter (not the same day). A lesson's own final test still works as
+its review. A test taken before its date moves nothing. The summary lists
+each lesson with its score and next date, and the missed answers. **Mixed
+practice** on the Grammar page (once two lessons are learned) mixes questions
+from the learned lessons and moves no dates. **Reset lesson progress** on a started lesson clears that
 lesson's step bookmarks, scores and review date and marks it as new. The
 reset travels with grammar progress when the collection syncs.
 Tables, dialogues and additional examples are in **Lesson options → Lesson reference**.

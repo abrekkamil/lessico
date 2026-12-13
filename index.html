@@ -2453,25 +2453,29 @@ function todaysPath() {
     .filter(topic => topic.language === lang && topic.status === "ready")
     .sort((a, b) => a.sequence - b.sequence);
   if (topics.length) {
-    const { lesson, review } = grammarQuestTopics(topics);
+    // the lessons due come as one mixed review
+    const { lesson } = grammarQuestTopics(topics);
+    const reviews = grammarReviewTopics(topics), review = reviews[0] || null;
+    const reviewName = reviews.length > 1 ? `${reviews.length} lessons` : review?.title_target;
     const entry = lesson || review;
     const learned = did("grammar") > 0;
     const open = topic => () => { grammarBackTo = home; grammarTopicScreen(topic); };
+    const openReview = () => { grammarBackTo = home; grammarReviewScreen(); };
     steps.push({ kind: "Grammar", icon: "grammar", colour: "var(--a-grammar)",
-      next: review ? `Review due: ${review.title_target}` : entry ? `Next: ${entry.title_target}` : "Every lesson learned",
-      more: review ? "Review it" : entry ? "Open the lesson" : "Grammar tables",
-      bonus: review ? `Review: ${review.title_target}` : entry ? `Next lesson: ${entry.title_target}` : "",
+      next: review ? `Review due: ${reviewName}` : entry ? `Next: ${entry.title_target}` : "Every lesson learned",
+      more: review ? "Review" : entry ? "Open the lesson" : "Grammar tables",
+      bonus: review ? `Review: ${reviewName}` : entry ? `Next lesson: ${entry.title_target}` : "",
       short: review ? "Review" : entry ? `Lesson ${entry.sequence}` : "",
       reviewFirst: !!review,
-      moreGo: review ? open(review) : entry ? open(entry) : grammarTablesScreen,
-      title: !entry ? "Every lesson learned" : entry === review ? `Review: ${entry.title_target}`
+      moreGo: review ? openReview : entry ? open(entry) : grammarTablesScreen,
+      title: !entry ? "Every lesson learned" : entry === review ? `Review: ${reviewName}`
         : `Lesson ${entry.sequence}: ${entry.title_target}`,
       detail: !entry ? "Open a table or a lesson to look back"
-        : learned ? (review && review !== entry ? `Then a review: ${review.title_target}` : `Next time: ${entry.title_en}`)
-        : entry === review ? "The lesson's review test"
+        : learned ? (review && review !== entry ? `Then a review: ${reviewName}` : `Next time: ${entry.title_en}`)
+        : entry === review ? "One mixed test of the lessons due"
         : grammarProgressOf(entry.id) ? `${entry.title_en} · carry on` : entry.title_en,
       have: learned || !entry ? 1 : 0, goal: 1, minutes: 8,
-      go: entry ? open(entry) : grammarScreen });
+      go: entry && entry === review ? openReview : entry ? open(entry) : grammarScreen });
   }
 
   const book = books[lang];
@@ -2937,7 +2941,7 @@ function studyScreen() {
   const lessons = (grammarData.index?.topics || [])
     .filter(topic => topic.language === lang && topic.status === "ready");
   const learned = lessons.filter(topic => grammarProgressOf(topic.id)?.completed_at).length;
-  const reviews = lessons.filter(topic => grammarStatus(grammarProgressOf(topic.id))[0] === "Review due").length;
+  const reviews = grammarReviewTopics(lessons).length;     // taken together, as one review
   const played = Object.keys(isRecord(state.songs) ? state.songs : {}).length;
   const grid = el("div", "sgrid");
   for (const [id, label, line, colour, go] of [
@@ -2945,7 +2949,7 @@ function studyScreen() {
      "var(--a-words)", wordsHub],
     ["read", "Reading", next ? `Next: ${next.title}` : book ? "Every text read" : "Short texts with questions",
      "var(--a-reading)", () => readScreen()],
-    ["grammar", "Grammar", reviews ? `${reviews} review${reviews === 1 ? "" : "s"} due`
+    ["grammar", "Grammar", reviews ? `Review due: ${reviews} lesson${reviews === 1 ? "" : "s"}`
       : lessons.length ? `${learned} of ${lessons.length} lessons learned` : "Lessons from easy to hard",
      "var(--a-grammar)", grammarScreen],
     ["music", "Songs", played ? `${played} song${played === 1 ? "" : "s"} played` : "Follow lyrics, play games",
@@ -9510,6 +9514,54 @@ function grammarProgressOf(topicId) {
   if (!progress || (grammarResetAt(progress) && Object.keys(progress).length === 1)) return null;
   return progress;
 }
+/* When a learned lesson comes back. Each lesson file gives its waits (1, 3,
+   7, 14, 30 and 60 days). A test or review with every scored answer right
+   skips one, so a lesson known well comes back after 3, then 14, then 60
+   days; a pass moves on one; a failed review of a learned lesson goes back
+   one and comes again tomorrow (not today, so it is not always waiting).
+   Reviews are taken together, as one mixed test: every lesson due, and any
+   due within two days whose wait was a week or more. */
+const GRAMMAR_INTERVALS = [1, 3, 7, 14, 30, 60];
+const GRAMMAR_REVIEW_EARLY = 2, GRAMMAR_REVIEW_MAX = 6;
+function grammarDays(from, to) {
+  const at = day => { const [y, m, d] = day.split("-").map(Number); return new Date(y, m - 1, d); };
+  return Math.round((at(to) - at(from)) / 864e5);
+}
+function grammarReschedule(progress, intervals, outcome, stamp = nowStr()) {
+  intervals = Array.isArray(intervals) && intervals.length ? intervals : GRAMMAR_INTERVALS;
+  const last = intervals.length - 1, step = Math.min(Math.max(0, progress.review_step || 0), last);
+  if (outcome === "fail") {
+    progress.next_due = plusDays(1);
+    progress.review_step = Math.max(0, step - 2);
+  } else {
+    const use = Math.min(step + (outcome === "perfect" ? 1 : 0), last);
+    progress.next_due = plusDays(intervals[use] || 1);
+    progress.review_step = Math.min(use + 1, last);
+  }
+  progress.review_updated_at = stamp;
+}
+// "due", "soon" (due within two days after a wait of a week or more), or ""
+function grammarReviewState(progress) {
+  if (!progress?.completed_at || !progress.next_due) return "";
+  if (progress.next_due <= todayStr()) return "due";
+  if (progress.next_due > plusDays(GRAMMAR_REVIEW_EARLY)) return "";
+  const time = utcStampTime(progress.review_updated_at);
+  return Number.isFinite(time) && grammarDays(localDate(new Date(time)), progress.next_due) >= 7 ? "soon" : "";
+}
+// the lessons of today's review: the most overdue first, then those due soon
+function grammarReviewTopics(topics) {
+  const due = topics.filter(entry => grammarReviewState(grammarProgressOf(entry.id)) === "due")
+    .sort((a, b) => grammarProgressOf(a.id).next_due.localeCompare(grammarProgressOf(b.id).next_due));
+  if (!due.length) return [];
+  const soon = topics.filter(entry => grammarReviewState(grammarProgressOf(entry.id)) === "soon");
+  return [...due, ...soon].slice(0, GRAMMAR_REVIEW_MAX);
+}
+// questions with choices first, then the typed ones, then writing: the
+// keyboard comes up once, not on and off
+const grammarInputRank = exercise => exercise.type === "multiple_choice" ? 0
+  : exercise.scoring_mode === "self_check" || exercise.type === "guided_production" ? 2 : 1;
+const grammarByInput = items => items.map((item, i) => [item, i])
+  .sort((a, b) => grammarInputRank(a[0]) - grammarInputRank(b[0]) || a[1] - b[1]).map(([item]) => item);
 function grammarProgressDetail(progress) {
   const best = progress.best_score === undefined ? "" : ` · best ${progress.best_score}%`;
   if (progress.completed_at) {
@@ -9577,6 +9629,12 @@ function mergeGrammarTopic(local, incoming) {
     if (schedule.review_step !== undefined) result.review_step = schedule.review_step;
     else delete result.review_step;
   }
+  // the score of the last mixed review, from whichever device took it last
+  const reviews = [a.last_review, b.last_review]
+    .filter(review => isRecord(review) && typeof review.at === "string")
+    .sort((x, y) => y.at.localeCompare(x.at));
+  if (reviews.length) result.last_review = reviews[0];
+  else delete result.last_review;
   return result;
 }
 function mergeGrammarProgress(local, incoming) {
@@ -10053,6 +10111,25 @@ async function grammarScreen() {
     detail: "Put words in order, then practise the right verb form",
     end: icon("chevron"), onTap: sentencePracticeScreen
   }));
+  // the lessons due, as one mixed review; and mixed practice of the learned
+  const reviewing = grammarReviewTopics(topics);
+  const learned = topics.filter(topic => grammarProgressOf(topic.id)?.completed_at);
+  const mixing = el("div", "list");
+  if (reviewing.length)
+    mixing.appendChild(listItem({
+      lead: icobox("turn", "var(--warn)"),
+      title: `Review ${reviewing.length} lesson${reviewing.length === 1 ? "" : "s"}`,
+      detail: `One mixed test: ${esc(reviewing.map(entry => entry.title_target).join(", "))}`,
+      end: `<span class="badge" style="--c:var(--warn)">Due</span>${icon("chevron")}`,
+      onTap: () => { grammarBackTo = grammarScreen; grammarReviewScreen(); }
+    }));
+  if (learned.length >= 2)
+    mixing.appendChild(listItem({
+      lead: icobox("grammar", "var(--a-grammar)"), title: "Mixed practice",
+      detail: `Questions from your ${learned.length} learned lessons, mixed · moves no dates`,
+      end: icon("chevron"), onTap: () => grammarMixedPractice(learned)
+    }));
+  if (mixing.children.length) nodes.push(mixing);
   nodes.push(tools);
   const LEVEL_NAMES = { A1: "Foundations", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate" };
   for (const level of levels) {
@@ -10606,9 +10683,9 @@ async function grammarReferenceScreen(entry, topic) {
 function grammarStart(plan, stepIndex = null) {
   play = null; filter = null;
   const isTest = stepIndex === null;
-  const items = isTest
+  const items = grammarByInput(isTest
     ? [...plan.test.filter(exercise => exercise.scored), ...plan.test.filter(exercise => !exercise.scored)]
-    : plan.steps[stepIndex].exercises;
+    : plan.steps[stepIndex].exercises);
   grammarRun = { plan, entry: plan.entry, topic: plan.topic, stepIndex, isTest, items, index: 0, results: [],
     resetAt: grammarResetAt(state?.grammar?.topics?.[plan.entry.id]) };
   quitTo = isTest ? () => grammarFinalScreen(plan)
@@ -10680,6 +10757,7 @@ function grammarAdvance(result) {
 function grammarNext() {
   if (!grammarRun) return;
   if (grammarRun.index >= grammarRun.items.length) {
+    if (grammarRun.mixed) return grammarMixedSummary();
     if (grammarRun.resetAt !== grammarResetAt(state?.grammar?.topics?.[grammarRun.entry.id])) {
       flash("Lesson progress was reset. Open a new round to start again.");
       return grammarTopicScreen(grammarRun.entry, grammarRun.topic);
@@ -10687,6 +10765,7 @@ function grammarNext() {
     return grammarRun.isTest ? grammarSummary() : grammarStepSummary();
   }
   const exercise = grammarRun.items[grammarRun.index];
+  if (grammarRun.mixed) Object.assign(grammarRun, grammarRun.owner.get(exercise.id));
   setProgress(`${grammarRun.index + 1} of ${grammarRun.items.length}`,
     grammarRun.index / grammarRun.items.length);
   if (exercise.type === "multiple_choice") return grammarChoiceQuestion(exercise);
@@ -10697,6 +10776,8 @@ function grammarNext() {
 function grammarQuestionHead() {
   const { topic, plan, isTest, stepIndex } = grammarRun;
   const again = grammarRun.firstCount !== undefined && grammarRun.index >= grammarRun.firstCount;
+  if (grammarRun.mixed) return pageHead(grammarRun.practice ? "Mixed practice" : "Grammar review",
+    `${grammarRun.entries.length} lessons, mixed`);
   return isTest ? pageHead("Final test", topic.topic.title_en)
     : pageHead(plan.steps[stepIndex].title, `Step ${stepIndex + 1} practice${again ? " · once more" : ""}`);
 }
@@ -10799,8 +10880,51 @@ function grammarTypoDistance(a, b) {
 function grammarAnswerForms(exercise) {
   const answers = exercise.accepted_answers || [];
   const gaps = (exercise.prompt_target || "").match(/_{2,}/gu) || [];
-  return gaps.length === 1
-    ? [...answers, ...answers.map(value => exercise.prompt_target.replace(/_{2,}/u, value))] : answers;
+  const sentences = gaps.length === 1 ? answers.map(value => exercise.prompt_target.replace(/_{2,}/u, value)) : [];
+  // a gap's own answer may lose its pronoun, but one is only ever added to the whole sentence
+  return [...new Set([...answers, ...sentences, ...grammarPronounForms(exercise, answers, !sentences.length),
+    ...grammarPronounForms(exercise, sentences)])];
+}
+/* Italian and Turkish say the subject pronoun only when it matters, so
+   "Voi siete al parco." and "Siete al parco." are both right. An answer
+   that starts with a subject pronoun is taken without it too, and one whose
+   person the question names (2pl) with that pronoun put in front. Not in the
+   lesson on leaving pronouns out, nor where the question says to keep the
+   subject (no dropping) or to write only the form, with no pronoun (no
+   adding). Turkish o is left alone: it is also "that". */
+const SUBJECT_PRONOUNS = {
+  it: { "1sg": ["io"], "2sg": ["tu"], "3sg": ["lui", "lei"], "1pl": ["noi"], "2pl": ["voi"], "3pl": ["loro"] },
+  tr: { "1sg": ["ben"], "2sg": ["sen"], "1pl": ["biz"], "2pl": ["siz"], "3pl": ["onlar"] }
+};
+function grammarPronounForms(exercise, forms, adding = true) {
+  const language = String(exercise.id || "").split(".")[0], table = SUBJECT_PRONOUNS[language];
+  if (!table || /\.pro_drop\./u.test(exercise.id) || exercise.type === "multiple_choice") return [];
+  const locale = language === "tr" ? "tr-TR" : "it-IT";
+  const lower = text => text.toLocaleLowerCase(locale), upper = text => text.toLocaleUpperCase(locale);
+  const pronouns = new Set(Object.values(table).flat());
+  const task = [exercise.instruction_en, exercise.prompt_en].join(" ");
+  const mayDrop = !/\b(?:keep|retain|insert|include|same)\b[^.]*\b(?:subject|pronoun)/iu.test(task);
+  const mayAdd = !/\bonly\b|\bno pronoun|without (?:a |the )?(?:subject )?pronoun|leave out|remove|omit/iu.test(task);
+  const persons = [...new Set((exercise.form_keys || [])
+    .map(key => /(?:^|\.)([12](?:sg|pl))(?:\.|$)/u.exec(key)?.[1]).filter(Boolean))];
+  const add = adding && mayAdd && persons.length === 1 && (exercise.form_keys || []).length === 1 ? table[persons[0]] || [] : [];
+  const out = [];
+  for (const form of forms) {
+    const words = String(form).trim().split(/\s+/u);
+    if (words.length < 2) continue;                    // one word: it may be the pronoun asked for
+    const first = lower(words[0]).replace(/[^\p{L}]/gu, "");
+    if (pronouns.has(first)) {
+      if (!mayDrop) continue;
+      const rest = words.slice(1).join(" ");
+      out.push(words[0][0] === upper(words[0][0]) ? upper(rest[0]) + rest.slice(1) : rest);
+    } else if (add.length && !words.some(word => pronouns.has(lower(word).replace(/[^\p{L}]/gu, "")))) {
+      const capital = words[0][0] === upper(words[0][0]) && words[0][0] !== lower(words[0][0]);
+      for (const pronoun of add)
+        out.push((capital ? upper(pronoun[0]) + pronoun.slice(1) : pronoun) + " " +
+          (capital ? lower(words[0][0]) + form.trim().slice(1) : form.trim()));
+    }
+  }
+  return out;
 }
 // A slip in a word the question itself gives (a name, a noun to copy) is not
 // the grammar being tested: [{ typed, right }] when that is all that differs,
@@ -10885,11 +11009,9 @@ function grammarTypedQuestion(exercise) {
   // Typing the whole sentence ("Ben doktorum.") for a one-gap prompt
   // ("Ben _____.") counts the same as typing only the missing words.
   const unpunctuated = value => value.replace(/[.!?…]+$/u, "").trim();
-  const gaps = (exercise.prompt_target || "").match(/_{2,}/gu) || [];
-  const sentences = gaps.length === 1
-    ? (exercise.accepted_answers || []).map(value => unpunctuated(grammarNormalize(
-        exercise.prompt_target.replace(/_{2,}/u, value), exercise.normalization)))
-    : [];
+  // and the same answer with the subject pronoun said or left out
+  const sentences = grammarAnswerForms(exercise)
+    .map(value => unpunctuated(grammarNormalize(value, exercise.normalization)));
   const isAccepted = typed => accepted.includes(typed) || sentences.includes(unpunctuated(typed));
   const hintButton = button("Hint", "ghost", () => {
     if (answered) return; aided = true; hintAt = grammarHint(exercise, feedback, hintAt);
@@ -11047,19 +11169,19 @@ function grammarSummary() {
   progress.last_scored_correct = correct;
   progress.last_scored_total = scored.length;
   const alreadyLearned = !!progress.completed_at;
-  const reviewWasDue = alreadyLearned && (!progress.next_due || progress.next_due <= todayStr());
+  const reviewWasDue = alreadyLearned && (!progress.next_due || !!grammarReviewState(progress));
+  const perfect = mastered && scored.length > 0 && correct === scored.length;
   if (mastered) {
     if (!progress.completed_at) progress.completed_at = progress.last_tested;
     // Extra practice before the due date is welcome, but it must not skip
-    // scheduled intervals. Only first mastery and a due review move the date.
-    if (!alreadyLearned || reviewWasDue) {
-      const intervals = run.topic.mastery.review_intervals_days || [1, 3, 7, 14, 30, 60];
-      const step = Math.max(0, progress.review_step || 0);
-      progress.next_due = plusDays(intervals[Math.min(step, intervals.length - 1)] || 1);
-      progress.review_step = Math.min(step + 1, intervals.length - 1);
-      progress.review_updated_at = progress.last_tested;
-    }
-  } else if (!alreadyLearned || reviewWasDue) {
+    // scheduled intervals. Only first mastery and a due review move the date,
+    // further when every answer was right.
+    if (!alreadyLearned || reviewWasDue)
+      grammarReschedule(progress, run.topic.mastery.review_intervals_days, perfect ? "perfect" : "pass",
+        progress.last_tested);
+  } else if (reviewWasDue) {
+    grammarReschedule(progress, run.topic.mastery.review_intervals_days, "fail", progress.last_tested);
+  } else if (!alreadyLearned) {
     progress.next_due = todayStr();
     progress.review_updated_at = progress.last_tested;
   }
@@ -11075,8 +11197,9 @@ function grammarSummary() {
   const writingGoal = productionNeeded
     ? ` and at least ${productionNeeded} matching writing self-check${productionNeeded === 1 ? "" : "s"}` : "";
   head.appendChild(el("div", "muted", mastered
-    ? `Next review ${dueText(progress.next_due)}.`
-    : `Aim for ${needed}%${writingGoal}.`));
+    ? `Next review ${dueText(progress.next_due)}.` +
+      (perfect && (!alreadyLearned || reviewWasDue) ? " Every answer was right, so it waits longer." : "")
+    : `Aim for ${needed}%${writingGoal}.` + (reviewWasDue ? " The review comes back tomorrow." : "")));
   const stats = el("div", "stats"); stats.style.marginTop = "20px";
   for (const [name, value, label, colour] of [
     ["check", `${correct}/${scored.length}`, "right first try", "var(--s4)"],
@@ -11084,22 +11207,9 @@ function grammarSummary() {
     ["star", `${progress.best_score}%`, "best score", "var(--primary)"],
     ["turn", progress.attempts, progress.attempts === 1 ? "attempt" : "attempts", "var(--s1)"]
   ]) stats.appendChild(el("div", "stat", `${icobox(name, colour)}<b>${value}</b><span>${label}</span>`));
-  const missed = scored.filter(result => !result.correct);
-  let review;
-  if (missed.length) {
-    const exercises = new Map(run.items.map(exercise => [exercise.id, exercise]));
-    review = el("details", "card grammar-test-review");
-    review.appendChild(el("summary", "", `Review ${missed.length} missed answer${missed.length === 1 ? "" : "s"}`));
-    for (const result of missed) {
-      const exercise = exercises.get(result.id);
-      review.append(el("h3", "prompt", esc([exercise.prompt_target, exercise.prompt_en].filter(Boolean).join(" · ")
-        || exercise.instruction_en || exercise.instruction_target)),
-        el("div", "muted", `Your answer: ${grammarMarkedAnswer(exercise, result.answer)}`));
-      const solution = (exercise.accepted_answers || []).join(" / ");
-      review.append(grammarAudioRow(solution, "target"));
-      if (exercise.explanation_en) review.append(el("div", "muted", grammarRich(exercise.explanation_en, run.topic)));
-    }
-  }
+  const exercises = new Map(run.items.map(exercise => [exercise.id, exercise]));
+  const review = grammarMissedReview(scored.filter(result => !result.correct),
+    id => exercises.get(id), () => run.topic);
   const slipped = scored.filter(result => result.correct && result.slips?.length);
   const spelling = slipped.length ? el("div", "card muted grammar-slips",
     `<b>Counted right.</b> ` +
@@ -11137,6 +11247,155 @@ function grammarSummary() {
   });
 }
 
+function grammarMissedReview(missed, exerciseOf, topicOf) {
+  if (!missed.length) return null;
+  const review = el("details", "card grammar-test-review");
+  review.appendChild(el("summary", "", `Review ${missed.length} missed answer${missed.length === 1 ? "" : "s"}`));
+  for (const result of missed) {
+    const exercise = exerciseOf(result.id);
+    if (!exercise) continue;
+    const choice = exercise.type === "multiple_choice";
+    review.append(el("h3", "prompt", esc([exercise.prompt_target, exercise.prompt_en].filter(Boolean).join(" · ")
+      || exercise.instruction_en || exercise.instruction_target)),
+      el("div", "muted", `Your answer: ${choice ? esc(result.answer || "") : grammarMarkedAnswer(exercise, result.answer)}`));
+    const solution = choice && (exercise.options || []).some(option => option.correct)
+      ? exercise.options.filter(option => option.correct).map(option => option.text).join(" / ")
+      : (exercise.accepted_answers || []).join(" / ");
+    review.append(grammarAudioRow(solution, "target"));
+    if (exercise.explanation_en) review.append(el("div", "muted", grammarRich(exercise.explanation_en, topicOf(result.id))));
+  }
+  return review;
+}
+
+/* ---- the mixed review: the lessons due, in one test
+   A few questions from each lesson (four, or three when there are five or
+   six), the lessons mixed together, choices first and then typing. Each
+   lesson's date moves by its own answers: all right, it waits longer; one
+   slip, as planned; more, it comes back tomorrow. Mixed practice is the same
+   over the lessons learned, and moves no date. */
+async function grammarReviewScreen() {
+  grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
+  const back = grammarBackTo || grammarScreen;
+  show([pageHead("Grammar review", "Loading…")], [button("Back", "back", back)]);
+  const view = screenVersion;
+  let index;
+  try { index = await loadGrammarIndex(); } catch { index = null; }
+  if (view !== screenVersion) return;
+  const lang = speechLang();
+  const topics = (index?.topics || []).filter(topic => topic.language === lang && topic.status === "ready");
+  const entries = grammarReviewTopics(topics);
+  if (!entries.length) { flash("No grammar review is due."); return back(); }
+  const per = entries.length <= 4 ? 4 : 3;
+  const list = el("div", "list");
+  for (const entry of entries) {
+    const progress = grammarProgressOf(entry.id);
+    const before = progress.last_review ? ` · last review ${progress.last_review.right} of ${progress.last_review.total}`
+      : progress.best_score !== undefined ? ` · best test ${progress.best_score}%` : "";
+    list.appendChild(listItem({ lead: icobox("grammar", "var(--a-grammar)"),
+      title: `${esc(entry.title_target)} <span class="muted">· ${esc(entry.title_en)}</span>`,
+      detail: (grammarReviewState(progress) === "soon" ? `Due ${dueText(progress.next_due)}, taken with the others`
+        : progress.next_due < todayStr() ? `Due ${grammarDays(progress.next_due, todayStr())} day` +
+          `${grammarDays(progress.next_due, todayStr()) === 1 ? "" : "s"} ago` : "Due today") + before }));
+  }
+  show([pageHead("Grammar review",
+      `${entries.length} lesson${entries.length === 1 ? "" : "s"} · ${entries.length * per} questions, mixed`),
+    list,
+    el("div", "guide-note", `${icon("info")}<span>Choices come first, then typing. For each lesson, every answer ` +
+      "right makes it wait longer than planned, one slip keeps the plan, and more bring it back tomorrow.</span>")],
+    [button("Back", "back", back), button("Start review", "primary grow", () => grammarMixedStart(entries, false))]);
+}
+function grammarMixedPractice(learned) {
+  return grammarMixedStart(shuffle(learned).slice(0, GRAMMAR_REVIEW_MAX), true);
+}
+async function grammarMixedStart(entries, practice) {
+  const title = practice ? "Mixed practice" : "Grammar review";
+  show([pageHead(title, "Getting the questions ready…")], []);
+  const view = screenVersion;
+  let topics;
+  try { topics = await Promise.all(entries.map(entry => loadGrammarTopic(entry))); }
+  catch (error) {
+    if (view !== screenVersion) return;
+    return show([pageHead(title), el("div", "card muted", esc(error.message || "The lessons could not be loaded."))],
+      [button("Back", "back", grammarScreen)]);
+  }
+  if (view !== screenVersion) return;
+  const per = practice ? Math.max(2, Math.min(4, Math.ceil(12 / entries.length))) : entries.length <= 4 ? 4 : 3;
+  const owner = new Map(), items = [];
+  entries.forEach((entry, i) => {
+    const topic = topics[i];
+    const pool = (topic.exercises || []).filter(exercise => exercise.scored &&
+      exercise.type !== "guided_production" && exercise.scoring_mode !== "self_check" &&
+      (exercise.type === "multiple_choice" ? (exercise.options || []).some(option => option.correct)
+        : (exercise.accepted_answers || []).length > 0));
+    // some of each kind, where the lesson has both
+    const taps = shuffle(pool.filter(exercise => exercise.type === "multiple_choice"));
+    const typed = shuffle(pool.filter(exercise => exercise.type !== "multiple_choice"));
+    const chosen = taps.slice(0, Math.ceil(per / 2));
+    chosen.push(...typed.slice(0, per - chosen.length));
+    chosen.push(...taps.slice(chosen.length).slice(0, Math.max(0, per - chosen.length)));
+    for (const exercise of chosen.slice(0, per)) {
+      if (owner.has(exercise.id)) continue;
+      owner.set(exercise.id, { entry, topic });
+      items.push(exercise);
+    }
+  });
+  const used = entries.filter(entry => [...owner.values()].some(own => own.entry === entry));
+  if (!items.length) return show([pageHead(title), el("div", "card muted", "These lessons have no questions to mix.")],
+    [button("Back", "back", grammarScreen)]);
+  grammarRun = { mixed: true, practice, entries: used, owner, plan: null, entry: used[0],
+    topic: owner.get(items[0].id).topic, stepIndex: null, isTest: true,
+    items: grammarByInput(shuffle(items)), index: 0, results: [], resetAt: "" };
+  quitTo = grammarScreen;
+  chrome(true);
+  grammarNext();
+}
+function grammarMixedSummary() {
+  const run = grammarRun;
+  const rows = run.entries.map(entry => {
+    const mine = run.results.filter(result => run.owner.get(result.id)?.entry === entry);
+    const topic = [...run.owner.values()].find(own => own.entry === entry)?.topic;
+    return { entry, topic, right: mine.filter(result => result.correct).length, total: mine.length };
+  }).filter(row => row.total);
+  if (!run.practice) for (const row of rows) {
+    const progress = grammarProgressRecord(row.entry.id);
+    const wrong = row.total - row.right;
+    row.outcome = wrong === 0 ? "perfect" : wrong === 1 && row.total >= 3 ? "pass" : "fail";
+    grammarReschedule(progress, row.topic?.mastery?.review_intervals_days, row.outcome);
+    progress.last_studied = progress.review_updated_at;
+    progress.last_review = { at: progress.review_updated_at, right: row.right, total: row.total };
+  }
+  const right = run.results.filter(result => result.correct).length;
+  logStudy("grammar", run.results.length, right);
+  save();
+  if (!run.practice) autoSync("grammar review");
+  setProgress("", 1); chrome(false); quitTo = null; grammarRun = null;
+
+  const score = run.results.length ? Math.round(100 * right / run.results.length) : 0;
+  const head = el("div", "center");
+  head.appendChild(el("div", "done-mark", icon("check")));
+  head.appendChild(el("h1", "", run.practice ? "Practice done" : "Review done"));
+  head.appendChild(el("div", "grammar-result-score", `${score}%`));
+  const later = rows.filter(row => row.outcome === "perfect").length;
+  const again = rows.filter(row => row.outcome === "fail").length;
+  head.appendChild(el("div", "muted", run.practice ? "Mixed practice moves no review dates."
+    : later || again ? [later ? `${later} lesson${later === 1 ? " waits" : "s wait"} longer than planned` : "",
+        again ? `${again} come${again === 1 ? "s" : ""} back tomorrow` : ""].filter(Boolean).join(", ") + "."
+    : "Every lesson keeps its plan."));
+  const list = el("div", "list");
+  for (const row of rows) {
+    const progress = grammarProgressOf(row.entry.id);
+    const colour = row.outcome === "fail" ? "var(--warn)" : row.outcome === "perfect" ? "var(--s4)" : "var(--a-grammar)";
+    list.appendChild(listItem({ lead: icobox("grammar", colour), title: esc(row.entry.title_target),
+      detail: `${row.right} of ${row.total} right` + (run.practice ? ""
+        : row.outcome === "fail" ? " · again tomorrow" : ` · next review ${dueText(progress.next_due)}`),
+      end: icon("chevron"), onTap: () => { grammarBackTo = grammarScreen; grammarTopicScreen(row.entry, row.topic); } }));
+  }
+  const exercises = new Map(run.items.map(exercise => [exercise.id, exercise]));
+  const missed = grammarMissedReview(run.results.filter(result => !result.correct),
+    id => exercises.get(id), id => run.owner.get(id)?.topic);
+  show([head, list, missed], [button("Grammar", "back", grammarScreen), button("Done", "primary grow", home)]);
+}
+
 /* --------------------------------------------------------------- guide
    The schedule is generated from the same intervals as the exercises, so
    the dates shown here cannot drift away from the actual box rules. */
@@ -11163,7 +11422,7 @@ function infoScreen() {
   chrome(false); setProgress("", 0);
   const hasCollection = !!(state && state.cards && state.cards.length);
   const nodes = [pageHead("How Lessico works",
-    "A practical guide to starting, review dates, boxes, readings and word lists.")];
+    "What each study does and when it comes back: words, grammar, reading, songs, videos and sentences.")];
 
   if (hasCollection) {
     const c = counts();
@@ -11181,7 +11440,7 @@ function infoScreen() {
   for (const [title, detail] of [
     ["Get one collection", "Download it from Sync or load an exported file. Each language keeps its own words and progress."],
     ["Learn a few new words a day", "The first quest takes 5 or 10 words still to sort (Settings), one topic at a time, with words you added yourself first. Choose before seeing the meaning: known words go to Level 2, nearly known words to flashcard box 5, new words to flashcard box 1, and those come back once as a flashcard at the end of the round."],
-    ["Follow today's quests", "Today opens with six quests in course order: new words, the words that are due, the next grammar lesson, the next text, a few sentences and a song. Next in the dock starts the one still to do. Anything you pick under Study counts towards the same quests."],
+    ["Follow today's quests", "Today opens with six quests in course order: new words, the words that are due, grammar (the review, when lessons are due, or else the next lesson), the next text, a few sentences and a song or video. Next in the dock starts the one still to do. Anything you pick under Study counts towards the same quests."],
     ["Do what is due", "A due date is a local calendar date. Start session takes the oldest due words first, each topic's words together; Sort & filter on the Words page picks the order, boxes and topics. Either way a missed word comes back at the end of the session as practice, and its box keeps the first answer."],
     ["Read when a text opens", "A text opens after you have met 80% of its mapped words. Meeting a word once is enough; it does not need to be mastered."],
     ["Sync after studying", "Sync merges card by card. The state with the newest update time wins, including its box and next date."]
@@ -11221,6 +11480,32 @@ function infoScreen() {
         box < LEVEL2_TOP ? (LEVEL2_DAYS[Math.min(box, LEVEL2_DAYS.length - 1)] || 1) : WRITING_FROM_LEVEL2];
     })));
 
+  nodes.push(sectionHead("Grammar lessons"));
+  const grammarGuide = el("div", "card guide-steps");
+  for (const [title, detail] of [
+    ["Steps, then a test", "Each lesson teaches its rule in a few steps of practice, then a final test. 80%, with the writing checks the lesson asks for, makes it learned. A practice question you miss comes back once at the end of its step."],
+    ["Taps first, then typing", "In every step, test and review, the questions you answer by tapping come first, then those you type, then any writing: the keyboard comes up once."],
+    ["With or without the pronoun", "Where the subject pronoun may be left out, an answer counts with it or without it (Voi siete al parco, Siete al parco), unless the question asks for one of them. A slip in a word the question gives you counts as right, with a note."],
+    ["One review for the lessons due", `The lessons due come back together as one mixed test, with those due in the next ${GRAMMAR_REVIEW_EARLY} days after a wait of a week or more: up to ${GRAMMAR_REVIEW_MAX} lessons, four questions each (three when there are five or six). Each lesson's date moves by its own answers.`],
+    ["Mixed practice", "On the Grammar page, once two lessons are learned: their questions, mixed. It moves no dates, so take it as often as you like."]
+  ]) grammarGuide.appendChild(el("div", "guide-step", `<div><b>${title}</b><span>${detail}</span></div>`));
+  nodes.push(grammarGuide);
+  const grammarDates = el("div", "card");
+  grammarDates.append(el("h2", "", "When a learned lesson comes back"),
+    el("div", "muted", "A test or review with every answer right skips a wait, so a lesson you know comes back " +
+      "after 3, then 14, then 60 days. In a review, one slip in a lesson keeps the plan; two or more bring it back " +
+      "tomorrow, a wait shorter. A test taken before its date moves nothing."));
+  const grammarTable = el("div", "schedule");
+  grammarTable.appendChild(el("div", "schedule-row head", "<b>Last wait</b><span>Next wait</span><small></small>"));
+  const waits = GRAMMAR_INTERVALS, lastWait = waits.length - 1;
+  const daysText = days => `${days} day${days === 1 ? "" : "s"}`;
+  for (let step = 0; step <= lastWait; step++)
+    grammarTable.appendChild(el("div", "schedule-row",
+      `<b>${step === 0 ? "The test" : step === lastWait ? `${daysText(waits[step - 1])}+` : daysText(waits[step - 1])}</b>` +
+      `<span>${daysText(waits[Math.min(step + 1, lastWait)])} if all right</span><small>${daysText(waits[step])} after a pass</small>`));
+  grammarDates.appendChild(grammarTable);
+  nodes.push(grammarDates);
+
   nodes.push(sectionHead("Readings and reading lists"));
   const readingLists = el("div", "list");
   for (const [name, colour, title, detail] of [
@@ -11233,6 +11518,16 @@ function infoScreen() {
   nodes.push(el("div", "guide-note", `${icon("info")}<span>${esc(hasCollection ? languageName(speechLang()) + " texts" : "Texts")} ` +
     `and their English are aligned sentence by sentence. ` +
     "English under paragraphs and questions stays hidden until you ask for it. Finishing a text saves its score and answers.</span>"));
+
+  nodes.push(sectionHead("Songs and videos"));
+  const listening = el("div", "list");
+  for (const [name, colour, title, detail] of [
+    ["music", "var(--a-songs)", "Songs", "Find a song by name and follow its lyrics, your words marked. Play it here from a YouTube link, or anywhere else with Start pressed as it begins; −1s and +1s keep the lines in time."],
+    ["play", "var(--a-songs)", "Videos", "A YouTube, TikTok or X link and your Supadata key: the video plays with its subtitles line by line below it. Subtitles a video has of its own cost one credit; made ones (by AI, from what is said) cost two credits a minute, only when you ask."],
+    ["turn", "var(--a-songs)", "Their games", "Fill the gaps and Put the words in order use the lines you heard. A word you tap joins your list, its line as the example; no box moves."],
+    ["check", "var(--s4)", "What counts", "A song or video counts as listening once it has played for a minute (a short video, all of it), or when you play one of its games."]
+  ]) listening.appendChild(listItem({ lead: icobox(name, colour), title, detail }));
+  nodes.push(listening);
 
   nodes.push(sectionHead("Find words by box"));
   const find = el("div", "card");

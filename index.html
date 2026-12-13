@@ -9116,8 +9116,11 @@ function grammarProgress() {
     .sort((a, b) => b[1].last_studied.localeCompare(a[1].last_studied))[0];
   if (last) {
     const [t, p] = last;
+    // what was done last: a review shows its own score, not the old test's
+    const event = grammarEvents(p).slice().sort((x, y) => x[0].localeCompare(y[0])).at(-1);
+    const what = event ? grammarEventText(event) : p.last_score !== undefined ? `Test ${p.last_score}%` : "";
     card.appendChild(el("div", "day-detail", `Last: <b>${esc(t.title_en || t.title_target || t.id)}</b>` +
-      (p.last_score !== undefined ? `, ${p.last_score}%` : "") + `, ${agoDay(p.last_studied)}`));
+      (what ? `, ${esc(what.charAt(0).toLowerCase() + what.slice(1))}` : "") + `, ${agoDay(event?.[0] || p.last_studied)}`));
   }
   const days = grammarHistory(topics);
   if (days.length) card.appendChild(historyCard("Lessons by day", days));

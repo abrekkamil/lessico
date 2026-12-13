@@ -520,7 +520,7 @@ games. Nothing in them changes when words are due.
 
 ## Videos
 
-**Videos**, under Study and on the Reading page, turns a YouTube or TikTok
+**Videos**, under Study and on the Reading page, turns a YouTube, TikTok or X
 video in the language you are learning into lines to follow and practise, like a
 song. Paste the video's link and tap **Get the subtitles**: its own subtitles
 are read through [Supadata](https://supadata.ai) and made into whole lines.
@@ -553,6 +553,19 @@ of their own (finding that out costs a credit). For those, **Make subtitles
 with AI** has Supadata make them from what is said, two credits a minute of
 video, and only when you tap it. TikTok may limit its player when a site
 uses it heavily; the video then says so and **Open it on TikTok** is there.
+
+A post on X (*x.com/…/status/…* or *twitter.com/…*, any of its link forms)
+works too, with one difference: X's embedded post plays the video but does
+not tell the page where it is playing, and X does not let other sites play
+its video file. So the post sits at the top of the page, not pinned (it is
+tall), and the lines run on the page's own clock, as a song's do when it
+plays elsewhere: tap play on the post and **Start** as the video starts,
+pause both together, and tap the time of a line you hear if they drift. The
+video plays on when scrolled past. The games have no clips to play for it.
+X videos seldom have subtitles of their own, so before anything is spent the
+screen says so and gives the price: **Get the subtitles** then takes the
+post's own if it has them (one credit) or has AI make them (two credits a
+minute). The post's words and author come from X's own free description.
 
 Supadata needs your own key. Its free plan covers about 100 videos a
 month: make a free account at supadata.ai, copy the API key and paste it

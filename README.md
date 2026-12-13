@@ -189,7 +189,10 @@ or text; the last song: Another song):
 4. **Reading**: an unread text using the grammar from a final test scored
    above 90% today, when a match is available. Otherwise it offers the next
    text in reading order.
-5. **Sentences**: build five (free practice counts too).
+5. **Sentences**: build five (free practice counts too), on the grammar
+   lesson learned today, or the one whose steps you studied today. Reviews
+   and practice of older lessons are not new grammar, so on a day of reviews
+   only it is the lesson learned last (*On your latest lesson*).
 6. **Listening**: a song or a video (its Start asks which). It counts once it
    has played for a minute, or all of a video shorter than that, or when you
    play one of its games.
@@ -223,7 +226,11 @@ session** (today's goal; once it is met, **Another 30**) and **Sort & filter**, 
 practice, Add a word and the word ladder.
 
 **Start session** takes the oldest due words first (up to half of it words
-not reviewed yet), with each topic's words side by side. **Sort & filter**
+not reviewed yet), with each topic's words side by side. In every session
+the words answered by tapping (sorting, flashcards) come first and the ones
+to type after them, so the keyboard comes up once; each group keeps the
+session's order, and a missed flashcard comes back before the typing
+starts. **Sort & filter**
 takes the same due words in the order you choose (oldest due, newest due,
 A–Z, or by topic) from the boxes you choose (each flashcard box, each
 Level 2 box and Writing, with *Just learned* for box 1 and *Higher boxes*
@@ -251,7 +258,12 @@ level, questions right, words added while reading, the last text), **Grammar**
 (lessons learned, due for review and in progress, average best test),
 **Sentences & practice** (sentences built and free practice answers, with how
 many were right) and **Listening** (the songs and the videos practised, each
-with its best score in every game). Sentences, free practice and song games are counted from this
+with its best score in every game). Reading and Grammar each end with a
+folded list by day, opened with a tap: **Texts by day** (the texts finished
+each day, with their scores) and **Lessons by day** (each lesson's step
+practice, tests, the day it was learned, reviews and mixed practice, with
+scores). Tap a row to open the text or lesson. A lesson keeps its last 40
+entries, and they sync with it. Sentences, free practice and song games are counted from this
 version on. The counts sync through the `reading` table, a row per device per
 day, so two phones add up rather than overwrite each other.
 
@@ -816,7 +828,9 @@ grammar topics later in the course. The usual vocabulary requirement
 applies. The lesson reference lists related texts and sample sentences.
 Grammar progress travels with reading through the `reading` table, so every
 device shows the same lessons learned and due, and continues a lesson from
-the last finished step.
+the last finished step. A lesson's row is sent when anything in it changes,
+its test, its review dates or its day log, so a mixed review reaches the
+other devices too.
 
 Lessons live in `grammar/<language>/<topic id>.json` and are listed in
 `grammar/index.json`. Guided steps reference example and exercise IDs

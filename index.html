@@ -433,6 +433,20 @@
   .chart.chart-days span { text-align:center; }
   .chart.chart-days > button.on span { color:var(--text); text-decoration:underline 2px; text-underline-offset:3px; }
   .day-detail { margin-top:10px; font-size:13.5px; line-height:1.5; color:var(--muted); }
+  /* what was read or studied on which day, folded until tapped */
+  .history { margin-top:14px; border-top:1px solid var(--border); padding-top:12px; }
+  .history > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px;
+    font-weight:700; font-size:14.5px; color:var(--primary-text); }
+  .history > summary::-webkit-details-marker { display:none; }
+  .history > summary small { color:var(--muted); font-weight:500; }
+  .history > summary::after { content:"▾"; margin-left:auto; transition:transform .2s; }
+  .history[open] > summary::after { transform:rotate(180deg); }
+  .history-day { margin:16px 0 2px; font-size:11.5px; font-weight:800; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--faint); }
+  .history-row { padding:8px 0; border-bottom:1px solid var(--border); cursor:pointer; }
+  .history-row:last-child { border-bottom:0; }
+  .history-row b { display:block; font-size:14.5px; color:var(--text); }
+  .history-row span { display:block; font-size:13px; line-height:1.4; color:var(--muted); margin-top:1px; }
   .day-detail b { color:var(--text); }
   .study-facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
   .study-facts div { background:var(--surface2); border-radius:12px; padding:10px 12px; font-size:13px;
@@ -2509,9 +2523,10 @@ function todaysPath() {
   }
 
   const practised = did("sentences") + did("practice");
-  const theme = sentenceTopicToday(topics);
+  const sentenceTopic = sentenceTopicToday(topics), theme = sentenceTopic?.entry;
   steps.push({ kind: "Sentences", icon: "write", colour: "var(--a-practice)", title: `Build ${PATH_PRACTICE} sentences`,
-    detail: theme ? `On today's grammar: ${theme.title_target}` : "Free practice counts too",
+    detail: theme ? `${sentenceTopic.today ? "On today's grammar" : "On your latest lesson"}: ${theme.title_target}`
+      : "Free practice counts too",
     next: theme ? `Another round on ${theme.title_target}` : "Another round, or free practice", more: "Another round",
     have: Math.min(practised, PATH_PRACTICE), goal: PATH_PRACTICE, minutes: 4,
     go: theme ? () => sentenceTopicRound(theme) : sentencePracticeScreen });
@@ -2772,13 +2787,23 @@ function grammarQuestTopics(topics) {
   };
 }
 
-/* The grammar topic the sentences of the day practise: the one studied
-   today, or else the one the grammar quest leads to. */
+/* The grammar the sentences of the day practise: a lesson learned today,
+   or one being learned (its steps studied today, the test not passed yet).
+   A review or practice of an older lesson is not new grammar, and a lesson
+   not begun has nothing to build on, so failing those it is the lesson
+   learned last. { entry, today } or null. */
 function sentenceTopicToday(topics) {
-  const studied = topics.filter(topic => agoDay(grammarProgressOf(topic.id)?.last_studied || "") === "today")
-    .sort((a, b) => grammarProgressOf(b.id).last_studied.localeCompare(grammarProgressOf(a.id).last_studied))[0];
-  const { lesson, review } = grammarQuestTopics(topics);
-  return studied || lesson || review || null;
+  const today = todayStr();
+  const newest = (rows, stamp) => rows.sort((a, b) => stamp(b[1]).localeCompare(stamp(a[1])))[0]?.[0] || null;
+  const rows = topics.map(entry => [entry, grammarProgressOf(entry.id)]).filter(([, p]) => isRecord(p));
+  const learnedToday = newest(rows.filter(([, p]) => p.completed_at && localDayFromStamp(p.completed_at) === today),
+    p => p.completed_at);
+  const learningToday = newest(rows.filter(([, p]) => !p.completed_at && p.last_studied &&
+    localDayFromStamp(p.last_studied) === today), p => p.last_studied);
+  const entry = learnedToday || learningToday;
+  if (entry) return { entry, today: true };
+  const last = newest(rows.filter(([, p]) => p.completed_at), p => p.completed_at);
+  return last ? { entry: last, today: false } : null;
 }
 // a round of sentences on one grammar topic, each asking for that topic's word
 async function sentenceTopicRound(entry) {
@@ -3167,13 +3192,34 @@ function practiceNote(card, right) {
     : "Not yet. It comes back on its next date.";
 }
 
+/* The words answered by tapping (sorting, flashcards) come first, then the
+   ones to type, so the keyboard comes up once rather than on and off. Each
+   group keeps the session's order; a missed tapped word comes back before
+   the typing starts. */
+const TAP_MODES = new Set(["triage", "flash_it_en", "flash_en_it"]);
+const tappedCard = card => TAP_MODES.has(modeFor(card));
+let tapEnd = 0;                  // where the typed words begin in the queue
+function tapsFirst(cards) {
+  const taps = cards.filter(tappedCard);
+  tapEnd = taps.length;
+  return [...taps, ...cards.filter(card => !tappedCard(card))];
+}
+function comeBack(card, tag) {
+  const early = index < tapEnd && tappedCard(card);
+  const at = early ? tapEnd : queue.length;
+  if (early) tapEnd++;
+  queueTag.length = Math.max(queueTag.length, queue.length);
+  queue.splice(at, 0, card);
+  queueTag.splice(at, 0, tag);
+}
+
 // where the cross in the session bar goes: home, or back to a text whose
 // words were being learnt, or to the free-practice menu
 let quitTo = null;
 function start(kind) {
   filter = kind;
   if (kind && kind.learn) addTextWords(kind.learn.book, kind.learn.t);
-  queue = buildQueue(kind);
+  queue = tapsFirst(buildQueue(kind));
   index = 0; queueTag = []; retries = new Map(); practising = false; lastMiss = false;
   results = { seen: 0, correct: 0, boxes: 0, levels: 0, again: 0, met: [] };
   quitTo = kind && kind.learn ? () => openText(kind.learn.book, kind.learn.t, kind.learn.options) : null;
@@ -3289,8 +3335,7 @@ function finish(card, message, correct, moved) {
   const tries = retries.get(card) || 0;
   if (lastMiss && tries < RETRY_LIMIT) {
     retries.set(card, tries + 1);
-    queueTag[queue.length] = "again";
-    queue.push(card);
+    comeBack(card, "again");
   }
   practising = false;
   save();
@@ -8224,11 +8269,14 @@ async function syncReading(target, cfg) {
     const resetAt = grammarResetAt(g);
     if (resetAt) add(`grammar-reset:${me}:${id}`, resetAt, { reset_at: resetAt });
     const assessment = grammarAssessment(g);
-    if (assessment) add(resetAt ? `grammar-test:${me}:${id}` : "grammar:" + id, assessment.last_tested, assessment);
+    // a mixed review changes the dates and the log but not the test's time
+    if (assessment) add(resetAt ? `grammar-test:${me}:${id}` : "grammar:" + id,
+      grammarRowStamp(assessment) || assessment.last_tested, assessment);
     const stepsAt = me && (g?.step_updates ? g.step_updates[me] : g?.last_studied);
     if (stepsAt && g.steps_done)
       add(`grammar-steps:${me}:${id}`, stepsAt, {
-        last_studied: stepsAt, steps_done: g.steps_done, ...(resetAt ? { reset_at: resetAt } : {})
+        last_studied: stepsAt, steps_done: g.steps_done, ...(resetAt ? { reset_at: resetAt } : {}),
+        ...(Array.isArray(g.history) ? { history: g.history } : {})
       });
   }
   const myDays = me && isRecord(target.studies) && isRecord(target.studies[me]) ? target.studies[me] : {};
@@ -8299,7 +8347,7 @@ async function syncReading(target, cfg) {
       if (kind === "grammar-reset") incoming = { reset_at: resetAt };
       if (kind === "grammar-steps") incoming = {
         last_studied: stepsAt, steps_done: st.steps_done, step_updates: { [device]: stepsAt },
-        ...(resetAt ? { reset_at: resetAt } : {})
+        ...(resetAt ? { reset_at: resetAt } : {}), ...(Array.isArray(st.history) ? { history: st.history } : {})
       };
       const merged = mergeGrammarTopic(mine, incoming);
       if (JSON.stringify(merged) !== JSON.stringify(mine)) {
@@ -8937,7 +8985,96 @@ function readingProgress() {
     card.appendChild(el("div", "day-detail", `Last: <b>${esc(last.title)}</b>` +
       (d.total ? `, ${d.score} of ${d.total}` : "") + `, ${agoDay(d.at)}`));
   }
+  const days = groupByDay(finished.filter(t => typeof r.done[t.id].at === "string").map(t => {
+    const d = r.done[t.id];
+    return { at: d.at, title: t.title,
+      detail: [t.level, d.total ? `${d.score} of ${d.total} questions right` : "read"].filter(Boolean).join(" · "),
+      onTap: () => openText(book, t) };
+  }));
+  if (days.length) card.appendChild(historyCard("Texts by day", days));
   return card;
+}
+
+/* A folded list of what was done on which day, newest first: days is
+   [[day, [{ title, detail, onTap }]]]. */
+const HISTORY_DAYS = 21;
+function dayHeading(day) {
+  if (day === todayStr()) return "Today";
+  if (day === plusDays(-1)) return "Yesterday";
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+}
+function historyCard(label, days) {
+  const box = el("details", "history");
+  const count = days.reduce((n, [, rows]) => n + rows.length, 0);
+  box.appendChild(el("summary", "", `${esc(label)} <small>${days.length} day${days.length === 1 ? "" : "s"}</small>`));
+  for (const [day, rows] of days.slice(0, HISTORY_DAYS)) {
+    box.appendChild(el("div", "history-day", esc(dayHeading(day))));
+    for (const row of rows) {
+      const line = el("div", "history-row", `<b>${esc(row.title)}</b><span>${esc(row.detail)}</span>`);
+      line.setAttribute("role", "button"); line.tabIndex = 0;
+      line.addEventListener("click", row.onTap);
+      line.addEventListener("keydown", event => { if (event.key === "Enter") row.onTap(); });
+      box.appendChild(line);
+    }
+  }
+  box.dataset.count = count;
+  return box;
+}
+const groupByDay = rows => {
+  const days = new Map();
+  for (const row of rows.sort((a, b) => b.at.localeCompare(a.at))) {
+    const day = localDayFromStamp(row.at);
+    if (!day) continue;
+    if (!days.has(day)) days.set(day, []);
+    days.get(day).push(row);
+  }
+  return [...days];
+};
+// a lesson's log, or for a record from before the log, what its dates say
+function grammarEvents(progress) {
+  if (Array.isArray(progress.history) && progress.history.length) return progress.history;
+  const events = [];
+  if (progress.completed_at) events.push(progress.completed_at === progress.last_tested
+    ? [progress.completed_at, "learned", progress.last_scored_correct, progress.last_scored_total, 0, progress.last_score]
+    : [progress.completed_at, "learned"]);
+  if (progress.last_tested && progress.last_tested !== progress.completed_at)
+    events.push([progress.last_tested, "test", progress.last_scored_correct, progress.last_scored_total, 0, progress.last_score]);
+  if (progress.last_review?.at) events.push([progress.last_review.at, "review", progress.last_review.right, progress.last_review.total]);
+  if (progress.last_studied && !events.some(event => event[0] === progress.last_studied))
+    events.push([progress.last_studied, "studied"]);
+  return events.filter(event => typeof event[0] === "string");
+}
+function grammarEventText([, kind, right, total, step, score]) {
+  const share = Number.isFinite(total) && total ? `${Math.round(100 * right / total)}%`
+    : Number.isFinite(score) ? `${score}%` : "";
+  const of = Number.isFinite(total) && total ? `${right} of ${total}` : "";
+  return kind === "step" ? `Step ${step || ""} practice${of ? `: ${of}` : ""}`.replace("Step  ", "Step ")
+    : kind === "learned" ? `Learned${share ? `: test ${share}` : ""}`
+    : kind === "test" ? `Test${share ? ` ${share}` : ""}`
+    : kind === "review" ? `Review${of ? `: ${of}` : ""}`
+    : kind === "practice" ? `Mixed practice${of ? `: ${of}` : ""}` : "Studied";
+}
+function grammarHistory(topics) {
+  const rows = [];
+  for (const entry of topics) {
+    const progress = grammarProgressOf(entry.id);
+    if (!isRecord(progress)) continue;
+    const byDay = new Map();
+    for (const event of grammarEvents(progress)) {
+      const day = localDayFromStamp(event[0]);
+      if (!day) continue;
+      if (!byDay.has(day)) byDay.set(day, []);
+      byDay.get(day).push(event);
+    }
+    for (const [, events] of byDay) {
+      events.sort((a, b) => a[0].localeCompare(b[0]));
+      rows.push({ at: events.at(-1)[0], title: entry.title_target || entry.title_en || entry.id,
+        detail: events.map(grammarEventText).join(" · "),
+        onTap: () => { grammarBackTo = progressScreen; grammarTopicScreen(entry); } });
+    }
+  }
+  return groupByDay(rows);
 }
 
 /* Grammar: lessons learned, waiting for review, and the scores. */
@@ -8982,6 +9119,8 @@ function grammarProgress() {
     card.appendChild(el("div", "day-detail", `Last: <b>${esc(t.title_en || t.title_target || t.id)}</b>` +
       (p.last_score !== undefined ? `, ${p.last_score}%` : "") + `, ${agoDay(p.last_studied)}`));
   }
+  const days = grammarHistory(topics);
+  if (days.length) card.appendChild(historyCard("Lessons by day", days));
   return card;
 }
 
@@ -9587,6 +9726,28 @@ function grammarProgressRecord(topicId) {
   if (!state.grammar.topics[topicId]) state.grammar.topics[topicId] = {};
   return state.grammar.topics[topicId];
 }
+/* What was done with a lesson and when, for Progress: a step's practice,
+   a test (or the one that taught it), a review, mixed practice. The last
+   GRAMMAR_HISTORY_MAX entries travel with the lesson's record. */
+const GRAMMAR_HISTORY_MAX = 40;
+function grammarLog(progress, kind, right, total, step) {
+  progress.history = [...(Array.isArray(progress.history) ? progress.history : []),
+    [nowStr(), kind, right, total, ...(step ? [step] : [])]].slice(-GRAMMAR_HISTORY_MAX);
+}
+function mergeGrammarHistory(...lists) {
+  const seen = new Set();
+  return lists.flatMap(list => Array.isArray(list) ? list : [])
+    .filter(entry => Array.isArray(entry) && typeof entry[0] === "string" && typeof entry[1] === "string")
+    .sort((x, y) => x[0].localeCompare(y[0]))
+    .filter(entry => { const key = entry[0] + entry[1]; return !seen.has(key) && seen.add(key); })
+    .slice(-GRAMMAR_HISTORY_MAX);
+}
+// when a lesson's record last changed: its test, its review dates, its log
+function grammarRowStamp(progress) {
+  return [progress.last_tested, progress.review_updated_at, progress.last_review?.at,
+    Array.isArray(progress.history) ? progress.history.at(-1)?.[0] : ""]
+    .filter(stamp => typeof stamp === "string").sort().at(-1) || "";
+}
 function grammarResetAt(progress) {
   const stamp = progress?.reset_at;
   return typeof stamp === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}$/.test(stamp) ? stamp : "";
@@ -9622,6 +9783,9 @@ function mergeGrammarTopic(local, incoming) {
       if (okDevice(device) && typeof when === "string" && when > (stepUpdates[device] || ""))
         stepUpdates[device] = when;
   if (Object.keys(stepUpdates).length) result.step_updates = stepUpdates;
+  const history = mergeGrammarHistory(a.history, b.history);
+  if (history.length) result.history = history;
+  else delete result.history;
   if (!tests.length) return result;
   if (tests.some(test => Number.isFinite(test.best_score)))
     result.best_score = Math.max(...tests.map(test => Number.isFinite(test.best_score) ? test.best_score : 0));
@@ -11163,6 +11327,8 @@ function grammarStepSummary() {
   progress.steps_done = { ...(progress.steps_done || {}), [key]: done };
   progress.last_studied = nowStr();
   progress.step_updates = { ...(progress.step_updates || {}), [deviceId()]: progress.last_studied };
+  const firstGo = results.filter(result => !result.again && result.scored);
+  grammarLog(progress, "step", firstGo.filter(result => result.correct).length, firstGo.length, stepIndex + 1);
   logStudy("grammar", results.length, results.filter(r => r.correct || r.self_correct).length);
   save();
   autoSync("grammar step");
@@ -11218,6 +11384,7 @@ function grammarSummary() {
     progress.next_due = todayStr();
     progress.review_updated_at = progress.last_tested;
   }
+  grammarLog(progress, mastered && !alreadyLearned ? "learned" : "test", correct, scored.length);
   logStudy("grammar", run.results.length, run.results.filter(r => r.correct || r.self_correct).length);
   save();
   autoSync("grammar lesson");            // so the other devices see it too
@@ -11389,8 +11556,11 @@ function grammarMixedSummary() {
     const topic = [...run.owner.values()].find(own => own.entry === entry)?.topic;
     return { entry, topic, right: mine.filter(result => result.correct).length, total: mine.length };
   }).filter(row => row.total);
-  if (!run.practice) for (const row of rows) {
+  if (run.practice) for (const row of rows)
+    grammarLog(grammarProgressRecord(row.entry.id), "practice", row.right, row.total);
+  else for (const row of rows) {
     const progress = grammarProgressRecord(row.entry.id);
+    grammarLog(progress, "review", row.right, row.total);
     const wrong = row.total - row.right;
     row.outcome = wrong === 0 ? "perfect" : wrong === 1 && row.total >= 3 ? "pass" : "fail";
     grammarReschedule(progress, row.topic?.mastery?.review_intervals_days, row.outcome);
@@ -11400,7 +11570,7 @@ function grammarMixedSummary() {
   const right = run.results.filter(result => result.correct).length;
   logStudy("grammar", run.results.length, right);
   save();
-  if (!run.practice) autoSync("grammar review");
+  autoSync(run.practice ? "grammar practice" : "grammar review");
   setProgress("", 1); chrome(false); quitTo = null; grammarRun = null;
 
   const score = run.results.length ? Math.round(100 * right / run.results.length) : 0;

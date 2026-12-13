@@ -239,6 +239,7 @@
   .hero .big { font-family:var(--display); font-size:64px; font-weight:800; line-height:1;
     letter-spacing:-.03em; margin-top:14px; }
   .hero .big svg { width:52px; height:52px; stroke-width:2.6; }
+  .hero .big small { font-size:30px; font-weight:800; opacity:.72; margin-left:4px; }
   .hero .label { font-size:16px; font-weight:600; margin-top:6px; opacity:.92; }
   .hero .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
   .chip { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:99px;
@@ -819,6 +820,14 @@
   .before { background:var(--primary-soft); border-color:transparent; box-shadow:none; line-height:1.5; }
   .before .label { font-size:12.5px; font-weight:800; text-transform:uppercase; letter-spacing:.08em;
     color:var(--primary-text); margin-bottom:6px; }
+  .before > summary { list-style:none; cursor:pointer; display:flex; align-items:baseline; flex-wrap:wrap;
+    gap:2px 10px; }
+  .before > summary::-webkit-details-marker { display:none; }
+  .before > summary .label { margin:0; }
+  .before > summary::after { content:"▾"; margin-left:auto; color:var(--primary-text); transition:transform .2s; }
+  .before[open] > summary { margin-bottom:10px; }
+  .before[open] > summary::after { transform:rotate(180deg); }
+  .before-sum { color:var(--muted); font-size:13.5px; }
   .recall { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .recall button { min-height:0; padding:6px 12px; border-radius:99px; font-size:14px;
     background:var(--surface); box-shadow:none; }
@@ -1958,7 +1967,7 @@ function streak(byDay) {
 const STUDY_KINDS = ["reading", "grammar", "sentences", "practice", "songs", "listening"];
 const ACTIVITY = [["words", "Words", "var(--a-words)"], ["reading", "Reading", "var(--a-reading)"],
   ["practice", "Sentences & practice", "var(--a-practice)"], ["grammar", "Grammar", "var(--a-grammar)"],
-  ["songs", "Songs", "var(--a-songs)"]];
+  ["songs", "Listening", "var(--a-songs)"]];
 const okDevice = id => /^[a-z0-9]{6,32}$/.test(id || "");
 const okDay = day => /^\d{4}-\d\d-\d\d$/.test(day || "");
 const isRecord = value => !!value && typeof value === "object" && !Array.isArray(value);
@@ -2113,7 +2122,8 @@ function tabBar(active) {
   const next = left[0];
   // a grammar lesson due for review comes first: it is not a quest of its own
   const bonus = !next && (steps.find(step => step.reviewFirst && step.bonus) || steps.find(step => step.bonus));
-  const due = state && state.cards ? counts().due : 0;
+  const review = steps.find(step => step.go === startTodayReview);
+  const due = review ? Math.max(0, review.goal - review.have) : 0;
   const cfg = cloudSettings();
   const stuck = !!(cfg.url && pendingSync && autoFailedAt);
   const tab = (id, label, go, badge, colour) => {
@@ -2135,7 +2145,7 @@ function tabBar(active) {
   go.addEventListener("click", () => next ? next.go() : bonus ? (bonus.moreGo || bonus.go)() : home());
   return [
     tab("home", "Today", home, left.length ? String(left.length) : "", "#ffb347"),
-    tab("study", "Study", studyScreen, due ? (due > 99 ? "99+" : String(due)) : "", "var(--a-words)"),
+    tab("study", "Study", studyScreen, due ? String(due) : "", "var(--a-words)"),
     go,
     tab("progress", "Progress", progressScreen, "", ""),
     tab("more", "More", moreScreen, stuck ? "!" : "", "var(--bad)")
@@ -2966,17 +2976,28 @@ function wordsHub() {
   const c = counts();
   const hero = el("div", "hero");
   const today = dayTotal(activityDays().get(todayStr()));
+  const review = c.due ? todayWordReview() : null;
+  const leftToday = review ? review.goal - review.have : 0;
+  const dueChip = `<span class="chip">${c.due} due in all</span>`;
   hero.innerHTML = `<div class="hero-top"><span>Your words</span></div>` +
-    (c.due
+    (leftToday > 0
+      ? `<div class="big">${review.have}<small> of ${review.goal}</small></div>` +
+        `<div class="label">reviewed for today's goal</div>`
+      : review && review.goal
+      ? `<div class="big">${icon("check")}</div><div class="label">Today's goal is done. More if you like.</div>`
+      : c.due
       ? `<div class="big">${c.due}</div><div class="label">${
           c.due === 1 ? "word is" : "words are"} ready to review</div>`
       : `<div class="big">${icon("check")}</div><div class="label">${
           c.s0 ? "All caught up. Learn some new words?" : "All caught up. Come back tomorrow."}</div>`) +
-    `<div class="chips"><span class="chip">${icon("bolt")}${today} answered today</span></div>`;
+    `<div class="chips"><span class="chip">${icon("bolt")}${today} answered today</span>${
+      review && review.goal ? dueChip : ""}</div>`;
   if (c.due) {
-    // the usual session, or the same due words in your own order and choice
+    // today's goal first, then the usual session; or the due words in your
+    // own order and choice
     const actions = el("div", "hero-actions");
-    actions.append(button("Start session", "", () => start(null)),
+    actions.append(leftToday > 0 ? button(review.filtered ? "Today's review" : "Start session", "", startTodayReview)
+                     : button(`Another ${Math.min(sessionSize(), c.due)}`, "", () => start(null)),
                    button(icon("sort") + "Sort & filter", "alt", sortFilterScreen));
     hero.appendChild(actions);
   } else if (c.s0) hero.appendChild(button("Learn new words", "", () => startNewWords(newWordsPerDay())));
@@ -4074,8 +4095,14 @@ function readText(book, t, { grammarTopic } = {}) {
   if (grammarTopic) readSession.grammar = { enabled: true, topic: grammarTopic };
   const grammar = readSession.grammar ||= { enabled: false, topic: "" };
   const index = cardIndex();
-  const before = el("div", "card before",
-    `<div class="label">Before you read</div><div>${esc(t.before)}</div>`);
+  // folded to one line, so the text itself is on the first screen; opened,
+  // it holds the question to think about and the words from earlier texts
+  const before = el("details", "card before");
+  before.open = !!readSession.beforeOpen;
+  before.addEventListener("toggle", () => { readSession.beforeOpen = before.open; });
+  const beforeSummary = el("summary");
+  before.appendChild(beforeSummary);
+  if (t.before) before.appendChild(el("div", "", esc(t.before)));
   // the Reader at Work habit: words from earlier texts are met again, and
   // checked here before they turn up in the text
   const old = contentFirst(book, t.again).slice(0, 10);
@@ -4104,6 +4131,12 @@ function readText(book, t, { grammarTopic } = {}) {
     line.appendChild(button("Review them first", "small soft", () => start({ learn: { book, t } })));
     before.appendChild(line);
   }
+  const inside = [t.before ? "a question" : "",
+    old.length ? `${old.length} word${old.length === 1 ? "" : "s"} to recall` : "",
+    warm ? `${warm} due or new` : ""].filter(Boolean);
+  if (!inside.length) before.hidden = true;
+  beforeSummary.innerHTML = `<span class="label">Before you read</span>` +
+    `<span class="before-sum">${esc(inside.join(" · "))}</span>`;
   const key = el("div", "key reading-key",
     '<span><i class="k-new">new</i>key word</span><span><i class="k-old">met</i>from before</span>' +
     '<span><i class="k-mine">word</i>in your words</span><span>Tap any word</span>');
@@ -4774,6 +4807,15 @@ function rememberSong(record) {
   savePrefs();
 }
 
+/* A few well-known, clearly sung songs to start with, for an empty Songs
+   page: title, artist, and the search that finds them on LRCLIB. */
+const STARTER_SONGS = {
+  it: [["L'italiano", "Toto Cutugno"], ["Felicità", "Al Bano & Romina Power", "Felicita Al Bano Romina"],
+       ["Azzurro", "Adriano Celentano"], ["La solitudine", "Laura Pausini"],
+       ["Nel blu dipinto di blu", "Domenico Modugno"], ["Buonanotte fiorellino", "Francesco De Gregori"]],
+  tr: [["Şımarık", "Tarkan"], ["Kuzu Kuzu", "Tarkan"], ["Hadi Bakalım", "Sezen Aksu"], ["Firuze", "Sezen Aksu"],
+       ["Bir Derdim Var", "mor ve ötesi", "Bir Derdim Var"], ["Araba", "Mustafa Sandal"]]
+};
 async function songScreen() {
   chrome(false); setProgress("", 0); quitTo = null;
   const language = languageName(speechLang()) || "your language";
@@ -4832,11 +4874,18 @@ async function songScreen() {
       `Find a song and follow its lyrics with your ${esc(language)} words marked. ` +
       "Play the song anywhere you like: YouTube, Spotify or the radio."),
     field("Song", input), results];
+  // this device's recent songs, then the songs played on your other devices
   const recent = prefs.songs?.recent || [];
-  if (recent.length) {
+  const kept = new Set(recent.map(song => String(song.id)));
+  const elsewhere = Object.values(isRecord(state.songs) ? state.songs : {})
+    .filter(song => isRecord(song) && song.id && !okVideoId(song.id) && !kept.has(String(song.id)))
+    .sort((a, b) => (b.at || "").localeCompare(a.at || ""))
+    .map(song => ({ id: song.id, track: song.track || "A song", artist: song.artist || "", played: true }));
+  const mine = [...recent, ...elsewhere].slice(0, 12);
+  if (mine.length) {
     const head = sectionHead("Recent songs");
     const list = el("div", "list");
-    for (const song of recent) {
+    for (const song of mine) {
       const row = listItem({
         lead: icobox("music"), title: esc(song.track), detail: esc(song.artist || ""),
         onTap: async () => {
@@ -4851,6 +4900,7 @@ async function songScreen() {
           }
         }
       });
+      if (song.played) { list.appendChild(row); continue; }
       // the cross takes the song off this list; its scores and timing stay
       const remove = button(icon("close"), "song-remove", event => {
         event.stopPropagation();
@@ -4866,6 +4916,16 @@ async function songScreen() {
       list.appendChild(row);
     }
     nodes.push(head, list);
+  } else if (STARTER_SONGS[speechLang().slice(0, 2)]) {
+    // nothing played yet: a few slow, clearly sung songs to start with
+    const list = el("div", "list");
+    for (const [track, artist, query] of STARTER_SONGS[speechLang().slice(0, 2)])
+      list.appendChild(listItem({
+        lead: icobox("music", "var(--a-songs)"), title: esc(track), detail: esc(artist), end: icon("chevron"),
+        onTap: () => { input.value = query || `${track} ${artist}`; search(); }
+      }));
+    nodes.push(sectionHead("To start with"),
+      el("div", "muted song-note", "Well-known songs, sung clearly. Tap one to find its lyrics."), list);
   }
   nodes.push(el("div", "muted song-note", "Lyrics come from LRCLIB (lrclib.net), a free lyrics service. " +
     "They are fetched when you open a song and are not kept."));
@@ -8679,7 +8739,7 @@ function progressScreen() {
         sectionHead("Reading", "Open", () => readScreen()), readingProgress(),
         sectionHead("Grammar", "Open", grammarScreen), grammarProgress(),
         sectionHead("Sentences & practice"), practiceProgress(days),
-        sectionHead("Songs", "Open", songScreen), songsProgress()], tabBar("progress"));
+        sectionHead("Listening", "Open", listeningChoice), songsProgress()], tabBar("progress"));
 }
 
 /* The last fortnight: a column a day, a colour a study. Tap a day for its
@@ -8860,15 +8920,18 @@ function songsProgress() {
     .sort((a, b) => (b.at || "").localeCompare(a.at || ""));
   if (!songs.length) {
     const card = el("div", "card");
-    card.appendChild(el("div", "muted", "Play one of a song’s games and its best scores show here."));
+    card.appendChild(el("div", "muted", "Play one of a song’s or a video’s games and its best scores show here."));
     return card;
   }
   const wrap = el("div");
   const plays = songs.reduce((n, s) => n + Object.values(s.games || {}).reduce((m, g) => m + (g.plays || 0), 0), 0);
   const summary = el("div", "card");
   wrap.appendChild(summary);
-  summary.appendChild(facts([[songs.length, songs.length === 1 ? "song practised" : "songs practised"],
-                          [plays, plays === 1 ? "game played" : "games played"]]));
+  const videos = songs.filter(song => okVideoId(song.id)).length, tunes = songs.length - videos;
+  summary.appendChild(facts([
+    ...(tunes || !videos ? [[tunes, tunes === 1 ? "song practised" : "songs practised"]] : []),
+    ...(videos ? [[videos, videos === 1 ? "video practised" : "videos practised"]] : []),
+    [plays, plays === 1 ? "game played" : "games played"]]));
   const list = el("div", "list");
   for (const song of songs.slice(0, 8)) {
     const best = SONG_GAMES.filter(([game]) => Array.isArray((song.games || {})[game]?.best))
@@ -10525,8 +10588,15 @@ function grammarHint(exercise, feedback, at) {
   return Math.min(at + 1, hints.length);
 }
 function grammarAdvance(result) {
-  grammarRun.results.push({ id: grammarRun.items[grammarRun.index].id, ...result });
-  grammarRun.index++;
+  const run = grammarRun;
+  const exercise = run.items[run.index];
+  run.firstCount ??= run.items.length;
+  const again = run.index >= run.firstCount;
+  run.results.push({ id: exercise.id, ...result, ...(again ? { again: true } : {}) });
+  // in practice a question missed on the first try comes back once at the
+  // end of the step, as missed words come back at the end of a round
+  if (!run.isTest && !again && result.scored && !result.correct) run.items = [...run.items, exercise];
+  run.index++;
   grammarNext();
 }
 function grammarNext() {
@@ -10548,8 +10618,9 @@ function grammarNext() {
 }
 function grammarQuestionHead() {
   const { topic, plan, isTest, stepIndex } = grammarRun;
+  const again = grammarRun.firstCount !== undefined && grammarRun.index >= grammarRun.firstCount;
   return isTest ? pageHead("Final test", topic.topic.title_en)
-    : pageHead(plan.steps[stepIndex].title, `Step ${stepIndex + 1} practice`);
+    : pageHead(plan.steps[stepIndex].title, `Step ${stepIndex + 1} practice${again ? " · once more" : ""}`);
 }
 function grammarTestChoice(exercise, card) {
   const options = el("div", "grammar-options");
@@ -10863,11 +10934,14 @@ function grammarStepSummary() {
   save();
   autoSync("grammar step");
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
-  const firstTry = results.filter(result => result.correct).length;
+  const first = results.filter(result => !result.again), repeats = results.filter(result => result.again);
+  const firstTry = first.filter(result => result.correct).length;
   const nextStep = stepIndex + 1;
   const hasNext = nextStep < plan.steps.length;
   show([pageHead("Step complete", step.title),
-    el("div", "card grammar-step-copy", `${firstTry} of ${results.length} correct on the first try.`),
+    el("div", "card grammar-step-copy", `${firstTry} of ${first.length} correct on the first try.` +
+      (repeats.length ? ` ${repeats.length === 1 ? "The one you missed" : "The ones you missed"} came back: ` +
+        `${repeats.filter(result => result.correct).length} of ${repeats.length} right the second time.` : "")),
     button("Review this step", "soft", () => grammarStepScreen(plan, stepIndex)),
     button(icon("write") + "Build sentences on this", "soft", () => sentenceTopicRound(plan.entry))],
     [button("Lesson", "back", () => grammarTopicScreen(plan.entry, plan.topic)),
@@ -11402,15 +11476,16 @@ function sentenceQuestion(task) {
     /\.3pl\.(?:affirmative|negative)$/u.test(focus.form_key || "") &&
     focus.surface.match(/l[ae]r$/u)?.[0];
   const explicitPlural = pluralEnding && focus.answers.every(answer => answer.endsWith(pluralEnding));
+  // the task first, in few words; how to drag only on a round's first sentence
   const instruction = el("div", "instruction", (formMode
     ? (choosing
-        ? `Choose <b>${esc(focus.cue_en)}</b>, then use every piece.`
-        : `Type <b>${esc(focus.cue_en)}</b> in the piece marked “${esc(focus.base)}”, and use every piece.`) +
+        ? `Put the pieces in order, choosing <b>${esc(focus.cue_en)}</b>.`
+        : `Put the pieces in order. In “${esc(focus.base)} →”, type <b>${esc(focus.cue_en)}</b>.`) +
       (explicitPlural ? ` Include the plural ending -${pluralEnding}.` : "")
     : extras.length
-      ? `Tap the pieces to build the sentence. ${extras.length === 1 ? "One piece does" : "Two pieces do"} not belong.`
-      : "Tap every piece to build the target-language sentence.") +
-    " Drag a piece to put it between two others.");
+      ? `Put the pieces in order. ${extras.length === 1 ? "One piece does" : "Two pieces do"} not belong.`
+      : "Put the pieces in order.") +
+    (sentenceRound && sentenceRound.i > 0 ? "" : " Drag a piece to move it between two others."));
   // The word to type is typed in its own piece, in the sentence: tap it in
   // the bank and it goes into the sentence with the keyboard up, so the
   // English and the sentence stay in sight while typing.

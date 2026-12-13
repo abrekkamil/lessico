@@ -205,8 +205,8 @@ The language and the sync button sit at the top of Today.
 **The dock** along the bottom has five places. **Today** shows how many
 quests are left. **Study** holds every study on one page, a tile each in its
 colour: Words, Reading, Grammar, Songs, Videos, Sentences, Free practice, the grammar
-tables and Add a word; its badge is the words due, and it stays lit inside
-any study's page. **Next**, in the middle, starts the next quest of
+tables and Add a word; its badge is the word reviews left for today's goal,
+and it stays lit inside any study's page. **Next**, in the middle, starts the next quest of
 the day from anywhere, in that quest's colour. Once all six are done it
 offers the most useful extra round and names it: a grammar lesson due for
 review (**Review**), the words still due (**951 due**), then the next grammar
@@ -216,8 +216,9 @@ lesson (**Lesson 3**), the **Next text**, or **A song**.
 sync has failed. A screen opened from a page (songs, settings, sorting…)
 goes back to that page.
 
-**Words** has the due count with two ways through it, **Start session** and
-**Sort & filter**, a tile for each exercise, **All your words**, Free
+**Words** leads with today's review goal (*0 of 30 reviewed*), with every
+due word as a smaller count beside it, and two ways through them, **Start
+session** (today's goal; once it is met, **Another 30**) and **Sort & filter**, a tile for each exercise, **All your words**, Free
 practice, Add a word and the word ladder.
 
 **Start session** takes the oldest due words first (up to half of it words
@@ -243,13 +244,13 @@ Progress are tappable too.
 
 Progress covers every study, not only words. The streak counts a day with
 any practice. **Last 14 days** stacks each day's answers by study (words,
-reading, sentences and free practice, grammar, songs); tap a day for its
+reading, sentences and free practice, grammar, listening to songs and videos); tap a day for its
 numbers. Below the word ladder and boxes come **Reading** (texts finished per
 level, questions right, words added while reading, the last text), **Grammar**
 (lessons learned, due for review and in progress, average best test),
 **Sentences & practice** (sentences built and free practice answers, with how
-many were right) and **Songs** (each song or video played, with its best score in
-every game). Sentences, free practice and song games are counted from this
+many were right) and **Listening** (the songs and the videos practised, each
+with its best score in every game). Sentences, free practice and song games are counted from this
 version on. The counts sync through the `reading` table, a row per device per
 day, so two phones add up rather than overwrite each other.
 
@@ -400,7 +401,10 @@ through [LRCLIB](https://lrclib.net), a free public lyrics service that
 answers the browser directly (no key, no server). The lyrics are fetched
 when a song is opened and are never stored: only the titles of the last
 twelve songs stay on the device, to reopen them. The cross beside a recent
-song takes it off that list (its scores and timing stay). LRCLIB needs the title
+song takes it off that list (its scores and timing stay). Songs played on your
+other devices join the list once they sync. Before any song has been played the
+page offers a few well-known, clearly sung songs **To start with** (titles only;
+a tap searches for them). LRCLIB needs the title
 spelt right, so when it finds nothing the screen offers **Did you mean?**:
 close titles from MusicBrainz's typo-tolerant search and from LRCLIB
 searches on single words, ranked by likeness to what was typed.
@@ -648,7 +652,9 @@ spesa*, is tapped and added as one. Its sheet also lists the words inside it
 that the text explains on their own (*öğle*, *sonra*), each ready to add, and
 the word check after a text finds such a word inside its phrase.
 The method follows exam-style reading books such as METU's *Reader at Work*:
-- **Before you read**, a question gets you thinking about the topic.
+- **Before you read**, a question gets you thinking about the topic. It is
+  folded to one line (*a question · 9 words to recall · 23 due or new*) so the
+  text starts on the first screen; tap it to open.
 - **Recycled words:** the words you met in earlier texts come back. They are
   listed so you can check you still remember them, and marked in the text.
 - **Numbered paragraphs:** each can be heard aloud or shown in English.
@@ -710,6 +716,9 @@ aldım* / *kitabı okudum*), the aorist for habits, facts and offers (*her gün
 (*yarın geleceğim*, *gelmeyecek misin?*). A lesson opens with its title and learning goals. The guided
 steps pair a short rule with a replayable build and one worked example with
 audio. The practice questions appear one at a time with hints and feedback.
+A question missed on the first try (or answered with a hint) comes back once
+at the end of the step, marked *once more*, and the step's summary says how
+it went the second time.
 Choose a question format that tests the skill. Noun gender uses choices to
 check classification and dictionary labels. Verb conjugation can ask for
 the form itself. Italian and Turkish writing fields offer clickable letters

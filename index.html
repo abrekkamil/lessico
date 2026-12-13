@@ -25,6 +25,8 @@
     --good:#0f9d63; --good-soft:rgba(16,170,110,.12);
     --bad:#e0474c; --bad-soft:rgba(224,71,76,.10);
     --warn:#e48a00; --warn-soft:rgba(245,158,11,.14);
+    /* the grammar an instruction asks for: time, negative, affirmative, question, person */
+    --k-time:#1f6fd6; --k-neg:#d33b42; --k-aff:#0f8f5a; --k-q:#b86e00; --k-person:#5b47d6;
     --masc:#2f74f0; --fem:#db3f78;
     /* one colour per rung of the ladder */
     --s0:#8a94a8; --s1:#0ea5e9; --s2:#8b5cf6; --s3:#f59e0b; --s4:#10b981;
@@ -52,6 +54,7 @@
       --good:#3ddc97; --good-soft:rgba(61,220,151,.14);
       --bad:#ff6d72; --bad-soft:rgba(255,109,114,.14);
       --warn:#fbbf24; --warn-soft:rgba(251,191,36,.15);
+      --k-time:#7aaeff; --k-neg:#ff7b80; --k-aff:#4fdc9f; --k-q:#ffc34d; --k-person:#b9a4ff;
       --masc:#78aeff; --fem:#ff80ad;
       --a-words:#4f8cff; --a-reading:#ff8a3d; --a-practice:#25c7a5; --a-grammar:#a77bff; --a-songs:#ff5c93;
       --a-new:#ffd166;
@@ -523,6 +526,14 @@
     .g-tw { --gw:#4fd6cf; } .g-tw.g-end { --gw:#f0c552; } .g-tw.g-bad { --gw:#ff7b7b; }
   }
   .g-gloss { font-style:italic; }
+  /* in an instruction or hint, the grammar asked for: coloured and underlined,
+     not a chip, so it does not look like a word of the language */
+  .g-key { color:var(--gk); font-weight:750; text-decoration:underline;
+    text-decoration-color:color-mix(in srgb, var(--gk) 55%, transparent);
+    text-decoration-thickness:2px; text-underline-offset:3px; }
+  .g-key.k-time { --gk:var(--k-time); } .g-key.k-neg { --gk:var(--k-neg); }
+  .g-key.k-aff { --gk:var(--k-aff); } .g-key.k-q { --gk:var(--k-q); }
+  .g-key.k-person { --gk:var(--k-person); }
   /* in a typed answer, the word that differs from the right answer */
   .g-miss { text-decoration:underline wavy #ff7b7b; text-decoration-thickness:1.5px; text-underline-offset:4px;
     color:var(--text); }
@@ -10432,7 +10443,28 @@ function grammarWordKind(lexicon, word) {
   if (lexicon.words.has(key) || lexicon.words.has(key + "'") || lexicon.words.has(word.toLocaleLowerCase(lexicon.lang).replace(/’/gu, "'"))) return 2;
   return lexicon.letters?.test(word) ? 2 : 0;
 }
-function grammarMarkWords(text, lexicon, { bad = false, pattern = false } = {}) {
+/* The grammar an instruction or hint asks for, so the eye goes to it: the
+   time (present, past, aorist…), negative, affirmative, a question, and the
+   person and number. "Half past four" is a time of day, not the past; "no
+   book is present" is here, not the present; a question mark is punctuation. */
+const GRAMMAR_KEYS = [
+  ["time", String.raw`(?<!\b(?:is|are|be|not|was|were) )present(?:[- ](?:continuous|progressive|indicative|tense|perfect))?(?:[- ]indicative)?|` +
+    String.raw`(?<!(?:half|quarter|minutes?|five|ten|twenty) )past(?![- ](?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|midnight|noon|\d))(?:[- ]tense)?|` +
+    String.raw`future(?:[- ]tense)?|aorist|imperfect|conditional|imperative|subjunctive`],
+  ["neg", "negative|negation|negated"],
+  ["aff", "affirmative|positive"],
+  ["q", String.raw`(?:yes\/no |direct )?questions?(?: words?| particle)?(?! marks?\b)|interrogative`],
+  ["person", String.raw`(?:first|second|third|1st|2nd|3rd)[- ]person(?:[- ](?:singular|plural))?|[123](?:sg|pl)|singular|plural|polite|formal|informal`]
+];
+const GRAMMAR_KEY = new RegExp(String.raw`(?<![\p{L}\p{N}-])(?:` +
+  GRAMMAR_KEYS.map(([kind, words]) => `(?<${kind}>${words})`).join("|") + String.raw`)(?![\p{L}\p{N}])`, "giu");
+function grammarKeys(html) {
+  return html.replace(GRAMMAR_KEY, (match, ...rest) => {
+    const groups = rest.at(-1);
+    return `<span class="g-key k-${Object.keys(groups).find(kind => groups[kind] !== undefined)}">${match}</span>`;
+  });
+}
+function grammarMarkWords(text, lexicon, { bad = false, pattern = false, keys = false } = {}) {
   const tokens = [...text.matchAll(GRAMMAR_TOKEN)].map(match => {
     let word = match[0], at = match.index;
     // an ending is written -lar; a hyphen inside a word (well-known) is English
@@ -10461,7 +10493,8 @@ function grammarMarkWords(text, lexicon, { bad = false, pattern = false } = {}) 
     i = j;
   }
   const plain = value => pattern
-    ? esc(value).replace(/(\s|^)([+·\/→=]|&#x2F;)(?=\s|$)/gu, '$1<span class="g-op">$2</span>') : esc(value);
+    ? esc(value).replace(/(\s|^)([+·\/→=]|&#x2F;)(?=\s|$)/gu, '$1<span class="g-op">$2</span>')
+    : keys ? grammarKeys(esc(value)) : esc(value);
   let out = "", at = 0;
   for (const [start, end, ending] of runs) {
     out += plain(text.slice(at, start)) +
@@ -10509,7 +10542,7 @@ function grammarStepScreen(plan, index, exampleIndex = 0) {
   const heading = pageHead(index === 0 ? "The idea" : grammarRich(step.title, plan.topic), stepLabel);
   const idea = el("div", `card grammar-step-copy grammar-idea ${grammarTone(index)}`);
   if (index === 0) idea.appendChild(el("h2", "", grammarRich(step.title, plan.topic)));
-  idea.appendChild(el("div", "", grammarRich(step.explanation, plan.topic)));
+  idea.appendChild(el("div", "", grammarRich(step.explanation, plan.topic, { keys: true })));
 
   const frames = example.build_steps || plan.builds?.[example.id];
   const build = frames?.length > 1 ? grammarExampleBuild(frames, plan.topic) : null;
@@ -10522,7 +10555,7 @@ function grammarStepScreen(plan, index, exampleIndex = 0) {
   if (!build && example.parts_target?.length)
     card.appendChild(el("div", "grammar-parts", esc(example.parts_target.join(" + "))));
   if (example.note_en)
-    card.appendChild(el("div", "note grammar-step-copy", grammarRich(example.note_en, plan.topic)));
+    card.appendChild(el("div", "note grammar-step-copy", grammarRich(example.note_en, plan.topic, { keys: true })));
   const nextExample = exampleIndex + 1;
   const back = exampleIndex > 0 ? () => grammarStepScreen(plan, index, exampleIndex - 1)
     : () => grammarTopicScreen(plan.entry, plan.topic);
@@ -10718,7 +10751,7 @@ function grammarQuestionCard(exercise) {
   if (instructionTarget)
     card.appendChild(grammarAudioRow(instructionTarget, "instruction"));
   else if (instructionEn)
-    card.appendChild(el("div", "instruction", grammarRich(instructionEn, grammarRun?.topic)));
+    card.appendChild(el("div", "instruction", grammarRich(instructionEn, grammarRun?.topic, { keys: true })));
   if (exercise.context_target)
     card.appendChild(grammarAudioRow(exercise.context_target, "context"));
   if (exercise.prompt_target)
@@ -10738,7 +10771,7 @@ function grammarHint(exercise, feedback, at) {
   const text = hints[Math.min(at, Math.max(0, hints.length - 1))];
   if (!text) return at;
   feedback.className = "grammar-feedback hint";
-  feedback.innerHTML = `<b>Hint:</b> ${grammarRich(text, grammarRun?.topic)}`;
+  feedback.innerHTML = `<b>Hint:</b> ${grammarRich(text, grammarRun?.topic, { keys: true })}`;
   feedback.classList.remove("hidden");
   return Math.min(at + 1, hints.length);
 }
@@ -10826,7 +10859,7 @@ function grammarChoiceQuestion(exercise) {
         feedback.className = "grammar-feedback bad";
         const hint = (exercise.hint_steps || [])[Math.min(attempts - 1, (exercise.hint_steps || []).length - 1)];
         feedback.innerHTML = grammarRich(option.explanation_en || exercise.feedback_wrong_en || "Not quite.", grammarRun.topic) +
-          (hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic)}` : " Try the other answer.");
+          (hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic, { keys: true })}` : " Try the other answer.");
       }
       feedback.classList.remove("hidden");
     });
@@ -11060,7 +11093,7 @@ function grammarTypedQuestion(exercise) {
     feedback.className = "grammar-feedback bad";
     feedback.innerHTML = `Not quite — try again.` +
       (marked.includes("g-miss") ? ` Look again at the underlined: ${marked}.` : "") +
-      `${hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic)}` : ""} ` +
+      `${hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic, { keys: true })}` : ""} ` +
       `${3 - attempts} ${3 - attempts === 1 ? "try" : "tries"} left.`;
     feedback.classList.remove("hidden");
     input.focus({ preventScroll:true });

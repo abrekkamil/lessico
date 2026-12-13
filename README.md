@@ -776,7 +776,15 @@ Tables, dialogues and additional examples are in **Lesson options → Lesson ref
 
 **Colour in lesson text.** Rules, steps, hints and feedback show Italian or Turkish
 words in teal (*bu*, *şu masa boş*), endings such as *-lar* or *-isc* in amber, and
-wrong forms in red, struck through. English meanings in quotes are in italics. The
+wrong forms in red, struck through. English meanings in quotes are in italics.
+A question's instruction and its hints, and each step's explanation and
+example note, underline the grammar they name, each kind in its own colour: the time (*present*, *past*, *future*, *aorist*,
+*present-continuous*) in blue, *negative* in red, *affirmative* in green, a
+*question* (*yes/no question*, *question word*) in amber, and the person and
+number (*first person singular*, *3sg*, *plural*, *polite*) in violet. They are
+underlined rather than chips, so they do not look like words of the language;
+*half past four* is a time of day, *no book is present* means here, and a
+*question mark* is punctuation, so these stay plain. The
 words come from each lesson’s own sentences, tables and vocabulary list, so English
 words such as *film* or *a* are coloured only next to other target words. In the
 Lesson reference each rule card has its own colour and number, and its common

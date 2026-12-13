@@ -259,7 +259,11 @@ any practice. **Last 14 days** stacks each day's answers by study (words,
 reading, sentences and free practice, grammar, listening to songs and videos); tap a day for its
 numbers and what they were: the texts finished, the lessons (steps, tests,
 reviews), unit reviews and challenges, and the songs and videos played that
-day, each opening with a tap. Below the word ladder and boxes come **Reading** (texts finished per
+day, each opening with a tap. Each lesson's row is labelled **Learning** (its
+steps, or a test before it was passed), **Review** (a review, or a test taken
+again once learned, as reviews were before they were mixed) or **Practice**
+(mixed practice, or a step gone over again); unit reviews and challenges are
+reviews. Below the word ladder and boxes come **Reading** (texts finished per
 level, questions right, words added while reading, the last text), **Grammar**
 (lessons learned, due for review and in progress, average best test),
 **Sentences & practice** (sentences built and free practice answers, with how
@@ -271,7 +275,13 @@ practice, tests, the day it was learned, reviews and mixed practice, with
 scores). Tap a row to open the text or lesson. A lesson keeps its last 40
 entries, and they sync with it. Sentences, free practice and song games are counted from this
 version on. The counts sync through the `reading` table, a row per device per
-day, so two phones add up rather than overwrite each other.
+day, so two phones add up rather than overwrite each other. A device's own
+rows come back to it as well, so its counts return if its copy loses them (the
+words downloaded again into a new copy); the larger count of each study wins.
+And a day never shows less reading or grammar than the finished texts and the
+lessons' logs record for it: those travel with the collection, so a text read
+or a lesson taken shows in the day's bar and counts for **Today's goal** even
+when the device that counted it has not synced its counts yet.
 
 **How Lessico works** (under More) is the in-app guide. It explains the
 recommended first steps, every box exercise and interval, the actual dates a

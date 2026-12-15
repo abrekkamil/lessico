@@ -81,7 +81,7 @@
     }
   ],
   "lesson": {
-    "short_explanation_en": "Use biz (we), siz (you plural or politely to one person) and onlar (they) with present affirmative noun and adjective predicates. Biz takes -(y)ız/-(y)iz/-(y)uz/-(y)üz, with y only after a vowel. Siz takes -sınız/-siniz/-sunuz/-sünüz, whether addressing several people or one person politely. With onlar, plural predicate nouns commonly take -lar/-ler, while an unsuffixed predicate is also natural; adjectives need not take a plural ending. Context, not the shape of siz, tells you whether one or several people are addressed.",
+    "short_explanation_en": "Use biz (we), siz (you plural or politely to one person) and onlar (they) to say what people are or how they are. Biz takes -(y)ız/-(y)iz/-(y)uz/-(y)üz, with y only after a vowel. Siz takes -sınız/-siniz/-sunuz/-sünüz for a group or for one person politely. Onlar already means ‘they’, so both a noun and an adjective can stay in their base form. You can also hear the third-person plural ending -lar/-ler, especially on nouns such as öğretmenler.",
     "rule_blocks": [
       {
         "id": "tr.a1.nominal.affirmative.rule.01",
@@ -125,16 +125,16 @@
       },
       {
         "id": "tr.a1.nominal.affirmative.rule.03",
-        "heading_en": "Onlar: they are ...",
-        "explanation_en": "With onlar, an affirmative noun or adjective can serve as a predicate. When a group has a human occupation, a plural noun predicate in -lar/-ler is common. However, the plural is not obligatory in every context, especially with adjectives; do not call every unsuffixed predicate incorrect.",
-        "pattern": "onlar + predicate → Onlar öğretmenler. / Onlar yorgun.",
+        "heading_en": "Say ‘they are’ with onlar",
+        "explanation_en": "Onlar tells you there is more than one person, so the word after it can stay in its base form. Both Onlar öğretmen and Onlar öğretmenler mean ‘They are teachers’. For a description, Onlar yorgun is a common everyday way to say ‘They are tired’.",
+        "pattern": "onlar + noun or adjective → Onlar öğretmen. / Onlar yorgun.",
         "usage_notes_en": [
-          "Onlar öğretmen and Onlar öğretmenler can both occur.",
-          "Do not add biz or siz person endings to a predicate with onlar."
+          "If you add the third-person plural ending, choose -lar or -ler by vowel harmony. Öğretmen takes -ler and yorgun takes -lar.",
+          "Öğretmenler can also stand alone as a sentence meaning ‘They are teachers’."
         ],
         "common_errors_en": [
-          "Onlar öğretmeniz changes the meaning to we; the ending does not agree with onlar.",
-          "Treating Onlar yorgun as incorrect is an overgeneralisation: it is natural Turkish."
+          "Öğretmeniz belongs with biz. With onlar, use öğretmen or öğretmenler.",
+          "Onlar already makes the subject plural in Onlar yorgun."
         ],
         "example_ids": [
           "tr.a1.nominal.affirmative.example.09",
@@ -167,8 +167,8 @@
           ],
           [
             "onlar",
-            "Onlar öğretmenler.",
-            "Onlar yorgun.",
+            "Onlar öğretmen. / Onlar öğretmenler.",
+            "Onlar yorgun. / Onlar yorgunlar.",
             "They are teachers / tired."
           ]
         ],
@@ -533,9 +533,9 @@
     },
     {
       "id": "tr.a1.nominal.affirmative.example.09",
-      "target": "Onlar öğretmenler.",
+      "target": "Onlar öğretmen.",
       "translation_en": "They are teachers.",
-      "note_en": "With a plural human occupation, the -ler form is natural; Onlar öğretmen is also possible in context.",
+      "note_en": "Onlar already means ‘they’. You can also say Onlar öğretmenler with the optional ending -ler.",
       "skill_ids": [
         "tr.a1.nominal.affirmative.onlar_predicate"
       ],
@@ -556,7 +556,7 @@
       "id": "tr.a1.nominal.affirmative.example.10",
       "target": "Onlar yorgun.",
       "translation_en": "They are tired.",
-      "note_en": "A plural subject can take an adjective without an obligatory plural ending; Onlar yorgunlar is also possible in some contexts.",
+      "note_en": "Onlar yorgun is the usual everyday form. You may also hear Onlar yorgunlar with -lar.",
       "skill_ids": [
         "tr.a1.nominal.affirmative.onlar_predicate"
       ],
@@ -1209,17 +1209,18 @@
     },
     {
       "id": "tr.a1.nominal.affirmative.exercise.12",
-      "type": "fill_gap",
+      "type": "transform",
       "stage": "contextual",
       "difficulty": 1,
-      "instruction_target": "-lar ekini kullanarak yalnızca yüklemi yazın.",
-      "instruction_en": "Type the requested complete Turkish form or sentence.",
+      "instruction_target": "Özneyi “onlar” ile değiştirip cümlenin tamamını yazın.",
+      "instruction_en": "Change the subject to onlar. Write the full sentence and keep the subject.",
       "context_target": "Doktor",
-      "prompt_target": "Onlar + doktor",
-      "prompt_en": "A note identifies three doctors. Write only the predicate with the explicitly requested plural noun suffix -lar. (The unsuffixed version is also possible, but this item specifically tests -lar.)",
+      "prompt_target": "O doktor.",
+      "prompt_en": "Change ‘He or she is a doctor’ to ‘They are doctors’.",
       "options": [],
       "accepted_answers": [
-        "doktorlar"
+        "Onlar doktor.",
+        "Onlar doktorlar."
       ],
       "normalization": {
         "trim": true,
@@ -1230,12 +1231,12 @@
         "ignore_terminal_punctuation": true
       },
       "hint_steps": [
-        "This prompt specifically asks for the plural occupational noun.",
-        "The final o takes the plural ending -lar."
+        "Start with onlar to mean ‘they’.",
+        "You can keep doktor or add the optional ending -lar."
       ],
-      "feedback_correct_en": "Correct: the predicate and person agree.",
-      "feedback_wrong_en": "doktorlar is the requested plural noun form. Onlar doktor is also natural, but not the form this item asks you to produce.",
-      "explanation_en": "doktor + lar = doktorlar.",
+      "feedback_correct_en": "Both Onlar doktor and Onlar doktorlar mean ‘They are doctors’.",
+      "feedback_wrong_en": "Use onlar as the subject and follow it with doktor or doktorlar.",
+      "explanation_en": "Onlar marks the subject as plural. The ending -lar is optional here.",
       "skill_ids": [
         "tr.a1.nominal.affirmative.onlar_predicate"
       ],
@@ -1253,7 +1254,7 @@
         "grammar_only_tokens": [],
         "cefr_ceiling": "A1"
       },
-      "answer_placeholder_en": "Type the missing word or phrase"
+      "answer_placeholder_en": "Type the full sentence"
     },
     {
       "id": "tr.a1.nominal.affirmative.exercise.13",
@@ -1943,6 +1944,12 @@
     },
     "authoritative_sources_consulted": [
       {
+        "publisher": "John Benjamins Publishing Company",
+        "title": "Birsel Karakoç, Non-past copular markers in Turkish, Table 1",
+        "url": "https://doi.org/10.1075/slcs.164.08kar",
+        "verified_rule": "An explicit third-person plural subject allows the final -lar/-ler to be omitted, including in Onlar öğretmen."
+      },
+      {
         "publisher": "Türk Dil Kurumu",
         "title": "Güncel Türkçe Sözlük: siz",
         "url": "https://sozluk.gov.tr/gts?ara=siz",
@@ -1964,7 +1971,7 @@
     "requires_human_review": [],
     "notes": [
       "The 3rd-person plural predicate can appear without an obligatory -lar/-ler ending; this ambiguity is explicitly acknowledged.",
-      "Item 12 asks specifically for the regular plural noun as a form task, not for the only acceptable Turkish sentence.",
+      "Item 12 accepts Onlar doktor and Onlar doktorlar equally.",
       "Polite singular siz and plural siz share identical predicate suffixes; exercises disambiguate from English scene descriptions.",
       "Twenty scored questions include four new transfer prompts; two further tasks require unaided original production and self-assessment.",
       "Source bibliography identifies guidance; no published example sentences are reproduced.",

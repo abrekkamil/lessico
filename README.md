@@ -501,8 +501,12 @@ games. Nothing in them changes when words are due.
   song repeats hides a different word. *Pick from four* offers the word with
   three others from the same song of about its length; *Type it* takes the
   word without accents or capitals mattering, with the language's letter
-  keys. With the video on the page the song starts again and pauses at the
-  end of any line whose word is still missing, and plays on when it is in;
+  keys. The video pauses at the end of a line with a missing word and
+  resumes when you fill it. Lines timed within the same second share a clip
+  and you can answer their gaps in any order. Answers count toward Listening
+  as you check them.
+  Reopen the song or video and choose **Resume typing** or **Resume choices**
+  in **Fill gaps** to continue the same round.
   **Hear the line** plays that line again. The four choices are small
   buttons, four in a row where they fit and two on a phone. The page follows
   the line being sung, always with the line before it still in view under
@@ -562,7 +566,7 @@ and a sentence of over eighteen words cut at a comma (or at twenty-two
 words), never leaving a scrap. Automatic subtitles without full stops are cut
 at about a dozen words. A pause of over two and a half seconds between
 sentences leaves a gap. Videos kept before this are cut again this way the
-first time they open.
+first time they open. Overlapping subtitle cues stay in transcript order.
 
 The video then plays pinned above the lines, never so large that fewer than
 two lines fit under it (in a game, the gap with its choices and one more
@@ -740,7 +744,7 @@ reading or song source in **My reading words**.
 With `supabase-upgrade.sql` run, reading syncs like the cards: each finished
 text with its score and every answer, and each reading word, which another
 phone makes into a card if it has never had it. If both phones read the same
-text, the later result wins. Song and video scores and the subtitles of
+text, the later result wins. Song and video scores, Fill gaps progress and the subtitles of
 videos (see **Videos**) travel the same way.
 
 ## Grammar

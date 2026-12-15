@@ -997,6 +997,8 @@
   /* a song's gap grows to the word put in it, which never breaks inside it */
   .lyrics .gap { width:auto; height:auto; vertical-align:baseline; white-space:nowrap; }
   .gap.active { background:var(--primary-soft); border-radius:6px 6px 0 0; }
+  .gap[role="button"] { cursor:pointer; }
+  .gap[role="button"]:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
   .gap.gap-right { border-color:var(--good); color:var(--good); }
   .gap.gap-missed { border-color:var(--bad); color:var(--bad); }
   .gap-ask { display:flex; flex-direction:column; gap:6px; margin:6px 0 10px; }
@@ -2132,9 +2134,9 @@ function songWordOrderTried(song) {
   return song?.word_order_tried === true || song?.games?.words?.plays > 0 ||
     (Array.isArray(done) && done.length > 0) || (Array.isArray(missed) && missed.length > 0);
 }
-function logSong(record, game, right, total) {
+function logSong(record, game, right, total, { trackActivity = true } = {}) {
   if (!state || !total) return;
-  logStudy("songs", total, right);
+  if (trackActivity) logStudy("songs", total, right);
   const song = songProgressRecord(record), at = nowStr();
   if (!isRecord(song.games)) song.games = {};
   const g = isRecord(song.games[game]) ? song.games[game] : (song.games[game] = { plays: 0 });
@@ -2159,18 +2161,24 @@ function mergeSong(mine, theirs) {
     games[game] = { plays: Math.max(a.plays || 0, b.plays || 0), last: later.last, at: later.at,
                     best: ratio(a.best) >= ratio(b.best) ? a.best : b.best };
   }
-  // what Order remembers (lines missed and done): the later of the two
-  const order = {};
-  for (const kind of ["words", "lines"]) {
-    const a = isRecord(mine.order) && isRecord(mine.order[kind]) ? mine.order[kind] : null;
-    const b = isRecord(theirs.order) && isRecord(theirs.order[kind]) ? theirs.order[kind] : null;
-    if (a || b) order[kind] = !a ? b : !b ? a : (a.at || "") >= (b.at || "") ? a : b;
+  // Keep the newer checkpoint for each mode, including marks for completed rounds.
+  function laterRounds(field, kinds) {
+    const rounds = {};
+    for (const kind of kinds) {
+      const a = mine[field]?.[kind], b = theirs[field]?.[kind];
+      if (isRecord(a) && (!isRecord(b) || (a.at || "") >= (b.at || ""))) rounds[kind] = a;
+      else if (isRecord(b)) rounds[kind] = b;
+    }
+    return rounds;
   }
+  const order = laterRounds("order", ["words", "lines"]);
+  const gaps = laterRounds("gaps", ["choose", "type"]);
   const newer = (mine.at || "") > (theirs.at || "") ? mine : theirs;
   return { id: newer.id || mine.id, track: newer.track || mine.track || theirs.track,
            artist: newer.artist || mine.artist || theirs.artist, at: newer.at, games,
            ...(songWordOrderTried(mine) || songWordOrderTried(theirs) ? { word_order_tried: true } : {}),
-           ...(Object.keys(order).length ? { order } : {}) };
+           ...(Object.keys(order).length ? { order } : {}),
+           ...(Object.keys(gaps).length ? { gaps } : {}) };
 }
 // "today", "yesterday", "3 days ago", for a stamp from nowStr()
 function agoDay(stamp) {
@@ -4789,7 +4797,11 @@ function lyricLines(record) {
     const text = raw.replace(/\[[^\]]*\]/g, "").trim();
     for (const stamp of stamps) out.push({ time: Number(stamp[1]) * 60 + Number(stamp[2]), text });
   }
-  out.sort((a, b) => a.time - b.time);
+  if (record.video) {
+    // Saved subtitles are already in transcript order. Overlapping cues may
+    // have assigned a sentence a later estimate than the sentence after it.
+    for (let i = out.length - 2; i >= 0; i--) out[i].time = Math.min(out[i].time, out[i + 1].time);
+  } else out.sort((a, b) => a.time - b.time);
   if (out.some(line => line.text)) return { lines: out, timed: true };
   return { lines: String(record.plainLyrics || "").split(/\r?\n/).map(text => ({ time: null, text: text.trim() })),
            timed: false };
@@ -4797,6 +4809,13 @@ function lyricLines(record) {
 // before the lyrics' start (a video's intro) the clock counts down: −0:12
 const clockText = seconds => seconds < 0 ? `−${clockText(Math.ceil(-seconds))}`
   : `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+// Match checkpoints to the ordered lines without storing the lyrics in the score.
+function lyricFingerprint(lines) {
+  const text = JSON.stringify(lines.map(line => line.text));
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+  return (hash >>> 0).toString(36);
+}
 /* “Did you mean”: LRCLIB needs the title spelt right, so when it finds
    nothing, close titles come from MusicBrainz's typo-tolerant search and
    from LRCLIB searches on single words, ranked by how much they look like
@@ -5184,6 +5203,15 @@ async function openSong(record) {
   if (!isVideo) rememberSong(record);
   const lang = speechLang() || book?.lang || "";
   const { lines, timed } = lyricLines(record);
+  const cues = new Map();
+  lines.forEach((line, i) => {
+    if (line.time === null || !line.text) return;
+    const second = Math.floor(line.time);
+    if (!cues.has(second)) cues.set(second, { start: line.time, last: i });
+    else cues.get(second).last = i;
+  });
+  const cueFor = i => lines[i].time === null ? null : cues.get(Math.floor(lines[i].time));
+  const gapSource = lyricFingerprint(lines);
   const glossary = book ? songGlossary(book) : { words: {}, longest: 1 };
   const t = { id: `song:${record.id}`, title: `${record.trackName} · ${record.artistName}`, level: "",
               words: glossary.words, longest: glossary.longest, fresh: [], again: [] };
@@ -5208,7 +5236,9 @@ async function openSong(record) {
     const row = el("div", "lyric");
     row.dataset.i = i;
     if (timed) {
-      const stamp = button(clockText(lines[i].time), "lyric-time", () => syncTo(i));
+      const time = lines[i].time, cue = cueFor(i);
+      const fraction = cue.start === lines[cue.last].time ? "" : (time % 1).toFixed(3).slice(1);
+      const stamp = button(clockText(time) + fraction, "lyric-time", () => syncTo(i));
       stamp.title = "This line is playing now";
       row.appendChild(stamp);
     }
@@ -5616,6 +5646,7 @@ async function openSong(record) {
           play.style.display = "none";
           gapPlayback?.reset();
           pollClock();
+          gapPlayback?.ready();
           const playWordClip = wordClipWhenReady;
           wordClipWhenReady = null;
           playWordClip?.();
@@ -5858,12 +5889,32 @@ async function openSong(record) {
   // Fill the gaps: a word is missing from each line, your own words first,
   // picked from four or typed. With the video here the song waits at the
   // end of a line until its word is in.
+  function savedGapPlan(level) {
+    const saved = state?.songs?.[String(record.id)]?.gaps?.[level];
+    if (saved?.source !== gapSource || !Array.isArray(saved.plan)) return [];
+    const plan = [];
+    for (const gap of saved.plan) {
+      if (!isRecord(gap)) return [];
+      const { i, at, length, done, missed } = gap;
+      if (!Number.isInteger(i) || i <= (plan.at(-1)?.i ?? -1) || !lines[i] ||
+          !Number.isInteger(at) || at < 0 || !Number.isInteger(length) || length < 2 ||
+          at + length > lines[i].text.length) return [];
+      const word = lines[i].text.slice(at, at + length);
+      if (!/^\p{L}{2,}$/u.test(word)) return [];
+      plan.push({ i, at, word, token: word, done: done === true, missed: missed === true });
+    }
+    return plan.some(g => !g.done) ? plan : [];
+  }
   function gapGame(level) {
     const status = el("div", "card song-game");
     if (!level) {
       const start = el("div", "song-game-start");
-      start.append(button("Pick from four", "primary", () => gapGame("choose")),
-        button("Type it", "soft", () => gapGame("type")));
+      for (const [kind, label, resume, cls] of [["choose", "Pick from four", "Resume choices", "primary"],
+        ["type", "Type it", "Resume typing", "soft"]]) {
+        const saved = savedGapPlan(kind);
+        start.append(button(saved.length ? `${resume} · ${saved.filter(g => g.done).length}/${saved.length}` : label,
+          cls, () => gapGame(kind)));
+      }
       status.append(el("h2", "", "Fill the gaps"),
         el("div", "muted", "A word is missing from each line, your words first. " +
           (!timed ? "Fill them in from the top." : videoReady
@@ -5878,7 +5929,8 @@ async function openSong(record) {
     const now = cardIndex();
     const used = new Map();          // a line sung again hides another word
     const pool = new Map();          // the song's words, for the wrong choices
-    const gaps = [];
+    const saved = savedGapPlan(level), resuming = saved.length > 0;
+    const gaps = saved;
     lines.forEach((line, i) => {
       if (!line.text) return;
       const seen = used.get(line.text) || new Set();
@@ -5888,6 +5940,7 @@ async function openSong(record) {
         if (!/^\p{L}{2,}$/u.test(m.text)) continue;
         const key = foldText(m.text);
         pool.set(key, lower(m.text));
+        if (resuming) continue;
         const hit = book ? lookupToken(book, t, m.text) : {};
         const mine = book && now.get(wordKey(hit.lemma || hit.base));
         const score = (mine ? (due(mine) ? 6 : 5) : hit.lemma && book.dict[hit.lemma] ? 3 : 0) +
@@ -5913,6 +5966,12 @@ async function openSong(record) {
       if (g) {
         g.span = el("span", "gap", "&nbsp;");
         g.span.style.minWidth = `${Math.max(2.5, g.word.length * 0.62).toFixed(1)}em`;
+        if (g.done) reveal(g);
+        g.span.addEventListener("click", () => selectGap(g));
+        g.span.addEventListener("keydown", event => {
+          if (!g.span.hasAttribute("role") || ![" ", "Enter"].includes(event.key)) return;
+          event.preventDefault(); selectGap(g);
+        });
         text.append(line.text.slice(0, g.at), g.span, line.text.slice(g.at + g.word.length));
       } else text.textContent = line.text;
       const row = lyricRow(i, text);
@@ -5940,6 +5999,13 @@ async function openSong(record) {
           event.target.closest(".gap-tools button")) event.preventDefault();
     });
     let k = -1, waiting = false, lastPause = -Infinity, replayButton = null;
+    let startPending = true;
+    function startGaps() {
+      if (!startPending || !canHear() || k < 0) return;
+      startPending = false;
+      if (resuming) playFrom(cueFor(gaps[k].i).start - 0.4);
+      else playFrom();
+    }
     function refreshReplay() {
       if (!replayButton) return;
       replayButton.classList.toggle("hidden", !canHear());
@@ -5954,37 +6020,76 @@ async function openSong(record) {
       g.span.textContent = g.word;
       g.span.className = "gap " + (g.missed ? "gap-missed" : "gap-right");
     }
+    function checkpoint() {
+      const song = songProgressRecord(record), at = nowStr();
+      if (!isRecord(song.gaps)) song.gaps = {};
+      song.gaps[level] = gaps.every(g => g.done) ? { at } : {
+        at, source: gapSource, plan: gaps.map(g => ({ i: g.i, at: g.at, length: g.word.length,
+          done: g.done, missed: g.missed }))
+      };
+      song.at = at;
+    }
+    function markMiss(g) {
+      if (g.missed) return;
+      g.missed = true;
+      checkpoint(); save();
+    }
+    function selectGap(g) {
+      if (g !== gaps[k] && g.span.hasAttribute("role")) place(false, false, g);
+    }
     function settle(g) {
       if (g !== gaps[k]) return;
       const typing = ask.contains(document.activeElement);
-      const resume = waiting && canHear(), end = lineEnd(g.i);
-      waiting = false;
+      const cue = cueFor(g.i);
+      const next = gaps.find(candidate => candidate !== g && !candidate.done);
+      const sameCue = !!(cue && next && cueFor(next.i) === cue);
+      const resume = waiting && canHear() && next && !sameCue;
+      if (!sameCue) waiting = false;
       reveal(g);
+      logStudy("songs", 1, g.missed ? 0 : 1);
+      checkpoint();
+      if (next) save();
       place(typing, resume);
       if (resume) {
         // Recover from any overshoot before resuming so the next line is heard.
-        if (k >= 0 && position() > end + 0.2) playFrom(end);
-        else if (videoState() !== PLAYER_STATE.ENDED) {
+        const end = lineEnd(cue.last);
+        if (position() > end + 0.2 || videoState() === PLAYER_STATE.ENDED) playFrom(end);
+        else {
           try { player.playVideo(); } catch { /* the player is gone */ }
         }
       }
     }
-    function place(refocus, resuming) {
+    function place(refocus, followingPlayback, target = gaps.find(g => !g.done)) {
       ask.remove();
-      k = gaps.findIndex(g => !g.done);
+      k = gaps.indexOf(target);
       paintScore();
-      gaps.forEach((g, n) => g.span.classList.toggle("active", n === k));
+      const cue = target && cueFor(target.i);
+      let shared = false;
+      gaps.forEach(g => {
+        g.span.classList.toggle("active", g === target);
+        if (cue && g !== target && !g.done && cueFor(g.i) === cue) {
+          shared = true;
+          g.span.tabIndex = 0;
+          g.span.setAttribute("role", "button");
+          g.span.setAttribute("aria-label", `Answer the gap on line ${g.i + 1}`);
+        } else {
+          g.span.removeAttribute("tabindex");
+          g.span.removeAttribute("role");
+          g.span.removeAttribute("aria-label");
+        }
+      });
       if (k < 0) return finish();
       const g = gaps[k];
       const tools = el("div", "gap-tools");
       let field = null;
       ask.replaceChildren();
+      if (shared) ask.append(el("div", "muted", "These lines are close together. Tap a blank to choose which to answer."));
       if (level === "choose") {
         const opts = el("div", "opts gap-opts");
         for (const word of optionsFor(g)) {
           const choice = button(esc(word), "", () => {
             if (foldText(word) === foldText(g.word)) return settle(g);
-            choice.classList.add("wrong"); choice.disabled = true; g.missed = true;
+            choice.classList.add("wrong"); choice.disabled = true; markMiss(g);
           });
           opts.appendChild(choice);
         }
@@ -5996,11 +6101,11 @@ async function openSong(record) {
         field.setAttribute("aria-label", "The missing word");
         field.setAttribute("autocapitalize", "none");
         if (lang) field.lang = lang;
-        const verdict = el("div", "muted gap-verdict");
+        const verdict = el("div", "muted gap-verdict", g.missed ? "Try the word again or show it." : "");
         const check = () => {
           if (!foldText(field.value)) return field.focus({ preventScroll: true });
           if (foldText(field.value) === foldText(g.word)) return settle(g);
-          g.missed = true;
+          markMiss(g);
           verdict.textContent = "Not quite. Try again, hear the line or show the word.";
           field.select();
           requestAnimationFrame(keepInView);
@@ -6019,7 +6124,7 @@ async function openSong(record) {
           if (!canHear() || g !== gaps[k]) return;
           waiting = false;
           lastPause = -Infinity;
-          playFrom(lines[g.i].time - 0.4);
+          playFrom(cue.start - 0.4);
         });
         tools.appendChild(replayButton);
         refreshReplay();
@@ -6030,7 +6135,7 @@ async function openSong(record) {
       // While the video plays on, the line being heard stays in sight with
       // the next gap under it, and the list follows the video. Stopped, the
       // list moves on to the next gap, with the line before it still above.
-      const following = !refocus && canHear() && (resuming ||
+      const following = !refocus && canHear() && (followingPlayback ||
         [PLAYER_STATE.PLAYING, PLAYER_STATE.BUFFERING].includes(videoState()));
       const sung = following && current >= 0 && current < g.i ? rows[current] : null;
       requestAnimationFrame(() => {
@@ -6042,6 +6147,7 @@ async function openSong(record) {
     // Keep the active gap until the learner answers or reveals it. YouTube
     // may report PLAYING for a while after pauseVideo or resume from buffering.
     gapPlayback = {
+      ready: startGaps,
       reset() {
         waiting = false;
         lastPause = -Infinity;
@@ -6051,13 +6157,14 @@ async function openSong(record) {
         if (!canHear() || k < 0) return;
         const g = gaps[k], { PLAYING, BUFFERING, ENDED } = PLAYER_STATE;
         const moving = playerState === PLAYING || playerState === BUFFERING;
-        const end = lineEnd(g.i);
-        if (!waiting && ((moving && at >= end - 0.18) || (playerState === ENDED && at >= lines[g.i].time))) {
+        const cue = cueFor(g.i), end = lineEnd(cue.last);
+        const lead = Math.min(0.18, (end - lines[cue.last].time) / 8);
+        if (!waiting && ((moving && at >= end - lead) || (playerState === ENDED && at >= cue.start))) {
           waiting = true;
           lastPause = -Infinity;
           if (current === g.i) showSpan(lineBefore(g.row), g.row);
         }
-        if (!waiting) return;
+        if (!waiting) return at >= cue.start && at < end && cue.last !== g.i ? g.i : undefined;
         if (moving && performance.now() - lastPause >= 300) {
           lastPause = performance.now();
           try { player.pauseVideo(); } catch { /* the player is gone */ }
@@ -6070,12 +6177,12 @@ async function openSong(record) {
       const missed = [], seen = new Set();
       for (const g of gaps) if (g.missed && !seen.has(foldText(g.word))) { seen.add(foldText(g.word)); missed.push(g); }
       const right = gaps.filter(g => !g.missed).length;
+      logSong(record, "gaps", right, gaps.length, { trackActivity: false });
       gameOver(status, "Fill the gaps", `<b>${right} of ${gaps.length}</b> right first time.` +
-        (right === gaps.length ? " Every one!" : ""), missed, () => gapGame(level),
-        { game: "gaps", right, total: gaps.length });
+        (right === gaps.length ? " Every one!" : ""), missed, () => gapGame(level));
     }
     place(false);
-    if (canHear()) playFrom();
+    startGaps();
   }
 
   // What Order works through, in the song's order from its start: the lines
@@ -6818,17 +6925,19 @@ function videoLyrics(content) {
     .replace(/\[[^\]]*\]|\([^)]*\)|♪+|>>+/gu, " ").replace(/^\s*[-–—]\s*/u, "")
     .replace(/\s+/gu, " ").trim();
   const ends = /[.!?…]["»”’)]*$/u, pauseMark = /[,;:]["»”’)]*$/u;
+  const pieces = (content || []).map(piece => ({ text: clean(piece.text), gapBefore: piece.gapBefore,
+    from: Math.max(0, Number(piece.offset) || 0) / 1000, span: Math.max(0, Number(piece.duration) || 0) / 1000
+  })).filter(piece => piece.text);
   const words = [];                          // { text, at, pause }: pause, the silence before it
   let lastEnd = 0;
-  for (const piece of content || []) {
-    const text = clean(piece.text);
-    if (!text) continue;
-    const from = Math.max(0, Number(piece.offset) || 0) / 1000;
-    const span = Math.max(0, Number(piece.duration) || 0) / 1000;
+  for (const [i, { text, gapBefore, from, span }] of pieces.entries()) {
+    const next = pieces[i + 1];
+    // A word timed within a cue must not fall behind the next cue's start.
+    const spokenSpan = next ? Math.max(0, Math.min(span, next.from - from)) : span;
     let chars = 0;
     text.split(" ").forEach((word, n) => {
-      const pause = n || !words.length ? 0 : piece.gapBefore ? Math.max(3, from - lastEnd) : from - lastEnd;
-      words.push({ text: word, at: from + span * chars / text.length, pause });
+      const pause = n || !words.length ? 0 : gapBefore ? Math.max(3, from - lastEnd) : from - lastEnd;
+      words.push({ text: word, at: from + spokenSpan * chars / text.length, pause });
       chars += word.length + 1;
     });
     lastEnd = Math.max(lastEnd, from + span);
@@ -9366,6 +9475,11 @@ function songsProgress() {
   for (const song of songs.slice(0, 8)) {
     const best = SONG_GAMES.filter(([game]) => Array.isArray((song.games || {})[game]?.best))
       .map(([game, name]) => `${name} ${song.games[game].best[0]}/${song.games[game].best[1]}`);
+    for (const [level, name] of [["choose", "Choices"], ["type", "Typing"]]) {
+      const plan = song.gaps?.[level]?.plan;
+      if (Array.isArray(plan) && plan.length)
+        best.push(`${name} ${plan.filter(g => g?.done).length}/${plan.length} gaps filled`);
+    }
     const isVideo = okVideoId(song.id);
     list.appendChild(listItem({ lead: icobox(isVideo ? "video" : "music", "var(--a-songs)"), title: esc(song.track || "A song"),
       detail: esc([song.artist, best.join(" · ")].filter(Boolean).join(" — ")),
@@ -9602,7 +9716,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 20;
+const GRAMMAR_ASSET_VERSION = 21;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -12830,11 +12944,12 @@ function sentenceQuestion(task) {
     if (attempts === 2 && !goodOrder) feedback.textContent += " " + firstPieceHint();
   }
   function resultSentence(order) {
-    if (!order || order === canonical) return task.target;
+    if (!order) return task.target;
+    const typed = formMode ? sentenceFormKey(focusValue(), task.language) : "";
+    const answer = typed && focus.answers.find(value => sentenceFormKey(value, task.language) === typed);
+    if (order === canonical && (!answer || answer === focus.surface)) return task.target;
     const text = order.map(piece => {
-      if (!piece.form) return pieceText(piece);
-      const answer = focus.answers.find(answer =>
-        sentenceFormKey(focusValue(), task.language) === sentenceFormKey(answer, task.language));
+      if (!piece.form || !answer) return pieceText(piece);
       return pieceText(piece, answer + (piece.text.match(/[,;:]$/u)?.[0] || ""));
     }).join(" ");
     return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1) + (task.terminal || "");

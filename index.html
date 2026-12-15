@@ -1463,7 +1463,7 @@ function stateKey(s) {
 /* Saves one collection under its own key. A sync or an import can still be
    finishing on a collection after you have switched away from it, so the
    collection is passed in rather than read from `state` at the end. */
-async function save(s) {
+async function save(s, { fromSync = false } = {}) {
   s = s || state;
   if (!s) return;
   const hasWords = (s.cards || []).length > 0;
@@ -1479,7 +1479,7 @@ async function save(s) {
   }
   s.saved_at = nowStr();
   // the sync's own saves are not news; anything else waits to go up
-  if (s === state && !syncing) noteChange();
+  if (s === state && !fromSync) noteChange();
   await idbSet(key, s);
   if (s === state) {
     await idbSet("last_open", key);
@@ -2122,6 +2122,23 @@ const seriesOf = (rec, key) => !rec ? 0 : key === "practice"
   : key === "songs" ? ((rec.songs || [0])[0] + (rec.listening || [0])[0]) : (rec[key] || [0])[0];
 /* A song keeps its best and its last score for each game. */
 const SONG_GAMES = [["gaps", "Fill gaps"], ["lines", "Lines"], ["words", "Words"], ["match", "Match"]];
+const GAP_MODES = ["choose", "type"];
+function mergeGapRound(a, b) {
+  if (!isRecord(b)) return a;
+  if (!isRecord(a)) return b;
+  const later = (a.at || "") > (b.at || "") || (a.at === b.at && (a.by || "") >= (b.by || "")) ? a : b;
+  if (!a.round || a.round !== b.round) return later;
+  if (!Array.isArray(a.plan)) return Array.isArray(b.plan) ? a : later;
+  if (!Array.isArray(b.plan)) return b;
+  if (a.source !== b.source || a.plan.length !== b.plan.length || a.plan.some((gap, i) => {
+    const other = b.plan[i];
+    return !isRecord(gap) || !isRecord(other) || gap.i !== other.i || gap.at !== other.at || gap.length !== other.length;
+  })) return later;
+  return { ...later, plan: later.plan.map((gap, i) => ({ ...gap,
+    done: a.plan[i].done === true || b.plan[i].done === true,
+    missed: a.plan[i].missed === true || b.plan[i].missed === true
+  })) };
+}
 function songProgressRecord(record) {
   if (!isRecord(state.songs)) state.songs = {};
   const id = String(record.id);
@@ -2172,7 +2189,11 @@ function mergeSong(mine, theirs) {
     return rounds;
   }
   const order = laterRounds("order", ["words", "lines"]);
-  const gaps = laterRounds("gaps", ["choose", "type"]);
+  const gaps = {};
+  for (const mode of GAP_MODES) {
+    const round = mergeGapRound(mine.gaps?.[mode], theirs.gaps?.[mode]);
+    if (isRecord(round)) gaps[mode] = round;
+  }
   const newer = (mine.at || "") > (theirs.at || "") ? mine : theirs;
   return { id: newer.id || mine.id, track: newer.track || mine.track || theirs.track,
            artist: newer.artist || mine.artist || theirs.artist, at: newer.at, games,
@@ -4752,7 +4773,7 @@ function sposFor(pos) {
    texts' dictionary: in your words, due today, or known to the dictionary
    and a tap away from your list. */
 const LRCLIB = "https://lrclib.net/api";
-let songCleanup = null, songRequest = 0;
+let songCleanup = null, songRequest = 0, refreshGapChoices = null;
 function stopSong() {
   const cleanup = songCleanup;
   songCleanup = null;
@@ -5190,7 +5211,7 @@ function evenRuns(list, size) {
   return out;
 }
 
-async function openSong(record) {
+async function openSong(record, { gapMode } = {}) {
   const view = screenVersion, request = ++songRequest;
   const book = await loadBook();
   if (view !== screenVersion || request !== songRequest) return;
@@ -5851,8 +5872,9 @@ async function openSong(record) {
   const MODES = [["lyrics", isVideo ? "Subtitles" : "Lyrics"], ["gaps", "Fill gaps"], ["order", "Order"], ["match", "Match"]];
   const modes = el("div", "segment song-modes");
   const modeButtons = MODES.map(([id, label]) => modes.appendChild(button(label, "", () => setMode(id))));
-  function setMode(id) {
+  function setMode(id, level) {
     leaveWordOrder();
+    refreshGapChoices = null;
     songView.dataset.mode = id;
     lyricsMode = id === "lyrics";
     paintTiming();
@@ -5864,7 +5886,7 @@ async function openSong(record) {
       rows = lyricRows;
       stage.replaceChildren(body);
       if (book) remark();
-    } else if (id === "gaps") gapGame();
+    } else if (id === "gaps") gapGame(level);
     else if (id === "order") orderGame();
     else matchGame();
   }
@@ -5889,32 +5911,57 @@ async function openSong(record) {
   // Fill the gaps: a word is missing from each line, your own words first,
   // picked from four or typed. With the video here the song waits at the
   // end of a line until its word is in.
-  function savedGapPlan(level) {
+  function savedGapPlan(level, transcript = lines, source = gapSource) {
     const saved = state?.songs?.[String(record.id)]?.gaps?.[level];
-    if (saved?.source !== gapSource || !Array.isArray(saved.plan)) return [];
+    if (saved?.source !== source || !Array.isArray(saved.plan)) return [];
     const plan = [];
     for (const gap of saved.plan) {
       if (!isRecord(gap)) return [];
       const { i, at, length, done, missed } = gap;
-      if (!Number.isInteger(i) || i <= (plan.at(-1)?.i ?? -1) || !lines[i] ||
+      if (!Number.isInteger(i) || i <= (plan.at(-1)?.i ?? -1) || !transcript[i] ||
           !Number.isInteger(at) || at < 0 || !Number.isInteger(length) || length < 2 ||
-          at + length > lines[i].text.length) return [];
-      const word = lines[i].text.slice(at, at + length);
+          at + length > transcript[i].text.length) return [];
+      const word = transcript[i].text.slice(at, at + length);
       if (!/^\p{L}{2,}$/u.test(word)) return [];
       plan.push({ i, at, word, token: word, done: done === true, missed: missed === true });
     }
-    return plan.some(g => !g.done) ? plan : [];
+    return plan;
   }
   function gapGame(level) {
     const status = el("div", "card song-game");
     if (!level) {
       const start = el("div", "song-game-start");
-      for (const [kind, label, resume, cls] of [["choose", "Pick from four", "Resume choices", "primary"],
-        ["type", "Type it", "Resume typing", "soft"]]) {
-        const saved = savedGapPlan(kind);
-        start.append(button(saved.length ? `${resume} · ${saved.filter(g => g.done).length}/${saved.length}` : label,
-          cls, () => gapGame(kind)));
+      const synced = autoSync("opened Fill gaps", true);
+      const buttons = [["choose", "Pick from four", "Resume choices", "Show choice results", "primary"],
+        ["type", "Type it", "Resume typing", "Show typing results", "soft"]].map(([kind, label, resume, results, cls]) => {
+        const pick = button(label, cls, async () => {
+          start.querySelectorAll("button").forEach(b => { b.disabled = true; });
+          await (autoJob?.target === state ? autoJob.work : synced);
+          if (!status.isConnected) return;
+          if (isVideo) {
+            const latest = (await savedVideos())[record.id];
+            if (!status.isConnected) return;
+            if (latest?.lyrics && latest.lyrics !== record.syncedLyrics) return openVideo(latest, { gapMode: kind });
+          }
+          gapGame(kind);
+        });
+        start.append(pick);
+        return { kind, label, resume, results, pick };
+      });
+      function paintChoices(transcript = lines, source = gapSource) {
+        for (const { kind, label, resume, results, pick } of buttons) {
+          const saved = savedGapPlan(kind, transcript, source), done = saved.filter(g => g.done).length;
+          pick.textContent = !saved.length ? label : done === saved.length ? results : `${resume} · ${done}/${saved.length}`;
+        }
       }
+      refreshGapChoices = async () => {
+        const latest = isVideo ? (await savedVideos())[record.id] : null;
+        if (!status.isConnected) return;
+        if (!latest?.lyrics || latest.lyrics === record.syncedLyrics) return paintChoices();
+        const { lines: updated } = lyricLines({ ...record, syncedLyrics: latest.lyrics });
+        paintChoices(updated, lyricFingerprint(updated));
+      };
+      paintChoices();
       status.append(el("h2", "", "Fill the gaps"),
         el("div", "muted", "A word is missing from each line, your words first. " +
           (!timed ? "Fill them in from the top." : videoReady
@@ -5926,10 +5973,13 @@ async function openSong(record) {
       stage.replaceChildren(status);
       return;
     }
+    refreshGapChoices = null;
     const now = cardIndex();
     const used = new Map();          // a line sung again hides another word
     const pool = new Map();          // the song's words, for the wrong choices
     const saved = savedGapPlan(level), resuming = saved.length > 0;
+    const previous = state?.songs?.[String(record.id)]?.gaps?.[level];
+    const by = deviceId(), round = resuming ? previous.round || previous.at : `${by}/${nowStr()}`;
     const gaps = saved;
     lines.forEach((line, i) => {
       if (!line.text) return;
@@ -6023,16 +6073,20 @@ async function openSong(record) {
     function checkpoint() {
       const song = songProgressRecord(record), at = nowStr();
       if (!isRecord(song.gaps)) song.gaps = {};
-      song.gaps[level] = gaps.every(g => g.done) ? { at } : {
-        at, source: gapSource, plan: gaps.map(g => ({ i: g.i, at: g.at, length: g.word.length,
+      const next = gaps.every(g => g.done) ? { at, by, round } : {
+        at, by, round, source: gapSource, plan: gaps.map(g => ({ i: g.i, at: g.at, length: g.word.length,
           done: g.done, missed: g.missed }))
       };
+      song.gaps[level] = mergeGapRound(song.gaps[level], next);
+      if (!isRecord(state.gapWrites)) state.gapWrites = {};
+      if (!isRecord(state.gapWrites[song.id])) state.gapWrites[song.id] = {};
+      state.gapWrites[song.id][level] = next;
       song.at = at;
     }
     function markMiss(g) {
       if (g.missed) return;
       g.missed = true;
-      checkpoint(); save();
+      checkpoint(); save(); noteChange(1500);
     }
     function selectGap(g) {
       if (g !== gaps[k] && g.span.hasAttribute("role")) place(false, false, g);
@@ -6047,9 +6101,9 @@ async function openSong(record) {
       if (!sameCue) waiting = false;
       reveal(g);
       logStudy("songs", 1, g.missed ? 0 : 1);
-      checkpoint();
-      if (next) save();
+      if (next) { checkpoint(); save(); }
       place(typing, resume);
+      noteChange(1500);
       if (resume) {
         // Recover from any overshoot before resuming so the next line is heard.
         const end = lineEnd(cue.last);
@@ -6177,6 +6231,7 @@ async function openSong(record) {
       const missed = [], seen = new Set();
       for (const g of gaps) if (g.missed && !seen.has(foldText(g.word))) { seen.add(foldText(g.word)); missed.push(g); }
       const right = gaps.filter(g => !g.missed).length;
+      checkpoint();
       logSong(record, "gaps", right, gaps.length, { trackActivity: false });
       gameOver(status, "Fill the gaps", `<b>${right} of ${gaps.length}</b> right first time.` +
         (right === gaps.length ? " Every one!" : ""), missed, () => gapGame(level));
@@ -6721,10 +6776,15 @@ async function openSong(record) {
         `They are kept on this device and synced to your others. Video: ${siteName}.`
       : "Lyrics: LRCLIB (lrclib.net). Shown while the song is open; not kept."));
   show([songView], songFooter);
-  songCleanup = () => { stopClock(); releaseVideo(); };
+  songCleanup = () => {
+    refreshGapChoices = null;
+    stopClock(); releaseVideo();
+    syncIfPending("left the exercise");
+  };
   if (isX) showXPost();
   else if (savedVideo) playVideo(savedVideo); else videoPicker();
   paintEnglish();
+  if (gapMode) setMode("gaps", gapMode);
 }
 
 /* --------------------------------------------------------------- videos
@@ -6780,7 +6840,7 @@ function changeVideos(fn) {
    collection, the at the database has) }. They travel as "english:<id>" rows
    of the reading table. The least recently used go past ENGLISH_LIMIT. */
 const ENGLISH_LIMIT = 150;
-const okEnglishId = id => /^\d{1,12}$/.test(String(id)) || okVideoId(id);
+const okMediaId = id => /^\d{1,12}$/.test(String(id)) || okVideoId(id);
 const okLineKey = text => typeof text === "string" && text.length <= 600 && !UNSAFE_KEYS.includes(text);
 async function englishStore() {
   try { const all = await idbGet("english"); return isRecord(all) ? all : {}; } catch { return {}; }
@@ -6808,7 +6868,7 @@ async function loadEnglish(id, lang, into) {
 }
 // the English of the song's lines as they are now, kept and on its way
 async function keepEnglish(id, lang, english, texts) {
-  if (!okEnglishId(id) || !lang) return;
+  if (!okMediaId(id) || !lang) return;
   const lines = {};
   for (const text of texts) { const en = english.get(text); if (en && okLineKey(text)) lines[text] = en.slice(0, 1200); }
   if (!Object.keys(lines).length) return;
@@ -6990,7 +7050,11 @@ function lyricPieces(lyrics) {
   return pieces;
 }
 // a kept video as the song screen takes it
-function openVideo(saved) {
+async function openVideo(saved, { gapMode } = {}) {
+  const opening = screenVersion;
+  const stored = (await savedVideos())[saved.id];
+  if (opening !== screenVersion) return;
+  if (stored && videoStamp(stored) > videoStamp(saved)) saved = stored;
   if (saved.flow !== VIDEO_FLOW && saved.lyrics) {
     const lyrics = videoLyrics(lyricPieces(saved.lyrics));
     if (/\]\s*\S/u.test(lyrics)) saved = { ...saved, lyrics };
@@ -7002,7 +7066,7 @@ function openVideo(saved) {
     link: okVideoLink(saved.link) ? saved.link : "",
     trackName: saved.title || videoUntitled(saved.id),
     artistName: saved.channel || site, albumName: "", duration: 0,
-    syncedLyrics: saved.lyrics, plainLyrics: "" });
+    syncedLyrics: saved.lyrics, plainLyrics: "" }, { gapMode });
 }
 
 async function videoScreen() {
@@ -7986,7 +8050,7 @@ let cameFrom = "";
 // what the bookmarks go back to when the exchange has to start from scratch
 const NO_MARKERS = { pulled_to: "", pushed_to: "", reviews_to: "", reviews_sent: "",
                      pulled_seq: "", reviews_seq: "",
-                     reading_sent: "", reading_to: "", reading_seq: "", grammar_sent: {} };
+                     reading_sent: "", reading_to: "", reading_seq: "", grammar_sent: {}, activity_sent: {} };
 
 /* The settings are passed in rather than read from `state`, because you can
    switch collection while a sync is still talking to the database. */
@@ -8333,12 +8397,16 @@ function adoptCard(target, data, row) {
   return card;
 }
 
-function cloudSync(quiet) {
+function cloudSync(quiet, target = state) {
   // what is unsent now goes with this sync; a failed one leaves it waiting
-  return exclusive(() => { pendingSync = false; return syncCollection(state); }).then(summary => {
+  return exclusive(() => {
+    if (target === state) pendingSync = false;
+    return syncCollection(target);
+  }).then(summary => {
+    if (target === state) void refreshGapChoices?.();
     if (!quiet) notify(summary);
     return summary;
-  }, e => { pendingSync = true; throw e; });
+  }, e => { if (target === state) pendingSync = true; throw e; });
 }
 
 /* Works on the collection it was given from start to finish, so switching
@@ -8428,7 +8496,7 @@ async function syncCollection(target) {
                    reviews_to: latestReview,
                    reviews_sent: mine.reduce((m, r) => r.ts > m ? r.ts : m, sentBefore),
                    last: nowStr() };
-  await save(target);
+  await save(target, { fromSync: true });
   // the cards are safe by now, so reading has its own try: a database
   // without the reading table yet still syncs every card
   let readingNote = "", studyTaken = 0;
@@ -8440,9 +8508,12 @@ async function syncCollection(target) {
   } catch (e) {
     const missing = e.status === 404 || e.code === "PGRST205" || e.code === "42P01";
     target.cloud = { ...target.cloud, reading_missing: missing ? nowStr() : "" };
-    if (!missing) readingNote = ` Reading not synced: ${e.message}`;
+    if (!missing) {
+      readingNote = ` Reading not synced: ${e.message}`;
+      if (target === state) noteChange();
+    }
   }
-  await save(target);
+  await save(target, { fromSync: true });
   const summary = `Sent ${rows.length}, took in ${took}.` + readingNote;
   lastSync = { sent: rows.length, took, seen: remote.length, reviewsTaken, studyTaken,
                collection: stateKey(target),
@@ -8474,6 +8545,9 @@ async function syncReading(target, cfg) {
   const cutoff = cfg.reading_sent || "";
   const grammarSent = { ...cfg.grammar_sent };
   const grammarStamps = new Map();
+  const activitySent = { ...cfg.activity_sent };
+  const activityStamps = new Map();
+  const gapWrites = new Map();
   let sentTo = cutoff;
   const out = [];
   const add = (item, at, state) => {
@@ -8489,6 +8563,12 @@ async function syncReading(target, cfg) {
     } else if (stamp > sentTo) sentTo = stamp;
     out.push({ collection: cfg.collection, item, updated_at: stamp, state });
   };
+  const addActivity = (item, at, state, pending = false) => {
+    if (!pending && activitySent[item] === at) return;
+    activityStamps.set(item, at);
+    // The payload keeps the study time. Even an old checkpoint is a new upload.
+    out.push({ collection: cfg.collection, item, updated_at: nowStr(), state });
+  };
   for (const [id, d] of Object.entries(r.done)) add("text:" + id, d.at, d);
   for (const [k, w] of Object.entries(r.words))
     add("word:" + k, w.at, { ...w, card: cardData(index.get(k)) || undefined });
@@ -8496,8 +8576,10 @@ async function syncReading(target, cfg) {
   // After a reset the test has its own row too, beyond the reach of older clients.
   const grammarTopics = (target.grammar && target.grammar.topics) || {};
   // this device's study counts, a row a day, and each song's scores
-  const me = okDevice(prefs.device) ? prefs.device
-    : Object.values(grammarTopics).some(g => g?.steps_done || grammarResetAt(g)) ? deviceId() : "";
+  const songs = isRecord(target.songs) ? target.songs : {};
+  const needsDevice = Object.values(grammarTopics).some(g => g?.steps_done || grammarResetAt(g)) ||
+    Object.values(songs).some(song => song?.gaps);
+  const me = okDevice(prefs.device) ? prefs.device : needsDevice ? deviceId() : "";
   for (const [id, g] of Object.entries(grammarTopics)) {
     const resetAt = grammarResetAt(g);
     if (resetAt) add(`grammar-reset:${me}:${id}`, resetAt, { reset_at: resetAt });
@@ -8516,9 +8598,21 @@ async function syncReading(target, cfg) {
     if (okCheckId(id) && isRecord(check) && typeof check.at === "string") add("gcheck:" + id, check.at, check);
   const myDays = me && isRecord(target.studies) && isRecord(target.studies[me]) ? target.studies[me] : {};
   for (const [day, rec] of Object.entries(myDays))
-    if (okDay(day) && isRecord(rec) && rec.at) add(`day:${me}:${day}`, rec.at, rec);
-  for (const [id, song] of Object.entries(isRecord(target.songs) ? target.songs : {}))
-    if (isRecord(song) && song.at) add("song:" + id, song.at, song);
+    if (okDay(day) && isRecord(rec) && rec.at) addActivity(`day:${me}:${day}`, rec.at, rec);
+  for (const [id, song] of Object.entries(songs)) {
+    if (!isRecord(song) || !okMediaId(id)) continue;
+    if (song.at) add("song:" + id, song.at, song);
+    for (const mode of GAP_MODES) {
+      const pending = target.gapWrites?.[id]?.[mode];
+      const checkpoint = pending || song.gaps?.[mode];
+      if (!isRecord(checkpoint) || !checkpoint.at || (checkpoint.by && checkpoint.by !== me)) continue;
+      const item = `gap:${me}:${id}:${mode}`;
+      if (pending) gapWrites.set(item, { id, mode, pending });
+      addActivity(item, checkpoint.at, {
+        checkpoint: { ...checkpoint, by: me }, track: song.track, artist: song.artist
+      }, !!pending);
+    }
+  }
   for (const [k, m] of Object.entries(isRecord(target.meanings) ? target.meanings : {}))
     if (isRecord(m) && m.at && !UNSAFE_KEYS.includes(k)) add("meaning:" + k, m.at, m);
   // the videos kept here in this language that the database does not have
@@ -8541,7 +8635,7 @@ async function syncReading(target, cfg) {
   // and the English of songs and videos translated here that it does not have
   const englishRows = [];
   for (const e of videoLang ? Object.values(await englishStore()) : []) {
-    if (!isRecord(e) || !okEnglishId(e.id) || e.lang !== videoLang || !e.at || !isRecord(e.lines) ||
+    if (!isRecord(e) || !okMediaId(e.id) || e.lang !== videoLang || !e.at || !isRecord(e.lines) ||
         (isRecord(e.synced) && e.synced[cfg.collection] === e.at)) continue;
     englishRows.push({ collection: cfg.collection, item: "english:" + e.id, updated_at: e.at,
       state: { id: e.id, lang: e.lang, lines: e.lines, at: e.at } });
@@ -8608,15 +8702,25 @@ async function syncReading(target, cfg) {
       const merged = mergeStudyDay(theirs[day], st);
       if (JSON.stringify(merged) !== JSON.stringify(theirs[day])) { theirs[day] = merged; took++; }
     } else if (kind === "song") {
-      if (!/^\d{1,12}$/.test(id) && !okVideoId(id) || !isRecord(st)) continue;
+      if (!okMediaId(id) || !isRecord(st)) continue;
       if (!isRecord(target.songs)) target.songs = {};
       const before = JSON.stringify(target.songs[id] || null);
       target.songs[id] = mergeSong(target.songs[id], { ...st, id });
       if (JSON.stringify(target.songs[id]) !== before) took++;
+    } else if (kind === "gap") {
+      const [device, media, mode] = id.split(":");
+      const checkpoint = st.checkpoint;
+      if (!okDevice(device) || !okMediaId(media) || !GAP_MODES.includes(mode) ||
+          !isRecord(checkpoint) || checkpoint.by !== device || typeof checkpoint.at !== "string") continue;
+      if (!isRecord(target.songs)) target.songs = {};
+      const mine = target.songs[media];
+      const merged = mergeSong(mine, { id: media, at: checkpoint.at, games: {},
+        track: st.track, artist: st.artist, gaps: { [mode]: checkpoint } });
+      if (JSON.stringify(merged) !== JSON.stringify(mine)) { target.songs[media] = merged; took++; }
     } else if (kind === "video") {
       if (okVideoId(id) && isRecord(st) && st.lang === videoLang) videosIn.push([id, st]);
     } else if (kind === "english") {
-      if (okEnglishId(id) && isRecord(st) && st.lang === videoLang && isRecord(st.lines) &&
+      if (okMediaId(id) && isRecord(st) && st.lang === videoLang && isRecord(st.lines) &&
           typeof st.at === "string") englishIn.push([id, st]);
     } else if (kind === "meaning") {
       // a word's meanings changed on another device: the later change wins
@@ -8718,7 +8822,10 @@ async function syncReading(target, cfg) {
   const send = out.flatMap(row => {
     if (row.item.startsWith("text:") && r.done[row.item.slice(5)]?.at !== row.state.at) return [];
     if (row.item.startsWith("meaning:") && target.meanings?.[row.item.slice(8)]?.at !== row.state.at) return [];
-    if (row.item.startsWith("song:") && target.songs?.[row.item.slice(5)]?.at !== row.state.at) return [];
+    if (row.item.startsWith("song:")) {
+      const song = target.songs?.[row.item.slice(5)];
+      return song?.at === row.state.at ? [{ ...row, state: song }] : [];
+    }
     if (row.item.startsWith("gcheck:")) {
       // the same try, with what came in merged into it
       const now = target.grammar?.checks?.[row.item.slice(7)];
@@ -8737,10 +8844,17 @@ async function syncReading(target, cfg) {
   });
   for (let i = 0; i < send.length; i += 300)
     await cloudRequest("POST", "reading", send.slice(i, i + 300), cfg);
-  for (const row of send)
+  for (const row of send) {
     if (grammarStamps.has(row.item)) grammarSent[row.item] = grammarStamps.get(row.item);
+    if (activityStamps.has(row.item)) activitySent[row.item] = activityStamps.get(row.item);
+    const write = gapWrites.get(row.item);
+    if (write && target.gapWrites[write.id]?.[write.mode] === write.pending) {
+      delete target.gapWrites[write.id][write.mode];
+      if (!Object.keys(target.gapWrites[write.id]).length) delete target.gapWrites[write.id];
+    }
+  }
   target.cloud = { ...target.cloud, reading_sent: sentTo, reading_to: latest, reading_seq: pulled.seq,
-                   grammar_sent: grammarSent };
+                   grammar_sent: grammarSent, activity_sent: activitySent };
   // the videos last, once the bookmarks above are set: a video that cannot be
   // sent is then tried again without the rest being sent again
   if (videoRows.length) {
@@ -8850,13 +8964,18 @@ async function pushMine() {
    background (an Android phone may never bring it back), and when it comes
    back after a while. `quietly` keeps the toast for news: words taken in,
    or a failure that is not just being offline. */
-let pendingSync = false, pendingTimer = null, autoFailedAt = 0, homeVersion = -1;
-function noteChange() {
+let pendingSync = false, pendingTimer = null, autoFailedAt = 0, autoJob = null;
+let homeVersion = -1, progressVersion = -1;
+function noteChange(delay = 60000) {
   pendingSync = true;
   clearTimeout(pendingTimer);
-  pendingTimer = setTimeout(() => {
-    if (pendingSync && !document.body.classList.contains("session")) autoSync("a minute on", true);
-  }, 60000);
+  pendingTimer = setTimeout(async () => {
+    pendingTimer = null;
+    if (pendingSync && !document.body.classList.contains("session")) {
+      await autoSync("saved progress", true);
+      if (pendingSync && !pendingTimer && cloudSettings().auto && !autoFailedAt) noteChange();
+    }
+  }, delay);
 }
 function syncIfPending(reason) {
   // offline, it waits a couple of minutes rather than trying at every screen
@@ -8865,18 +8984,32 @@ function syncIfPending(reason) {
 async function autoSync(reason, quietly) {
   const cfg = cloudSettings();
   if (!cfg.auto || !cfg.url || !cfg.key) return;
-  try {
-    const summary = await cloudSync(true);
-    autoFailedAt = 0;
-    const took = lastSync && lastSync.took;
-    if (!quietly || took) flash(summary);
-    if ((took || lastSync?.reviewsTaken || lastSync?.studyTaken) &&
-        lastSync.collection === stateKey(state) && screenVersion === homeVersion) home();
-  } catch (e) {
-    autoFailedAt = Date.now();
-    if (!quietly || !e.offline)
-      flash(e.offline ? "Offline: answers will sync next time." : "Sync failed: " + e.message);
-  }
+  const target = state;
+  if (autoJob?.target === target) return autoJob.work;
+  const work = (async () => {
+    try {
+      const summary = await cloudSync(true, target);
+      if (state !== target) return;
+      autoFailedAt = 0;
+      const took = lastSync && lastSync.took;
+      if (!quietly || took) flash(summary);
+      if (took || lastSync?.reviewsTaken || lastSync?.studyTaken) {
+        if (screenVersion === homeVersion) home();
+        else if (screenVersion === progressVersion) {
+          const scroll = main.scrollTop;
+          progressScreen();
+          main.scrollTop = scroll;
+        }
+      }
+    } catch (e) {
+      if (state !== target) return;
+      autoFailedAt = Date.now();
+      if (!quietly || !e.offline)
+        flash(e.offline ? "Offline: answers will sync next time." : "Sync failed: " + e.message);
+    }
+  })();
+  autoJob = { target, work };
+  try { await work; } finally { if (autoJob?.work === work) autoJob = null; }
 }
 document.addEventListener("visibilitychange", () => {
   if (!state) return;
@@ -8884,8 +9017,7 @@ document.addEventListener("visibilitychange", () => {
     if (pendingSync) autoSync("left the app", true);
     return;
   }
-  const last = Date.parse((cloudSettings().last || "") + "Z");
-  if (pendingSync || isNaN(last) || Date.now() - last > 5 * 6e4) autoSync("back", true);
+  autoSync("back", true);
 });
 
 let flashTimer = null;
@@ -9132,6 +9264,7 @@ function progressScreen() {
         sectionHead("Grammar", "Open", grammarScreen), grammarProgress(),
         sectionHead("Sentences & practice"), practiceProgress(days),
         sectionHead("Listening", "Open", listeningChoice), songsProgress()], tabBar("progress"));
+  progressVersion = screenVersion;
 }
 
 /* The last fortnight: a column a day, a colour a study. Tap a day for its
@@ -14136,6 +14269,7 @@ async function importFile(payload, quiet) {
               // and so do the other studies' counts and the songs' scores
               ...(base && base.studies ? { studies: base.studies } : {}),
               ...(base && base.songs ? { songs: base.songs } : {}),
+              ...(base && base.gapWrites ? { gapWrites: base.gapWrites } : {}),
               // and the meanings given to words here
               ...(base && base.meanings ? { meanings: base.meanings } : {}),
               cloud };

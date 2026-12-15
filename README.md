@@ -506,7 +506,9 @@ games. Nothing in them changes when words are due.
   and you can answer their gaps in any order. Answers count toward Listening
   as you check them.
   Reopen the song or video and choose **Resume typing** or **Resume choices**
-  in **Fill gaps** to continue the same round.
+  in **Fill gaps** to continue the same round. With automatic sync enabled,
+  answers sync shortly after you check them, and opening **Fill gaps** checks
+  for progress from your other devices.
   **Hear the line** plays that line again. The four choices are small
   buttons, four in a row where they fit and two on a phone. The page follows
   the line being sung, always with the line before it still in view under

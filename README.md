@@ -33,7 +33,11 @@ offline part only works on a real host, not on a file:// path.
 Open the URL on the phone.
 
 * **iPhone**: Share → Add to Home Screen. It then runs full screen with no
-  browser chrome and keeps working in aeroplane mode.
+  browser chrome and keeps working in aeroplane mode. When the keyboard opens,
+  iOS slides the page up under the clock; Lessico moves it back down by as
+  much, so the word asked about stays at the top and the buttons sit just
+  above the keyboard. The Home Screen app and Safari keep separate storage, so
+  they count as two devices: use one, or sync both.
 * **Android**: the three-dot menu → Install app, or the prompt Chrome offers.
 
 Everything lives in the phone's own storage after that, so a walk with no

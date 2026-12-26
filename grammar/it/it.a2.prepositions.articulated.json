@@ -1,0 +1,2489 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.a2.prepositions.articulated",
+    "cefr": "A2",
+    "sequence": 27,
+    "module_id": "it.a2.prepositions",
+    "title_target": "Del, al, dal, nel, sul",
+    "title_en": "Prepositions with articles",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.a1.articles.definite_plural",
+      "it.a1.prepositions.simple"
+    ],
+    "learning_objectives": [
+      "Join di, a, da, in and su with the article: del, al, dal, nel, sul.",
+      "Choose the form that fits the noun: nel frigorifero, nella borsa, nello zaino.",
+      "Know when there is no article (a casa) and which prepositions stay apart (con il)."
+    ],
+    "scope_included": [
+      "del, dello, della, dell', dei, degli, delle",
+      "al, dal, nel and sul with the same endings",
+      "a casa, in ufficio without an article",
+      "con and per kept apart from the article"
+    ],
+    "scope_excluded": [
+      "the partitive del pane",
+      "fixed expressions in depth"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.a2.prepositions.articulated.skill.join",
+      "description_en": "Join a preposition and an article into one word.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a2.prepositions.articulated.skill.noun",
+      "description_en": "Choose the form that fits the noun that follows.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a2.prepositions.articulated.skill.which",
+      "description_en": "Choose between del, al, dal, nel and sul by meaning.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a2.prepositions.articulated.skill.apart",
+      "description_en": "Leave out the article, or keep con and per apart, where Italian does.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a2.prepositions.articulated.skill.prod",
+      "description_en": "Say where things are and where people go.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.a2.prepositions.articulated.step.01",
+      "title_en": "Two words become one",
+      "explanation_en": "Di, a, da, in and su join the article after them. Di + il is del, in + il is nel. The preposition gives the meaning and the article fits the noun.",
+      "example_ids": [
+        "it.a2.prepositions.articulated.example.01",
+        "it.a2.prepositions.articulated.example.02"
+      ],
+      "exercise_ids": [
+        "it.a2.prepositions.articulated.exercise.01",
+        "it.a2.prepositions.articulated.exercise.02"
+      ]
+    },
+    {
+      "id": "it.a2.prepositions.articulated.step.02",
+      "title_en": "Del and al: of the, to the",
+      "explanation_en": "Del means “of the” and al means “to the” or “at the”. The end changes with the noun: del, della, dello, dell', dei, degli, delle, and al, alla, allo, all', ai, agli, alle.",
+      "example_ids": [
+        "it.a2.prepositions.articulated.example.03",
+        "it.a2.prepositions.articulated.example.04",
+        "it.a2.prepositions.articulated.example.05"
+      ],
+      "exercise_ids": [
+        "it.a2.prepositions.articulated.exercise.03",
+        "it.a2.prepositions.articulated.exercise.04"
+      ]
+    },
+    {
+      "id": "it.a2.prepositions.articulated.step.03",
+      "title_en": "Dal, nel and sul: from, in, on",
+      "explanation_en": "Dal means “from the”, nel means “in the” and sul means “on the”. They end like del and al: dalla, nello, sugli.",
+      "example_ids": [
+        "it.a2.prepositions.articulated.example.06",
+        "it.a2.prepositions.articulated.example.07",
+        "it.a2.prepositions.articulated.example.08"
+      ],
+      "exercise_ids": [
+        "it.a2.prepositions.articulated.exercise.05",
+        "it.a2.prepositions.articulated.exercise.06"
+      ]
+    },
+    {
+      "id": "it.a2.prepositions.articulated.step.04",
+      "title_en": "No article, or no joining",
+      "explanation_en": "Some everyday places take no article: a casa, a scuola, in ufficio, in vacanza. Con and per never join in modern Italian: con la famiglia, per il medico.",
+      "example_ids": [
+        "it.a2.prepositions.articulated.example.09",
+        "it.a2.prepositions.articulated.example.10"
+      ],
+      "exercise_ids": [
+        "it.a2.prepositions.articulated.exercise.07",
+        "it.a2.prepositions.articulated.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Five prepositions join the article that follows them: di, a, da, in and su. Di + il is del, a + il is al, da + il is dal, in + il is nel and su + il is sul. The end of the word is simply the article, so it follows the noun: nel frigorifero, nella borsa, nello zaino, nell'armadio, nei bicchieri. Con and per stay apart: con il medico, per la mamma.",
+    "rule_blocks": [
+      {
+        "id": "it.a2.prepositions.articulated.rule.01",
+        "heading_en": "Two words become one",
+        "explanation_en": "Italian does not say in il or di la. The two words join: di + il is del, a + il is al, da + il is dal, in + il is nel, su + il is sul. Di becomes de- and in becomes ne-.",
+        "example_ids": [
+          "it.a2.prepositions.articulated.example.01",
+          "it.a2.prepositions.articulated.example.02"
+        ],
+        "pattern": "in + il = nel · di + il = del",
+        "usage_notes_en": [
+          "The noun decides the article first: lo zaino, so in + lo is nello."
+        ],
+        "common_errors_en": [
+          "In il frigorifero: join them: nel frigorifero.",
+          "Di il medico: join them: del medico."
+        ]
+      },
+      {
+        "id": "it.a2.prepositions.articulated.rule.02",
+        "heading_en": "Del and al: of the, to the",
+        "explanation_en": "Take the article the noun needs and put it after de- or a-. Before la, lo, l' and le the l is double: della, dello, dell', delle, alla, allo, all', alle. With i and gli there is no l: dei, degli, ai, agli.",
+        "example_ids": [
+          "it.a2.prepositions.articulated.example.03",
+          "it.a2.prepositions.articulated.example.04",
+          "it.a2.prepositions.articulated.example.05"
+        ],
+        "pattern": "de- / a- + the article of the noun",
+        "usage_notes_en": [
+          "Times use a + le: alle otto, but all'una."
+        ],
+        "common_errors_en": [
+          "Dela camera: write a double l: della camera.",
+          "Ai studenti: gli studenti needs agli."
+        ]
+      },
+      {
+        "id": "it.a2.prepositions.articulated.rule.03",
+        "heading_en": "Dal, nel and sul: from, in, on",
+        "explanation_en": "Dal, nel and sul have the same seven endings: dal, dalla, dallo, dall', dai, dagli, dalle. So the only choice is which preposition you mean: dal is where you come from, nel is inside, sul is on top.",
+        "example_ids": [
+          "it.a2.prepositions.articulated.example.06",
+          "it.a2.prepositions.articulated.example.07",
+          "it.a2.prepositions.articulated.example.08"
+        ],
+        "pattern": "da- / ne- / su- + the article of the noun",
+        "usage_notes_en": [
+          "Dall', nell' and sull' go before a vowel: dall'ufficio, nell'armadio."
+        ],
+        "common_errors_en": [
+          "Nel armadio: before a vowel use nell': nell'armadio."
+        ]
+      },
+      {
+        "id": "it.a2.prepositions.articulated.rule.04",
+        "heading_en": "No article, or no joining",
+        "explanation_en": "Learn the short everyday phrases without an article: a casa, a scuola, a teatro, in ufficio, in banca, in vacanza. Cities have no article either: a Roma. Con and per keep the article as a separate word: con la famiglia, per i bambini.",
+        "example_ids": [
+          "it.a2.prepositions.articulated.example.09",
+          "it.a2.prepositions.articulated.example.10"
+        ],
+        "pattern": "a casa · in ufficio · con + il / la / i",
+        "usage_notes_en": [
+          "When you say whose, the article often comes back: nell'ufficio di Marco."
+        ],
+        "common_errors_en": [
+          "Resto alla casa: “at home” is a casa."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.a2.prepositions.articulated.table.01",
+        "title_en": "One word: preposition + article",
+        "columns": [
+          "Article",
+          "di",
+          "a",
+          "da",
+          "in",
+          "su"
+        ],
+        "rows": [
+          [
+            "il",
+            "del",
+            "al",
+            "dal",
+            "nel",
+            "sul"
+          ],
+          [
+            "lo",
+            "dello",
+            "allo",
+            "dallo",
+            "nello",
+            "sullo"
+          ],
+          [
+            "l'",
+            "dell'",
+            "all'",
+            "dall'",
+            "nell'",
+            "sull'"
+          ],
+          [
+            "la",
+            "della",
+            "alla",
+            "dalla",
+            "nella",
+            "sulla"
+          ],
+          [
+            "i",
+            "dei",
+            "ai",
+            "dai",
+            "nei",
+            "sui"
+          ],
+          [
+            "gli",
+            "degli",
+            "agli",
+            "dagli",
+            "negli",
+            "sugli"
+          ],
+          [
+            "le",
+            "delle",
+            "alle",
+            "dalle",
+            "nelle",
+            "sulle"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "it.a2.prepositions.articulated.table.02",
+        "title_en": "What they mean",
+        "columns": [
+          "Italian",
+          "English"
+        ],
+        "rows": [
+          [
+            "la porta della camera",
+            "the bedroom door"
+          ],
+          [
+            "andiamo al mercato",
+            "we go to the market"
+          ],
+          [
+            "torno dall'ufficio",
+            "I come back from the office"
+          ],
+          [
+            "nella borsa",
+            "in the bag"
+          ],
+          [
+            "sul divano",
+            "on the sofa"
+          ],
+          [
+            "a casa",
+            "at home"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.a2.prepositions.articulated.context.01",
+      "type": "dialogue",
+      "setting_en": "Anna is looking for her keys before work.",
+      "lines": [
+        {
+          "speaker": "Anna",
+          "target": "Marco, dove sono le chiavi della macchina?",
+          "translation_en": "Marco, where are the car keys?"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Forse sono sul tavolo della cucina.",
+          "translation_en": "Maybe they are on the kitchen table."
+        },
+        {
+          "speaker": "Anna",
+          "target": "No, sul tavolo c'è solo il tuo computer.",
+          "translation_en": "No, there's only your computer on the table."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Guarda nella borsa nera o nello zaino.",
+          "translation_en": "Look in the black bag or in the backpack."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Ecco! Sono nella borsa. Vado in ufficio, a dopo!",
+          "translation_en": "Here they are! They're in the bag. I'm off to the office, see you later!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dove",
+          "essere",
+          "lo",
+          "chiave",
+          "della",
+          "macchina",
+          "forse",
+          "sul",
+          "tavolo",
+          "cucina",
+          "no",
+          "c'è...?",
+          "solo",
+          "il",
+          "tuo",
+          "computer",
+          "guardare",
+          "nella",
+          "borsa",
+          "nero",
+          "o",
+          "nello",
+          "zaino",
+          "ecco",
+          "andare",
+          "in",
+          "ufficio",
+          "a",
+          "dopo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.context.02",
+      "type": "narrative",
+      "setting_en": "How to get to a new restaurant.",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "target": "Il ristorante è vicino alla stazione.",
+          "translation_en": "The restaurant is near the station."
+        },
+        {
+          "speaker": "Narrator",
+          "target": "Quando esci dalla stazione, vai a destra.",
+          "translation_en": "When you leave the station, go right."
+        },
+        {
+          "speaker": "Narrator",
+          "target": "All'angolo c'è una farmacia.",
+          "translation_en": "On the corner there is a chemist's."
+        },
+        {
+          "speaker": "Narrator",
+          "target": "Il ristorante è accanto alla farmacia, al primo piano.",
+          "translation_en": "The restaurant is next to the chemist's, on the first floor."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "ristorante",
+          "essere",
+          "vicino",
+          "alla",
+          "stazione",
+          "quando",
+          "uscire",
+          "dalla",
+          "andare",
+          "a",
+          "destra",
+          "all'",
+          "angolo",
+          "c'è...?",
+          "una",
+          "farmacia",
+          "accanto",
+          "al",
+          "primo",
+          "piano"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.a2.prepositions.articulated.example.01",
+      "target": "Il libro è nello zaino.",
+      "translation_en": "The book is in the backpack.",
+      "note_en": "Lo zaino, so in + lo is nello.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "lo zaino"
+          ],
+          "label_en": "Start with the noun and its article: lo zaino."
+        },
+        {
+          "parts": [
+            "in",
+            "lo"
+          ],
+          "label_en": "“In the”: in and lo."
+        },
+        {
+          "parts": [
+            "nello zaino"
+          ],
+          "label_en": "In + lo is nello."
+        },
+        {
+          "parts": [
+            "Il libro è nello zaino."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "libro",
+          "essere",
+          "nello",
+          "zaino"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.example.02",
+      "target": "La macchina del medico è nuova.",
+      "translation_en": "The doctor's car is new.",
+      "note_en": "Il medico, so di + il is del.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "il medico"
+          ],
+          "label_en": "Start with the owner: il medico."
+        },
+        {
+          "parts": [
+            "di",
+            "il"
+          ],
+          "label_en": "“Of the”: di and il."
+        },
+        {
+          "parts": [
+            "del medico"
+          ],
+          "label_en": "Di + il is del."
+        },
+        {
+          "parts": [
+            "La macchina del medico è nuova."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "macchina",
+          "del",
+          "medico",
+          "essere",
+          "nuovo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.example.03",
+      "target": "Il sabato andiamo al mercato.",
+      "translation_en": "On Saturdays we go to the market.",
+      "note_en": "Il mercato, so a + il is al.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "il mercato"
+          ],
+          "label_en": "Start with the place: il mercato."
+        },
+        {
+          "parts": [
+            "a",
+            "il"
+          ],
+          "label_en": "“To the”: a and il."
+        },
+        {
+          "parts": [
+            "al mercato"
+          ],
+          "label_en": "A + il is al."
+        },
+        {
+          "parts": [
+            "Il sabato andiamo al mercato."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "sabato",
+          "andare",
+          "al",
+          "mercato"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.example.04",
+      "target": "La porta della camera è aperta.",
+      "translation_en": "The bedroom door is open.",
+      "note_en": "La camera, so di + la is della, with a double l.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "la camera"
+          ],
+          "label_en": "La camera is feminine."
+        },
+        {
+          "parts": [
+            "di",
+            "la"
+          ],
+          "label_en": "“Of the”: di and la."
+        },
+        {
+          "parts": [
+            "della camera"
+          ],
+          "label_en": "Di + la is della, with a double l."
+        },
+        {
+          "parts": [
+            "La porta della camera è aperta."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "porta",
+          "della",
+          "camera",
+          "essere",
+          "aprire"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.example.05",
+      "target": "Scrivo una lettera agli zii.",
+      "translation_en": "I'm writing a letter to my aunt and uncle.",
+      "note_en": "Gli zii, so a + gli is agli.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "gli zii"
+          ],
+          "label_en": "Zii starts with z: gli zii."
+        },
+        {
+          "parts": [
+            "a",
+            "gli"
+          ],
+          "label_en": "“To the”: a and gli."
+        },
+        {
+          "parts": [
+            "agli zii"
+          ],
+          "label_en": "A + gli is agli, with one l sound."
+        },
+        {
+          "parts": [
+            "Scrivo una lettera agli zii."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "scrivere",
+          "una",
+          "lettera",
+          "agli",
+          "zio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.example.06",
+      "target": "Il gatto dorme sul divano.",
+      "translation_en": "The cat is sleeping on the sofa.",
+      "note_en": "Il divano, so su + il is sul: on top.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.which"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "il divano"
+          ],
+          "label_en": "Start with the noun: il divano."
+        },
+        {
+          "parts": [
+            "su",
+            "il"
+          ],
+          "label_en": "“On the”: su and il."
+        },
+        {
+          "parts": [
+            "sul divano"
+          ],
+          "label_en": "Su + il is sul."
+        },
+        {
+          "parts": [
+            "Il gatto dorme sul divano."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "gatto",
+          "dormire",
+          "sul",
+          "divano"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.example.07",
+      "target": "Torno dall'ufficio alle sei.",
+      "translation_en": "I come back from the office at six.",
+      "note_en": "L'ufficio, so da + l' is dall': where you come from.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.which"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "l'ufficio"
+          ],
+          "label_en": "Before a vowel: l'ufficio."
+        },
+        {
+          "parts": [
+            "da",
+            "l'"
+          ],
+          "label_en": "“From the”: da and l'."
+        },
+        {
+          "parts": [
+            "dall'ufficio"
+          ],
+          "label_en": "Da + l' is dall'."
+        },
+        {
+          "parts": [
+            "Torno dall'ufficio alle sei."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "tornare",
+          "dall'",
+          "ufficio",
+          "allo",
+          "sei"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.example.08",
+      "target": "Le chiavi sono nella borsa.",
+      "translation_en": "The keys are in the bag.",
+      "note_en": "La borsa, so in + la is nella: inside.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.which"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "la borsa"
+          ],
+          "label_en": "La borsa is feminine."
+        },
+        {
+          "parts": [
+            "in",
+            "la"
+          ],
+          "label_en": "“In the”: in and la."
+        },
+        {
+          "parts": [
+            "nella borsa"
+          ],
+          "label_en": "In + la is nella."
+        },
+        {
+          "parts": [
+            "Le chiavi sono nella borsa."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lo",
+          "chiave",
+          "essere",
+          "nella",
+          "borsa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.example.09",
+      "target": "Domani resto a casa.",
+      "translation_en": "I'm staying at home tomorrow.",
+      "note_en": "“At home” is a casa, with no article.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.apart"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "casa"
+          ],
+          "label_en": "“Home” takes no article here."
+        },
+        {
+          "parts": [
+            "a",
+            "casa"
+          ],
+          "label_en": "So nothing joins: a casa."
+        },
+        {
+          "parts": [
+            "resto a casa"
+          ],
+          "label_en": "I stay at home."
+        },
+        {
+          "parts": [
+            "Domani resto a casa."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "domani",
+          "restare",
+          "a",
+          "casa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.example.10",
+      "target": "Vado in vacanza con la famiglia.",
+      "translation_en": "I'm going on holiday with my family.",
+      "note_en": "In vacanza has no article; con never joins it.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.apart"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "in vacanza"
+          ],
+          "label_en": "“On holiday” is in vacanza: no article."
+        },
+        {
+          "parts": [
+            "con",
+            "la famiglia"
+          ],
+          "label_en": "Con keeps the article apart."
+        },
+        {
+          "parts": [
+            "con la famiglia"
+          ],
+          "label_en": "Two words: con la."
+        },
+        {
+          "parts": [
+            "Vado in vacanza con la famiglia."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "andare",
+          "in",
+          "vacanza",
+          "con",
+          "la",
+          "famiglia"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.a2.prepositions.articulated.exercise.01",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The milk is in the fridge.”",
+      "context_target": "in + il frigorifero",
+      "prompt_target": "Il latte è ___ frigorifero.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.prepositions.articulated.exercise.01.option.01",
+          "text": "in il",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "In and il join into one word: nel."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.01.option.02",
+          "text": "nel",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "In + il is nel."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.01.option.03",
+          "text": "nello",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Nello goes with lo: nello zaino."
+        }
+      ],
+      "accepted_answers": [
+        "nel"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "In joins the article after it.",
+        "In becomes ne-; then add the l of il."
+      ],
+      "feedback_correct_en": "In + il is nel: nel frigorifero.",
+      "feedback_wrong_en": "Look again at the form. In + il is nel: nel frigorifero.",
+      "explanation_en": "In + il is nel: nel frigorifero.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "latte",
+          "essere",
+          "nel",
+          "frigorifero",
+          "in"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.02",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The teacher's bag is black.” with di and the article.",
+      "context_target": "di + il professore",
+      "prompt_target": "La borsa ___ professore è nera.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "del"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Whose bag is it? Di and il become one word.",
+        "Di changes to de-; then add the l of il."
+      ],
+      "feedback_correct_en": "Di + il is del: la borsa del professore.",
+      "feedback_wrong_en": "Look again at the form. Di + il is del: la borsa del professore.",
+      "explanation_en": "Di + il is del: la borsa del professore.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "borsa",
+          "del",
+          "professore",
+          "essere",
+          "nero",
+          "da",
+          "il"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.03",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We're going to the party together.” with a and the article.",
+      "context_target": "a + la festa",
+      "prompt_target": "Andiamo insieme ___ festa.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "alla"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Festa is feminine: la festa.",
+        "Before la the l is double."
+      ],
+      "feedback_correct_en": "A + la is alla: alla festa.",
+      "feedback_wrong_en": "Look again at the form. A + la is alla: alla festa.",
+      "explanation_en": "A + la is alla: alla festa.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "andare",
+          "insieme",
+          "alla",
+          "festa",
+          "a",
+          "la"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The students' books are new.”",
+      "context_target": "di + gli studenti",
+      "prompt_target": "I libri ___ studenti sono nuovi.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.prepositions.articulated.exercise.04.option.01",
+          "text": "degli",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Di + gli is degli."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.04.option.02",
+          "text": "dei",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Dei goes with i: dei bambini. Studenti takes gli."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.04.option.03",
+          "text": "delle",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Delle is feminine plural."
+        }
+      ],
+      "accepted_answers": [
+        "degli"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does studenti take in the plural?",
+        "S + another consonant takes gli."
+      ],
+      "feedback_correct_en": "Gli studenti, so degli studenti.",
+      "feedback_wrong_en": "Look again at the form. Gli studenti, so degli studenti.",
+      "explanation_en": "Gli studenti, so degli studenti.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "libro",
+          "degli",
+          "studente",
+          "essere",
+          "nuovo",
+          "da",
+          "gli"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The plates are on the table.” with su and the article.",
+      "context_target": "su + il tavolo",
+      "prompt_target": "I piatti sono ___ tavolo.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "sul"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "On top of the table: su and il.",
+        "Su keeps its u; add the l of il."
+      ],
+      "feedback_correct_en": "Su + il is sul: sul tavolo.",
+      "feedback_wrong_en": "Look again at the form. Su + il is sul: sul tavolo.",
+      "explanation_en": "Su + il is sul: sul tavolo.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.which"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "piatto",
+          "essere",
+          "sul",
+          "tavolo",
+          "su",
+          "il"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We come back from the airport by taxi.”",
+      "context_target": "da + l'aeroporto",
+      "prompt_target": "Torniamo ___aeroporto in taxi.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.prepositions.articulated.exercise.06.option.01",
+          "text": "dal",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Dal goes with il: dal medico."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.06.option.02",
+          "text": "nell'",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Nell' means “in the”."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.06.option.03",
+          "text": "dall'",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Before a vowel, da + l' is dall'."
+        }
+      ],
+      "accepted_answers": [
+        "dall'"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You come from there: which preposition?",
+        "Aeroporto starts with a vowel, so the article is l'."
+      ],
+      "feedback_correct_en": "Da + l' is dall': dall'aeroporto.",
+      "feedback_wrong_en": "Look again at the form. Da + l' is dall': dall'aeroporto.",
+      "explanation_en": "Da + l' is dall': dall'aeroporto.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.which"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "tornare",
+          "dall'",
+          "aeroporto",
+          "in",
+          "taxi",
+          "da",
+          "l'"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.07",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “This evening I'm staying at home.”",
+      "context_target": "casa",
+      "prompt_target": "Stasera resto ___ casa.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.prepositions.articulated.exercise.07.option.01",
+          "text": "alla",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "“At home” takes no article: a casa."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.07.option.02",
+          "text": "nella",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Nella casa means inside the building, not “at home”."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.07.option.03",
+          "text": "a",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "A casa: no article."
+        }
+      ],
+      "accepted_answers": [
+        "a"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“At home” is a short everyday phrase.",
+        "It has no article."
+      ],
+      "feedback_correct_en": "“At home” is a casa, without an article.",
+      "feedback_wrong_en": "Look again at the form. “At home” is a casa, without an article.",
+      "explanation_en": "“At home” is a casa, without an article.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.apart"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "stasera",
+          "restare",
+          "a",
+          "casa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.08",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I travel with the children.” with con and the article.",
+      "context_target": "con + i bambini",
+      "prompt_target": "Viaggio ___ bambini.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "con i",
+        "coi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Does con join the article like in and su?",
+        "Write two words."
+      ],
+      "feedback_correct_en": "Con stays apart: con i bambini.",
+      "feedback_wrong_en": "Look again at the form. Con stays apart: con i bambini.",
+      "explanation_en": "Con stays apart: con i bambini.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.apart"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing words",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "viaggio",
+          "con",
+          "i",
+          "bambino",
+          "coi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The film starts at eight.” with a and the article.",
+      "context_target": "a + le otto",
+      "prompt_target": "Il film comincia ___ otto.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "alle"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Clock times take le: le otto.",
+        "Before le the l is double."
+      ],
+      "feedback_correct_en": "A + le is alle: alle otto.",
+      "feedback_wrong_en": "Look again at the form. A + le is alle: alle otto.",
+      "explanation_en": "A + le is alle: alle otto.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "film",
+          "cominciare",
+          "allo",
+          "otto",
+          "a",
+          "lo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The shoes are in the wardrobe.”",
+      "context_target": "in + l'armadio",
+      "prompt_target": "Le scarpe sono ___armadio.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.prepositions.articulated.exercise.10.option.01",
+          "text": "nel",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Nel goes with il. Armadio starts with a vowel."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.10.option.02",
+          "text": "nell'",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "In + l' is nell'."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.10.option.03",
+          "text": "nello",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Nello goes with lo: nello zaino."
+        }
+      ],
+      "accepted_answers": [
+        "nell'"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Armadio starts with a vowel.",
+        "The article is l'."
+      ],
+      "feedback_correct_en": "L'armadio, so nell'armadio.",
+      "feedback_wrong_en": "Look again at the form. L'armadio, so nell'armadio.",
+      "explanation_en": "L'armadio, so nell'armadio.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lo",
+          "scarpa",
+          "essere",
+          "nell'",
+          "armadio",
+          "in",
+          "l'"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The coats are on the chairs.” with su and the article.",
+      "context_target": "su + le sedie",
+      "prompt_target": "I cappotti sono ___ sedie.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "sulle"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Sedie is feminine plural: le sedie.",
+        "Before le the l is double."
+      ],
+      "feedback_correct_en": "Su + le is sulle: sulle sedie.",
+      "feedback_wrong_en": "Look again at the form. Su + le is sulle: sulle sedie.",
+      "explanation_en": "Su + le is sulle: sulle sedie.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "cappotto",
+          "essere",
+          "sullo",
+          "sedia",
+          "su",
+          "lo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.12",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “This evening we're eating at the restaurant.” with a and the article.",
+      "context_target": "a + il ristorante",
+      "prompt_target": "Stasera mangiamo ___ ristorante.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "al"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Ristorante is masculine: il ristorante.",
+        "It is two letters."
+      ],
+      "feedback_correct_en": "A + il is al: al ristorante.",
+      "feedback_wrong_en": "Look again at the form. A + il is al: al ristorante.",
+      "explanation_en": "A + il is al: al ristorante.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "stasera",
+          "mangiare",
+          "al",
+          "ristorante",
+          "a",
+          "il"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.13",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The colour of the shoes is strange.”",
+      "context_target": "di + le scarpe",
+      "prompt_target": "Il colore ___ scarpe è strano.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.prepositions.articulated.exercise.13.option.01",
+          "text": "delle",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Di + le is delle."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.13.option.02",
+          "text": "della",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Della is for one thing: della scarpa."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.13.option.03",
+          "text": "degli",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Degli goes with gli. Scarpe takes le."
+        }
+      ],
+      "accepted_answers": [
+        "delle"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Scarpe is feminine plural.",
+        "The article is le."
+      ],
+      "feedback_correct_en": "Le scarpe, so delle scarpe.",
+      "feedback_wrong_en": "Look again at the form. Le scarpe, so delle scarpe.",
+      "explanation_en": "Le scarpe, so delle scarpe.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "colore",
+          "dello",
+          "scarpa",
+          "essere",
+          "strano",
+          "da",
+          "lo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.14",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Luca comes back from the gym at seven.” with da and the article.",
+      "context_target": "da + la palestra",
+      "prompt_target": "Luca torna ___ palestra alle sette.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "dalla"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Palestra is feminine: la palestra.",
+        "Da and la join, with a double l."
+      ],
+      "feedback_correct_en": "Da + la is dalla: dalla palestra.",
+      "feedback_wrong_en": "Look again at the form. Da + la is dalla: dalla palestra.",
+      "explanation_en": "Da + la is dalla: dalla palestra.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.which"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "tornare",
+          "dalla",
+          "palestra",
+          "allo",
+          "sette",
+          "da",
+          "la"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.15",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “The money is in the bag.”",
+      "context_target": "in + la borsa",
+      "prompt_target": "I soldi sono in la borsa.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "I soldi sono nella borsa."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Two words should be one.",
+        "In becomes ne-, and the l is double."
+      ],
+      "feedback_correct_en": "In + la is nella: nella borsa.",
+      "feedback_wrong_en": "Look again at the form. In + la is nella: nella borsa.",
+      "explanation_en": "In + la is nella: nella borsa.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "soldi",
+          "essere",
+          "nella",
+          "borsa",
+          "in",
+          "la"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.16",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “In the offices there are many computers.”",
+      "context_target": "in + gli uffici",
+      "prompt_target": "___ uffici ci sono molti computer.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.prepositions.articulated.exercise.16.option.01",
+          "text": "Nei",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Nei goes with i. Uffici starts with a vowel: gli uffici."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.16.option.02",
+          "text": "Negli",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "In + gli is negli."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.16.option.03",
+          "text": "Nelle",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Uffici is masculine."
+        }
+      ],
+      "accepted_answers": [
+        "Negli"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does uffici take?",
+        "Masculine plural before a vowel: gli."
+      ],
+      "feedback_correct_en": "Gli uffici, so negli uffici.",
+      "feedback_wrong_en": "Look again at the form. Gli uffici, so negli uffici.",
+      "explanation_en": "Gli uffici, so negli uffici.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "negli",
+          "ufficio",
+          "ci",
+          "essere",
+          "molto",
+          "computer",
+          "in",
+          "gli"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “The flat is on the second floor.” with a and the article.",
+      "context_target": "a + il secondo piano",
+      "prompt_target": "L'appartamento è ___ secondo piano.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "al"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Italian says “at the” second floor.",
+        "A and il become one short word."
+      ],
+      "feedback_correct_en": "Floors take al: al secondo piano.",
+      "feedback_wrong_en": "Look again at the form. Floors take al: al secondo piano.",
+      "explanation_en": "Floors take al: al secondo piano.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.which"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "l'",
+          "appartamento",
+          "essere",
+          "al",
+          "secondo",
+          "piano",
+          "a",
+          "il"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.18",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Change la bambina to i bambini and write the whole sentence.",
+      "context_target": "la bambina → i bambini",
+      "prompt_target": "Questo è il gioco della bambina.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Questo è il gioco dei bambini."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Di stays, but the article changes to i.",
+        "With i there is no l."
+      ],
+      "feedback_correct_en": "Di + i is dei: il gioco dei bambini.",
+      "feedback_wrong_en": "Look again at the form. Di + i is dei: il gioco dei bambini.",
+      "explanation_en": "Di + i is dei: il gioco dei bambini.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "essere",
+          "il",
+          "giocare",
+          "dei",
+          "bambino",
+          "della",
+          "bambina",
+          "la",
+          "i"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.19",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “The bus leaves from the station.”",
+      "context_target": "la stazione",
+      "prompt_target": "L'autobus parte ___ stazione.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.prepositions.articulated.exercise.19.option.01",
+          "text": "della",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Della means “of the”."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.19.option.02",
+          "text": "nella",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Nella means “in the”."
+        },
+        {
+          "id": "it.a2.prepositions.articulated.exercise.19.option.03",
+          "text": "dalla",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Dalla: where it leaves from."
+        }
+      ],
+      "accepted_answers": [
+        "dalla"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which preposition means “from”?",
+        "Da + la."
+      ],
+      "feedback_correct_en": "Partire da: l'autobus parte dalla stazione.",
+      "feedback_wrong_en": "Look again at the form. Partire da: l'autobus parte dalla stazione.",
+      "explanation_en": "Partire da: l'autobus parte dalla stazione.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.which"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "l'",
+          "autobus",
+          "partire",
+          "dalla",
+          "stazione",
+          "la"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.20",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “There is water in the glasses.” with in and the article.",
+      "context_target": "in + i bicchieri",
+      "prompt_target": "C'è acqua ___ bicchieri.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "nei"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Bicchieri is masculine plural: i bicchieri.",
+        "With i there is no l."
+      ],
+      "feedback_correct_en": "In + i is nei: nei bicchieri.",
+      "feedback_wrong_en": "Look again at the form. In + i is nei: nei bicchieri.",
+      "explanation_en": "In + i is nei: nei bicchieri.",
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.which"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "c'è...?",
+          "essere",
+          "acqua",
+          "nei",
+          "bicchiere",
+          "in",
+          "i"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Say where three things are in your home.",
+      "context_target": "",
+      "prompt_target": "Le chiavi sono ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use nel, nella, sul or sulla.",
+        "Think of the article first: il tavolo, so sul tavolo."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Le chiavi sono nella borsa. Il computer è sul tavolo. Il latte è nel frigorifero.",
+      "rubric": {
+        "criteria_en": [
+          "Each preposition is joined to its article.",
+          "The end of the word fits the noun."
+        ]
+      },
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.prod",
+        "it.a2.prepositions.articulated.skill.noun"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lo",
+          "chiave",
+          "essere",
+          "nella",
+          "borsa",
+          "il",
+          "computer",
+          "sul",
+          "tavolo",
+          "latte",
+          "nel",
+          "frigorifero"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write two sentences about your day: where you go and where you come back from.",
+      "context_target": "",
+      "prompt_target": "La mattina vado ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Al or alla says where you go; dal or dalla says where you come from.",
+        "A casa and in ufficio have no article."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "La mattina vado al mercato. La sera torno dalla palestra alle sette.",
+      "rubric": {
+        "criteria_en": [
+          "Al, alla say where you go; dal, dalla where you come from.",
+          "A casa and in ufficio stay without an article."
+        ]
+      },
+      "skill_ids": [
+        "it.a2.prepositions.articulated.skill.prod",
+        "it.a2.prepositions.articulated.skill.which"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "mattina",
+          "andare",
+          "al",
+          "mercato",
+          "sera",
+          "tornare",
+          "dalla",
+          "palestra",
+          "allo",
+          "sette"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "a",
+      "accanto",
+      "acqua",
+      "aeroporto",
+      "agli",
+      "al",
+      "all'",
+      "alla",
+      "allo",
+      "andare",
+      "angolo",
+      "appartamento",
+      "aprire",
+      "armadio",
+      "autobus",
+      "bambina",
+      "bambino",
+      "bicchiere",
+      "borsa",
+      "c'è...?",
+      "camera",
+      "cappotto",
+      "casa",
+      "chiave",
+      "ci",
+      "coi",
+      "colore",
+      "cominciare",
+      "computer",
+      "con",
+      "cucina",
+      "da",
+      "dall'",
+      "dalla",
+      "degli",
+      "dei",
+      "del",
+      "della",
+      "dello",
+      "destra",
+      "divano",
+      "domani",
+      "dopo",
+      "dormire",
+      "dove",
+      "ecco",
+      "essere",
+      "famiglia",
+      "farmacia",
+      "festa",
+      "film",
+      "forse",
+      "frigorifero",
+      "gatto",
+      "giocare",
+      "gli",
+      "guardare",
+      "i",
+      "il",
+      "in",
+      "insieme",
+      "l'",
+      "la",
+      "latte",
+      "lettera",
+      "libro",
+      "lo",
+      "macchina",
+      "mangiare",
+      "mattina",
+      "medico",
+      "mercato",
+      "molto",
+      "negli",
+      "nei",
+      "nel",
+      "nell'",
+      "nella",
+      "nello",
+      "nero",
+      "no",
+      "nuovo",
+      "o",
+      "otto",
+      "palestra",
+      "partire",
+      "piano",
+      "piatto",
+      "porta",
+      "primo",
+      "professore",
+      "quando",
+      "questo",
+      "restare",
+      "ristorante",
+      "sabato",
+      "scarpa",
+      "scrivere",
+      "secondo",
+      "sedia",
+      "sei",
+      "sera",
+      "sette",
+      "soldi",
+      "solo",
+      "stasera",
+      "stazione",
+      "strano",
+      "studente",
+      "su",
+      "sul",
+      "sullo",
+      "tavolo",
+      "taxi",
+      "tornare",
+      "tuo",
+      "ufficio",
+      "una",
+      "uscire",
+      "vacanza",
+      "viaggio",
+      "vicino",
+      "zaino",
+      "zio"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Luca",
+      "Marco"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A2",
+    "maximum_sentence_length_observed": 9,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a conjugator written apart from the lesson; every word was matched to the reviewed A1 and A2 vocabulary list.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

@@ -1,0 +1,2505 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": true,
+    "required_form_keys": [
+      "imperative.present.2pl.affirmative",
+      "imperative.present.3sg.affirmative"
+    ],
+    "verbs": [
+      {
+        "id": "it:parlare",
+        "lemma": "parlare",
+        "meaning_en": "to speak",
+        "regularity": "checked",
+        "auxiliary": "avere",
+        "governed_cases_or_prepositions": [],
+        "forms": [
+          {
+            "form_key": "imperative.present.2sg.affirmative",
+            "surface": "parla",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "imperative",
+              "tense_or_aspect": "present",
+              "person": 2,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "imperative.present.3sg.affirmative",
+            "surface": "parli",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "imperative",
+              "tense_or_aspect": "present",
+              "person": 3,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "imperative.present.2pl.affirmative",
+            "surface": "parlate",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "imperative",
+              "tense_or_aspect": "present",
+              "person": 2,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.a2.imperative.negative_pronouns",
+    "cefr": "A2",
+    "sequence": 46,
+    "module_id": "it.a2.commands",
+    "title_target": "Non parlare! Aiutami!",
+    "title_en": "Don't! Help me! Commands with non and pronouns",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.a2.imperative.basic",
+      "it.a2.objects.direct_clitics",
+      "it.a2.objects.indirect_clitics"
+    ],
+    "learning_objectives": [
+      "Say “don't” to a friend: non + infinitive.",
+      "Say “don't” to more people and to Lei.",
+      "Join a pronoun to a command: aiutami, prendilo, alzati.",
+      "Use dimmi, dammi and mi dica, mi dia."
+    ],
+    "scope_included": [
+      "non parlare, non parlate, non parli",
+      "pronouns at the end for tu and voi",
+      "pronouns in front for Lei",
+      "dimmi, dammi, fammi",
+      "non toccarlo"
+    ],
+    "scope_excluded": [
+      "two pronouns: dammelo",
+      "noi: andiamoci"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.a2.imperative.negative_pronouns.skill.nontu",
+      "description_en": "Use non + infinitive for tu.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.skill.nonall",
+      "description_en": "Use non with voi and Lei.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.skill.join",
+      "description_en": "Join a pronoun to the end of a command.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.skill.short",
+      "description_en": "Use dimmi, dammi, and put the pronoun first with Lei.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.skill.prod",
+      "description_en": "Write house rules and ask for help.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.a2.imperative.negative_pronouns.step.01",
+      "title_en": "Don't! Non + infinitive",
+      "explanation_en": "To one friend say non and the infinitive: non parlare, non correre, non dormire.",
+      "example_ids": [
+        "it.a2.imperative.negative_pronouns.example.01",
+        "it.a2.imperative.negative_pronouns.example.02"
+      ],
+      "exercise_ids": [
+        "it.a2.imperative.negative_pronouns.exercise.01",
+        "it.a2.imperative.negative_pronouns.exercise.02"
+      ]
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.step.02",
+      "title_en": "Don't, for voi and Lei",
+      "explanation_en": "For voi and Lei the form stays the same, with non in front: non correte, non dimentichi.",
+      "example_ids": [
+        "it.a2.imperative.negative_pronouns.example.03",
+        "it.a2.imperative.negative_pronouns.example.04"
+      ],
+      "exercise_ids": [
+        "it.a2.imperative.negative_pronouns.exercise.03",
+        "it.a2.imperative.negative_pronouns.exercise.04"
+      ]
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.step.03",
+      "title_en": "Aiutami, prendilo, alzati",
+      "explanation_en": "With tu and voi the pronoun joins the end: aiuta + mi, aiutami; leggi + lo, leggilo; ascoltate + mi, ascoltatemi.",
+      "example_ids": [
+        "it.a2.imperative.negative_pronouns.example.05",
+        "it.a2.imperative.negative_pronouns.example.06",
+        "it.a2.imperative.negative_pronouns.example.07",
+        "it.a2.imperative.negative_pronouns.example.08"
+      ],
+      "exercise_ids": [
+        "it.a2.imperative.negative_pronouns.exercise.05",
+        "it.a2.imperative.negative_pronouns.exercise.06"
+      ]
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.step.04",
+      "title_en": "Dimmi, dammi, and mi dica",
+      "explanation_en": "After di', da', fa' the consonant is doubled: dimmi, dammi, fammi. With Lei the pronoun goes in front: mi dica, mi dia, mi scusi.",
+      "example_ids": [
+        "it.a2.imperative.negative_pronouns.example.09",
+        "it.a2.imperative.negative_pronouns.example.10"
+      ],
+      "exercise_ids": [
+        "it.a2.imperative.negative_pronouns.exercise.07",
+        "it.a2.imperative.negative_pronouns.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "To tell one friend not to do something, use non and the infinitive: non parlare!, “don't speak!” For voi and Lei just put non in front: non parlate!, non parli! With tu and voi a pronoun joins the end of the command and makes one word: aiutami!, prendilo!, alzati! With Lei the pronoun stays in front: mi scusi, mi dica. After the short forms di', da' and fa' the consonant is doubled: dimmi, dammi, fammi.",
+    "rule_blocks": [
+      {
+        "id": "it.a2.imperative.negative_pronouns.rule.01",
+        "heading_en": "Don't! Non + infinitive",
+        "explanation_en": "Only tu works this way. Parla! becomes non parlare!, prendi! becomes non prendere! You don't need a new form: it is the word from the dictionary.",
+        "example_ids": [
+          "it.a2.imperative.negative_pronouns.example.01",
+          "it.a2.imperative.negative_pronouns.example.02"
+        ],
+        "pattern": "non + infinitive (tu)",
+        "usage_notes_en": [
+          "Non ti preoccupare or non preoccuparti: “don't worry”."
+        ],
+        "common_errors_en": [
+          "Non parla!: to a friend: non parlare!"
+        ]
+      },
+      {
+        "id": "it.a2.imperative.negative_pronouns.rule.02",
+        "heading_en": "Don't, for voi and Lei",
+        "explanation_en": "Correte! becomes non correte!; aspetti! becomes non aspetti! Verbs in -care and -gare add an h before i: dimentichi, paghi.",
+        "example_ids": [
+          "it.a2.imperative.negative_pronouns.example.03",
+          "it.a2.imperative.negative_pronouns.example.04"
+        ],
+        "pattern": "non + the voi form · non + the Lei form",
+        "usage_notes_en": [
+          "On signs you often see the infinitive: non toccare."
+        ],
+        "common_errors_en": [
+          "Ragazzi, non correre: to a group of friends: non correte."
+        ]
+      },
+      {
+        "id": "it.a2.imperative.negative_pronouns.rule.03",
+        "heading_en": "Aiutami, prendilo, alzati",
+        "explanation_en": "It is one word, and the stress does not move: a-IU-ta-mi. Reflexive verbs do the same: alzati!, sedetevi! With non both places are possible: non toccarlo or non lo toccare.",
+        "example_ids": [
+          "it.a2.imperative.negative_pronouns.example.05",
+          "it.a2.imperative.negative_pronouns.example.06",
+          "it.a2.imperative.negative_pronouns.example.07",
+          "it.a2.imperative.negative_pronouns.example.08"
+        ],
+        "pattern": "command + mi, ti, lo, la, ci, vi, li, le, gli",
+        "usage_notes_en": [
+          "The infinitive loses its -e: toccare + lo, toccarlo."
+        ],
+        "common_errors_en": [
+          "Mi aiuta! to a friend: join the pronoun: aiutami!"
+        ]
+      },
+      {
+        "id": "it.a2.imperative.negative_pronouns.rule.04",
+        "heading_en": "Dimmi, dammi, and mi dica",
+        "explanation_en": "Dimmi is di' + mi, “tell me”; dallo is da' + lo, “give it”. The exception is gli: digli, dagli. With Lei nothing joins: mi aiuti, lo prenda, si sieda.",
+        "example_ids": [
+          "it.a2.imperative.negative_pronouns.example.09",
+          "it.a2.imperative.negative_pronouns.example.10"
+        ],
+        "pattern": "di' + mi → dimmi · Lei: mi + dica",
+        "usage_notes_en": [
+          "In a shop you will hear mi dica: “what can I do for you?”"
+        ],
+        "common_errors_en": [
+          "Scusimi, signora: with Lei the pronoun goes first: mi scusi."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.a2.imperative.negative_pronouns.table.01",
+        "title_en": "Do and don't",
+        "columns": [
+          "Who",
+          "Do",
+          "Don't"
+        ],
+        "rows": [
+          [
+            "tu",
+            "parla!",
+            "non parlare!"
+          ],
+          [
+            "voi",
+            "parlate!",
+            "non parlate!"
+          ],
+          [
+            "Lei",
+            "parli!",
+            "non parli!"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "it.a2.imperative.negative_pronouns.table.02",
+        "title_en": "Where the pronoun goes",
+        "columns": [
+          "tu, voi: at the end",
+          "Lei: in front",
+          "English"
+        ],
+        "rows": [
+          [
+            "aiutami!",
+            "mi aiuti!",
+            "help me!"
+          ],
+          [
+            "prendilo!",
+            "lo prenda!",
+            "take it!"
+          ],
+          [
+            "scusami!",
+            "mi scusi!",
+            "excuse me!"
+          ],
+          [
+            "dimmi!",
+            "mi dica!",
+            "tell me!"
+          ],
+          [
+            "dammi!",
+            "mi dia!",
+            "give me!"
+          ],
+          [
+            "siediti!",
+            "si sieda!",
+            "sit down!"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.a2.imperative.negative_pronouns.context.01",
+      "type": "dialogue",
+      "setting_en": "Anna and Marco cook together.",
+      "lines": [
+        {
+          "speaker": "Anna",
+          "target": "Marco, aiutami con la cena!",
+          "translation_en": "Marco, help me with dinner!"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Va bene. Dimmi cosa devo fare.",
+          "translation_en": "All right. Tell me what I have to do."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Prendi le verdure e lavale. Dammi il coltello, per favore.",
+          "translation_en": "Take the vegetables and wash them. Give me the knife, please."
+        },
+        {
+          "speaker": "Marco",
+          "target": "E la pentola?",
+          "translation_en": "And the pot?"
+        },
+        {
+          "speaker": "Anna",
+          "target": "Non toccarla, è molto calda!",
+          "translation_en": "Don't touch it, it's very hot!"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Tranquilla!",
+          "translation_en": "Don't worry!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "aiutare",
+          "con",
+          "la",
+          "cena",
+          "andare",
+          "bene",
+          "da",
+          "cosa",
+          "dovere",
+          "fare",
+          "prendere",
+          "lo",
+          "verdura",
+          "i",
+          "lavarsi",
+          "il",
+          "coltello",
+          "per",
+          "per favore",
+          "pentola",
+          "non fa niente",
+          "essere",
+          "molto",
+          "caldo",
+          "tranquillo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.context.02",
+      "type": "dialogue",
+      "setting_en": "At the doctor's.",
+      "lines": [
+        {
+          "speaker": "Medico",
+          "target": "Buongiorno signora, si sieda. Mi dica.",
+          "translation_en": "Good morning madam, sit down. Tell me."
+        },
+        {
+          "speaker": "Signora",
+          "target": "Da una settimana ho la tosse.",
+          "translation_en": "I've had a cough for a week."
+        },
+        {
+          "speaker": "Medico",
+          "target": "Prenda questa medicina la sera, ma non beva alcol.",
+          "translation_en": "Take this medicine in the evening, but don't drink alcohol."
+        },
+        {
+          "speaker": "Signora",
+          "target": "Posso lavorare?",
+          "translation_en": "Can I work?"
+        },
+        {
+          "speaker": "Medico",
+          "target": "Sì, ma non lavori troppo e mi telefoni venerdì.",
+          "translation_en": "Yes, but don't work too much, and phone me on Friday."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "buongiorno",
+          "signora",
+          "su",
+          "mi",
+          "dire",
+          "da",
+          "una",
+          "settimana",
+          "avere",
+          "la",
+          "tosse",
+          "prendere",
+          "questa",
+          "medicina",
+          "sera",
+          "ma",
+          "non fa niente",
+          "bere",
+          "potere",
+          "lavorare",
+          "sì",
+          "lavoro",
+          "troppo",
+          "i",
+          "telefono",
+          "venerdì"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.a2.imperative.negative_pronouns.example.01",
+      "target": "Paolo, non parlare al telefono in biblioteca.",
+      "translation_en": "Paolo, don't talk on the phone in the library.",
+      "note_en": "Non + infinitive, to one friend.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nontu"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "parla"
+          ],
+          "label_en": "Speak!"
+        },
+        {
+          "parts": [
+            "non",
+            "parlare"
+          ],
+          "label_en": "To one friend: non + infinitive."
+        },
+        {
+          "parts": [
+            "non parlare",
+            "al telefono"
+          ],
+          "label_en": "Don't talk on the phone."
+        },
+        {
+          "parts": [
+            "Paolo, non parlare al telefono in biblioteca."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "parlare",
+          "al",
+          "telefono",
+          "in",
+          "biblioteca"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.example.02",
+      "target": "Non mangiare tutti i dolci, Sara!",
+      "translation_en": "Don't eat all the sweets, Sara!",
+      "note_en": "Non + infinitive, to one friend.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nontu"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "mangia"
+          ],
+          "label_en": "Eat!"
+        },
+        {
+          "parts": [
+            "non",
+            "mangiare"
+          ],
+          "label_en": "To one friend: non + infinitive."
+        },
+        {
+          "parts": [
+            "non mangiare",
+            "tutti i dolci"
+          ],
+          "label_en": "Don't eat all the sweets."
+        },
+        {
+          "parts": [
+            "Non mangiare tutti i dolci, Sara!"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "mangiare",
+          "tutto",
+          "i",
+          "dolce"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.example.03",
+      "target": "Bambini, non correte in casa!",
+      "translation_en": "Children, don't run in the house!",
+      "note_en": "To more people: non + the voi form.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nonall"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "correte"
+          ],
+          "label_en": "Run!"
+        },
+        {
+          "parts": [
+            "non",
+            "correte"
+          ],
+          "label_en": "For voi just add non."
+        },
+        {
+          "parts": [
+            "bambini",
+            "non correte"
+          ],
+          "label_en": "To more than one person."
+        },
+        {
+          "parts": [
+            "Bambini, non correte in casa!"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bambino",
+          "non fa niente",
+          "correre",
+          "in",
+          "casa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.example.04",
+      "target": "Signora, non dimentichi la borsa.",
+      "translation_en": "Madam, don't forget your bag.",
+      "note_en": "To Lei: non + the polite form.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nonall"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "dimentichi"
+          ],
+          "label_en": "The Lei form, with an h."
+        },
+        {
+          "parts": [
+            "non",
+            "dimentichi"
+          ],
+          "label_en": "For Lei just add non."
+        },
+        {
+          "parts": [
+            "signora",
+            "non dimentichi"
+          ],
+          "label_en": "Polite."
+        },
+        {
+          "parts": [
+            "Signora, non dimentichi la borsa."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "signora",
+          "non fa niente",
+          "dimenticare",
+          "la",
+          "borsa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.example.05",
+      "target": "Aiutami con le valigie, per favore.",
+      "translation_en": "Help me with the suitcases, please.",
+      "note_en": "Aiuta + mi: one word.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "aiuta"
+          ],
+          "label_en": "Help!"
+        },
+        {
+          "parts": [
+            "aiuta",
+            "mi"
+          ],
+          "label_en": "The pronoun joins the end."
+        },
+        {
+          "parts": [
+            "aiutami"
+          ],
+          "label_en": "Help me!"
+        },
+        {
+          "parts": [
+            "Aiutami con le valigie, per favore."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "aiutare",
+          "con",
+          "lo",
+          "valigia",
+          "per",
+          "per favore"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.example.06",
+      "target": "Ragazzi, ascoltatemi un momento!",
+      "translation_en": "Boys and girls, listen to me for a moment!",
+      "note_en": "Ascoltate + mi: one word.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "ascoltate"
+          ],
+          "label_en": "Listen!"
+        },
+        {
+          "parts": [
+            "ascoltate",
+            "mi"
+          ],
+          "label_en": "The pronoun joins the end."
+        },
+        {
+          "parts": [
+            "ascoltatemi"
+          ],
+          "label_en": "Listen to me!"
+        },
+        {
+          "parts": [
+            "Ragazzi, ascoltatemi un momento!"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ragazzo",
+          "ascoltare",
+          "un",
+          "un momento"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.example.07",
+      "target": "Questo libro è molto bello: leggilo!",
+      "translation_en": "This book is very good: read it!",
+      "note_en": "Leggi + lo: one word.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "leggi"
+          ],
+          "label_en": "Read!"
+        },
+        {
+          "parts": [
+            "leggi",
+            "lo"
+          ],
+          "label_en": "Il libro: lo. It joins the end."
+        },
+        {
+          "parts": [
+            "leggilo"
+          ],
+          "label_en": "Read it!"
+        },
+        {
+          "parts": [
+            "Questo libro è molto bello: leggilo!"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "libro",
+          "essere",
+          "molto",
+          "bello",
+          "leggere"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.example.08",
+      "target": "Alzati, sono già le otto!",
+      "translation_en": "Get up, it's already eight!",
+      "note_en": "Alza + ti: a reflexive verb.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "ti alzi"
+          ],
+          "label_en": "You get up."
+        },
+        {
+          "parts": [
+            "alza",
+            "ti"
+          ],
+          "label_en": "As a command ti joins the end."
+        },
+        {
+          "parts": [
+            "alzati"
+          ],
+          "label_en": "Get up!"
+        },
+        {
+          "parts": [
+            "Alzati, sono già le otto!"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "alzarsi",
+          "essere",
+          "già",
+          "lo",
+          "otto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.example.09",
+      "target": "Dimmi il tuo indirizzo.",
+      "translation_en": "Tell me your address.",
+      "note_en": "Di' + mi: dimmi, with a double m.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.short"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "di'"
+          ],
+          "label_en": "Say!"
+        },
+        {
+          "parts": [
+            "di'",
+            "mi"
+          ],
+          "label_en": "The m is doubled: dimmi."
+        },
+        {
+          "parts": [
+            "dimmi",
+            "il tuo indirizzo"
+          ],
+          "label_en": "Tell me your address."
+        },
+        {
+          "parts": [
+            "Dimmi il tuo indirizzo."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "da",
+          "il",
+          "tuo",
+          "indirizzo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.example.10",
+      "target": "Buongiorno, mi dia un chilo di mele.",
+      "translation_en": "Good morning, give me a kilo of apples.",
+      "note_en": "With Lei the pronoun goes in front: mi dia.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.short"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "dia"
+          ],
+          "label_en": "Give! (polite)"
+        },
+        {
+          "parts": [
+            "mi",
+            "dia"
+          ],
+          "label_en": "With Lei the pronoun goes in front."
+        },
+        {
+          "parts": [
+            "mi dia",
+            "un chilo di mele"
+          ],
+          "label_en": "Give me a kilo of apples."
+        },
+        {
+          "parts": [
+            "Buongiorno, mi dia un chilo di mele."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "buongiorno",
+          "mi",
+          "dare",
+          "un",
+          "chilo",
+          "da",
+          "mela"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.01",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Luca, don't run!”",
+      "context_target": "corri! → non …",
+      "prompt_target": "Luca, non ___!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "correre"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "To one friend: non and which form?",
+        "It is the form from the dictionary."
+      ],
+      "feedback_correct_en": "Non + infinitive: non correre!",
+      "feedback_wrong_en": "Look again at the form. Non + infinitive: non correre!",
+      "explanation_en": "Non + infinitive: non correre!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nontu"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "correre"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Anna, don't open the window!”",
+      "context_target": "apri! → non …",
+      "prompt_target": "Anna, non ___ la finestra!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.02.option.01",
+          "text": "aprire",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "To one friend: non + infinitive."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.02.option.02",
+          "text": "apri",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After non, tu needs the infinitive."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.02.option.03",
+          "text": "apra",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Apra is polite: Lei."
+        }
+      ],
+      "accepted_answers": [
+        "aprire"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One friend: tu.",
+        "Non + the form from the dictionary."
+      ],
+      "feedback_correct_en": "Non + infinitive: non aprire!",
+      "feedback_wrong_en": "Look again at the form. Non + infinitive: non aprire!",
+      "explanation_en": "Non + infinitive: non aprire!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nontu"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "aprire",
+          "la",
+          "finestra"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.03",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Boys, don't talk!” Use parlare.",
+      "context_target": "parlare · voi",
+      "prompt_target": "Ragazzi, non ___!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "parlate"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "More than one person: voi.",
+        "The form doesn't change after non."
+      ],
+      "feedback_correct_en": "For voi: non parlate!",
+      "feedback_wrong_en": "Look again at the form. For voi: non parlate!",
+      "explanation_en": "For voi: non parlate!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nonall"
+      ],
+      "verb_ids": [
+        "it:parlare"
+      ],
+      "form_keys": [
+        "imperative.present.2pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ragazzo",
+          "non fa niente",
+          "parlare",
+          "voi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Sir, don't smoke here.”",
+      "context_target": "fumare · Lei",
+      "prompt_target": "Signore, non ___ qui.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.04.option.01",
+          "text": "fumare",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Non + infinitive is for a friend."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.04.option.02",
+          "text": "fumate",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Fumate is for more than one person."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.04.option.03",
+          "text": "fumi",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Polite: the Lei form after non."
+        }
+      ],
+      "accepted_answers": [
+        "fumi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Polite: Lei.",
+        "-are verbs end in -i with Lei."
+      ],
+      "feedback_correct_en": "Polite: non fumi.",
+      "feedback_wrong_en": "Look again at the form. Polite: non fumi.",
+      "explanation_en": "Polite: non fumi.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nonall"
+      ],
+      "verb_ids": [
+        "it:fumare"
+      ],
+      "form_keys": [
+        "imperative.present.3sg.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "signore",
+          "non fa niente",
+          "fumare",
+          "qui",
+          "lei"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Marco, help me!” with one word.",
+      "context_target": "aiuta + mi",
+      "prompt_target": "Marco, ___!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "aiutami"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Tu: the pronoun joins the end.",
+        "Write it as one word."
+      ],
+      "feedback_correct_en": "Aiuta + mi: aiutami!",
+      "feedback_wrong_en": "Look again at the form. Aiuta + mi: aiutami!",
+      "explanation_en": "Aiuta + mi: aiutami!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "aiutare",
+          "mi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Paolo, wait for us!”",
+      "context_target": "aspettare + ci · tu",
+      "prompt_target": "Paolo, ___!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.06.option.01",
+          "text": "ci aspetta",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “he waits for us”."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.06.option.02",
+          "text": "aspettami",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “wait for me”."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.06.option.03",
+          "text": "aspettaci",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Aspetta + ci: one word."
+        }
+      ],
+      "accepted_answers": [
+        "aspettaci"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Us” is ci.",
+        "With tu it joins the end."
+      ],
+      "feedback_correct_en": "Aspetta + ci: aspettaci!",
+      "feedback_wrong_en": "Look again at the form. Aspetta + ci: aspettaci!",
+      "explanation_en": "Aspetta + ci: aspettaci!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "aspettare",
+          "ci",
+          "tu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.07",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Tell me your name.” You are talking to a child.",
+      "context_target": "dire + mi · tu",
+      "prompt_target": "___ il tuo nome.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.07.option.01",
+          "text": "Dimi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The m is doubled after di'."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.07.option.02",
+          "text": "Dimmi",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Di' + mi: dimmi."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.07.option.03",
+          "text": "Mi dica",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Mi dica is polite: Lei."
+        }
+      ],
+      "accepted_answers": [
+        "Dimmi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Di' + mi: what happens to the m?",
+        "It is doubled."
+      ],
+      "feedback_correct_en": "Di' + mi: dimmi.",
+      "feedback_wrong_en": "Look again at the form. Di' + mi: dimmi.",
+      "explanation_en": "Di' + mi: dimmi.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.short"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "da",
+          "il",
+          "tuo",
+          "nome",
+          "dire",
+          "mi",
+          "tu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Excuse me, madam, is this seat free?”",
+      "context_target": "scusare + mi · Lei",
+      "prompt_target": "___, signora, è libero questo posto?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.08.option.01",
+          "text": "Mi scusi",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "With Lei the pronoun goes in front."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.08.option.02",
+          "text": "Scusami",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Scusami is for a friend."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.08.option.03",
+          "text": "Scusimi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "With Lei nothing joins the end."
+        }
+      ],
+      "accepted_answers": [
+        "Mi scusi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Polite: Lei.",
+        "The pronoun goes in front."
+      ],
+      "feedback_correct_en": "Polite: mi scusi.",
+      "feedback_wrong_en": "Look again at the form. Polite: mi scusi.",
+      "explanation_en": "Polite: mi scusi.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.short"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mi",
+          "scusi",
+          "signora",
+          "essere",
+          "libero",
+          "questo",
+          "posto",
+          "lei"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Sara is far away: write to her!” with one word.",
+      "context_target": "scrivi + le",
+      "prompt_target": "Sara è lontana: ___!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "scrivile"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Tu: the pronoun joins the end.",
+        "One word, with le."
+      ],
+      "feedback_correct_en": "Scrivi + le: scrivile!",
+      "feedback_wrong_en": "Look again at the form. Scrivi + le: scrivile!",
+      "explanation_en": "Scrivi + le: scrivile!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "lontano",
+          "scrivere",
+          "lo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.10",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “There is no bread: buy it!” with one word.",
+      "context_target": "compra + lo",
+      "prompt_target": "Il pane è finito: ___!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "compralo"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Il pane: lo.",
+        "The pronoun joins the end."
+      ],
+      "feedback_correct_en": "Compra + lo: compralo!",
+      "feedback_wrong_en": "Look again at the form. Compra + lo: compralo!",
+      "explanation_en": "Compra + lo: compralo!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "pane",
+          "essere",
+          "finire",
+          "comprare",
+          "lo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.11",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Giulia, get up, it's late!”",
+      "context_target": "alzarsi · tu",
+      "prompt_target": "Giulia, ___, è tardi!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.11.option.01",
+          "text": "ti alza",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Nobody says this: the pronoun joins the end."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.11.option.02",
+          "text": "alzati",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Alza + ti: one word."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.11.option.03",
+          "text": "alzarsi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "This is the dictionary form."
+        }
+      ],
+      "accepted_answers": [
+        "alzati"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A command to one friend.",
+        "Ti joins the end."
+      ],
+      "feedback_correct_en": "Alza + ti: alzati!",
+      "feedback_wrong_en": "Look again at the form. Alza + ti: alzati!",
+      "explanation_en": "Alza + ti: alzati!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "alzarsi",
+          "essere",
+          "tardi",
+          "tu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.12",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Tell your friend not to do it, and write the whole sentence.",
+      "context_target": "sì → no",
+      "prompt_target": "Mangia la torta!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Non mangiare la torta!"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Put non first.",
+        "After non, tu needs the infinitive."
+      ],
+      "feedback_correct_en": "Mangia → non mangiare.",
+      "feedback_wrong_en": "Look again at the form. Mangia → non mangiare.",
+      "explanation_en": "Mangia → non mangiare.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nontu"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "mangiare",
+          "la",
+          "torta",
+          "sì",
+          "no"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Give me the salt, please!” with one word. You are talking to a friend.",
+      "context_target": "da' + mi",
+      "prompt_target": "___ il sale, per favore!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Dammi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Da' + mi: what happens to the m?",
+        "One word, with a double m."
+      ],
+      "feedback_correct_en": "Da' + mi: dammi.",
+      "feedback_wrong_en": "Look again at the form. Da' + mi: dammi.",
+      "explanation_en": "Da' + mi: dammi.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.short"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "da",
+          "il",
+          "sale",
+          "per",
+          "per favore",
+          "dare",
+          "mi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The plate is hot: don't touch it!” You are talking to a friend.",
+      "context_target": "toccare + lo · tu",
+      "prompt_target": "Il piatto è caldo: non ___!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.14.option.01",
+          "text": "toccalo",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After non, tu needs the infinitive."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.14.option.02",
+          "text": "lo tocchi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is polite: Lei."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.14.option.03",
+          "text": "toccarlo",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Non + infinitive, and lo joins the end."
+        }
+      ],
+      "accepted_answers": [
+        "toccarlo"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One friend: non + infinitive.",
+        "Lo joins the infinitive."
+      ],
+      "feedback_correct_en": "Non toccarlo (or non lo toccare).",
+      "feedback_wrong_en": "Look again at the form. Non toccarlo (or non lo toccare).",
+      "explanation_en": "Non toccarlo (or non lo toccare).",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nontu",
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "piatto",
+          "essere",
+          "caldo",
+          "non fa niente",
+          "lo",
+          "tu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.15",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Girls, help me!” with one word.",
+      "context_target": "aiutate + mi",
+      "prompt_target": "Ragazze, ___!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "aiutatemi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Voi: the pronoun joins the end too.",
+        "Write it as one word."
+      ],
+      "feedback_correct_en": "Aiutate + mi: aiutatemi!",
+      "feedback_wrong_en": "Look again at the form. Aiutate + mi: aiutatemi!",
+      "explanation_en": "Aiutate + mi: aiutatemi!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ragazzo",
+          "aiutare",
+          "mi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.16",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Don't worry, sir!”",
+      "context_target": "preoccuparsi · Lei",
+      "prompt_target": "Signore, non ___!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.16.option.01",
+          "text": "si preoccupi",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Polite: the pronoun goes in front."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.16.option.02",
+          "text": "preoccuparti",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is for a friend."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.16.option.03",
+          "text": "vi preoccupate",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is for more than one person."
+        }
+      ],
+      "accepted_answers": [
+        "si preoccupi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Polite: Lei.",
+        "The pronoun si goes in front."
+      ],
+      "feedback_correct_en": "Polite: non si preoccupi.",
+      "feedback_wrong_en": "Look again at the form. Polite: non si preoccupi.",
+      "explanation_en": "Polite: non si preoccupi.",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.short",
+        "it.a2.imperative.negative_pronouns.skill.nonall"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "signore",
+          "non fa niente",
+          "su",
+          "lei"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.17",
+      "type": "conjugate",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Sara, don't forget the keys!”",
+      "context_target": "dimentica! → non …",
+      "prompt_target": "Sara, non ___ le chiavi!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "dimenticare"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One friend: non and which form?",
+        "It is the form from the dictionary."
+      ],
+      "feedback_correct_en": "Non + infinitive: non dimenticare!",
+      "feedback_wrong_en": "Look again at the form. Non + infinitive: non dimenticare!",
+      "explanation_en": "Non + infinitive: non dimenticare!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nontu"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "dimenticare",
+          "lo",
+          "chiave"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.18",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “The keys are on the table: take them!”",
+      "context_target": "prendi + le chiavi",
+      "prompt_target": "Le chiavi sono sul tavolo: ___!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.18.option.01",
+          "text": "prendili",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Li is for masculine words."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.18.option.02",
+          "text": "prendile",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Le chiavi: le."
+        },
+        {
+          "id": "it.a2.imperative.negative_pronouns.exercise.18.option.03",
+          "text": "prendila",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "One thing: there are more keys."
+        }
+      ],
+      "accepted_answers": [
+        "prendile"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Le chiavi: which pronoun?",
+        "Feminine, more than one."
+      ],
+      "feedback_correct_en": "Prendi + le: prendile!",
+      "feedback_wrong_en": "Look again at the form. Prendi + le: prendile!",
+      "explanation_en": "Prendi + le: prendile!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lo",
+          "chiave",
+          "essere",
+          "sul",
+          "tavolo",
+          "prendere"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.19",
+      "type": "error_correction",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Correct the verb and write the whole sentence: “Luca, don't watch television!”",
+      "context_target": "guardare · tu",
+      "prompt_target": "Luca, non guarda la televisione!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Luca, non guardare la televisione!"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One friend: tu.",
+        "After non use the infinitive."
+      ],
+      "feedback_correct_en": "Non + infinitive: non guardare!",
+      "feedback_wrong_en": "Look again at the form. Non + infinitive: non guardare!",
+      "explanation_en": "Non + infinitive: non guardare!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.nontu"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "guardare",
+          "la",
+          "televisione",
+          "tu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.20",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Use a pronoun for i libri and write the command as one word.",
+      "context_target": "i libri → …",
+      "prompt_target": "Apri i libri!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Aprili!"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "I libri: li.",
+        "The pronoun joins the end of apri."
+      ],
+      "feedback_correct_en": "Apri + li: aprili!",
+      "feedback_wrong_en": "Look again at the form. Apri + li: aprili!",
+      "explanation_en": "Apri + li: aprili!",
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "aprile",
+          "aprire",
+          "i",
+          "libro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write three rules for a friend who stays in your house. Use non.",
+      "context_target": "",
+      "prompt_target": "Non ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One friend: non + infinitive.",
+        "Try fumare, dimenticare, aprire."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Non fumare in casa. Non dimenticare le chiavi. Non aprire la finestra quando piove.",
+      "rubric": {
+        "criteria_en": [
+          "Each rule is non + infinitive.",
+          "They are all for one friend."
+        ]
+      },
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.prod",
+        "it.a2.imperative.negative_pronouns.skill.nontu"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "fumare",
+          "in",
+          "casa",
+          "dimenticare",
+          "lo",
+          "chiave",
+          "aprire",
+          "la",
+          "finestra",
+          "quando",
+          "piovere"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Ask a friend to help you, with three commands that have a pronoun.",
+      "context_target": "",
+      "prompt_target": "Aiutami ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Mi joins the end: aiutami, dimmi, dammi.",
+        "For a thing use lo, la, li, le: prendilo."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Aiutami con la valigia, per favore. Dammi il telefono e dimmi l'ora.",
+      "rubric": {
+        "criteria_en": [
+          "The pronoun is at the end.",
+          "Dimmi and dammi have a double m."
+        ]
+      },
+      "skill_ids": [
+        "it.a2.imperative.negative_pronouns.skill.prod",
+        "it.a2.imperative.negative_pronouns.skill.join"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "aiutare",
+          "con",
+          "la",
+          "valigia",
+          "per",
+          "per favore",
+          "da",
+          "il",
+          "telefono",
+          "i",
+          "l'",
+          "ora"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "aiutare",
+      "al",
+      "alzarsi",
+      "andare",
+      "aprile",
+      "aprire",
+      "ascoltare",
+      "aspettare",
+      "avere",
+      "bambino",
+      "bello",
+      "bene",
+      "bere",
+      "biblioteca",
+      "borsa",
+      "buongiorno",
+      "caldo",
+      "casa",
+      "cena",
+      "chiave",
+      "chilo",
+      "ci",
+      "coltello",
+      "comprare",
+      "con",
+      "correre",
+      "cosa",
+      "da",
+      "dare",
+      "dimenticare",
+      "dire",
+      "dolce",
+      "dovere",
+      "essere",
+      "fare",
+      "finestra",
+      "finire",
+      "fumare",
+      "già",
+      "guardare",
+      "i",
+      "il",
+      "in",
+      "indirizzo",
+      "l'",
+      "la",
+      "lavarsi",
+      "lavorare",
+      "lavoro",
+      "leggere",
+      "lei",
+      "libero",
+      "libro",
+      "lo",
+      "lontano",
+      "ma",
+      "mangiare",
+      "medicina",
+      "mela",
+      "mi",
+      "molto",
+      "no",
+      "nome",
+      "non fa niente",
+      "ora",
+      "otto",
+      "pane",
+      "parlare",
+      "pentola",
+      "per",
+      "per favore",
+      "piatto",
+      "piovere",
+      "posto",
+      "potere",
+      "prendere",
+      "quando",
+      "questa",
+      "questo",
+      "qui",
+      "ragazzo",
+      "sale",
+      "scrivere",
+      "scusi",
+      "sera",
+      "settimana",
+      "sì",
+      "signora",
+      "signore",
+      "su",
+      "sul",
+      "tardi",
+      "tavolo",
+      "telefono",
+      "televisione",
+      "torta",
+      "tosse",
+      "tranquillo",
+      "troppo",
+      "tu",
+      "tuo",
+      "tutto",
+      "un",
+      "un momento",
+      "una",
+      "valigia",
+      "venerdì",
+      "verdura",
+      "voi"
+    ],
+    "target_headwords": [
+      "parlare"
+    ],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Anna",
+      "Giulia",
+      "Luca",
+      "Marco",
+      "Paolo",
+      "Sara"
+    ],
+    "grammar_only_tokens": [
+      "alcol",
+      "sieda",
+      "toccare",
+      "toccarlo",
+      "toccarla",
+      "scusare",
+      "preoccupi",
+      "preoccuparsi"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A2",
+    "maximum_sentence_length_observed": 10,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 1,
+      "checked_verb_forms": 3
+    },
+    "method_en": "Every verb form in an answer was compared by script with a conjugator written apart from the lesson; every word was matched to the reviewed A1 and A2 vocabulary list.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

@@ -1,0 +1,2421 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.a2.articles.partitive",
+    "cefr": "A2",
+    "sequence": 28,
+    "module_id": "it.a2.articles",
+    "title_target": "Del pane, dei libri",
+    "title_en": "Saying “some”: del, dei, qualche",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.a2.prepositions.articulated",
+      "it.a1.articles.indefinite"
+    ],
+    "learning_objectives": [
+      "Say “some” with di + the article: del pane, dell'acqua, dei libri.",
+      "Say “a little” and “a few” with un po' di, qualche and alcuni.",
+      "Leave “any” out after non: non ho pane."
+    ],
+    "scope_included": [
+      "del, dello, della, dell' + something you don't count",
+      "dei, degli, delle as the plural of un, una",
+      "un po' di, qualche + singular, alcuni / alcune + plural",
+      "no word for “any” after non"
+    ],
+    "scope_excluded": [
+      "ne",
+      "nessuno and alcuno in the negative"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.a2.articles.partitive.skill.mass",
+      "description_en": "Say “some” with something you don't count.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a2.articles.partitive.skill.plural",
+      "description_en": "Say “some” with a plural noun.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a2.articles.partitive.skill.few",
+      "description_en": "Use un po' di, qualche and alcuni.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a2.articles.partitive.skill.none",
+      "description_en": "Leave out “any” after non, and tell “some” from “of the”.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a2.articles.partitive.skill.prod",
+      "description_en": "Say what you buy, have and need.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.a2.articles.partitive.step.01",
+      "title_en": "Some bread, some water",
+      "explanation_en": "For something you don't count, “some” is di + the article: il pane gives del pane, l'acqua gives dell'acqua.",
+      "example_ids": [
+        "it.a2.articles.partitive.example.01",
+        "it.a2.articles.partitive.example.02",
+        "it.a2.articles.partitive.example.03"
+      ],
+      "exercise_ids": [
+        "it.a2.articles.partitive.exercise.01",
+        "it.a2.articles.partitive.exercise.02"
+      ]
+    },
+    {
+      "id": "it.a2.articles.partitive.step.02",
+      "title_en": "Some books: the plural of un and una",
+      "explanation_en": "Un and una have no plural of their own. For “some” with more than one thing, use dei, degli or delle: un amico, degli amici.",
+      "example_ids": [
+        "it.a2.articles.partitive.example.04",
+        "it.a2.articles.partitive.example.05",
+        "it.a2.articles.partitive.example.06"
+      ],
+      "exercise_ids": [
+        "it.a2.articles.partitive.exercise.03",
+        "it.a2.articles.partitive.exercise.04"
+      ]
+    },
+    {
+      "id": "it.a2.articles.partitive.step.03",
+      "title_en": "A little, a few",
+      "explanation_en": "Un po' di means “a little”. Qualche means “a few”, but the noun after it is singular: qualche domanda. Alcuni and alcune go with a plural noun.",
+      "example_ids": [
+        "it.a2.articles.partitive.example.07",
+        "it.a2.articles.partitive.example.08",
+        "it.a2.articles.partitive.example.09"
+      ],
+      "exercise_ids": [
+        "it.a2.articles.partitive.exercise.05",
+        "it.a2.articles.partitive.exercise.06"
+      ]
+    },
+    {
+      "id": "it.a2.articles.partitive.step.04",
+      "title_en": "Not any",
+      "explanation_en": "After non there is no word for “any”: non abbiamo pane.",
+      "example_ids": [
+        "it.a2.articles.partitive.example.10"
+      ],
+      "exercise_ids": [
+        "it.a2.articles.partitive.exercise.07",
+        "it.a2.articles.partitive.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Italian says “some” with the words you already know from del and della: di joined to the article. Del pane is “some bread”, dell'acqua “some water”, dei libri “some books”. So dei and delle work as the plural of un and una: un libro, dei libri. You can also say un po' di pane (a little bread), qualche libro (a few books, but with a singular noun) and alcuni libri (a few books). After non, Italian says nothing for “any”: non ho pane.",
+    "rule_blocks": [
+      {
+        "id": "it.a2.articles.partitive.rule.01",
+        "heading_en": "Some bread, some water",
+        "explanation_en": "Start with the article of the noun and put di in front, as in del and della: il pane, del pane; lo zucchero, dello zucchero; la pasta, della pasta; l'acqua, dell'acqua. Here it means “some”, not “of the”.",
+        "example_ids": [
+          "it.a2.articles.partitive.example.01",
+          "it.a2.articles.partitive.example.02",
+          "it.a2.articles.partitive.example.03"
+        ],
+        "pattern": "del / dello / della / dell' + noun",
+        "usage_notes_en": [
+          "You can also leave it out in lists: compro pane, latte e uova."
+        ],
+        "common_errors_en": [
+          "Di pane: “some” needs the article too: del pane."
+        ]
+      },
+      {
+        "id": "it.a2.articles.partitive.rule.02",
+        "heading_en": "Some books: the plural of un and una",
+        "explanation_en": "Dei goes with nouns that take i, degli with nouns that take gli, and delle with feminine nouns: un libro, dei libri; un amico, degli amici; una mela, delle mele.",
+        "example_ids": [
+          "it.a2.articles.partitive.example.04",
+          "it.a2.articles.partitive.example.05",
+          "it.a2.articles.partitive.example.06"
+        ],
+        "pattern": "dei / degli / delle + plural noun",
+        "usage_notes_en": [
+          "English often says nothing: ho degli amici a Roma, “I have friends in Rome”."
+        ],
+        "common_errors_en": [
+          "Dei amici: gli amici, so degli amici."
+        ]
+      },
+      {
+        "id": "it.a2.articles.partitive.rule.03",
+        "heading_en": "A little, a few",
+        "explanation_en": "Un po' di goes with things you don't count: un po' di formaggio. For things you count, use qualche with a singular noun or alcuni / alcune with a plural one. Qualche giorno and alcuni giorni both mean “a few days”.",
+        "example_ids": [
+          "it.a2.articles.partitive.example.07",
+          "it.a2.articles.partitive.example.08",
+          "it.a2.articles.partitive.example.09"
+        ],
+        "pattern": "un po' di + noun · qualche + singular · alcuni / alcune + plural",
+        "usage_notes_en": [
+          "Po' has an apostrophe because it is short for poco."
+        ],
+        "common_errors_en": [
+          "Qualche domande: qualche takes the singular: qualche domanda."
+        ]
+      },
+      {
+        "id": "it.a2.articles.partitive.rule.04",
+        "heading_en": "Not any",
+        "explanation_en": "In a negative sentence leave “some” out: c'è del pane, but non c'è pane. The noun stands alone. And watch the meaning of del: compro del pane is “some bread”, but il prezzo del pane is “the price of the bread”.",
+        "example_ids": [
+          "it.a2.articles.partitive.example.10"
+        ],
+        "pattern": "non + verb + noun",
+        "usage_notes_en": [
+          "Del after another noun usually means “of the”: la porta del bagno."
+        ],
+        "common_errors_en": [
+          "Non abbiamo del pane: for “any bread” say non abbiamo pane."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.a2.articles.partitive.table.01",
+        "title_en": "The word for “some”",
+        "columns": [
+          "The",
+          "Some",
+          "English"
+        ],
+        "rows": [
+          [
+            "il pane",
+            "del pane",
+            "some bread"
+          ],
+          [
+            "lo zucchero",
+            "dello zucchero",
+            "some sugar"
+          ],
+          [
+            "l'acqua",
+            "dell'acqua",
+            "some water"
+          ],
+          [
+            "la pasta",
+            "della pasta",
+            "some pasta"
+          ],
+          [
+            "i libri",
+            "dei libri",
+            "some books"
+          ],
+          [
+            "gli amici",
+            "degli amici",
+            "some friends"
+          ],
+          [
+            "le mele",
+            "delle mele",
+            "some apples"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "it.a2.articles.partitive.table.02",
+        "title_en": "A little, a few, not any",
+        "columns": [
+          "Italian",
+          "English",
+          "Noun"
+        ],
+        "rows": [
+          [
+            "un po' di formaggio",
+            "a little cheese",
+            "you don't count it"
+          ],
+          [
+            "qualche giorno",
+            "a few days",
+            "singular"
+          ],
+          [
+            "alcuni giorni",
+            "a few days",
+            "plural"
+          ],
+          [
+            "alcune ragazze",
+            "a few girls",
+            "plural"
+          ],
+          [
+            "non ho pane",
+            "I have no bread",
+            "no word for “any”"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.a2.articles.partitive.context.01",
+      "type": "dialogue",
+      "setting_en": "Marco is going to the market and asks what they need.",
+      "lines": [
+        {
+          "speaker": "Marco",
+          "target": "Vado al mercato. Cosa compro?",
+          "translation_en": "I'm going to the market. What shall I buy?"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Compra delle mele e dei pomodori, per favore.",
+          "translation_en": "Buy some apples and some tomatoes, please."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Abbiamo ancora del formaggio?",
+          "translation_en": "Do we still have some cheese?"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Sì, c'è un po' di formaggio, ma non c'è pane.",
+          "translation_en": "Yes, there's a little cheese, but there isn't any bread."
+        },
+        {
+          "speaker": "Marco",
+          "target": "Va bene. Prendo anche qualche arancia.",
+          "translation_en": "OK. I'll get a few oranges too."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "andare",
+          "al",
+          "mercato",
+          "cosa",
+          "comprare",
+          "dello",
+          "mela",
+          "i",
+          "dei",
+          "pomodoro",
+          "per",
+          "per favore",
+          "avere",
+          "ancora",
+          "del",
+          "formaggio",
+          "sì",
+          "c'è...?",
+          "essere",
+          "un",
+          "po'",
+          "da",
+          "ma",
+          "non fa niente",
+          "pane",
+          "bene",
+          "prendere",
+          "anche",
+          "qualche",
+          "arancia"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.context.02",
+      "type": "narrative",
+      "setting_en": "Anna's kitchen before a dinner with friends.",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "target": "Stasera Anna ha degli amici a cena.",
+          "translation_en": "This evening Anna has friends to dinner."
+        },
+        {
+          "speaker": "Narrator",
+          "target": "Sul tavolo ci sono dei piatti e delle forchette.",
+          "translation_en": "On the table there are some plates and some forks."
+        },
+        {
+          "speaker": "Narrator",
+          "target": "Nel frigorifero c'è dell'acqua fredda.",
+          "translation_en": "In the fridge there is some cold water."
+        },
+        {
+          "speaker": "Narrator",
+          "target": "Anna non beve vino, ma alcuni amici sì.",
+          "translation_en": "Anna doesn't drink wine, but a few friends do."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "stasera",
+          "avere",
+          "degli",
+          "amico",
+          "a",
+          "cena",
+          "sul",
+          "tavolo",
+          "ci",
+          "essere",
+          "dei",
+          "piatto",
+          "i",
+          "dello",
+          "forchetta",
+          "nel",
+          "frigorifero",
+          "c'è...?",
+          "dell'",
+          "acqua",
+          "freddo",
+          "non fa niente",
+          "bere",
+          "vino",
+          "ma",
+          "alcuni",
+          "sì"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.a2.articles.partitive.example.01",
+      "target": "Compro del pane e del latte.",
+      "translation_en": "I'm buying some bread and some milk.",
+      "note_en": "Il pane, il latte: di + il is del, “some”.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.mass"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "il pane"
+          ],
+          "label_en": "Start with il pane."
+        },
+        {
+          "parts": [
+            "di",
+            "il pane"
+          ],
+          "label_en": "“Some”: di and the article."
+        },
+        {
+          "parts": [
+            "del pane"
+          ],
+          "label_en": "Del pane: some bread."
+        },
+        {
+          "parts": [
+            "Compro del pane e del latte."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "comprare",
+          "del",
+          "pane",
+          "i",
+          "latte"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.example.02",
+      "target": "C'è dell'acqua nella bottiglia.",
+      "translation_en": "There is some water in the bottle.",
+      "note_en": "L'acqua, so dell'acqua.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.mass"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "l'acqua"
+          ],
+          "label_en": "Before a vowel: l'acqua."
+        },
+        {
+          "parts": [
+            "di",
+            "l'acqua"
+          ],
+          "label_en": "“Some”: di and l'."
+        },
+        {
+          "parts": [
+            "dell'acqua"
+          ],
+          "label_en": "Dell' + acqua: some water."
+        },
+        {
+          "parts": [
+            "C'è dell'acqua nella bottiglia."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "c'è...?",
+          "essere",
+          "dell'",
+          "acqua",
+          "nella",
+          "bottiglia"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.example.03",
+      "target": "Metto dello zucchero nel caffè.",
+      "translation_en": "I put some sugar in the coffee.",
+      "note_en": "Lo zucchero, so dello zucchero.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.mass"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "lo zucchero"
+          ],
+          "label_en": "Zucchero starts with z: lo zucchero."
+        },
+        {
+          "parts": [
+            "di",
+            "lo zucchero"
+          ],
+          "label_en": "“Some”: di and lo."
+        },
+        {
+          "parts": [
+            "dello zucchero"
+          ],
+          "label_en": "Dello zucchero: some sugar."
+        },
+        {
+          "parts": [
+            "Metto dello zucchero nel caffè."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mettere",
+          "dello",
+          "zucchero",
+          "nel",
+          "caffè"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.example.04",
+      "target": "Compriamo delle mele al mercato.",
+      "translation_en": "We're buying some apples at the market.",
+      "note_en": "Le mele, so delle mele: the plural of una mela.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.plural"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "una mela"
+          ],
+          "label_en": "One apple: una mela."
+        },
+        {
+          "parts": [
+            "le mele"
+          ],
+          "label_en": "More than one: le mele."
+        },
+        {
+          "parts": [
+            "delle mele"
+          ],
+          "label_en": "Some apples: delle mele."
+        },
+        {
+          "parts": [
+            "Compriamo delle mele al mercato."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "comprare",
+          "dello",
+          "mela",
+          "al",
+          "mercato"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.example.05",
+      "target": "Ho degli amici a Roma.",
+      "translation_en": "I have some friends in Rome.",
+      "note_en": "Gli amici, so degli amici: the plural of un amico.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.plural"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "un amico"
+          ],
+          "label_en": "One friend: un amico."
+        },
+        {
+          "parts": [
+            "gli amici"
+          ],
+          "label_en": "More than one: gli amici."
+        },
+        {
+          "parts": [
+            "degli amici"
+          ],
+          "label_en": "Some friends: degli amici."
+        },
+        {
+          "parts": [
+            "Ho degli amici a Roma."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "avere",
+          "degli",
+          "amico",
+          "a"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.example.06",
+      "target": "Sul tavolo ci sono dei fiori.",
+      "translation_en": "There are some flowers on the table.",
+      "note_en": "I fiori, so dei fiori: the plural of un fiore.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.plural"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "un fiore"
+          ],
+          "label_en": "One flower: un fiore."
+        },
+        {
+          "parts": [
+            "i fiori"
+          ],
+          "label_en": "More than one: i fiori."
+        },
+        {
+          "parts": [
+            "dei fiori"
+          ],
+          "label_en": "Some flowers: dei fiori."
+        },
+        {
+          "parts": [
+            "Sul tavolo ci sono dei fiori."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sul",
+          "tavolo",
+          "ci",
+          "essere",
+          "dei",
+          "fiore"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.example.07",
+      "target": "Vorrei un po' di formaggio.",
+      "translation_en": "I'd like a little cheese.",
+      "note_en": "Un po' di: a little of something you don't count.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.few"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "formaggio"
+          ],
+          "label_en": "You don't count cheese."
+        },
+        {
+          "parts": [
+            "un po'",
+            "di"
+          ],
+          "label_en": "“A little”: un po' di."
+        },
+        {
+          "parts": [
+            "un po' di formaggio"
+          ],
+          "label_en": "A little cheese."
+        },
+        {
+          "parts": [
+            "Vorrei un po' di formaggio."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "volere",
+          "un",
+          "po'",
+          "da",
+          "formaggio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.example.08",
+      "target": "Abbiamo qualche domanda.",
+      "translation_en": "We have a few questions.",
+      "note_en": "Qualche means “a few”, but the noun stays singular.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.few"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "una domanda"
+          ],
+          "label_en": "One question: una domanda."
+        },
+        {
+          "parts": [
+            "qualche",
+            "domanda"
+          ],
+          "label_en": "After qualche the noun is singular."
+        },
+        {
+          "parts": [
+            "qualche domanda"
+          ],
+          "label_en": "It still means more than one."
+        },
+        {
+          "parts": [
+            "Abbiamo qualche domanda."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "avere",
+          "qualche",
+          "domanda"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.example.09",
+      "target": "Invito alcuni amici a cena.",
+      "translation_en": "I'm inviting a few friends to dinner.",
+      "note_en": "Alcuni goes with a plural noun.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.few"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "gli amici"
+          ],
+          "label_en": "Friends: a masculine plural."
+        },
+        {
+          "parts": [
+            "alcuni",
+            "amici"
+          ],
+          "label_en": "Alcuni agrees with it."
+        },
+        {
+          "parts": [
+            "alcuni amici"
+          ],
+          "label_en": "A few friends."
+        },
+        {
+          "parts": [
+            "Invito alcuni amici a cena."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "invitare",
+          "alcuni",
+          "amico",
+          "a",
+          "cena"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.example.10",
+      "target": "Non abbiamo pane.",
+      "translation_en": "We don't have any bread.",
+      "note_en": "After non there is no word for “any”.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.none"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "abbiamo del pane"
+          ],
+          "label_en": "We have some bread."
+        },
+        {
+          "parts": [
+            "non",
+            "abbiamo"
+          ],
+          "label_en": "Say it with non."
+        },
+        {
+          "parts": [
+            "non abbiamo pane"
+          ],
+          "label_en": "Del goes: no word for “any”."
+        },
+        {
+          "parts": [
+            "Non abbiamo pane."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "avere",
+          "pane"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.a2.articles.partitive.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I drink some wine with dinner.” with di and the article.",
+      "context_target": "il vino",
+      "prompt_target": "Bevo ___ vino a cena.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "del"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does vino take?",
+        "Il vino: di + il."
+      ],
+      "feedback_correct_en": "Il vino, so del vino: some wine.",
+      "feedback_wrong_en": "Look again at the form. Il vino, so del vino: some wine.",
+      "explanation_en": "Il vino, so del vino: some wine.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.mass"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bere",
+          "del",
+          "vino",
+          "a",
+          "cena",
+          "il"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We're eating some pasta.”",
+      "context_target": "la pasta",
+      "prompt_target": "Mangiamo ___ pasta.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.articles.partitive.exercise.02.option.01",
+          "text": "della",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "La pasta, so della pasta."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.02.option.02",
+          "text": "del",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Pasta is feminine: la pasta."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.02.option.03",
+          "text": "delle",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Delle is for more than one thing."
+        }
+      ],
+      "accepted_answers": [
+        "della"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does pasta take?",
+        "La, so the l is double."
+      ],
+      "feedback_correct_en": "La pasta, so della pasta.",
+      "feedback_wrong_en": "Look again at the form. La pasta, so della pasta.",
+      "explanation_en": "La pasta, so della pasta.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.mass"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mangiare",
+          "della",
+          "pasta",
+          "la"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.03",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “There are some students in the library.”",
+      "context_target": "gli studenti",
+      "prompt_target": "In biblioteca ci sono ___ studenti.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.articles.partitive.exercise.03.option.01",
+          "text": "dei",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Studenti takes gli, not i."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.03.option.02",
+          "text": "delle",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Delle is feminine."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.03.option.03",
+          "text": "degli",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Gli studenti, so degli studenti."
+        }
+      ],
+      "accepted_answers": [
+        "degli"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Studenti starts with s + a consonant.",
+        "The article is gli."
+      ],
+      "feedback_correct_en": "Gli studenti, so degli studenti.",
+      "feedback_wrong_en": "Look again at the form. Gli studenti, so degli studenti.",
+      "explanation_en": "Gli studenti, so degli studenti.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.plural"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "in",
+          "biblioteca",
+          "ci",
+          "essere",
+          "degli",
+          "studente",
+          "gli"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.04",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I'm reading some books in Italian.” with di and the article.",
+      "context_target": "i libri",
+      "prompt_target": "Leggo ___ libri in italiano.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "dei"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "More than one book: i libri.",
+        "With i there is no l."
+      ],
+      "feedback_correct_en": "I libri, so dei libri: some books.",
+      "feedback_wrong_en": "Look again at the form. I libri, so dei libri: some books.",
+      "explanation_en": "I libri, so dei libri: some books.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.plural"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "leggere",
+          "dei",
+          "libro",
+          "in",
+          "italiano",
+          "i"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.05",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I have a few friends in Milan.” Look at the noun.",
+      "context_target": "un amico",
+      "prompt_target": "A Milano ho ___ amico.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.articles.partitive.exercise.05.option.01",
+          "text": "alcuni",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Alcuni needs a plural: alcuni amici."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.05.option.02",
+          "text": "degli",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Degli needs a plural: degli amici."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.05.option.03",
+          "text": "qualche",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Qualche takes a singular noun."
+        }
+      ],
+      "accepted_answers": [
+        "qualche"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The noun amico is singular here.",
+        "Only one of these words takes a singular noun."
+      ],
+      "feedback_correct_en": "Qualche + singular: qualche amico means “a few friends”.",
+      "feedback_wrong_en": "Look again at the form. Qualche + singular: qualche amico means “a few friends”.",
+      "explanation_en": "Qualche + singular: qualche amico means “a few friends”.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.few"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a",
+          "avere",
+          "qualche",
+          "amico",
+          "un"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.06",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Do you want a little tea?” in three words.",
+      "context_target": "poco → …",
+      "prompt_target": "Vuoi ___ tè?",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "un po' di"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“A little” is short for un poco di.",
+        "The middle word is po with an apostrophe."
+      ],
+      "feedback_correct_en": "Un po' di tè: a little tea.",
+      "feedback_wrong_en": "Look again at the form. Un po' di tè: a little tea.",
+      "explanation_en": "Un po' di tè: a little tea.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.few"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing words",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "volere",
+          "un",
+          "po'",
+          "da",
+          "tè",
+          "poco"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.07",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We don't have any sugar.”",
+      "context_target": "non",
+      "prompt_target": "Non abbiamo ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.articles.partitive.exercise.07.option.01",
+          "text": "dello zucchero",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After non, leave “some” out."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.07.option.02",
+          "text": "zucchero",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "After non the noun stands alone."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.07.option.03",
+          "text": "qualche zucchero",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Qualche is for things you count."
+        }
+      ],
+      "accepted_answers": [
+        "zucchero"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "What does Italian say for “any” after non?",
+        "Nothing: just the noun."
+      ],
+      "feedback_correct_en": "After non there is no word for “any”: non abbiamo zucchero.",
+      "feedback_wrong_en": "Look again at the form. After non there is no word for “any”: non abbiamo zucchero.",
+      "explanation_en": "After non there is no word for “any”: non abbiamo zucchero.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.none"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "avere",
+          "zucchero"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.08",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I don't have any brothers.”",
+      "context_target": "il fratello",
+      "prompt_target": "Non ho ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "fratelli"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "After non there is no word for “any”.",
+        "Use the plural of fratello."
+      ],
+      "feedback_correct_en": "Non ho fratelli: only the plural noun.",
+      "feedback_wrong_en": "Look again at the form. Non ho fratelli: only the plural noun.",
+      "explanation_en": "Non ho fratelli: only the plural noun.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.none"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "avere",
+          "fratello",
+          "il"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I'm drinking some cold water.” with di and the article.",
+      "context_target": "l'acqua",
+      "prompt_target": "Bevo ___acqua fredda.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "dell'"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Acqua starts with a vowel.",
+        "The article is l'; the l is double after de-."
+      ],
+      "feedback_correct_en": "L'acqua, so dell'acqua.",
+      "feedback_wrong_en": "Look again at the form. L'acqua, so dell'acqua.",
+      "explanation_en": "L'acqua, so dell'acqua.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.mass"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bere",
+          "dell'",
+          "acqua",
+          "freddo",
+          "l'"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I'm buying some tomatoes.”",
+      "context_target": "i pomodori",
+      "prompt_target": "Compro ___ pomodori.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.articles.partitive.exercise.10.option.01",
+          "text": "dei",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "I pomodori, so dei pomodori."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.10.option.02",
+          "text": "dello",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Dello is singular."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.10.option.03",
+          "text": "degli",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Pomodori takes i, not gli."
+        }
+      ],
+      "accepted_answers": [
+        "dei"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One tomato: un pomodoro. More than one: i pomodori.",
+        "With i there is no l."
+      ],
+      "feedback_correct_en": "I pomodori, so dei pomodori.",
+      "feedback_wrong_en": "Look again at the form. I pomodori, so dei pomodori.",
+      "explanation_en": "I pomodori, so dei pomodori.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.plural"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "comprare",
+          "dei",
+          "pomodoro",
+          "i"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “There are some oranges in the bag.” with di and the article.",
+      "context_target": "le arance",
+      "prompt_target": "Nella borsa ci sono ___ arance.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "delle"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Arance is feminine plural.",
+        "The article is le; the l is double."
+      ],
+      "feedback_correct_en": "Le arance, so delle arance.",
+      "feedback_wrong_en": "Look again at the form. Le arance, so delle arance.",
+      "explanation_en": "Le arance, so delle arance.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.plural"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "nella",
+          "borsa",
+          "ci",
+          "essere",
+          "dello",
+          "arancia",
+          "lo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “A few girls are dancing.”",
+      "context_target": "le ragazze",
+      "prompt_target": "___ ragazze ballano.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.articles.partitive.exercise.12.option.01",
+          "text": "Alcuni",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Ragazze is feminine."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.12.option.02",
+          "text": "Alcune",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Alcune goes with a feminine plural."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.12.option.03",
+          "text": "Qualche",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Qualche takes a singular noun: qualche ragazza."
+        }
+      ],
+      "accepted_answers": [
+        "Alcune"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Ragazze is feminine plural.",
+        "The word agrees with it."
+      ],
+      "feedback_correct_en": "Alcune ragazze: a few girls.",
+      "feedback_wrong_en": "Look again at the form. Alcune ragazze: a few girls.",
+      "explanation_en": "Alcune ragazze: a few girls.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.few"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "alcuni",
+          "ragazzo",
+          "ballare",
+          "lo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I put some oil in the salad.” with di and the article.",
+      "context_target": "l'olio",
+      "prompt_target": "Metto ___olio nell'insalata.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "dell'"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Olio starts with a vowel.",
+        "The article is l'."
+      ],
+      "feedback_correct_en": "L'olio, so dell'olio.",
+      "feedback_wrong_en": "Look again at the form. L'olio, so dell'olio.",
+      "explanation_en": "L'olio, so dell'olio.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.mass"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mettere",
+          "dell'",
+          "olio",
+          "nell'",
+          "insalata",
+          "l'"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "What does del pane mean in this sentence?",
+      "context_target": "",
+      "prompt_target": "Il prezzo del pane è alto.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.articles.partitive.exercise.14.option.01",
+          "text": "“some bread”",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After a noun like prezzo, del means “of the”."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.14.option.02",
+          "text": "“not any bread”",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "There is no non here."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.14.option.03",
+          "text": "“of the bread”",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Il prezzo del pane: the price of the bread."
+        }
+      ],
+      "accepted_answers": [
+        "“of the bread”"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the word before del.",
+        "The price of what?"
+      ],
+      "feedback_correct_en": "After another noun, del means “of the”: il prezzo del pane.",
+      "feedback_wrong_en": "Look again at the form. After another noun, del means “of the”: il prezzo del pane.",
+      "explanation_en": "After another noun, del means “of the”: il prezzo del pane.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.none"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "prezzo",
+          "del",
+          "pane",
+          "essere",
+          "alto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.15",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Write it for more than one apple, with di and the article.",
+      "context_target": "una mela → …",
+      "prompt_target": "Compro una mela.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Compro delle mele."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Le mele: feminine plural.",
+        "“Some” is di + le."
+      ],
+      "feedback_correct_en": "Una mela, delle mele.",
+      "feedback_wrong_en": "Look again at the form. Una mela, delle mele.",
+      "explanation_en": "Una mela, delle mele.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.plural"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "comprare",
+          "dello",
+          "mela",
+          "una"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I'll be there in a few minutes.” Look at the noun.",
+      "context_target": "un minuto",
+      "prompt_target": "Arrivo tra ___ minuto.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "qualche"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The noun is singular, but it means more than one.",
+        "The word starts with q."
+      ],
+      "feedback_correct_en": "Qualche + singular: qualche minuto.",
+      "feedback_wrong_en": "Look again at the form. Qualche + singular: qualche minuto.",
+      "explanation_en": "Qualche + singular: qualche minuto.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.few"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "arrivo",
+          "tra",
+          "qualche",
+          "minuto",
+          "un"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Is there any milk in the fridge?”",
+      "context_target": "il latte",
+      "prompt_target": "C'è ___ latte nel frigorifero?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.articles.partitive.exercise.17.option.01",
+          "text": "del",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Il latte, so del latte."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.17.option.02",
+          "text": "dei",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Dei is for more than one thing."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.17.option.03",
+          "text": "della",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Latte is masculine: il latte."
+        }
+      ],
+      "accepted_answers": [
+        "del"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A question without non can keep “some”.",
+        "Il latte: di + il."
+      ],
+      "feedback_correct_en": "In a question you can say del latte.",
+      "feedback_wrong_en": "Look again at the form. In a question you can say del latte.",
+      "explanation_en": "In a question you can say del latte.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.mass"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "c'è...?",
+          "essere",
+          "del",
+          "latte",
+          "nel",
+          "frigorifero",
+          "il"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “A few shops are closed on Mondays.” Look at the noun.",
+      "context_target": "i negozi",
+      "prompt_target": "___ negozi sono chiusi il lunedì.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Alcuni"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Negozi is masculine plural, so it is not qualche.",
+        "The word starts with al-."
+      ],
+      "feedback_correct_en": "Alcuni + a masculine plural: alcuni negozi.",
+      "feedback_wrong_en": "Look again at the form. Alcuni + a masculine plural: alcuni negozi.",
+      "explanation_en": "Alcuni + a masculine plural: alcuni negozi.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.few"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "alcuni",
+          "negozio",
+          "essere",
+          "chiudere",
+          "il",
+          "lunedì",
+          "i"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.19",
+      "type": "error_correction",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “I see some backpacks in the shop.”",
+      "context_target": "lo zaino",
+      "prompt_target": "Vedo dei zaini nel negozio.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Vedo degli zaini nel negozio."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which article does zaini take?",
+        "Zaini starts with z, so the article is gli."
+      ],
+      "feedback_correct_en": "Gli zaini, so degli zaini.",
+      "feedback_wrong_en": "Look again at the form. Gli zaini, so degli zaini.",
+      "explanation_en": "Gli zaini, so degli zaini.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.plural"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "vedere",
+          "degli",
+          "zaino",
+          "nel",
+          "negozio",
+          "lo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.20",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “We don't drink any wine at lunch.”",
+      "context_target": "non",
+      "prompt_target": "Non beviamo ___ a pranzo.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.articles.partitive.exercise.20.option.01",
+          "text": "del vino",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After non, leave “some” out."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.20.option.02",
+          "text": "vino",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "After non the noun stands alone."
+        },
+        {
+          "id": "it.a2.articles.partitive.exercise.20.option.03",
+          "text": "alcuni vino",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Alcuni needs a plural noun."
+        }
+      ],
+      "accepted_answers": [
+        "vino"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "There is a non in the sentence.",
+        "Leave out the word for “any”."
+      ],
+      "feedback_correct_en": "Non beviamo vino: no word for “any”.",
+      "feedback_wrong_en": "Look again at the form. Non beviamo vino: no word for “any”.",
+      "explanation_en": "Non beviamo vino: no word for “any”.",
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.none"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "bere",
+          "vino",
+          "a",
+          "pranzo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write what you buy at the market: three things, with “some”.",
+      "context_target": "",
+      "prompt_target": "Al mercato compro ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think of the article first: il pane, so del pane.",
+        "For more than one thing use dei, degli or delle."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Al mercato compro del pane, della frutta e delle mele.",
+      "rubric": {
+        "criteria_en": [
+          "“Some” is di + the article of the noun.",
+          "Dei, degli and delle go with plural nouns."
+        ]
+      },
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.prod",
+        "it.a2.articles.partitive.skill.mass"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "al",
+          "mercato",
+          "comprare",
+          "del",
+          "pane",
+          "della",
+          "frutta",
+          "i",
+          "dello",
+          "mela"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Say two things there are on your table and one thing there isn't.",
+      "context_target": "",
+      "prompt_target": "Sul mio tavolo ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "C'è + one thing, ci sono + more than one.",
+        "After non there is no word for “any”."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Sul mio tavolo ci sono dei libri e c'è dell'acqua. Non c'è caffè.",
+      "rubric": {
+        "criteria_en": [
+          "C'è del …, ci sono dei …",
+          "Non c'è + the noun alone."
+        ]
+      },
+      "skill_ids": [
+        "it.a2.articles.partitive.skill.prod",
+        "it.a2.articles.partitive.skill.none"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sul",
+          "mio",
+          "tavolo",
+          "ci",
+          "essere",
+          "dei",
+          "libro",
+          "i",
+          "c'è...?",
+          "dell'",
+          "acqua",
+          "non fa niente",
+          "caffè"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "a",
+      "acqua",
+      "al",
+      "alcuni",
+      "alto",
+      "amico",
+      "anche",
+      "ancora",
+      "andare",
+      "arancia",
+      "arrivo",
+      "avere",
+      "ballare",
+      "bene",
+      "bere",
+      "biblioteca",
+      "borsa",
+      "bottiglia",
+      "c'è...?",
+      "caffè",
+      "cena",
+      "chiudere",
+      "ci",
+      "comprare",
+      "cosa",
+      "da",
+      "degli",
+      "dei",
+      "del",
+      "dell'",
+      "della",
+      "dello",
+      "domanda",
+      "essere",
+      "fiore",
+      "forchetta",
+      "formaggio",
+      "fratello",
+      "freddo",
+      "frigorifero",
+      "frutta",
+      "gli",
+      "i",
+      "il",
+      "in",
+      "insalata",
+      "invitare",
+      "italiano",
+      "l'",
+      "la",
+      "latte",
+      "leggere",
+      "libro",
+      "lo",
+      "lunedì",
+      "ma",
+      "mangiare",
+      "mela",
+      "mercato",
+      "mettere",
+      "minuto",
+      "mio",
+      "negozio",
+      "nel",
+      "nell'",
+      "nella",
+      "non fa niente",
+      "olio",
+      "pane",
+      "pasta",
+      "per",
+      "per favore",
+      "piatto",
+      "po'",
+      "poco",
+      "pomodoro",
+      "pranzo",
+      "prendere",
+      "prezzo",
+      "qualche",
+      "ragazzo",
+      "sì",
+      "stasera",
+      "studente",
+      "sul",
+      "tavolo",
+      "tè",
+      "tra",
+      "un",
+      "una",
+      "vedere",
+      "vino",
+      "volere",
+      "zaino",
+      "zucchero"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Anna",
+      "Milano",
+      "Roma"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A2",
+    "maximum_sentence_length_observed": 12,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a conjugator written apart from the lesson; every word was matched to the reviewed A1 and A2 vocabulary list.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

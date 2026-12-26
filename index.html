@@ -26,7 +26,7 @@
     --bad:#e0474c; --bad-soft:rgba(224,71,76,.10);
     --warn:#e48a00; --warn-soft:rgba(245,158,11,.14);
     /* the grammar an instruction asks for: time, negative, affirmative, question, person */
-    --k-time:#1f6fd6; --k-neg:#d33b42; --k-aff:#0f8f5a; --k-q:#b86e00; --k-person:#5b47d6;
+    --k-time:#1f6fd6; --k-neg:#d33b42; --k-aff:#0f8f5a; --k-q:#b86e00; --k-person:#5b47d6; --k-part:#b0307c;
     --masc:#2f74f0; --fem:#db3f78;
     /* one colour per rung of the ladder */
     --s0:#8a94a8; --s1:#0ea5e9; --s2:#8b5cf6; --s3:#f59e0b; --s4:#10b981;
@@ -55,7 +55,7 @@
       --good:#3ddc97; --good-soft:rgba(61,220,151,.14);
       --bad:#ff6d72; --bad-soft:rgba(255,109,114,.14);
       --warn:#fbbf24; --warn-soft:rgba(251,191,36,.15);
-      --k-time:#7aaeff; --k-neg:#ff7b80; --k-aff:#4fdc9f; --k-q:#ffc34d; --k-person:#b9a4ff;
+      --k-time:#7aaeff; --k-neg:#ff7b80; --k-aff:#4fdc9f; --k-q:#ffc34d; --k-person:#b9a4ff; --k-part:#ff94d2;
       --masc:#78aeff; --fem:#ff80ad;
       --a-words:#4f8cff; --a-reading:#ff8a3d; --a-practice:#25c7a5; --a-grammar:#a77bff; --a-songs:#ff5c93;
       --unit:#3cc8e2; --challenge:#ff6b9a;
@@ -563,7 +563,7 @@
     text-decoration-thickness:2px; text-underline-offset:3px; }
   .g-key.k-time { --gk:var(--k-time); } .g-key.k-neg { --gk:var(--k-neg); }
   .g-key.k-aff { --gk:var(--k-aff); } .g-key.k-q { --gk:var(--k-q); }
-  .g-key.k-person { --gk:var(--k-person); }
+  .g-key.k-person { --gk:var(--k-person); } .g-key.k-part { --gk:var(--k-part); }
   /* in a typed answer, the word that differs from the right answer */
   .g-miss { text-decoration:underline wavy #ff7b7b; text-decoration-thickness:1.5px; text-underline-offset:4px;
     color:var(--text); }
@@ -9872,7 +9872,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 21;
+const GRAMMAR_ASSET_VERSION = 22;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -10223,6 +10223,21 @@ const GRAMMAR_UNITS = {
       "it.a1.demonstratives.questo_quello"]],
     ["time-place", "Prepositions, the time and how often", ["it.a1.prepositions.simple", "it.a1.time.telling",
       "it.a1.adverbs.frequency"]],
+    ["small-words", "In, nel and some: di, del, dei", ["it.a1.prepositions.simple", "it.a2.prepositions.articulated",
+      "it.a2.articles.partitive"]],
+    ["passato-prossimo", "The past: ho mangiato, sono andato", ["it.a2.past.avere_regular", "it.a2.past.essere",
+      "it.a2.past.participle_agreement", "it.a2.past.irregular_participles", "it.a2.past.reflexives"]],
+    ["two-pasts", "Two pasts: ho mangiato or mangiavo", ["it.a2.imperfetto.forms", "it.a2.imperfetto.uses",
+      "it.a2.past.contrast", "it.a2.time.da_fa_tra"]],
+    ["pronouns", "Pronouns: mi, lo, gli, le", ["it.a2.reflexives.present", "it.a2.objects.direct_clitics",
+      "it.a2.objects.indirect_clitics", "it.a2.piacere.past_pronouns"]],
+    ["future-commands", "Future, would and commands", ["it.a2.future.forms_uses", "it.a2.conditional.polite",
+      "it.a2.imperative.basic", "it.a2.imperative.negative_pronouns"]],
+    ["sentences", "Comparing, che and cui, right now", ["it.a2.comparison", "it.a2.relatives.che_cui",
+      "it.a2.progressive.stare_gerund"]],
+    ["all-tenses", "All the tenses together", ["it.a1.present.irregular_common", "it.a2.past.avere_regular",
+      "it.a2.past.essere", "it.a2.past.irregular_participles", "it.a2.past.contrast", "it.a2.future.forms_uses",
+      "it.a2.conditional.polite", "it.a2.progressive.stare_gerund"]],
   ],
   tr: [
     ["harmony", "Vowel harmony and plurals", ["tr.a1.sounds.vowels", "tr.a1.harmony.major", "tr.a1.harmony.minor",
@@ -10582,7 +10597,68 @@ function italianPresentForm(lemma, form, conjugation) {
     return form === stem + ending;
   });
 }
+// parlavo, leggevi, dormiva, si alzavano: the infinitive without -re and -vo …
+function italianImperfectForm(lemma, form) {
+  const stem = ({ fare: "face", dire: "dice", bere: "beve", porre: "pone", tradurre: "traduce" })[lemma] ||
+    lemma.replace(/r(?:e|si)$/u, "");
+  return stem !== lemma && ["vo", "vi", "va", "vamo", "vate", "vano"].some(ending => form === stem + ending);
+}
+/* One word of a rule made of several words in a row: “ho mangiato”, “mi sono
+   alzato”, “due anni fa”, “lo vedo”. A test names the words it takes, or the
+   ending, or the kind of word the text glosses. */
+const grammarPatterns = new Map();
+function grammarWordFits(book, t, test, tok) {
+  let form = tok.low;
+  if (test.clitic) { if (!form.startsWith(test.clitic) || form.length === test.clitic.length) return false; }
+  else if (test.elided) form = itCliticVerb(form);
+  if (test.words?.includes(form) || (test.number && /^\d/u.test(form)) ||
+      test.prefixes?.some(p => form.startsWith(p) && form.length > p.length)) return true;
+  if (test.stems?.some(stem => (test.tails || ["o", "a", "i", "e"]).some(tail => form === stem + tail))) return true;
+  if (test.suffixes?.some(e => form.length > e.length + 1 && form.endsWith(e))) return true;
+  if (test.pattern) {
+    if (!grammarPatterns.has(test.pattern)) grammarPatterns.set(test.pattern, new RegExp(test.pattern, "u"));
+    if (!grammarPatterns.get(test.pattern).test(form)) return false;
+  }
+  if (!test.participle && !test.pos) return !!test.pattern;
+  const hit = lookupToken(book, t, tok.text);
+  const kinds = String((book.dict[hit.lemma] || [])[1] || "").toLowerCase().split(/\s*[\/,]\s*/u);
+  if (test.participle) return italianParticiple(form) && (!hit.lemma || kinds.includes("verb")) &&
+    (test.participle !== "regular" || /[aiu]t[oaie]$/u.test(form));
+  if (!hit.lemma || !test.pos.some(p => kinds.includes(p))) return false;
+  const lemma = foldApos(hit.lemma.toLocaleLowerCase(book.lang)), base = foldApos(hit.base);
+  return !(test.inflected && base === lemma) && (!test.lemmas || test.lemmas.includes(lemma)) &&
+    !test.not_lemmas?.includes(lemma) && (!test.lemma_endings || test.lemma_endings.some(e => lemma.endsWith(e))) &&
+    !test.not_endings?.some(e => base.endsWith(e));
+}
+/* Where such a row of words stands. Adverbs may come in between (ho già
+   mangiato); a comma may not. A `context` word must be there but is not
+   marked (persone che …). */
+function grammarChainAt(book, t, chain, toks, start, sentence) {
+  let k = start, from = -1, to = -1;
+  for (const [n, test] of chain.entries()) {
+    const gap = at => at > start && !/^\s+$/u.test(sentence.slice(toks[at - 1].at + toks[at - 1].text.length, toks[at].at));
+    let at = k;
+    while (n && at < toks.length && at - k < 2 && !gap(at) && IT_AUX_ADVERBS.has(toks[at].low) &&
+           !grammarWordFits(book, t, test, toks[at])) at++;
+    if (at >= toks.length || gap(at) || !grammarWordFits(book, t, test, toks[at])) {
+      if (test.optional) continue;
+      return null;
+    }
+    if (!test.context) { if (from < 0) from = toks[at].at; to = toks[at].at + toks[at].text.length; }
+    k = at + 1;
+  }
+  return from < 0 ? null : [from, to];
+}
 function grammarHits(book, t, spec) {
+  // several ways to show the topic: any of them counts, or each one must appear
+  const parts = spec.any || spec.all;
+  if (parts) {
+    const found = parts.map(part => grammarHits(book, t, part));
+    if (spec.all && found.some(hits => !hits.length)) return [];
+    const seen = new Set();
+    return found.flat().sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2])
+      .filter(hit => !seen.has(hit.join()) && seen.add(hit.join()));
+  }
   const lang = book.lang;
   const low = s => foldApos(s.toLocaleLowerCase(lang));
   const words = new Set((spec.words || []).map(low));
@@ -10599,11 +10675,23 @@ function grammarHits(book, t, spec) {
     // a question word counts in a question: the next . ! or ? after it is a ?
     // («Come stai?» chiede Anna.)
     const asks = at => { const stop = /[.!?]/u.exec(sentence.slice(at)); return !!stop && stop[0] === "?"; };
+    if (spec.chain) {
+      toks.forEach((tok, k) => {
+        const found = grammarChainAt(book, t, spec.chain, toks, k, sentence);
+        if (!found) return;
+        const next = toks.find(other => other.at >= found[1]);
+        if (!spec.not_next?.includes(next?.low)) hits.push([i, j, ...found]);
+      });
+      return;
+    }
     toks.forEach((tok, k) => {
       const form = spec.exclude_auxiliaries ? itCliticVerb(tok.low) : tok.low;
       const numberSix = form === "sei" && (/^(?:le|alle|dalle|delle|fino|ho|hai|ha|abbiamo|avete|hanno)$/u.test(toks[k - 1]?.low || "") ||
         /^(?:anni|giorni|ore|mesi|minuti|secondi|settimane)$/u.test(toks[k + 1]?.low || ""));
-      const direct = words.has(form) && (!spec.exclude_auxiliaries ||
+      // a command opens what somebody says («Guarda, …») or a sentence with !
+      const command = !spec.command || (!asks(tok.at) && (/[«“"]$/u.test(sentence.slice(0, tok.at)) ||
+        (!tok.at && /!["”»]*$/u.test(sentence))));
+      const direct = words.has(form) && command && (!spec.exclude_auxiliaries ||
         (!verbContext?.auxiliaries.has(tok.at) && !numberSix && tok.low !== "c'è"));
       if ((direct || prefixes.some(p => tok.low.startsWith(p) && tok.low.length > p.length) ||
            infixes.some(x => tok.low.length > x.length + 2 && tok.low.slice(2).includes(x))) &&
@@ -10626,7 +10714,8 @@ function grammarHits(book, t, spec) {
       const lemma = low(hit.lemma), form = low(hit.base);
       if (spec.lemma_endings && !spec.lemma_endings.some(e => lemma.endsWith(e))) continue;
       if (spec.inflected && form === lemma) continue;
-      if (spec.form_endings && !spec.form_endings.some(e => form.endsWith(e))) continue;
+      if (spec.form_endings && !spec.form_endings.some(e => form.endsWith(e)) && !words.has(form)) continue;
+      if (spec.imperfect && !italianImperfectForm(lemma, form)) continue;
       if (spec.present_conjugation && (verbContext?.participles.has(m.index) ||
           !italianPresentForm(lemma, form, spec.present_conjugation))) continue;
       // the word is its dictionary form plus exactly this ending, allowing
@@ -10710,8 +10799,11 @@ let grammarBackTo = null;
 async function readingGrammarTopics(book, t) {
   let index;
   try { index = await loadGrammarIndex(); } catch { return []; }
+  // a rule from a higher level than the text comes after the text's own
+  const rank = level => LEVELS.findIndex(([id]) => id === level);
+  const above = row => Number(rank(row.entry.cefr) > rank(t.level));
   return (grammarLinks(book, index).byText.get(t.id) || []).filter(row => row.hits?.length)
-    .sort((a, b) => b.weight - a.weight || a.entry.sequence - b.entry.sequence);
+    .sort((a, b) => above(a) - above(b) || b.weight - a.weight || a.entry.sequence - b.entry.sequence);
 }
 function readingGrammarControls(panel, topics, settings, apply) {
   if (settings.topic && !topics.some(row => row.entry.id === settings.topic)) settings.enabled = false;
@@ -11197,7 +11289,10 @@ const GRAMMAR_ENGLISH_TOO = {
 const GRAMMAR_ENGLISH_LABELS = new Set(["the", "and", "or", "is", "are", "it", "its", "one", "both", "all", "only",
   "can", "have", "either", "ending", "end", "ends", "noun", "nouns", "verb", "verbs", "place", "exception",
   "masculine", "feminine", "gender", "word", "words", "label", "dictionary", "count", "syllables", "read",
-  "choose", "because", "not", "of", "to", "with", "for", "s"]);
+  "choose", "because", "not", "of", "to", "with", "for", "s", "some", "this", "bread", "she", "did", "now",
+  "usually", "tomorrow", "something", "once", "drink", "reading", "working"]);
+// the Italian names of the tenses, which the A2 lessons give in brackets
+const GRAMMAR_TENSE_NAMES = ["passato", "prossimo", "imperfetto", "futuro", "condizionale"];
 const GRAMMAR_LETTERS = { tr: /[çğıöşüâîûÇĞİÖŞÜ]/u, it: /[àèéìòùÀÈÉÌÒÙ]/u };
 const GRAMMAR_TOKEN = /-[\p{L}\p{M}()]+|[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*['’]?/gu;
 const grammarLexicons = new WeakMap();
@@ -11220,6 +11315,7 @@ function grammarLexicon(topic) {
     }
   };
   add(topic.topic?.title_target);
+  if (lang === "it") GRAMMAR_TENSE_NAMES.forEach(name => words.add(name));
   for (const example of topic.examples || []) add(example.target);
   for (const context of topic.contexts || []) for (const line of context.lines || []) add(line.target);
   for (const verb of topic.verb_application?.verbs || []) {
@@ -11259,17 +11355,20 @@ function grammarWordKind(lexicon, word) {
   if (lexicon.lang === "it" && /^[a-z]$/iu.test(word) && !/^[eaio]$/iu.test(word)) return 0;
   const key = word.toLocaleLowerCase(lexicon.lang).replace(/’/gu, "'").replace(/'$/u, "");
   if (lexicon.english.has(key)) return lexicon.words.has(key) ? 1 : 0;
-  if (lexicon.words.has(key) || lexicon.words.has(key + "'") || lexicon.words.has(word.toLocaleLowerCase(lexicon.lang).replace(/’/gu, "'"))) return 2;
+  if (lexicon.words.has(key) ||
+      // all is English, all' is not
+      (lexicon.words.has(key + "'") && (/['’]$/u.test(word) || !GRAMMAR_ENGLISH_LABELS.has(key))) || lexicon.words.has(word.toLocaleLowerCase(lexicon.lang).replace(/’/gu, "'"))) return 2;
   return lexicon.letters?.test(word) ? 2 : 0;
 }
 /* The grammar an instruction or hint asks for, so the eye goes to it: the
-   time (present, past, aorist…), negative, affirmative, a question, and the
-   person and number. "Half past four" is a time of day, not the past; "no
+   time (present, past, aorist…), the kind of form (participle, pronoun…),
+   negative, affirmative, a question, and the person and number. "Half past four" is a time of day, not the past; "no
    book is present" is here, not the present; a question mark is punctuation. */
 const GRAMMAR_KEYS = [
+  ["part", String.raw`(?:past |present )?participles?|gerunds?|infinitives?|(?:(?:direct|indirect|reflexive|relative)[- ](?:object )?)?pronouns?`],
   ["time", String.raw`(?<!\b(?:is|are|be|not|was|were) )present(?:[- ](?:continuous|progressive|indicative|tense|perfect))?(?:[- ]indicative)?|` +
     String.raw`(?<!(?:half|quarter|minutes?|five|ten|twenty) )past(?![- ](?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|midnight|noon|\d))(?:[- ]tense)?|` +
-    String.raw`future(?:[- ]tense)?|aorist|imperfect|conditional|imperative|subjunctive`],
+    String.raw`future(?:[- ]tense)?|aorist|imperfect|conditional|imperative|subjunctive|commands?`],
   ["neg", "negative|negation|negated"],
   ["aff", "affirmative|positive"],
   ["q", String.raw`(?:yes\/no |direct )?questions?(?: words?| particle)?(?! marks?\b)|interrogative`],

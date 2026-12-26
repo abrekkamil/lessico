@@ -15,10 +15,13 @@ function sentencePieces(value) {
   const source = String(value || "");
   const matches = [...source.matchAll(WORD_RE)];
   return matches.map((match, index) => {
-    const end = match.index + match[0].length;
+    let end = match.index + match[0].length;
+    // po', fa', di': the apostrophe at the end belongs to the word
+    const cut = /^(?:po|fa|va|da|di|sta)$/iu.test(match[0]) && /^['’](?=[\s,;:.!?]|$)/u.test(source.slice(end)) ? source[end] : "";
+    end += cut.length;
     const next = index + 1 < matches.length ? matches[index + 1].index : source.length;
     const internal = /^\s*([,;:])/u.exec(source.slice(end, next));
-    return match[0] + (internal ? internal[1] : "");
+    return match[0] + cut + (internal ? internal[1] : "");
   });
 }
 const barePiece = value => String(value || "").replace(/[,;:]+$/u, "");
@@ -250,13 +253,23 @@ function resolveFocus(item, spec) {
     for (let i = 0; i + words <= item.pieces.length; i++) {
       const joined = item.pieces.slice(i, i + words).map(barePiece).join(" ");
       if (fold(joined, language) !== want) continue;
-      if (item.orders?.length) throw new Error(`Cannot join the focus pieces of ${item.id}: it has other orders`);
       const tail = (item.pieces[i + words - 1].match(/[,;:]$/u) || [""])[0];
       item.pieces.splice(i, words, joined + tail);
       if (item.form && item.form.piece_index >= i + words) item.form.piece_index -= words - 1;
       else if (item.form && item.form.piece_index >= i) delete item.form;
+      // the other orders count tiles, so work them out again for the joined tiles
+      const orders = otherOrders(language, item.pieces.map(barePiece));
+      delete item.orders;
+      if (orders.length) item.orders = orders;
       break;
     }
+  }
+  // extra tiles chosen by hand: words that can never be right in this sentence
+  if (spec.tiles) {
+    const taken = new Set(item.pieces.map(piece => fold(barePiece(piece), language)));
+    if (!spec.tiles.length || spec.tiles.length > 2 || spec.tiles.some(tile => taken.has(fold(tile, language))))
+      throw new Error(`Bad extra tiles in ${item.id}`);
+    item.distractors = [...spec.tiles];
   }
   const at = Number.isInteger(spec.index) ? spec.index
     : item.pieces.findIndex(piece => fold(barePiece(piece), language) === want);

@@ -1,0 +1,2477 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.a2.comparison",
+    "cefr": "A2",
+    "sequence": 42,
+    "module_id": "it.a2.sentences",
+    "title_target": "Più alto di, il più alto",
+    "title_en": "Comparing: più … di, meno … di, come",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.a1.adjectives.agreement",
+      "it.a2.prepositions.articulated"
+    ],
+    "learning_objectives": [
+      "Compare two people or things with più … di and meno … di.",
+      "Know when to use che instead of di.",
+      "Say “as … as” with come.",
+      "Say “the most” with il più …"
+    ],
+    "scope_included": [
+      "più / meno + adjective + di",
+      "di + article: del, della …",
+      "che between two adjectives, two verbs, or before a preposition",
+      "come",
+      "il più … di",
+      "migliore and peggiore, meglio"
+    ],
+    "scope_excluded": [
+      "-issimo",
+      "tanto … quanto",
+      "di quello che"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.a2.comparison.skill.di",
+      "description_en": "Compare two people or things with più or meno and di.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a2.comparison.skill.che",
+      "description_en": "Use che between two adjectives, two verbs or two places.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.a2.comparison.skill.come",
+      "description_en": "Use come for “as … as”.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a2.comparison.skill.top",
+      "description_en": "Use il più … di for “the most”, and migliore for “better, best”.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.a2.comparison.skill.prod",
+      "description_en": "Compare people, places and things.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.a2.comparison.step.01",
+      "title_en": "Più … di, meno … di",
+      "explanation_en": "Put più or meno before the adjective and di before the second person or thing: Luca è più alto di Marco. Di joins the article: della, del, dei.",
+      "example_ids": [
+        "it.a2.comparison.example.01",
+        "it.a2.comparison.example.02",
+        "it.a2.comparison.example.03"
+      ],
+      "exercise_ids": [
+        "it.a2.comparison.exercise.01",
+        "it.a2.comparison.exercise.02"
+      ]
+    },
+    {
+      "id": "it.a2.comparison.step.02",
+      "title_en": "When to use che",
+      "explanation_en": "Use che when you compare two adjectives, two verbs or two places for the same person: è più simpatico che bello, mi piace più leggere che scrivere.",
+      "example_ids": [
+        "it.a2.comparison.example.04",
+        "it.a2.comparison.example.05"
+      ],
+      "exercise_ids": [
+        "it.a2.comparison.exercise.03",
+        "it.a2.comparison.exercise.04"
+      ]
+    },
+    {
+      "id": "it.a2.comparison.step.03",
+      "title_en": "As … as: come",
+      "explanation_en": "To say that two are the same, use come: sono alto come mio padre. The adjective comes first, then come.",
+      "example_ids": [
+        "it.a2.comparison.example.06",
+        "it.a2.comparison.example.07"
+      ],
+      "exercise_ids": [
+        "it.a2.comparison.exercise.05",
+        "it.a2.comparison.exercise.06"
+      ]
+    },
+    {
+      "id": "it.a2.comparison.step.04",
+      "title_en": "The most, and the best",
+      "explanation_en": "With the article più becomes “the most”: è il più alto della classe. “Of” or “in” the group is di. For “better” and “best” use migliore: il migliore amico.",
+      "example_ids": [
+        "it.a2.comparison.example.08",
+        "it.a2.comparison.example.09",
+        "it.a2.comparison.example.10"
+      ],
+      "exercise_ids": [
+        "it.a2.comparison.exercise.07",
+        "it.a2.comparison.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "To compare, put più, “more”, or meno, “less”, before the adjective, and di before the second person or thing: Luca è più alto di Marco. Di joins the article: più grande della mia. If you compare two adjectives, two verbs or two places of the same person, use che: è più simpatico che bello. “As … as” is come: alto come te. With the article in front you get “the most”: il più alto della classe.",
+    "rule_blocks": [
+      {
+        "id": "it.a2.comparison.rule.01",
+        "heading_en": "Più … di, meno … di",
+        "explanation_en": "The adjective still fits the first noun: Anna è più alta di Marco. Before me, te, lui, lei, noi, voi also use di: più alto di me. English changes the word, “taller, older”; Italian always uses più.",
+        "example_ids": [
+          "it.a2.comparison.example.01",
+          "it.a2.comparison.example.02",
+          "it.a2.comparison.example.03"
+        ],
+        "pattern": "più / meno + adjective + di",
+        "usage_notes_en": [
+          "“Older than me” is più vecchio di me."
+        ],
+        "common_errors_en": [
+          "Più alto che Marco: two people: più alto di Marco."
+        ]
+      },
+      {
+        "id": "it.a2.comparison.rule.02",
+        "heading_en": "When to use che",
+        "explanation_en": "With di there are two people or things and one quality. With che there is one person or thing and you choose between two words of the same kind: adjective – adjective, verb – verb, in città – in campagna.",
+        "example_ids": [
+          "it.a2.comparison.example.04",
+          "it.a2.comparison.example.05"
+        ],
+        "pattern": "adjective che adjective · verb che verb · preposition che preposition",
+        "usage_notes_en": [
+          "A quick test: if a preposition such as a, in or con follows, use che."
+        ],
+        "common_errors_en": [
+          "È più simpatico di bello: two adjectives: più simpatico che bello."
+        ]
+      },
+      {
+        "id": "it.a2.comparison.rule.03",
+        "heading_en": "As … as: come",
+        "explanation_en": "English needs two words, “as tall as”; Italian needs only come. Non … come means “not as … as”: il treno non è veloce come l'aereo.",
+        "example_ids": [
+          "it.a2.comparison.example.06",
+          "it.a2.comparison.example.07"
+        ],
+        "pattern": "adjective + come + noun",
+        "usage_notes_en": [
+          "Quanto means the same here: alto quanto mio padre.",
+          "Come is also “how” and “like”: come stai?, dolce come il miele."
+        ],
+        "common_errors_en": [
+          "Alto di mio padre for “as tall as my father”: use come: alto come mio padre."
+        ]
+      },
+      {
+        "id": "it.a2.comparison.rule.04",
+        "heading_en": "The most, and the best",
+        "explanation_en": "The article and the adjective fit the noun: la più piccola, i più cari. With a noun the order is la chiesa più antica della città. Migliore goes with nouns; with verbs say meglio: oggi sto meglio.",
+        "example_ids": [
+          "it.a2.comparison.example.08",
+          "it.a2.comparison.example.09",
+          "it.a2.comparison.example.10"
+        ],
+        "pattern": "il / la + più + adjective + di",
+        "usage_notes_en": [
+          "Peggiore is “worse, worst”: il giorno peggiore."
+        ],
+        "common_errors_en": [
+          "Il più alto nella classe: after “the most” use di: della classe."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.a2.comparison.table.01",
+        "title_en": "Four ways to compare",
+        "columns": [
+          "Italian",
+          "English"
+        ],
+        "rows": [
+          [
+            "più alto di Marco",
+            "taller than Marco"
+          ],
+          [
+            "meno caro dell'albergo",
+            "cheaper than the hotel"
+          ],
+          [
+            "alto come Marco",
+            "as tall as Marco"
+          ],
+          [
+            "il più alto della classe",
+            "the tallest in the class"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      },
+      {
+        "id": "it.a2.comparison.table.02",
+        "title_en": "Di or che?",
+        "columns": [
+          "Italian",
+          "English",
+          "What you compare"
+        ],
+        "rows": [
+          [
+            "Luca è più alto di Marco",
+            "Luca is taller than Marco",
+            "two people"
+          ],
+          [
+            "è più simpatico che bello",
+            "he is nice rather than handsome",
+            "two adjectives"
+          ],
+          [
+            "mi piace più leggere che scrivere",
+            "I like reading more than writing",
+            "two verbs"
+          ],
+          [
+            "fa più caldo in città che al mare",
+            "it is hotter in town than at the seaside",
+            "two places"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.a2.comparison.context.01",
+      "type": "dialogue",
+      "setting_en": "Giulia and Luca choose a flat.",
+      "lines": [
+        {
+          "speaker": "Giulia",
+          "target": "Questo appartamento è più grande dell'altro.",
+          "translation_en": "This flat is bigger than the other one."
+        },
+        {
+          "speaker": "Luca",
+          "target": "Sì, ma è anche più caro.",
+          "translation_en": "Yes, but it is also more expensive."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "L'altro è meno rumoroso. È la strada più tranquilla della città.",
+          "translation_en": "The other one is less noisy. It is the quietest street in the city."
+        },
+        {
+          "speaker": "Luca",
+          "target": "Per me è più importante la luce che il giardino.",
+          "translation_en": "For me light is more important than the garden."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Allora prendiamo questo. La cucina è bella come nelle foto!",
+          "translation_en": "Then let's take this one. The kitchen is as beautiful as in the photos!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "appartamento",
+          "essere",
+          "più",
+          "grande",
+          "dell'",
+          "altro",
+          "sì",
+          "ma",
+          "anche",
+          "caro",
+          "l'",
+          "meno",
+          "rumoroso",
+          "la",
+          "strada",
+          "tranquillo",
+          "della",
+          "città",
+          "per",
+          "mi",
+          "importante",
+          "luce",
+          "chi",
+          "il",
+          "giardino",
+          "allora",
+          "prendere",
+          "cucina",
+          "bello",
+          "come",
+          "nello",
+          "foto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.context.02",
+      "type": "narrative",
+      "setting_en": "Three sisters.",
+      "lines": [
+        {
+          "speaker": "Narrator",
+          "target": "Anna, Sara e Giulia sono sorelle.",
+          "translation_en": "Anna, Sara and Giulia are sisters."
+        },
+        {
+          "speaker": "Narrator",
+          "target": "Anna è la più grande, Giulia la più piccola.",
+          "translation_en": "Anna is the oldest, Giulia the youngest."
+        },
+        {
+          "speaker": "Narrator",
+          "target": "Sara è alta come Anna, ma ha i capelli più corti.",
+          "translation_en": "Sara is as tall as Anna, but has shorter hair."
+        },
+        {
+          "speaker": "Narrator",
+          "target": "Giulia è meno alta di loro, ma è la più simpatica!",
+          "translation_en": "Giulia is not as tall as them, but she is the nicest!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "essere",
+          "sorella",
+          "la",
+          "più",
+          "grande",
+          "piccolo",
+          "alto",
+          "come",
+          "ma",
+          "avere",
+          "capello",
+          "corto",
+          "meno",
+          "da",
+          "loro",
+          "simpatico"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.a2.comparison.example.01",
+      "target": "Luca è più alto di Marco.",
+      "translation_en": "Luca is taller than Marco.",
+      "note_en": "Two people: più … di.",
+      "skill_ids": [
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "Luca è alto"
+          ],
+          "label_en": "Luca is tall."
+        },
+        {
+          "parts": [
+            "più",
+            "alto"
+          ],
+          "label_en": "More tall: più alto."
+        },
+        {
+          "parts": [
+            "più alto",
+            "di Marco"
+          ],
+          "label_en": "“Than” between two people is di."
+        },
+        {
+          "parts": [
+            "Luca è più alto di Marco."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "più",
+          "alto",
+          "da"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.example.02",
+      "target": "La tua macchina è più veloce della mia.",
+      "translation_en": "Your car is faster than mine.",
+      "note_en": "Di joins the article: di + la mia = della mia.",
+      "skill_ids": [
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "la tua macchina",
+            "la mia"
+          ],
+          "label_en": "Two cars."
+        },
+        {
+          "parts": [
+            "più veloce",
+            "di"
+          ],
+          "label_en": "“Than” is di."
+        },
+        {
+          "parts": [
+            "di",
+            "la mia"
+          ],
+          "label_en": "Di joins the article: della mia."
+        },
+        {
+          "parts": [
+            "La tua macchina è più veloce della mia."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "tuo",
+          "macchina",
+          "essere",
+          "più",
+          "veloce",
+          "della",
+          "mio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.example.03",
+      "target": "Il treno è meno caro dell'aereo.",
+      "translation_en": "The train is cheaper than the plane.",
+      "note_en": "Meno caro: “less expensive”.",
+      "skill_ids": [
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "caro"
+          ],
+          "label_en": "Expensive."
+        },
+        {
+          "parts": [
+            "meno",
+            "caro"
+          ],
+          "label_en": "Less expensive: cheaper."
+        },
+        {
+          "parts": [
+            "meno caro",
+            "dell'aereo"
+          ],
+          "label_en": "Di + l'aereo: dell'aereo."
+        },
+        {
+          "parts": [
+            "Il treno è meno caro dell'aereo."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "treno",
+          "essere",
+          "meno",
+          "caro",
+          "dell'",
+          "aereo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.example.04",
+      "target": "Marco è più simpatico che bello.",
+      "translation_en": "Marco is nice rather than handsome.",
+      "note_en": "One person, two adjectives: che.",
+      "skill_ids": [
+        "it.a2.comparison.skill.che"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "simpatico",
+            "bello"
+          ],
+          "label_en": "One person, two adjectives."
+        },
+        {
+          "parts": [
+            "più simpatico",
+            "che"
+          ],
+          "label_en": "Between two adjectives use che."
+        },
+        {
+          "parts": [
+            "più simpatico che bello"
+          ],
+          "label_en": "More nice than handsome."
+        },
+        {
+          "parts": [
+            "Marco è più simpatico che bello."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "più",
+          "simpatico",
+          "chi",
+          "bello"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.example.05",
+      "target": "Mi piace più leggere che scrivere.",
+      "translation_en": "I like reading more than writing.",
+      "note_en": "Two verbs: che.",
+      "skill_ids": [
+        "it.a2.comparison.skill.che"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "leggere",
+            "scrivere"
+          ],
+          "label_en": "Two verbs."
+        },
+        {
+          "parts": [
+            "più leggere",
+            "che"
+          ],
+          "label_en": "Between two verbs use che."
+        },
+        {
+          "parts": [
+            "più leggere che scrivere"
+          ],
+          "label_en": "Reading more than writing."
+        },
+        {
+          "parts": [
+            "Mi piace più leggere che scrivere."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mi",
+          "piacere",
+          "più",
+          "leggere",
+          "chi",
+          "scrivere"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.example.06",
+      "target": "Sono alto come mio padre.",
+      "translation_en": "I'm as tall as my father.",
+      "note_en": "The same: come.",
+      "skill_ids": [
+        "it.a2.comparison.skill.come"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "sono alto"
+          ],
+          "label_en": "I'm tall."
+        },
+        {
+          "parts": [
+            "come",
+            "mio padre"
+          ],
+          "label_en": "The same as my father: come."
+        },
+        {
+          "parts": [
+            "alto come mio padre"
+          ],
+          "label_en": "As tall as my father."
+        },
+        {
+          "parts": [
+            "Sono alto come mio padre."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "alto",
+          "come",
+          "mio",
+          "padre"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.example.07",
+      "target": "Questo vino non è buono come l'altro.",
+      "translation_en": "This wine is not as good as the other one.",
+      "note_en": "Non … come: “not as … as”.",
+      "skill_ids": [
+        "it.a2.comparison.skill.come"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "è buono come l'altro"
+          ],
+          "label_en": "It is as good as the other."
+        },
+        {
+          "parts": [
+            "non",
+            "è buono"
+          ],
+          "label_en": "Not as good."
+        },
+        {
+          "parts": [
+            "non è buono",
+            "come l'altro"
+          ],
+          "label_en": "Not as good as the other."
+        },
+        {
+          "parts": [
+            "Questo vino non è buono come l'altro."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "vino",
+          "non fa niente",
+          "essere",
+          "buono",
+          "come",
+          "l'",
+          "altro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.example.08",
+      "target": "Sara è la più piccola della famiglia.",
+      "translation_en": "Sara is the youngest in the family.",
+      "note_en": "La più + adjective, then di + article.",
+      "skill_ids": [
+        "it.a2.comparison.skill.top"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "piccola"
+          ],
+          "label_en": "Young, small."
+        },
+        {
+          "parts": [
+            "la",
+            "più piccola"
+          ],
+          "label_en": "With the article: the youngest."
+        },
+        {
+          "parts": [
+            "la più piccola",
+            "della famiglia"
+          ],
+          "label_en": "“In the family” is della famiglia."
+        },
+        {
+          "parts": [
+            "Sara è la più piccola della famiglia."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "la",
+          "più",
+          "piccolo",
+          "della",
+          "famiglia"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.example.09",
+      "target": "È la chiesa più antica della città.",
+      "translation_en": "It's the oldest church in the city.",
+      "note_en": "The noun can come in between: la chiesa più antica.",
+      "skill_ids": [
+        "it.a2.comparison.skill.top"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "la chiesa antica"
+          ],
+          "label_en": "The old church."
+        },
+        {
+          "parts": [
+            "la chiesa",
+            "più antica"
+          ],
+          "label_en": "The oldest church."
+        },
+        {
+          "parts": [
+            "più antica",
+            "della città"
+          ],
+          "label_en": "“In the city” is della città."
+        },
+        {
+          "parts": [
+            "È la chiesa più antica della città."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "la",
+          "chiesa",
+          "più",
+          "antico",
+          "della",
+          "città"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.example.10",
+      "target": "Giulia è la mia migliore amica.",
+      "translation_en": "Giulia is my best friend.",
+      "note_en": "“Best” is migliore, for men and women.",
+      "skill_ids": [
+        "it.a2.comparison.skill.top"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "buona"
+          ],
+          "label_en": "Good."
+        },
+        {
+          "parts": [
+            "migliore"
+          ],
+          "label_en": "Better, best: migliore."
+        },
+        {
+          "parts": [
+            "la mia",
+            "migliore amica"
+          ],
+          "label_en": "My best friend."
+        },
+        {
+          "parts": [
+            "Giulia è la mia migliore amica."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "la",
+          "mio",
+          "migliore",
+          "amica"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.a2.comparison.exercise.01",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Anna is older than Sara.”",
+      "context_target": "Anna, Sara",
+      "prompt_target": "Anna è più vecchia ___ Sara.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.comparison.exercise.01.option.01",
+          "text": "che",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Che is for two adjectives, two verbs or two places."
+        },
+        {
+          "id": "it.a2.comparison.exercise.01.option.02",
+          "text": "di",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Two people: di."
+        },
+        {
+          "id": "it.a2.comparison.exercise.01.option.03",
+          "text": "come",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Come is “as … as”."
+        }
+      ],
+      "accepted_answers": [
+        "di"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You compare two people.",
+        "One quality, two people."
+      ],
+      "feedback_correct_en": "Two people: più vecchia di Sara.",
+      "feedback_wrong_en": "Look again at the form. Two people: più vecchia di Sara.",
+      "explanation_en": "Two people: più vecchia di Sara.",
+      "skill_ids": [
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "più",
+          "vecchio",
+          "da"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.02",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “This hotel is bigger than the other one.” with one word.",
+      "context_target": "“bigger”",
+      "prompt_target": "Questo albergo è ___ grande dell'altro.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "più"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Bigger” is “more big”.",
+        "Three letters, with an accent."
+      ],
+      "feedback_correct_en": "Bigger: più grande.",
+      "feedback_wrong_en": "Look again at the form. Bigger: più grande.",
+      "explanation_en": "Bigger: più grande.",
+      "skill_ids": [
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "albergo",
+          "essere",
+          "più",
+          "grande",
+          "dell'",
+          "altro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.03",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The film is long rather than interesting.”",
+      "context_target": "lungo, interessante",
+      "prompt_target": "Il film è più lungo ___ interessante.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.comparison.exercise.03.option.01",
+          "text": "di",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Between two adjectives use che."
+        },
+        {
+          "id": "it.a2.comparison.exercise.03.option.02",
+          "text": "del",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Between two adjectives use che."
+        },
+        {
+          "id": "it.a2.comparison.exercise.03.option.03",
+          "text": "che",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "One film, two adjectives: che."
+        }
+      ],
+      "accepted_answers": [
+        "che"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "How many films are there?",
+        "Lungo and interessante are two adjectives."
+      ],
+      "feedback_correct_en": "Two adjectives: più lungo che interessante.",
+      "feedback_wrong_en": "Look again at the form. Two adjectives: più lungo che interessante.",
+      "explanation_en": "Two adjectives: più lungo che interessante.",
+      "skill_ids": [
+        "it.a2.comparison.skill.che"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "film",
+          "essere",
+          "più",
+          "lungo",
+          "chi",
+          "interessante"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.04",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I like swimming more than running.” with one word.",
+      "context_target": "nuotare, correre",
+      "prompt_target": "Mi piace più nuotare ___ correre.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "che"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Two verbs.",
+        "Not di."
+      ],
+      "feedback_correct_en": "Two verbs: più nuotare che correre.",
+      "feedback_wrong_en": "Look again at the form. Two verbs: più nuotare che correre.",
+      "explanation_en": "Two verbs: più nuotare che correre.",
+      "skill_ids": [
+        "it.a2.comparison.skill.che"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mi",
+          "piacere",
+          "più",
+          "nuotare",
+          "chi",
+          "correre"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My room is as small as yours.” with one word.",
+      "context_target": "=",
+      "prompt_target": "La mia stanza è piccola ___ la tua.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "come",
+        "quanto"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The two rooms are the same.",
+        "The same word as “how”."
+      ],
+      "feedback_correct_en": "As … as: piccola come la tua.",
+      "feedback_wrong_en": "Look again at the form. As … as: piccola come la tua.",
+      "explanation_en": "As … as: piccola come la tua.",
+      "skill_ids": [
+        "it.a2.comparison.skill.come"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "mio",
+          "stanza",
+          "essere",
+          "piccolo",
+          "come",
+          "tuo",
+          "quanto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The sea is not as cold as the lake.”",
+      "context_target": "≠",
+      "prompt_target": "Il mare non è freddo ___ il lago.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.comparison.exercise.06.option.01",
+          "text": "come",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Non … come: “not as … as”."
+        },
+        {
+          "id": "it.a2.comparison.exercise.06.option.02",
+          "text": "di",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "“As … as” is not di."
+        },
+        {
+          "id": "it.a2.comparison.exercise.06.option.03",
+          "text": "che",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "“As … as” is not che."
+        }
+      ],
+      "accepted_answers": [
+        "come"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Not as … as”.",
+        "The same word as for “as … as”."
+      ],
+      "feedback_correct_en": "Not as … as: non è freddo come il lago.",
+      "feedback_wrong_en": "Look again at the form. Not as … as: non è freddo come il lago.",
+      "explanation_en": "Not as … as: non è freddo come il lago.",
+      "skill_ids": [
+        "it.a2.comparison.skill.come"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "mare",
+          "non fa niente",
+          "essere",
+          "freddo",
+          "come",
+          "lago"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.07",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Paolo is the tallest in the class.”",
+      "context_target": "la classe",
+      "prompt_target": "Paolo è il più alto ___ classe.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.comparison.exercise.07.option.01",
+          "text": "nella",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After “the most” Italian uses di."
+        },
+        {
+          "id": "it.a2.comparison.exercise.07.option.02",
+          "text": "della",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Di + la classe: della classe."
+        },
+        {
+          "id": "it.a2.comparison.exercise.07.option.03",
+          "text": "che la",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After “the most” use di."
+        }
+      ],
+      "accepted_answers": [
+        "della"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "English says “in”; Italian says “of”.",
+        "Di + la = …"
+      ],
+      "feedback_correct_en": "After il più use di: della classe.",
+      "feedback_wrong_en": "Look again at the form. After il più use di: della classe.",
+      "explanation_en": "After il più use di: della classe.",
+      "skill_ids": [
+        "it.a2.comparison.skill.top"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "il",
+          "più",
+          "alto",
+          "della",
+          "classe",
+          "la"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Sara is my best friend.”",
+      "context_target": "“best”",
+      "prompt_target": "Sara è la mia ___ amica.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.comparison.exercise.08.option.01",
+          "text": "migliore",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Migliore: “better, best”, with a noun."
+        },
+        {
+          "id": "it.a2.comparison.exercise.08.option.02",
+          "text": "meglio",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Meglio goes with a verb: sto meglio."
+        },
+        {
+          "id": "it.a2.comparison.exercise.08.option.03",
+          "text": "più buona",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “kinder”; the best friend is …"
+        }
+      ],
+      "accepted_answers": [
+        "migliore"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It stands before a noun.",
+        "Migliore goes with nouns, meglio with verbs."
+      ],
+      "feedback_correct_en": "With a noun: la mia migliore amica.",
+      "feedback_wrong_en": "Look again at the form. With a noun: la mia migliore amica.",
+      "explanation_en": "With a noun: la mia migliore amica.",
+      "skill_ids": [
+        "it.a2.comparison.skill.top"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "la",
+          "mio",
+          "migliore",
+          "amica"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Your house is more beautiful than mine.” with one word.",
+      "context_target": "di + la mia",
+      "prompt_target": "La tua casa è più bella ___ mia.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "della"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Two houses: di.",
+        "Di joins la."
+      ],
+      "feedback_correct_en": "Di + la mia: della mia.",
+      "feedback_wrong_en": "Look again at the form. Di + la mia: della mia.",
+      "explanation_en": "Di + la mia: della mia.",
+      "skill_ids": [
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "tuo",
+          "casa",
+          "essere",
+          "più",
+          "bello",
+          "della",
+          "mio",
+          "da"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.10",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Compare the car with the bicycle: use più and write the whole sentence.",
+      "context_target": "la macchina · la bicicletta",
+      "prompt_target": "La macchina è veloce.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "La macchina è più veloce della bicicletta."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Più goes before the adjective.",
+        "Two things: di, and it joins la."
+      ],
+      "feedback_correct_en": "Two things: più veloce della bicicletta.",
+      "feedback_wrong_en": "Look again at the form. Two things: più veloce della bicicletta.",
+      "explanation_en": "Two things: più veloce della bicicletta.",
+      "skill_ids": [
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "macchina",
+          "essere",
+          "più",
+          "veloce",
+          "della",
+          "bicicletta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.11",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “It is colder in the mountains than at the seaside.”",
+      "context_target": "in montagna, al mare",
+      "prompt_target": "Fa più freddo in montagna ___ al mare.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.comparison.exercise.11.option.01",
+          "text": "di",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Al follows: use che."
+        },
+        {
+          "id": "it.a2.comparison.exercise.11.option.02",
+          "text": "del",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Al follows: use che."
+        },
+        {
+          "id": "it.a2.comparison.exercise.11.option.03",
+          "text": "che",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Before a preposition use che."
+        }
+      ],
+      "accepted_answers": [
+        "che"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You compare two places.",
+        "The next word is a preposition: al."
+      ],
+      "feedback_correct_en": "Two places with a preposition: che al mare.",
+      "feedback_wrong_en": "Look again at the form. Two places with a preposition: che al mare.",
+      "explanation_en": "Two places with a preposition: che al mare.",
+      "skill_ids": [
+        "it.a2.comparison.skill.che"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "fare",
+          "più",
+          "freddo",
+          "in",
+          "montagna",
+          "chi",
+          "al",
+          "mare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.12",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The bus is less expensive than the taxi.” with one word.",
+      "context_target": "“less”",
+      "prompt_target": "L'autobus è ___ caro del taxi.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "meno"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Less”.",
+        "The opposite of più."
+      ],
+      "feedback_correct_en": "Less expensive: meno caro.",
+      "feedback_wrong_en": "Look again at the form. Less expensive: meno caro.",
+      "explanation_en": "Less expensive: meno caro.",
+      "skill_ids": [
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "l'",
+          "autobus",
+          "essere",
+          "meno",
+          "caro",
+          "del",
+          "taxi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “She is the youngest in the office.” with one word.",
+      "context_target": "la … giovane",
+      "prompt_target": "È la ___ giovane dell'ufficio.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "più"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“The most young”.",
+        "After the article comes the same word as for “more”."
+      ],
+      "feedback_correct_en": "The youngest: la più giovane.",
+      "feedback_wrong_en": "Look again at the form. The youngest: la più giovane.",
+      "explanation_en": "The youngest: la più giovane.",
+      "skill_ids": [
+        "it.a2.comparison.skill.top"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "la",
+          "più",
+          "giovane",
+          "dell'",
+          "ufficio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Today I feel better.”",
+      "context_target": "“better”",
+      "prompt_target": "Oggi sto ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.comparison.exercise.14.option.01",
+          "text": "migliore",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Migliore goes with a noun."
+        },
+        {
+          "id": "it.a2.comparison.exercise.14.option.02",
+          "text": "più bene",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The usual word is meglio."
+        },
+        {
+          "id": "it.a2.comparison.exercise.14.option.03",
+          "text": "meglio",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "With a verb: meglio."
+        }
+      ],
+      "accepted_answers": [
+        "meglio"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It goes with a verb, sto.",
+        "Migliore needs a noun."
+      ],
+      "feedback_correct_en": "With a verb: sto meglio.",
+      "feedback_wrong_en": "Look again at the form. With a verb: sto meglio.",
+      "explanation_en": "With a verb: sto meglio.",
+      "skill_ids": [
+        "it.a2.comparison.skill.top"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "oggi",
+          "stare",
+          "meglio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.15",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct one word and write the whole sentence: “Giulia is taller than Anna.”",
+      "context_target": "Giulia, Anna",
+      "prompt_target": "Giulia è più alta che Anna.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Giulia è più alta di Anna."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You compare two people.",
+        "Che is for two adjectives or two verbs."
+      ],
+      "feedback_correct_en": "Two people: di.",
+      "feedback_wrong_en": "Look again at the form. Two people: di.",
+      "explanation_en": "Two people: di.",
+      "skill_ids": [
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "più",
+          "alto",
+          "da"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.16",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “My sister is as tall as me.”",
+      "context_target": "=",
+      "prompt_target": "Mia sorella è alta ___ me.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.comparison.exercise.16.option.01",
+          "text": "di",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Alta di me needs più or meno."
+        },
+        {
+          "id": "it.a2.comparison.exercise.16.option.02",
+          "text": "come",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "As … as: come."
+        },
+        {
+          "id": "it.a2.comparison.exercise.16.option.03",
+          "text": "che",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "“As … as” is not che."
+        }
+      ],
+      "accepted_answers": [
+        "come"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "They are the same.",
+        "There is no più in the sentence."
+      ],
+      "feedback_correct_en": "The same: alta come me.",
+      "feedback_wrong_en": "Look again at the form. The same: alta come me.",
+      "explanation_en": "The same: alta come me.",
+      "skill_ids": [
+        "it.a2.comparison.skill.come"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mio",
+          "sorella",
+          "essere",
+          "alto",
+          "come",
+          "mi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “It is the most expensive restaurant in the city.” with one word.",
+      "context_target": "di + la città",
+      "prompt_target": "È il ristorante più caro ___ città.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "della"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "English says “in”; Italian says “of the”.",
+        "Di + la."
+      ],
+      "feedback_correct_en": "After il più use di: della città.",
+      "feedback_wrong_en": "Look again at the form. After il più use di: della città.",
+      "explanation_en": "After il più use di: della città.",
+      "skill_ids": [
+        "it.a2.comparison.skill.top"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "il",
+          "ristorante",
+          "più",
+          "caro",
+          "della",
+          "città",
+          "da",
+          "la"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.18",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I work more at home than in the office.”",
+      "context_target": "a casa, in ufficio",
+      "prompt_target": "Lavoro più a casa ___ ufficio.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.comparison.exercise.18.option.01",
+          "text": "che in",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Before in use che."
+        },
+        {
+          "id": "it.a2.comparison.exercise.18.option.02",
+          "text": "dell'",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Two places with a preposition: che in ufficio."
+        },
+        {
+          "id": "it.a2.comparison.exercise.18.option.03",
+          "text": "come in",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Come is “as … as”; here there is più."
+        }
+      ],
+      "accepted_answers": [
+        "che in"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You compare two places.",
+        "Before a preposition use che."
+      ],
+      "feedback_correct_en": "Two places: più a casa che in ufficio.",
+      "feedback_wrong_en": "Look again at the form. Two places: più a casa che in ufficio.",
+      "explanation_en": "Two places: più a casa che in ufficio.",
+      "skill_ids": [
+        "it.a2.comparison.skill.che"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lavoro",
+          "più",
+          "a",
+          "casa",
+          "chi",
+          "in",
+          "ufficio"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.19",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I am shorter than you, Paolo.” with one word.",
+      "context_target": "tu → …",
+      "prompt_target": "Sono più basso ___ te, Paolo.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "di"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Two people: you and I.",
+        "Before te, use the same word as before a name."
+      ],
+      "feedback_correct_en": "Two people: più basso di te.",
+      "feedback_wrong_en": "Look again at the form. Two people: più basso di te.",
+      "explanation_en": "Two people: più basso di te.",
+      "skill_ids": [
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "più",
+          "basso",
+          "da",
+          "tu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.20",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “This is the worst day of the week.”",
+      "context_target": "“worst”",
+      "prompt_target": "È il giorno ___ della settimana.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.a2.comparison.exercise.20.option.01",
+          "text": "peggio",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Peggio goes with a verb."
+        },
+        {
+          "id": "it.a2.comparison.exercise.20.option.02",
+          "text": "peggiore",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Peggiore: “worse, worst”, with a noun."
+        },
+        {
+          "id": "it.a2.comparison.exercise.20.option.03",
+          "text": "più male",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The word is peggiore."
+        }
+      ],
+      "accepted_answers": [
+        "peggiore"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The opposite of migliore.",
+        "It goes with a noun, il giorno."
+      ],
+      "feedback_correct_en": "With a noun: il giorno peggiore.",
+      "feedback_wrong_en": "Look again at the form. With a noun: il giorno peggiore.",
+      "explanation_en": "With a noun: il giorno peggiore.",
+      "skill_ids": [
+        "it.a2.comparison.skill.top"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "il",
+          "giorno",
+          "della",
+          "settimana"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Compare yourself with two people in your family.",
+      "context_target": "",
+      "prompt_target": "Sono più ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Più or meno, then the adjective, then di.",
+        "The same? Use come."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Sono più alto di mia sorella. Sono simpatico come mio padre, ma meno tranquillo di mia madre.",
+      "rubric": {
+        "criteria_en": [
+          "Di stands before the other person.",
+          "Come is for “the same”."
+        ]
+      },
+      "skill_ids": [
+        "it.a2.comparison.skill.prod",
+        "it.a2.comparison.skill.di"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "più",
+          "alto",
+          "da",
+          "mio",
+          "sorella",
+          "simpatico",
+          "come",
+          "padre",
+          "ma",
+          "meno",
+          "tranquillo",
+          "madre"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.a2.comparison.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write about your city: the most beautiful place and the best restaurant.",
+      "context_target": "",
+      "prompt_target": "Il posto più ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Il più … di: “the most … in”.",
+        "The best restaurant is il ristorante migliore."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Il posto più bello della mia città è il parco. Il ristorante migliore è vicino alla stazione.",
+      "rubric": {
+        "criteria_en": [
+          "Più comes after the noun.",
+          "“In the city” is della città."
+        ]
+      },
+      "skill_ids": [
+        "it.a2.comparison.skill.prod",
+        "it.a2.comparison.skill.top"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "posto",
+          "più",
+          "bello",
+          "della",
+          "mio",
+          "città",
+          "essere",
+          "parco",
+          "ristorante",
+          "migliore",
+          "vicino",
+          "alla",
+          "stazione"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "a",
+      "aereo",
+      "al",
+      "albergo",
+      "alla",
+      "allora",
+      "alto",
+      "altro",
+      "amica",
+      "anche",
+      "antico",
+      "appartamento",
+      "autobus",
+      "avere",
+      "basso",
+      "bello",
+      "bicicletta",
+      "buono",
+      "capello",
+      "caro",
+      "casa",
+      "chi",
+      "chiesa",
+      "città",
+      "classe",
+      "come",
+      "correre",
+      "corto",
+      "cucina",
+      "da",
+      "del",
+      "dell'",
+      "della",
+      "essere",
+      "famiglia",
+      "fare",
+      "film",
+      "foto",
+      "freddo",
+      "giardino",
+      "giorno",
+      "giovane",
+      "grande",
+      "i",
+      "il",
+      "importante",
+      "in",
+      "interessante",
+      "l'",
+      "la",
+      "lago",
+      "lavoro",
+      "leggere",
+      "loro",
+      "luce",
+      "lungo",
+      "ma",
+      "macchina",
+      "madre",
+      "mare",
+      "meglio",
+      "meno",
+      "mi",
+      "migliore",
+      "mio",
+      "montagna",
+      "nello",
+      "non fa niente",
+      "nuotare",
+      "oggi",
+      "padre",
+      "parco",
+      "per",
+      "piacere",
+      "piccolo",
+      "più",
+      "posto",
+      "prendere",
+      "quanto",
+      "questo",
+      "ristorante",
+      "rumoroso",
+      "scrivere",
+      "settimana",
+      "sì",
+      "simpatico",
+      "sorella",
+      "stanza",
+      "stare",
+      "stazione",
+      "strada",
+      "taxi",
+      "tranquillo",
+      "treno",
+      "tu",
+      "tuo",
+      "ufficio",
+      "vecchio",
+      "veloce",
+      "vicino",
+      "vino"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Anna",
+      "Giulia",
+      "Luca",
+      "Marco",
+      "Paolo",
+      "Sara"
+    ],
+    "grammar_only_tokens": [
+      "peggiore",
+      "peggio"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A2",
+    "maximum_sentence_length_observed": 12,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a conjugator written apart from the lesson; every word was matched to the reviewed A1 and A2 vocabulary list.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

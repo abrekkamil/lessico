@@ -692,11 +692,14 @@ starts a round of that topic's sentences in Focus + order. A finished lesson
 step offers **Build sentences on this** too, so a rule learned can be used in
 sentences straight away.
 
-Every grammar topic has at least ten sentences. 489 come from the published
-grammar examples and 128 more were written for the topics that had too few,
-617 in all (268 Italian, 349 Turkish). `grammar/sentence-focus.json` is kept
+Every grammar topic has at least ten sentences. 707 come from the published
+grammar examples and 131 more were written for the topics that had too few,
+838 in all (488 Italian, 350 Turkish). `grammar/sentence-focus.json` is kept
 by hand: the focus of each lesson example whose focus is not its verb or case
-form, and the written sentences with theirs. `prepare-sentence-practice.mjs`
+form, and the written sentences with theirs. A focus may name its own
+`tiles`, the one or two words that do not belong: choose words that can
+never be right in the sentence (not *andiamo* for *andremo*, since *sabato
+andiamo al lago* is good Italian too). `prepare-sentence-practice.mjs`
 merges it into the generated `grammar/sentence-practice.json`, refuses a topic
 with fewer than ten sentences or a sentence without a focus, and is also run
 by `prepare-grammar-lessons.mjs`. Sentence rounds do not move word boxes,
@@ -765,7 +768,15 @@ A1 basics: the irregular present of *andare*, *venire*, *uscire* and *stare*,
 then of *fare*, *dire*, *dare*, *sapere* and *bere*, *mi piace* and *mi
 piacciono*, *questo* and *quello* (*quel ristorante*, *quegli studenti*),
 telling the time (*che ore sono?*, *è l'una*, *alle otto e un quarto*) and
-how often (*sempre*, *spesso*, *di solito*, *non … mai*, *ogni giorno*). Turkish has all 28 A1 topics of
+how often (*sempre*, *spesso*, *di solito*, *non … mai*, *ogni giorno*).
+Italian A2 has 22 topics, lessons 27–48: prepositions joined to the article
+(*del*, *nel*, *sul*) and “some” (*del pane*, *qualche*); reflexive verbs; the
+passato prossimo with *avere*, with *essere*, its agreement, the irregular
+participles and reflexive verbs; the imperfect, its uses, the two pasts side
+by side, and *da*, *per*, *fa*, *tra* with time; *lo, la, li, le*, *mi, ti,
+gli, le* and *mi è piaciuto*; comparing; the future; *vorrei, potrei,
+dovrei*; commands, with *non* and with pronouns; *che* and *cui*; and *sto
+leggendo*. Turkish has all 28 A1 topics of
 its course plan, starting with vowels and capital
 letters (I/ı, İ/i), two-way and four-way vowel harmony, plurals, nouns after
 numbers, personal and demonstrative pronouns, nominal sentences and basic
@@ -831,8 +842,11 @@ rose. A unit review takes lessons that belong together: in Italian nouns,
 articles and adjectives (lessons 1–6); subjects, essere and avere (7–10); non,
 questions and c’è (11–13); the regular present, -are, -ere, -ire and -isc
 (14–17); modal and irregular verbs (18, 21, 22); possessives, piacere and
-questo/quello (20, 23, 24); prepositions, the time and how often (19, 25, 26).
-In Turkish vowel harmony and plurals (1–5); nominal sentences, is, is not, is
+questo/quello (20, 23, 24); prepositions, the time and how often (19, 25, 26); and in A2 *in*, *nel* and
+“some” (19, 27, 28); the passato prossimo (30–34); the two pasts (35–38);
+pronouns (29, 39–41); the future, would and commands (43–46); comparing, *che*
+and *cui*, right now (42, 47, 48); every tense together (21, 30, 31, 33, 37,
+43, 44, 48). In Turkish vowel harmony and plurals (1–5); nominal sentences, is, is not, is
 it? (6, 8, 11, 12); this and that, word order and question words (7, 9, 10,
 13); where, var and yok, and possession (14–16); the present continuous
 (17–20); the cases (14, 21–26); the definite past (27–28); objects and sound
@@ -862,8 +876,9 @@ wrong forms in red, struck through. English meanings in quotes are in italics.
 A question's instruction and its hints, and each step's explanation and
 example note, underline the grammar they name, each kind in its own colour: the time (*present*, *past*, *future*, *aorist*,
 *present-continuous*) in blue, *negative* in red, *affirmative* in green, a
-*question* (*yes/no question*, *question word*) in amber, and the person and
-number (*first person singular*, *3sg*, *plural*, *polite*) in violet. They are
+*question* (*yes/no question*, *question word*) in amber, the person and
+number (*first person singular*, *3sg*, *plural*, *polite*) in violet, and the
+kind of form (*past participle*, *infinitive*, *pronoun*) in pink. They are
 underlined rather than chips, so they do not look like words of the language;
 *half past four* is a time of day, *no book is present* means here, and a
 *question mark* is punctuation, so these stay plain. The
@@ -889,7 +904,8 @@ colour of the matching meaning: a blue, in green, da orange, di amber, con pink.
 **Highlight grammar** in a reading marks examples of a rule. Tap a
 highlight to see a short explanation and a table from the lesson when
 available. A reading opened from a grammar recommendation starts with the
-matching rule selected.
+matching rule selected; otherwise it starts with a rule of the text's own
+level.
 
 After a final test score above 90%, **Read in context** suggests an unread
 text at the lesson's CEFR level or below with examples of that rule. The
@@ -928,7 +944,13 @@ or the kind of word the text glosses (`"pos": ["verb"]`,
 `"lemma_endings": ["are"]`), and `min`, how many a text needs to count. With
 `pos`, `"suffixes": ["a", "e", "ya", "ye"]` counts a word only when it is its
 dictionary form plus exactly one of those endings (a final p, ç, t or k may
-soften, as in kitabı), which keeps case endings apart. A new topic needs an
+soften, as in kitabı), which keeps case endings apart. A rule made of several
+words is a `chain`, one test per word in order (*ha* then a participle; little
+adverbs such as *già* may stand between them); `any` takes several rules and
+marks what any of them finds, and `all` counts a text only when each of them
+finds something. `"imperfect": true` takes only true imperfect forms (*amava*,
+not *arriva*) and `"command": true` only a word that opens what somebody says.
+A new topic needs an
 entry there to appear; the validator warns when one is missing.
 
 ## What the phone does and does not do

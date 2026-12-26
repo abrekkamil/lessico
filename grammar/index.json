@@ -1,6 +1,6 @@
 {
   "schema_version": "lessico-grammar-index-v1",
-  "content_version": "2026-12-12",
+  "content_version": "2026-12-26",
   "topics": [
     {
       "id": "it.a1.nouns.gender",
@@ -845,6 +845,1568 @@
           "ogni sera"
         ],
         "min": 2
+      }
+    },
+    {
+      "id": "it.a2.prepositions.articulated",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 27,
+      "module_id": "it.a2.prepositions",
+      "title_target": "Del, al, dal, nel, sul",
+      "title_en": "Prepositions with articles",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.articles.definite_plural",
+        "it.a1.prepositions.simple"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.prepositions.articulated.json",
+      "reading": {
+        "words": [
+          "del",
+          "dello",
+          "della",
+          "dei",
+          "degli",
+          "delle",
+          "al",
+          "allo",
+          "alla",
+          "ai",
+          "agli",
+          "alle",
+          "dal",
+          "dallo",
+          "dalla",
+          "dai",
+          "dagli",
+          "dalle",
+          "nel",
+          "nello",
+          "nella",
+          "nei",
+          "negli",
+          "nelle",
+          "sul",
+          "sullo",
+          "sulla",
+          "sui",
+          "sugli",
+          "sulle"
+        ],
+        "prefixes": [
+          "dell'",
+          "all'",
+          "dall'",
+          "nell'",
+          "sull'"
+        ],
+        "min": 5
+      }
+    },
+    {
+      "id": "it.a2.articles.partitive",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 28,
+      "module_id": "it.a2.articles",
+      "title_target": "Del pane, dei libri",
+      "title_en": "Saying “some”: del, dei, qualche",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a2.prepositions.articulated",
+        "it.a1.articles.indefinite"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.articles.partitive.json",
+      "reading": {
+        "any": [
+          {
+            "chain": [
+              {
+                "pos": [
+                  "verb"
+                ],
+                "lemmas": [
+                  "comprare",
+                  "mangiare",
+                  "bere",
+                  "prendere",
+                  "ordinare",
+                  "mettere",
+                  "avere",
+                  "volere",
+                  "trovare",
+                  "vedere",
+                  "cucinare",
+                  "preparare",
+                  "portare",
+                  "cercare",
+                  "vendere",
+                  "aggiungere",
+                  "incontrare"
+                ],
+                "words": [
+                  "c'è"
+                ]
+              },
+              {
+                "words": [
+                  "del",
+                  "dello",
+                  "della",
+                  "dei",
+                  "degli",
+                  "delle"
+                ],
+                "prefixes": [
+                  "dell'"
+                ]
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "ci"
+                ]
+              },
+              {
+                "words": [
+                  "sono"
+                ]
+              },
+              {
+                "words": [
+                  "del",
+                  "dello",
+                  "della",
+                  "dei",
+                  "degli",
+                  "delle"
+                ],
+                "prefixes": [
+                  "dell'"
+                ]
+              }
+            ]
+          },
+          {
+            "phrases": [
+              "un po' di",
+              "un po' d'acqua"
+            ]
+          },
+          {
+            "words": [
+              "alcuni",
+              "alcune",
+              "qualche"
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.reflexives.present",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 29,
+      "module_id": "it.a2.pronouns",
+      "title_target": "Mi alzo, ti svegli, si veste",
+      "title_en": "Reflexive verbs in the present",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.present.are",
+        "it.a1.present.ere",
+        "it.a1.present.ire"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.reflexives.present.json",
+      "reading": {
+        "chain": [
+          {
+            "words": [
+              "mi",
+              "ti",
+              "si",
+              "ci",
+              "vi"
+            ]
+          },
+          {
+            "pos": [
+              "verb"
+            ],
+            "lemma_endings": [
+              "arsi",
+              "ersi",
+              "irsi"
+            ],
+            "inflected": true,
+            "not_endings": [
+              "avo",
+              "avi",
+              "ava",
+              "avamo",
+              "avate",
+              "avano",
+              "evo",
+              "evi",
+              "eva",
+              "evamo",
+              "evate",
+              "evano",
+              "ivo",
+              "ivi",
+              "iva",
+              "ivamo",
+              "ivate",
+              "ivano",
+              "rò",
+              "rai",
+              "rà",
+              "remo",
+              "rete",
+              "ranno",
+              "ato",
+              "ata",
+              "ati",
+              "ate",
+              "uto",
+              "uta",
+              "uti",
+              "ute",
+              "rsi"
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.past.avere_regular",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 30,
+      "module_id": "it.a2.past",
+      "title_target": "Ho mangiato, hai dormito",
+      "title_en": "The past with avere: ho mangiato",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.avere.forms_uses",
+        "it.a1.present.are",
+        "it.a1.present.ere",
+        "it.a1.present.ire"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.past.avere_regular.json",
+      "reading": {
+        "chain": [
+          {
+            "words": [
+              "ho",
+              "hai",
+              "ha",
+              "abbiamo",
+              "avete",
+              "hanno"
+            ],
+            "elided": true
+          },
+          {
+            "participle": "regular"
+          }
+        ],
+        "min": 2
+      }
+    },
+    {
+      "id": "it.a2.past.essere",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 31,
+      "module_id": "it.a2.past",
+      "title_target": "Sono andato, è arrivato",
+      "title_en": "The past with essere: sono andato",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.essere.forms",
+        "it.a2.past.avere_regular"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.past.essere.json",
+      "reading": {
+        "chain": [
+          {
+            "words": [
+              "sono",
+              "sei",
+              "è",
+              "siamo",
+              "siete"
+            ],
+            "elided": true
+          },
+          {
+            "stems": [
+              "andat",
+              "venut",
+              "arrivat",
+              "partit",
+              "tornat",
+              "uscit",
+              "entrat",
+              "restat",
+              "rimast",
+              "stat",
+              "nat",
+              "mort",
+              "diventat",
+              "salit",
+              "sces",
+              "success",
+              "cadut"
+            ]
+          }
+        ],
+        "min": 2
+      }
+    },
+    {
+      "id": "it.a2.past.participle_agreement",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 32,
+      "module_id": "it.a2.past",
+      "title_target": "Andato, andata, andati, andate",
+      "title_en": "Who went? The ending after essere",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.adjectives.agreement",
+        "it.a2.past.essere"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.past.participle_agreement.json",
+      "reading": {
+        "chain": [
+          {
+            "words": [
+              "sono",
+              "è",
+              "siamo",
+              "siete",
+              "sei"
+            ],
+            "elided": true
+          },
+          {
+            "stems": [
+              "andat",
+              "venut",
+              "arrivat",
+              "partit",
+              "tornat",
+              "uscit",
+              "entrat",
+              "restat",
+              "rimast",
+              "stat",
+              "nat",
+              "mort",
+              "diventat",
+              "salit",
+              "sces",
+              "success",
+              "cadut"
+            ],
+            "tails": [
+              "a",
+              "i",
+              "e"
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.past.irregular_participles",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 33,
+      "module_id": "it.a2.past",
+      "title_target": "Fatto, visto, preso, aperto",
+      "title_en": "Irregular participles: fatto, visto, preso",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a2.past.avere_regular"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.past.irregular_participles.json",
+      "reading": {
+        "any": [
+          {
+            "chain": [
+              {
+                "words": [
+                  "ho",
+                  "hai",
+                  "ha",
+                  "abbiamo",
+                  "avete",
+                  "hanno"
+                ],
+                "elided": true
+              },
+              {
+                "stems": [
+                  "fatt",
+                  "dett",
+                  "lett",
+                  "scritt",
+                  "corrett",
+                  "pres",
+                  "mess",
+                  "chius",
+                  "pers",
+                  "spes",
+                  "decis",
+                  "acces",
+                  "vist",
+                  "chiest",
+                  "rispost",
+                  "apert",
+                  "offert",
+                  "vint",
+                  "scelt",
+                  "bevut",
+                  "spent",
+                  "tolt",
+                  "propost",
+                  "aggiunt",
+                  "scopert",
+                  "rott",
+                  "cors",
+                  "cott"
+                ]
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "sono",
+                  "sei",
+                  "è",
+                  "siamo",
+                  "siete",
+                  "cos'è"
+                ]
+              },
+              {
+                "stems": [
+                  "success",
+                  "sces",
+                  "nat",
+                  "venut",
+                  "rimast",
+                  "mort"
+                ]
+              }
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.past.reflexives",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 34,
+      "module_id": "it.a2.past",
+      "title_target": "Mi sono alzato, si è vestita",
+      "title_en": "Reflexive verbs in the past",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a2.reflexives.present",
+        "it.a2.past.participle_agreement"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.past.reflexives.json",
+      "reading": {
+        "any": [
+          {
+            "chain": [
+              {
+                "words": [
+                  "mi",
+                  "ti",
+                  "si"
+                ]
+              },
+              {
+                "words": [
+                  "sono",
+                  "sei",
+                  "è"
+                ]
+              },
+              {
+                "participle": "any"
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "ci"
+                ]
+              },
+              {
+                "words": [
+                  "siamo"
+                ]
+              },
+              {
+                "participle": "any"
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "vi"
+                ]
+              },
+              {
+                "words": [
+                  "siete"
+                ]
+              },
+              {
+                "participle": "any"
+              }
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.imperfetto.forms",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 35,
+      "module_id": "it.a2.past",
+      "title_target": "Parlavo, leggevo, ero",
+      "title_en": "The imperfect: parlavo, leggevo, ero",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.present.are",
+        "it.a1.present.ere",
+        "it.a1.present.ire"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.imperfetto.forms.json",
+      "reading": {
+        "pos": [
+          "verb"
+        ],
+        "imperfect": true,
+        "words": [
+          "ero",
+          "eri",
+          "era",
+          "eravamo",
+          "eravate",
+          "erano",
+          "c'era",
+          "c'erano"
+        ],
+        "min": 2
+      }
+    },
+    {
+      "id": "it.a2.imperfetto.uses",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 36,
+      "module_id": "it.a2.past",
+      "title_target": "Quando ero piccolo …",
+      "title_en": "When to use the imperfect",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a2.imperfetto.forms"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.imperfetto.uses.json",
+      "reading": {
+        "pos": [
+          "verb"
+        ],
+        "imperfect": true,
+        "words": [
+          "era",
+          "erano",
+          "c'era",
+          "c'erano"
+        ],
+        "phrases": [
+          "da bambino",
+          "da bambina",
+          "da piccolo",
+          "da piccola",
+          "da giovane",
+          "ogni estate"
+        ],
+        "min": 3
+      }
+    },
+    {
+      "id": "it.a2.past.contrast",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 37,
+      "module_id": "it.a2.past",
+      "title_target": "Ho mangiato o mangiavo?",
+      "title_en": "Two pasts: ho mangiato or mangiavo?",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a2.past.avere_regular",
+        "it.a2.past.essere",
+        "it.a2.past.participle_agreement",
+        "it.a2.imperfetto.uses"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.past.contrast.json",
+      "reading": {
+        "all": [
+          {
+            "chain": [
+              {
+                "words": [
+                  "ho",
+                  "hai",
+                  "ha",
+                  "abbiamo",
+                  "avete",
+                  "hanno",
+                  "sono",
+                  "sei",
+                  "è",
+                  "siamo",
+                  "siete"
+                ],
+                "elided": true
+              },
+              {
+                "participle": "any"
+              }
+            ]
+          },
+          {
+            "pos": [
+              "verb"
+            ],
+            "imperfect": true,
+            "words": [
+              "ero",
+              "era",
+              "erano",
+              "eravamo",
+              "c'era",
+              "c'erano"
+            ]
+          }
+        ],
+        "min": 4
+      }
+    },
+    {
+      "id": "it.a2.time.da_fa_tra",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 38,
+      "module_id": "it.a2.time",
+      "title_target": "Da due anni, due anni fa, tra due anni",
+      "title_en": "Since, for, ago, in: da, per, fa, tra",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.prepositions.simple",
+        "it.a2.past.avere_regular",
+        "it.a2.past.essere"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.time.da_fa_tra.json",
+      "reading": {
+        "any": [
+          {
+            "chain": [
+              {
+                "words": [
+                  "da",
+                  "per",
+                  "tra",
+                  "fra"
+                ]
+              },
+              {
+                "words": [
+                  "un",
+                  "uno",
+                  "una",
+                  "due",
+                  "tre",
+                  "quattro",
+                  "cinque",
+                  "sei",
+                  "sette",
+                  "otto",
+                  "nove",
+                  "dieci",
+                  "dodici",
+                  "quindici",
+                  "venti",
+                  "trenta",
+                  "quaranta",
+                  "cinquanta",
+                  "cento",
+                  "molto",
+                  "molti",
+                  "molte",
+                  "tanto",
+                  "tanti",
+                  "tante",
+                  "poco",
+                  "pochi",
+                  "poche",
+                  "qualche",
+                  "alcuni",
+                  "alcune",
+                  "quanto",
+                  "quanti",
+                  "quante"
+                ],
+                "number": true
+              },
+              {
+                "words": [
+                  "anno",
+                  "anni",
+                  "mese",
+                  "mesi",
+                  "settimana",
+                  "settimane",
+                  "giorno",
+                  "giorni",
+                  "ora",
+                  "ore",
+                  "minuto",
+                  "minuti",
+                  "secondo",
+                  "secondi",
+                  "tempo",
+                  "secolo",
+                  "secoli"
+                ]
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "un",
+                  "uno",
+                  "una",
+                  "due",
+                  "tre",
+                  "quattro",
+                  "cinque",
+                  "sei",
+                  "sette",
+                  "otto",
+                  "nove",
+                  "dieci",
+                  "dodici",
+                  "quindici",
+                  "venti",
+                  "trenta",
+                  "quaranta",
+                  "cinquanta",
+                  "cento",
+                  "molto",
+                  "molti",
+                  "molte",
+                  "tanto",
+                  "tanti",
+                  "tante",
+                  "poco",
+                  "pochi",
+                  "poche",
+                  "qualche",
+                  "alcuni",
+                  "alcune",
+                  "quanto",
+                  "quanti",
+                  "quante"
+                ],
+                "number": true
+              },
+              {
+                "words": [
+                  "anno",
+                  "anni",
+                  "mese",
+                  "mesi",
+                  "settimana",
+                  "settimane",
+                  "giorno",
+                  "giorni",
+                  "ora",
+                  "ore",
+                  "minuto",
+                  "minuti",
+                  "secondo",
+                  "secondi",
+                  "tempo",
+                  "secolo",
+                  "secoli"
+                ]
+              },
+              {
+                "words": [
+                  "fa"
+                ]
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "da",
+                  "per",
+                  "tra",
+                  "fra"
+                ]
+              },
+              {
+                "words": [
+                  "un'ora",
+                  "mezz'ora",
+                  "un'oretta"
+                ]
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "un'ora",
+                  "mezz'ora",
+                  "un'oretta"
+                ]
+              },
+              {
+                "words": [
+                  "fa"
+                ]
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "da"
+                ]
+              },
+              {
+                "words": [
+                  "gennaio",
+                  "febbraio",
+                  "marzo",
+                  "aprile",
+                  "maggio",
+                  "giugno",
+                  "luglio",
+                  "agosto",
+                  "settembre",
+                  "ottobre",
+                  "novembre",
+                  "dicembre",
+                  "lunedì",
+                  "martedì",
+                  "mercoledì",
+                  "giovedì",
+                  "venerdì",
+                  "sabato",
+                  "domenica",
+                  "ieri",
+                  "allora",
+                  "sempre",
+                  "stamattina"
+                ]
+              }
+            ],
+            "not_next": [
+              "a",
+              "al"
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.objects.direct_clitics",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 39,
+      "module_id": "it.a2.pronouns",
+      "title_target": "Lo, la, li, le",
+      "title_en": "Him, her, it, them: lo, la, li, le",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.articles.definite",
+        "it.a1.present.are",
+        "it.a1.present.ere"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.objects.direct_clitics.json",
+      "reading": {
+        "any": [
+          {
+            "chain": [
+              {
+                "words": [
+                  "lo",
+                  "la",
+                  "li"
+                ]
+              },
+              {
+                "pos": [
+                  "verb"
+                ]
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "le"
+                ]
+              },
+              {
+                "pos": [
+                  "verb"
+                ],
+                "not_lemmas": [
+                  "dire",
+                  "dare",
+                  "scrivere",
+                  "telefonare",
+                  "chiedere",
+                  "rispondere",
+                  "piacere",
+                  "portare",
+                  "mandare",
+                  "comprare",
+                  "spiegare",
+                  "offrire",
+                  "regalare",
+                  "raccontare",
+                  "parlare",
+                  "consigliare",
+                  "insegnare",
+                  "mostrare",
+                  "preparare",
+                  "servire",
+                  "sembrare",
+                  "bastare",
+                  "augurare",
+                  "inviare",
+                  "consegnare",
+                  "restituire",
+                  "prestare",
+                  "domandare"
+                ]
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "clitic": "l'",
+                "pos": [
+                  "verb"
+                ]
+              }
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.objects.indirect_clitics",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 40,
+      "module_id": "it.a2.pronouns",
+      "title_target": "Mi, ti, gli, le, ci, vi",
+      "title_en": "To me, to you, to him, to her",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a2.objects.direct_clitics",
+        "it.a1.prepositions.simple"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.objects.indirect_clitics.json",
+      "reading": {
+        "any": [
+          {
+            "chain": [
+              {
+                "words": [
+                  "gli",
+                  "le"
+                ]
+              },
+              {
+                "pos": [
+                  "verb"
+                ],
+                "lemmas": [
+                  "dire",
+                  "dare",
+                  "scrivere",
+                  "telefonare",
+                  "chiedere",
+                  "rispondere",
+                  "piacere",
+                  "portare",
+                  "mandare",
+                  "comprare",
+                  "spiegare",
+                  "offrire",
+                  "regalare",
+                  "raccontare",
+                  "parlare",
+                  "consigliare",
+                  "insegnare",
+                  "mostrare",
+                  "preparare",
+                  "servire",
+                  "sembrare",
+                  "bastare",
+                  "augurare",
+                  "inviare",
+                  "consegnare",
+                  "restituire",
+                  "prestare",
+                  "domandare"
+                ]
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "mi",
+                  "ti",
+                  "ci",
+                  "vi"
+                ]
+              },
+              {
+                "pos": [
+                  "verb"
+                ],
+                "lemmas": [
+                  "dire",
+                  "dare",
+                  "scrivere",
+                  "telefonare",
+                  "chiedere",
+                  "rispondere",
+                  "portare",
+                  "mandare",
+                  "comprare",
+                  "spiegare",
+                  "offrire",
+                  "regalare",
+                  "raccontare",
+                  "parlare",
+                  "consigliare",
+                  "insegnare",
+                  "mostrare",
+                  "preparare",
+                  "servire",
+                  "sembrare",
+                  "bastare",
+                  "augurare",
+                  "inviare",
+                  "consegnare",
+                  "restituire",
+                  "prestare",
+                  "domandare"
+                ]
+              }
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.piacere.past_pronouns",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 41,
+      "module_id": "it.a2.pronouns",
+      "title_target": "Gli piace, mi è piaciuto",
+      "title_en": "Liking, now and in the past: gli piace, mi è piaciuto",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.piacere.basic",
+        "it.a2.objects.indirect_clitics",
+        "it.a2.past.participle_agreement"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.piacere.past_pronouns.json",
+      "reading": {
+        "any": [
+          {
+            "chain": [
+              {
+                "words": [
+                  "gli",
+                  "le",
+                  "ci",
+                  "vi"
+                ]
+              },
+              {
+                "words": [
+                  "sono",
+                  "sei",
+                  "è",
+                  "siamo",
+                  "siete"
+                ],
+                "optional": true
+              },
+              {
+                "pos": [
+                  "verb"
+                ],
+                "lemmas": [
+                  "piacere"
+                ],
+                "stems": [
+                  "piaciut"
+                ]
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "words": [
+                  "mi",
+                  "ti"
+                ]
+              },
+              {
+                "words": [
+                  "è",
+                  "sono"
+                ]
+              },
+              {
+                "stems": [
+                  "piaciut"
+                ]
+              }
+            ]
+          },
+          {
+            "words": [
+              "piaceva",
+              "piacevano"
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.comparison",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 42,
+      "module_id": "it.a2.sentences",
+      "title_target": "Più alto di, il più alto",
+      "title_en": "Comparing: più … di, meno … di, come",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.adjectives.agreement",
+        "it.a2.prepositions.articulated"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.comparison.json",
+      "reading": {
+        "any": [
+          {
+            "chain": [
+              {
+                "words": [
+                  "più",
+                  "meno"
+                ]
+              },
+              {
+                "pos": [
+                  "adjective"
+                ]
+              }
+            ]
+          },
+          {
+            "words": [
+              "migliore",
+              "migliori",
+              "peggiore",
+              "peggiori",
+              "meglio"
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.future.forms_uses",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 43,
+      "module_id": "it.a2.future",
+      "title_target": "Parlerò, andrò, sarò",
+      "title_en": "The future: parlerò, andrò",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.present.are",
+        "it.a1.present.ere",
+        "it.a1.present.ire"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.future.forms_uses.json",
+      "reading": {
+        "any": [
+          {
+            "chain": [
+              {
+                "pattern": "^(?!però$|estremo$|supremo$)\\p{L}*(?:[aei]r|[dtvp]r|rr)(?:ò|à|emo|anno)$"
+              }
+            ]
+          },
+          {
+            "chain": [
+              {
+                "pos": [
+                  "verb"
+                ],
+                "pattern": "(?:[aei]r|[dtvp]r|rr)(?:ai|ete)$"
+              }
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.conditional.polite",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 44,
+      "module_id": "it.a2.future",
+      "title_target": "Vorrei, potrei, dovrei",
+      "title_en": "I would like, could you …?, you should",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a2.future.forms_uses"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.conditional.polite.json",
+      "reading": {
+        "chain": [
+          {
+            "pattern": "^(?:vorrei|potrei|dovrei|vorresti|potresti|dovresti|vorreste|potreste|dovreste|(?!cr)\\p{L}+rebbe(?:ro)?|\\p{L}+remmo)$"
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.imperative.basic",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 45,
+      "module_id": "it.a2.commands",
+      "title_target": "Parla! Prenda! Venite!",
+      "title_en": "Commands: parla, parli, parlate",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.present.are",
+        "it.a1.present.ere",
+        "it.a1.present.ire",
+        "it.a1.present.irregular_common"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.imperative.basic.json",
+      "reading": {
+        "words": [
+          "scusi",
+          "scusa",
+          "scusate",
+          "senta",
+          "senti",
+          "guarda",
+          "guardi",
+          "guardate",
+          "aspetta",
+          "aspetti",
+          "aspettate",
+          "vieni",
+          "venga",
+          "venite",
+          "vada",
+          "prenda",
+          "prendi",
+          "prendete",
+          "dica",
+          "ascolta",
+          "ascoltate",
+          "entra",
+          "entri",
+          "entrate",
+          "metti",
+          "chiudi",
+          "apri",
+          "leggi",
+          "scrivi",
+          "parla",
+          "corri",
+          "bevi",
+          "mangia",
+          "mangiate",
+          "stai",
+          "fai",
+          "fate",
+          "vai",
+          "andate"
+        ],
+        "command": true,
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.imperative.negative_pronouns",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 46,
+      "module_id": "it.a2.commands",
+      "title_target": "Non parlare! Aiutami!",
+      "title_en": "Don't! Help me! Commands with non and pronouns",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a2.imperative.basic",
+        "it.a2.objects.direct_clitics",
+        "it.a2.objects.indirect_clitics"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.imperative.negative_pronouns.json",
+      "reading": {
+        "words": [
+          "aiutami",
+          "dimmi",
+          "dammi",
+          "fammi",
+          "rispondimi",
+          "scusami",
+          "ascoltami",
+          "aspettami",
+          "chiamami",
+          "scrivimi",
+          "portami",
+          "mostrami",
+          "siediti"
+        ],
+        "phrases": [
+          "mi scusi",
+          "mi dica",
+          "mi dia",
+          "non preoccuparti",
+          "non ti preoccupare"
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.relatives.che_cui",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 47,
+      "module_id": "it.a2.sentences",
+      "title_target": "Che e cui",
+      "title_en": "Who, which, that: che and cui",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.prepositions.simple",
+        "it.a2.past.avere_regular"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.relatives.che_cui.json",
+      "reading": {
+        "any": [
+          {
+            "chain": [
+              {
+                "pos": [
+                  "noun"
+                ],
+                "words": [
+                  "quello",
+                  "quelli",
+                  "quella",
+                  "quelle"
+                ],
+                "context": true,
+                "not_lemmas": [
+                  "modo",
+                  "diario",
+                  "fatto"
+                ]
+              },
+              {
+                "words": [
+                  "che"
+                ]
+              }
+            ],
+            "not_next": [
+              "cosa"
+            ]
+          },
+          {
+            "words": [
+              "cui"
+            ]
+          }
+        ],
+        "min": 1
+      }
+    },
+    {
+      "id": "it.a2.progressive.stare_gerund",
+      "language": "it",
+      "cefr": "A2",
+      "sequence": 48,
+      "module_id": "it.a2.sentences",
+      "title_target": "Sto leggendo",
+      "title_en": "Right now: sto leggendo",
+      "estimated_minutes": 15,
+      "prerequisite_ids": [
+        "it.a1.present.are",
+        "it.a1.present.ere",
+        "it.a1.present.ire",
+        "it.a1.present.irregular_common"
+      ],
+      "status": "ready",
+      "exercise_count": 22,
+      "scored_exercise_count": 20,
+      "file": "it/it.a2.progressive.stare_gerund.json",
+      "reading": {
+        "chain": [
+          {
+            "words": [
+              "sto",
+              "stai",
+              "sta",
+              "stiamo",
+              "state",
+              "stanno",
+              "stavo",
+              "stavi",
+              "stava",
+              "stavamo",
+              "stavano"
+            ]
+          },
+          {
+            "suffixes": [
+              "ando",
+              "endo"
+            ]
+          }
+        ],
+        "min": 1
       }
     },
     {

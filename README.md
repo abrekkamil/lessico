@@ -451,6 +451,12 @@ remembered for that song on the device. A video whose owner forbids
 embedding says so and asks for another link. The song can also play
 anywhere else, with **Start** pressed as it begins.
 
+While the video loads its box is black and says so. If the player has not
+answered in 7 seconds, or is not ready in 25, the app asks YouTube's other
+address (*youtube.com* instead of *youtube-nocookie.com*) and remembers the
+one that worked. When neither comes, it says so and offers **Try again** and
+**Open it on YouTube**, instead of a white box that never fills.
+
 LRCLIB times its lyrics to one recording, and the picker gives its length.
 An official video is often longer (an intro, a closing scene). When the
 video's length differs from the lyrics' by more than a few seconds, LRCLIB
@@ -497,19 +503,34 @@ Without a key MyMemory allows a few thousand characters a day from one
 connection, about three or four new songs; when they are used up the card
 says so and the lyrics carry on without English, and what had come is kept.
 
-Under the card, **Lyrics · Fill gaps · Order · Match** turns the song into
-games. Nothing in them changes when words are due.
+Under the card, **Lyrics · Meaning · Fill gaps · Order · Match** turns the
+song into games. Nothing in them changes when words are due.
 
+- **Meaning** asks what a line says, not which words were heard. A line plays
+  without its text, and its English is chosen from four, the other three being
+  lines of the same song. **Slower** plays it at three quarters of the speed;
+  **Show the words** gives the text, and the line then counts as helped. There
+  are two tries. Then the line appears with its English and up to four of its
+  words explained, each opening its word sheet. A round is eight lines, in the
+  order of the song. Lines missed come first next time and those understood
+  are left out until all are done; **From the top** forgets them. It needs the
+  lines' English, which is fetched as for the lyrics. With no video the
+  device's voice reads the line.
 - **Fill gaps** hides one word in each line, your own words and due words
   first, then dictionary words, longer words before short ones; a line the
-  song repeats hides a different word. *Pick from four* offers the word with
+  song repeats hides a different word. It is played in three ways. *Pick the
+  meaning* plays the line and asks what the missing word means, from four
+  English meanings: only words the dictionary explains are asked, and the
+  line's English stays hidden until you answer. In every way the word and its
+  meaning are shown under the line once it is filled. *Pick the word* offers the word with
   three others from the same song of about its length; *Type it* takes the
   word without accents or capitals mattering, with the language's letter
   keys. The video pauses at the end of a line with a missing word and
   resumes when you fill it. Lines timed within the same second share a clip
   and you can answer their gaps in any order. Answers count toward Listening
   as you check them.
-  Reopen the song or video and choose **Resume typing** or **Resume choices**
+  Reopen the song or video and choose **Resume meanings**, **Resume choices** or
+  **Resume typing**
   in **Fill gaps** to continue the same round. With automatic sync enabled,
   answers sync shortly after you check them, and opening **Fill gaps** checks
   for progress from your other devices.
@@ -578,7 +599,7 @@ The video then plays pinned above the lines, never so large that fewer than
 two lines fit under it (in a game, the gap with its choices and one more
 line): on a short screen it is smaller, and on one too short even for that,
 such as a phone on its side, a game's video scrolls with the lines. The line
-being said is lit, words are marked and tapped as in a song, English can go under each line, and **Fill gaps**, **Order** and
+being said is lit, words are marked and tapped as in a song, English can go under each line, and **Meaning**, **Fill gaps**, **Order** and
 **Match** work as they do for songs. **YouTube videos with subtitles** opens
 YouTube's search with its Subtitles/CC filter (*Easy Italian*, *Easy
 Turkish*), and **TikTok** opens TikTok's search. Videos with real subtitles
@@ -901,6 +922,26 @@ the object (-ı) purple, whose (-ın) amber, with (-la) pink.
 In Italian, masculine is blue and feminine pink, and the prepositions take the
 colour of the matching meaning: a blue, in green, da orange, di amber, con pink.
 
+**Conjugation** (under Study, on the Grammar page, and in every lesson that
+teaches a tense as **Practise these verb forms**) asks for one verb form at a
+time, in a sentence with its meaning: *Ieri ___ al mercato*, noi, "Yesterday
+we went to the market". Italian has 50 verbs in seven tenses (present,
+passato prossimo, imperfetto, futuro, condizionale, imperativo, stare +
+gerundio); Turkish has 40 in four (-iyor, -di, -er/-ir, -ecek), each also
+negative and as a question. Choose the tenses (those of lessons not learned
+yet are faint) and the verbs: those of the lessons learned, a group (-isc-,
+irregular, reflexive), or one verb. Three ways: **Tap it** (four forms: other
+persons and another tense of the same verb), **Type it** (with or without the
+pronoun, or the whole sentence; in Italian a missing accent is pointed out,
+not counted), and **Fill the table** (three verbs, each person's form tapped
+into its place). A round is 12 forms. A wrong answer says whose form or which tense it
+is, the hint gives the rule for that verb, and after a miss the whole table is
+there with its endings in colour. *andato* and *andata* are both right, as are
+*gidiyorlar* and *gidiyor* with onlar. Forms missed come back first (kept on
+the device). **See the tables** shows every form of a verb, to tap and hear.
+Answers count as grammar for the day; they move no lesson's date and do not
+finish the day's grammar quest.
+
 **Highlight grammar** in a reading marks examples of a rule. Tap a
 highlight to see a short explanation and a table from the lesson when
 available. A reading opened from a grammar recommendation starts with the
@@ -929,6 +970,11 @@ group's own `steps`) say which lesson steps show them. In a cell, `{da}`
 is the ending in the column's colour, `{blue:da}` names the colour, and
 `[y]` marks a letter that is added or changes. The validator checks that
 rows fit their columns, colour marks are closed and steps exist.
+The verbs and forms of Conjugation are in `grammar/conjugation.json`, made by
+`node prepare-conjugation.mjs`: the verb list, the irregular forms and the
+rules are in that script. It compares every form with those the lessons teach
+(1,719 are in both) and writes nothing when one differs; `--check` says whether the file is
+up to date. Raise `GRAMMAR_ASSET_VERSION` in `index.html` and `sw.js` after a change.
 The final test uses the exercises not referenced by the guided steps.
 Run `node prepare-grammar-lessons.mjs <reviewed-lesson.json>` to add or update
 an explicitly selected lesson, then run `node validate-grammar-production.mjs`.

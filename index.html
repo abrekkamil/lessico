@@ -937,9 +937,16 @@
     background:none; }
   .item .song-remove svg { width:18px; height:18px; }
   /* the player stays in view while the lyrics scroll under it */
-  .song-video.playing { position:sticky; top:0; z-index:3; background:var(--bg); padding-bottom:6px; }
+  /* the shadow covers the page's top padding, where lines would show above it */
+  .song-video.playing { position:sticky; top:0; z-index:3; background:var(--bg); padding-bottom:6px;
+    box-shadow:0 -12px 0 var(--bg); }
   .song-player { width:100%; aspect-ratio:16/9; background:#000; border-radius:14px; overflow:hidden; }
   .song-player iframe { width:100%; height:100%; display:block; border:0; }
+  /* until the player answers: words on black, not the white of an empty frame */
+  .song-player.loading { position:relative; }
+  .song-player.loading iframe { opacity:0; }
+  .song-player.loading::after { content:"Loading the video…"; position:absolute; inset:0; display:grid;
+    place-items:center; color:#a9a9b8; font-size:15px; pointer-events:none; }
   .song-video .x-post { width:100%; height:560px; border:0; display:block; border-radius:14px; color-scheme:normal; }
   /* The pinned video leaves room for two lines under it on any screen. It is
      no taller than the screen less the bar, its margins and two lines (in a
@@ -1080,6 +1087,61 @@
     .song-word-round .sentence-tile { min-height:40px; padding:5px 6px; font-size:14.5px; }
   }
   .song-game .feedback:empty { display:none; }
+  /* Conjugation: the verb, who, and the sentence its form goes in */
+  .conj-top { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+  .conj-verb { margin-top:12px; font-size:16px; color:var(--muted); }
+  .conj-verb b { color:var(--text); font-family:var(--display); font-size:22px; margin-right:6px; }
+  .conj-who { display:inline-block; padding:4px 13px; border-radius:99px; font-size:15px; font-weight:800;
+    color:var(--primary-text); background:var(--primary-soft); }
+  .conj-line { margin:12px 0 2px; font-size:20px; font-weight:650; line-height:1.45; }
+  .conj-line .blank { display:inline-block; min-width:3.6em; border-bottom:2px solid var(--primary); }
+  .conj-line .blank.filled { display:inline; border-bottom:0; }
+  .conj-line::first-letter { text-transform:uppercase; }
+  .conj-en { color:var(--muted); font-size:15px; }
+  .conj-end { color:var(--primary-text); font-weight:850; }
+  .conj-opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+  .conj-opts button { min-height:50px; padding:8px 10px; line-height:1.25; overflow-wrap:anywhere; }
+  .conj-opts button:disabled { opacity:1; }
+  .conj-opts button.right { color:var(--good); border-color:var(--good); background:var(--good-soft); }
+  .conj-opts button.wrong { color:var(--bad); border-color:var(--bad); background:var(--bad-soft); }
+  .conj-opts button.shake { animation:song-shake .3s; }
+  .conj-table { width:100%; margin-top:12px; border-collapse:collapse; }
+  .conj-table td { padding:8px 6px; border-top:1px solid var(--border); vertical-align:middle; text-align:left; }
+  .conj-table td:first-child { width:34%; color:var(--muted); font-weight:700; white-space:nowrap; }
+  .conj-table .form { font-size:17px; font-weight:650; }
+  .conj-table .en { display:block; color:var(--muted); font-size:13px; font-weight:400; }
+  .conj-table tr.on td { background:var(--primary-soft); }
+  .conj-table tr.on td:first-child { color:var(--primary-text); border-radius:10px 0 0 10px; }
+  .conj-table tr.on td:last-child { border-radius:0 10px 10px 0; }
+  .conj-table tr.missed .form, .conj-table tr.missed .conj-end { color:var(--bad); }
+  .conj-table + .grammar-feedback, .conj .conj-all { margin-top:16px; }
+  .conj-pick { margin-bottom:14px; }
+  .conj-table .gc-say { font:inherit; }
+  .conj-chips { margin:0 0 14px; }
+  .conj-chips .fchip { flex-direction:column; align-items:flex-start; gap:0; line-height:1.25; }
+  .conj-chips + .muted { margin:-6px 4px 12px; font-size:13px; }
+  .conj-all > summary { cursor:pointer; font-weight:750; padding:2px 0; }
+  .conj-tip { margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.5; }
+  body.typing .conj-verb { margin-top:6px; }
+  body.typing .conj-line { margin:6px 0 0; font-size:18px; }
+  /* Fill gaps by meaning: the ways to play, and what a word just heard means */
+  .song-ways { margin-top:10px; font-size:14px; line-height:1.55; }
+  .song-ways b { color:var(--text); }
+  .gap-said:empty { display:none; }
+  .gap-said { display:inline-block; margin:3px 0 2px; padding:3px 9px; border-radius:9px; font-size:14px;
+    background:var(--good-soft); color:var(--muted); }
+  .gap-said b { color:var(--good); margin-right:4px; }
+  .lyrics .lyric.unanswered .lyric-en { display:none; }
+  /* Meaning: a line heard first, read after */
+  .meaning-game .gap-tools { margin:10px 0; }
+  .meaning-game .meaning-opts button { min-height:46px; padding:9px 13px; font-size:15.5px; font-weight:550; }
+  .meaning-line { padding:10px 12px; border-radius:12px; background:var(--surface2); font-size:18px; line-height:1.5; }
+  .meaning-words { margin:0 0 10px; }
+  .meaning-key { display:flex; flex-wrap:wrap; gap:4px 14px; padding:8px 4px 0; font-size:14px; color:var(--muted); }
+  .meaning-key b { color:var(--text); margin-right:3px; }
+  .meaning-game > .feedback { margin:8px 2px 0; }
+  .meaning-slips { display:flex; flex-direction:column; gap:8px; margin-top:4px; }
+  .meaning-slips .order-line { background:var(--surface2); animation:none; }
   @keyframes song-shake { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
   .qcard .qtext { font-size:19px; font-weight:600; line-height:1.45; }
   .qcard .prompt { margin-bottom:6px; }
@@ -1926,7 +1988,9 @@ const ICONS = {
   start: '<path d="M7.5 4.5v15l12-7.5z"/>',
   grammar: '<path d="M4 5.5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4z"/>' +
             '<path d="M12 6.5v13M7 9h2.5M14.5 9H17M7 12h2.5M14.5 12H17"/>',
-  table: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/>'
+  table: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/>',
+  // one stem, three endings
+  verbs: '<path d="M3 12h5.5M8.5 12l4.5-6.5h8M8.5 12H21M8.5 12l4.5 6.5h8"/>'
 };
 function icon(name) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
@@ -2122,8 +2186,8 @@ const seriesOf = (rec, key) => !rec ? 0 : key === "practice"
   ? ((rec.sentences || [0])[0] + (rec.practice || [0])[0])
   : key === "songs" ? ((rec.songs || [0])[0] + (rec.listening || [0])[0]) : (rec[key] || [0])[0];
 /* A song keeps its best and its last score for each game. */
-const SONG_GAMES = [["gaps", "Fill gaps"], ["lines", "Lines"], ["words", "Words"], ["match", "Match"]];
-const GAP_MODES = ["choose", "type"];
+const SONG_GAMES = [["meaning", "Meaning"], ["gaps", "Fill gaps"], ["lines", "Lines"], ["words", "Words"], ["match", "Match"]];
+const GAP_MODES = ["meaning", "choose", "type"];
 function mergeGapRound(a, b) {
   if (!isRecord(b)) return a;
   if (!isRecord(a)) return b;
@@ -2189,7 +2253,7 @@ function mergeSong(mine, theirs) {
     }
     return rounds;
   }
-  const order = laterRounds("order", ["words", "lines"]);
+  const order = laterRounds("order", ["words", "lines", "meaning"]);
   const gaps = {};
   for (const mode of GAP_MODES) {
     const round = mergeGapRound(mine.gaps?.[mode], theirs.gaps?.[mode]);
@@ -3135,6 +3199,7 @@ function studyScreen() {
     ["video", "Videos", "Follow subtitles, play games", "var(--a-songs)", videoScreen],
     ["write", "Sentences", "Put words in order", "var(--a-practice)", sentencePracticeScreen],
     ["play", "Free practice", "Any words, any game", "#ffd166", practiceScreen],
+    ["verbs", "Conjugation", "Every person, every tense", "var(--a-grammar)", () => conjugationScreen()],
     ["table", "Grammar tables", "Every rule in colour", "var(--a-grammar)", grammarTablesScreen],
     ["plus", "Add words", "Browse suggestions or add your own", "var(--a-words)", discoverWordsScreen]
   ]) {
@@ -5036,10 +5101,57 @@ function loadYouTube() {
     const script = document.createElement("script");
     script.src = "https://www.youtube.com/iframe_api";
     script.async = true;
-    script.onerror = () => { youTubeLoading = null; reject(new Error("YouTube could not be reached. Check the connection.")); };
+    const failed = () => { youTubeLoading = null; reject(new Error("YouTube could not be reached. Check the connection.")); };
+    script.onerror = failed;
+    setTimeout(failed, 20000);                 // changes nothing once it has loaded
     document.head.appendChild(script);
   });
   return youTubeLoading;
+}
+/* Where YouTube's player opens from: youtube-nocookie.com, the address that
+   keeps no cookies, is asked first. It has been seen not to answer in an
+   iPhone's Home Screen app (the box stays white, as WebKit draws a frame
+   whose page has not come) while youtube.com, which sends the player's
+   script, did. So when one address does not answer, the other is tried, and
+   the one that worked is asked first next time on this device. */
+const YOUTUBE_HOSTS = ["https://www.youtube-nocookie.com", "https://www.youtube.com"];
+const YOUTUBE_WAIT = { answer: 7000, ready: 25000 };
+function youTubeHosts() {
+  const first = YOUTUBE_HOSTS.includes(prefs.youtubeHost) ? prefs.youtubeHost : YOUTUBE_HOSTS[0];
+  return [first, ...YOUTUBE_HOSTS.filter(host => host !== first)];
+}
+function youTubePlayer(frame, { videoId, events, stillOpen, onPlayer, onFailed }) {
+  const hosts = youTubeHosts();
+  frame.classList.add("loading");
+  (function open(n) {
+    const holder = el("div");
+    frame.replaceChildren(holder);
+    let ready = false, answered = false;
+    const started = performance.now();
+    const made = new YT.Player(holder, { videoId, host: hosts[n], width: "100%", height: "100%",
+      playerVars: { playsinline: 1, rel: 0, origin: location.origin },
+      events: { ...events, onReady: event => {
+        if (ready || !stillOpen(made)) return;
+        ready = true;
+        clearInterval(watch);
+        frame.classList.remove("loading");
+        if (prefs.youtubeHost !== hosts[n]) { prefs.youtubeHost = hosts[n]; savePrefs(); }
+        events.onReady(event);
+      } } });
+    onPlayer(made);
+    // the frame says it has loaded only once the page has come
+    const heard = () => { answered = true; };
+    frame.querySelector("iframe")?.addEventListener("load", heard);
+    const watch = setInterval(() => {
+      if (ready || !stillOpen(made)) return clearInterval(watch);
+      if (performance.now() - started < (answered ? YOUTUBE_WAIT.ready : YOUTUBE_WAIT.answer)) return;
+      clearInterval(watch);
+      try { made.destroy(); } catch { /* it never opened */ }
+      if (n + 1 < hosts.length) return open(n + 1);
+      if (prefs.youtubeHost) { delete prefs.youtubeHost; savePrefs(); }
+      onFailed();
+    }, 250);
+  })(0);
 }
 function rememberSong(record) {
   const recent = (prefs.songs?.recent || []).filter(song => song.id !== record.id);
@@ -5462,6 +5574,11 @@ async function openSong(record, { gapMode } = {}) {
     try { player.seekTo(to, true); player.playVideo(); }
     catch { seek = null; }
   }
+  // a line can be played slower where the player can (YouTube's can)
+  function playbackRate(rate) {
+    if (!videoReady || !player?.setPlaybackRate) return;
+    try { player.setPlaybackRate(rate); } catch { /* the player is gone */ }
+  }
   function playSpan(from, to) {
     if (!canHear()) return;
     stopAt = to; spanAt = performance.now();
@@ -5698,7 +5815,7 @@ async function openSong(record, { gapMode } = {}) {
         },
         onStateChange: () => { if (stillOpen() && videoReady) tick(); },
         onAutoplayBlocked: () => {
-          if (stillOpen() && songView.classList.contains("song-word-order")) {
+          if (stillOpen() && (songView.classList.contains("song-word-order") || songView.dataset.mode === "meaning")) {
             stopAt = null;
             seek = null;
             flash("Tap Hear the line to play it.");
@@ -5735,9 +5852,12 @@ async function openSong(record, { gapMode } = {}) {
     catch (error) { if (stillOpen()) videoPicker(error.message); return; }
     if (!stillOpen()) return;
     fitPlayer(frame);
-    player = new YT.Player(holder, {
-      videoId: id, host: "https://www.youtube-nocookie.com", width: "100%", height: "100%",
-      playerVars: { playsinline: 1, rel: 0 }, events });
+    youTubePlayer(frame, { videoId: id, events,
+      stillOpen: made => stillOpen() && player === made,
+      onPlayer: made => { player = made; },
+      onFailed: () => videoPicker("YouTube's player did not open here. " + (navigator.standalone === true
+        ? "Try again. If it stays like this, close the app and open it again, or use Lessico in Safari or Chrome."
+        : "Check the connection and try again.")) });
   }
   // A line goes a third of the way down the part of the page the pinned
   // video leaves free (a game's card goes to the top of it). Centring it in
@@ -5880,7 +6000,7 @@ async function openSong(record, { gapMode } = {}) {
         "If the lyrics drift, tap the time of the line you hear."));
   }
 
-  /* ---- learning the song: the lyrics, or one of three games */
+  /* ---- learning the song: the lyrics, or one of four games */
   const songView = el("div", "song-view");
   const stage = el("div", "song-stage");
   const songFooter = [button("Back", "back", isVideo ? videoScreen : songScreen), ...(timed ? [controls] : [])];
@@ -5892,11 +6012,12 @@ async function openSong(record, { gapMode } = {}) {
     primaryButton = foot.querySelector("button.primary");
   }
   stage.appendChild(body);
-  const MODES = [["lyrics", isVideo ? "Subtitles" : "Lyrics"], ["gaps", "Fill gaps"], ["order", "Order"], ["match", "Match"]];
+  const MODES = [["lyrics", isVideo ? "Subtitles" : "Lyrics"], ["meaning", "Meaning"], ["gaps", "Fill gaps"], ["order", "Order"], ["match", "Match"]];
   const modes = el("div", "segment song-modes");
   const modeButtons = MODES.map(([id, label]) => modes.appendChild(button(label, "", () => setMode(id))));
   function setMode(id, level) {
     leaveWordOrder();
+    playbackRate(1);
     refreshGapChoices = null;
     songView.dataset.mode = id;
     lyricsMode = id === "lyrics";
@@ -5909,11 +6030,37 @@ async function openSong(record, { gapMode } = {}) {
       rows = lyricRows;
       stage.replaceChildren(body);
       if (book) remark();
-    } else if (id === "gaps") gapGame(level);
+    } else if (id === "meaning") meaningGame();
+    else if (id === "gaps") gapGame(level);
     else if (id === "order") orderGame();
     else matchGame();
   }
   const lower = word => word.toLocaleLowerCase(lang === "tr" ? "tr-TR" : undefined);
+  // what a word of the song means: its first sense, from your words or the dictionary
+  function meaningOf(token, now) {
+    if (!book) return "";
+    const hit = lookupToken(book, t, token), mine = now.get(wordKey(hit.lemma || hit.base));
+    const entry = hit.lemma && book.dict[hit.lemma];
+    return shortMeaning(((mine && mine.en) || (entry && entry[0]) || "").split(";")[0].trim(), 42);
+  }
+  const contentWord = (token, now) => {
+    const hit = lookupToken(book, t, token);
+    return CONTENT_POS.includes((hit.lemma && book.dict[hit.lemma]?.[1]) || now.get(wordKey(hit.lemma || hit.base))?.spos);
+  };
+  // the English of these lines, waiting for what is being translated already
+  async function englishFor(texts) {
+    const missing = () => [...new Set(texts)].filter(text => !english.has(text));
+    for (let n = 0; translating && missing().length && n < 240; n++) await new Promise(r => setTimeout(r, 250));
+    if (!missing().length) return;
+    if (!lang || lang === "en") throw new Error("This collection's language is not known, so there is no English.");
+    translating = true;
+    try { await translateLines(missing(), lang, english, () => {}); }
+    finally {
+      translating = false;
+      keepEnglish(String(record.id), lang, english, [...new Set(lines.map(line => line.text).filter(Boolean))]);
+      fillEnglish();
+    }
+  }
   // the end of a game: how it went, the words to look at again, once more
   function gameOver(box, title, how, missed, again, score) {
     if (score) logSong(record, score.game, score.right, score.total);
@@ -5955,7 +6102,8 @@ async function openSong(record, { gapMode } = {}) {
     if (!level) {
       const start = el("div", "song-game-start");
       const synced = autoSync("opened Fill gaps", true);
-      const buttons = [["choose", "Pick from four", "Resume choices", "Show choice results", "primary"],
+      const buttons = [...(book ? [["meaning", "Pick the meaning", "Resume meanings", "Show meaning results", "primary"]] : []),
+        ["choose", "Pick the word", "Resume choices", "Show choice results", book ? "soft" : "primary"],
         ["type", "Type it", "Resume typing", "Show typing results", "soft"]].map(([kind, label, resume, results, cls]) => {
         const pick = button(label, cls, async () => {
           start.querySelectorAll("button").forEach(b => { b.disabled = true; });
@@ -5992,6 +6140,9 @@ async function openSong(record, { gapMode } = {}) {
             : isX ? "Fill them in from the top."
             : isVideo ? "With the video playing here, it waits at the end of a line for its word."
             : "With the song's video playing here, it waits at the end of a line for its word.")),
+        ...(book ? [el("div", "muted song-ways", "<b>Pick the meaning:</b> the four choices are in English, so hearing " +
+          "the word is not enough, you have to understand it.<br><b>Pick the word</b> and <b>Type it</b> " +
+          "train the ear and the spelling.")] : []),
         start);
       stage.replaceChildren(status);
       return;
@@ -6002,6 +6153,7 @@ async function openSong(record, { gapMode } = {}) {
     const pool = new Map();          // the song's words, for the wrong choices
     const saved = savedGapPlan(level), resuming = saved.length > 0;
     const previous = state?.songs?.[String(record.id)]?.gaps?.[level];
+    const byMeaning = level === "meaning";
     const by = deviceId(), round = resuming ? previous.round || previous.at : `${by}/${nowStr()}`;
     const gaps = saved;
     lines.forEach((line, i) => {
@@ -6012,7 +6164,10 @@ async function openSong(record, { gapMode } = {}) {
       for (const m of wordsIn(line.text)) {
         if (!/^\p{L}{2,}$/u.test(m.text)) continue;
         const key = foldText(m.text);
-        pool.set(key, lower(m.text));
+        // by meaning: the words that carry the line, those the dictionary explains
+        const means = byMeaning && !pool.has(key) ? contentWord(m.text, now) ? meaningOf(m.text, now) : "" : pool.get(key);
+        if (byMeaning && !means) continue;
+        pool.set(key, byMeaning ? means : lower(m.text));
         if (resuming) continue;
         const hit = book ? lookupToken(book, t, m.text) : {};
         const mine = book && now.get(wordKey(hit.lemma || hit.base));
@@ -6048,7 +6203,14 @@ async function openSong(record, { gapMode } = {}) {
         text.append(line.text.slice(0, g.at), g.span, line.text.slice(g.at + g.word.length));
       } else text.textContent = line.text;
       const row = lyricRow(i, text);
-      if (g) g.row = row;
+      if (g) {
+        g.row = row;
+        g.said = el("div", "gap-said");
+        row.querySelector(".lyric-col").insertBefore(g.said, row.querySelector(".lyric-en"));
+        // the line's English would give its missing word away
+        row.classList.toggle("unanswered", byMeaning && !g.done);
+        if (g.done) explain(g);
+      }
       list.appendChild(row);
       gapRows.push(row);
     });
@@ -6059,8 +6221,27 @@ async function openSong(record, { gapMode } = {}) {
     // comes into view as the song reaches it
     rows = gapRows;
 
+    // the word just heard and what it means, under its line
+    function explain(g) {
+      const means = meaningOf(g.word, now);
+      if (means) g.said.innerHTML = `<b>${esc(lower(g.word))}</b> ${esc(means)}`;
+    }
+    const senses = text => text.split(/[,;/]/u).map(sense => foldText(sense.replace(/^(?:to|the|an?)\s+/iu, ""))).filter(Boolean);
     function optionsFor(g) {
       const key = foldText(g.word), size = g.word.length;
+      if (byMeaning) {
+        // three other words of the song whose meanings share no sense with it or each other
+        const right = meaningOf(g.word, now) || lower(g.word), taken = new Set(senses(right)), options = [right];
+        const spare = shuffle([...now.values()]).slice(0, 30).map(card => shortMeaning((card.en || "").split(";")[0].trim(), 42));
+        for (const means of [...shuffle([...pool].filter(([fold]) => fold !== key).map(([, text]) => text)), ...spare]) {
+          const mine = senses(means);
+          if (!mine.length || mine.some(sense => taken.has(sense))) continue;
+          mine.forEach(sense => taken.add(sense));
+          options.push(means);
+          if (options.length === 4) break;
+        }
+        return shuffle(options);
+      }
       const near = shuffle([...pool].filter(([fold]) => fold !== key).map(([, word]) => word))
         .sort((a, b) => Math.abs(a.length - size) - Math.abs(b.length - size)).slice(0, 6);
       return shuffle([lower(g.word), ...shuffle(near).slice(0, 3)]);
@@ -6071,7 +6252,7 @@ async function openSong(record, { gapMode } = {}) {
       if (event.button === 0 && field?.tagName === "INPUT" && ask.contains(field) &&
           event.target.closest(".gap-tools button")) event.preventDefault();
     });
-    let k = -1, waiting = false, lastPause = -Infinity, replayButton = null;
+    let k = -1, waiting = false, lastPause = -Infinity, replayButton = null, wordButton = null;
     let startPending = true;
     function startGaps() {
       if (!startPending || !canHear() || k < 0) return;
@@ -6082,7 +6263,8 @@ async function openSong(record, { gapMode } = {}) {
     function refreshReplay() {
       if (!replayButton) return;
       replayButton.classList.toggle("hidden", !canHear());
-      if (level === "choose") replayButton.parentElement.classList.toggle("hidden", !canHear());
+      if (level !== "type") replayButton.parentElement.classList.toggle("hidden", !canHear() && !wordButton);
+      wordButton?.classList.toggle("hidden", canHear());
     }
     function paintScore() {
       const done = gaps.filter(g => g.done).length;
@@ -6123,6 +6305,8 @@ async function openSong(record, { gapMode } = {}) {
       const resume = waiting && canHear() && next && !sameCue;
       if (!sameCue) waiting = false;
       reveal(g);
+      explain(g);
+      g.row.classList.remove("unanswered");
       logStudy("songs", 1, g.missed ? 0 : 1);
       if (next) { checkpoint(); save(); }
       place(typing, resume);
@@ -6161,11 +6345,13 @@ async function openSong(record, { gapMode } = {}) {
       let field = null;
       ask.replaceChildren();
       if (shared) ask.append(el("div", "muted", "These lines are close together. Tap a blank to choose which to answer."));
-      if (level === "choose") {
+      if (level !== "type") {
         const opts = el("div", "opts gap-opts");
+        const right = foldText(byMeaning ? meaningOf(g.word, now) || g.word : g.word);
+        if (byMeaning) ask.append(el("div", "muted", "What does the missing word mean?"));
         for (const word of optionsFor(g)) {
           const choice = button(esc(word), "", () => {
-            if (foldText(word) === foldText(g.word)) return settle(g);
+            if (foldText(word) === right) return settle(g);
             choice.classList.add("wrong"); choice.disabled = true; markMiss(g);
           });
           opts.appendChild(choice);
@@ -6204,8 +6390,12 @@ async function openSong(record, { gapMode } = {}) {
           playFrom(cue.start - 0.4);
         });
         tools.appendChild(replayButton);
-        refreshReplay();
       }
+      // with no video here to hear it in, the word is said by the phone's voice
+      wordButton = byMeaning && speech ? button(icon("start") + "Hear the word", "ghost small", () => say(g.word)) : null;
+      if (wordButton) tools.appendChild(wordButton);
+      refreshReplay();
+      if (!timed && wordButton) wordButton.classList.remove("hidden");
       if (tools.childElementCount) ask.appendChild(tools);
       g.row.querySelector(".lyric-col").appendChild(ask);
       if (refocus && field) field.focus({ preventScroll: true });
@@ -6261,6 +6451,193 @@ async function openSong(record, { gapMode } = {}) {
     }
     place(false);
     startGaps();
+  }
+
+  /* Meaning: a line is heard without its words, and its English is picked
+     from four lines of the same song. Only then are the words shown, with
+     what the main ones mean, to hear once more while reading. Recognising a
+     sound is no help here: the line has to be understood. The lines missed
+     last time come first, and those understood at the first try are left
+     out until the rest are done, as in Order. */
+  const MEANING_ROUND = 8;
+  function linesToUnderstand() {
+    const seen = new Set(), out = [];
+    lines.forEach((line, i) => {
+      const words = wordsOf(line.text), key = keyOf(words.join(" "));
+      if (words.length < 3 || words.length > 28 || seen.has(key)) return;
+      seen.add(key);
+      out.push({ i, key });
+    });
+    return out;
+  }
+  function meaningGame() {
+    const box = el("div", "card song-game meaning-game");
+    stage.replaceChildren(box);
+    const all = linesToUnderstand();
+    const name = "What does it mean?";
+    const heading = el("h2", "", name);
+    if (all.length < 4) return box.append(heading, el("div", "muted", `This ${noun} has too few lines for this game.`));
+    if (!speech && !timed) return box.append(heading, el("div", "muted", "This browser has no voice to read the lines."));
+    const videoHere = () => timed && (videoReady || video.classList.contains("playing"));
+    const now = cardIndex();
+
+    function intro(problem) {
+      const mem = orderMemory("meaning");
+      const missed = all.filter(x => mem.missed.includes(x.key)), done = all.filter(x => mem.done.includes(x.key));
+      const go = button(icon("start") + "Start", "primary", () => startRound(missed, done));
+      const start = el("div", "song-game-start");
+      start.append(go);
+      if (missed.length || done.length) start.append(button("From the top", "soft", () => {
+        keepOrder("meaning", [], []);
+        intro();
+      }));
+      box.replaceChildren(heading,
+        el("div", "muted", "Listen to a line without seeing it, then choose what it means. After that you see the words. " +
+          `${MEANING_ROUND} lines a round.` + (videoHere() ? "" : isX || !speech ? "" : " The phone's voice reads the lines, as no video is playing here.")),
+        el("div", "song-counts muted", [done.length && `${done.length} of ${all.length} lines understood at the first try.`,
+          missed.length && `${count(missed.length, "line", "lines")} missed last time, so ${missed.length === 1 ? "it comes" : "they come"} first.`]
+          .filter(Boolean).join(" ")),
+        ...(problem ? [el("div", "warm", esc(problem))] : []), start);
+    }
+
+    async function startRound(missed, done) {
+      const known = new Set([...missed, ...done].map(x => x.key));
+      let fresh = all.filter(x => !known.has(x.key));
+      if (!missed.length && !fresh.length) { keepOrder("meaning", [], []); fresh = all; }
+      let picks = [...missed.slice(0, MEANING_ROUND / 2).map(x => ({ ...x, again: true })), ...fresh].slice(0, MEANING_ROUND);
+      box.replaceChildren(heading, el("div", "muted", "Getting the English of these lines…"));
+      let problem = "";
+      try { await englishFor(picks.map(x => lines[x.i].text)); }
+      catch (error) { problem = error.message; }
+      if (!box.isConnected) return;
+      // a line with no English, or one the translation left as it was, cannot be asked
+      const clear = x => { const said = english.get(lines[x.i].text); return said && foldText(said) !== foldText(lines[x.i].text); };
+      picks = picks.filter(clear);
+      const others = all.filter(clear);
+      if (!picks.length || others.length < 4) return intro(problem || "The English of these lines is not here yet. Try again in a moment.");
+      playRound(picks, others);
+    }
+
+    function playRound(picks, others) {
+      let r = 0, clean = 0;
+      const slips = [];
+      const said = x => english.get(lines[x.i].text);
+      // lines of about the same length, one of them from close by when it can be
+      function choices(x) {
+        const taken = new Set([foldText(said(x))]), out = [x], size = said(x).length;
+        const take = list => { for (const y of list) {
+          if (taken.has(foldText(said(y)))) continue;
+          taken.add(foldText(said(y))); out.push(y); return;
+        } };
+        const near = others.filter(y => y !== x && y.key !== x.key);
+        take(shuffle(near.filter(y => Math.abs(y.i - x.i) <= 4)));
+        const alike = shuffle(near).sort((a, b) => Math.abs(said(a).length - size) - Math.abs(said(b).length - size));
+        for (let n = 0; n < 6 && out.length < 4; n++) take(shuffle(alike.slice(0, 6 + n * 4)));
+        return shuffle(out.slice(0, 4));
+      }
+      function question() {
+        const x = picks[r], text = lines[x.i].text;
+        let tries = 0, helped = false, done = false;
+        const asked = r;
+        function hear(rate = 1, auto = false) {
+          if (canHear()) {
+            playbackRate(rate);
+            playSpan(lines[x.i].time - 0.3, lineEnd(x.i) + 0.3);
+          } else if (videoHere()) {
+            // the video is still loading: the line plays as soon as it is here
+            wordClipWhenReady = () => { if (box.isConnected && r === asked) hear(rate); };
+          } else say(text, null, rate < 1 ? { slow: true } : { auto });
+        }
+        const words = el("div", "meaning-words hidden");
+        function showWords() {
+          words.classList.remove("hidden");
+          if (words.childElementCount) return;
+          const row = el("div", "reader meaning-line"), found = [];
+          let last = 0;
+          for (const m of wordsIn(text)) {
+            row.appendChild(document.createTextNode(text.slice(last, m.index)));
+            const span = el("span", "w");
+            span.textContent = m.text;
+            span.addEventListener("click", () => openWord(x.i, m.index, m.text));
+            row.appendChild(span);
+            last = m.index + m.text.length;
+            const means = book && contentWord(m.text, now) ? meaningOf(m.text, now) : "";
+            if (means && !found.some(f => foldText(f.means) === foldText(means)))
+              found.push({ token: m.text, means, at: m.index, size: m.text.length });
+          }
+          row.appendChild(document.createTextNode(text.slice(last)));
+          words.append(row);
+          // the longer words carry the line; they are listed as they come in it
+          const carry = [...found].sort((a, b) => b.size - a.size).slice(0, 4).sort((a, b) => a.at - b.at);
+          if (carry.length) words.append(el("div", "meaning-key", carry.map(f =>
+            `<span><b>${esc(lower(f.token))}</b> ${esc(f.means)}</span>`).join("")));
+        }
+        const verdict = el("div", "feedback left");
+        verdict.setAttribute("aria-live", "polite");
+        const list = el("div", "opts meaning-opts");
+        const buttons = choices(x).map(y => {
+          const choice = button(esc(said(y)), "", () => {
+            if (done) return;
+            if (y === x) return settle(true);
+            choice.classList.add("wrong"); choice.disabled = true;
+            if (++tries >= 2) return settle(false);
+            verdict.textContent = "Not that one. Listen once more.";
+            hear();
+          });
+          choice.dataset.right = y === x ? "1" : "";
+          list.appendChild(choice);
+          return choice;
+        });
+        const tools = el("div", "gap-tools");
+        const slower = button("Slower", "soft small", () => hear(0.75));
+        const show = button("Show the words", "ghost small", () => { helped = true; showWords(); show.remove(); });
+        tools.append(button(icon("start") + "Hear the line", "soft small", () => hear()), slower, show);
+        function settle(right) {
+          done = true;
+          const first = right && !tries && !helped;
+          if (first) clean++; else slips.push(x);
+          logStudy("songs", 1, first ? 1 : 0);
+          rememberOrder("meaning", x.key, first);          // saves
+          noteChange(1500);
+          for (const choice of buttons) { choice.disabled = true; if (choice.dataset.right) choice.classList.add("right"); }
+          show.remove();
+          showWords();
+          verdict.innerHTML = first ? '<b class="good">Understood.</b> Hear it again while you read it.'
+            : right ? '<b class="good">Right.</b> Hear it again while you read it.'
+            : '<b class="bad">Not this time.</b> The green one is what it means. Hear it again while you read it.';
+          const next = button(r + 1 < picks.length ? "Next line" : "See how it went", "primary song-next", () => {
+            wordClipWhenReady = null;
+            if (++r < picks.length) return question();
+            playbackRate(1);
+            finish();
+          });
+          box.append(next);
+          requestAnimationFrame(() => next.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+        }
+        box.replaceChildren(el("div", "song-word-meta",
+            `<span class="song-word-progress">${r + 1}/${picks.length}</span>` +
+            (x.again ? '<span class="muted">Missed last time</span>' : "")),
+          el("h2", "", "Listen. What does it mean?"), tools, words, list, verdict);
+        requestAnimationFrame(() => showLine(box, true));
+        hear(1, true);
+      }
+      function finish() {
+        logSong(record, "meaning", clean, picks.length, { trackActivity: false });
+        gameOver(box, name, `<b>${clean} of ${picks.length}</b> lines understood at the first try.` +
+          (clean === picks.length ? " Every one!" : ""), [], () => { meaningGame(); });
+        if (!slips.length) return;
+        const again = el("div", "meaning-slips");
+        again.append(el("div", "label", "These come back first next time"));
+        for (const x of slips) {
+          const line = el("div", "order-line");
+          line.append(el("div", "", esc(lines[x.i].text)), el("div", "lyric-en", esc(said(x))));
+          again.append(line);
+        }
+        box.querySelector(".song-score").after(again);
+      }
+      question();
+    }
+    intro();
   }
 
   // What Order works through, in the song's order from its start: the lines
@@ -9631,7 +10008,7 @@ function songsProgress() {
   for (const song of songs.slice(0, 8)) {
     const best = SONG_GAMES.filter(([game]) => Array.isArray((song.games || {})[game]?.best))
       .map(([game, name]) => `${name} ${song.games[game].best[0]}/${song.games[game].best[1]}`);
-    for (const [level, name] of [["choose", "Choices"], ["type", "Typing"]]) {
+    for (const [level, name] of [["meaning", "Meanings"], ["choose", "Choices"], ["type", "Typing"]]) {
       const plan = song.gaps?.[level]?.plan;
       if (Array.isArray(plan) && plan.length)
         best.push(`${name} ${plan.filter(g => g?.done).length}/${plan.length} gaps filled`);
@@ -9872,7 +10249,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 22;
+const GRAMMAR_ASSET_VERSION = 23;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -11026,6 +11403,11 @@ async function grammarScreen() {
     detail: "Put words in order, then practise the right verb form",
     end: icon("chevron"), onTap: sentencePracticeScreen
   }));
+  tools.appendChild(listItem({
+    lead: icobox("verbs", "var(--a-grammar)"), title: "Conjugation",
+    detail: "Verb forms for every person: tap them, type them or fill the table",
+    end: icon("chevron"), onTap: () => conjugationScreen()
+  }));
   // the lessons due, as one mixed review; and mixed practice of the learned
   const reviewing = grammarReviewTopics(topics);
   const learned = topics.filter(topic => grammarProgressOf(topic.id)?.completed_at);
@@ -11094,6 +11476,7 @@ async function grammarTopicScreen(entry, suppliedTopic) {
       topic?.learning_steps ? null : loadGrammarSteps().catch(() => null),
       loadGrammarBuilds().catch(() => null),
       loadGrammarCharts().catch(() => null),
+      loadConjugation().catch(() => null),
     ]);
   } catch (error) {
     if (view !== screenVersion) return;
@@ -11133,7 +11516,7 @@ async function grammarTopicScreen(entry, suppliedTopic) {
   if (progress || done.length)
     objectives.appendChild(button("Reset lesson progress", "ghost small grammar-progress-reset",
       () => resetGrammarLesson(entry, topic)));
-  show([grammarLessonHero(topic, progress), objectives, grammarTablesDisclosure(plan.charts)],
+  show([grammarLessonHero(topic, progress), objectives, grammarTablesDisclosure(plan.charts), conjugationLink(entry)],
     [button("Back", "back", grammarBackTo || grammarScreen),
     next < 0 ? button("Final test", "primary grow", () => grammarFinalScreen(plan))
       : button(next === 0 ? "Start lesson" : "Continue lesson", "primary grow", () => grammarStepScreen(plan, next))]);
@@ -12107,7 +12490,8 @@ function grammarStepSummary() {
       (repeats.length ? ` ${repeats.length === 1 ? "The one you missed" : "The ones you missed"} came back: ` +
         `${repeats.filter(result => result.correct).length} of ${repeats.length} right the second time.` : "")),
     button("Review this step", "soft", () => grammarStepScreen(plan, stepIndex)),
-    button(icon("write") + "Build sentences on this", "soft", () => sentenceTopicRound(plan.entry))],
+    button(icon("write") + "Build sentences on this", "soft", () => sentenceTopicRound(plan.entry)),
+    conjugationLink(plan.entry)],
     [button("Lesson", "back", () => grammarTopicScreen(plan.entry, plan.topic)),
       hasNext ? button("Next step", "primary grow", () => grammarStepScreen(plan, nextStep))
         : button("Final test", "primary grow", () => grammarFinalScreen(plan))]);
@@ -12579,6 +12963,7 @@ function infoScreen() {
     ["With or without the pronoun", "Where the subject pronoun may be left out, an answer counts with it or without it (Voi siete al parco, Siete al parco), unless the question asks for one of them. A slip in a word the question gives you counts as right, with a note."],
     ["One review for the lessons due", `The lessons due come back together as one mixed test, with those due in the next ${GRAMMAR_REVIEW_EARLY} days after a wait of a week or more: up to ${GRAMMAR_REVIEW_MAX} lessons, four questions each (three when there are five or six). Each lesson's date moves by its own answers.`],
     ["Mixed practice", "On the Grammar page, once two lessons are learned: their questions, mixed. It moves no dates, so take it as often as you like."],
+    ["Conjugation", "Under Study, on the Grammar page and in every lesson that teaches a tense: verbs in their right form, for every person. Tap it, type it, or fill the whole table. The forms you miss come back first. It counts for the day and moves no lesson's date."],
     ["Unit reviews", `In the lesson list, in their own colour, after the last of their lessons. Once the lessons that belong together are learned (the regular present: -are, -ere, -ire and -isc), a unit review mixes their questions, so each has to be told from the others, not only remembered on its own. Today asks for it before the next new lesson. ${GRAMMAR_CHECK_PASS}% passes; under that, Today asks again in ${GRAMMAR_CHECK_RETRY} days.`],
     ["Challenges", `After every fifth lesson, in another colour: a few questions from each of the last five lessons and one from each of up to ten before them, about 20 in all. Take one when you like; Today never asks for it.`],
     ["What they move", "A lesson due for review counts three or more of its questions there as its review. A lesson with two slips or more comes back for review tomorrow. No lesson waits longer because of them."]
@@ -12618,7 +13003,8 @@ function infoScreen() {
   for (const [name, colour, title, detail] of [
     ["music", "var(--a-songs)", "Songs", "Find a song by name and follow its lyrics, your words marked. Play it here from a YouTube link, or anywhere else with Start pressed as it begins; −1s and +1s keep the lines in time."],
     ["play", "var(--a-songs)", "Videos", "A YouTube, TikTok or X link and your Supadata key: the video plays with its subtitles line by line below it. Subtitles a video has of its own cost one credit; made ones (by AI, from what is said) cost two credits a minute, only when you ask."],
-    ["turn", "var(--a-songs)", "Their games", "Fill the gaps and Put the words in order use the lines you heard. A word you tap joins your list, its line as the example; no box moves."],
+    ["meanings", "var(--a-songs)", "Meaning", "The game for understanding: hear a line without its text, choose what it means, then read it with its key words explained. Lines you miss come first next time."],
+    ["turn", "var(--a-songs)", "The other games", "Fill gaps asks for what the missing word means, the word itself, or its spelling. Order and Match use the lines you heard. A word you tap joins your list, its line as the example; no box moves."],
     ["check", "var(--s4)", "What counts", "A song or video counts as listening once it has played for a minute (a short video, all of it), or when you play one of its games."]
   ]) listening.appendChild(listItem({ lead: icobox(name, colour), title, detail }));
   nodes.push(listening);
@@ -13284,6 +13670,542 @@ function sentenceSummary() {
     button(icon("turn") + "New round", "primary grow",
       () => startSentenceRound(done.pool, done.mode)),
   ]);
+}
+
+/* --------------------------------------------------------- conjugation
+   Verb forms on their own, for every person of the tenses the lessons
+   teach. A form is always asked in a sentence with its meaning ("noi …
+   con Anna", We spoke with Anna yesterday), so it is said for a reason.
+   Three ways: tap one of four, type it, or put a verb's forms into its
+   table. The verbs and forms come from grammar/conjugation.json, made by
+   prepare-conjugation.mjs and checked there against the lessons.
+   Answers count as grammar for the day; no lesson's review date moves.
+   The forms missed come back first (prefs.conjugation, on this device). */
+const CONJ_ROUND = 12, CONJ_TABLES = 3;
+let conjRun = null;
+async function loadConjugation() {
+  if (grammarData.conjugation) return grammarData.conjugation;
+  const response = await fetch(grammarAsset("conjugation.json"), { cache: "no-store" });
+  if (!response.ok) throw new Error("The verb forms could not be loaded.");
+  const data = await response.json();
+  if (data.schema_version !== "lessico-conjugation-v1" || !data.languages)
+    throw new Error("The verb forms could not be read.");
+  grammarData.conjugation = data.languages;
+  return data.languages;
+}
+const conjKey = item => `${item.verb.lemma}|${item.tense.id}|${item.i}`;
+const conjPeople = (set, tense, i) => tense.people ? tense.people[i] : [set.persons[i].target, set.persons[i].en];
+// the rule for this verb, or else the tense's
+const conjTip = ({ verb, tense }) => verb.tips[tense.id] || tense.tip;
+// the time word of the tense; know, want and the like go without
+const conjWhen = ({ verb, tense }) => !verb.state && tense.when || null;
+function conjFold(text, lang) {
+  return String(text || "").normalize("NFC").replace(/[‘’ʼ`´]/gu, "'").toLocaleLowerCase(lang === "tr" ? "tr-TR" : "it-IT")
+    .replace(/[.!?…]+/gu, " ").trim().replace(/\s+/gu, " ");
+}
+// the forms that are right: andato or andata; with onlar, gidiyorlar or gidiyor
+function conjAccepted({ verb, tense, i }, lang) {
+  const forms = verb.forms[tense.id];
+  return [...forms[i].split("|"), ...(lang === "tr" && i === 5 ? forms[2].split("|") : [])];
+}
+// as it is shown: sono andato (andata), vai (va')
+function conjShown(form) {
+  const [first, ...others] = form.split("|");
+  return first + (others.length ? ` (${others.map(other => other.split(" ").at(-1)).join(", ")})` : "");
+}
+// the form with what changes from person to person marked: parl-iamo
+function conjMark({ verb, tense, i }) {
+  const all = verb.forms[tense.id].filter(Boolean).map(form => form.split("|")[0].split(" "));
+  const words = verb.forms[tense.id][i].split("|")[0].split(" ");
+  return words.map((word, w) => {
+    const others = all.map(form => form[w]).filter(Boolean);
+    if (others.every(other => other === word)) return esc(word);
+    let same = 0;
+    while (same < word.length && others.every(other => other[same] === word[same])) same++;
+    // capisco, capiamo share an i that is not the stem's: cap-isco
+    if (/^(?:present|imperative)$/u.test(tense.id) && verb.group === "isc") same = Math.min(same, verb.lemma.length - 3);
+    if (same < 2) same = 0;                             // sono, vado: the whole word changes
+    return esc(word.slice(0, same)) + (same < word.length ? `<b class="conj-end">${esc(word.slice(same))}</b>` : "");
+  }).join(" ");
+}
+/* What a form says in English, from the verb's four parts: speak, speaks,
+   spoke, speaking. "be able to" conjugates its be. */
+function conjEnglish(set, { verb, tense, i }) {
+  const [base, third, past, ing] = verb.en, isBe = verb.en.length === 1, tail = isBe ? base.slice(2) : "";
+  const who = set.persons[i].en, he = i === 2;
+  const be = i === 0 ? "am" : he ? "is" : "are", was = i === 0 || he ? "was" : "were";
+  const yes = !tense.kind, no = tense.kind === "negative", does = he ? "does" : "do";
+  // a verb English does not put in -ing: I know, not I am knowing
+  const kind = tense.en === "ing" && verb.state ? "present" : tense.en;
+  if (kind === "command") return i === 3 ? `let's ${base}` : base;
+  if (kind === "used") return `${who} used to ${base}`;
+  if (kind === "will" || kind === "would")
+    return yes ? `${who} ${kind} ${base}` : no ? `${who} ${kind} not ${base}` : `${kind} ${who} ${base}`;
+  if (kind === "ing") return yes ? `${who} ${be} ${ing}` : no ? `${who} ${be} not ${ing}` : `${be} ${who} ${ing}`;
+  if (isBe) return `${who} ${kind === "past" ? was : be}${tail}`;
+  if (kind === "past") return yes ? `${who} ${past}` : no ? `${who} did not ${base}` : `did ${who} ${base}`;
+  return yes ? `${who} ${he ? third : base}` : no ? `${who} ${does} not ${base}` : `${does} ${who} ${base}`;
+}
+function conjEnglishLine(set, item) {
+  const { verb, tense } = item;
+  const said = [conjEnglish(set, item), verb.rest_en].filter(Boolean).join(" "), when = conjWhen(item)?.[1];
+  const text = !when ? said : tense.kind === "question" || (tense.kind && tense.en === "present") ? `${said} ${when.charAt(0).toLowerCase()}${when.slice(1)}`
+    : tense.en === "would" ? `${when}, ${said}` : `${when} ${said}`;
+  return text.charAt(0).toUpperCase() + text.slice(1) + conjEnd(tense);
+}
+const conjEnd = tense => tense.en === "command" ? "!" : tense.kind === "question" ? "?" : ".";
+// the sentence around the form: Italian puts the rest after the verb, Turkish before it
+function conjAround(lang, item) {
+  const { verb, tense } = item, when = conjWhen(item)?.[0] || "";
+  const rest = lang === "tr" ? [when, verb.rest] : [when];
+  return { before: rest.filter(Boolean).map(part => part + " ").join(""),
+    after: (lang === "tr" || !verb.rest ? "" : " " + verb.rest) + conjEnd(tense) };
+}
+function conjSentence(lang, item, form = verbForm(item)) {
+  const { before, after } = conjAround(lang, item), text = before + form + after;
+  return text.charAt(0).toLocaleUpperCase(lang === "tr" ? "tr-TR" : "it-IT") + text.slice(1);
+}
+const verbForm = ({ verb, tense, i }) => verb.forms[tense.id][i].split("|")[0];
+
+/* What the lessons cover: each names its tenses and its verbs (a group, a
+   few verbs, or all). Verbs "from your lessons" are those of the lessons
+   learned. */
+const conjCovers = (which, verb) => !which || which.split(",").some(name => name === verb.lemma || name === verb.group);
+function conjLessons(set) {
+  return Object.entries(set.lessons).map(([id, [tenses, which, person]]) =>
+    ({ id, tenses: tenses.split(","), which, person, learned: !!grammarProgressOf(id)?.completed_at }));
+}
+function conjugationLink(entry) {
+  const set = grammarData.conjugation?.[entry.language];
+  if (!set?.lessons[entry.id]) return null;
+  const list = el("div", "list");
+  list.appendChild(listItem({ lead: icobox("verbs", "var(--a-grammar)"), title: "Practise these verb forms",
+    detail: "Tap them, type them or fill the table", end: icon("chevron"),
+    onTap: () => conjugationScreen({ lesson: entry, back: () => grammarTopicScreen(entry) }) }));
+  return list;
+}
+function conjPool(set, { tenses, verbs, lesson }) {
+  const lessons = conjLessons(set), from = lesson && lessons.find(row => row.id === lesson);
+  const [kind, name] = verbs.split(":"), pool = [];
+  for (const tense of set.tenses) {
+    if (!tenses.includes(tense.id)) continue;
+    for (const verb of set.verbs) {
+      const forms = verb.forms[tense.id];
+      if (!forms) continue;
+      if (kind === "lesson" ? !conjCovers(from?.which, verb)
+        : kind === "mine" ? !lessons.some(row => row.learned && row.tenses.includes(tense.id) && conjCovers(row.which, verb))
+        : kind === "group" ? verb.group !== name : kind === "verb" ? verb.lemma !== name : false) continue;
+      forms.forEach((form, i) => {
+        if (form && !(kind === "lesson" && from?.person && set.persons[i].key !== from.person)) pool.push({ verb, tense, i });
+      });
+    }
+  }
+  return pool;
+}
+// a round spread over the persons, the tenses and the verbs, the forms missed before first
+function conjPick(pool, size, missed) {
+  const again = shuffle(pool.filter(item => missed.has(conjKey(item)))).slice(0, Math.floor(size / 3));
+  const picks = [...again], left = new Set(pool.filter(item => !again.includes(item))), seen = new Map();
+  const note = item => { for (const k of ["p" + item.i, "t" + item.tense.id, "v" + item.verb.lemma]) seen.set(k, (seen.get(k) || 0) + 1); };
+  picks.forEach(note);
+  while (picks.length < size && left.size) {
+    let best = null, cost = Infinity;
+    for (const item of shuffle([...left]).slice(0, 40)) {
+      const now = (seen.get("p" + item.i) || 0) + (seen.get("t" + item.tense.id) || 0) + 2 * (seen.get("v" + item.verb.lemma) || 0);
+      if (now < cost) { best = item; cost = now; }
+    }
+    left.delete(best); picks.push(best); note(best);
+  }
+  return shuffle(picks);
+}
+
+async function conjugationScreen({ lesson = null, back = null } = {}) {
+  chrome(false); setProgress("", 0); quitTo = null; conjRun = null;
+  const lang = speechLang(), leave = back || goBack;
+  show([pageHead("Conjugation", "Loading the verbs…")], [button("Back", "back", leave)]);
+  const view = screenVersion;
+  let set, index;
+  try { [set, index] = await Promise.all([loadConjugation(), loadGrammarIndex()]); }
+  catch (error) {
+    if (view !== screenVersion) return;
+    return show([pageHead("Conjugation"), el("div", "card muted", esc(error.message || "Try again when you have a connection."))],
+      [button("Back", "back", leave), button("Try again", "primary grow", () => conjugationScreen({ lesson, back }))]);
+  }
+  if (view !== screenVersion) return;
+  set = set[lang];
+  if (!set) return show([pageHead("Conjugation"), el("div", "card muted",
+    `There are no ${esc(languageName(lang) || "")} verb tables yet.`)], [button("Back", "back", leave)]);
+  const lessons = conjLessons(set), learned = new Set(lessons.filter(row => row.learned).flatMap(row => row.tenses));
+  const kept = prefs.conjugation?.[lang] || {};
+  const known = id => set.tenses.some(tense => tense.id === id);
+  // from a lesson: its tenses and verbs; otherwise as last time, or what has been learned
+  const own = lesson && lessons.find(row => row.id === lesson.id);
+  const p = own ? { tenses: own.tenses.slice(), verbs: "lesson", lesson: own.id, mode: kept.mode || "tap" }
+    : { tenses: (kept.tenses || []).filter(known), verbs: kept.verbs || (learned.size ? "mine" : "all"), mode: kept.mode || "tap" };
+  if (!p.tenses.length) p.tenses = learned.size ? [...learned] : [set.tenses[0].id];
+  if (p.verbs === "mine" && !learned.size) p.verbs = "all";
+  const remember = () => {
+    const { missed, stats } = prefs.conjugation?.[lang] || {};
+    prefs.conjugation = { ...(prefs.conjugation || {}), [lang]: { missed, stats, mode: p.mode,
+      ...(own ? { tenses: kept.tenses, verbs: kept.verbs } : { tenses: p.tenses, verbs: p.verbs }) } };
+    savePrefs();
+  };
+
+  const chips = el("div", "fchips conj-chips");
+  chips.style.setProperty("--c", "var(--a-grammar)");
+  const chipButtons = set.tenses.map(tense => {
+    const chip = button(`${esc(tense.name)}<small>${esc(tense.target)}</small>`,
+      "fchip" + (learned.has(tense.id) || own?.tenses.includes(tense.id) ? "" : " none"), () => {
+        p.tenses = p.tenses.includes(tense.id) ? p.tenses.filter(id => id !== tense.id) : [...p.tenses, tense.id];
+        remember(); paint();
+      });
+    chips.appendChild(chip);
+    return [tense, chip];
+  });
+  const select = selectFrom([...(own ? [["lesson", `Verbs of Lesson ${index.topics.find(topic => topic.id === own.id)?.sequence}`]] : []),
+    ...(learned.size ? [["mine", "Verbs of the lessons you have learned"]] : []), ["all", `All ${set.verbs.length} verbs`],
+    ...set.groups.map(([id, name]) => ["group:" + id, name]),
+    ...set.verbs.map(verb => ["verb:" + verb.lemma, `${verb.lemma} · ${verb.gloss}`])], value => { p.verbs = value; remember(); paint(); });
+  select.setAttribute("aria-label", "Verbs");
+  select.value = p.verbs;
+  if (!select.value) select.value = p.verbs = "all";
+  const ways = [["tap", "Tap it", "One form at a time: choose it from four. No keyboard."],
+    ["type", "Type it", "One form at a time, written by you."],
+    ["table", "Fill the table", "All the persons of one verb: put each form in its place. No keyboard."]];
+  const segment = el("div", "segment"), about = el("div", "muted"), note = el("div", "muted");
+  about.style.margin = "-8px 4px 12px"; note.style.margin = "0 4px 12px";
+  const wayButtons = ways.map(([id, label]) => segment.appendChild(button(label, "", () => { p.mode = id; remember(); paint(); })));
+  const go = button("Start", "primary grow", () => conjStart(lang, set, conjPool(set, p), p.mode, () => conjugationScreen({ lesson, back })));
+  const tables = button(icon("table") + "See the tables", "soft", () => {
+    const pool = conjPool(set, p);
+    conjTablesScreen(lang, set, (pool[0] || { verb: set.verbs[0] }).verb.lemma, p.tenses, () => conjugationScreen({ lesson, back }));
+  });
+  function paint() {
+    for (const [tense, chip] of chipButtons) {
+      const on = p.tenses.includes(tense.id);
+      chip.classList.toggle("on", on); chip.setAttribute("aria-pressed", String(on));
+    }
+    ways.forEach(([id], n) => wayButtons[n].classList.toggle("on", id === p.mode));
+    about.textContent = ways.find(([id]) => id === p.mode)[2];
+    const pool = conjPool(set, p), verbs = new Set(pool.map(item => item.verb)).size;
+    const { missed = [], stats = {} } = prefs.conjugation?.[lang] || {};
+    const waiting = pool.filter(item => missed.includes(conjKey(item))).length;
+    const [done, right] = p.tenses.reduce(([d, r], id) => [d + (stats[id]?.[0] || 0), r + (stats[id]?.[1] || 0)], [0, 0]);
+    note.textContent = !pool.length ? (p.tenses.length ? "No verbs match. Choose other verbs or another tense." : "Choose a tense.")
+      : `${verbs} ${verbs === 1 ? "verb" : "verbs"}, ${pool.length} forms.` +
+        (waiting ? ` ${waiting} missed before ${waiting === 1 ? "comes" : "come"} back first.` : "") +
+        (done ? ` So far ${Math.round(100 * right / done)}% right at the first try.` : "");
+    go.disabled = !pool.length;
+  }
+  paint();
+  show([pageHead("Conjugation", own ? `${esc(lesson.title_en)}: the verb forms of this lesson.`
+      : "Put verbs in the right form, in a sentence with its meaning."),
+    sectionHead("Tenses"), chips,
+    chipButtons.some(([, chip]) => chip.classList.contains("none")) ? el("div", "muted", "The faint ones are in lessons you have not learned yet.") : null,
+    sectionHead("Verbs"), select, sectionHead("Exercise"), segment, about, note, tables],
+    [button("Back", "back", leave), go]);
+}
+
+function conjStart(lang, set, pool, mode, back, items = null) {
+  if (!items) {
+    const missed = new Set(prefs.conjugation?.[lang]?.missed || []);
+    if (mode === "table") {
+      // whole tables: a verb and a tense each, those with forms missed before first
+      const tables = new Map();
+      for (const item of pool) {
+        const key = `${item.verb.lemma}|${item.tense.id}`;
+        if (!tables.has(key)) tables.set(key, { verb: item.verb, tense: item.tense, i: 0, missed: 0 });
+        if (missed.has(conjKey(item))) tables.get(key).missed++;
+      }
+      const list = shuffle([...tables.values()]).sort((a, b) => (b.missed > 0) - (a.missed > 0));
+      // a different verb and tense each time where there are enough
+      items = [];
+      for (const fresh of [row => items.every(x => x.verb !== row.verb && x.tense !== row.tense),
+        row => items.every(x => x.verb !== row.verb), row => !items.includes(row)])
+        for (const row of list) if (items.length < CONJ_TABLES && fresh(row)) items.push(row);
+    } else items = conjPick(pool, Math.min(CONJ_ROUND, pool.length), missed);
+  }
+  conjRun = { lang, set, pool, mode, back, items, at: 0, right: 0, total: 0, missed: [] };
+  quitTo = back;
+  chrome(true);
+  conjNext();
+}
+function conjNext() {
+  if (!conjRun) return;
+  const { items, at, mode } = conjRun;
+  if (at >= items.length) return conjSummary();
+  setProgress(`${at + 1} of ${items.length}`, at / items.length);
+  (mode === "table" ? conjTableQuestion : conjQuestion)(items[at]);
+}
+// an answer: counted for the day, and remembered while it is missed
+function conjLog(item, right) {
+  const { lang } = conjRun, mine = prefs.conjugation?.[lang] || {}, key = conjKey(item);
+  const [done, good] = mine.stats?.[item.tense.id] || [0, 0];
+  const missed = (mine.missed || []).filter(k => k !== key);
+  if (!right) missed.push(key);
+  prefs.conjugation = { ...(prefs.conjugation || {}), [lang]: { ...mine, missed: missed.slice(-80),
+    stats: { ...(mine.stats || {}), [item.tense.id]: [done + 1, good + (right ? 1 : 0)] } } };
+  savePrefs();
+  conjRun.total++;
+  if (right) conjRun.right++; else conjRun.missed.push(item);
+  logStudy("grammar", 1, right ? 1 : 0);
+  save();
+}
+const conjTenseName = tense => `${tense.name} · ${tense.target}`;
+function conjHead({ verb, tense }) {
+  const top = el("div", "conj-top", `<span class="badge">${esc(conjTenseName(tense))}</span>`);
+  return [top, el("div", "conj-verb", `<b>${esc(verb.lemma)}</b>${esc(verb.gloss)}`)];
+}
+function conjGrid(lang, set, verb, tense, { on = -1, english = true } = {}) {
+  const table = el("table", "conj-table");
+  verb.forms[tense.id].forEach((form, i) => {
+    if (!form) return;
+    const row = el("tr", i === on ? "on" : ""), said = el("td", "form");
+    said.append(chartWord(conjMark({ verb, tense, i }) +
+      (form.includes("|") ? ` <span class="muted">${esc(conjShown(form).replace(/^[^(]*/u, ""))}</span>` : ""), form.split("|")[0], ""));
+    if (english) said.append(el("span", "en", esc(conjEnglish(set, { verb, tense, i }))));
+    row.append(el("td", "", esc(conjPeople(set, tense, i)[0])), said);
+    table.append(row);
+  });
+  return table;
+}
+
+function conjQuestion(item) {
+  const run = conjRun, { lang, set, mode } = run, { verb, tense, i } = item;
+  const accepted = conjAccepted(item, lang).map(form => conjFold(form, lang));
+  const [who, whoEn] = conjPeople(set, tense, i), { before, after } = conjAround(lang, item);
+  const card = el("div", "card grammar-question conj");
+  const line = el("div", "conj-line"), blank = el("span", "blank", "&nbsp;");
+  line.lang = lang;
+  line.append(before.charAt(0).toUpperCase() + before.slice(1), blank, after);
+  const [top, name] = conjHead(item);
+  top.append(el("span", "conj-who", `${esc(who)} <span class="muted">${esc(whoEn)}</span>`));
+  card.append(top, name, line, el("div", "conj-en", esc(conjEnglishLine(set, item))));
+  const feedback = el("div", "grammar-feedback hidden");
+  feedback.setAttribute("aria-live", "polite");
+  let tries = 0, aided = false, done = false, field = null, options = null;
+  const tell = (cls, html) => { feedback.className = "grammar-feedback " + cls; feedback.innerHTML = html; };
+
+  // what a wrong form is: another person's, another tense's, or a slip
+  function why(typed) {
+    const forms = verb.forms[tense.id], is = form => form && form.split("|").some(f => conjFold(f, lang) === typed);
+    const other = forms.findIndex((form, n) => n !== i && is(form));
+    if (other >= 0) return `That is the form for <b>${esc(conjPeople(set, tense, other)[0])}</b>.`;
+    const otherTense = set.tenses.find(t => t !== tense && verb.forms[t.id]?.some(is));
+    if (otherTense) return `That is another tense: <b>${esc(conjTenseName(otherTense))}</b>.`;
+    if (lang === "tr" && accepted.some(form => form.replace(/ /g, "") === typed.replace(/ /g, "")))
+      return "The question word mı, mi, mu, mü is a word of its own: leave a space before it.";
+    if (verb.group === "reflexive" && accepted.some(form => form.split(" ").slice(1).join(" ") === typed))
+      return "It needs its little word in front: mi, ti, si, ci, vi, si.";
+    return "";
+  }
+  function settle(right, typed = "") {
+    done = true;
+    const first = right && !tries && !aided, forms = conjAccepted(item, lang);
+    // the form as it was given (sono andata), and the others that are right too
+    const mine = forms.find(form => conjFold(form, lang) === typed) || forms[0];
+    const others = verb.forms[tense.id][i].split("|").filter(form => form !== mine);
+    blank.className = "blank filled";
+    blank.innerHTML = mine === forms[0] ? conjMark(item) : esc(mine);
+    conjLog(item, first);
+    const said = conjSentence(lang, item, mine), shown = conjShown(verb.forms[tense.id][i]);
+    tell(right ? "good" : "bad", (right ? first ? "<b>Right.</b>" : "<b>Right, in the end.</b>" : `<b>It is ${esc(shown)}.</b>`) +
+      (right && others.length ? ` Also right: ${esc(others.join(", "))}.` : "") +
+      (first ? "" : ` <span class="muted">${esc(conjTip(item))}</span>`));
+    const audio = sayPair(said);
+    if (audio) { const row = el("div", "grammar-audio-row"); line.replaceWith(row); row.append(line, audio); }
+    if (field) field.disabled = true;
+    if (!first) {
+      const all = el("details", "conj-all");
+      all.open = !right;
+      all.append(el("summary", "", "All the persons"), conjGrid(lang, set, verb, tense, { on: i }));
+      card.append(all);
+    }
+    if (autoSay) say(said, null, { auto: true });
+    grammarFooter([button("Next", "primary grow", () => { run.at++; conjNext(); })]);
+  }
+
+  if (mode === "tap") {
+    // the same verb: other persons, and this person in another tense
+    const right = verbForm(item), taken = new Set(accepted), picks = [right];
+    const add = form => {
+      const text = form && form.split("|")[0], fold = conjFold(text, lang);
+      if (!text || taken.has(fold) || picks.length >= 4) return;
+      taken.add(fold); picks.push(text);
+    };
+    // with onlar both forms are right, so for o the other one is not a trap either
+    const persons = shuffle(verb.forms[tense.id].filter((form, n) => form && n !== i && !(lang === "tr" && i === 2 && n === 5)));
+    const tenses = shuffle(set.tenses.filter(t => t !== tense && verb.forms[t.id]?.[i] &&
+      (run.pool.some(x => x.tense === t) || conjLessons(set).some(row => row.learned && row.tenses.includes(t.id)))));
+    add(persons[0]); add(persons[1]);
+    if (tenses[0]) add(verb.forms[tenses[0].id][i]);
+    persons.slice(2).forEach(add);
+    set.tenses.forEach(t => add(verb.forms[t.id]?.[i]));
+    options = el("div", "conj-opts");
+    for (const text of shuffle(picks)) {
+      const choice = button(esc(text), "", () => {
+        if (done) return;
+        if (text === right) {
+          choice.classList.add("right");
+          options.querySelectorAll("button").forEach(control => { control.disabled = true; });
+          return settle(true);
+        }
+        choice.classList.add("wrong"); choice.disabled = true;
+        const note = why(conjFold(text, lang));
+        if (++tries < 2) return tell("bad", `${note || "Not that one."} Try again.`);
+        options.querySelectorAll("button").forEach(control => {
+          control.disabled = true;
+          if (control.innerText.trim() === right) control.classList.add("right");
+        });
+        settle(false);
+      });
+      choice.lang = lang;
+      options.append(choice);
+    }
+    card.append(options);
+  } else {
+    field = el("input");
+    Object.assign(field, { type: "text", placeholder: `${verb.lemma} for ${who}`, autocomplete: "off", spellcheck: false, enterKeyHint: "go", lang });
+    field.setAttribute("autocapitalize", "none"); field.setAttribute("autocorrect", "off");
+    field.setAttribute("aria-label", `${verb.lemma}, ${tense.name}, ${who}`);
+    const answer = el("div", "grammar-answer");
+    answer.append(answerWithLetters(field, lang));
+    card.append(answer);
+    field.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); if (!done) check(); }
+    });
+  }
+  const PRONOUN = lang === "tr" ? /^(?:ben|sen|o|biz|siz|onlar) /u : /^(?:io|tu|lui|lei|noi|voi|loro) /u;
+  const plain = text => text.normalize("NFD").replace(/\p{M}+/gu, "");
+  const sentences = conjAccepted(item, lang).map(form => conjFold(conjSentence(lang, item, form), lang));
+  function check() {
+    let typed = conjFold(field.value, lang);
+    if (!typed) return field.focus({ preventScroll: true });
+    if (!accepted.includes(typed)) typed = typed.replace(PRONOUN, "");
+    if (accepted.includes(typed)) return settle(true, typed);
+    if (sentences.includes(typed)) return settle(true, accepted[sentences.indexOf(typed)]);
+    // in Italian a forgotten accent is told, not counted: parlero, parlerò
+    if (lang === "it" && accepted.some(form => plain(form) === plain(typed)) && !why(typed)) {
+      tell("hint", "Nearly: check the accent.");
+      return field.focus({ preventScroll: true });
+    }
+    const note = why(typed);
+    if (++tries < 2) {
+      tell("bad", `${note || "Not quite."} ${note ? "" : esc(conjTip(item))} Try once more.`);
+      field.select();
+      requestAnimationFrame(keepInView);
+      return;
+    }
+    settle(false);
+  }
+  card.append(feedback);
+  const hint = button("Hint", "ghost", () => {
+    if (done) return;
+    aided = true;
+    tell("hint", esc(conjTip(item)));
+  });
+  // the keyboard is up already when the answer before was typed: it stays
+  const typing = isField(document.activeElement) || run.at > 0;
+  show([card], [hint, field ? button("Check", "primary grow", check) : null]);
+  if (field && (!touchScreen || typing)) field.focus({ preventScroll: true });
+}
+
+/* The whole table: the persons are there, and each form is tapped into its
+   place, from io or ben down. */
+function conjTableQuestion(item) {
+  const run = conjRun, { lang, set } = run, { verb, tense } = item;
+  const forms = verb.forms[tense.id], order = forms.map((form, i) => form ? i : -1).filter(i => i >= 0);
+  const card = el("div", "card grammar-question conj");
+  const table = el("table", "conj-table"), rows = new Map(), slipped = new Set();
+  for (const i of order) {
+    const row = el("tr"), slot = el("td", "form", "&nbsp;"), [who, whoEn] = conjPeople(set, tense, i);
+    row.append(el("td", "", `${esc(who)}<span class="en">${esc(whoEn)}</span>`), slot);
+    table.append(row);
+    rows.set(i, { row, slot });
+  }
+  const bank = el("div", "conj-opts"), feedback = el("div", "grammar-feedback hidden");
+  feedback.setAttribute("aria-live", "polite");
+  let at = 0;
+  const mark = () => order.forEach((i, n) => rows.get(i).row.classList.toggle("on", n === at));
+  for (const text of shuffle(order.map(i => forms[i].split("|")[0]))) {
+    const tile = button(esc(text), "", () => {
+      const i = order[at];
+      if (text !== forms[i].split("|")[0]) {
+        slipped.add(i);
+        tile.classList.remove("shake"); void tile.offsetWidth; tile.classList.add("shake", "wrong");
+        setTimeout(() => tile.classList.remove("shake", "wrong"), 700);
+        return;
+      }
+      tile.remove();
+      const { row, slot } = rows.get(i);
+      slot.replaceChildren(chartWord(conjMark({ verb, tense, i }), text, ""), el("span", "en", esc(conjEnglish(set, { verb, tense, i }))));
+      row.classList.toggle("missed", slipped.has(i));
+      conjLog({ verb, tense, i }, !slipped.has(i));
+      if (autoSay) say(text, null, { auto: true });
+      at++;
+      mark();
+      if (at < order.length) return;
+      bank.remove();
+      const example = { verb, tense, i: order.at(-1) };
+      feedback.className = "grammar-feedback " + (slipped.size ? "hint" : "good");
+      feedback.innerHTML = `<b>${order.length - slipped.size} of ${order.length} at the first tap.</b> ` +
+        `${esc(conjSentence(lang, example))} <span class="muted">${esc(conjEnglishLine(set, example))}</span>`;
+      if (slipped.size) card.append(el("div", "conj-tip", esc(conjTip(item))));
+      grammarFooter([button("Next", "primary grow", () => { run.at++; conjNext(); })]);
+    });
+    tile.lang = lang;
+    bank.append(tile);
+  }
+  card.append(...conjHead(item), table, bank, feedback);
+  mark();
+  const hint = button("Hint", "ghost", () => {
+    feedback.className = "grammar-feedback hint";
+    feedback.textContent = conjTip(item);
+  });
+  show([card], [hint]);
+}
+
+function conjSummary() {
+  const run = conjRun, { lang, set, pool, mode, back } = run;
+  conjRun = null; quitTo = null;
+  setProgress("", 1); chrome(false);
+  noteChange();
+  const head = el("div", "center");
+  head.append(el("div", "done-mark", icon("verbs")), el("h1", "", run.right === run.total ? "Every form right" : "Verbs practised"),
+    el("div", "muted", `${run.right} of ${run.total} forms right at the first try.` +
+      (run.missed.length ? " The ones you missed come back first next time." : "")));
+  const nodes = [head];
+  if (run.missed.length) {
+    const list = el("div", "list");
+    for (const item of run.missed)
+      list.append(listItem({ title: `${esc(conjPeople(set, item.tense, item.i)[0])} ${conjMark(item)}`,
+        detail: `${esc(item.verb.lemma)} · ${esc(conjTenseName(item.tense))} · ${esc(conjEnglish(set, item))}` }));
+    nodes.push(sectionHead("Look at these again"), list);
+  }
+  show(nodes, [button("Verbs", "back", back),
+    run.missed.length && mode !== "table" ? button(`Again with the ${run.missed.length} missed`, "",
+      () => conjStart(lang, set, pool, mode, back, shuffle(run.missed))) : null,
+    button(icon("turn") + "New round", "primary grow", () => conjStart(lang, set, pool, mode, back))]);
+}
+
+// every form of one verb to look at and listen to, with an example of each tense
+function conjTablesScreen(lang, set, lemma, open, back) {
+  const verb = set.verbs.find(row => row.lemma === lemma) || set.verbs[0];
+  const select = selectFrom(set.verbs.map(row => [row.lemma, `${row.lemma} · ${row.gloss}`]),
+    value => conjTablesScreen(lang, set, value, open, back));
+  select.value = verb.lemma;
+  select.setAttribute("aria-label", "Verb");
+  select.classList.add("conj-pick");
+  const cards = set.tenses.filter(tense => verb.forms[tense.id]).map(tense => {
+    const details = el("details", "card conj-all");
+    details.open = open.includes(tense.id);
+    const example = { verb, tense, i: 3 };
+    details.append(el("summary", "", esc(conjTenseName(tense))), conjGrid(lang, set, verb, tense), el("div", "conj-tip", esc(conjTip(example))),
+      grammarAudioRow(conjSentence(lang, example), "conj-line"), el("div", "conj-en", esc(conjEnglishLine(set, example))));
+    return details;
+  });
+  show([pageHead(esc(verb.lemma), `${esc(verb.gloss)}. ${speech ? "Tap a form to hear it." : ""}`), select, ...cards],
+    [button("Back", "back", back)]);
 }
 
 /* ----------------------------------------------------------- free practice

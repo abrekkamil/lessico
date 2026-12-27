@@ -202,7 +202,8 @@ or text; the last song: Another song):
    and practice of older lessons are not new grammar, so on a day of reviews
    only it is the lesson learned last (*On your latest lesson*).
 6. **Speaking & writing**: say and write three words you know well (see Say it
-   and write it), once three words are that far.
+   and write it), once three words are that far. On the days of a longer text it
+   is **Writing** instead: one story with words of one topic (see Write a text).
 7. **Listening**: a song or a video (its Start asks which). It counts once it
    has played for a minute, or all of a video shorter than that, or when you
    play one of its games.
@@ -506,10 +507,36 @@ Without a key MyMemory allows a few thousand characters a day from one
 connection, about three or four new songs; when they are used up the card
 says so and the lyrics carry on without English, and what had come is kept.
 
-Under the card, **Lyrics · Meaning · Fill gaps · Order · Match** turns the
-song into games. Nothing in them changes when words are due.
+Under the card, **Lyrics · Steps** turns the song into five steps that open one
+by one. Nothing in them changes when words are due.
 
-- **Meaning** asks what a line says, not which words were heard. A line plays
+1. **Hear the words**: a word of the line is missing, pick the one you hear.
+2. **Know the words**: pick what the missing word means.
+3. **Understand the lines**: hear a line without its text and pick what it says.
+4. **Build the lines**: the words of a line, shuffled, into their order.
+5. **Write the words**: hear the line and write its missing word.
+
+A line right at the first try counts for its step, once. A step is done with
+three quarters of the song's different lines (at most 28 of them, so 21 at
+most), in as many rounds as it takes: a round of gaps is a dozen lines, first
+those still missing. A line that cannot be asked (nothing in it to change, no
+English different from it) counts without being asked. The next step then
+opens; a step done stays open and can be played again, twelve lines or the
+whole song. The five together make the percentage shown on the Steps tab, in
+the lists of songs and videos and in Progress. With all five done the song is
+**conquered** and carries a trophy from then on, also after more lines are
+played. What was done before steps existed is counted from the rounds kept.
+The steps travel with sync: two devices' lines are joined.
+
+**Expressions** are asked and explained whole. *Ti va?* is one gap, "would you
+like to?", not *va*, "goes"; *ho fame*, *ci vuole*, *all'improvviso*, *hoşuma
+gidiyor* likewise. The app knows about 350 Italian and 260 Turkish ones, their
+verbs in any form. Tapping one of their words says what it is part of, and
+either the word or the expression can be added. The same holds in the readings.
+
+What each step plays:
+
+- **Understand the lines** asks what a line says, not which words were heard. A line plays
   without its text, and its English is chosen from four. The four are close to
   each other: the right one with two or three of its details changed (who, what,
   when, how many, yes or no), each detail standing in two of the four, so one
@@ -524,24 +551,22 @@ song into games. Nothing in them changes when words are due.
   are left out until all are done; **From the top** forgets them. It needs the
   lines' English, which is fetched as for the lyrics. With no video the
   device's voice reads the line.
-- **Fill gaps** hides one word in each line, your own words and due words
+- **Hear, Know and Write the words** hide one word in each line, your own words and due words
   first, then dictionary words, longer words before short ones; a line the
-  song repeats hides a different word. It is played in three ways. *Pick the
-  meaning* plays the line and asks what the missing word means, from four
+  song repeats hides a different word. *Know the
+  words* plays the line and asks what the missing word means, from four
   English meanings: only words the dictionary explains are asked, and the
   line's English stays hidden until you answer. In every way the word and its
-  meaning are shown under the line once it is filled. *Pick the word* offers the word with
-  three others from the same song of about its length; *Type it* takes the
+  meaning are shown under the line once it is filled. *Hear the words* offers the word with
+  three others from the same song of about its length; *Write the words* takes the
   word without accents or capitals mattering, with the language's letter
   keys. The video pauses at the end of a line with a missing word and
   resumes when you fill it. Lines timed within the same second share a clip
   and you can answer their gaps in any order. Answers count toward Listening
   as you check them.
-  Reopen the song or video and choose **Resume meanings**, **Resume choices** or
-  **Resume typing**
-  in **Fill gaps** to continue the same round. With automatic sync enabled,
-  answers sync shortly after you check them, and opening **Fill gaps** checks
-  for progress from your other devices.
+  Reopen the song or video and tap the step to continue the same round. With
+  automatic sync enabled, answers sync shortly after you check them, and
+  opening a step checks for progress from your other devices.
   **Hear the line** plays that line again. The four choices are small
   buttons, four in a row where they fit and two on a phone. The page follows
   the line being sung, always with the line before it still in view under
@@ -552,7 +577,8 @@ song into games. Nothing in them changes when words are due.
   A filled word grows its gap rather than breaking inside it. Playing on
   from the video itself shows the words passed. The end lists the words missed, each opening its
   word sheet.
-- **Order** puts the song back together in one of two ways, a round being
+- **Build the lines** puts the song back together, and **A few lines in
+  order**, under the steps, its verses; a round is
   25%, 50%, 75% or all of it (the choice is remembered, and the card says
   how many lines or sets that is). Lines the song repeats and lines of one
   or two words are left out, so the next line is the next new line of the
@@ -560,11 +586,10 @@ song into games. Nothing in them changes when words are due.
   (not right at the first try) come first in the next round, and those done
   right are left out until the rest of the song has been done, so a round
   goes on into the song instead of starting at its first line every time.
-  Once every one has been done right the song starts again from the top;
-  **Start the song again** does that at any time. The card says how many
-  were missed and how many are done; this travels with sync like the
+  Once every one has been done right the song starts again from the top.
+  The card says how many were missed; this travels with sync like the
   scores.
-  The scores count what Fill gaps counts: *Words of a line* in words (those
+  The scores count what the gaps count: *Words of a line* in words (those
   in their place at the first Check; the hint gives the first one away),
   *Lines of a verse* in lines (those tapped in their place with no wrong
   tap before), so Progress and the day's count are fair between games.
@@ -607,8 +632,8 @@ The video then plays pinned above the lines, never so large that fewer than
 two lines fit under it (in a game, the gap with its choices and one more
 line): on a short screen it is smaller, and on one too short even for that,
 such as a phone on its side, a game's video scrolls with the lines. The line
-being said is lit, words are marked and tapped as in a song, English can go under each line, and **Meaning**, **Fill gaps**, **Order** and
-**Match** work as they do for songs. **YouTube videos with subtitles** opens
+being said is lit, words are marked and tapped as in a song, English can go under each line, and the
+**Steps** work as they do for songs. **YouTube videos with subtitles** opens
 YouTube's search with its Subtitles/CC filter (*Easy Italian*, *Easy
 Turkish*), and **TikTok** opens TikTok's search. Videos with real subtitles
 work best, as automatic ones often lack full stops.
@@ -768,6 +793,45 @@ A kept sentence for a word due in Writing is its Writing answer. No other box
 moves. The Writing exercise in a review gives the same feedback, and there you
 still decide whether the sentence works.
 
+## Write a text
+
+Single sentences are practice; a text is use. Every 2, 3 or 7 days (you
+choose, under Study › **Write a text**; 3 to begin with) Today asks for one
+longer text, and on that day not for the three words of **Say & write**.
+
+The words come in a group: 5, 7 or 10 of one topic, mostly past Level 2 box 5,
+those due in Writing first, not those of your last texts, and not nouns alone.
+A small topic is filled up from the ones beside it (food with house). Each
+topic has three ideas with questions to answer; another topic, other words or
+another idea are a tap away. While you write, each word ticks itself off as
+soon as it stands in the text in any form; tap it for its meaning and an
+example. Below the text are the words that join sentences (*prima, poi, però,
+perché…; önce, sonra, ama, çünkü…*). What you do not know can stand in English
+in [brackets]. What you wrote is kept as you go and syncs (a row per text,
+`story:`, the later one wins).
+
+**Check my text** says which words are missing and corrects the text:
+
+- With a **free AI key** of your own (More › Settings › Writing), a large
+  language model answers with the text corrected, each mistake with its kind and
+  the reason, sentences that are right but said differently, whether each word
+  was used rightly, what to practise next and the lesson that teaches it. It
+  works for single sentences in Say & write and in Writing too (**Ask the AI
+  teacher**). The key is made in [Google AI Studio](https://aistudio.google.com/apikey)
+  (Gemini; 18 or older; the free tier has a limit a day that Google sets), or at
+  [Groq](https://console.groq.com/keys). It is typed into the app by you, stays
+  in this device's own storage, is never synced or exported, and goes only to its
+  own service. When a model is used up, gone or busy the next one is asked. Only
+  the text, its words and your level are sent, and only when you ask. Google
+  may use texts sent with a free key to improve its products, and people may
+  read some, except in the EEA, Switzerland and the UK: write nothing private.
+- **Without a key**, the app's own rules look at every sentence, and **Copy it
+  for an AI chat** copies the text with the question, to paste anywhere.
+
+An AI is right most of the time, not always. **Finish** keeps the text under
+**Your texts**. A word due in Writing that the text uses rightly has had its
+review.
+
 ## Reading
 
 The **Read** tab has short texts from A1 to B2 in Italian and Turkish, from
@@ -815,7 +879,7 @@ reading or song source in **My reading words**.
 With `supabase-upgrade.sql` run, reading syncs like the cards: each finished
 text with its score and every answer, and each reading word, which another
 phone makes into a card if it has never had it. If both phones read the same
-text, the later result wins. Song and video scores, Fill gaps progress and the subtitles of
+text, the later result wins. Song and video scores and steps, open rounds, your texts and the subtitles of
 videos (see **Videos**) travel the same way.
 
 ## Grammar

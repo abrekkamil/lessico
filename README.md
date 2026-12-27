@@ -171,7 +171,8 @@ the suggestion list until you choose to add it.
 
 The app is one dark room with bright cards, the same whatever the phone's
 own light or dark setting. Each study keeps its colour everywhere: words
-blue, grammar violet, reading orange, sentences green, songs pink.
+blue, grammar violet, reading orange, sentences green, words said and written
+lime, songs pink.
 
 **Today** opens the app. At the top, a ring shows how many of today's quests
 are done, each quest an arc in its colour (tap it for Progress). Below it,
@@ -200,7 +201,9 @@ or text; the last song: Another song):
    lesson learned today, or the one whose steps you studied today. Reviews
    and practice of older lessons are not new grammar, so on a day of reviews
    only it is the lesson learned last (*On your latest lesson*).
-6. **Listening**: a song or a video (its Start asks which). It counts once it
+6. **Speaking & writing**: say and write three words you know well (see Say it
+   and write it), once three words are that far.
+7. **Listening**: a song or a video (its Start asks which). It counts once it
    has played for a minute, or all of a video shorter than that, or when you
    play one of its games.
 
@@ -209,7 +212,7 @@ on the Grammar page, a text from Reading or a song ticks the same quest, so
 you choose what to study and the day still moves. The last card, **Today so
 far**, counts the day study by study in things done: new words met,
 different words reviewed, grammar lessons studied, texts read, sentences
-built and songs, and **Last 7 days** below it shows a
+built, words said and written, and songs, and **Last 7 days** below it shows a
 column a day, stacked by study, with today on the right (both open Progress).
 The language and the sync button sit at the top of Today.
 
@@ -507,8 +510,13 @@ Under the card, **Lyrics · Meaning · Fill gaps · Order · Match** turns the
 song into games. Nothing in them changes when words are due.
 
 - **Meaning** asks what a line says, not which words were heard. A line plays
-  without its text, and its English is chosen from four, the other three being
-  lines of the same song. **Slower** plays it at three quarters of the speed;
+  without its text, and its English is chosen from four. The four are close to
+  each other: the right one with two or three of its details changed (who, what,
+  when, how many, yes or no), each detail standing in two of the four, so one
+  word heard is not enough and two or three have to be understood. Lines with
+  nothing to change, or longer than 140 characters, are left for last. After the
+  answer the right details are marked in it and the wrong ones struck through.
+  **Slower** plays it at three quarters of the speed;
   **Show the words** gives the text, and the line then counts as helped. There
   are two tries. Then the line appears with its English and up to four of its
   words explained, each opening its word sheet. A round is eight lines, in the
@@ -726,6 +734,39 @@ with fewer than ten sentences or a sentence without a focus, and is also run
 by `prepare-grammar-lessons.mjs`. Sentence rounds do not move word boxes,
 change due dates or write review rows, because one sentence tests several
 words and a grammar rule at once.
+
+## Say it and write it
+
+Words are used here, not only known. It takes words whose gaps are done: Level 2
+from box 5 on, Writing and mastered, those due in Writing first, then the ones
+used longest ago or never. Before three are that far, words from boxes 3 and 4
+fill up. Three at a time, from Today or Study: first all three are said, without
+the keyboard, then all three written.
+
+- **Say it** shows the word and the English of a sentence it was met in (one read
+  aloud when there is no English). *Check me* uses the phone's own speech
+  recognition (`SpeechRecognition`): it writes down what it hears, and each word
+  of the sentence turns green, yellow (nearly) or red. 70% through counts as
+  clear. That shows whether a listener would understand, not the accent, and a
+  sentence said in other words can be right too. An app on the iPhone's Home
+  Screen may not be given speech recognition; the app then turns to *Record me*
+  (you hear yourself next to the device's voice and judge; the recording is never
+  kept or sent) or, without a microphone, to saying it and comparing.
+- **Write it** asks for a sentence of your own with the word in any form, with an
+  idea to begin with. **Check** says whether the word is in it and, for Italian
+  and Turkish, looks at the letters, the endings, the verb with its pronoun and
+  the time words, and in Italian the articles, adjectives and essere or avere. It
+  is a list of rules, not a full grammar checker: what it marks is nearly always
+  worth a look, and what it does not mark can still be wrong. On the 4,298
+  sentences of the reading texts it marks 14, all advertisements without a verb.
+  **What does it say in English?** sends the sentence to MyMemory, only when
+  tapped, and shows what a reader would understand.
+- **Your sentences** keeps the last five of each word. They sync through the
+  `reading` table, a row per word (`own:`), and two devices' lists are joined.
+
+A kept sentence for a word due in Writing is its Writing answer. No other box
+moves. The Writing exercise in a review gives the same feedback, and there you
+still decide whether the sentence works.
 
 ## Reading
 
@@ -1010,8 +1051,8 @@ It does not have the morphology engines. That matters in one place: the
 desktop can ask a gap for a specific tense or case because it can generate
 that form, whereas the phone uses the forms already stored with each sentence.
 In practice you will not notice, since gaps are stored with their answer.
-Free writing is also lighter: the phone checks that your sentence contains the
-word and leaves the grammar to you, where the desktop runs the full checker.
+Free writing is also lighter: the phone looks for the word in any of its forms
+and for a set of common mistakes, where the desktop runs the full checker.
 
 Use the phone for the walk and the desktop for the sit-down session, and they
 stay in step.

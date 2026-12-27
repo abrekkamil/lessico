@@ -32,7 +32,7 @@
     --s0:#8a94a8; --s1:#0ea5e9; --s2:#8b5cf6; --s3:#f59e0b; --s4:#10b981;
     --k-gaps:#ec4899; --k-translate:#14b8a6;
     /* one colour per study in the Progress chart, in this order */
-    --a-words:#0ea5e9; --a-reading:#e48a00; --a-practice:#14b8a6; --a-grammar:#5b5bf0; --a-songs:#ec4899;
+    --a-words:#0ea5e9; --a-reading:#e48a00; --a-practice:#14b8a6; --a-grammar:#5b5bf0; --a-songs:#ec4899; --a-use:#5f8a0a;
     --unit:#0b7a91; --challenge:#d6336c;
     --a-new:#c98a00;
     --shadow-sm:0 1px 2px rgba(20,21,43,.05);
@@ -57,7 +57,7 @@
       --warn:#fbbf24; --warn-soft:rgba(251,191,36,.15);
       --k-time:#7aaeff; --k-neg:#ff7b80; --k-aff:#4fdc9f; --k-q:#ffc34d; --k-person:#b9a4ff; --k-part:#ff94d2;
       --masc:#78aeff; --fem:#ff80ad;
-      --a-words:#4f8cff; --a-reading:#ff8a3d; --a-practice:#25c7a5; --a-grammar:#a77bff; --a-songs:#ff5c93;
+      --a-words:#4f8cff; --a-reading:#ff8a3d; --a-practice:#25c7a5; --a-grammar:#a77bff; --a-songs:#ff5c93; --a-use:#b4d94a;
       --unit:#3cc8e2; --challenge:#ff6b9a;
       --a-new:#ffd166;
       --shadow-sm:none; --shadow:none;
@@ -955,6 +955,8 @@
      YouTube will not play in a smaller one (.scaled, set by fitPlayer). */
   .song-view { --song-room:290px; }
   .song-view:not([data-mode="lyrics"]) { --song-room:410px; }
+  .song-view[data-mode="match"] { --song-room:470px; }
+  @media (max-height:700px) { .song-game .match-grid button { min-height:48px; } }
   .song-player { min-height:0; align-self:center;
     width:min(100%, calc(max(120px, 100vh - var(--song-room)) * 16 / 9)); }
   .song-player.scaled { position:relative; }
@@ -1030,7 +1032,7 @@
   .match-grid button.right { border-color:var(--good); background:var(--good-soft); color:var(--good); opacity:1; }
   .match-grid button.wrong, .order-tiles button.wrong { border-color:var(--bad); background:var(--bad-soft);
     color:var(--bad); animation:song-shake .3s; }
-  .song-next { width:100%; margin-top:12px; }
+  .song-next { width:100%; margin-top:12px; scroll-margin:14px; }
   .song-amounts { margin:4px 0 6px; }
   .song-counts { font-size:13.5px; }
   .song-timing { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:8px 10px; margin:0 0 12px;
@@ -1125,6 +1127,46 @@
   body.typing .conj-verb { margin-top:6px; }
   body.typing .conj-line { margin:6px 0 0; font-size:18px; }
   /* Fill gaps by meaning: the ways to play, and what a word just heard means */
+  /* say it and write it */
+  .use-label { margin:18px 4px 8px; }
+  .use-label + .segment { margin-bottom:8px; }
+  textarea { scroll-margin-top:10px; }
+  .use-way { margin:8px 4px 4px; font-size:14px; line-height:1.45; }
+  .use-word { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:2px 9px; font-size:19px; }
+  .use-word .muted { font-size:15px; }
+  .face .use-word + .sentence { margin-top:12px; }
+  .say-status { min-height:24px; margin:10px 4px; font-size:16px; line-height:1.45; }
+  .say-live { display:inline-block; width:10px; height:10px; margin-right:9px; border-radius:50%; background:var(--bad);
+    animation:say-live 1.1s ease-in-out infinite; }
+  @keyframes say-live { 50% { opacity:.25; } }
+  .say-answer, .own-example { display:flex; align-items:center; gap:12px; padding:13px 15px; border-radius:16px;
+    background:var(--surface); font-size:18px; line-height:1.45; }
+  .say-answer > div, .own-example > div { flex:1 1 auto; min-width:0; }
+  .say-answer .says { flex:none; display:flex; gap:7px; }
+  .say-result > button { margin-bottom:10px; }
+  .say-heard { margin:9px 4px; }
+  .said-2 { color:var(--good); font-weight:700; }
+  .said-1 { color:var(--a-new); font-weight:700; text-decoration:underline dotted; text-underline-offset:4px; }
+  .said-0 { color:var(--bad); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+  .own-idea { display:flex; align-items:center; gap:8px; margin:0 4px 10px; font-size:15px; line-height:1.4; }
+  .own-idea > div { flex:1 1 auto; min-width:0; color:var(--muted); }
+  .own-idea b { color:var(--text); white-space:nowrap; }
+  .own-idea button { flex:none; }
+  .own-report { display:flex; flex-direction:column; gap:7px; margin-top:12px; scroll-margin:12px; }
+  .own-report:empty { display:none; }
+  .own-report.old { opacity:.55; }
+  .own-report > button { align-self:flex-start; }
+  .own-note { display:flex; gap:10px; padding:10px 13px; border-radius:14px; background:var(--surface); font-size:15.5px; line-height:1.42; }
+  .own-note svg { flex:none; width:18px; height:18px; margin-top:2px; }
+  .own-note.good svg { color:var(--good); }
+  .own-note.fix { background:var(--bad-soft); }
+  .own-note.fix svg { color:var(--bad); }
+  .own-note.look svg { color:var(--a-new); }
+  .own-with { margin:8px 4px 0; }
+  .own-small { margin:0 4px; font-size:14px; }
+  .own-example { font-size:16px; }
+  .own-example .muted { font-size:14px; }
+  .item .title [lang] { white-space:normal; }
   .song-ways { margin-top:10px; font-size:14px; line-height:1.55; }
   .song-ways b { color:var(--text); }
   .gap-said:empty { display:none; }
@@ -1133,8 +1175,31 @@
   .gap-said b { color:var(--good); margin-right:4px; }
   .lyrics .lyric.unanswered .lyric-en { display:none; }
   /* Meaning: a line heard first, read after */
-  .meaning-game .gap-tools { margin:10px 0; }
-  .meaning-game .meaning-opts button { min-height:46px; padding:9px 13px; font-size:15.5px; font-weight:550; }
+  /* in a game the page is the video and the game: no list of the song's words between them */
+  .song-view:not([data-mode="lyrics"]) .song-card { display:none; }
+  .song-view:not([data-mode="lyrics"]) .song-head { margin-bottom:8px; }
+  .song-view:not([data-mode="lyrics"]) .song-head h1 { margin:0; font-size:17px; line-height:1.3; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; }
+  .song-view:not([data-mode="lyrics"]) .song-head h1 ~ * { display:none; }
+  .song-meaning-round :is(.song-head,.song-modes,.song-source,.song-video-tools,.song-timing) { display:none; }
+  .song-meaning-round .song-video:not(.playing):not(.editing) { display:none; }
+  .song-meaning-round .song-video.playing { padding:0; margin-bottom:6px; }
+  .song-meaning-round .song-player { width:min(100%, calc(var(--meaning-video, 200px) * 16 / 9)); }
+  .song-meaning-round .song-player.tall { width:auto; height:var(--meaning-video, 200px); }
+  #main:has(.song-meaning-round) { padding-top:8px; padding-bottom:8px; }
+  .song-meaning-round .meaning-game { margin:0; padding:12px; }
+  .song-meaning-round .song-stage { margin:0; }
+  .meaning-ask { display:flex; align-items:center; gap:9px; }
+  .meaning-ask h2 { flex:1 1 auto; min-width:0; margin:0; font-size:17px; }
+  .meaning-ask .muted { flex:none; font-size:12.5px; }
+  .meaning-game .gap-tools { margin:9px 0; gap:6px; }
+  .meaning-game .gap-tools button { padding:5px 11px; }
+  .meaning-game .meaning-opts { gap:7px; margin:0; }
+  .meaning-game .meaning-opts button { min-height:0; padding:8px 12px; font-size:15px; line-height:1.32; font-weight:550; }
+  .meaning-game.tight .meaning-opts { gap:5px; }
+  .meaning-game.tight .meaning-opts button { padding:6px 10px; font-size:14px; line-height:1.28; }
+  .meaning-opts button.wrong s { text-decoration-thickness:2px; }
+  .meaning-opts button.right b { font-weight:850; text-decoration:underline; text-underline-offset:3px; }
   .meaning-line { padding:10px 12px; border-radius:12px; background:var(--surface2); font-size:18px; line-height:1.5; }
   .meaning-words { margin:0 0 10px; }
   .meaning-key { display:flex; flex-wrap:wrap; gap:4px 14px; padding:8px 4px 0; font-size:14px; color:var(--muted); }
@@ -1984,6 +2049,7 @@ const ICONS = {
         '<path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/>',
   read: '<path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5"/><path d="M9 12h7M9 15.5h7M9 8.5h3"/>',
   video: '<rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m10.2 9.4 4.6 2.6-4.6 2.6z"/>',
+  mic: '<rect x="9" y="2.8" width="6" height="11.2" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2M8.8 21.2h6.4"/>',
   music: '<path d="M9 18V5.5l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
   start: '<path d="M7.5 4.5v15l12-7.5z"/>',
   grammar: '<path d="M4 5.5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v13h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4z"/>' +
@@ -2072,7 +2138,7 @@ function streak(byDay) {
    free practice and songs keep a count per day instead, filed under this
    device so that two devices never overwrite each other's day when they
    sync: studies[device][day] = { reading: [done, right], ..., at }. */
-const STUDY_KINDS = ["reading", "grammar", "sentences", "practice", "songs", "listening"];
+const STUDY_KINDS = ["reading", "grammar", "sentences", "practice", "speaking", "songs", "listening"];
 const ACTIVITY = [["words", "Words", "var(--a-words)"], ["reading", "Reading", "var(--a-reading)"],
   ["practice", "Sentences & practice", "var(--a-practice)"], ["grammar", "Grammar", "var(--a-grammar)"],
   ["songs", "Listening", "var(--a-songs)"]];
@@ -2180,10 +2246,10 @@ function recordedDays(s) {
   return days;
 }
 const dayTotal = rec => rec ? Object.values(rec).reduce((t, [d]) => t + d, 0) : 0;
-// the chart puts building sentences and free practice together
+// the chart puts building sentences, free practice and words said and written together
 // and songs listened to with song games
 const seriesOf = (rec, key) => !rec ? 0 : key === "practice"
-  ? ((rec.sentences || [0])[0] + (rec.practice || [0])[0])
+  ? ((rec.sentences || [0])[0] + (rec.practice || [0])[0] + (rec.speaking || [0])[0])
   : key === "songs" ? ((rec.songs || [0])[0] + (rec.listening || [0])[0]) : (rec[key] || [0])[0];
 /* A song keeps its best and its last score for each game. */
 const SONG_GAMES = [["meaning", "Meaning"], ["gaps", "Fill gaps"], ["lines", "Lines"], ["words", "Words"], ["match", "Match"]];
@@ -2369,7 +2435,7 @@ document.addEventListener("keydown", event => {
 });
 
 function show(nodes, buttons) {
-  stopSong();
+  stopSong(); stopVoice();
   screenVersion++;
   main.innerHTML = ""; foot.innerHTML = "";
   nodes.filter(Boolean).forEach(n => main.appendChild(n));
@@ -2734,6 +2800,16 @@ function todaysPath() {
     have: Math.min(practised, PATH_PRACTICE), goal: PATH_PRACTICE, minutes: 4,
     go: theme ? () => sentenceTopicRound(theme) : sentencePracticeScreen });
 
+  // the words known well, said and then written in a sentence
+  const ready = state.cards.filter(card => !card.suspended && usedWell(card)).length, wrote = wroteToday();
+  if (ready >= USE_WORDS || wrote) {
+    const saidToday = Object.values(isRecord(state.own) ? state.own : {}).filter(rec => doneToday(rec?.said)).length;
+    steps.push({ kind: "Speaking & writing", icon: "mic", colour: "var(--a-use)", title: `Say and write ${USE_WORDS} words`,
+      detail: wrote || saidToday ? `${saidToday} said · ${wrote} written` : "Words you know well, in your own sentences",
+      next: "Three more words, or your sentences", more: `Another ${USE_WORDS} words`,
+      have: Math.min(wrote, USE_WORDS), goal: USE_WORDS, minutes: 5, go: () => { returnTo = home; sayWriteScreen(); } });
+  }
+
   // a song or a video: either counts once it has played a minute, or with a game
   const listened = did("listening") + did("songs") > 0;
   const songs = Object.values(isRecord(state.songs) ? state.songs : {})
@@ -3081,6 +3157,7 @@ function todaySoFar(rec) {
     ["Grammar lessons", lessons, "var(--a-grammar)"],
     ["Texts read", textsReadToday(), "var(--a-reading)"],
     ["Sentences", did("sentences"), "var(--a-practice)"],
+    ["Words said and written", did("speaking"), "var(--a-use)"],
     ["Listening", Math.max(did("listening"), songsPlayedToday()), "var(--a-songs)"]];
   card.innerHTML = `<span class="num">today</span><div class="ic">${icon("bolt")}</div>` +
     `<div class="k">Today so far</div><ul>` + rows.map(([name, n, colour]) =>
@@ -3198,6 +3275,8 @@ function studyScreen() {
      "var(--a-songs)", songScreen],
     ["video", "Videos", "Follow subtitles, play games", "var(--a-songs)", videoScreen],
     ["write", "Sentences", "Put words in order", "var(--a-practice)", sentencePracticeScreen],
+    ["mic", "Say & write", ownWords().length ? `${howMany(ownWords().length, "word", "words")} used in your sentences` : "Your words, in your own sentences",
+     "var(--a-use)", () => sayWriteScreen()],
     ["play", "Free practice", "Any words, any game", "#ffd166", practiceScreen],
     ["verbs", "Conjugation", "Every person, every tense", "var(--a-grammar)", () => conjugationScreen()],
     ["table", "Grammar tables", "Every rule in colour", "var(--a-grammar)", grammarTablesScreen],
@@ -5345,6 +5424,251 @@ function evenRuns(list, size) {
     out.push(list.slice(Math.round(r * list.length / runs), Math.round((r + 1) * list.length / runs)));
   return out;
 }
+/* ------------------------------------------------ answers close together
+   Meaning asks what a line says. Four different lines would be told apart by
+   one word heard, so the wrong answers are the line's own English with a few
+   details changed: a time, a number, a thing, who does it, yes or no. With
+   three details changed as in NEAR_CODE each detail stands in two of the
+   four answers, so one detail understood still leaves two, and any two of
+   the three settle it; there is no odd one out to guess by. With two details
+   both are needed.
+   The words that can stand for each other are in NEAR_WORDS: a group a line,
+   each a word of the same kind and form, so the sentence stays a good one,
+   and far enough apart that the line's own word leaves no doubt. */
+const NEAR_CODE = { 3: [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]], 2: [[0, 0], [0, 1], [1, 0], [1, 1]] };
+// n: things that can be counted, each also in the plural
+const NEAR_NOUNS = `mother sister grandmother aunt daughter wife|father brother grandfather uncle husband
+friend neighbour colleague cousin|friend neighbor colleague cousin|teacher doctor student lawyer waiter|king prince soldier
+minute hour|hour day|day week|week month|month year|morning afternoon evening
+apple orange banana lemon pear strawberry|tomato potato onion carrot|cake pizza sandwich salad soup|breakfast lunch dinner
+school office restaurant hotel hospital church museum supermarket library theatre cinema bank pharmacy factory|bakery pharmacy bookshop supermarket
+station airport harbour|park beach square garden forest|city village island|kitchen bathroom bedroom garden|street square bridge|mountain lake river beach
+car train bus plane bike boat taxi|shirt dress jacket coat skirt sweater|hat scarf bag umbrella
+hand arm leg foot knee|book newspaper letter magazine|phone computer television radio camera|chair table bed sofa|door window|glass cup bottle plate
+key wallet ticket passport|dog cat horse bird|flower tree|song film story book|song movie story book|video episode lesson song|question answer|word sentence|conversation exercise lesson
+idea plan problem|trip holiday party wedding concert|language song game|language culture history|mistake question exercise|gift letter cake|summer winter spring autumn
+actor singer writer painter|spoon fork knife|room kitchen garden|wall floor roof|exam lesson interview|meeting lesson party|situation story place|example question story|habit problem hobby
+tradition recipe story|family school team|job house car|reason example mistake|dream fear secret|sound smell colour|beginning middle end|shop restaurant hotel|store restaurant hotel
+child parent teacher|guest neighbour friend|tourist student worker|boy girl|man woman|men women|town island|region city|country city|world city`;
+// s: the same, with one form only
+const NEAR_SAME = `Monday Tuesday Wednesday Thursday Friday Saturday Sunday|January February March April June July August September October November December
+always sometimes never rarely|usually sometimes rarely|often rarely never|tomorrow tonight|here there|before after|with without|more less|early late|together alone|inside outside|upstairs downstairs
+bread cheese meat fish rice pasta chocolate|coffee tea water milk wine beer juice|sugar salt flour butter oil|butter oil milk|eggs potatoes carrots|money time luck|rain snow wind|music sport cooking|football basketball tennis|gold silver
+two three four five six seven eight nine ten|eleven twelve thirteen fifteen sixteen eighteen|twenty thirty forty fifty sixty seventy eighty ninety|hundred thousand million|second third fourth fifth|half quarter
+red blue green yellow white black brown|sunny rainy cloudy windy|hot cold|warm cool|big small|large small|tall short|long short|new old|young old|good bad|easy difficult|simple complicated|important useful interesting strange|useful dangerous expensive
+beautiful ugly|happy sad angry tired|happy worried bored|expensive cheap|fast slow|full empty|open closed|rich poor|strong weak|quiet noisy|clean dirty|near far|hungry thirsty tired|confident nervous relaxed|bigger smaller|better worse|best worst|older younger
+common rare|famous unknown|modern ancient|serious funny|polite rude|safe dangerous|special normal|traditional modern|difficult boring|interesting boring|delicious horrible|sweet salty|light heavy|sick healthy|favourite least favourite|favorite least favorite
+everyday working|short long|many few|well badly|quickly slowly|quietly loudly|left right|north south east west|northern southern|Italian French Spanish German English|Turkish Greek French English|first last|married divorced single
+buy sell choose|buys sells chooses|bought sold found lost|buying selling choosing|find lose|finds loses|bring forget lose|brings forgets loses|brought lost sold|bringing losing forgetting|open close clean|opens closes cleans|opened closed cleaned|opening closing cleaning|love hate|loves hates|loved hated|want need|wants needs|wanted needed
+start finish|starts finishes|started finished|starting finishing|remember forget|remembers forgets|speak write|speaks writes|speaking writing|spoke wrote|spoken written|eat cook buy|eats cooks buys|eating cooking buying|live work study|lives works studies|lived worked studied|living working studying
+walk run|walks runs|walked ran|walking running|call visit help meet|calls visits helps meets|called visited helped met|calling visiting helping meeting|learn teach|learns teaches|learned taught|learning teaching|wash cook clean|washes cooks cleans|washed cooked cleaned|washing cooking cleaning
+think hope know|thinks hopes knows|can must|could should|sleep play eat|sleeping playing reading singing|slept worked played|laugh cry|laughs cries|laughed cried|laughing crying|send receive|sends receives|sent received|come go|comes goes|came went
+arrives leaves|arrived left|arrive leave|win lose|won lost|ask answer|smile cry|smiled cried|smiling crying|asked answered|mix cut wash|cut mix|add remove|adds removes|added removed|happy proud tired`;
+// phrases: read before the single words
+const NEAR_PHRASES = `at home/at work/at school|last week/last month/last year|last night/last week|next week/next month/next year|every day/every week/every Sunday|every morning/every evening/every Sunday
+this morning/this evening/this afternoon|in the morning/in the evening/in the afternoon|a lot of/very few|in front of/behind/next to|under the/on the/behind the|sit down/stand up|sits down/stands up|sat down/stood up|sitting down/standing up|most of the/some of the|too much/too little|on foot/by bus/by car|by train/by plane/by car
+nice to meet you/nice to see you again|good morning/good evening|a long time/a short time|long ago/recently|for the first time/for the last time|of course/of course not|for example/on the other hand|at the end/at the beginning|in the end/at first|from time to time/every day
+all day/all morning/all week|the day before yesterday/last month|on the left/on the right|to the left/to the right|wakes up/goes to bed|woke up/went to bed|get up/go to bed|gets up/goes to bed|got up/went to bed|get married/get divorced|got married/got divorced|turn on/turn off|turns on/turns off|turned on/turned off
+I like/I don't like|I love/I hate|I think/I hope|I know/I don't know|I remember/I don't remember|you know/you don't know|we know/we don't know|it's true/it's not true|that's true/that's not true|see you tomorrow/see you tonight/see you on Sunday|have to/want to|has to/wants to|had to/wanted to|once/twice`;
+const NEAR_PLURAL = { man: "men", woman: "women", child: "children", foot: "feet", knife: "knives", city: "cities" };
+const nearPlural = word => NEAR_PLURAL[word] || (/(?:s|sh|ch|x|to)$/.test(word) ? word + "es" : /[^aeiou]y$/.test(word) ? word.slice(0, -1) + "ies" : word + "s");
+let nearIndex = null;
+function nearWords() {
+  if (nearIndex) return nearIndex;
+  nearIndex = new Map();
+  const add = (words, kind) => words.forEach(word => {
+    const key = word.toLowerCase(), had = nearIndex.get(key) || { kind, alts: [] };
+    if (words.length === 2 && kind !== "noun" && kind !== "nouns") had.opposite = true;
+    for (const other of words) if (other !== word && !had.alts.includes(other)) had.alts.push(other);
+    nearIndex.set(key, had);
+  });
+  const groups = text => text.split(/[|\n]/).map(row => row.trim()).filter(Boolean);
+  for (const row of groups(NEAR_PHRASES)) add(row.split("/"), "phrase");
+  for (const row of groups(NEAR_NOUNS)) {
+    const words = row.split(" ");
+    add(words, "noun");
+    if (!/^men /.test(row)) add(words.map(nearPlural), "nouns");
+  }
+  for (const row of groups(NEAR_SAME)) add(row.replace(/least favou?rite/, m => m.replace(" ", "_")).split(" ").map(w => w.replace("_", " ")), "word");
+  nearIndex.get("old").alts = ["new"];                  // an old card is not a young one
+  return nearIndex;
+}
+// where a word only looks like the one in its group
+const NEAR_THERE = /^(?!\s+(?:to (?:the|a|my|our|your|his|her|their|[A-Z])|into|out)\b)/;
+const NEAR_SPEECH = /^(?!\s+(?:to|with|about|in|[A-Z]))/, NEAR_CLOSE = /^\s+(?:to|by|friend)/i;
+const NEAR_NOT = {
+  write: NEAR_SPEECH, writes: NEAR_SPEECH, writing: NEAR_SPEECH, wrote: NEAR_SPEECH, written: NEAR_SPEECH, speak: NEAR_SPEECH, speaks: NEAR_SPEECH, speaking: NEAR_SPEECH, spoke: NEAR_SPEECH, spoken: NEAR_SPEECH, close: NEAR_CLOSE,
+  second: /^\s+(?:hand|time)/i, right: /^(?:\s+(?:now|away|there|here|up|after)|[,.!?])/i, left: /./, well: /^(?:\s*[,.]|\s+done)/i, like: /./, can: /^\s*of\b/i,
+  // cut the apples into pieces: nothing else is done into pieces
+  cut: /\b(?:into|in half|in two|off|out)\b/i, cuts: /\b(?:into|in half|in two|off|out)\b/i, cutting: /\b(?:into|in half|in two|off|out)\b/i,
+  open: /^\s*(?:$|[,.])/, light: /./, free: /^\s+(?:time|of)/i, kind: /./, old: /^\s+(?:man|men|wom|people|lad|friend)/i, before: /^\s*(?:$|[,.!?])/, after: /^\s*(?:$|[,.!?]|all\b)/i,
+  walk: /./, answer: /./, visit: /^\s+to\b/i, call: /^\s+(?:it|this|him\s+\w+o)\b/i, called: /^\s+(?:[A-Z"“']|the\b|a\b)/, first: /^\s+(?:of|name)\b/i, once: /^(?!\s+(?:a|an|every)\b|\s*(?:$|[,.!?]))/i, second_: /./,
+  put: /^\s+(?:on|in)\b/i, take: /./, come: NEAR_THERE, comes: NEAR_THERE, came: NEAR_THERE, go: NEAR_THERE, goes: NEAR_THERE, went: NEAR_THERE,
+  find: /^\s+out\b/i, found: /^\s+out\b/i, start: /^\s+(?:to|\w+ing)\b/i, started: /^\s+(?:to|\w+ing)\b/i, starts: /^\s+(?:to|\w+ing)\b/i, starting: /^\s+(?:to|\w+ing)\b/i,
+  finish: /^\s+\w+ing\b/i, learn: /^\s+(?:to|how|about|that|from|more)\b/i, learned: /^\s+(?:to|how|about|that|from)\b/i, learning: /^\s+(?:to|how|about|that|from)\b/i, learns: /^\s+(?:to|how|about|from)\b/i,
+  think: /^\s+(?:of|about)\b/i, know: /^\s+(?:how|what|where|who|why|when|the|him|her|them|a|\w+\s+well)\b/i, knows: /^\s+(?!that)/i, hope: /./, remember: /^\s+(?:to)\b/i,
+  live: /^\s+(?:a|music|on)\b/i, living: /^\s+(?:room|in\s+a)\b/i, work: /^\s*(?:$|[,.])/, works: /^\s*of\b/i, study: /./, play: /./, cooking: /./, cook: /^\s*(?:$|[,.])/, 'on the': /^(?!\s+(?:table|chair|bed|sofa|desk|box|shelf|bench|roof|bridge|car|tree|fridge)\b)/i, 'under the': /^(?!\s+(?:table|chair|bed|sofa|desk|box|bench|bridge|car|tree)\b)/i, 'behind the': /^(?!\s+(?:door|house|chair|sofa|desk|car|tree|table)\b)/i,
+  'at home': /^\s+(?:in|with)\b/i, 'i think': /^\s+(?:of|about)\b/i, 'i know': /^\s+(?:how|what|where)\b/i, 'i like': /^\s+to\b/i, 'at first': /./, long: /^\s+(?:ago|as|time)\b/i,
+  short: /^\s+of\b/i, with: /^\s+(?:it|them|that|this|a\s+lot)\b/i, more: /^\s+(?:or\b|\w+(?:ful|ive|ous|ant|ent|able|ing|al|ic|lar|lt|ed)\b)/i, less: /^\s+(?:\w+(?:ful|ive|ous|ant|ent|able|ing|al|ic|lar|lt|ed))\b/i,
+  time: /./, music: /^\s+(?:school|teacher)/i, orange: /^\s+\w/i, square: /^\s+met/i, days: /./, here: /^\s+(?:is|are|it|you|we|I)\b/i, there: /^(?:'|’|\s+(?:is|are|was|were|will|has|have|had|isn|aren|wasn|weren|would|could|can|must|should|used)\b)/i,
+  good: /^\s+(?:morning|evening|night|afternoon|luck|at|idea|bye)\b/i, many: /^\s+(?:thanks|of)\b/i, few: /./, half: /./, quarter: /./, hot: /^\s+dog/i, one: /./, sport: /./, story: /^\s+of/i, table: /./, letter: /^\s+of/i, summer: /^\s+holiday/i,
+  different: /^\s*(?:$|from|\w*s?\s+(?:kinds|types|ways))/i, same: /^\s+(?:time|as|way)\b/i, happy: /^\s+(?:birthday|new|to|christmas|holiday)/i, new: /^\s+(?:year|york|zealand)/i, small: /^\s+talk/i, big: /^\s+(?:deal|ben)/i, hundred: /^\s+and/i, english: /^\s+(?:channel)/i,
+  answered: /./, asked: /./, ask: /./, want: /^\s+to\b/i, wants: /^\s+to\b/i, wanted: /^\s+to\b/i, need: /^\s+to\b/i, needs: /^\s+to\b/i, needed: /^\s+to\b/i, arrives: /./, arrived: /./, arrive: /./, leaves: /./, opened: /^\s+up/i,
+  best: /^\s+(?:wishes|friend)/i, better: /^\s+to\b/i, bring: /^\s+(?:about|up|you|me|us|him|her)\b/i, brought: /^\s+(?:about|up|you|me|us|him|her)\b/i, meeting: /./, meet: /^\s+(?:at|in|on|each|up|again)\b/i, met: /^\s+(?:at|in|on|each|up|again)\b/i, help: /^\s+(?:you|me|us|them|him|her|to|with)\s*\w/i, helps: /./, helped: /^\s+(?:you|me|us|them|him|her)\s+\w/i,
+};
+const NEAR_BARE = /^(?![\s\S]*\b(?:the|my|our|your|his|her|their)\s+$)/i, NEAR_THING = /\b(?:a|the|\w+(?:ing|ful|ous)|big|small|little|his|her|my|your)\s+$/i;
+const NEAR_NOT_BEFORE = {
+  cook: /\b(?:the|a|as)\s+$/i, cooks: /\bthe\s+$/i, words: /\bother\s+$/i, word: /\bother\s+$/i, trip: /./, days: /./, story: /\bshort\s+$/i, smoke: /./, talks: /./,
+  second: /\b(?:a|one|per|for a)\s+$/i, day: /\b(?:one|every|some|per|of the|all|each|a)\s+$/i, year: /\b(?:new|per)\s+$/i, morning: /\b(?:good|this|every|the next)\s+$/i, afternoon: /\b(?:good|this)\s+$/i, evening: /\b(?:good|this|every)\s+$/i,
+  call: /\b(?:a|the|phone)\s+$/i, start: /\b(?:the|a)\s+$/i, finish: /\bthe\s+$/i, love: /\b(?:in|with|of|for|my|the|true|a)\s+$/i, need: /\b(?:in|the)\s+$/i, sleep: /\b(?:to|of|the|my|your|enough)\s+$/i, work: /\b(?:to|at|the|my|your|his|her|of|hard|for|this|good)\s+$/i, help: /\b(?:the|your|my|for|with|of)\s+$/i,
+  long: /\b(?:how|as|so|a)\s+$/i, alone: /\blet\s+$/i, always: /\b(?:not|n't)\s+$/i, never: /\b(?:have|has|'ve|'s|not|had)\s+$/i, often: /\b(?:how|not|more)\s+$/i, much: /./, well: /\b(?:as|oh|very|so)\s+$/i, before: /\b(?:never|ever|day|night|week|years?|the)\s+$/i, more: /\b(?:once|any|no|even|much|some|two|one|never|the)\s+$/i,
+  left: /./, same: /^$/, city: /\bin the\s+$/i, water: /\b(?:the)\s+$/i, open: /\b(?:the)\s+$/i, free: /\b(?:for|feel)\s+$/i, here: /\b(?:from|over|right)\s+$/i, there: /\b(?:from|over|right|out|been)\s+$/i, exercise: /\b(?:do|physical)\s+$/i, can: /\b(?:the|a)\s+$/i, with: /\b(?:start|begin|agree|help|deal|filled|full|covered|satisfied|happy|wrong|love|beginning|together|along|busy)\w*\s+$/i,
+  run: /\bthe\s+$/i, second_: /./, play: /./, few: /\ba\s+$/i, may: /./, march: /\b(?:the|a|to)\s+$/i, first: NEAR_BARE, last: NEAR_BARE, smile: NEAR_THING, cry: NEAR_THING, laugh: NEAR_THING, good: /\bas\s+$/i, best: /\b(?:do|my|your|his|her|their|our)\s+$/i, better: /\b(?:get|feel|even)\s+$/i, find: /^$/, book: /\bto\s+$/i, head: /\bthe\s+$/i, hands: /./, hand: /./, years: /\b\w+\s+$/i, end: /./, middle: /./, beginning: /./, place: /\btak\w+\s+$/i,
+  watch: /./, live: /^$/, time: /./, room: /\bliving\s+$/i, story: /^$/, walked: /^$/, mix: /\ba\s+$/i, cut: /\ba\s+$/i, wash: /\bthe\s+$/i, visit: /\b(?:a|the|to)\s+$/i, think: /\b(?:n't|not|do you)\s+$/i, know: /\b(?:n't|not|to|you|let me)\s+$/i, live_: /./,
+};
+const NEAR_NUMBERS = /(?<![\d:.,])\b(\d{1,4})\b(?![\d:.,]*\d|%|°|(?:st|nd|rd|th)\b|\s*[ap]\.?m\b|[–-])/g;
+// verbs whose plain form shows that I, you, we, they do something now
+const NEAR_VERBS = new Set(("be have do say go get make know think take see come want look use find give tell work call try ask need feel become leave put mean keep let begin help talk turn start show hear play run move like live believe hold bring " +
+  "happen write sit stand lose pay meet learn understand watch follow stop speak read spend open walk buy win teach remember love wait send stay fall cut reach eat drink cook sleep arrive finish visit travel prefer hope hate wash clean close study listen sing dance swim drive wear wake enjoy miss forget choose add mix prepare order celebrate").split(" "));
+/* Yes made no, or no made yes, once: the first verb that shows it. Not in a
+   question, where "Don't you want" asks the same thing. */
+function nearNot(text) {
+  if (/\?|\b(?:any\w*|ever|yet|either|neither|nor|unless|only|just|never|without|nobody|nothing|no one|even)\b|, (?:isn|aren|don|doesn|didn|won|haven|hasn|have|has|is|are|do|does|will)\b/i.test(text)) return null;
+  const NO = { is: "isn't", are: "aren't", was: "wasn't", were: "weren't", can: "can't", could: "couldn't", will: "won't", would: "wouldn't", should: "shouldn't", must: "must not" };
+  const m = /\b(is|are|was|were|can|could|will|would|should|must)(n't| not)?\b(?!')/.exec(text.replace(/’/g, "'"));
+  const short = /\b(I|you|we|they|he|she|it|that)'(m|re|ll|s)( not)?\b/i.exec(text.replace(/’/g, "'"));
+  const dont = /\b(I|you|we|they) (don't |do not )?([a-z]+)\b/i.exec(text.replace(/’/g, "'"));
+  const no = /\b(can't|cannot|won't|isn't|aren't|wasn't|weren't|couldn't|wouldn't|shouldn't)\b/i.exec(text.replace(/’/g, "'"));
+  const found = [];
+  if (no) { const yes = { "can't": "can", cannot: "can", "won't": "will", "isn't": "is", "aren't": "are", "wasn't": "was", "weren't": "were", "couldn't": "could", "wouldn't": "would", "shouldn't": "should" }[no[0].toLowerCase()];
+    found.push({ at: no.index, size: no[0].length, alts: [yes] }); }
+  else if (m) found.push({ at: m.index, size: m[0].length, alts: [m[2] ? m[1] : NO[m[1].toLowerCase()]] });
+  if (short) {
+    const [all, who, end, not] = short;
+    found.push({ at: short.index, size: all.length, alts: [end === "ll" ? `${who} won't` : not ? `${who}'${end}` : `${who}'${end} not`] });
+  }
+  if (dont && NEAR_VERBS.has(dont[3].toLowerCase()) && !/^(?:be)$/.test(dont[3]))
+    found.push({ at: dont.index, size: dont[0].length, alts: [dont[2] ? `${dont[1]} ${dont[3]}` : `${dont[1]} don't ${dont[3]}`] });
+  found.sort((a, b) => a.at - b.at);
+  const first = found[0];
+  // at the head of a sentence "Is it" would be a question; "how they don't read" says nothing
+  if (!first || /\b(?:how|what|why|where|who|whose|which|than|as|if)\b[^,.;:]*$/i.test(text.slice(0, first.at)) || (first.at === 0 && /^(?:is|are|was|were|can|could|will|would|should|must|don't)/i.test(text))) return null;
+  return { ...first, kind: "not" };
+}
+/* Who does it: I, you, we and they share their verb forms (and am, are).
+   He and she are left alone, as Italian and Turkish often leave them open. */
+function nearWho(text) {
+  const t = text.replace(/’/g, "'");
+  const m = /(?<![\w'])(I|we|they)('m|'re|'ll|'ve| am| are| was| were)?(?= [a-z]|,)/.exec(t.replace(/^(We|They)\b/, x => x.toLowerCase()));
+  if (!m || /\b(?:myself|ourselves|themselves|each other|let's)\b/i.test(t)) return null;
+  const [all, who, end = ""] = m, others = ["I", "we", "they"].filter(other => other !== who);
+  const be = { I: { "'m": "'m", "'re": "'m", " am": " am", " are": " am", " was": " was", " were": " was" },
+    we: { "'m": "'re", "'re": "'re", " am": " are", " are": " are", " was": " were", " were": " were" } };
+  be.they = be.we;
+  return { at: m.index, size: all.length, kind: "who", alts: others.map(other => other + (be[other][end] ?? end)) };
+}
+function nearSpots(text, things = []) {
+  const index = nearWords(), spots = [], taken = [];
+  const free = (at, size) => taken.every(([a, b]) => at + size <= a || at >= b);
+  const put = spot => { if (free(spot.at, spot.size)) { taken.push([spot.at, spot.at + spot.size]); spots.push(spot); } };
+  const plain = text.replace(/’/g, "'"), low = plain.toLowerCase();
+  for (const [key, { kind, alts, opposite }] of index) {
+    if (kind !== "phrase") continue;
+    let at = low.indexOf(key);
+    while (at >= 0) {
+      if (!/[\w']/.test(low[at - 1] || " ") && !/[\w']/.test(low[at + key.length] || " ")) {
+        if (!NEAR_NOT[key]?.test(plain.slice(at + key.length))) put({ at, size: key.length, kind: "phrase", alts, opposite });
+        break;
+      }
+      at = low.indexOf(key, at + 1);
+    }
+  }
+  for (const m of plain.matchAll(/[A-Za-z]+(?:'[a-z]+)?/g)) {
+    const word = m[0].toLowerCase();
+    let hit = index.get(word);
+    // no group of its own: a thing of this video, among its other things
+    if (!hit && things.includes(word) && things.length > 3) hit = { kind: "thing", alts: things.filter(other => other !== word) };
+    if (!hit || hit.kind === "phrase") continue;
+    const before = plain.slice(0, m.index), after = plain.slice(m.index + m[0].length);
+    if (/[-/]$/.test(before) || /^[-/]/.test(after)) continue;                      // well-known, 24-hour
+    if (NEAR_NOT[word]?.test(after) || NEAR_NOT_BEFORE[word]?.test(before)) continue;
+    // a capital inside the sentence is a name, unless its group is written so (Monday, Italian)
+    if (/^[A-Z]/.test(m[0]) && !/(?:^|[.!?]["”]?\s|["“])$/.test(before) && !/^[A-Z]/.test(hit.alts[0])) continue;
+    // a thing after "the", "my", "in a": the others fit there too; bare ("at school") they may not
+    if (/^(?:noun|thing)$/.test(hit.kind) && !/\b(?:the|a|an|my|your|his|her|our|their|this|that|every|each|another|first|last|next|new|old|big|small|good|beautiful|favou?rite|of|whole|long|short|great|little|nice|best|one|no|some|any|other|Italian|Turkish|easy|difficult|important|breakfast|lunch|dinner)\s+$/i.test(before) && !/^(?:breakfast|lunch|dinner)$/.test(word)) continue;
+    put({ at: m.index, size: m[0].length, kind: hit.kind, alts: hit.alts, opposite: hit.opposite });
+  }
+  for (const m of plain.matchAll(NEAR_NUMBERS)) {
+    const n = +m[1];
+    if (n < 2 || (n > 200 && (n < 1000 || n > 2100))) continue;
+    put({ at: m.index, size: m[1].length, kind: "number", alts: n > 1500 ? [n + 10, n - 10, n + 20] .map(String) : n > 20 ? [n + 10, n - 10, n + 20].map(String) : [n + 2, n + 5, Math.max(1, n - 1)].map(String) });
+  }
+  const no = nearNot(text), who = nearWho(text);
+  if (no) put(no);
+  if (who) put(who);
+  return spots.sort((a, b) => a.at - b.at);
+}
+const NEAR_RANK = { phrase: 5, number: 5, noun: 4, nouns: 4, word: 4, not: 3, who: 3, thing: 2 };
+// the text with some spots changed: [[spot, which of its alts]]
+function nearWrite(text, changes) {
+  let out = "", at = 0;
+  const parts = [];
+  const add = (piece, changed) => { if (piece) parts.push([piece, changed]); };
+  for (const [spot, alt] of [...changes].sort((a, b) => a[0].at - b[0].at)) {
+    const was = text.slice(spot.at, spot.at + spot.size);
+    let now = alt === null ? was : spot.alts[alt];
+    let head = text.slice(at, spot.at);
+    if (alt !== null && (/^[A-Z]/.test(was) && !/^I\b/.test(was) || /(?:^|[.!?:]\s|["“‘«(]\s?)$/.test(text.slice(0, spot.at))))
+      now = now[0].toUpperCase() + now.slice(1);
+    if (alt !== null) head = head.replace(/\b([Aa])n?(\s+)$/, (m, a, gap) =>
+      a + (/^(?:[aeio]|u(?!ni|se|su)|hour)/i.test(now) ? "n" : "") + gap);
+    add(head, false); add(now, true);
+    at = spot.at + spot.size;
+  }
+  add(text.slice(at), false);
+  return parts;
+}
+/* Four answers for a line, the first of them right, each a list of parts
+   [text, is a detail that changes]; or null when too little can be changed. */
+function nearAnswers(text, things = [], random = Math.random) {
+  const spots = nearSpots(text, things);
+  const pick = list => list[Math.floor(random() * list.length)];
+  const mixed = [...spots].map(spot => [spot, NEAR_RANK[spot.kind] + random() * 1.5]).sort((a, b) => b[1] - a[1]).map(([spot]) => spot);
+  const chosen = [];
+  // spread over the line, so the whole of it has to be followed
+  while (chosen.length < 3 && mixed.length) {
+    const far = spot => chosen.length ? Math.min(...chosen.map(other => Math.abs(other.at - spot.at))) / text.length : 0;
+    mixed.sort((a, b) => (NEAR_RANK[b.kind] + 6 * far(b)) - (NEAR_RANK[a.kind] + 6 * far(a)));
+    const next = mixed.shift();
+    // "not bad" says much the same as "good": no yes-and-no beside a pair of opposites
+    if (chosen.some(spot => next.kind === "not" ? spot.opposite : spot.kind === "not" && next.opposite)) continue;
+    // two values of one group ("two" and "four", a mother and a sister) could meet
+    const alts = next.alts.map((alt, i) => i).filter(i => !new RegExp(`\\b${next.alts[i].replace(/[^\w ']/g, ".")}\\b`, "i").test(text));
+    if (alts.length) chosen.push({ ...next, use: alts });
+  }
+  if (chosen.length >= 2) {
+    const code = NEAR_CODE[chosen.length], use = chosen.map(spot => pick(spot.use));
+    return code.map(row => nearWrite(text, chosen.map((spot, i) => [spot, row[i] ? use[i] : null])));
+  }
+  const only = chosen[0];
+  if (!only || only.kind === "thing" || only.use.length < 3) return null;
+  const three = [...only.use].sort(() => random() - 0.5).slice(0, 3);
+  return [nearWrite(text, [[only, null]]), ...three.map(i => nearWrite(text, [[only, i]]))];
+}
+/* The things a video or a song talks about: single words after the, a, my …
+   that the dictionary has as nouns. */
+function nearThings(texts, nouns) {
+  const found = new Set();
+  for (const text of texts)
+    for (const m of text.matchAll(/\b(?:the|a|an|my|your|his|her|our|their|this|that)\s+([a-z]{3,})\b(?!['-])/g))
+      if (nouns.has(m[1]) && !/s$/.test(m[1])) found.add(m[1]);
+  return [...found];
+}
+// how many details of a line can be changed: 0 to 3
+const nearDetails = (text, things) => {
+  const answers = nearAnswers(text, things, () => 0.5);
+  return answers ? new Set(answers.flatMap(parts => parts.map(([, changes], i) => changes ? i : -1))).size - (answers[0].every(([, changes]) => changes) ? 0 : 1) : 0;
+};
 
 async function openSong(record, { gapMode } = {}) {
   const view = screenVersion, request = ++songRequest;
@@ -6015,8 +6339,19 @@ async function openSong(record, { gapMode } = {}) {
   const MODES = [["lyrics", isVideo ? "Subtitles" : "Lyrics"], ["meaning", "Meaning"], ["gaps", "Fill gaps"], ["order", "Order"], ["match", "Match"]];
   const modes = el("div", "segment song-modes");
   const modeButtons = MODES.map(([id, label]) => modes.appendChild(button(label, "", () => setMode(id))));
+  // a Meaning round has the page to itself: the video, the line, its answers
+  let refitMeaning = null;
+  function leaveMeaningRound() {
+    if (refitMeaning) window.removeEventListener("resize", refitMeaning);
+    refitMeaning = null;
+    if (!songView.classList.contains("song-meaning-round")) return;
+    songView.classList.remove("song-meaning-round");
+    foot.replaceChildren(...songFooter);
+    primaryButton = null;
+  }
   function setMode(id, level) {
     leaveWordOrder();
+    leaveMeaningRound();
     playbackRate(1);
     refreshGapChoices = null;
     songView.dataset.mode = id;
@@ -6062,6 +6397,12 @@ async function openSong(record, { gapMode } = {}) {
     }
   }
   // the end of a game: how it went, the words to look at again, once more
+  // the button that goes on: it comes under the game, so the page moves up to show it
+  function inSight(label, act) {
+    const next = button(label, "primary song-next", act);
+    requestAnimationFrame(() => next.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+    return next;
+  }
   function gameOver(box, title, how, missed, again, score) {
     if (score) logSong(record, score.game, score.right, score.total);
     box.replaceChildren(el("h2", "", esc(title)), el("div", "song-score", how));
@@ -6133,7 +6474,7 @@ async function openSong(record, { gapMode } = {}) {
         paintChoices(updated, lyricFingerprint(updated));
       };
       paintChoices();
-      status.append(el("h2", "", "Fill the gaps"),
+      status.append(el("h2", "", "Fill the gaps"), start,
         el("div", "muted", "A word is missing from each line, your words first. " +
           (!timed ? "Fill them in from the top." : videoReady
             ? `The ${noun} starts again and waits at the end of a line for its word.`
@@ -6142,8 +6483,7 @@ async function openSong(record, { gapMode } = {}) {
             : "With the song's video playing here, it waits at the end of a line for its word.")),
         ...(book ? [el("div", "muted song-ways", "<b>Pick the meaning:</b> the four choices are in English, so hearing " +
           "the word is not enough, you have to understand it.<br><b>Pick the word</b> and <b>Type it</b> " +
-          "train the ear and the spelling.")] : []),
-        start);
+          "train the ear and the spelling.")] : []));
       stage.replaceChildren(status);
       return;
     }
@@ -6492,49 +6832,61 @@ async function openSong(record, { gapMode } = {}) {
         intro();
       }));
       box.replaceChildren(heading,
-        el("div", "muted", "Listen to a line without seeing it, then choose what it means. After that you see the words. " +
-          `${MEANING_ROUND} lines a round.` + (videoHere() ? "" : isX || !speech ? "" : " The phone's voice reads the lines, as no video is playing here.")),
+        el("div", "muted", "Listen to a line, then choose what it means. The four answers differ only in a few details, " +
+          `so listen to all of it. ${MEANING_ROUND} lines a round.` + (videoHere() ? "" : isX || !speech ? "" : " The phone's voice reads the lines, as no video is playing here.")),
         el("div", "song-counts muted", [done.length && `${done.length} of ${all.length} lines understood at the first try.`,
           missed.length && `${count(missed.length, "line", "lines")} missed last time, so ${missed.length === 1 ? "it comes" : "they come"} first.`]
           .filter(Boolean).join(" ")),
-        ...(problem ? [el("div", "warm", esc(problem))] : []), start);
+        ...(problem ? [el("div", "warm", esc(problem) + (book ? " Until then, <b>Pick the meaning</b> in Fill gaps works: " +
+          "it uses the app's own dictionary." : ""))] : []), start);
+      if (problem && book) start.append(button("Pick the meaning", "soft", () => setMode("gaps", "meaning")));
     }
 
+    /* The lines of a round: those missed last time first, then the next ones.
+       Their English comes a few lines at a time, and only lines with two or
+       more details to change are asked while there are enough of them. */
     async function startRound(missed, done) {
       const known = new Set([...missed, ...done].map(x => x.key));
       let fresh = all.filter(x => !known.has(x.key));
       if (!missed.length && !fresh.length) { keepOrder("meaning", [], []); fresh = all; }
-      let picks = [...missed.slice(0, MEANING_ROUND / 2).map(x => ({ ...x, again: true })), ...fresh].slice(0, MEANING_ROUND);
+      const queue = [...missed.slice(0, MEANING_ROUND / 2).map(x => ({ ...x, again: true })), ...fresh];
       box.replaceChildren(heading, el("div", "muted", "Getting the English of these lines…"));
-      let problem = "";
-      try { await englishFor(picks.map(x => lines[x.i].text)); }
-      catch (error) { problem = error.message; }
-      if (!box.isConnected) return;
-      // a line with no English, or one the translation left as it was, cannot be asked
-      const clear = x => { const said = english.get(lines[x.i].text); return said && foldText(said) !== foldText(lines[x.i].text); };
-      picks = picks.filter(clear);
-      const others = all.filter(clear);
-      if (!picks.length || others.length < 4) return intro(problem || "The English of these lines is not here yet. Try again in a moment.");
-      playRound(picks, others);
+      const picks = [], thin = [];
+      let problem = "", things = [];
+      for (let at = 0; at < queue.length && picks.length < MEANING_ROUND; at += 10) {
+        const batch = queue.slice(at, at + 10);
+        // once it fails, the lines translated before can still be asked
+        if (!problem) try { await englishFor(batch.map(x => lines[x.i].text)); }
+        catch (error) { problem = error.message; }
+        if (!box.isConnected) return;
+        things = nearThings([...english.values()], dictionaryThings());
+        for (const x of batch) {
+          const said = english.get(lines[x.i].text);
+          // a line with no English, or one the translation left as it was, cannot be asked
+          if (!said || foldText(said) === foldText(lines[x.i].text)) continue;
+          const details = nearDetails(said, things);
+          if (details >= 2 && said.length <= 140) picks.push(x);
+          else if (details) thin.push(x);
+        }
+      }
+      const round = [...picks, ...thin].slice(0, MEANING_ROUND)
+        .sort((a, b) => (b.again ? 1 : 0) - (a.again ? 1 : 0) || a.i - b.i);
+      if (round.length) return playRound(round, things);
+      // only lines too short to ask are left: from the top again
+      if (!problem && done.length) { keepOrder("meaning", [], []); return startRound([], []); }
+      intro(problem || `The lines of this ${noun} are too short for this game.`);
+    }
+    // the English words the dictionary has as nouns
+    function dictionaryThings() {
+      if (book) book.things = book.things || new Set(Object.values(book.dict).filter(entry => /^noun/.test(entry[1]))
+        .flatMap(entry => entry[0].split(";").map(sense => sense.trim().toLowerCase())).filter(sense => /^[a-z]+$/.test(sense)));
+      return book?.things || new Set();
     }
 
-    function playRound(picks, others) {
+    function playRound(picks, things) {
       let r = 0, clean = 0;
       const slips = [];
       const said = x => english.get(lines[x.i].text);
-      // lines of about the same length, one of them from close by when it can be
-      function choices(x) {
-        const taken = new Set([foldText(said(x))]), out = [x], size = said(x).length;
-        const take = list => { for (const y of list) {
-          if (taken.has(foldText(said(y)))) continue;
-          taken.add(foldText(said(y))); out.push(y); return;
-        } };
-        const near = others.filter(y => y !== x && y.key !== x.key);
-        take(shuffle(near.filter(y => Math.abs(y.i - x.i) <= 4)));
-        const alike = shuffle(near).sort((a, b) => Math.abs(said(a).length - size) - Math.abs(said(b).length - size));
-        for (let n = 0; n < 6 && out.length < 4; n++) take(shuffle(alike.slice(0, 6 + n * 4)));
-        return shuffle(out.slice(0, 4));
-      }
       function question() {
         const x = picks[r], text = lines[x.i].text;
         let tries = 0, helped = false, done = false;
@@ -6575,23 +6927,30 @@ async function openSong(record, { gapMode } = {}) {
         const verdict = el("div", "feedback left");
         verdict.setAttribute("aria-live", "polite");
         const list = el("div", "opts meaning-opts");
-        const buttons = choices(x).map(y => {
-          const choice = button(esc(said(y)), "", () => {
+        // the line's own English, and three with some of its details changed
+        const answers = nearAnswers(said(x), things);
+        const buttons = shuffle(answers.map((parts, n) => ({ parts, right: n === 0 }))).map(({ parts, right }) => {
+          const choice = button(esc(parts.map(([piece]) => piece).join("")), "", () => {
             if (done) return;
-            if (y === x) return settle(true);
+            if (right) return settle(true);
             choice.classList.add("wrong"); choice.disabled = true;
             if (++tries >= 2) return settle(false);
             verdict.textContent = "Not that one. Listen once more.";
             hear();
           });
-          choice.dataset.right = y === x ? "1" : "";
+          choice.dataset.right = right ? "1" : "";
+          // afterwards: what was so in the line, and what was not
+          choice.explain = () => {
+            choice.innerHTML = `<span>${parts.map(([piece, changes], k) => !changes ? esc(piece)
+              : piece === answers[0][k]?.[0] ? `<b>${esc(piece)}</b>` : `<s>${esc(piece)}</s>`).join("")}</span>`;
+          };
           list.appendChild(choice);
           return choice;
         });
         const tools = el("div", "gap-tools");
         const slower = button("Slower", "soft small", () => hear(0.75));
         const show = button("Show the words", "ghost small", () => { helped = true; showWords(); show.remove(); });
-        tools.append(button(icon("start") + "Hear the line", "soft small", () => hear()), slower, show);
+        tools.append(button(icon("start") + "Hear it", "soft small", () => hear()), slower, show);
         function settle(right) {
           done = true;
           const first = right && !tries && !helped;
@@ -6599,27 +6958,55 @@ async function openSong(record, { gapMode } = {}) {
           logStudy("songs", 1, first ? 1 : 0);
           rememberOrder("meaning", x.key, first);          // saves
           noteChange(1500);
-          for (const choice of buttons) { choice.disabled = true; if (choice.dataset.right) choice.classList.add("right"); }
+          for (const choice of buttons) {
+            choice.disabled = true;
+            if (choice.dataset.right) choice.classList.add("right");
+            else if (!choice.classList.contains("wrong")) { choice.remove(); continue; }
+            choice.explain();
+          }
           show.remove();
           showWords();
           verdict.innerHTML = first ? '<b class="good">Understood.</b> Hear it again while you read it.'
             : right ? '<b class="good">Right.</b> Hear it again while you read it.'
             : '<b class="bad">Not this time.</b> The green one is what it means. Hear it again while you read it.';
-          const next = button(r + 1 < picks.length ? "Next line" : "See how it went", "primary song-next", () => {
+          const next = button(r + 1 < picks.length ? "Next line" : "See how it went", "primary grow", () => {
             wordClipWhenReady = null;
             if (++r < picks.length) return question();
             playbackRate(1);
+            leaveMeaningRound();
             finish();
           });
-          box.append(next);
-          requestAnimationFrame(() => next.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+          foot.replaceChildren(back, next);
+          primaryButton = next;
+          main.scrollTo({ top: 0, behavior: "smooth" });
         }
-        box.replaceChildren(el("div", "song-word-meta",
-            `<span class="song-word-progress">${r + 1}/${picks.length}</span>` +
-            (x.again ? '<span class="muted">Missed last time</span>' : "")),
-          el("h2", "", "Listen. What does it mean?"), tools, words, list, verdict);
-        requestAnimationFrame(() => showLine(box, true));
+        const back = button("Back", "back", () => setMode("meaning"));
+        box.replaceChildren(el("div", "meaning-ask",
+            `<span class="song-word-progress">${r + 1}/${picks.length}</span><h2>What does it mean?</h2>` +
+            (x.again ? '<span class="muted">Missed before</span>' : "")), tools, words, list, verdict);
+        songView.classList.add("song-meaning-round");
+        foot.replaceChildren(back, ...(timed ? [controls] : []));
+        primaryButton = null;
+        if (!refitMeaning) window.addEventListener("resize", refitMeaning = fitMeaning);
+        fitMeaning();
+        main.scrollTop = 0;
         hear(1, true);
+      }
+      /* All four answers in sight: the video gives up height for them, down to
+         a small one, and then the answers their letter size. */
+      function fitMeaning() {
+        if (!box.isConnected || !songView.classList.contains("song-meaning-round")) return;
+        const frame = video.querySelector(".song-player");
+        const room = () => {
+          const edge = getComputedStyle(main);
+          return main.clientHeight - parseFloat(edge.paddingTop) - parseFloat(edge.paddingBottom) -
+            (songView.offsetHeight - (frame ? frame.offsetHeight : 0));
+        };
+        box.classList.remove("tight");
+        if (!frame) { box.classList.toggle("tight", room() < 0); return; }
+        const least = 112, most = frame.classList.contains("tall") ? 300 : main.clientWidth * 9 / 16;
+        if (room() < least) box.classList.add("tight");
+        songView.style.setProperty("--meaning-video", `${Math.round(Math.max(least, Math.min(most, room())))}px`);
       }
       function finish() {
         logSong(record, "meaning", clean, picks.length, { trackActivity: false });
@@ -6794,13 +7181,13 @@ async function openSong(record, { gapMode } = {}) {
       const start = el("div", "song-game-start");
       start.append(words, verses);
       intro.append(el("h2", "", `Put the ${noun} in order`),
-        el("div", "muted", `Words: one line at a time, its words shuffled, built again as it is ${spoken}. ` +
-          `Lines: a few lines${isVideo ? " in a row" : " of a verse"}, shuffled, tapped in the order they are ${spoken}. ` +
-          `Lines ${spoken} again, and lines of one or two words, are left out. What you miss comes ` +
-          `back first next time, and what you get right waits, so each round goes on into the ${noun}.`),
-        el("div", "label", `How much of the ${noun} a round`), amounts, counts, memo, restart, start);
-      if (timed) start.before(el("div", "label", "Word-order playback"),
+        el("div", "label", `How much of the ${noun} a round`), amounts, start, counts, memo, restart);
+      if (timed) intro.append(el("div", "label", "Word-order playback"),
         wordPlaybackToggle(playback, value => { playback = value; }));
+      intro.append(el("div", "muted song-ways", `<b>Words of a line:</b> its words shuffled, built again as it is ${spoken}.<br>` +
+        `<b>${isVideo ? "A few lines" : "Lines of a verse"}:</b> shuffled, tapped in the order they are ${spoken}.<br>` +
+        `Lines ${spoken} again, and lines of one or two words, are left out. What you miss comes ` +
+        `back first next time, and what you get right waits, so each round goes on into the ${noun}.`));
       paint();
       return stage.replaceChildren(intro);
     }
@@ -6842,7 +7229,7 @@ async function openSong(record, { gapMode } = {}) {
           linesAll += set.length;
           linesRight += set.length - slips.size;
           rememberOrder("lines", key, !slipped);
-          tiles.replaceWith(button(r + 1 < rounds.length ? "Next lines" : "See how it went", "primary song-next", () => {
+          tiles.replaceWith(inSight(r + 1 < rounds.length ? "Next lines" : "See how it went", () => {
             r++;
             if (r < rounds.length) round();
             else gameOver(box, "Put the lines in order", `<b>${linesRight} of ${linesAll}</b> lines in place at the ` +
@@ -7137,7 +7524,7 @@ async function openSong(record, { gapMode } = {}) {
           for (const done of [other.choice, choice]) { done.classList.add("right"); done.disabled = true; }
           playSpan(lines[item.i].time - 0.2, lineEnd(item.i) + 0.3);
           if (--left) return;
-          grid.after(button(r + 1 < rounds.length ? "Next words" : "See how it went", "primary song-next", () => {
+          grid.after(inSight(r + 1 < rounds.length ? "Next words" : "See how it went", () => {
             r++;
             if (r < rounds.length) return round();
             const missed = chosen.filter(x => x.missed);
@@ -8379,58 +8766,946 @@ function viewTranslate(card, intoNative) {
   if (!intoNative) sayAuto(row.it);
 }
 
+/* A sentence of one's own accepted, or not: the Writing steps, 7 days apart. */
+function acceptWriting(card, ok = true) {
+  card.updated_at = nowStr();
+  logReview(card, "produce", ok);
+  if (!ok) {
+    card.stage = 2; card.mbox = LEVEL2_TOP; card.due = plusDays(1);
+    return { message: "Back to level 2 for more practice.", moved: null };
+  }
+  card.prod = (card.prod || 0) + 1;
+  if (card.prod >= 3) {
+    card.stage = 4; card.due = plusDays(45); card.prod = 0;
+    return { message: "Mastered. It leaves the due queue; use Free practice anytime.", moved: "level" };
+  }
+  card.due = plusDays(WRITING_DAYS);
+  return { message: `Accepted: ${card.prod} of 3 towards mastered. The next one ${inDays(WRITING_DAYS)}.`, moved: null };
+}
 function viewProduce(card) {
   let done = false;
   const meta = metaLine("Writing \u00b7 your own sentence");
   const prompt = el("div", "prompt", withArticle(card));
   const sub = el("div", "sub", esc(card.en));
-  const editor = el("textarea");
-  editor.rows = 3; editor.placeholder = "write a sentence using this word";
-  const report = el("div", "feedback left");
-
+  const checking = () => {
+    foot.replaceChildren(button("Check", "primary grow", check));
+    primaryButton = foot.lastChild;
+  };
+  const box = ownSentenceBox(card, books[speechLang()], checking);
   function check() {
     if (done) return;
-    const text = editor.value.trim();
-    if (!text) return;
-    done = true;
-    editor.blur();
-    editor.readOnly = true;
-    const has = usesWord(text, card.w);
-    report.innerHTML = has
-      ? '<span class="good">The word is there.</span> Does it say what you meant?'
-      : `<span class="bad">Your sentence does not contain ${esc(card.w)}.</span>`;
-    if (card.ex) report.innerHTML += `<br><span class="muted">For reference: ${esc(card.ex)}</span>`;
+    const seen = box.look();
+    if (!seen) return;
     offerDetails(card);
-    foot.innerHTML = "";
-    foot.appendChild(button("Not quite", "grow", () => settle(false)));
-    if (has) foot.appendChild(button("That works", "primary grow", () => settle(true)));
+    foot.replaceChildren(...[button("Not quite", "", () => settle(false)),
+      button("Change it", "soft", () => { checking(); box.field.focus({ preventScroll: true }); }),
+      seen.has ? button("That works", "primary grow", () => settle(true, seen.text)) : null].filter(Boolean));
+    primaryButton = foot.querySelector("button.primary");
   }
-  function settle(ok) {
+  function settle(ok, text) {
+    done = true;
     lastMiss = !ok;
-    if (practising) {
-      const message = practiceNote(card, ok);
-      report.innerHTML += `<br><span class="accent">${esc(message)}</span>`;
-      return finish(card, message, ok, null);
-    }
-    card.updated_at = nowStr();
-    logReview(card, "produce", ok);
-    let message;
-    if (!ok) {
-      card.stage = 2; card.mbox = LEVEL2_TOP; card.due = plusDays(1);
-      message = "Back to level 2 for more practice.";
-    } else {
-      card.prod = (card.prod || 0) + 1;
-      if (card.prod >= 3) { card.stage = 4; card.due = plusDays(45); card.prod = 0;
-        message = "Mastered. It leaves the due queue; use Free practice anytime."; }
-      else { card.due = plusDays(WRITING_DAYS);
-        message = `Accepted: ${card.prod} of 3 towards mastered. The next one ${inDays(WRITING_DAYS)}.`; }
-    }
-    report.innerHTML += `<br><span class="accent">${esc(message)}</span>`;
-    finish(card, message, ok, card.stage === 4 ? "level" : null);
+    if (ok) keepOwn(card, text);
+    if (practising) return finish(card, practiceNote(card, ok), ok, null);
+    const { message, moved } = acceptWriting(card, ok);
+    finish(card, message, ok, moved);
   }
-  show([meta, withSay(faceCard([prompt, sub], "compact"), wordText(card)), answerWithLetters(editor), report],
-       [button("Check", "primary grow", check)]);
+  show([meta, withSay(faceCard([prompt, sub], "compact"), wordText(card)), answerWithLetters(box.field), box.report], []);
+  checking();
   sayAuto(wordText(card));
+}
+
+/* ------------------------------------------- a look at your own sentence
+   What the app can see by itself in a sentence written with a word: words it
+   knows with other letters, Italian articles and endings against the noun,
+   the verb against its pronoun, the time word against the tense, Turkish
+   vowel harmony. Each rule speaks only when it is sure: over the 4,000
+   sentences of the app's own texts they stay silent. What they do not see,
+   they do not call right. */
+const foldLetters = word => foldText(word).replace(/ı/g, "i");
+const words1 = text => text.trim().split(/\s+/);
+const IT_ESSERE = /^(?:andat|venut|uscit|arrivat|tornat|partit|nat|entrat|rimast|diventat|cadut)[oaie]$/;
+const IT_AVERE = /^(?:mangiat|parlat|comprat|lavorat|studiat|dormit|bevut|cucinat|giocat|guardat|ascoltat|telefonat|visitat|lett|scritt|dett)[oaie]$/;
+const IT_FAMILY = new Set(words1("madre padre sorella fratello figlio figlia nonno nonna zio zia cugino cugina marito moglie nipote"));
+const IT_SKIP = new Set(words1("non ci vi mi ti si lo la li le ne anche sempre spesso già ancora oggi ieri domani poi ora adesso mai però invece solo quasi"));
+const IT_WHO = { io: 0, tu: 1, lui: 2, lei: 2, noi: 3, voi: 4, loro: 5 };
+const IT_ENDS = [/(?:o|ò|ei)$/, /i$/, /(?:[aeàèòé]|ì)$/, /mo$/, /te$/, /no$/];
+const IT_SAY = ["-o", "-i", "-a or -e", "-iamo", "-ate, -ete or -ite", "-ano or -ono"];
+const IT_NOT_ADJ = new Set(words1("vicino lontano solo molto poco tanto troppo quanto proprio certo sicuro primo ultimo stesso altro tutto destro sinistro lungo pronto secondo"));
+const IT_BOTH = /(?:ista|ante|ente|collega|nipote|atleta|artista|ospite|cantante|parente|autista)$/;       // il or la, by who it is
+const IT_TIMES = new Set(words1("sera mattina notte settimana volta estate domenica giorno pomeriggio mattino anno mese inverno sabato lunedì venerdì"));
+const TR_WHO = { ben: 0, sen: 1, biz: 3, siz: 4, onlar: 5 };
+const TR_PAST = "[dt][ıiuü]", TR_WILL = "[ae]c[ae]";
+const TR_ENDS = [["yorum", 0], ["yorsun", 1], ["yorsunuz", 4], ["yoruz", 3], ["yorlar", 5], ["yor", 2],
+  [`${TR_WILL}ğ[ıi]m`, 0], [`${TR_WILL}ks[ıi]n`, 1], [`${TR_WILL}ks[ıi]n[ıi]z`, 4], [`${TR_WILL}ğ[ıi]z`, 3], [`${TR_WILL}kl[ae]r`, 5], [`${TR_WILL}k`, 2],
+  [`${TR_PAST}m`, 0], [`${TR_PAST}n`, 1], [`${TR_PAST}n[ıiuü]z`, 4], [`${TR_PAST}k`, 3], [`${TR_PAST}l[ae]r`, 5], [TR_PAST, 2]]
+  .map(([end, who]) => [new RegExp(`${end}$`, "u"), who]);
+const TR_SAY = ["-m", "-n", "", "-z or -k", "-z"];
+// loans that take front endings after a back vowel
+const TR_FRONT = new Set(words1("saat harf hal rol gol kalp festival alkol kontrol petrol hayal ideal normal dikkat seyahat hakikat tabiat ihtimal misal meşgul usul sanat hat emlak terminal sinyal santral itfaiye kabul mahsul"));
+
+/* The words the app knows, by form: from the texts, the word list and the verb tables. */
+function sentenceKit(lang, book, verbs, cards) {
+  const lemmas = new Map(), known = new Set(), folded = new Map(), tenses = new Map();
+  const low = text => text.toLocaleLowerCase(lang).replace(/’/g, "'");
+  const core = new Set(), verbForms = new Map();
+  let regular = false;                                   // forms made by rule, not met in a text
+  const learn = word => {
+    if (!regular) core.add(word);
+    if (known.has(word)) return;
+    known.add(word);
+    const key = foldLetters(word);
+    if (!folded.has(key)) folded.set(key, word);
+  };
+  const learnText = text => { for (const m of low(text).matchAll(/\p{L}+/gu)) learn(m[0]); };
+  const link = (surface, lemma) => {
+    if (!lemmas.has(surface)) lemmas.set(surface, new Set());
+    lemmas.get(surface).add(lemma);
+  };
+  const dict = book?.dict || {};
+  if (lang === "it") learnText("né sé dà dì là lì sì tè può più già giù ciò così cioè perché poiché affinché benché ed ad");
+  for (const lemma of Object.keys(dict)) { learnText(lemma); link(low(lemma), lemma); }
+  for (const t of book?.texts || []) {
+    for (const [surface, lemma] of Object.entries(t.words || {})) { learnText(surface); link(low(surface), lemma); }
+    for (const para of t.p || []) for (const [sentence] of para) learnText(sentence);
+  }
+  for (const card of cards || []) {
+    learnText(card.w || ""); learnText(card.ex || "");
+    for (const s of card.sentences || []) learnText(s.it || "");
+  }
+  for (const verb of verbs || []) for (const [tense, forms] of Object.entries(verb.forms)) forms.forEach((form, who) => {
+    const last = low(form).split(" ");
+    last.forEach(learn);
+    if (!form || last.length > 1 || tense === "imperative") return;
+    if (!tenses.has(last[0])) tenses.set(last[0], []);
+    tenses.get(last[0]).push({ verb, tense, who });
+  });
+  const pos = lemma => (dict[lemma] || [])[1] || "";
+  const only = (word, kind) => { const all = lemmas.get(word); return !!all && [...all].every(l => kind.test(pos(l))); };
+  const stems = new Set();
+  regular = true;
+  if (lang === "it") for (const lemma of Object.keys(dict)) {
+    // the regular forms of each verb, and the endings of nouns and adjectives
+    const verb = /^(\p{L}+)(are|ere|ire)(si)?$/u.exec(lemma + "") || /^(\p{L}+)(ar|er|ir)(si)$/u.exec(lemma);
+    if (/verb$/.test(pos(lemma)) && verb) {
+      const [, stem, end] = verb, a = end[0], s2 = /[cg]$/.test(stem) && a === "a" ? stem + "h" : stem, si = stem.replace(/i$/, "");
+      const f = a === "a" ? si.replace(/([cg])$/, stem.endsWith("i") ? "$1" : "$1h") + "er" : stem + a + "r";
+      for (const x of ["o", a === "a" ? "a" : "e", a === "a" ? "ano" : "ono", a + "te", a + "vo", a + "vi", a + "va", a + "vamo", a + "vate", a + "vano",
+        a === "a" ? "ando" : "endo", a + "re", ...["o", "a", "i", "e"].map(v => (a === "e" ? "ut" : a + "t") + v),
+        ...(a === "i" ? ["isco", "isci", "isce", "iscono"] : [])]) learn(stem + x);
+      for (const x of ["i", "iamo", "ino"]) learn(s2.replace(/i$/, "") + x);
+      if (a === "a") [stem + "o", s2.replace(/i$/, "") + "i", stem + "a", s2.replace(/i$/, "") + "iamo", stem + "ate", stem + "ano"]
+        .forEach((form, who, present) => { if (!verbForms.has(form)) verbForms.set(form, { lemma, who, present }); });
+      else for (const x of ["o", "i", "e", "iamo", a + "te", "ono", ...(a === "i" ? ["isco", "isci", "isce", "iscono"] : [])])
+        if (!verbForms.has(stem + x)) verbForms.set(stem + x, { lemma });
+      for (const x of ["ò", "ai", "à", "emo", "ete", "anno", "ei", "esti", "ebbe", "emmo", "este", "ebbero"]) learn(f + x);
+      for (const x of ["mi", "ti", "si", "ci", "vi", "lo", "la", "li", "le", "ne"]) learn(stem + a + "r" + x);
+    } else if (/noun|adjective|number/.test(pos(lemma))) {
+      const w = low(lemma), stem = w.slice(0, -1);
+      if (/[oae]$/.test(w)) for (const v of ["o", "a", "i", "e"]) { learn(stem + v); if (/[cg]$/.test(stem) && /[ie]/.test(v)) learn(stem + "h" + v); if (/i$/.test(stem)) learn(stem.slice(0, -1) + v); }
+      learn(stem + "amente"); learn(w + "mente");
+      for (const v of ["o", "a", "i", "e"]) learn(stem + "issim" + v);
+    }
+  } else for (const lemma of Object.keys(dict)) {
+    const w = low(lemma), stem = /verb$/.test(pos(lemma)) && !/adverb/.test(pos(lemma)) ? w.replace(/m[ae]k$/, "") : w;
+    if (stem.length < 2) continue;
+    stems.add(stem);
+    if (/[kpçt]$/.test(stem)) stems.add(stem.slice(0, -1) + { k: "ğ", p: "b", ç: "c", t: "d" }[stem.at(-1)]);
+    if (/[ae]$/.test(stem)) stems.add(stem.slice(0, -1));
+    if (/[^aeıioöuü][ıiuü][^aeıioöuü]$/.test(stem)) stems.add(stem.slice(0, -2) + stem.at(-1));      // şehir, şehri
+  }
+  return { lang, dict, lemmas, known, core, folded, tenses, verbForms, pos, only, low, stems };
+}
+/* Whether the word is in the sentence in any of its forms: cucino for
+   cucinare, gidiyorum for gitmek, vado for andare. */
+function usesForm(kit, text, word) {
+  if (usesWord(text, word)) return true;
+  if (!kit) return false;
+  const tokens = sentenceTokens(kit, text).map(x => x.w.replace(/'$/, ""));
+  return answerForms(word).some(form => {
+    const w = kit.low(form).trim();
+    if (!w || w.includes(" ")) return false;
+    const stems = [];
+    if (kit.lang === "it") { const m = /^(\p{L}{3,}?)(?:[aei]re|[aei]rsi)$/u.exec(w); if (m) stems.push(m[1].replace(/i$/, "")); }
+    else {
+      const verb = w.replace(/m[ae]k$/, ""), base = verb.length > 1 ? verb : w;
+      stems.push(base);
+      if (/[kpçt]$/.test(base)) stems.push(base.slice(0, -1) + { k: "ğ", p: "b", ç: "c", t: "d" }[base.at(-1)]);
+      if (/[ae]$/.test(base) && base !== w) stems.push(base.slice(0, -1));
+      if (/[^aeıioöuü][ıiuü][^aeıioöuü]$/.test(base)) stems.push(base.slice(0, -2) + base.at(-1));
+    }
+    return tokens.some(t => [...kit.lemmas.get(t) || []].some(l => kit.low(l) === w) ||
+      (kit.tenses.get(t) || []).some(f => f.verb.lemma === w) || kit.verbForms.get(t)?.lemma === w ||
+      stems.some(stem => stem.length > 1 && t.startsWith(stem) && t.length <= stem.length + 12));
+  });
+}
+function sentenceTokens(kit, text) {
+  // "l'acqua" is an article and a word; a Turkish name keeps its ending ("Ankara'da")
+  const re = kit.lang === "it" ? /\p{L}+['’]?/gu : /\p{L}+(?:['’]\p{L}+)?/gu;
+  return [...text.matchAll(re)].map(m => ({ raw: m[0], w: kit.low(m[0]), at: m.index, end: m.index + m[0].length,
+    first: m.index === 0 || /[.!?:]["”»]?\s+["“«]?$/.test(text.slice(0, m.index)) || /^["“«‘]$/.test(text.slice(0, m.index).trim()) }));
+}
+function oneApart(a, b) {                  // one letter changed, added, left out, or two swapped
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  let j = 0; while (j < Math.min(a.length, b.length) - i && a.at(-1 - j) === b.at(-1 - j)) j++;
+  const x = a.slice(i, a.length - j), y = b.slice(i, b.length - j);
+  return x.length <= 1 && y.length <= 1 || (x.length === 2 && x === y[1] + y[0]);
+}
+/* Notes on a sentence, the surest first: {kind: "fix" or "look", say: html}. */
+function sentenceNotes(kit, text) {
+  const notes = [], t = sentenceTokens(kit, text), b = x => `<b>${esc(x)}</b>`;
+  const fix = (from, to, why) => notes.push({ kind: "fix", from, to, say: `${b(from)} → ${b(to)}${why ? `: ${why}` : ""}` });
+  const look = say => notes.push({ kind: "look", say });
+  const next = (i, gap = /^\s+$/) => t[i + 1] && (t[i].w.endsWith("'") ? text.slice(t[i].end, t[i + 1].at) === "" || gap.test(text.slice(t[i].end, t[i + 1].at)) : gap.test(text.slice(t[i].end, t[i + 1].at))) ? t[i + 1] : null;
+  const unknown = [];
+  // the letters of each word
+  for (const x of t) {
+    const w = x.w.replace(/'.*$/, "");
+    if (kit.known.has(w) || w.length < 2 || (/^\p{Lu}/u.test(x.raw) && !x.first) || /'/.test(x.raw.slice(0, -1))) continue;
+    const from = least => [...Array(Math.max(0, w.length - 1)).keys()].some(n => w.length - n >= least && kit.stems.has(w.slice(0, w.length - n)));
+    const same = kit.folded.get(foldLetters(w));
+    // aldi for aldı: after a back vowel the ending has no dot
+    const dotted = kit.lang === "tr" && same && [...w].some((c, n) => (c === "i" && same[n] === "ı" || c === "ü" && same[n] === "u") && /[aıou][^eiöü]*$/.test(w.slice(0, n)));
+    if (kit.lang === "tr" && !dotted && from(3)) continue;
+    if (same) {
+      if (!/[âîû]/.test(same + w)) fix(x.raw, /^\p{Lu}/u.test(x.raw) ? same[0].toLocaleUpperCase(kit.lang) + same.slice(1) : same, "mind the letters");
+      continue;
+    }
+    if (kit.lang === "tr" && from(2)) continue;
+    // fatta beside fatto, vent' for venti, quel and signor cut short
+    if (kit.lang === "it" && (["o", "a", "i", "e"].some(v => kit.core.has(w + v) || (/[oaie]$/.test(w) && w.length > 3 && kit.core.has(w.slice(0, -1) + v))) || kit.core.has(w + "lo"))) continue;
+    // one letter from a word it knows: asked, not corrected
+    const near = w.length >= 4 && !/^\p{Lu}/u.test(x.raw) ? [...kit.core].filter(k => k[0] === w[0] && k.length >= 4 && oneApart(k, w)) : [];
+    unknown.push({ w: x.raw, near: near.length <= 4 ? near.slice(0, 2) : [] });
+  }
+  if (kit.lang === "it") italianNotes(kit, text, t, { fix, look, next });
+  if (kit.lang === "tr") turkishNotes(kit, text, t, { fix, look, next });
+  // a word put right by a rule is not asked about as well
+  const fixed = notes.filter(n => n.kind === "fix").flatMap(n => n.from.split(" "));
+  return { notes: notes.sort((a, c) => (a.kind === "fix" ? 0 : 1) - (c.kind === "fix" ? 0 : 1)), unknown: unknown.filter(u => !fixed.includes(u.w)) };
+}
+const IT_DEF = { il: "ms", lo: "ms", la: "fs", i: "mp", gli: "mp", le: "fp", "l'": "s", un: "ms", uno: "ms", una: "fs", "un'": "fs" };
+function italianArticle(word) {
+  if (IT_DEF[word]) return { prep: "", art: word, one: /^un/.test(word) };
+  const m = /^(de|ne|a|da|su)(l|llo|ll'|lla|i|gli|lle)$/.exec(word);
+  return m ? { prep: m[1], art: { l: "il", llo: "lo", "ll'": "l'", lla: "la", i: "i", gli: "gli", lle: "le" }[m[2]], one: false } : null;
+}
+const italianJoin = (prep, art) => prep ? prep + { il: "l", lo: "llo", "l'": "ll'", la: "lla", i: "i", gli: "gli", le: "lle" }[art] : art;
+function italianNotes(kit, text, t, { fix, look, next }) {
+  const start = w => /^(?:[aeiouàèéìòù]|h[aeiou])/.test(w) ? "vowel" : /^(?:s[^aeiou]|z|gn|ps|pn|x|y)/.test(w) ? "hard" : "";
+  // a noun's gender and number, when the dictionary leaves no doubt
+  const noun = w => {
+    let lemma = kit.only(w, /^noun$/) && kit.lemmas.get(w).size === 1 ? [...kit.lemmas.get(w)][0] : "";
+    // a plural the texts do not have: gatti, from gatto
+    if (!kit.lemmas.has(w)) lemma = [[/i$/, "o"], [/i$/, "e"], [/e$/, "a"], [/hi$/, "o"], [/he$/, "a"]].filter(([end]) => end.test(w))
+      .map(([end, was]) => w.replace(end, was)).find(l => kit.pos(l) === "noun") || "";
+    if (!lemma) return null;
+    const art = (kit.dict[lemma] || [])[2] || "", base = kit.low(lemma);
+    if (/pl/.test(art) || /^(?:i|gli|le)\b/.test(art) || /\s/.test(lemma)) return null;
+    const fixed = !/[aeo]$/.test(base) || ["foto", "auto", "moto", "bici", "radio", "cinema", "euro", "video"].includes(base);
+    let g = /^(?:il|lo)\b/.test(art) || /\(m/.test(art) ? "m" : /^la\b/.test(art) || /\(f/.test(art) ? "f"
+      : /o$/.test(base) && !fixed ? "m" : /(?:ione|a)$/.test(base) && !/(?:ma|ta)$/.test(base) ? "f" : "";
+    if (IT_BOTH.test(base)) g = "";
+    // la commessa under commesso, le braccia under braccio: another word than the plain plural
+    if (base !== w && !(/[oe]$/.test(base) ? /i$/ : g === "f" ? /e$/ : /i$/).test(w)) return null;
+    return { lemma, g, n: fixed ? "" : base === w ? "s" : "p", w };
+  };
+  const def = (g, n, w) => n === "p" ? (g === "f" ? "le" : start(w) ? "gli" : "i") : start(w) === "vowel" ? "l'" : g === "f" ? "la" : start(w) ? "lo" : "il";
+  const undef = (g, w) => g === "f" ? (start(w) === "vowel" ? "un'" : "una") : start(w) === "hard" ? "uno" : "un";
+  const said = (art, w) => art + (art.endsWith("'") ? "" : " ") + w;
+  const isVerb = x => !!x && (kit.tenses.has(x.w) || (kit.lemmas.has(x.w) ? kit.only(x.w, /(?:^|[^d])verb$/) : kit.verbForms.has(x.w)));
+  const gn = { m: "masculine", f: "feminine" }, OWN = /^(?:mi|tu|su|nostr|vostr)(?:o|a|ei|oi|uoi|i|e)$/;
+  const ownGN = w => /ie$|e$/.test(w) ? "fp" : /i$/.test(w) ? "mp" : /a$/.test(w) ? "fs" : "ms";
+  const own = (w, g, n) => /str/.test(w) ? w.slice(0, 5) + { ms: "o", fs: "a", mp: "i", fp: "e" }[g + n]
+    : w.slice(0, 2) + { ms: "o", fs: "a", mp: w[0] === "m" ? "ei" : "oi", fp: "e" }[g + n];
+  t.forEach((x, i) => {
+    const art = italianArticle(x.w), y = next(i), z = y && next(i + 1);
+    // a la, di il: one word in Italian
+    const joined = y && /^(?:di|a|da|in|su)$/.test(x.w) && IT_DEF[y.w] && !/^un/.test(y.w) && z &&
+      italianJoin({ di: "de", in: "ne" }[x.w] || x.w, y.w);
+    if (joined) return fix(`${x.raw} ${y.raw}`, joined, "the two are written as one");
+    // il zio, un studente, i amici: these three are never pronouns, so any word shows it
+    if (art && y && !italianArticle(y.w) && /^(?:il|un|i|del|al|dal|nel|sul|dei|ai|dai|nei|sui)$/.test(x.w) && !noun(y.w) && !OWN.test(y.w) && /^\p{Ll}/u.test(y.raw)) {
+      const from = start(y.w), good = x.w === "un" ? (from === "hard" && "uno") : art.art === "il" ? from && italianJoin(art.prep, from === "hard" ? "lo" : "l'") : from && italianJoin(art.prep, "gli");
+      if (good) return fix(`${x.raw} ${y.raw}`, said(good, y.raw), "because of the letters that follow");
+    }
+    if (art && y && italianArticle(y.w)) return;                        // mi dai una mano
+    if (art && y && OWN.test(y.w)) {
+      // the article, the owner and the thing: la mia casa
+      const thing = z && noun(z.w), o = ownGN(y.w), g = thing?.g || o[0], n = thing?.g && thing.n || o[1];
+      if (!art.one && !art.prep && thing && n === "s" && IT_FAMILY.has(thing.lemma)) fix(`${x.raw} ${y.raw} ${z.raw}`, `${own(y.w, g, n)} ${z.raw}`, "one person of the family goes without the article");
+      else {
+        const good = art.one ? (n === "s" ? undef(g, own(y.w, g, n)) : x.w) : italianJoin(art.prep, def(g, n, own(y.w, g, n)));
+        if (good !== x.w || own(y.w, g, n) !== y.w) {
+          const family = thing && n === "s" && IT_FAMILY.has(thing.lemma) && !art.one;
+          fix(`${x.raw} ${y.raw}`, family ? `${{ de: "di", ne: "in", a: "a", da: "da", su: "su", "": "" }[art.prep]} ${own(y.w, g, n)}`.trim() : said(good, own(y.w, g, n)),
+            thing?.g ? `${esc(z.raw)} is ${gn[g]}${n === "p" ? ", plural" : ""}` : "both take the same ending");
+        }
+      }
+    } else if (!art && OWN.test(x.w) && y && noun(y.w)?.g && !(i && (italianArticle(t[i - 1].w) || /^(?:pront|car|amor)/.test(t[i - 1].w)))) {
+      const thing = noun(y.w);
+      if (thing.n && own(x.w, thing.g, thing.n) !== x.w) fix(`${x.raw} ${y.raw}`, `${own(x.w, thing.g, thing.n)} ${y.raw}`, `${esc(y.raw)} is ${gn[thing.g]}${thing.n === "p" ? ", plural" : ""}`);
+      else if (i === 0 && thing.n === "s" && !IT_FAMILY.has(thing.lemma) && isVerb(t[2])) fix(`${x.raw} ${y.raw}`, said(def(thing.g, "s", x.w), `${x.w} ${y.raw}`), "a thing you own takes the article too");
+      else if (thing.n === "p" && i && !isVerb(t[i - 1]) && /^(?:con|per|di|a|da|in|su|e|tra|fra)$/.test(t[i - 1].w)) {
+        const prep = { di: "de", in: "ne", a: "a", da: "da", su: "su" }[t[i - 1].w], good = def(thing.g, "p", x.w);
+        fix(`${t[i - 1].raw} ${x.raw}`, `${prep ? italianJoin(prep, good) : `${t[i - 1].raw} ${good}`} ${x.raw}`, "with more than one, the article stays");
+      }
+    } else if (/^quest[oaie]$/.test(x.w) && y && noun(y.w)?.g && noun(y.w).n) {
+      const { g, n } = noun(y.w), good = "quest" + { ms: "o", fs: "a", mp: "i", fp: "e" }[g + n];
+      if (good !== x.w) fix(`${x.raw} ${y.raw}`, `${good} ${y.raw}`, `${esc(y.raw)} is ${gn[g]}${n === "p" ? ", plural" : ""}`);
+    } else if (art && y) {
+      const thing = noun(y.w);
+      // "gli domanda", "la porta": a pronoun and a verb
+      if (!thing || (x.w === "gli" && thing.n === "s") || (/^(?:lo|la|le|gli|l')$/.test(x.w) && ["are", "ere", "ire"].some(end => kit.dict[y.w.slice(0, -1) + end]))) return;
+      let good = null, why = "";
+      if (art.one) {
+        if (thing.n === "p") return;
+        const g = thing.g || (x.w === "una" || x.w === "un'" ? "f" : "m");
+        good = undef(g, y.w);
+        why = good === x.w ? "" : thing.g && IT_DEF[x.w][0] !== thing.g ? `${esc(y.raw)} is ${gn[g]}` : start(y.w) ? "because of the letter that follows" : "";
+      } else {
+        const g = thing.g || (/^(?:la|le)$/.test(art.art) ? "f" : "m"), was = IT_DEF[art.art], n = thing.n || (/p$/.test(was) ? "p" : "s");
+        good = italianJoin(art.prep, def(g, n, y.w));
+        why = thing.g && was.length === 2 && was[0] !== g ? `${esc(y.raw)} is ${gn[g]}` : !was.endsWith(n) ? `${esc(y.raw)} is ${n === "p" ? "plural" : "one"}` : "because of the letter that follows";
+      }
+      if (good && good !== x.w) fix(`${x.raw}${x.w.endsWith("'") ? "" : " "}${y.raw}`, said(good, y.raw), why);
+    }
+  });
+  // an adjective in -o, -a, -i, -e with its noun: la casa rossa, la casa è bella
+  const adjective = w => {
+    const m = /^(\p{L}+?)(h?)([oaie])$/u.exec(w);
+    if (!m) return null;
+    const base = m[1] + "o";
+    return (kit.dict[base] || [])[1]?.startsWith("adjective") && !IT_NOT_ADJ.has(base) ? { stem: m[1], v: m[3] } : null;
+  };
+  t.forEach((x, i) => {
+    const thing = noun(x.w);
+    if (!thing?.g || !thing.n || (/^\p{Lu}/u.test(x.raw) && !x.first)) return;
+    let k = i + 1;
+    // "a casa contenti": without an article before it the ending may be someone else's
+    if (!i || !(italianArticle(t[i - 1].w) || OWN.test(t[i - 1].w) || /^(?:quest|quell|due|tre|quattro|cinque|sei|dieci|molt|tant|alcun|un)/.test(t[i - 1].w) || adjective(t[i - 1].w))) return;
+    const is = next(i)?.w === (thing.n === "s" ? "è" : "sono");
+    if (is) {
+      const from = i && OWN.test(t[i - 1].w) ? i - 2 : i - 1, art = from >= 0 && italianArticle(t[from].w);
+      if (!(art && !art.prep || (from < i - 1 && from < 0)) || IT_TIMES.has(thing.lemma) || (from > 0 && !/[,.;]\s*$/.test(text.slice(0, t[from].at)))) return;
+      k++;
+      while (t[k] && /^(?:molto|troppo|così|più|anche|sempre|abbastanza|davvero|già|ancora|tanto|meno)$/.test(t[k].w)) k++;
+    }
+    const y = t[k] && /^\s+\p{Ll}/u.test(text.slice(t[k - 1].end, t[k].at + 1)) ? adjective(t[k].w) : null;
+    const v = { ms: "o", fs: "a", mp: "i", fp: "e" }[thing.g + thing.n];
+    if (!y || y.v === v || (y.v === "e" && kit.known.has(y.stem + "e") && !kit.known.has(y.stem + "o"))) return;
+    if (!is && t[k + 1] && /^(?:di|in|a|da|e|per|con)$/.test(t[k + 1].w) && y.v === "o") return;
+    fix(t[k].raw, y.stem + (/[cg]$/.test(y.stem) && /[ie]/.test(v) ? (v === "e" || /(?:an|c|l|r)[cg]$/.test(y.stem) ? "h" : "") : "") + v, `${esc(x.raw)} is ${gn[thing.g]}${thing.n === "p" ? ", plural" : ""}`);
+  });
+  // the verb with its pronoun
+  t.forEach((x, i) => {
+    const who = IT_WHO[x.w];
+    if (who === undefined || (i && /^(?:con|per|a|ad|da|di|tra|fra|su|come|secondo|che|e|ed|o|né|se|senza|verso|la|il|i|le|quanto|di|affinché|ogni)$/.test(t[i - 1].w)) || /^(?:e|ed|o|due|tre|quattro|stess|e)$/.test(t[i + 1]?.w || "")) return;
+    let k = i + 1;
+    while (t[k] && k < i + 5 && IT_SKIP.has(t[k].w) && next(k - 1)) k++;
+    const y = t[k];
+    if (!y || !/^\s+$/.test(text.slice(t[k - 1].end, y.at))) return;
+    // noi cucina: cucina is a room too, but not right after io, tu, noi
+    const both = k === i + 1 && who !== 2 && who < 4 && kit.verbForms.get(y.w)?.present && kit.lemmas.has(y.w);
+    if (!isVerb(y) && !both) return;
+    const forms = kit.tenses.get(y.w), made = kit.verbForms.get(y.w), lemma = [...kit.lemmas.get(y.w) || []][0] || made?.lemma;
+    if (/[aei]r(?:e|si)$/.test(y.w) && kit.dict[y.w]) {
+      const table = [...kit.tenses.values()].flat().find(f => f.verb.lemma === y.w), own = kit.verbForms.get(y.w.replace(/are$/, "o"));
+      const right = table?.verb.forms.present[who] || (own?.lemma === y.w && own.present?.[who]);
+      return right ? fix(`${x.raw} ${y.raw}`, `${x.raw} ${right}`, "after a pronoun the verb takes its ending")
+        : look(`<b>${esc(y.raw)}</b> is the basic form. With <b>${esc(x.raw.toLowerCase())}</b> it ends in ${IT_SAY[who]}.`);
+    }
+    if (/(?:ndo|t[oaie]|s[oi])$/.test(y.w) && !forms) return;
+    if (forms ? forms.some(f => f.who === who) : made?.present ? made.who === who : IT_ENDS[who].test(y.w)) return;
+    const f = forms?.[0], right = f ? f.verb.forms[f.tense][who] : made?.present?.[who];
+    if (right) fix(`${x.raw} ${y.raw}`, `${x.raw} ${right}`, `the ending goes with ${esc(x.raw.toLowerCase())}`);
+    else if (lemma) look(`<b>${esc(x.raw)} ${esc(y.raw)}</b>: with <b>${esc(x.raw.toLowerCase())}</b> the verb ends in ${IT_SAY[who]}.`);
+  });
+  // ho andato, sono mangiato
+  t.forEach((x, i) => {
+    const y = next(i);
+    if (!y) return;
+    const has = ["ho", "hai", "ha", "abbiamo", "avete", "hanno"].indexOf(x.w), is = ["sono", "sei", "è", "siamo", "siete"].indexOf(x.w);
+    if (has >= 0 && IT_ESSERE.test(y.w)) fix(`${x.raw} ${y.raw}`, `${["sono", "sei", "è", "siamo", "siete", "sono"][has]} ${y.w.slice(0, -1)}${has > 2 ? "i" : "o"}`, `verbs of going and becoming take essere (${has > 2 ? "-e" : "-a"} for women)`);
+    if ((is === 0 || is === 1 || is === 3) && IT_AVERE.test(y.w) && !(t[i - 1] && /^(?:mi|ti|ci|si|loro|che|non)$/.test(t[i - 1].w))) fix(`${x.raw} ${y.raw}`, `${["ho", "hai", "", "abbiamo"][is]} ${y.w.slice(0, -1)}o`, "this verb takes avere");
+    // mi piace i gatti
+    const z = next(i + 1);
+    if (x.w === "piace" && /^(?:i|gli|le)$/.test(y.w) && z && noun(z.w)?.n === "p") fix(`${x.raw} ${y.raw}`, `piacciono ${y.raw}`, "more than one thing");
+    if (x.w === "piacciono" && /^(?:il|lo|la|l')$/.test(y.w) && z && noun(z.w)?.n === "s" && !/^e$/.test(next(i + 2)?.w || "")) fix(`${x.raw} ${y.raw}`, `piace ${y.raw}`, "one thing");
+  });
+  // the time word and the tense
+  const kinds = t.map((x, i) => {
+    if (kit.lemmas.has(x.w) && !kit.only(x.w, /verb$/) && !/^(?:ho|hai|ha|hanno|è|sono|sei|abbiamo|vado|vai|va|vanno|faccio|fai|fanno)$/.test(x.w)) return "";
+    const forms = kit.tenses.get(x.w);
+    if (!forms) return "";
+    if (/^(?:ho|hai|ha|abbiamo|avete|hanno|sono|sei|è|siamo|siete)$/.test(x.w) && t.slice(i + 1, i + 4).some(y => /(?:t|s|rt|nt)[oaie]$/.test(y.w))) return "past";
+    const all = new Set(forms.map(f => f.tense));
+    return all.size === 1 ? [...all][0] : "?";
+  }).filter(Boolean);
+  const yes = i => i && /^(?:di|da|fino|dal|a)$/.test(t[i - 1].w);
+  const past = t.find((x, i) => !yes(i) && (x.w === "ieri" || /^scors[oaie]$/.test(x.w) || (x.w === "fa" && /^(?:ann[oi]|giorn[oi]|settiman[ae]|mes[ei]|or[ae]|minut[oi])$/.test(t[i - 1]?.w || ""))));
+  const soon = t.find((x, i) => !yes(i) && (x.w === "domani" || x.w === "dopodomani"));
+  if (kinds.length && !kinds.includes("?")) {
+    if (past && kinds.every(k => k === "present" || k === "future")) look(`<b>${esc(past.raw)}</b> is in the past, but the verb is not: ho mangiato, sono andato, ero…`);
+    if (soon && kinds.every(k => k === "past" || k === "imperfect")) look(`<b>${esc(soon.raw)}</b> is still to come, but the verb is in the past: vado, andrò…`);
+  }
+  // no verb at all: e for è, or one left out
+  if (t.length > 2 && t.length < 12 && !/[!?:]/.test(text) && t.every((x, i) => kit.lemmas.has(x.w) || italianArticle(x.w) || /^\p{Lu}/u.test(x.raw)) &&
+      !t.some(x => kit.tenses.has(x.w) || kit.verbForms.has(x.w) || [...kit.lemmas.get(x.w) || []].some(l => /(?:^|[^d])verb$/.test(kit.pos(l))) || /^(?:è|c'|ecco)$/.test(x.w))) {
+    const like = k => t[k] && /^(?:molto|troppo|così|più|davvero|sempre|abbastanza)$/.test(t[k].w) ? like(k + 1) : t[k];
+    const e = t.findIndex((x, i) => x.w === "e" && i && like(i + 1) && /^adjective$/.test(kit.pos([...kit.lemmas.get(like(i + 1).w) || []][0] || "")) && !/^adjective$/.test(kit.pos([...kit.lemmas.get(t[i - 1].w) || []][0] || "")));
+    if (e > 0) fix(t[e].raw, "è", "with the accent it means <b>is</b>; e means and");
+    else look("I cannot find a verb in it. Who does what?" + (t.some((x, i) => x.w === "e" && i) ? " If you mean <b>is</b>, it takes the accent: <b>è</b>." : ""));
+  }
+}
+function turkishNotes(kit, text, t, { fix, look, next }) {
+  const last = w => (w.match(/[aeıioöuü]/g) || []).at(-1) || "", front = v => /[eiöü]/.test(v);
+  const person = w => { for (const [end, who] of TR_ENDS) if (end.test(w)) return who; return -1; };
+  const noun = w => /^noun/.test(kit.pos(w)) ? w : "";
+  t.forEach((x, i) => {
+    if (/'/.test(x.raw) || (/^\p{Lu}/u.test(x.raw) && !x.first)) return;
+    // evlar, kitapde: the ending follows the last vowel, and hard after a hard letter
+    const m = /^([^âîû]{2,}?)(l[ae]r|[dt][ae]n?)$/u.exec(x.w), stem = m && noun(m[1]);
+    if (stem && !kit.lemmas.has(x.w) && !TR_FRONT.has(stem) && last(stem)) {
+      const v = front(last(stem)) ? "e" : "a", end = m[2][0] === "l" ? `l${v}r` : `${/[çfhkpsşt]$/.test(stem) ? "t" : "d"}${v}${m[2].endsWith("n") ? "n" : ""}`;
+      if (end !== m[2]) fix(x.raw, x.raw.slice(0, stem.length) + end, end[0] !== m[2][0] ? "after a hard letter the ending is hard too" : `the ending follows the last vowel, ${last(stem)}`);
+    }
+    // the question word stands apart
+    const ask = /^(\p{L}+(?:yor|[dt][ıiuü]|[ae]c[ae]k|m[ae]z|[aeıiuü]r))(m[ıiuü](?:y[ıiuü]m|y[ıiuü]z|s[ıiuü]n|s[ıiuü]n[ıiuü]z)?)$/u.exec(x.w);
+    if (ask && !kit.lemmas.has(x.w) && !kit.known.has(x.w) && (/(?:yor|[ae]c[ae]k|m[ae]z)$/.test(ask[1]) || kit.only(ask[1], /^verb$/))) fix(x.raw, `${x.raw.slice(0, ask[1].length)} ${ask[2]}`, "the question word is written apart");
+    // benim ev: what is mine takes its ending
+    const mine = x.w === "benim" && next(i), then = mine && next(i + 1);
+    if (mine && noun(mine.w) && !/m$/.test(mine.w) && !(then && (kit.only(then.w, /^noun/) || !kit.lemmas.has(then.w) || /m$/.test(then.w)))) {
+      const v = last(mine.w), end = /[aeıioöuü]$/.test(mine.w) ? "m" : { a: "ı", ı: "ı", e: "i", i: "i", o: "u", u: "u", ö: "ü", ü: "ü" }[v] + "m";
+      look(`With <b>${esc(x.raw)}</b> the thing takes an ending too: <b>${/[kpçt]$/.test(mine.w) ? `-${end}` : esc(mine.raw + end)}</b>.`);
+    }
+    // iki kitaplar
+    const y = next(i), many = y && /^(\p{L}{2,}?)l[ae]r$/u.exec(y.w);
+    if (many && noun(many[1]) && (/^(?:iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|birkaç|kaç)$/.test(x.w))) fix(`${x.raw} ${y.raw}`, `${x.raw} ${y.raw.slice(0, many[1].length)}`, "after a number the word stays in the singular");
+  });
+  const end = t.at(-1);
+  if (!end) return;
+  const tail = /^m[ıiuü]/.test(end.w) && t.length > 1 ? t.at(-2).w + end.w.slice(2).replace(/^y/, "") : end.w;
+  // the ending of the verb and who does it: only in a short sentence with one subject
+  const subjects = t.filter(x => TR_WHO[x.w] !== undefined || x.w === "o");
+  const s = subjects.length === 1 && t.indexOf(subjects[0]) < t.length - 1 ? subjects[0] : null;
+  const simple = t.length <= 8 && !/[,;:“"]/.test(text) && !t.some(x => /(?:[ıiuü]nc[ae]|ken|[dt][ıiuü][kğ]\p{L}+|^ve|^ile|^ama|^çünkü|^ki|s[ae]|y[ıiuü]p|[ıiuü]p)$/u.test(x.w) && x !== end);
+  if (s && simple && TR_WHO[s.w] !== undefined && next(t.indexOf(s))) {
+    const who = TR_WHO[s.w], is = person(tail);
+    const good = is < 0 || is === who || (who === 5 && is === 2) || (who === 1 && /!\s*$/.test(text));
+    if (!good && who !== 5) look(`<b>${esc(s.raw)}</b> … <b>${esc(end.raw)}</b>: with ${esc(s.w)} the verb ends in ${TR_SAY[who]}` +
+      ` (${["geldim, geliyorum", "geldin, geliyorsun", "", "geldik, geliyoruz", "geldiniz, geliyorsunuz"][who]}).`);
+  }
+  const isPast = /[dt][ıiuü](?:m|n|k|n[ıiuü]z|l[ae]r)?$/, notYet = /(?:yor(?:um|sun|uz|sunuz|lar)?|[ae]c[ae](?:k\p{L}*|ğ\p{L}+))$/u;
+  if (simple && t.some(x => x.w === "dün") && notYet.test(tail)) look(`<b>dün</b> is in the past, but <b>${esc(end.raw)}</b> is not: geldim, gittim…`);
+  if (simple && t.some(x => x.w === "yarın") && isPast.test(tail) && !/yor|[ae]c[ae]k/.test(tail) && person(tail) >= 0 && !kit.dict[tail]) look(`<b>yarın</b> is still to come, but <b>${esc(end.raw)}</b> is in the past: geleceğim, gideceğim…`);
+  // the verb at the end
+  const early = t.findIndex((x, i) => i < t.length - 1 && /(?:yor(?:um|sun|uz|sunuz)|[dt][ıiuü]m|[ae]c[ae](?:ğ[ıi]m|ks[ıi]n|ğ[ıi]z))$/.test(x.w) && !kit.lemmas.get(x.w)?.has(x.w) && !noun(x.w));
+  if (early >= 0 && simple && t.length <= 6 && person(end.w) < 0 && noun([...kit.lemmas.get(end.w) || []][0] || "") && !/[?!]/.test(text)) look(`In Turkish the verb usually comes last: … ${esc(end.raw)} <b>${esc(t[early].raw)}</b>.`);
+}
+
+/* ---------------------------------------------------- say it and write it
+   Using the words, not only knowing them. The words are ones whose gaps are
+   done (Level 2 from box 5 on, Writing, mastered), so their meaning and a
+   sentence of theirs are known. Three a day: first all three are said, with
+   no keyboard, then all three written, each in a sentence of one's own.
+   A word due in Writing comes first, and its sentence here is its review. */
+const USE_WORDS = 3;
+const howMany = (n, one, more) => `${n} ${n === 1 ? one : more}`;
+const usedWell = card => (card.stage === 2 && mbox(card) >= 5) || card.stage === 3 || card.stage >= 4;
+const ownRecord = card => isRecord(state.own) && isRecord(state.own[wordKey(card.w)]) ? state.own[wordKey(card.w)] : null;
+const doneToday = stamp => !!stamp && localDayFromStamp(stamp) === todayStr();
+function ownWords() {
+  return Object.values(isRecord(state.own) ? state.own : {}).filter(rec => isRecord(rec) && Array.isArray(rec.lines) && rec.lines.length);
+}
+const wroteToday = () => ownWords().filter(rec => rec.lines.some(line => doneToday(line.at))).length;
+/* The words of a round: said today and not yet written, then due in Writing,
+   then those used longest ago or never. Before three are ready, words whose
+   gaps have begun fill up. */
+function wordsToUse(n = USE_WORDS) {
+  const cards = state.cards.filter(card => !card.suspended && card.w && card.en);
+  const wrote = card => (ownRecord(card)?.lines || []).some(line => doneToday(line.at));
+  const rank = card => {
+    const rec = ownRecord(card), last = rec?.lines?.at(-1)?.at || "";
+    return [doneToday(rec?.said) ? 0 : 1, card.stage === 3 && due(card) ? 0 : 1, CONTENT_POS.includes(card.spos) || !card.spos ? 0 : 1, last, Math.random()];
+  };
+  const pick = list => list.filter(card => !wrote(card)).map(card => [rank(card), card])
+    .sort(([a], [b]) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0; }).map(([, card]) => card);
+  const ready = pick(cards.filter(usedWell)).slice(0, n);
+  return ready.length >= n ? ready
+    : [...ready, ...pick(cards.filter(card => card.stage === 2 && mbox(card) >= 3 && mbox(card) < 5)).slice(0, n - ready.length)];
+}
+/* A sentence of the word with its English, short enough to say in one go:
+   from the card, else from the app's texts. */
+function sentencesWith(card, book, most = 4) {
+  const out = [], seen = new Set();
+  const add = (it, en) => { const key = norm(it); if (it && !seen.has(key)) { seen.add(key); out.push({ it: it.trim(), en: (en || "").trim() }); } };
+  for (const row of card.sentences || []) if (row.it) add(row.it, row.en);
+  const key = wordKey(card.w), lemma = book && Object.keys(book.dict).find(l => wordKey(l) === key);
+  if (lemma) for (const t of book.texts) {
+    if (out.length >= most + 8) break;
+    if (!Object.values(t.words || {}).includes(lemma)) continue;
+    const hit = occurrence(book, t, lemma);
+    if (!hit) continue;
+    // several sentences kept as one: only the one with the word, when the English divides the same way
+    const parts = text => text.split(/(?<=[.!?…]["”’»]?)\s+(?=[\p{Lu}"“‘«])/u), mine = parts(hit.sentence), theirs = parts(hit.sentenceEn || "");
+    const k = mine.findIndex(part => part.includes(hit.token));
+    if (mine.length > 1 && mine.length === theirs.length && k >= 0) add(mine[k], theirs[k]);
+    else add(hit.sentence, hit.sentenceEn);
+  }
+  if (card.ex) add(card.ex, "");
+  // a whole plain sentence before a notice, a timetable or half a dialogue
+  const kit = ownKit?.kit, size = row => row.it.split(/\s+/).length;
+  const verb = row => !kit || sentenceTokens(kit, row.it).some(x => kit.tenses.has(x.w) || kit.verbForms.has(x.w) || (kit.lemmas.has(x.w) && kit.only(x.w, /(?:^|[^d])verb$/)) || (kit.lang === "tr" && TR_ENDS.some(([end]) => end.test(x.w))));
+  const fit = row => (row.en ? 0 : 40) + (size(row) > 14 ? size(row) : 0) + (size(row) < 4 ? 12 : 0) + (/[:–·\d]/.test(row.it) ? 15 : 0) +
+    (/[«“‘]/.test(row.it) ? 4 : 0) + (/[.!?]$/.test(row.it) ? 0 : 6) + (verb(row) ? 0 : 20);
+  const rows = out.map(row => [fit(row), row]).sort((a, b) => a[0] - b[0]);
+  return rows.filter(([n]) => n <= rows[0][0] + 10).map(([, row]) => row).slice(0, most);
+}
+/* What to write about, with a way to begin; those that need a past or a
+   future wait for its lesson. */
+const USE_IDEAS = {
+  it: [["What do you do every morning?", "Ogni mattina…"], ["What did you do yesterday?", "Ieri ho… / Ieri sono…", "it.a2.past.avere_regular"],
+    ["What will you do tomorrow?", "Domani…"], ["Say something about someone in your family.", "Mia sorella… / Mio padre…"],
+    ["Ask a friend a question.", "Dove…? / Perché…?"], ["Say what you don't do or don't like.", "Non…"], ["What is there in your home?", "A casa mia c'è…"],
+    ["Give a reason.", "… perché …"], ["What would you like?", "Vorrei…"], ["What are you doing now?", "Adesso…"],
+    ["How was it when you were a child?", "Da bambino… / Da bambina…", "it.a2.imperfetto.forms"]],
+  tr: [["What do you do every morning?", "Her sabah …"], ["What did you do yesterday?", "Dün …", "tr.a1.past.di_affirmative"],
+    ["What will you do tomorrow?", "Yarın …", "tr.a2.future.affirmative"], ["Say something about someone in your family.", "Annem … / Kardeşim …"],
+    ["Ask a friend a question.", "… mı? / Nerede …?"], ["Say what you don't do or don't like.", "… sevmiyorum / … değil"], ["What is there in your home?", "Evimde … var"],
+    ["Give a reason.", "… çünkü …"], ["What do you want?", "… istiyorum"], ["What are you doing now?", "Şimdi …"]]
+};
+function useIdeas() {
+  const all = USE_IDEAS[speechLang()] || [["Say something about your day.", ""], ["Say something about someone you know.", ""], ["Ask a question with it.", ""]];
+  return shuffle(all.filter(([, , lesson]) => !lesson || grammarProgressOf(lesson)?.completed_at));
+}
+
+/* ---- the phone listening: it writes down what it hears where the browser
+   can (the same service as dictation), else it records, and the learner
+   compares. A Home Screen app on iPhone may have only the second. */
+const Recogniser = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const VOICE_WAYS = [["hear", "Check me"], ["record", "Record me"], ["aloud", "No mic"]];
+function voiceWay() {
+  const can = { hear: !!Recogniser, record: canRecord(), aloud: true };
+  const mine = prefs.voiceWay;
+  return can[mine] ? mine : can.hear ? "hear" : can.record ? "record" : "aloud";
+}
+let voiceOff = null;                       // stops the microphone when the page changes
+function stopVoice() { const off = voiceOff; voiceOff = null; if (off) try { off(); } catch { /* already off */ } }
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopVoice(); });
+function hearSpeech(language, onText, onStart) {
+  const ear = new Recogniser();
+  ear.lang = { it: "it-IT", tr: "tr-TR" }[language] || language;
+  ear.interimResults = true; ear.continuous = false; ear.maxAlternatives = 3;
+  let heard = [], error = "", started = false, over = false, quiet = 0, giveUp = 0;
+  const done = new Promise(resolve => {
+    const end = () => {
+      if (over) return;
+      over = true; clearTimeout(quiet); clearTimeout(giveUp); voiceOff = null;
+      ear.onresult = ear.onerror = ear.onend = ear.onstart = ear.onaudiostart = null;
+      resolve({ heard, error: heard.length ? "" : error || "no-speech" });
+    };
+    const stop = () => { try { ear.stop(); } catch { /* it had not begun */ } setTimeout(end, 1500); };
+    ear.onstart = ear.onaudiostart = () => {
+      if (!started) onStart();
+      started = true;
+      if (!prefs.heardOnce) { prefs.heardOnce = true; savePrefs(); }
+    };
+    ear.onresult = event => {
+      started = true;
+      const parts = [...event.results];
+      heard = [0, 1, 2].map(k => parts.map(part => (part[k] || part[0]).transcript).join(" ").replace(/\s+/g, " ").trim()).filter(Boolean);
+      onText(heard[0] || "");
+      // some phones never say that the sentence is over: a silence does
+      clearTimeout(quiet); quiet = setTimeout(stop, 2000);
+    };
+    ear.onerror = event => { error = event.error || "failed"; if (error !== "no-speech") end(); };
+    ear.onend = end;
+    voiceOff = () => { error = "aborted"; try { ear.abort(); } catch { /* it had not begun */ } end(); };
+    giveUp = setTimeout(() => { if (!started) { error = "service-not-allowed"; try { ear.abort(); } catch { /* it had not begun */ } end(); }
+      else giveUp = setTimeout(stop, 12000); }, prefs.heardOnce ? 5000 : 12000);     // the first time the phone asks for permission
+    hearSpeech.stop = stop;
+    try { ear.start(); } catch { error = "service-not-allowed"; end(); }
+  });
+  return { done, stop: () => hearSpeech.stop() };
+}
+async function recordSpeech() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const tape = new MediaRecorder(stream), chunks = [];
+  tape.ondataavailable = event => { if (event.data && event.data.size) chunks.push(event.data); };
+  // the microphone is let go before anything is played: an iPhone keeps the sound low while it is open
+  const free = () => stream.getTracks().forEach(track => track.stop());
+  const done = new Promise(resolve => { tape.onstop = () => { free(); voiceOff = null; resolve(new Blob(chunks, { type: tape.mimeType || "audio/mp4" })); }; });
+  tape.start();
+  const stop = () => { if (tape.state !== "inactive") tape.stop(); };
+  const limit = setTimeout(stop, 20000);
+  voiceOff = () => { clearTimeout(limit); free(); stop(); };
+  return { done, stop: () => { clearTimeout(limit); stop(); } };
+}
+const SPOKEN_NUMBERS = {
+  it: "zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove venti".split(" "),
+  tr: "sıfır bir iki üç dört beş altı yedi sekiz dokuz on".split(" ")
+};
+/* The words of the sentence, each with how it came through: 2 heard, 1 nearly, 0 not. */
+function heardWords(sentence, heard, language) {
+  const words = text => [...text.replace(/\d+/g, n => SPOKEN_NUMBERS[language]?.[+n] || n).matchAll(/[\p{L}\d]+/gu)].map(m => foldLetters(m[0].toLocaleLowerCase(language)));
+  const want = [...sentence.matchAll(/[\p{L}\d]+/gu)], keys = want.map(m => words(m[0])[0] || "");
+  let best = null;
+  for (const said of heard.length ? heard : [""]) {
+    const got = words(said), like = keys.map(a => got.map(b => a === b ? 1 : a.length > 3 && b.length > 3 && ratio(a, b) >= 0.6 ? 0.5 : 0));
+    const table = Array.from({ length: keys.length + 1 }, () => new Array(got.length + 1).fill(0));
+    for (let i = keys.length - 1; i >= 0; i--) for (let j = got.length - 1; j >= 0; j--)
+      table[i][j] = Math.max(table[i + 1][j], table[i][j + 1], like[i][j] ? like[i][j] + table[i + 1][j + 1] : 0);
+    if (best && best.score >= table[0][0]) continue;
+    const marks = keys.map(() => 0);
+    for (let i = 0, j = 0; i < keys.length && j < got.length;) {
+      if (like[i][j] && table[i][j] === like[i][j] + table[i + 1][j + 1]) { marks[i] = like[i][j] * 2; i++; j++; }
+      else if (table[i + 1][j] >= table[i][j + 1]) i++; else j++;
+    }
+    best = { score: table[0][0], marks };
+  }
+  let html = "", at = 0;
+  want.forEach((m, i) => {
+    html += esc(sentence.slice(at, m.index)) + `<span class="said-${best.marks[i]}">${esc(m[0])}</span>`;
+    at = m.index + m[0].length;
+  });
+  return { html: html + esc(sentence.slice(at)), share: keys.length ? best.score / keys.length : 0,
+    missed: want.filter((m, i) => !best.marks[i]).map(m => m[0]) };
+}
+
+/* ---- feedback on a sentence of one's own */
+let ownKit = null;
+async function readyKit() {
+  const lang = speechLang();
+  if (ownKit && ownKit.lang === lang && ownKit.cards === state.cards) return ownKit.kit;
+  const [book, verbs] = await Promise.all([loadBook().catch(() => null), loadConjugation().catch(() => null)]);
+  const kit = lang === "it" || lang === "tr" ? sentenceKit(lang, book, verbs?.[lang]?.verbs, state.cards) : null;
+  ownKit = { lang, cards: state.cards, kit };
+  return kit;
+}
+/* A box for a sentence with the word, and under it what the app sees in it.
+   `look()` reads it: { text, has, fixes }, or null while it is empty. */
+function ownSentenceBox(card, book, onEdit) {
+  const field = el("textarea");
+  field.rows = 3; field.placeholder = "your own sentence";
+  field.lang = speechLang();
+  const report = el("div", "own-report");
+  let kit = null, seen = null, before = 0;
+  readyKit().then(got => { kit = got; });
+  field.addEventListener("input", () => {
+    if (seen === null || field.value.trim() === seen) return;
+    seen = null;
+    report.classList.add("old");
+    onEdit();
+  });
+  function look() {
+    const text = field.value.trim();
+    if (!text) return null;
+    field.blur();
+    seen = text;
+    const has = usesForm(kit, text, card.w), { notes, unknown } = kit ? sentenceNotes(kit, text) : { notes: [], unknown: [] };
+    const row = (kind, html) => el("div", `own-note ${kind}`, `${icon({ good: "check", fix: "write", look: "search" }[kind])}<div>${html}</div>`);
+    report.className = "own-report";
+    report.replaceChildren(row(has ? "good" : "fix", has ? `<b>${esc(card.w)}</b> is in it.`
+      : `<b>${esc(card.w)}</b> is not in it yet. Any form of it will do.`));
+    for (const note of notes) report.appendChild(row(note.kind, note.say));
+    const guesses = unknown.filter(u => u.near.length);
+    if (guesses.length) report.appendChild(row("look", "Not in the app's word list, so look at the letters: " +
+      guesses.map(u => `<b>${esc(u.w)}</b> (${u.near.map(esc).join(" or ")}?)`).join(", ") + "."));
+    if (has && !notes.length && !guesses.length) {
+      const short = text.split(/\s+/).length < 4;
+      report.appendChild(row("good", (before ? "Put right. " : "") + (kit ? "Nothing wrong that the app can see: it looked at the letters, " +
+        (kit.lang === "it" ? "the articles, the endings, the verb with its pronoun and the time words." : "the endings, the verb with its pronoun and the time words.")
+        : "The app has no rules for this language, so compare it with the sentences below.") +
+        (short ? " Can you make it longer: when, where, with whom?" : "")));
+    }
+    before = notes.length;
+    if (!/^[\p{Lu}\d"“«]/u.test(text) || !/[.!?…"”»]$/.test(text)) report.appendChild(el("div", "muted own-small", "A capital letter at the start and a full stop at the end finish it."));
+    // what it says, back in English: asked for with a tap, as the sentence goes to the translation service
+    const english = button("What does it say in English?", "ghost small", async () => {
+      english.disabled = true; english.textContent = "Asking…";
+      let said;
+      try { said = `It says: <b>${esc(await myMemory(text, speechLang()))}</b><br><span class="muted">Is that what you meant? By machine translation (MyMemory), so a rough guide.</span>`; }
+      catch (error) { said = `<span class="muted">${esc(error.message)}</span>`; }
+      const answer = row("look", said);
+      english.isConnected && english.replaceWith(answer);
+    });
+    if (speechLang() && speechLang() !== "en") report.appendChild(english);
+    const examples = sentencesWith(card, book, 2);
+    if (examples.length) {
+      report.appendChild(el("div", "label own-with", "Compare with"));
+      for (const s of examples) {
+        const line = el("div", "own-example", `<div><div lang="${speechLang()}">${esc(s.it)}</div>${s.en ? `<div class="muted">${esc(s.en)}</div>` : ""}</div>`);
+        const voice = sayButton(s.it);
+        if (voice) line.appendChild(voice);
+        report.appendChild(line);
+      }
+    }
+    // the sentence stays in view above what is said about it
+    requestAnimationFrame(() => field.scrollIntoView({ block: "start", behavior: "smooth" }));
+    return { text, has, fixes: notes.filter(note => note.kind === "fix").length };
+  }
+  return { field, report, look };
+}
+/* Your own sentences, a record a word in state.own: { w, at, said, lines:
+   [{ it, at }], gone }. The last five of a word are kept, and synced. */
+const OWN_LINES = 5;
+function ownRecordFor(card) {
+  if (!isRecord(state.own)) state.own = {};
+  const key = wordKey(card.w);
+  if (!isRecord(state.own[key])) state.own[key] = { w: card.w, lines: [] };
+  if (!Array.isArray(state.own[key].lines)) state.own[key].lines = [];
+  return state.own[key];
+}
+function keepOwn(card, text) {
+  const rec = ownRecordFor(card), at = nowStr();
+  rec.lines = [...rec.lines.filter(line => line.it !== text), { it: text.slice(0, 400), at }].slice(-OWN_LINES);
+  if (rec.gone) rec.gone = rec.gone.filter(gone => gone !== text);
+  rec.at = at;
+}
+// two copies of a word's sentences: both lists together, less what was removed
+function mergeOwn(mine, theirs) {
+  const clean = rec => ({ w: String(rec?.w || "").slice(0, 200), at: String(rec?.at || "").slice(0, 40), said: String(rec?.said || "").slice(0, 40),
+    gone: (Array.isArray(rec?.gone) ? rec.gone : []).filter(text => typeof text === "string").slice(-20),
+    lines: (Array.isArray(rec?.lines) ? rec.lines : []).filter(line => isRecord(line) && typeof line.it === "string" && line.it && typeof line.at === "string")
+      .map(line => ({ it: line.it.slice(0, 400), at: line.at.slice(0, 40) })) });
+  if (!isRecord(mine)) mine = {};
+  const a = clean(mine), b = clean(theirs), gone = [...new Set([...a.gone, ...b.gone])], lines = new Map();
+  for (const line of [...a.lines, ...b.lines])
+    if (!gone.includes(line.it) && !(lines.get(line.it)?.at >= line.at)) lines.set(line.it, line);
+  const said = a.said > b.said ? a.said : b.said;
+  return { w: a.w || b.w, at: a.at > b.at ? a.at : b.at, lines: [...lines.values()].sort((x, y) => x.at.localeCompare(y.at)).slice(-OWN_LINES),
+    ...(said ? { said } : {}), ...(gone.length ? { gone } : {}) };
+}
+
+/* ---- the screens */
+let useRun = null;
+async function sayWriteScreen(options = {}) {
+  useRun = null; quitTo = null; chrome(false); setProgress("", 0);
+  const again = options.again;
+  const picks = wordsToUse();
+  const head = pageHead("Say it and write it", "Words you know well, used in sentences: first aloud, then in writing.");
+  const back = button("Back", "back", () => (returnTo || home)());
+  const mine = ownWords().length;
+  const kept = mine ? listItem({ lead: icobox("write", "var(--a-use)"), title: "Your sentences", detail: `${howMany(mine, "word", "words")} used`,
+    end: icon("chevron"), onTap: ownSentencesScreen }) : null;
+  if (!picks.length) return show([head, el("div", "card", "<b>No words are ready yet.</b><div class=\"muted\">A word comes here once its gaps are " +
+    "filled in Level 2 (box 5): by then you know its meaning and a sentence with it. Keep reviewing and the first ones arrive.</div>"), kept],
+    [back, button("Your words", "primary grow", wordsHub)]);
+  const list = el("div", "list");
+  for (const card of picks) list.appendChild(listItem({ lead: icobox(doneToday(ownRecord(card)?.said) ? "check" : "mic", "var(--a-use)"), title: withArticle(card), detail: esc(card.en),
+    end: `<small class="muted">${card.stage === 3 && due(card) ? "due in Writing" : card.stage === 2 ? `Level 2 · box ${mbox(card)}` : card.stage === 3 ? "Writing" : "mastered"}</small>`,
+    onTap: () => wordSheet(card) }));
+  const early = picks.filter(card => !usedWell(card)).length;
+  const ways = el("div", "segment"), wayNote = el("div", "muted use-way");
+  const paint = () => {
+    const way = voiceWay();
+    [...ways.children].forEach(b => b.classList.toggle("on", b.dataset.way === way));
+    wayNote.textContent = way === "hear" ? "The phone writes down what it hears, as in dictation, and shows which words came through. Your voice goes to the phone's speech service for that."
+      : way === "record" ? "You hear yourself next to the app's voice, and judge. The recording stays on the phone and is gone after the page."
+      : "You say it aloud, then compare with the app's voice.";
+  };
+  for (const [way, label] of VOICE_WAYS) {
+    if ((way === "hear" && !Recogniser) || (way === "record" && !canRecord())) continue;
+    const b = button(label, "", () => { prefs.voiceWay = way; savePrefs(); paint(); });
+    b.dataset.way = way;
+    ways.appendChild(b);
+  }
+  paint();
+  const run = part => {
+    const book = books[speechLang()];
+    const start = picks.filter(card => part !== "say" || !doneToday(ownRecord(card)?.said));
+    useRun = { book, picks, say: part === "say" ? start.map(card => ({ card, row: sentencesWith(card, book).slice(0, 2).sort(() => Math.random() - 0.5)[0] || null })) : [], write: picks, at: 0,
+      ideas: useIdeas(), said: [], wrote: [], back: sayWriteScreen };
+    chrome(true); quitTo = sayWriteScreen;
+    useNext();
+  };
+  const saidAll = picks.every(card => doneToday(ownRecord(card)?.said));
+  show([head, el("div", "label use-label", again ? `Another ${picks.length}` : `${picks.length === 1 ? "The word" : "The words"} now`), list,
+    early ? el("div", "muted use-way", `${early === 1 ? "One is" : `${early} are`} still at the gaps: from box 5 on more of your words are ready.`) : null,
+    ...(saidAll ? [] : [el("div", "label use-label", "When you speak"), ways, wayNote]), kept],
+  [back, saidAll ? null : button("Only write", "soft", () => run("write")),
+    button(saidAll ? "Now write" : icon("mic") + "Start", "primary grow", () => run(saidAll ? "write" : "say"))]);
+  // the sentences come from the texts too, and the feedback needs its word list
+  loadBook().then(readyKit).catch(() => {});
+}
+function useNext() {
+  const { say, write, at } = useRun, all = say.length + write.length;
+  if (at >= all) return useSummary();
+  setProgress(`${at + 1} of ${all}`, at / all);
+  if (at < say.length) sayStep(say[at]); else writeStep(write[at - say.length]);
+}
+function useHead(card, step, of, name) {
+  const top = el("div", "use-word", `<b>${withArticle(card)}</b><span class="muted">${esc(card.en)}</span>`);
+  return [metaLine(`${name} · ${step} of ${of}`), top];
+}
+function sayStep({ card, row }) {
+  const run = useRun, lang = speechLang();
+  const [meta, top] = useHead(card, run.at + 1, run.say.length, "Say it");
+  // without a translation there is nothing to say from: the sentence is read aloud
+  const reading = !row?.en, text = row?.it || wordText(card);
+  const ask = el("div", "sentence", esc(reading ? text : row.en));
+  if (reading) ask.lang = lang;
+  const task = el("div", "instruction", reading ? "Read it aloud." : `Say it in ${esc(languageName(lang))}, with <b>${esc(card.w)}</b> in it.`);
+  const status = el("div", "say-status"), result = el("div", "say-result");
+  let busy = false, tries = 0, best = 0, link = "";
+  const alive = () => result.isConnected && useRun === run;
+  const over = good => {
+    const rec = ownRecordFor(card);
+    rec.said = nowStr();
+    if (!rec.at) rec.at = rec.said;
+    run.said.push({ card, good });
+    logStudy("speaking", 1, good ? 1 : 0);
+    save();
+    if (link) URL.revokeObjectURL(link);
+    run.at++;
+    useNext();
+  };
+  const again = () => button(icon("mic") + (tries ? "Again" : "Say it"), tries ? "soft grow" : "primary grow", speak);
+  const next = (label = "Next", good = true, cls = "primary grow") => button(label, cls, () => over(good));
+  const answer = html => {
+    const box = el("div", "say-answer", `<div lang="${lang}">${html}</div>`);
+    const voice = sayPair(text);
+    if (voice) box.appendChild(voice);
+    return box;
+  };
+  const buttons = (...list) => { foot.replaceChildren(...list.filter(Boolean)); primaryButton = foot.querySelector("button.primary"); };
+  const reveal = button("Show it", "soft", () => {
+    status.textContent = "Read it aloud, then say it again without looking.";
+    result.replaceChildren(answer(esc(text)));
+    reveal.remove();
+  });
+  function judge(first, note = "") {
+    // no check by the phone: the learner compares
+    result.replaceChildren(...first, answer(esc(text)));
+    status.textContent = note + "Compare: did you say the same, or something as good?";
+    buttons(button("Not quite", "soft", () => over(false)), again(), next("I said it"));
+  }
+  function changeWay(why) {
+    prefs.voiceWay = canRecord() && why !== "denied" ? "record" : "aloud"; savePrefs();
+    status.textContent = prefs.voiceWay === "record" ? "This phone does not write speech down here, so the app records you instead. Tap Say it once more."
+      : "The microphone is not allowed here. Say it aloud, then compare.";
+    buttons(reveal.isConnected || !tries ? reveal : null, again());
+  }
+  async function speak() {
+    if (busy) return;
+    const way = voiceWay();
+    speechSynthesis?.cancel?.();
+    if (way === "aloud") { tries++; return judge([]); }
+    busy = true; result.replaceChildren();
+    const live = () => { if (alive()) status.innerHTML = '<span class="say-live"></span>Listening… speak now'; };
+    status.textContent = "Getting the microphone… If the phone asks, allow it.";
+    if (way === "hear") {
+      const ear = hearSpeech(lang, words => { if (alive()) status.innerHTML = `<span class="say-live"></span>${esc(words)}`; }, live);
+      buttons(button("I'm done", "primary grow", ear.stop));
+      const { heard, error } = await ear.done;
+      busy = false;
+      if (!alive()) return;
+      if (error === "aborted") { status.textContent = ""; return buttons(reveal, again()); }
+      if (error === "no-speech") { status.textContent = "Nothing was heard. Hold the phone closer and try again."; return buttons(tries ? null : reveal, again(), tries ? next("Go on", false, "soft") : null); }
+      if (error === "network") { tries++; return judge([], "The speech service needs the internet. "); }
+      if (error) return changeWay("hear");
+      tries++;
+      const { html, share, missed } = heardWords(text, heard, lang), good = share >= 0.7;
+      best = Math.max(best, share);
+      status.innerHTML = share >= 0.95 ? '<b class="good">Every word came through.</b>'
+        : good ? '<b class="good">Clear enough to understand.</b>' + (missed.length ? ` Not heard: ${missed.map(esc).join(", ")}.` : "")
+        : share >= 0.35 ? "<b>Some of it came through.</b> Listen, then say it again."
+        : "<b>The phone heard something else.</b> If you said it in other words, compare the two.";
+      result.replaceChildren(answer(html), el("div", "muted say-heard", `It heard: “${esc(heard[0])}”`));
+      return buttons(good ? again() : next("Go on", best >= 0.7, "soft"), good ? next() : again());
+    }
+    let tape;
+    try { tape = await recordSpeech(); }
+    catch { busy = false; stopVoice(); return alive() && changeWay("denied"); }       // no microphone, or not allowed
+    if (!alive()) return stopVoice();
+    live();
+    buttons(button("I'm done", "primary grow", tape.stop));
+    const sound = await tape.done;
+    busy = false;
+    if (!alive()) return;
+    tries++;
+    if (link) URL.revokeObjectURL(link);
+    link = URL.createObjectURL(sound);
+    const player = new Audio(link);
+    judge([button(icon("start") + "Hear yourself", "soft small", () => { speechSynthesis?.cancel?.(); player.currentTime = 0; player.play().catch(() => {}); })]);
+  }
+  show([meta, faceCard([top, ask], "text"), task, status, result], [reading ? null : reveal, again()]);
+}
+function writeStep(card) {
+  const run = useRun, step = run.at - run.say.length + 1;
+  const [meta, top] = useHead(card, step, run.write.length, "Write it");
+  const idea = el("div", "own-idea");
+  let k = step - 1;
+  const paintIdea = () => {
+    const [what, begin] = run.ideas[k % run.ideas.length];
+    idea.innerHTML = `<div>${esc(what)}${begin ? ` <b lang="${speechLang()}">${esc(begin)}</b>` : ""}</div>`;
+    idea.appendChild(button("Other idea", "ghost small", () => { k++; paintIdea(); box.field.focus({ preventScroll: true }); }));
+  };
+  const checking = () => { foot.replaceChildren(button("Skip", "back", () => { run.at++; useNext(); }), button("Check", "primary grow", check)); primaryButton = foot.lastChild; };
+  const box = ownSentenceBox(card, run.book, checking);
+  function check() {
+    const seen = box.look();
+    if (!seen) return;
+    // something to put right: changing it is the way on
+    const more = run.at + 1 < run.say.length + run.write.length, better = !seen.has || seen.fixes > 0;
+    const change = button("Change it", better ? "primary grow" : "soft", () => { checking(); box.field.focus({ preventScroll: true }); });
+    foot.replaceChildren(change, seen.has ? button(better || !more ? "Keep it" : "Keep it · next word", better ? "soft" : "primary grow", () => {
+      keepOwn(card, seen.text);
+      // a word due in Writing: this sentence is its review
+      const note = card.stage === 3 && due(card) ? acceptWriting(card).message : "";
+      run.wrote.push({ card, text: seen.text, note });
+      logStudy("speaking", 1, 1);
+      save();
+      run.at++;
+      useNext();
+    }) : button("Skip", "", () => { run.at++; useNext(); }));
+    primaryButton = foot.querySelector("button.primary");
+  }
+  paintIdea();
+  show([meta, faceCard([top], "compact"), idea, answerWithLetters(box.field), box.report], []);
+  checking();
+  box.field.focus({ preventScroll: true });
+}
+function useSummary() {
+  const run = useRun;
+  useRun = null; quitTo = null; chrome(false); setProgress("", 0);
+  const good = run.said.filter(x => x.good).length;
+  const head = pageHead(run.wrote.length ? "Well used" : "Done", [run.said.length && `Said ${run.said.length}${good < run.said.length ? `, ${good} of them clearly` : ""}.`,
+    run.wrote.length && `Wrote ${howMany(run.wrote.length, "sentence", "sentences")}.`].filter(Boolean).join(" ") || "Nothing kept this time.");
+  const list = el("div", "list");
+  for (const { card, text, note } of run.wrote) list.appendChild(ownRow(card.w, text, note));
+  show([head, run.wrote.length ? list : null, run.wrote.length ? el("div", "muted use-way", "They are kept under Your sentences. Say them aloud once more: they are yours.") : null],
+    [button("Back to today", "back", home), button(`Another ${USE_WORDS} words`, "primary grow", () => sayWriteScreen({ again: true }))]);
+}
+function ownRow(word, text, note, onRemove) {
+  const row = listItem({ title: `<span lang="${speechLang()}">${esc(text)}</span>`, detail: esc([word, note].filter(Boolean).join(" · ")) });
+  const end = el("div", "end"), voice = sayButton(text);
+  if (voice) end.appendChild(voice);
+  if (onRemove) {
+    const remove = button(icon("close"), "song-remove", onRemove);
+    remove.setAttribute("aria-label", "Remove this sentence");
+    end.appendChild(remove);
+  }
+  row.appendChild(end);
+  return row;
+}
+function ownSentencesScreen() {
+  chrome(false); quitTo = null; setProgress("", 0);
+  const list = el("div", "list");
+  const rows = ownWords().flatMap(rec => rec.lines.map(line => ({ rec, line }))).sort((a, b) => b.line.at.localeCompare(a.line.at));
+  for (const { rec, line } of rows) list.appendChild(ownRow(rec.w, line.it, agoDay(line.at), async () => {
+    if (!await ask("Remove this sentence?", `“${esc(line.it)}”`, [["Remove", true, "primary"], ["Keep it", false, "soft"]])) return;
+    rec.lines = rec.lines.filter(other => other !== line);
+    rec.gone = [...(rec.gone || []), line.it].slice(-20);
+    rec.at = nowStr();
+    save();
+    ownSentencesScreen();
+  }));
+  show([pageHead("Your sentences", "What you wrote with your words, the newest first."), rows.length ? list : el("div", "card muted", "Nothing yet.")],
+    [button("Back", "back", () => sayWriteScreen())]);
 }
 
 /* ------------------------------------------------------------- cloud sync
@@ -9013,6 +10288,8 @@ async function syncReading(target, cfg) {
       }, !!pending);
     }
   }
+  for (const [k, rec] of Object.entries(isRecord(target.own) ? target.own : {}))
+    if (isRecord(rec) && rec.at) add("own:" + k, rec.said > rec.at ? rec.said : rec.at, mergeOwn(rec, null));
   for (const [k, m] of Object.entries(isRecord(target.meanings) ? target.meanings : {}))
     if (isRecord(m) && m.at && !UNSAFE_KEYS.includes(k)) add("meaning:" + k, m.at, m);
   // the videos kept here in this language that the database does not have
@@ -9122,6 +10399,13 @@ async function syncReading(target, cfg) {
     } else if (kind === "english") {
       if (okMediaId(id) && isRecord(st) && st.lang === videoLang && isRecord(st.lines) &&
           typeof st.at === "string") englishIn.push([id, st]);
+    } else if (kind === "own") {
+      // sentences written with a word on another device: both lists together
+      if (!id || id.length > 200 || UNSAFE_KEYS.includes(id) || !isRecord(st)) continue;
+      if (!isRecord(target.own)) target.own = {};
+      const before = JSON.stringify(target.own[id] || null);
+      target.own[id] = mergeOwn(target.own[id], st);
+      if (JSON.stringify(target.own[id]) !== before) took++;
     } else if (kind === "meaning") {
       // a word's meanings changed on another device: the later change wins
       if (!id || id.length > 200 || UNSAFE_KEYS.includes(id) || !isRecord(st) ||
@@ -9222,6 +10506,8 @@ async function syncReading(target, cfg) {
   const send = out.flatMap(row => {
     if (row.item.startsWith("text:") && r.done[row.item.slice(5)]?.at !== row.state.at) return [];
     if (row.item.startsWith("meaning:") && target.meanings?.[row.item.slice(8)]?.at !== row.state.at) return [];
+    // with what came in from another device joined to it
+    if (row.item.startsWith("own:")) return [{ ...row, state: target.own?.[row.item.slice(4)] || row.state }];
     if (row.item.startsWith("song:")) {
       const song = target.songs?.[row.item.slice(5)];
       return song?.at === row.state.at ? [{ ...row, state: song }] : [];
@@ -9674,7 +10960,7 @@ function activityCard(days, fortnight, answered) {
   card.appendChild(el("h2", "", "Last 14 days"));
   card.appendChild(el("div", "muted",
     `${answered} answer${answered === 1 ? "" : "s"} across your studies, ${
-      fortnight.filter(d => dayTotal(days.get(d))).length} days with practice. Tap a day to see what you did.`));
+      fortnight.filter(d => dayTotal(days.get(d))).length} with practice. Tap a day to see what you did.`));
   const peak = Math.max(1, ...fortnight.map(d => dayTotal(days.get(d))));
   const chart = el("div", "chart chart-days");
   const detail = el("div", "day-detail");
@@ -10046,6 +11332,9 @@ function dayDone(day) {
   const topics = (grammarData.index?.topics || []).filter(topic => topic.language === lang && topic.status === "ready");
   for (const [when, list] of topics.length ? grammarHistory(topics) : [])
     if (when === day) for (const row of list) rows.push({ ...row, kind: "Grammar", colour: "var(--a-grammar)" });
+  for (const rec of ownWords()) for (const line of rec.lines)
+    if (localDayFromStamp(line.at) === day) rows.push({ at: line.at, kind: "Writing", colour: "var(--a-use)", title: line.it,
+      detail: `your sentence with ${rec.w}`, onTap: ownSentencesScreen });
   for (const song of Object.values(isRecord(state.songs) ? state.songs : {}))
     if (isRecord(song) && typeof song.at === "string" && localDayFromStamp(song.at) === day)
       rows.push({ at: song.at, kind: okVideoId(song.id) ? "Video" : "Song", colour: "var(--a-songs)",
@@ -12915,7 +14204,7 @@ function infoScreen() {
   for (const [title, detail] of [
     ["Get one collection", "Download it from Sync or load an exported file. Each language keeps its own words and progress."],
     ["Learn a few new words a day", "The first quest takes 5 or 10 words still to sort (Settings), one topic at a time, with words you added yourself first. Choose before seeing the meaning: known words go to Level 2, nearly known words to flashcard box 5, new words to flashcard box 1, and those come back once as a flashcard at the end of the round."],
-    ["Follow today's quests", "Today opens with six quests in course order: new words, the words that are due, grammar (the review, when lessons are due, then a step forward: a unit review waiting, or the lesson to carry on or the next one), the next text, a few sentences and a song or video. Next in the dock starts the one still to do. Anything you pick under Study counts towards the same quests."],
+    ["Follow today's quests", "Today opens with its quests in course order: new words, the words that are due, grammar (the review, when lessons are due, then a step forward: a unit review waiting, or the lesson to carry on or the next one), the next text, a few sentences, three words to say and write (once three are far enough) and a song or video. Next in the dock starts the one still to do. Anything you pick under Study counts towards the same quests."],
     ["Do what is due", "A due date is a local calendar date. Start session takes the oldest due words first, each topic's words together; Sort & filter on the Words page picks the order, boxes and topics. Either way a missed word comes back at the end of the session as practice, and its box keeps the first answer."],
     ["Read when a text opens", "A text opens after you have met 80% of its mapped words. Meeting a word once is enough; it does not need to be mastered."],
     ["Sync after studying", "Sync merges card by card. The state with the newest update time wins, including its box and next date."]
@@ -12929,6 +14218,7 @@ function infoScreen() {
     ["flash", "var(--s1)", "Flashcards · 7 boxes", "Recall both word → meaning and meaning → word."],
     ["meanings", "var(--s2)", "Level 2 · 6 boxes", "Write meanings and words, fill gaps, then translate complete sentences."],
     ["write", "var(--s3)", "Writing", `Write three accepted sentences of your own, ${WRITING_DAYS} days apart.`],
+    ["mic", "var(--a-use)", "Say it and write it", "Words from Level 2 box 5 on, Writing and mastered: three at a time, said aloud, then written in your own sentences. A sentence for a word due in Writing is its Writing answer; no other box moves."],
     ["star", "var(--s4)", "Mastered", "Leaves the normal due queue. You can still use it at any time in Free practice."]
   ]) ladder.appendChild(listItem({ lead: icobox(name, colour), title, detail }));
   nodes.push(ladder);
@@ -13003,11 +14293,21 @@ function infoScreen() {
   for (const [name, colour, title, detail] of [
     ["music", "var(--a-songs)", "Songs", "Find a song by name and follow its lyrics, your words marked. Play it here from a YouTube link, or anywhere else with Start pressed as it begins; −1s and +1s keep the lines in time."],
     ["play", "var(--a-songs)", "Videos", "A YouTube, TikTok or X link and your Supadata key: the video plays with its subtitles line by line below it. Subtitles a video has of its own cost one credit; made ones (by AI, from what is said) cost two credits a minute, only when you ask."],
-    ["meanings", "var(--a-songs)", "Meaning", "The game for understanding: hear a line without its text, choose what it means, then read it with its key words explained. Lines you miss come first next time."],
+    ["meanings", "var(--a-songs)", "Meaning", "The game for understanding: hear a line without its text and choose what it means. The four answers are close to each other: two or three details change, so one word heard is not enough. Lines you miss come first next time."],
     ["turn", "var(--a-songs)", "The other games", "Fill gaps asks for what the missing word means, the word itself, or its spelling. Order and Match use the lines you heard. A word you tap joins your list, its line as the example; no box moves."],
     ["check", "var(--s4)", "What counts", "A song or video counts as listening once it has played for a minute (a short video, all of it), or when you play one of its games."]
   ]) listening.appendChild(listItem({ lead: icobox(name, colour), title, detail }));
   nodes.push(listening);
+
+  nodes.push(sectionHead("Say it and write it"));
+  const using = el("div", "card guide-steps");
+  for (const [title, detail] of [
+    ["Said aloud", "You see a sentence of the word in English and say it. Check me: the phone writes down what it hears, and the words that came through turn green. It shows if you can be understood, not a perfect accent. Where the phone cannot do that (an app on the iPhone's Home Screen often cannot), the app records you instead, and you compare."],
+    ["Written", "Your own sentence with the word. In Italian and Turkish the app looks at the letters, the endings, the verb with its pronoun and the time words (yesterday, tomorrow), in Italian the articles too. It says what to change and why."],
+    ["What it cannot see", "Everything else: nothing marked does not mean perfect. What does it say in English? sends your sentence to a free translation service, only when you tap it, and shows what a reader understands. Sentences that are surely right stand below, to compare."],
+    ["Your sentences", "The last five of each word are kept and sync with your other devices. Tap one's speaker to hear it, or its cross to remove it."]
+  ]) using.appendChild(el("div", "guide-step", `<div><b>${title}</b><span>${detail}</span></div>`));
+  nodes.push(using);
 
   nodes.push(sectionHead("Find words by box"));
   const find = el("div", "card");
@@ -15316,6 +16616,7 @@ async function importFile(payload, quiet) {
               ...(base && base.gapWrites ? { gapWrites: base.gapWrites } : {}),
               // and the meanings given to words here
               ...(base && base.meanings ? { meanings: base.meanings } : {}),
+              ...(base && base.own ? { own: base.own } : {}),
               cloud };
     // a re-imported collection must not undo progress made here
     let kept = 0;

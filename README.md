@@ -362,12 +362,15 @@ English → word meanings, Gaps, Writing and free practice's Type): *mi sono
 perso*, *mi sono persa*, *la*. A short ending after a slash replaces the
 last letters (*perso/a*); a longer one is another word (*il/la*).
 
-**Gaps** say which form the missing word takes, in words: *noi (we) ·
-present*, *plural*, *dative (-e)*, from the form the desktop found in the
-example sentence. Where it only noted that the word starts with its
-dictionary form ("stem"), the phone works an Italian verb's person and tense
-out from its regular endings (*lavoriamo*: noi, present); an irregular form
-it cannot place says *another form*.
+**Gaps** say which form the missing word takes, in words: *io (I) ·
+present*, *plural*, *dative (-e)*. The phone works it out itself, irregular
+verbs too (*ho*, *vado*, *detto*), from the desktop's own tag when it cannot.
+Where one spelling is two forms (*sono*: io or loro; *prendi*: you take or
+take!), the rest of the sentence and its English decide, and when they do not,
+both are named. A form without a name says *another form* or *with endings*
+and is asked with the sentence's English, in box 4 as well. Typing the right
+word in another form (*hai* for *ho*) says which form that is and which is
+asked for; the first time it costs no try. *io ho* is right too.
 
 When a collection includes the generated `reading_texts` index, All your words
 also shows how many reading texts contain each word and can filter to **In

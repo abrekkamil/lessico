@@ -9689,9 +9689,10 @@ const FORM_PERSONS = {
         "3p": "onlar (they)" }
 };
 const FORM_TENSES = {
-  it: { pres: "present", imperf: "imperfect", fut: "future", cond: "conditional", imp: "command" },
-  tr: { pres: "present continuous", neg: "negative present", past: "past", fut: "future",
-        aor: "simple present", imp: "command" }
+  it: { pres: "present", imperf: "imperfect", fut: "future", cond: "conditional", imp: "command", sub: "subjunctive" },
+  tr: { pres: "present continuous", neg: "negative present", past: "past", pastneg: "negative past", fut: "future",
+        futneg: "negative future", aor: "simple present", aorneg: "negative simple present", imp: "command", evid: "past with -miş", must: "must (-meli)",
+        can: "can (-ebil)", cannot: "cannot (-eme)", let: "let … (-elim)", be: "am, is, are" }
 };
 const FORM_SHAPES = {
   p: "plural", "f:s": "feminine", "m:p": "masculine plural", "f:p": "feminine plural",
@@ -9701,11 +9702,16 @@ const FORM_SHAPES = {
   "p:acc": "plural, accusative", "p:dat": "plural, dative", "p:loc": "plural, locative", "p:abl": "plural, ablative",
   "poss:1s": "my …", "poss:2s": "your …", "poss:3s": "his/her …", "poss:1p": "our …",
   "poss:1s:loc": "my …, locative", "poss:1s:acc": "my …, accusative", "poss:3s:acc": "his/her …, accusative",
-  vn: "verbal noun (-ma)", abil: "can (-abil)"
+  vn: "verbal noun (-ma)", abil: "can (-abil)", when: "when … (-ince)", and: "… and then (-ip)", who: "who, that … (-en)",
+  by: "by …ing (-erek)", before: "before, without (-meden)", while: "while (-ken)", if: "if (-se)"
 };
 function formLabel(tag, lang) {
   if (!tag) return "";
   if (FORM_SHAPES[tag]) return FORM_SHAPES[tag];
+  const plus = tag.indexOf("+");
+  if (plus > 0) return `${formLabel(tag.slice(0, plus), lang)} + ${tag.slice(plus + 1)}`;
+  const own = /^(vn:|dik:|ecek:)?(p\b:?)?(?:poss:(\d[sp]))?:?(\w+)?$/.exec(tag);
+  if (lang === "tr" && own && (own[1] || own[3] || TR_CASES[own[4]])) return [TR_NOUNS[own[1]], own[2] && "plural", TR_OWNERS[own[3]], TR_CASES[own[4]]].filter(Boolean).join(", ");
   const cut = tag.indexOf(":");
   if (cut < 0) return "";
   const head = tag.slice(0, cut), rest = tag.slice(cut + 1);
@@ -9714,60 +9720,247 @@ function formLabel(tag, lang) {
   const tense = (FORM_TENSES[lang] || FORM_TENSES.it)[head], person = (FORM_PERSONS[lang] || FORM_PERSONS.it)[rest];
   return tense && person ? `${person} · ${tense}` : "";
 }
-// a regular Italian verb's form, by its endings: lavoriamo is pres:1p of lavorare
-function italianFormTag(lemma, surface) {
-  const w = norm(lemma), s = norm(surface);
-  const m = /^([a-z]+?)(are|ere|ire)$/.exec(w);
-  if (!m || !s || s === w) return "";
-  const [, stem, group] = m;
-  const join = end => {
-    if (group === "are" && /[cg]$/.test(stem) && /^[ie]/.test(end)) return stem + "h" + end;   // cerchiamo
-    if (/i$/.test(stem) && /^i/.test(end)) return stem + end.slice(1);                          // mangiamo
-    if (group === "are" && /[cg]i$/.test(stem) && /^e/.test(end)) return stem.slice(0, -1) + end; // mangerò
-    return stem + end;
-  };
-  const persons = ["1s", "2s", "3s", "1p", "2p", "3p"];
-  const vowel = { are: "a", ere: "e", ire: "i" }[group], later = group === "ire" ? "ir" : "er";
-  const sets = [
-    ["pres", { are: ["o", "i", "a", "iamo", "ate", "ano"], ere: ["o", "i", "e", "iamo", "ete", "ono"],
-               ire: ["o", "i", "e", "iamo", "ite", "ono"] }[group]],
-    ...(group === "ire" ? [["pres", ["isco", "isci", "isce", "iamo", "ite", "iscono"]]] : []),
-    ["imperf", ["vo", "vi", "va", "vamo", "vate", "vano"].map(e => vowel + e)],
-    ["fut", ["o", "ai", "a", "emo", "ete", "anno"].map(e => later + e)],
-    ["cond", ["ei", "esti", "ebbe", "emmo", "este", "ebbero"].map(e => later + e)]];
-  for (const [tense, ends] of sets) {
-    const at = ends.findIndex(e => join(e) === s);
-    if (at >= 0) return `${tense}:${persons[at]}`;
-  }
-  if (s === join(group === "are" ? "ando" : "endo")) return "ger";
-  const part = join({ are: "ato", ere: "uto", ire: "ito" }[group]);
-  if (s === part) return "part";
-  for (const [tag, end] of [["part:f", "a"], ["part:mp", "i"], ["part:fp", "e"]])
-    if (s === part.slice(0, -1) + end) return tag;
-  return "";
+/* The forms of a verb, worked out on the phone: [tag, form] pairs. Words added
+   from a text or by hand come without the desktop's tag, and an irregular form
+   (ho, vado, detto) shows no regular ending. A key with "-" also counts at the
+   end of a longer verb: -tenere is ottenere too. */
+const IT_PRESENT = { essere: "sono sei è siamo siete sono", avere: "ho hai ha abbiamo avete hanno", andare: "vado vai va andiamo andate vanno",
+  fare: "faccio fai fa facciamo fate fanno", stare: "sto stai sta stiamo state stanno", dare: "do dai dà diamo date danno",
+  dire: "dico dici dice diciamo dite dicono", potere: "posso puoi può possiamo potete possono", volere: "voglio vuoi vuole vogliamo volete vogliono",
+  dovere: "devo devi deve dobbiamo dovete devono", sapere: "so sai sa sappiamo sapete sanno", bere: "bevo bevi beve beviamo bevete bevono",
+  "-venire": "vengo vieni viene veniamo venite vengono", "-uscire": "esco esci esce usciamo uscite escono", rimanere: "rimango rimani rimane rimaniamo rimanete rimangono",
+  "-tenere": "tengo tieni tiene teniamo tenete tengono", "-scegliere": "scelgo scegli sceglie scegliamo scegliete scelgono",
+  "-togliere": "tolgo togli toglie togliamo togliete tolgono", "-cogliere": "colgo cogli coglie cogliamo cogliete colgono", "-sciogliere": "sciolgo sciogli scioglie sciogliamo sciogliete sciolgono",
+  "-salire": "salgo sali sale saliamo salite salgono", morire: "muoio muori muore moriamo morite muoiono", "-piacere": "piaccio piaci piace piacciamo piacete piacciono",
+  "-sedere": "siedo siedi siede sediamo sedete siedono", "-spegnere": "spengo spegni spegne spegniamo spegnete spengono", "-durre": "duco duci duce duciamo ducete ducono",
+  "-porre": "pongo poni pone poniamo ponete pongono", "-trarre": "traggo trai trae traiamo traete traggono", apparire: "appaio appari appare appariamo apparite appaiono",
+  "-comparire": "compaio compari compare compariamo comparite compaiono", "-valere": "valgo vali vale valiamo valete valgono", parere: "paio pari pare paiamo parete paiono",
+  udire: "odo odi ode udiamo udite odono", cuocere: "cuocio cuoci cuoce cuociamo cuocete cuociono" };
+const IT_FUTURE = { essere: "sar", avere: "avr", andare: "andr", fare: "far", stare: "star", dare: "dar", dire: "dir", potere: "potr", volere: "vorr", dovere: "dovr",
+  sapere: "sapr", "-vedere": "vedr", vivere: "vivr", bere: "berr", "-venire": "verr", rimanere: "rimarr", "-tenere": "terr", "-cadere": "cadr", "-porre": "porr",
+  "-durre": "durr", "-trarre": "trarr", "-valere": "varr", parere: "parr", morire: "morr morir", godere: "godr", "-sedere": "sieder seder" };
+const IT_PARTICIPLE = { essere: "stato", fare: "fatto", dire: "detto", bere: "bevuto", morire: "morto", nascere: "nato", vivere: "vissuto", rimanere: "rimasto", parere: "parso",
+  succedere: "successo", concedere: "concesso", cuocere: "cotto", ridere: "riso", apparire: "apparso", "-comparire": "comparso", "-venire": "venuto", "-prendere": "preso", "-mettere": "messo",
+  "-leggere": "letto", "-scrivere": "scritto", "-vedere": "visto veduto", "-chiedere": "chiesto", "-chiudere": "chiuso", "-cludere": "cluso", "-aprire": "aperto", "-coprire": "coperto",
+  "-offrire": "offerto", "-soffrire": "sofferto", "-scegliere": "scelto", "-cogliere": "colto", "-sciogliere": "sciolto", "-togliere": "tolto", "-spegnere": "spento", "-vincere": "vinto",
+  "-cidere": "ciso", "-sorridere": "sorriso", "-spendere": "speso", "-pendere": "peso", "-tendere": "teso", "-fendere": "feso", "-rendere": "reso", "-correre": "corso", "-perdere": "perso perduto",
+  "-accendere": "acceso", "-scendere": "sceso", "-piangere": "pianto", "-dipingere": "dipinto", "-spingere": "spinto", "-fingere": "finto", "-stringere": "stretto", "-giungere": "giunto",
+  "-rompere": "rotto", "-muovere": "mosso", "-porre": "posto", "-durre": "dotto", "-trarre": "tratto", "-friggere": "fritto", "-struggere": "strutto", "-teggere": "tetto", "-correggere": "corretto",
+  "-primere": "presso", "-scutere": "scusso", "-dividere": "diviso", "-nascondere": "nascosto", "-rispondere": "risposto", "-volgere": "volto", "-solvere": "solto", "-sumere": "sunto",
+  "-sistere": "sistito", "-scere": "sciuto", "-piacere": "piaciuto", "-tacere": "taciuto", "-valere": "valso", "-vadere": "vaso", "-mordere": "morso", "-mergere": "merso", "-stinguere": "stinto", "-plodere": "ploso" };
+const IT_COMMAND = { essere: "sii siate", avere: "abbi abbiate", sapere: "sappi sappiate", andare: "va' andate", fare: "fa' fate", dare: "da' date", dire: "di' dite", stare: "sta' state" };
+const IT_WISH = { essere: "sia", avere: "abbia", sapere: "sappia", dare: "dia", stare: "stia", dovere: "debba" };   // che io …
+const IT_LONG = { fare: "fac", dire: "dic", bere: "bev", "-durre": "duc", "-porre": "pon", "-trarre": "tra" };      // facevo, facendo
+const SIX = ["1s", "2s", "3s", "1p", "2p", "3p"];
+function irregularOf(table, verb) {
+  if (table[verb]) return table[verb].split(" ");
+  const key = Object.keys(table).filter(k => k[0] === "-" && verb.endsWith(k.slice(1))).sort((a, b) => b.length - a.length)[0];
+  return key ? table[key].split(" ").map(form => verb.slice(0, verb.length - key.length + 1) + form) : null;
 }
-function gapFormLabel(card, row) {
-  const lang = speechLang();
-  const same = norm(row.surface) === norm(card.w);
-  let label = formLabel(row.tag, lang);
-  if (!label && lang === "it" && !same) {
-    label = formLabel(italianFormTag(card.w, row.surface), lang);
-    const pos = card.pos || "";
-    if (!label && /noun/.test(pos)) label = "plural";
-    else if (!label && /adj/.test(pos)) {
-      const w = norm(card.w), s = norm(row.surface);
-      label = w.endsWith("o") ? { a: "feminine", i: "masculine plural", e: "feminine plural" }[s.slice(-1)] || ""
-        : s.endsWith("i") ? "plural" : "";
+const formFold = (text, lang) => String(text || "").normalize("NFC").replace(/[‘’ʼ`´]/gu, "'").toLocaleLowerCase(lang === "tr" ? "tr-TR" : "it-IT").trim().replace(/\s+/gu, " ");
+function italianForms(lemma) {
+  const self = /(ar|er|ir)si$/.test(lemma), verb = self ? lemma.slice(0, -2) + "e" : lemma;
+  const m = /^(\p{L}*?)(are|ere|ire|rre)$/u.exec(verb);
+  if (!m) return [];
+  const [, stem, group] = m, out = [], put = (tag, ...forms) => forms.forEach(form => out.push([tag, form])), six = (tense, forms) => forms.forEach((form, i) => put(`${tense}:${SIX[i]}`, form));
+  const join = (root, end) => /[ie]/.test(end[0]) && group === "are" && /[cg]$/.test(root) ? root + "h" + end      // cerchiamo
+    : /i$/.test(root) && end[0] === "i" ? root + end.slice(1)                                                      // mangiamo
+    : group === "are" && /[cg]i$/.test(root) && end[0] === "e" ? root.slice(0, -1) + end : root + end;             // mangerò
+  const present = irregularOf(IT_PRESENT, verb), ends = { are: "o i a iamo ate ano", ere: "o i e iamo ete ono", ire: "o i e iamo ite ono" }[group];
+  if (present) six("pres", present);
+  else if (ends) {
+    six("pres", ends.split(" ").map(end => join(stem, end)));
+    if (/i$/.test(stem)) put("pres:2s", stem + "i");                                                                // invii
+    if (group === "ire") six("pres", "isco isci isce iamo ite iscono".split(" ").map(end => stem + end));
+  }
+  const long = irregularOf(IT_LONG, verb)?.[0], root = long ? long + "e" : stem + { are: "a", ere: "e", ire: "i" }[group];
+  six("imperf", verb === "essere" ? "ero eri era eravamo eravate erano".split(" ") : "vo vi va vamo vate vano".split(" ").map(end => root + end));
+  for (const later of irregularOf(IT_FUTURE, verb) || [group === "ire" ? stem + "ir" : join(stem, "er")]) {
+    six("fut", "ò ai à emo ete anno".split(" ").map(end => later + end));
+    six("cond", "ei esti ebbe emmo este ebbero".split(" ").map(end => later + end));
+  }
+  const parts = irregularOf(IT_PARTICIPLE, verb) || [stem + { are: "ato", ere: "uto", ire: "ito" }[group]];
+  for (const part of parts) { put("part", part); [["part:f", "a"], ["part:mp", "i"], ["part:fp", "e"]].forEach(([tag, end]) => put(tag, part.slice(0, -1) + end)); }
+  const ger = (long || stem) + (group === "are" && !long ? "ando" : "endo");
+  put("ger", ger);
+  // commands, and che + the form for a wish: parli, prenda, vada
+  const all = tag => out.filter(row => row[0] === tag).map(row => row[1]), special = irregularOf(IT_COMMAND, verb);
+  const you = special ? [special[0], ...(["essere", "avere", "sapere"].includes(verb) ? [] : all("pres:2s"))] : group === "are" ? [join(stem, "a")] : all("pres:2s");
+  const wish = IT_WISH[verb] ? [IT_WISH[verb]] : group === "are" && !present ? [join(stem, "i")] : all("pres:1s").map(form => form.replace(/o$/, "a"));
+  put("imp:2s", ...you); put("imp:3s", ...wish); put("imp:1p", ...all("pres:1p")); put("imp:2p", ...(special ? [special[1]] : all("pres:2p")));
+  for (const who of ["1s", "2s", "3s"]) put(`sub:${who}`, ...wish);
+  put("sub:2p", ...all("pres:1p").map(form => form.replace(/mo$/, "te"))); put("sub:3p", ...wish.map(form => form + "no"));
+  // with a pronoun at the end: vederlo, dimmi, alzandosi
+  for (const end of ["mi", "ti", "si", "ci", "vi", "lo", "la", "li", "le", "ne", "gli"]) {
+    put(`inf:${end}`, verb.replace(/r?re$/, "r") + end);
+    put(`ger+${end}`, ger + end);
+    if (end !== "si") for (const form of you) put(`imp:2s+${end}`, /'$/.test(form) ? form.slice(0, -1) + (end === "gli" ? "" : end[0]) + end : form + end);
+    for (const tag of ["imp:1p", "imp:2p"]) for (const form of all(tag)) put(`${tag}+${end}`, form + end);
+  }
+  return out;
+}
+/* Turkish verbs by rule: gitmek gives gidiyorum, gitmedim, gideceğiz, gider. */
+const TR_AORIST = "al bil bul dur gel gör kal ol öl san var ver vur".split(" "), TR_SOFT = ["git", "et", "tat", "güt"];
+const trVowelOf = word => (String(word).match(/[aeıioöuü]/g) || ["e"]).at(-1);
+const trIOf = word => ({ a: "ı", ı: "ı", e: "i", i: "i", o: "u", u: "u", ö: "ü", ü: "ü" })[trVowelOf(word)], trAOf = word => /[aıou]/.test(trVowelOf(word)) ? "a" : "e";
+function turkishVerbForms(lemma) {
+  const stem = lemma.replace(/m[ae]k$/, ""), trA = trAOf, trI = trIOf;
+  if (!stem || stem === lemma) return [];
+  const last = stem.split(" ").at(-1), soft = TR_SOFT.includes(last) ? stem.slice(0, -1) + "d" : stem, open = /[aeıioöuü]$/.test(stem), out = [];
+  const six = (tense, base, ends) => ends.forEach((end, i) => out.push([`${tense}:${SIX[i]}`, base + end]));
+  const yor = ["um", "sun", "", "uz", "sunuz", "lar"], be = (base, y = "") => { const i = trI(base); return [y + i + "m", `s${i}n`, "", y + i + "z", `s${i}n${i}z`, `l${trA(base)}r`]; };
+  const cut = open ? soft.slice(0, -1) : soft, now = /[aeıioöuü]/.test(cut.split(" ").at(-1)) ? cut + trI(cut) : cut + trI(stem);
+  six("pres", now + "yor", yor);
+  six("neg", `${stem}m${trI(stem)}yor`, yor);
+  const a = trA(stem), i = trI(stem), past = stem + (/[fstkçşhp]$/.test(stem) ? "t" : "d") + i, gone = `${stem}m${a}d${trI(a)}`;
+  six("past", past, ["m", "n", "", "k", `n${i}z`, `l${a}r`]);
+  six("pastneg", gone, ["m", "n", "", "k", `n${trI(a)}z`, `l${a}r`]);
+  const front = ["ye", "de"].includes(last) ? stem.slice(0, -1) + "i" : soft;
+  for (const [tense, base] of [["fut", front + (open ? "y" : "")], ["futneg", `${stem}m${a}y`]])
+    be(a).forEach((end, n) => out.push([`${tense}:${SIX[n]}`, base + a + "c" + a + (/^[ıi]/.test(end) ? "ğ" : "k") + end]));
+  const many = (last.match(/[aeıioöuü]/g) || []).length > 1, wide = soft + (open ? "r" : many || TR_AORIST.includes(last) ? trI(soft) + "r" : a + "r");
+  six("aor", wide, be(wide));
+  six("aorneg", `${stem}m${a}`, ["m", `zs${trI(a)}n`, "z", `y${trI(a)}z`, `zs${trI(a)}n${trI(a)}z`, `zl${a}r`]);
+  const y = open ? "y" : "", ask = front === soft ? soft : stem;
+  out.push(["imp:2s", stem], ["imp:2p", ask + y + i + "n"], ["imp:2p", `${ask}${y}${i}n${i}z`], ["vn", `${stem}m${a}`]);
+  const told = `${stem}m${i}ş`, must = `${stem}m${a}l${trI(a)}`, can = `${front}${y}${a}bil`, cannot = `${front}${y}${a}m${a}`, to = front + y;
+  six("evid", told, be(told)); six("must", must, be(must, "y")); six("can", can + "ir", be("i")); six("can", `${can}iyor`, yor);
+  six("cannot", cannot, ["m", `zs${trI(a)}n`, "z", `y${trI(a)}z`, `zs${trI(a)}n${trI(a)}z`, `zl${a}r`]); six("cannot", `${front}${y}${a}m${trI(a)}yor`, yor);
+  out.push(["let:1s", `${to}${a}y${trI(a)}m`], ["let:1p", `${to}${a}l${trI(a)}m`], ["when", `${to}${i}nc${trA(i)}`], ["and", `${to}${i}p`], ["who", `${to}${a}n`],
+    ["by", `${to}${a}r${a}k`], ["before", `${stem}m${a}d${a}n`], ["while", wide + "ken"], ["if", `${wide}s${trA(wide)}`]);
+  // gitmesi, geldiğini, gideceğim: a verb used as a noun
+  for (const [tag, noun] of [["vn", `${stem}m${a}`], ["dik", past + "k"], ["ecek", `${front}${y}${a}c${a}k`]]) for (const [rest, form] of turkishNounForms(noun)) out.push([`${tag}:${rest}`, form]);
+  return out;
+}
+/* Turkish nouns: plural, whose it is and the case, one after the other. */
+const TR_CASES = { acc: "accusative (-i)", dat: "dative (-e)", loc: "locative (-de)", abl: "ablative (-den)", gen: "genitive (-in)", with: "with (-le)" };
+const TR_NOUNS = { "vn:": "verbal noun (-ma)", "dik:": "-diği (that …)", "ecek:": "-eceği (that … will)" };
+const TR_OWNERS = { "1s": "my …", "2s": "your …", "3s": "his/her …", "1p": "our …", "2p": "your … (siz)" };
+function turkishNounForms(lemma) {
+  // saat, saatler: a few words with a and o take the endings of e and ö
+  const light = /(saat|harf|kalp|hayal|festival|rol|gol|kontrol|petrol|alkol)$/.test(lemma), as = word => light && word.length <= lemma.length ? { a: "e", o: "ö" }[trVowelOf(word)] || word : word;
+  const trA = word => trAOf(as(word)), trI = word => trIOf(as(word));
+  const out = [], vowelEnd = word => /[aeıioöuü]$/.test(word), hard = word => /[fstkçşhp]$/.test(word) ? "t" : "d";
+  // kitap, kitabı; renk, rengi; burun, burnu: before a vowel the end can change
+  const changed = [lemma, /[kpçt]$/.test(lemma) && lemma.slice(0, -1) + { k: "ğ", p: "b", ç: "c", t: "d" }[lemma.at(-1)], /nk$/.test(lemma) && lemma.slice(0, -1) + "g",
+    /[^aeıioöuü][ıiuü][^aeıioöuü]$/.test(lemma) && lemma.slice(0, -2) + lemma.at(-1)].filter(Boolean);
+  function cases(tag, base, before, n) {              // n: evi-n-de, after his/her
+    for (const x of before) {
+      const i = trI(x.length < base.length ? base : x), a = trA(x), open = vowelEnd(x);
+      out.push([tag + "acc", x + (open ? n || "y" : "") + i], [tag + "dat", x + (open ? n || "y" : "") + a], [tag + "gen", x + (open ? "n" : "") + i + "n"]);
+    }
+    const a = trA(base);
+    out.push([tag + "loc", base + (n || "") + (n ? "d" : hard(base)) + a], [tag + "abl", base + (n || "") + (n ? "d" : hard(base)) + a + "n"], [tag + "with", base + (vowelEnd(base) ? "y" : "") + "l" + a]);
+  }
+  for (const [tag, base, before] of [["", lemma, changed], ["p:", `${lemma}l${trA(lemma)}r`, [`${lemma}l${trA(lemma)}r`]]]) {
+    if (tag) out.push(["p", base]);
+    cases(tag, base, before, "");
+    for (const x of before) {
+      const i = trI(x.length < base.length ? base : x), open = vowelEnd(x);
+      for (const [who, end] of [["1s", (open ? "" : i) + "m"], ["2s", (open ? "" : i) + "n"], ["3s", (open ? "s" : "") + i], ["1p", `${open ? "" : i}m${i}z`], ["2p", `${open ? "" : i}n${i}z`]]) {
+        out.push([`${tag}poss:${who}`, x + end]);
+        cases(`${tag}poss:${who}:`, x + end, [x + end], who === "3s" ? "n" : "");
+      }
     }
   }
-  // a form the tag does not name: at least say it is not the word as listed
-  return label || (same ? "" : lang === "tr" ? "with endings" : "another form");
+  // evdeki, yanındaki: the one in …; and yorgunum, hazırız: I am, we are
+  for (const [tag, form] of out.filter(([tag]) => /loc$/.test(tag))) out.push([`${tag}+ki`, form + "ki"]);
+  for (const x of changed) { const i = trI(x.length < lemma.length ? lemma : x), y = vowelEnd(x) ? "y" : ""; out.push(["be:1s", x + y + i + "m"], ["be:1p", x + y + i + "z"]); }
+  const i = trI(lemma);
+  out.push(["be:2s", `${lemma}s${i}n`], ["be:2p", `${lemma}s${i}n${i}z`], ["be:3s", lemma + hard(lemma) + i + "r"]);
+  return out;
+}
+const isVerbCard = card => /verb/i.test((card.pos || "").replace(/adverb/gi, "")) || !card.pos;
+// every form of the word that is written like this, as tags
+function tagsOf(card, surface, lang) {
+  const seen = formFold(surface, lang), tags = [];
+  for (const word of answerForms(card.w).map(form => formFold(form, lang))) {
+    // andare a letto, vado a letto: the first word changes; in Turkish the last
+    const words = word.split(" "), at = seen.split(" ");
+    let verb = word, said = seen;
+    if (lang === "it" && words.length > 1 && words.slice(1).join(" ") === at.slice(1).join(" ")) { verb = words[0]; said = at[0]; }
+    if (lang === "tr" && words.length > 1 && at.length === 1) verb = words.at(-1);
+    if (lang === "it" && /rsi$/.test(verb)) said = said.replace(/^(mi|ti|si|ci|vi) /, "");
+    if (said === verb) continue;
+    const forms = lang === "it" ? isVerbCard(card) ? italianForms(verb) : [] : lang !== "tr" ? [] : /m[ae]k$/.test(verb) && isVerbCard(card) ? turkishVerbForms(verb) : turkishNounForms(verb);
+    const bare = text => text.replace(/'$/, ""), hit = forms.filter(([, form]) => bare(form) === bare(said));
+    tags.push(...hit.map(([tag]) => tag));
+  }
+  return [...new Set(tags)];
+}
+/* sono is io or loro, parla is lui or a command: what the sentence and its
+   English say decides, and when they do not, both are named. */
+function tagsHere(tags, card, row, lang) {
+  if (tags.length < 2 || !row?.it) return tags;
+  const en = (row.en || "").replace(/’/g, "'"), before = formFold(row.it.slice(0, row.a), lang), whole = formFold(row.it, lang), has = word => new RegExp(`(^|[^\\p{L}])(${word})(?![\\p{L}])`, "u").test(whole);
+  const subject = { "1s": /\bI\b/, "2s": /\byou\b/i, "2p": /\byou\b/i, "3s": /\b(he|she|it)\b/i, "1p": /\bwe\b/i, "3p": /\bthey\b/i }, anyone = Object.values(subject).some(re => re.test(en));
+  const said = lang === "tr" ? { "1s": "ben", "2s": "sen", "3s": "o", "1p": "biz", "2p": "siz", "3p": "onlar" } : { "1s": "io", "2s": "tu", "3s": "lui|lei", "1p": "noi", "2p": "voi", "3p": "loro" };
+  const verbs = String(card.en || "").split(/[;,/]/).map(x => (/^\s*to (\w+)/i.exec(x) || [])[1]).filter(Boolean);
+  const command = en ? new RegExp(`(?:^|[.,;:!?] |[“‘"«] ?|\\b(?:and|then|just|please|don't|do not|let's) )(?:${verbs.join("|") || "-"})\\b`, "i").test(en) && !anyone || (/!\s*$/.test(row.it) && !anyone) : false;
+  const helped = /(^|[^\p{L}])(ho|hai|ha|abbiamo|avete|hanno|sono|sei|è|siamo|siete|er[oai]|erano|eravamo|avev[oai]|avevano|sarà|saranno|stat[oaie])( \p{L}+)?$/u.test(before);
+  const owner = { "1s": /\bmy\b/i, "2s": /\byour\b/i, "2p": /\byour\b/i, "3s": /\b(his|her|its|their)\b|'s\b| of /i, "1p": /\bour\b/i };
+  const score = tag => {
+    const own = /poss:(\d[sp])/.exec(tag)?.[1], [head, who] = tag.split(/[:+]/);
+    if (own) return en ? owner[own].test(en) ? 2 : own === "3s" ? 0 : -3 : 0;
+    if (/^part/.test(tag)) return helped ? 8 : -3;
+    if (/^(vn|dik|ecek):/.test(tag)) return -1;
+    if (!SIX.includes(who)) return 0;
+    if (head === "be" && !/adj|number|question/.test(card.pos || "")) return en && subject[who].test(en) && /\b(am|'m|’m|are|'re|’re|is)\b/.test(en) && !Object.values(owner).some(re => re.test(en)) ? 1 : -9;
+    if (head === "imp") return command ? 3 : en ? -2 : 0;
+    return (has(said[who]) ? 3 : 0) + (!en ? 0 : subject[who].test(en) ? 2 : who[0] !== "3" ? -2 : anyone ? -1 : 0) +
+      (lang === "it" && new RegExp(`(^| )${{ "1s": "mi", "2s": "ti", "3s": "si", "1p": "ci", "2p": "vi", "3p": "si" }[who]}$`).test(before) && /rsi$/.test(card.w) ? 3 : 0) +
+      (head === "sub" ? /(^|[^\p{L}])(che|benché|sebbene|affinché|purché|magari)([^\p{L}]|$)/u.test(before) ? 0 : -2 : 0);
+  };
+  const points = tags.map(score), best = Math.max(...points);
+  return tags.filter((_, i) => points[i] === best);
+}
+function tagsLabel(tags, row, lang) {
+  if (!tags.length) return "";
+  const names2 = tenseOf => tenseOf.slice(0, 2).join(" or "), parts = tags.map(tag => /^(?!poss)([a-z]+):(\d[sp])$/.exec(tag)), first = parts[0];
+  if (!first) return names2([...new Set(tags.map(tag => formLabel(tag, lang)))]);
+  const who = [...new Set(parts.filter(part => part && part[1] === first[1]).map(part => part[2]))];
+  // tieni: you keep, or keep!
+  const tense = names2([...new Set(parts.filter(part => part && who.length === 1 && part[2] === who[0] || part === first).map(part => FORM_TENSES[lang][part[1]]))].filter(Boolean));
+  if (!tense) return "";
+  // Vuole un caffè? Would you like…: the polite Lei
+  const en = row?.en || "", clause = row?.it ? /^[^.:!?»”"]*/.exec(row.it.slice(row.b))[0].length + row.b : 0;
+  const polite = lang === "it" && who[0] === "3s" && !/\b(he|she|it)\b/i.test(en) && (first[1] === "imp" || (/^Lei\b/.test(row?.it || "") && /^you\b/i.test(en)) ||
+    (row?.it?.[clause] === "?" && /\b(do|are|would|can|have|did|will|could|were|should|must)\s+you\b/i.test(en)));
+  const names = who.map(x => polite && x === "3s" ? "Lei (you, polite)" : FORM_PERSONS[lang][x]);
+  // geliyor musun: the ending for who stands on the question word
+  if (lang === "tr" && row?.it && who[0] === "3s" && /^\s*m[ıiuü](y[ıiuü]m|s[ıiuü]n|y[ıiuü]z|s[ıiuü]n[ıiuü]z)(?!\p{L})/u.test(row.it.slice(row.b))) return `${tense} · before the question word`;
+  return `${names.length > 2 ? names.map(name => name.replace(/ \(.*/, "")).join(", ").replace(/, ([^,]*)$/, " or $1") : names.join(" or ")} · ${tense}`;
+}
+/* {label, known}: what to call the form that is asked for or was typed. */
+function formOfWord(card, row) {
+  const lang = speechLang(), same = norm(row.surface) === norm(card.w);
+  if (same && formFold(row.surface, lang) === formFold(card.w, lang)) return { label: "", known: true, tags: [] };
+  const tags = tagsHere(tagsOf(card, row.surface, lang), card, row, lang);
+  let label = tagsLabel(tags, row, lang) || formLabel(row.tag, lang);
+  if (!label && lang === "it" && !same) {
+    const pos = card.pos || "", w = norm(card.w), s = norm(row.surface), kin = s.slice(0, Math.max(2, w.length - 3)) === w.slice(0, Math.max(2, w.length - 3));
+    const joined = { di: "de", a: "a", da: "da", in: "ne", su: "su" }[w], article = joined && s.startsWith(joined) && { l: "il", llo: "lo", lla: "la", "ll'": "l'", ll: "l'", i: "i", gli: "gli", lle: "le" }[s.slice(joined.length)];
+    if (article) label = `joined with ${article}`;
+    else if (w.length > s.length && s.length > 2 && w.startsWith(s) && !isVerbCard(card)) label = "short form before a noun";
+    else if ((/adj/.test(pos) || (!/noun/.test(pos) && w.endsWith("o") && s.length === w.length)) && kin && w.slice(0, -1) === s.replace(/h(?=[ie]$)/, "").slice(0, w.length - 1)) label = w.endsWith("o") ? { a: "feminine", i: "masculine plural", e: "feminine plural" }[s.slice(-1)] || "" : s.endsWith("i") ? "plural" : "";
+    else if (!isVerbCard(card) && w.endsWith("i") && s === w.slice(0, -1) + "e") label = "feminine";
+    else if (/noun/.test(pos) && !/pronoun/.test(pos) && (row.it || kin)) label = "plural";
+  }
+  return { label, known: !!label || same, tags };
+}
+function gapFormLabel(card, row) {
+  const { label, known } = formOfWord(card, row);
+  // a form it cannot name: at least say it is not the word as listed
+  return label || (known ? "" : speechLang() === "tr" ? "with endings" : "another form");
 }
 
 function pickSentence(card, needTranslation) {
   const rows = (card.sentences || []).filter(s => s.surface && s.a >= 0);
   const usable = needTranslation ? rows.filter(s => s.en) : rows;
-  const pool = usable.length ? usable : rows;
+  let pool = usable.length ? usable : rows;
+  // a form with no name and no English could be any: another sentence, if there is one
+  const clear = pool.filter(s => s.en || formOfWord(card, s).known);
+  if (clear.length) pool = clear;
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
 
@@ -9779,14 +9972,16 @@ function viewCloze(card, blind) {
     return advance();
   }
   const hint = makeHint(row.surface);
-  let letters = 0, wrongs = 0, done = false, correct = false;
+  let letters = 0, wrongs = 0, done = false, correct = false, told = false;
+  const asked = formOfWord(card, row), alone = blind && asked.known;
 
   const meta = metaLine(
     `Gaps \u00b7 box ${blind ? 4 : 3} of ${LEVEL2_TOP} \u00b7 ` +
-    (blind ? "sentence alone" : "with the translation"));
+    (alone || !row.en ? "sentence alone" : "with the translation"));
   const sentence = el("div", "sentence",
     esc(row.it.slice(0, row.a)) + '<span class="gap"></span>' + esc(row.it.slice(row.b)));
-  const translation = blind ? null : el("div", "muted", esc(row.en || ""));
+  // a form without a name is asked with its English, which says who and when
+  const translation = alone ? null : el("div", "muted", esc(row.en || ""));
   const form = gapFormLabel(card, row);
   const instruction = el("div", "instruction", `The missing word means <b>${esc(card.en)}</b>` +
     (form ? ` <span class="badge" style="--c:var(--primary)">${esc(form)}</span>` : ""));
@@ -9801,12 +9996,24 @@ function viewCloze(card, blind) {
     if (done) return;
     const typed = input.value.trim();
     if (!typed) return;
-    if (looseEq(typed, row.surface)) {
+    // io ho for ho, and perduto beside perso
+    const [, who, rest] = /^(io|tu|lui|lei|noi|voi|loro|ben|sen|o|biz|siz|onlar) (.+)$/i.exec(typed) || [];
+    const mine = who && asked.tags.some(tag => (FORM_PERSONS[speechLang()]?.[tag.split(":")[1]] || "").split(/[ /]/).includes(who.toLowerCase()));
+    const other = formOfWord(card, { surface: rest || typed });
+    if (looseEq(typed, row.surface) || (mine && looseEq(rest, row.surface)) || (!who && other.tags.some(tag => /^part/.test(tag) && asked.tags.includes(tag)))) {
       correct = true;
       return settle();
     }
-    wrongs++;
     input.value = "";
+    // the right word in another form: told which, and the first time it costs nothing
+    const listed = answerForms(card.w).some(form => looseEq(typed, form));
+    if (!told && (listed || (other.label && other.label !== form))) {
+      told = true;
+      feedback.innerHTML = `<b>${esc(typed)}</b> is ${listed ? "the word as it is listed" : `<b>${esc(other.label)}</b>`}. ` +
+        (asked.label ? `This sentence asks for <b>${esc(form)}</b>.` : "This sentence needs another form: see what its English says.") + " It does not count as a try.";
+      return;
+    }
+    wrongs++;
     const left = WRONG_LIMIT - wrongs;
     if (left > 0) {
       if (hint.more()) {
@@ -9814,7 +10021,7 @@ function viewCloze(card, blind) {
         shape.textContent = hint.pattern();
         shape.classList.remove("hidden");
       }
-      const dictionaryForm = answerForms(card.w).some(form => looseEq(typed, form) && !looseEq(form, row.surface));
+      const dictionaryForm = listed && !looseEq(card.w, row.surface);
       const { score } = closeness(typed, [row.surface]);
       const isVerb = /verb/i.test(card.pos || "");
       const advice = dictionaryForm
@@ -9823,7 +10030,7 @@ function viewCloze(card, blind) {
           ? (isVerb ? "Close — check the spelling or conjugation."
                     : "Close — check the spelling, ending, number or agreement.")
           : `Not that form. A letter has been opened for you.`;
-      feedback.textContent = `${advice} ${left} ${left === 1 ? "try" : "tries"} left.`;
+      feedback.textContent = `${!listed && other.label && other.label !== form ? `Right word, but that is ${other.label}.` : advice} ${left} ${left === 1 ? "try" : "tries"} left.`;
       return;
     }
     settle(`${WRONG_LIMIT} wrong tries`);

@@ -387,6 +387,10 @@
   .feedback { margin-top:14px; text-align:center; color:var(--muted); font-size:15px;
     line-height:1.55; }
   .feedback.left { text-align:left; }
+  /* an answer the app refused, that may be right all the same */
+  .claims { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin-top:10px; }
+  .claims > span { flex-basis:100%; font-size:14px; }
+  .example-en { margin-top:6px; }
   .feedback b.good, .feedback b.bad { font-size:16px; }
   .instruction { margin:14px 2px 10px; font-size:16px; line-height:1.5; }
   .slot { border:1.5px dashed var(--border-strong); border-radius:var(--radius-sm);
@@ -1424,6 +1428,80 @@
     .tile-caret { margin:0 -5px; }
   }
 
+  /* A question longer than the screen is set closer, in up to three steps
+     (fitPage), so every piece and every answer is in sight without scrolling. */
+  #main[data-fit] { padding-top:6px; padding-bottom:10px; }
+  #main[data-fit] > .eyebrow { margin:0 0 8px; }
+  #main[data-fit] > .eyebrow span { padding:4px 11px; }
+  /* a word asked for: its meanings side by side, and no empty box once answered */
+  #main[data-fit] > .face:not(.compact,.text,.sentence-face) { min-height:0; padding:26px 16px 20px; margin-bottom:10px; }
+  #main[data-fit] > .reveal { padding:14px 14px 12px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .face:not(.compact,.text,.sentence-face) { padding:16px 16px 12px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .reveal .prompt { font-size:clamp(20px,5.8vw,25px); }
+  #main:is([data-fit="2"],[data-fit="3"]) > .reveal .sentence { font-size:16.5px; margin-top:6px; }
+  #main[data-fit] > .face.compact { padding:14px 16px 12px; margin-bottom:10px; border-radius:22px; }
+  #main[data-fit] > .face.text { padding:16px 16px 13px; margin-bottom:10px; }
+  #main[data-fit] > .face.compact .prompt { font-size:clamp(25px,7.4vw,32px); }
+  #main[data-fit="3"] > .face.text .sentence { font-size:17px; line-height:1.4; }
+  #main[data-fit="3"] > .instruction { margin:8px 2px 7px; font-size:15px; line-height:1.4; }
+  #main[data-fit] > .face .more { margin-top:7px; }
+  #main[data-fit] > .slots { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+  #main[data-fit] > .slots .slot { flex:1 1 40%; min-width:0; margin:0; padding:9px 8px; overflow-wrap:anywhere; }
+  #main[data-fit] > input:disabled, #main[data-fit] > .answer-entry:has(> :is(input,textarea):disabled) { display:none; }
+  #main[data-fit] > .opts { gap:6px; margin-bottom:4px; }
+  #main[data-fit] > .opts button { min-height:44px; padding-block:6px; font-size:15px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .opts { gap:5px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .opts button { min-height:38px; padding-block:4px; line-height:1.25; }
+  #main[data-fit] > .feedback { margin-top:9px; }
+  #main[data-fit] > .context { margin-top:10px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .face.compact { padding:10px 16px 9px; margin-bottom:8px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .face.compact .prompt { font-size:clamp(22px,6.4vw,27px); }
+  #main[data-fit] > .sentence-face { padding:16px 16px 12px; margin-bottom:10px; border-radius:22px; }
+  #main[data-fit] > .sentence-face .prompt { margin:0 0 4px; font-size:23px; line-height:1.25; }
+  #main[data-fit] > .instruction { margin:8px 2px; font-size:15px; line-height:1.4; }
+  #main[data-fit] > .focus-options { margin-bottom:8px; }
+  #main[data-fit] > .sentence-board { gap:8px; margin:0 0 4px; }
+  #main[data-fit] .sentence-zone { min-height:62px; }
+  #main[data-fit] .sentence-bank { min-height:52px; }
+  #main[data-fit] .sentence-tools { min-height:32px; }
+  #main[data-fit] .sentence-tools button { min-height:32px; padding:4px 11px; }
+  #main[data-fit] > .page-head { margin:2px 2px 8px; }
+  #main[data-fit] > .page-head h1 { margin-bottom:0; font-size:20px; }
+  #main[data-fit] > .page-head .muted { font-size:13px; }
+  #main[data-fit] > .page-head .switch-note { margin-top:5px; }
+  #main[data-fit] > .grammar-question { padding:14px 16px; margin-bottom:0; }
+  #main[data-fit] .grammar-question .context { margin:2px 0 6px; }
+  #main[data-fit] .grammar-question .prompt { margin:5px 0 4px; font-size:24px; }
+  #main[data-fit] .grammar-question :is(.instruction,.context) { font-size:14.5px; line-height:1.4; }
+  #main[data-fit] .grammar-options { gap:7px; margin-top:10px; }
+  #main[data-fit] .grammar-options button { min-height:44px; padding:8px 14px; }
+  #main[data-fit] .grammar-feedback { margin-top:9px; padding:9px 12px; line-height:1.4; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .eyebrow { display:none; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .sentence-face { padding:13px 16px 9px; margin-bottom:6px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .sentence-face .prompt { margin:0; font-size:20px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .sentence-face .sub { display:none; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .instruction { margin:6px 2px; font-size:14px; line-height:1.35; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .sentence-board { gap:6px; }
+  #main:is([data-fit="2"],[data-fit="3"]) :is(.sentence-zone,.sentence-bank) { min-height:50px; padding:7px; gap:5px; }
+  #main:is([data-fit="2"],[data-fit="3"]) .sentence-tile { min-height:40px; padding:6px 10px; font-size:15px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .page-head h1 { font-size:17px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .page-head > .muted { display:none; }
+  #main:is([data-fit="2"],[data-fit="3"]) .grammar-question .prompt { font-size:21px; }
+  #main:is([data-fit="2"],[data-fit="3"]) .grammar-options { gap:6px; margin-top:8px; }
+  #main:is([data-fit="2"],[data-fit="3"]) .grammar-options button { min-height:42px; padding:6px 13px; font-size:15px; line-height:1.3; }
+  #main[data-fit="3"] { padding-top:2px; padding-bottom:6px; }
+  #main[data-fit="3"] > .sentence-face { padding:11px 14px 7px; }
+  #main[data-fit="3"] > .sentence-face .prompt { font-size:17.5px; }
+  #main[data-fit="3"] > .instruction { margin:4px 2px; font-size:13.5px; line-height:1.3; }
+  #main[data-fit="3"] .sentence-tile { min-height:36px; padding:4px 9px; font-size:14.5px; }
+  #main[data-fit="3"] .sentence-tools, #main[data-fit="3"] .sentence-tools button { min-height:28px; }
+  #main[data-fit="3"] > .page-head { margin:0 2px 5px; }
+  #main[data-fit="3"] > .page-head h1 { font-size:15px; }
+  #main[data-fit="3"] > .grammar-question { padding:10px 14px; }
+  #main[data-fit="3"] .grammar-question .prompt { margin:3px 0; font-size:18.5px; }
+  #main[data-fit="3"] .grammar-question :is(.instruction,.context) { font-size:14px; line-height:1.3; }
+  #main[data-fit="3"] .grammar-options button { min-height:38px; padding:5px 12px; font-size:14.5px; }
+
   /* ------------------------------------------------------------ typing
      With the phone's keyboard up there is about half a screen left, so the
      page tightens and the buttons share one row. In a session the answer box
@@ -1539,6 +1617,11 @@
   .hero .hero-top { font-size:12px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
   .hero .chip { color:#14121c; background:rgba(20,18,28,.12); }
   .hero button { color:#fff; background:#14121c; box-shadow:none; }
+  .next-hero { margin-bottom:14px; padding:18px 18px 16px; }
+  .next-hero h1 { margin:8px 0 2px; font-size:24px; line-height:1.2; overflow-wrap:anywhere; }
+  .next-hero .whole { white-space:nowrap; }           /* -ere stays in one piece */
+  .next-hero .label { font-size:14.5px; line-height:1.4; }
+  .next-hero button { min-height:48px; margin-top:14px; }
   .hero-actions { display:flex; gap:10px; margin-top:16px; }
   .hero-actions button { flex:1; min-width:0; margin-top:0; padding:0 12px; }
   .hero-actions button.alt { color:#14121c; background:rgba(20,18,28,.14); }
@@ -1759,7 +1842,8 @@ async function storedCollections() {
 }
 
 /* ------------------------------------------------------- the same ladder
-   These constants mirror the desktop app. If one changes, both change. */
+   These constants mirror the desktop app. If one changes, both change. What
+   a right flashcard answer does is the phone's own: see gradeFlash. */
 const LEVEL2_TOP = 6, LETTER_LIMIT = 3, WRONG_LIMIT = 3, MARK_LIMIT = 3;
 const BOX_NAME = {
   1: "write the meaning, native \u2192 English", 2: "write the word, English \u2192 native",
@@ -1871,6 +1955,11 @@ function gradeTriage(card, verdict) {
   return "New to you: flashcards from box 1.";
 }
 
+/* One way per box: a right answer moves the word up, and the next box asks the
+   other way round. Asking every box both ways took two days and two answers a
+   box, more than thirty reviews a day can carry. The bit in flags still says
+   the first way was right, so the desktop, which asks both ways, goes on with
+   the way still missing. */
 function gradeFlash(card, correct) {
   const boxes = 7;
   lastMiss = !correct;
@@ -1882,21 +1971,16 @@ function gradeFlash(card, correct) {
     card.lapses = (card.lapses || 0) + 1;
     return "Back to box 1.";
   }
-  const bit = modeFor(card) === "flash_it_en" ? 1 : 2;
-  const flags = (card.flags || 0) | bit;
-  if (flags !== 3) {
-    card.flags = flags; card.due = plusDays(1);
-    return "Correct. The other direction comes back tomorrow.";
-  }
-  card.flags = 0;
+  const next = modeFor(card) === "flash_it_en" ? 1 : 0;
   if (card.box >= boxes) {
-    card.stage = 2; card.mbox = 1; card.due = plusDays(LEVEL2_FROM_FLASH);
-    return `Box 7 cleared in both directions: on to level 2 ${inDays(LEVEL2_FROM_FLASH)}.`;
+    card.stage = 2; card.mbox = 1; card.flags = 0; card.due = plusDays(LEVEL2_FROM_FLASH);
+    return `Box 7 cleared: on to level 2 ${inDays(LEVEL2_FROM_FLASH)}.`;
   }
+  card.flags = next;
   card.box = (card.box || 1) + 1;
   const step = INTERVALS[Math.min(card.box, INTERVALS.length - 1)] || 1;
   card.due = plusDays(step);
-  return `Box ${card.box - 1} \u2192 ${card.box}, back in ${step} day(s).`;
+  return `Box ${card.box - 1} \u2192 ${card.box}. Back ${inDays(step)}, asked the other way round.`;
 }
 
 function logReview(card, mode, correct) {
@@ -1982,7 +2066,51 @@ function variants(gloss) {
   const [head, tail] = gloss.split("/", 2);
   const parts = tail.trim().split(" ");
   const suffix = parts.slice(1).join(" ");
-  return [`${head.trim()} ${suffix}`.trim(), `${parts[0]} ${suffix}`.trim(), gloss];
+  // with spaces around it, as the app writes a wording of yours, a slash
+  // stands between two whole answers (to start / get going)
+  const sides = gloss.split(/\s+\/\s+/);
+  return [...(sides.length > 1 ? sides : []),
+    `${head.trim()} ${suffix}`.trim(), `${parts[0]} ${suffix}`.trim(), gloss];
+}
+/* An answer the app refused and the learner says is right: kept as another
+   wording of the meaning, so it is taken from now on, here and on the desktop.
+   The desktop reads what follows the first word after a slash as belonging to
+   both sides, so a wording of several words is put in front. */
+function addWording(gloss, typed) {
+  const verb = /^to\s+\S/i.test(gloss);
+  const own = typed.replace(/[;|/]+/g, " ").replace(/\s+/g, " ").trim()
+    .replace(verb ? /^to\s+/i : /^(?:a|an|the)\s+/i, "");
+  const kept = gloss.replace(/^to\s+/i, "");
+  if (!own) return gloss;
+  if (/\s/.test(own) && !/[\s/]/.test(verb ? kept : gloss))
+    return verb ? `to ${own} / ${kept}` : `${own} / ${gloss}`;
+  return `${gloss} / ${own}`;
+}
+/* Another word with the same meaning (iniziare where the card is cominciare)
+   is no mistake, only not the word this card is about. Looks through your
+   words and the reading dictionary, in any form they have; returns the word
+   as it is listed. */
+function sameMeaningWord(typed, card) {
+  const lang = speechLang(), [bare] = splitArticle(String(typed || "").trim(), lang);
+  if (!bare) return "";
+  const keysOf = glosses => glosses.flatMap(variants).map(glossKey).filter(Boolean);
+  const wanted = new Set(keysOf(meaningsOf(card)));
+  const same = glosses => keysOf(glosses).some(key => wanted.has(key));
+  const others = new Map();
+  for (const other of state.cards)
+    if (other !== card && same(meaningsOf(other))) others.set(wordKey(other.w), other);
+  for (const [w, [en, pos]] of Object.entries(books[lang]?.dict || {})) {
+    const key = wordKey(w);
+    if (key !== wordKey(card.w) && !others.has(key) && same(splitGlosses(en))) others.set(key, { w, en, pos });
+  }
+  for (const other of others.values())
+    if (isTheWord(typed, other) || isTheWord(bare, other) || tagsOf(other, bare, lang).length) return other.w;
+  return "";
+}
+// what is said then: which word it is, and how the one asked for starts
+function sameMeaningNote(typed, twin, wanted, what) {
+  return `<b>${esc(typed)}</b>${looseEq(typed, twin) ? "" : ` (${esc(twin)})`} has this meaning too. ` +
+    `${what} another word: it starts with “<b>${esc([...wanted][0] || "")}</b>”. It does not count as a try.`;
 }
 /* returns { hit, near, partial } */
 function matchGloss(typed, glosses) {
@@ -2137,6 +2265,7 @@ const ICONS = {
   write: '<path d="M4 20h4L19.5 8.5a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  rest: '<path d="M9 6v12M15 6v12"/>',
   copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/>',
   arrow: '<path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/>',
   chevron: '<path d="M9.5 6l6 6-6 6"/>',
@@ -2196,6 +2325,16 @@ function icobox(name, colour) {
   return `<span class="icobox"${colour ? ` style="--c:${colour}"` : ""}>${icon(name)}</span>`;
 }
 
+/* The next step of a study, at the top of its page: a tap, not a way down a
+   list of fifty. */
+function nextHero({ top, title, detail, label, colour, go }) {
+  const hero = el("div", "hero next-hero");
+  hero.style.setProperty("--hc", colour);
+  hero.innerHTML = `<div class="hero-top"><span>${esc(top)}</span></div><h1>${
+    esc(title).replace(/(^|\s)([-–]\p{L}+)/gu, '$1<span class="whole">$2</span>')}</h1><div class="label">${esc(detail)}</div>`;
+  hero.appendChild(button(esc(label), "", go));
+  return hero;
+}
 /* Small builders the screens share. */
 function pageHead(title, sub) {
   const head = el("div", "page-head");
@@ -2634,6 +2773,7 @@ function show(nodes, buttons) {
   stopSong(); stopVoice();
   screenVersion++;
   main.innerHTML = ""; foot.innerHTML = "";
+  delete main.dataset.fit; fitted = null;
   nodes.filter(Boolean).forEach(n => main.appendChild(n));
   (buttons || []).filter(Boolean).forEach(b => foot.appendChild(b));
   foot.classList.toggle("tabs", !!foot.querySelector(".tab"));
@@ -2713,6 +2853,7 @@ function fitKeyboard() {
   tallest = Math.max(tallest, height);
   const field = document.activeElement;
   const typing = touchScreen && isField(field) && height < tallest * 0.82;
+  const typed = !typing && document.body.classList.contains("typing");
   const songGapTyping = typing && !!field.closest(".gap-ask");
   document.documentElement.style.setProperty("--app-h", `${Math.round(height)}px`);
   document.body.classList.toggle("typing", typing);
@@ -2720,6 +2861,8 @@ function fitKeyboard() {
   document.body.classList.toggle("song-gap-unpinned", songGapTyping && height < 260);
   if (!followSlide() && window.scrollY) window.scrollTo(0, 0);
   if (typing) requestAnimationFrame(keepInView);
+  // the keyboard has just gone: the page can be fitted now
+  if (typed && fitted) requestAnimationFrame(() => { if (fitted) fitPage(fitted); });
 }
 // true while the keyboard is up over the page
 function followSlide() {
@@ -2874,6 +3017,15 @@ function onRung(stage) { return state.cards.filter(x => (x.stage ?? 1) === stage
    song. Whatever is studied counts, from a quest card or from anywhere else
    in the app, so choosing something else still moves the day along. */
 const PATH_REVIEWS = 30, PATH_PRACTICE = 5;
+/* New words rest on a day with more words to review than this, two days' worth.
+   What the day began with counts, so the quest does not come back halfway
+   through the reviews. */
+const NEW_WORDS_REST = 60;
+function reviewsOfToday(met = sortedToday()) {
+  const words = reviewedToday(met);
+  for (const card of state.cards) if (card.stage && due(card) && !met.has(wordKey(card.w))) words.add(wordKey(card.w));
+  return words.size;
+}
 const HELLO = { tr: "Merhaba!", it: "Ciao!" };
 function todaysPath() {
   const rec = activityDays().get(todayStr()) || {};
@@ -2887,7 +3039,13 @@ function todaysPath() {
   const met = sortedToday();
   const perDay = newWordsPerDay();
   const fresh = { kind: "New words", icon: "star", colour: "var(--a-new)" };
-  if (c.s0 || met.size) {
+  const waiting = c.s0 ? reviewsOfToday(met) : 0;
+  if (c.s0 && waiting > NEW_WORDS_REST) {
+    // the words already met come first: a rest, not a quest to do
+    steps.push({ ...fresh, rest: true, title: "New words rest today", detail: `${waiting} to review come first`,
+      next: `${waiting} words to review come first` + (met.size ? ` \u00b7 ${met.size} learned today` : ""),
+      more: "Learn some anyway", moreGo: () => startNewWords(perDay), have: 1, goal: 1, go: () => startNewWords(perDay) });
+  } else if (c.s0 || met.size) {
     const goal = Math.min(perDay, met.size + c.s0);
     const have = Math.min(met.size, goal);
     const theme = c.s0 ? topicName(newWordsBatch(perDay).topic) : "";
@@ -3038,11 +3196,19 @@ async function listeningChoice() {
 /* New words: a few a day from the words still to sort, one topic at a time,
    so the words met together belong together. Words you added yourself come
    first; then the topic you sorted last, until it runs out; then the
-   biggest topic, with the words that have none last. Inside a topic the
+   biggest topic, with the words that have none after all the others. Inside a topic the
    easier levels come first. */
 const NEW_WORDS = [5, 10];
 const newWordsPerDay = () => NEW_WORDS.includes(prefs.newWords) ? prefs.newWords : 5;
-const topicOf = card => card.topic || "general";
+/* A word from a text or a song is kept with the topic "reading": where it came
+   from, not what it is about. It goes by its meaning instead. */
+const meaningTopics = new Map();
+function topicOf(card) {
+  if (card.topic !== "reading") return card.topic || "general";
+  const en = (ownMeanings(card) ? card.base_en : card.en) || "";
+  if (!meaningTopics.has(en)) meaningTopics.set(en, classifyTopic("", en, ""));
+  return meaningTopics.get(en);
+}
 // the words sorted today, from any screen
 function sortedToday() {
   const today = todayStr();
@@ -3122,7 +3288,7 @@ function newWordsBatch(n) {
   const last = lastSortedTopic();
   const biggest = [...groups.keys()].sort((a, b) => (a === "general") - (b === "general") ||
     groups.get(b).length - groups.get(a).length || a.localeCompare(b));
-  const first = added ? topicOf(added) : groups.has(last) ? last : biggest[0];
+  const first = added ? topicOf(added) : last !== "general" && groups.has(last) ? last : biggest[0];
   const rank = level => { const i = ["A1", "A2", "B1", "B2", "C1", "C2"].indexOf(level); return i < 0 ? 9 : i; };
   const order = (a, b) => (b.manual && b.topic !== "reading" ? 1 : 0) - (a.manual && a.topic !== "reading" ? 1 : 0) ||
     rank(a.cefr) - rank(b.cefr) || (a.spos || "").localeCompare(b.spos || "") || a.w.localeCompare(b.w);
@@ -3326,8 +3492,8 @@ function questCard(step, i, n, now) {
     // a finished quest gets smaller and says what comes next in that study
     const card = el("article", "quest mini done");
     card.style.setProperty("--c", step.colour);
-    card.innerHTML = `<span class="num">${i + 1} / ${n}</span><div class="ic">${icon("check")}</div>` +
-      `<div class="k">${step.kind} · done</div><div class="d">${esc(step.next || step.detail)}</div>`;
+    card.innerHTML = `<span class="num">${i + 1} / ${n}</span><div class="ic">${icon(step.rest ? "rest" : "check")}</div>` +
+      `<div class="k">${step.kind} · ${step.rest ? "resting" : "done"}</div><div class="d">${esc(step.next || step.detail)}</div>`;
     card.appendChild(button(esc(step.more || "Do more"), "", step.moreGo || step.go));
     return card;
   }
@@ -3633,11 +3799,11 @@ function buildQueue(kind) {
     pool = state.cards.filter(c => !c.stage && !c.suspended);
     if (kind.pos) pool = pool.filter(c => (c.spos || "") === kind.pos);
     if (kind.cefr) pool = pool.filter(c => (c.cefr || "") === kind.cefr);
-    if (kind.topic) pool = pool.filter(c => (c.topic || "") === kind.topic);
+    if (kind.topic) pool = pool.filter(c => topicOf(c) === kind.topic);
     if (kind.order === "alphabetical")
       pool.sort((a, b) => a.w.localeCompare(b.w));
     else if (kind.order === "random") pool.sort(() => Math.random() - 0.5);
-    else pool.sort((a, b) => (a.topic + a.spos + a.w).localeCompare(b.topic + b.spos + b.w));
+    else pool.sort((a, b) => (topicOf(a) + a.spos + a.w).localeCompare(topicOf(b) + b.spos + b.w));
     return pool.slice(0, size);
   }
   // words still to sort come in the new-words quest, a few a day
@@ -3694,6 +3860,18 @@ function tapsFirst(cards) {
   const taps = cards.filter(tappedCard);
   tapEnd = taps.length;
   return [...taps, ...cards.filter(card => !tappedCard(card))];
+}
+/* An answer taken back before the next word comes: the card as it was, and its
+   review out of the log. */
+function takeBackReview(card, was) {
+  const last = state.reviews.at(-1);
+  if (last && last[0] === card.w) {
+    state.reviews.pop();
+    const day = studyDayRecord(localDayFromStamp(last[1]));
+    if (isRecord(day.review_boxes)) delete day.review_boxes[reviewEventKey(last[0], last[1])];
+  }
+  for (const key of Object.keys(card)) if (!(key in was)) delete card[key];
+  Object.assign(card, was);
 }
 function comeBack(card, tag) {
   const early = index < tapEnd && tappedCard(card);
@@ -3846,6 +4024,40 @@ function withArticle(card) {
   if (!["il", "lo", "la", "l'", "i", "gli", "le"].includes(art)) return esc(card.w);
   const colour = art === "la" || art === "le" ? "var(--fem)" : "var(--masc)";
   return `<span style="color:${colour}">${art}</span>${art.endsWith("'") ? "" : " "}${esc(card.w)}`;
+}
+/* A sentence with the word in it, and its English where there is one. */
+function exampleOf(card) {
+  const rows = (card.sentences || []).filter(s => s.it), own = (card.ex || "").trim();
+  const sense = own && (card.senses || []).find(s => (s.ex || "").trim() === own && s.ex_en);
+  return oneSentence(own && rows.find(s => s.en && s.it.trim() === own) || (sense ? { it: own, en: sense.ex_en } : null) ||
+    rows.find(s => s.en) || (own ? { it: own, en: "" } : rows[0] || null));
+}
+/* An example that is a few lines of a text, shown as the one sentence with the
+   word in it. Only where both languages have the same number of sentences, so
+   the English stays that of the sentence shown. */
+function sentencesIn(text) {
+  const parts = [], end = /[.!?…]+["”»’')]*\s+(?=["“«‘'(–—-]*\s*[\p{Lu}\d])/gu;
+  let from = 0;
+  for (const hit of text.matchAll(end)) { parts.push(text.slice(from, hit.index + hit[0].length)); from = hit.index + hit[0].length; }
+  return [...parts, text.slice(from)];
+}
+function oneSentence(row) {
+  if (!row?.en || !row.surface || !Number.isInteger(row.a)) return row;
+  const said = sentencesIn(row.it), means = sentencesIn(row.en);
+  if (said.length < 2 || said.length !== means.length) return row;
+  let from = 0;
+  const at = said.findIndex(part => { from += part.length; return row.a < from; });
+  if (at < 0 || !said[at].includes(row.surface)) return row;
+  return { it: said[at].trim(), en: means[at].trim() };
+}
+// under a big answer, and as a line of feedback
+function exampleCard(card) {
+  const s = exampleOf(card);
+  return s ? `<div class="sentence">${esc(s.it)}</div>` + (s.en ? `<div class="muted example-en">${esc(s.en)}</div>` : "") : "";
+}
+function exampleNote(card) {
+  const s = exampleOf(card);
+  return s ? `<br><span class="muted">${esc(s.it)}${s.en ? `<br><i>${esc(s.en)}</i>` : ""}</span>` : "";
 }
 /* The word as it is said, article included. */
 function wordText(card) {
@@ -4057,8 +4269,8 @@ function wordSheet(card, extra, whole) {
   if (sayWord) head.appendChild(sayWord);
   box.appendChild(head);
   const tags = [card.pos || card.spos, card.cefr,
-                isReadingWord(card) ? "from reading"
-                  : card.topic && card.topic !== "general" ? card.topic : ""].filter(Boolean);
+                topicOf(card) !== "general" ? topicName(topicOf(card)).toLowerCase() : "",
+                isReadingWord(card) ? "from reading" : ""].filter(Boolean);
   if (tags.length || ownMeanings(card))
     box.appendChild(el("div", "tags", esc(tags.join(" · ")) +
       (ownMeanings(card) ? `${tags.length ? " · " : ""}<span class="own">your meanings</span>` : "")));
@@ -5295,6 +5507,16 @@ async function readScreen(view) {
   seg.appendChild(button(`My reading words${mine.length ? ` · ${mine.length}` : ""}`,
     view === "words" ? "on" : "", () => readScreen("words")));
   nodes.push(seg);
+  // the next text of the course, before everything else
+  const next = book && book.texts.find(t => !r.done[t.id]);
+  if (view === "texts" && next) {
+    const words = textWords(book, next, cardIndex()), open = textOpen(next, words);
+    nodes.push(nextHero({ top: `Next text · ${book.texts.filter(t => r.done[t.id]).length} of ${book.texts.length} read`,
+      title: next.title, colour: "var(--a-reading)",
+      detail: `${next.level} · ${next.title_en && next.title_en !== next.title ? `${next.title_en} · ` : ""}${open ? `${Math.max(1, Math.round(next.size / 90))} min`
+        : `${Math.round(100 * words.share)}% of its words met`}`,
+      label: open ? "Read it" : "Meet its words first", go: () => openText(book, next) }));
+  }
   if (view === "texts") {
     const listen = el("div", "list");
     listen.appendChild(listItem({ lead: icobox("music", "var(--a-songs)"), title: "Songs",
@@ -5337,7 +5559,6 @@ async function readScreen(view) {
       '<div class="muted">The reading texts are written for Italian and Turkish. If this is one of ' +
       "them, open this tab once while online so the phone can keep a copy.</div>"));
   } else {
-    const next = book.texts.find(t => !r.done[t.id]);
     const index = cardIndex();
     nodes.push(el("div", "muted read-note", `${icon("lock")}<span>A text opens once you have met 80% of ` +
       "its words. Tap a closed one to meet them first.</span>"));
@@ -9391,7 +9612,7 @@ function viewTriage(card) {
 
   function hintText() {
     const sentence = (card.sentences || []).find(s => s.it);
-    if (sentence) return sentence.it;
+    if (sentence) return oneSentence(sentence).it;
     if (card.ex) return card.ex;
     if (card.coll) return card.coll;
     // the shape of the English: a nudge, never the meaning itself
@@ -9406,9 +9627,7 @@ function viewTriage(card) {
     const outcome = el("div", "accent");
     outcome.textContent = message + (learning && verdict !== "knew" ? " It comes back at the end of this round." : "");
     // a word met for the first time is seen in a sentence as well
-    const example = learning && ((card.sentences || []).find(s => s.it) || {}).it || (learning && card.ex) || "";
-    answer.innerHTML = `<div class="prompt">${esc(card.en)}</div>` +
-      (example ? `<div class="sentence">${esc(example)}</div>` : "");
+    answer.innerHTML = `<div class="prompt">${esc(card.en)}</div>` + (learning ? exampleCard(card) : "");
     answer.appendChild(outcome);
     answer.classList.remove("hidden");
     offerDetails(card);
@@ -9433,6 +9652,7 @@ function viewTriage(card) {
       save(); advance();
     }));
     primaryButton = foot.querySelector("button.primary");
+    fitPage(answer);
   }
   const knew = button("I know this", "primary grow", () => decide("knew"));
   show([meta, withSay(faceCard([prompt, sub, hintBox]), wordText(card)), answer], [
@@ -9462,8 +9682,7 @@ function viewFlash(card, mode) {
   const said = el("div", "hidden");
   said.innerHTML = `<div class="prompt">${
     itEn ? esc(card.en) : withArticle(card)}</div>` +
-    (card.coll ? `<div class="muted">${esc(card.coll)}</div>` : "") +
-    (card.ex ? `<div class="sentence">${esc(card.ex)}</div>` : "");
+    (card.coll ? `<div class="muted">${esc(card.coll)}</div>` : "") + exampleCard(card);
   const explained = (card.explain || card.explain_native) ? el("div", "muted reveal-note hidden",
     [card.explain_native, card.explain].filter(Boolean).map(esc).join("<br>")) : null;
   if (explained) answer.appendChild(explained);
@@ -9477,6 +9696,7 @@ function viewFlash(card, mode) {
     foot.innerHTML = "";
     foot.appendChild(button("Didn't know", "grow", () => grade(false)));
     foot.appendChild(button("Knew it", "primary grow", () => grade(true)));
+    fitPage(answer);
   });
   function grade(correct) {
     const before = card.stage;
@@ -9488,6 +9708,7 @@ function viewFlash(card, mode) {
     foot.innerHTML = "";
     foot.appendChild(button("Next", "primary grow", () =>
       finish(card, message, correct, card.stage > before ? "level" : null)));
+    fitPage(answer);
   }
   const tip = explained
     ? button("What does it mean?", "ghost", () => {
@@ -9503,8 +9724,13 @@ function viewFlash(card, mode) {
 function viewMeanings(card) {
   const senses = meaningsOf(card);
   let remaining = senses.slice(), found = [], letters = 0, wrongs = 0;
-  let unaided = 0, gaveUp = false, reason = "", done = false;
-  const hint = makeHint(remaining[0] || "");
+  let unaided = 0, gaveUp = false, reason = "", done = false, was = null;
+  // answers refused so far, those you say are right, and the meaning each of
+  // those turned out to stand for
+  const refused = [], mine = [], wordings = [];
+  // a wording of your own is another answer, not more letters to guess
+  const askedFor = gloss => (gloss || "").split(/\s+\/\s+/)[0];
+  const hint = makeHint(askedFor(remaining[0]));
 
   const meta = metaLine(
     `Meaning writing \u00b7 box 1 of ${LEVEL2_TOP} \u00b7 native \u2192 English \u00b7 ` +
@@ -9521,14 +9747,21 @@ function viewMeanings(card) {
 
   function paint() {
     slots.innerHTML = "";
-    senses.forEach((gloss, i) => {
-      const state_ = found.includes(gloss) ? "filled"
-        : (done && remaining.includes(gloss)) ? "missed" : "";
-      const text = found.includes(gloss) || (done && remaining.includes(gloss))
-        ? gloss
+    let own = mine.length;             // yours, not placed yet: one open slot each
+    senses.forEach(gloss => {
+      const open = !found.includes(gloss), yours = open && !done && remaining[0] !== gloss && own > 0;
+      if (yours) own--;
+      const state_ = !open || yours ? "filled" : done ? "missed" : "";
+      const text = yours ? mine[own] : !open || done ? gloss
         : (remaining[0] === gloss && hint.used ? hint.pattern() : "\u00b7 \u00b7 \u00b7");
       slots.appendChild(el("div", "slot " + state_, esc(text)));
     });
+  }
+  const short = text => text.length > 26 ? text.slice(0, 25) + "…" : text;
+  function claimButton(typed, take) {
+    const control = button(`“${esc(short(typed))}” is right too`, "soft small", () => take(typed));
+    control.type = "button";
+    return control;
   }
   function submit() {
     if (done) return;
@@ -9541,49 +9774,112 @@ function viewMeanings(card) {
       remaining = remaining.filter(g => g !== hit);
       input.value = ""; feedback.textContent = "";
       paint();
-      if (!remaining.length) complete();
+      if (remaining.length <= mine.length) settle();
+      return;
+    }
+    input.value = "";
+    if (matchGloss(typed, [...found, ...mine]).hit) {
+      feedback.textContent = `You have that one already. It does not count as a try.`;
       return;
     }
     wrongs++;
-    input.value = "";
+    if (!refused.some(x => looseEq(x, typed))) refused.push(typed);
     const left = WRONG_LIMIT - wrongs;
-    if (left <= 0) { reason = `${WRONG_LIMIT} wrong tries`; return revealRest(); }
+    if (left <= 0) { reason = `${WRONG_LIMIT} wrong tries`; return settle(); }
+    const tries = `${left} ${left === 1 ? "try" : "tries"} left`;
     if (partial)
       feedback.textContent =
-        `Part of it only: this meaning is ${partial.split(" ").length} words \u00b7 ${left} tries left`;
-    else if (near) feedback.textContent = `Close, check the spelling \u00b7 ${left} tries left`;
+        `Part of it only: this meaning is ${partial.split(" ").length} words \u00b7 ${tries}`;
+    else if (near) feedback.textContent = `Close, check the spelling \u00b7 ${tries}`;
     else {
       const { score, verdict } = closeness(typed, remaining);
-      feedback.textContent = `${verdict} (${Math.round(score * 100)}% match) \u00b7 ${left} tries left`;
+      feedback.textContent = `${verdict} (${Math.round(score * 100)}% match) \u00b7 ${tries}`;
     }
+    const claim = el("div", "claims");
+    claim.appendChild(claimButton(typed, takeMine));
+    feedback.appendChild(claim);
+    fitPage(feedback);
+    keepInView();
+  }
+  // refused, but right: the try is given back. With one meaning it is that
+  // one; with more, which one is asked once they are all in sight.
+  function takeMine(typed) {
+    if (done || mine.includes(typed)) return;
+    wrongs--;
+    mine.push(typed);
+    if (mine.length >= remaining.length) return settle();
+    const left = remaining.length - mine.length;
+    feedback.textContent = `“${typed}” is taken. ${left} meaning${left === 1 ? "" : "s"} to go.`;
+    paint();
+    input.focus({ preventScroll: true });
+  }
+  async function place(typed) {
+    const gloss = !remaining.length ? "" : senses.length === 1 ? senses[0]
+      : await ask(`“${typed}”`, "Which meaning is it another word for?",
+        [...remaining.map(g => [g, g, "soft"]), ["None of them", "", "ghost"]]);
+    if (!gloss) return false;
+    unaided++;
+    found.push(gloss);
+    remaining = remaining.filter(g => g !== gloss);
+    wordings.push([gloss, typed]);
+    return true;
+  }
+  // kept with the word, so the same answer is right the next time
+  function keepWordings() {
+    if (!wordings.length) return;
+    const list = meaningsOf(card).map(gloss => wordings.reduce((text, [of, typed]) =>
+      of === gloss ? addWording(text, typed) : text, gloss));
+    wordings.length = 0;
+    setMeanings(card, list.join("; "));
   }
   function showLetter() {
     if (done || !remaining.length) return;
     // letters go into the first meaning still missing, so the hint has to
     // follow it as earlier ones are answered
-    if (hint.word !== remaining[0]) hint.reset(remaining[0]);
+    if (hint.word !== askedFor(remaining[0])) hint.reset(askedFor(remaining[0]));
     if (!hint.more()) return;
     letters++;
     paint();
     feedback.textContent =
       `${letters} letter(s) of help. ${LETTER_LIMIT} or more sends this word back to flashcards.`;
   }
-  function revealRest() { gaveUp = !reason; settle(); }
-  function complete() { settle(); }
-  function settle() {
-    done = true; paint();
+  function revealRest() { if (!done) { gaveUp = true; settle(); } }
+  async function settle() {
+    if (done) return;
+    done = true;
     input.disabled = true;                 // so Enter reaches the Next button
-    const partial = unaided > 0 && remaining.length > 0 && letters < LETTER_LIMIT;
+    paint();
+    for (const typed of mine) await place(typed);
+    grade();
+  }
+  function grade() {
+    paint();
+    const all = !remaining.length;
+    const partial = unaided > 0 && !all && letters < LETTER_LIMIT;
+    was = { ...card };
     const before = card.stage, beforeBox = mbox(card);
     const message = applyLevel2(card, letters, {
-      gaveUp: gaveUp && !partial, reason: partial ? "" : reason, partial
+      gaveUp: gaveUp && !all && !partial, wrong: !!reason && !all && !partial,
+      reason: all || partial ? "" : reason, partial
     });
-    feedback.innerHTML = (remaining.length
-      ? (practising ? "" : "Marked as missed, so these come back tomorrow.<br>") : "Every meaning recalled.<br>") +
+    const kept = wordings.map(([, typed]) => typed);
+    keepWordings();
+    feedback.innerHTML = (all ? "Every meaning recalled.<br>" : practising ? ""
+        : partial ? "Marked as missed, so these come back tomorrow.<br>"
+        : `<b class="bad">Not this time.</b> ${remaining.length === 1 ? "The meaning is" : "The meanings are"} above.<br>`) +
+      (kept.length ? `${kept.map(typed => `“${esc(typed)}”`).join(" and ")} will count from now on.<br>` : "") +
       `<span class="accent">${esc(message)}</span>`;
+    // an answer refused on the way may have been one of these after all
+    const chances = all ? [] : refused.filter(typed => !mine.includes(typed));
+    if (chances.length) {
+      const claims = el("div", "claims", "<span>Was one of yours right?</span>");
+      for (const typed of chances) claims.appendChild(claimButton(typed, takeLate));
+      feedback.appendChild(claims);
+    }
+    main.querySelector(":scope > .context")?.remove();
+    const missed = gloss => remaining.some(r => r === gloss || r.split(/\s+\/\s+/).includes(gloss));
     const context = (card.senses || []).filter(s => s.ex)
-      .map(s => `<div><b class="${
-        splitGlosses(s.gloss).some(g => remaining.includes(g)) ? "bad" : "good"}">${esc(s.gloss)}</b> ${
+      .map(s => `<div><b class="${splitGlosses(s.gloss).some(missed) ? "bad" : "good"}">${esc(s.gloss)}</b> ${
         esc(s.ex)}${s.note ? `<br><span class="muted">${esc(s.note)}</span>` : ""}</div>`).join("");
     if (context) main.appendChild(el("div", "context", context));
     offerDetails(card);
@@ -9591,6 +9887,17 @@ function viewMeanings(card) {
     foot.appendChild(button("Next", "primary grow", () =>
       finish(card, message, !remaining.length && !letters,
              card.stage > before ? "level" : mbox(card) > beforeBox ? "box" : null)));
+    fitPage(feedback);
+  }
+  // said after the meanings were shown: the answer is graded again
+  async function takeLate(typed) {
+    if (mine.includes(typed)) return;
+    const view = screenVersion;
+    mine.push(typed);
+    if (!(await place(typed))) { mine.splice(mine.indexOf(typed), 1); return; }
+    if (view !== screenVersion) return;
+    if (!practising) takeBackReview(card, was);
+    grade();
   }
 
   input.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
@@ -9625,12 +9932,14 @@ function viewReverse(card) {
     const typed = input.value.trim();
     if (!typed) return;
     if (isTheWord(typed, card)) { correct = true; return settle(`<b class="good">Correct.</b> ${esc(card.w)}`); }
-    wrongs++;
     input.value = "";
+    const twin = sameMeaningWord(typed, card);
+    if (twin) { feedback.innerHTML = sameMeaningNote(typed, twin, answerForms(card.w)[0], "This card asks for"); return; }
+    wrongs++;
     const left = WRONG_LIMIT - wrongs;
     if (left > 0) {
       const { score, verdict } = closeness(typed, answerForms(card.w));
-      feedback.textContent = `${verdict} (${Math.round(score * 100)}% match) \u00b7 ${left} tries left`;
+      feedback.textContent = `${verdict} (${Math.round(score * 100)}% match) \u00b7 ${left} ${left === 1 ? "try" : "tries"} left`;
       return;
     }
     settle(`<b class="bad">Not this time.</b> The word is <b>${esc(card.w)}</b>.`);
@@ -9651,8 +9960,7 @@ function viewReverse(card) {
       wrong: !correct && !gaveUp, gaveUp,
       reason: wrongs >= WRONG_LIMIT ? `${WRONG_LIMIT} wrong tries` : ""
     });
-    feedback.innerHTML = message +
-      (card.ex ? `<br><span class="muted">${esc(card.ex)}</span>` : "") +
+    feedback.innerHTML = message + exampleNote(card) +
       `<br><span class="accent">${esc(applied)}</span>`;
     sayAnswer(wordText(card));
     offerDetails(card);
@@ -9660,6 +9968,7 @@ function viewReverse(card) {
     foot.appendChild(button("Next", "primary grow", () =>
       finish(card, applied, correct && !letters,
              card.stage > before ? "level" : mbox(card) > beforeBox ? "box" : null)));
+    fitPage(feedback);
   }
 
   input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
@@ -10013,6 +10322,8 @@ function viewCloze(card, blind) {
         (asked.label ? `This sentence asks for <b>${esc(form)}</b>.` : "This sentence needs another form: see what its English says.") + " It does not count as a try.";
       return;
     }
+    const twin = listed || other.label ? "" : sameMeaningWord(typed, card);
+    if (twin) { feedback.innerHTML = sameMeaningNote(typed, twin, row.surface, "This gap asks for"); return; }
     wrongs++;
     const left = WRONG_LIMIT - wrongs;
     if (left > 0) {
@@ -10053,6 +10364,7 @@ function viewCloze(card, blind) {
     foot.appendChild(button("Next", "primary grow", () =>
       finish(card, message, correct && !letters,
              card.stage > before ? "level" : mbox(card) > beforeBox ? "box" : null)));
+    fitPage(feedback);
   }
   function showLetter() {
     if (done || !hint.more()) return;
@@ -10065,6 +10377,7 @@ function viewCloze(card, blind) {
     button("Show a letter", "", showLetter),
     button("Check", "primary grow", check)
   ]);
+  fitPage();
   setTimeout(() => input.focus(), 60);
 }
 
@@ -10101,7 +10414,7 @@ function viewTranslate(card, intoNative) {
     const score = want.size ? (want.size - missing.length) / want.size : 1;
     const verdict = score >= 0.7 ? ["The content words all line up.", "good"]
       : score >= 0.4 ? ["Some of it lines up.", "accent"]
-      : ["This looks like a different sentence.", "bad"];
+      : ["Not the words of the reference. Compare the two: the same thing can be said in other words.", "accent"];
     report.innerHTML =
       `<span class="${verdict[1]}">${verdict[0]}</span> (${Math.round(score * 100)}% of the key words)` +
       (missing.length ? `<br>Not found: ${esc(missing.slice(0, 6).join(", "))}` : "") +
@@ -10111,6 +10424,7 @@ function viewTranslate(card, intoNative) {
     foot.innerHTML = "";
     foot.appendChild(button("Not quite", "grow", () => settle(false)));
     foot.appendChild(button("That says it", "primary grow", () => settle(true)));
+    fitPage(report);
   }
   function settle(matched) {
     const before = card.stage, beforeBox = mbox(card);
@@ -12997,7 +13311,7 @@ function progressScreen() {
   const flashBoxes = el("div", "card");
   flashBoxes.appendChild(el("h2", "", "Flashcard boxes"));
   flashBoxes.appendChild(el("div", "muted",
-    "Each box is practised in both directions. Tap a box to see every word in it."));
+    "One box asks from the word, the next from English. Tap a box to see every word in it."));
   const flashGrid = el("div", "boxes");
   flashGrid.style.setProperty("--n", 7);
   for (let i = 1; i <= 7; i++) {
@@ -13429,7 +13743,7 @@ function sortingScreen() {
   const facet = field => {
     const counts = new Map();
     for (const c of waiting) {
-      const v = c[field] || "";
+      const v = field === "topic" ? topicOf(c) : c[field] || "";
       if (v) counts.set(v, (counts.get(v) || 0) + 1);
     }
     return [...counts].sort((a, b) => b[1] - a[1]);
@@ -13442,7 +13756,7 @@ function sortingScreen() {
   const row = el("div", "filters");
   function picker(field, caption, values) {
     if (!values.length) return null;
-    return selectFrom([["", caption], ...values.map(([value, n]) => [value, `${value} (${n})`])],
+    return selectFrom([["", caption], ...values.map(([value, n]) => [value, `${field === "topic" ? topicName(value) : value} (${n})`])],
                       v => { filters[field] = v; paint(); });
   }
   [picker("pos", "Any part of speech", facet("spos")),
@@ -13459,8 +13773,8 @@ function sortingScreen() {
     let pool = state.cards.filter(c => !c.stage && !c.suspended);
     if (filters.pos) pool = pool.filter(c => (c.spos || "") === filters.pos);
     if (filters.cefr) pool = pool.filter(c => (c.cefr || "") === filters.cefr);
-    if (filters.topic) pool = pool.filter(c => (c.topic || "") === filters.topic);
-    pool.sort((a, b) => (a.topic + a.spos + a.w).localeCompare(b.topic + b.spos + b.w));
+    if (filters.topic) pool = pool.filter(c => topicOf(c) === filters.topic);
+    pool.sort((a, b) => (topicOf(a) + a.spos + a.w).localeCompare(topicOf(b) + b.spos + b.w));
     return pool;
   }
   function paint() {
@@ -13525,7 +13839,8 @@ function settingsScreen() {
   const daily = el("div", "card");
   daily.appendChild(el("h2", "", "New words a day"));
   daily.appendChild(el("div", "muted", "The first of today's quests: this many words you have not sorted " +
-    "yet, one topic at a time. A word new to you comes back at the end of the round."));
+    "yet, one topic at a time. A word new to you comes back at the end of the round. " +
+    `With more than ${NEW_WORDS_REST} words to review they rest that day; you can still ask for some.`));
   const perDay = el("div", "segment");
   perDay.style.margin = "14px 0 0";
   const perButtons = NEW_WORDS.map(n => button(String(n), n === newWordsPerDay() ? "on" : "", () => {
@@ -14755,12 +15070,20 @@ async function grammarScreen() {
   // the course in levels, in lesson order: A1 · Foundations, A2 · Elementary …
   const levelOf = topic => topic.cefr || "A1";
   const levels = [...new Set(topics.map(levelOf))];
-  const hero = el("div", "grammar-hero");
-  hero.innerHTML = `<span class="badge">${esc(language)}</span><h1>${completed} of ${topics.length}</h1>` +
-    `<div class="subtitle">lesson${topics.length === 1 ? "" : "s"} learned</div>` +
-    `<div class="grammar-meta"><span class="badge">${esc(levels[0])}${levels.length > 1 ? `–${esc(levels.at(-1))}` : ""} course</span>` +
-    `<span class="badge">Progress stays with this collection</span></div>`;
-  nodes.push(hero);
+  const { lesson } = grammarQuestTopics(topics);
+  if (lesson) {
+    const begun = grammarProgressOf(lesson.id);
+    nodes.push(nextHero({ top: `${begun ? "Carry on" : "Next lesson"} · ${completed} of ${topics.length} learned`,
+      title: `Lesson ${lesson.sequence}: ${lesson.title_target}`, colour: "var(--a-grammar)",
+      detail: `${lesson.title_en} · ${lesson.estimated_minutes} min`,
+      label: begun ? "Carry on" : "Start the lesson", go: () => grammarTopicScreen(lesson) }));
+  } else {
+    const hero = el("div", "grammar-hero");
+    hero.innerHTML = `<span class="badge">${esc(language)}</span><h1>${completed} of ${topics.length}</h1>` +
+      `<div class="subtitle">lesson${topics.length === 1 ? "" : "s"} learned</div>` +
+      `<div class="grammar-meta"><span class="badge">${esc(levels[0])}${levels.length > 1 ? `–${esc(levels.at(-1))}` : ""} course</span></div>`;
+    nodes.push(hero);
+  }
   const tables = grammarChartList(lang, index);
   const tools = el("div", "list");
   if (tables.length)
@@ -15517,6 +15840,7 @@ function grammarTestChoice(exercise, card) {
   }
   card.appendChild(options);
   show([grammarQuestionHead(), card], [submit]);
+  fitPage();
 }
 function grammarChoiceQuestion(exercise) {
   const card = grammarQuestionCard(exercise);
@@ -15526,8 +15850,10 @@ function grammarChoiceQuestion(exercise) {
   let attempts = 0, hintAt = 0, aided = false, answered = false;
   const next = () => grammarAdvance({ scored: true, correct: attempts === 0 && !aided });
   const hintButton = button("Hint", "ghost", () => {
-    aided = true; hintAt = grammarHint(exercise, feedback, hintAt);
+    aided = true; hintAt = grammarHint(exercise, feedback, hintAt); showSaid();
   });
+  // what is said comes under the answers: closer, or scrolled to
+  const showSaid = () => fitPage(feedback);
   for (const option of exercise.options || []) {
     const choice = button(esc(option.text), "", () => {
       if (answered || choice.disabled) return;
@@ -15545,12 +15871,14 @@ function grammarChoiceQuestion(exercise) {
           (hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic, { keys: true })}` : " Try the other answer.");
       }
       feedback.classList.remove("hidden");
+      showSaid();
     });
     options.appendChild(choice);
   }
   card.append(options, feedback);
   feedback.setAttribute("aria-live", "polite");
   show([grammarQuestionHead(), card], [hintButton]);
+  fitPage();
 }
 function grammarNormalize(value, rules) {
   rules = rules || grammarRun?.topic?.answer_normalization || null;
@@ -16285,7 +16613,7 @@ function infoScreen() {
   const start = el("div", "card guide-steps");
   for (const [title, detail] of [
     ["Get one collection", "Download it from Sync or load an exported file. Each language keeps its own words and progress."],
-    ["Learn a few new words a day", "The first quest takes 5 or 10 words still to sort (Settings), one topic at a time, with words you added yourself first. Choose before seeing the meaning: known words go to Level 2, nearly known words to flashcard box 5, new words to flashcard box 1, and those come back once as a flashcard at the end of the round."],
+    ["Learn a few new words a day", "The first quest takes 5 or 10 words still to sort (Settings), one topic at a time, with words you added yourself first. Choose before seeing the meaning: known words go to Level 2, nearly known words to flashcard box 5, new words to flashcard box 1, and those come back once as a flashcard at the end of the round. On a day with more than 60 words to review the quest rests, so the words you have met come first; you can still ask for some."],
     ["Follow today's quests", "Today opens with its quests in course order: new words, the words that are due, grammar (the review, when lessons are due, then a step forward: a unit review waiting, or the lesson to carry on or the next one), the next text, a few sentences, three words to say and write (once three are far enough) and a song or video. Next in the dock starts the one still to do. Anything you pick under Study counts towards the same quests."],
     ["Do what is due", "A due date is a local calendar date. Start session takes the oldest due words first, each topic's words together; Sort & filter on the Words page picks the order, boxes and topics. Either way a missed word comes back at the end of the session as practice, and its box keeps the first answer."],
     ["Read when a text opens", "A text opens after you have met 80% of its mapped words. Meeting a word once is enough; it does not need to be mastered."],
@@ -16297,7 +16625,7 @@ function infoScreen() {
   const ladder = el("div", "list");
   for (const [name, colour, title, detail] of [
     ["sort", "var(--s0)", "To sort", "Decide whether the word is new, nearly known or already known."],
-    ["flash", "var(--s1)", "Flashcards · 7 boxes", "Recall both word → meaning and meaning → word."],
+    ["flash", "var(--s1)", "Flashcards · 7 boxes", "One way per box: word → meaning in one, meaning → word in the next."],
     ["meanings", "var(--s2)", "Level 2 · 6 boxes", "Write meanings and words, fill gaps, then translate complete sentences."],
     ["write", "var(--s3)", "Writing", `Write three accepted sentences of your own, ${WRITING_DAYS} days apart.`],
     ["mic", "var(--a-use)", "Say it and write it", "Words from Level 2 box 5 on, Writing and mastered: three at a time, said aloud, then written in your own sentences. A sentence for a word due in Writing is its Writing answer; no other box moves."],
@@ -16306,13 +16634,12 @@ function infoScreen() {
   nodes.push(ladder);
 
   nodes.push(sectionHead("Flashcard dates"));
-  nodes.push(el("div", "guide-note", `${icon("info")}<span>Each flashcard box needs both directions. ` +
-    "After the first direction is correct, the other direction returns tomorrow. The table shows the wait after both are correct.</span>"));
+  nodes.push(el("div", "guide-note", `${icon("info")}<span>One right answer moves a word up a box, ` +
+    "and the next box asks the other way round: the word first, then its English, and so on.</span>"));
   nodes.push(scheduleCard("Flashcard boxes 1–7", "A wrong answer returns the word to box 1, due today.",
     Array.from({ length: 7 }, (_, index) => {
       const box = index + 1;
-      return [`Box ${box}`, box < 7 ? `Both directions → box ${box + 1}`
-        : "Both directions → Level 2 box 1",
+      return [`Box ${box}`, box < 7 ? `Right → box ${box + 1}` : "Right → Level 2 box 1",
         box < 7 ? (INTERVALS[Math.min(box + 1, INTERVALS.length - 1)] || 1) : LEVEL2_FROM_FLASH];
     })));
 
@@ -16887,6 +17214,7 @@ function sentenceQuestion(task) {
     undo.disabled = done || !history.length; reset.disabled = done || !placed.length;
     pieceCount.textContent = `${placed.length} of ${canonical.length}`;
     refresh();
+    if (board.isConnected) fitPage();
   }
   // what typing changes: the box's width and whether it can be checked
   function refresh() {
@@ -16933,6 +17261,10 @@ function sentenceQuestion(task) {
   }
   function showHint() {
     if (done) return;
+    giveHint();
+    fitPage();
+  }
+  function giveHint() {
     aided = true;
     if (formMode && !formCorrect()) {
       if (choosing) {
@@ -16969,6 +17301,7 @@ function sentenceQuestion(task) {
       if (cue) feedback.textContent += " " + cue;
     }
     if (attempts === 2 && !goodOrder) feedback.textContent += " " + firstPieceHint();
+    fitPage();
   }
   function resultSentence(order) {
     if (!order) return task.target;
@@ -17010,6 +17343,7 @@ function sentenceQuestion(task) {
     foot.innerHTML = "";
     foot.appendChild(button("Next", "primary grow", () => sentenceScore(task, right)));
     primaryButton = foot.querySelector("button.primary");
+    fitPage();
   }
 
   if (formInput) {
@@ -17370,7 +17704,10 @@ function conjQuestion(item) {
   const feedback = el("div", "grammar-feedback hidden");
   feedback.setAttribute("aria-live", "polite");
   let tries = 0, aided = false, done = false, field = null, options = null;
-  const tell = (cls, html) => { feedback.className = "grammar-feedback " + cls; feedback.innerHTML = html; };
+  const tell = (cls, html) => {
+    feedback.className = "grammar-feedback " + cls; feedback.innerHTML = html;
+    if (mode === "tap") fitPage(feedback);
+  };
 
   // what a wrong form is: another person's, another tense's, or a slip
   function why(typed) {
@@ -17493,6 +17830,7 @@ function conjQuestion(item) {
   // the keyboard is up already when the answer before was typed: it stays
   const typing = isField(document.activeElement) || run.at > 0;
   show([card], [hint, field ? button("Check", "primary grow", check) : null]);
+  if (!field) fitPage();
   if (field && (!touchScreen || typing)) field.focus({ preventScroll: true });
 }
 
@@ -17642,10 +17980,10 @@ async function practiceScreen() {
   };
   const levels = facet(c => levelOf(c, book), v => v).sort((a, b) => a[0].localeCompare(b[0]));
   const kinds = facet(posOf, v => SPOS_NAME[v] || v);
-  const topics = facet(c => c.topic, topicName);
+  const topics = facet(topicOf, topicName);
   const matching = () => words.filter(c =>
     (!p.level || levelOf(c, book) === p.level) && (!p.pos || posOf(c) === p.pos) &&
-    (!p.topic || c.topic === p.topic) &&
+    (!p.topic || topicOf(c) === p.topic) &&
     (!p.which || (p.which === "met" ? met(c) : p.which === "new" ? !met(c) : isReadingWord(c))));
   const remember = () => { prefs.practice = { ...p }; savePrefs(); };
 
@@ -17719,7 +18057,7 @@ function playFlip(card, out) {
   const prompt = el("div", "prompt", out ? withArticle(card) : esc(card.en));
   const answer = el("div", "reveal hidden",
     `<div class="prompt">${out ? esc(card.en) : withArticle(card)}</div>` +
-    (card.ex ? `<div class="sentence">${esc(card.ex)}</div>` : ""));
+    exampleCard(card));
   const face = faceCard([prompt, el("div", "sub", esc(card.pos || ""))]);
   const turn = button("Turn the card", "primary grow", () => {
     answer.classList.remove("hidden");
@@ -17764,12 +18102,13 @@ function playChoose(card, out) {
       buttons.forEach(x => { x.disabled = true; if (x.dataset.o === right) x.classList.add("right"); });
       feedback.innerHTML = o === right ? '<b class="good">Right.</b>'
         : `<b class="bad">Not quite.</b> It is <b>${out ? esc(card.en) : withArticle(card)}</b>.`;
-      if (card.ex) feedback.innerHTML += `<br><span class="muted">${esc(card.ex)}</span>`;
+      feedback.innerHTML += exampleNote(card);
       feedback.classList.remove("hidden");
       if (!out) sayAnswer(wordText(card));
       offerDetails(card);
       nextBtn.disabled = false;
       primaryButton = nextBtn;
+      fitPage(feedback);
     });
     b.dataset.o = o;
     opts.appendChild(b);
@@ -17777,6 +18116,7 @@ function playChoose(card, out) {
   });
   show([playMeta(out ? "choose the meaning" : "choose the word"),
         out ? withSay(face, wordText(card)) : face, opts, feedback], [nextBtn]);
+  fitPage();
   if (out) sayAuto(wordText(card));
 }
 
@@ -17793,11 +18133,17 @@ function playType(card) {
     const typed = input.value.trim();
     if (!typed) return;
     right = isTheWord(typed, card);
+    const twin = right ? "" : sameMeaningWord(typed, card);
+    if (twin) {
+      right = null; input.value = "";
+      feedback.innerHTML = sameMeaningNote(typed, twin, answerForms(card.w)[0], "This card asks for");
+      return;
+    }
     input.disabled = true;
     const { verdict } = closeness(typed, answerForms(card.w));
     feedback.innerHTML = (right ? `<b class="good">Right.</b> ${withArticle(card)}`
       : `<b class="bad">Not quite</b> (${esc(verdict)}). The word is <b>${withArticle(card)}</b>.`) +
-      (card.ex ? `<br><span class="muted">${esc(card.ex)}</span>` : "");
+      exampleNote(card);
     sayAnswer(wordText(card));
     offerDetails(card);
     foot.innerHTML = "";
@@ -17809,8 +18155,7 @@ function playType(card) {
         answerWithLetters(input), feedback], [
     button("Show it", "ghost", () => { if (right === null) { input.value = ""; right = false;
       input.disabled = true;
-      feedback.innerHTML = `The word is <b>${withArticle(card)}</b>.` +
-        (card.ex ? `<br><span class="muted">${esc(card.ex)}</span>` : "");
+      feedback.innerHTML = `The word is <b>${withArticle(card)}</b>.` + exampleNote(card);
       sayAnswer(wordText(card)); offerDetails(card);
       foot.innerHTML = "";
       foot.appendChild(button("Next", "primary grow", () => playScore(card, false)));
@@ -17855,37 +18200,79 @@ function playSummary() {
    word the texts do not have. The topic comes from the meaning, by the
    desktop's own rules. Whatever was filled in is marked as suggested and
    stays editable; Add saves what the form says. */
-// the desktop's topic rules: the English meaning first, and for Turkish the
+// the desktop's topic rules, with more words to each and one topic more
+// (hobbies): the English meaning first, and for Turkish the
 // word itself as well. The Turkish words are matched at the start of the
 // word (ev, evler, evde) rather than anywhere in it as on the desktop, where
 // el (hand) put kelebek (butterfly) under the body.
 const TOPIC_RULES = [
   ["food", "food|eat|drink|meal|bread|cheese|meat|fish|fruit|vegetable|wine|coffee|milk|sugar|salt|pepper|cake|" +
     "ice cream|breakfast|lunch|dinner|soup|pasta|pizza|apple|potato|tomato|onion|garlic|butter|egg|oil|honey|jam|" +
-    "juice|beer|tea|water|menu|waiter|restaurant|bar|glass|bottle|plate|fork|knife|spoon|cup"],
+    "juice|beer|tea|water|menu|waiter|restaurant|bar|glass|bottle|plate|fork|knife|spoon|cup" +
+    "|ice|vinegar|banana|biscuit|carrot|side dish|croissant|dessert|salad|lemon|mushroom|chicken|ham|rice" +
+    "|strawberry|grape|grapes|orangeade|orange|peach|pear|chocolate|yoghurt|snack|recipe|tuna|courgette" +
+    "|mozzarella|artichoke|takeaway|olive|cappuccino|spaghetti|hunger|hungry|thirst|thirsty|bakery|pastry" +
+    "|ingredient|sausage|meatball|hamburger|chips|cabbage|lettuce|spinach|pea|corn|aubergine|mandarin" +
+    "|cherry|sour cherry|melon|apricot|plum|fig|pomegranate|hazelnut|walnut|almond|spice|sauce|flour" +
+    "|sandwich|cucumber|bean|beans|waitress|bowl|pan|cook|first course|second course|main course|vegetables" +
+    "|watermelon|delicious|taste|tasty"],
   ["family", "family|mother|father|brother|sister|son|daughter|wife|husband|uncle|aunt|cousin|grandmother|" +
-    "grandfather|parent|child|boyfriend|girlfriend|friend"],
+    "grandfather|parent|child|boyfriend|girlfriend|friend" +
+    "|mum|dad|granddaughter|grandson|grandchild|grandma|grandpa|niece|nephew|baby|girl|boy|partner|couple" +
+    "|guest|woman|man|lady|gentleman|neighbour|flatmate|surname|birthday|married|marry|wedding|relative"],
   ["body_health", "head|hair|eye|nose|mouth|ear|neck|shoulder|arm|hand|finger|leg|knee|foot|heart|stomach|back|" +
-    "tooth|body|face|doctor|nurse|hospital|medicine|fever|cough|flu|pain|ill|sick|healthy|pharmacy|prescription"],
+    "tooth|body|face|doctor|nurse|hospital|medicine|fever|cough|flu|pain|ill|sick|healthy|pharmacy|prescription" +
+    "|headache|toothache|throat|sore|brain|health|skin|blood|accident and emergency department|gym|sleep" +
+    "|soap|shampoo|toothbrush|towel|dentist|pharmacist|hurt|breathe|wash|appointment"],
   ["house", "house|home|flat|apartment|room|kitchen|bathroom|bedroom|bed|sofa|chair|table|wardrobe|lamp|window|" +
-    "door|wall|floor|balcony|garden|shower|fridge|oven|mirror|pillow|blanket|roof|rent|lift|stairs|curtain"],
+    "door|wall|floor|balcony|garden|shower|fridge|oven|mirror|pillow|blanket|roof|rent|lift|stairs|curtain" +
+    "|furniture|piece of furniture|key|lock|shelf|washing machine|dishwasher|microwave|broom|carpet|drawer" +
+    "|ceiling|garage|toilet|courtyard|doorbell|laptop|at home|clean|tidy"],
   ["city_travel", "city|town|street|square|bridge|church|museum|bank|post|pharmacy|hospital|school|university|" +
     "library|shop|supermarket|market|hotel|station|airport|car|bus|train|plane|ship|bike|ticket|platform|luggage|" +
-    "passport|trip|journey|map|road|park|cinema|theatre|beach|mountain|sea"],
+    "passport|trip|journey|map|road|park|cinema|theatre|beach|mountain|sea" +
+    "|taxi|tram|underground|metro|minibus|motorbike|bicycle|boat|petrol|traffic|traffic light" +
+    "|driving licence|departure|arrival|suitcase|holiday|tourist|tourism|visitor|exit|entrance|direction" +
+    "|countryside|village|neighbourhood|country|region|island|building|corner|place|pavement|monument" +
+    "|exhibition|newsstand|reception|booking|reservation|guide|tour|visa|junction|pedestrian crossing" +
+    "|harbour|shore|route|footpath|excursion|accommodation|outskirts|italy|turkey|france|germany|england" +
+    "|spain|foreigner|abroad|north|south|east|west|driver|travel|drive|arrive|leave|visit|centre|mosque" +
+    "|guesthouse|bookshop"],
   ["time", "day|week|month|year|hour|minute|second|morning|afternoon|evening|night|today|tomorrow|yesterday|now|" +
     "late|early|time|clock|calendar|date|season|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|" +
-    "february|march|april|may|june|july|august|september|october|november|december|weekend"],
+    "february|march|april|may|june|july|august|september|october|november|december|weekend" +
+    "|moment|midnight|midday|summer|winter|spring|autumn|century|always|never|often|sometimes|soon|later" +
+    "|already|yet|before|after|timetable|delay|usually|finally|ago|age|every day|hurry|last|next"],
   ["work_study", "work|job|office|company|colleague|boss|salary|meeting|project|profession|client|school|lesson|" +
-    "course|exam|homework|exercise|student|teacher|professor|book|notebook|pen|pencil|page|word|language|degree"],
+    "course|exam|homework|exercise|student|teacher|professor|book|notebook|pen|pencil|page|word|language|degree" +
+    "|lawyer|engineer|employee|worker|secretary|journalist|architect|farmer|soldier|police officer" +
+    "|civil servant|cashier|hairdresser|barber|researcher|research|scientist|science|scholar|assistant" +
+    "|expert|class|dictionary|document|sentence|computer|registration|workshop|survey|experiment|education" +
+    "|graduate|campus|study|learn|teach|test|level|beginner|novel|history|chemistry|cv|interview|career" +
+    "|staff|task|homework|reading|text"],
   ["clothes", "shirt|t-shirt|trousers|skirt|dress|jacket|coat|hat|shoe|sock|bag|backpack|size|jumper|sweater|" +
-    "jeans|glasses|scarf|glove|belt"],
+    "jeans|glasses|scarf|glove|belt" +
+    "|clothing|clothes|boot|umbrella|swimming cap|apron|cardigan|shorts|wear|pocket"],
   ["weather_nature", "weather|sun|rain|snow|wind|cloud|sky|hot|cold|tree|flower|grass|river|lake|moon|star|air|" +
-    "earth|fog|degree|season"],
+    "earth|fog|degree|season" +
+    "|animal|pet|bird|dog|cat|horse|cow|goat|plant|leaf|hill|wood|forest|nature|environment|sand|soil|seed" +
+    "|temperature|forecast|mud|field|farm|storm|fire|world|dinosaur"],
   ["feelings", "happy|sad|angry|tired|bored|afraid|love|hate|like|hope|feel|content|nice|kind|friendly|" +
-    "unpleasant|strange"],
-  ["money", "money|price|cost|pay|cheap|expensive|bill|change|cash|card|receipt|discount|tip|shopping|buy|sell|spend"],
+    "unpleasant|strange" +
+    "|fear|joy|cheerfulness|smile|laugh|cry|calm|nervous|worried|worry|excited|excitement|frustration" +
+    "|disappointment|surprise|surprised|passion|dream|proud|relax|enjoy|prefer|glad|funny|boring|shame"],
+  ["money", "money|price|cost|pay|cheap|expensive|bill|change|cash|card|receipt|discount|tip|shopping|buy|sell|spend" +
+    "|pension|loan|expenses|tax|wealth|rich|poor|economy|offer|sale|customer|seller|wallet|coin|banknote" +
+    "|save|earn"],
   ["communication", "say|speak|talk|ask|answer|call|phone|write|read|message|email|letter|repeat|explain|" +
-    "understand|mean|listen|hear"]
+    "understand|mean|listen|hear" +
+    "|telephone|mobile|newspaper|magazine|news|radio|television|internet|website|wi-fi|video|address" +
+    "|postcard|notification|advertisement|poster|chat|conversation|story|question|information|expression" +
+    "|announcement|notice|sign|subtitle|tell|translate|translation|voice|opinion|agree|suggest|suggestion" +
+    "|invite|thank you|thanks|hello|goodbye|excuse me|sorry|please|welcome|describe|discuss"],
+  ["hobbies", "hobby|sport|football|footballer|volleyball|swimming pool|pool|team|match|game|play|music|song|singer|" +
+    "sing|dance|concert|violin|guitar|film|comedy|adventure|art|painting|drawing|draw|photograph|photographer|" +
+    "photography|photo|party|festival|yoga|camera|stadium|competition|theatre|free time|walk|swim|run"]
 ].map(([topic, words]) => [topic, new RegExp("\\b(" + words + ")\\b")]);
 const TR_TOPIC_RULES = [
   ["food", "yemek|ekmek|su|çay|kahve|süt|peynir|meyve|sebze|et|balık|tatlı|kahvaltı|öğle|akşam yemeği|" +
@@ -17903,7 +18290,8 @@ const TR_TOPIC_RULES = [
 ].map(([topic, words]) => [topic, new RegExp(" (" + words + ")", "u")]);
 const TOPIC_KEYS = [...TOPIC_RULES.map(([topic]) => topic), "general"];
 function classifyTopic(word, english, lang) {
-  const text = ` ${String(english || "").toLowerCase()} `;
+  // "of course" is no lesson and "to go back" no part of the body
+  const text = ` ${String(english || "").toLowerCase()} `.replace(/\bof course\b|\b(?:go|come|give|send|at the) back\b|\bback and forth\b/g, " ");
   for (const [topic, rule] of TOPIC_RULES) if (rule.test(text)) return topic;
   if (lang === "tr") {
     const native = ` ${String(word || "").toLowerCase()} `;
@@ -18370,6 +18758,18 @@ async function collectionsScreen() {
 
 /* A choice with more than OK and Cancel. Resolves with the value of the
    button pressed. */
+/* A question whose pieces or answers would fall below the edge is set closer
+   until it fits (the styles under data-fit). It only ever gets closer while
+   the question is on, so nothing jumps back and forth. With the keyboard up
+   the typing styles do this instead. */
+let fitted = null;                // what was fitted last: the page, or a line of it to keep in sight
+function fitPage(node = main) {
+  fitted = node;
+  if (document.body.classList.contains("typing")) return;
+  let step = +main.dataset.fit || 0;
+  while (step < 3 && main.scrollHeight > main.clientHeight + 1) main.dataset.fit = String(++step);
+  if (node !== main && node.isConnected) node.scrollIntoView({ block: "nearest" });
+}
 function ask(title, text, choices) {
   return new Promise(resolve => {
     const before = primaryButton;

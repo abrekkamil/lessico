@@ -136,12 +136,24 @@ this*, *Hint* or *New to me*. It is the quickest way to place a fresh list, and
 it works on a walk. Every day it comes as the **New words** quest: 5 or 10
 words (Settings), one topic at a time so the words met together belong
 together. Words you added yourself come first, then the topic you sorted
-last until it runs out, then the biggest topic; inside a topic the easier
-levels come first. A word that was new to you, or nearly known, comes back
+last until it runs out, then the biggest topic, with the words that have
+none (General) after all the others; inside a topic the easier levels come
+first. A word that was new to you, or nearly known, comes back
 once as a flashcard after the others (its first review, and a graded one),
 and a word you miss there comes back again, as practice. The round ends
 with the words you met and where each one went. New words no longer turn
-up in the review session: the daily quest is where they come in.
+up in the review session: the daily quest is where they come in. The answer
+shows the word in a sentence with its English; from a text of several lines it
+is the one sentence with the word in it.
+
+On a day with more than 60 words to review, the quest **rests**: it says how
+many are waiting and moves under Done today, so the words you have met come
+first. **Learn some anyway** still starts a round. What the day began with
+counts, so the quest does not come back halfway through the reviews.
+
+A word from a text or a song is grouped by its meaning (*Food*, *House*,
+*Hobbies*…) rather than under Reading: that it came from reading is its own
+mark and filter. A word whose meaning names no topic is under General.
 
 **Add a word** on the Words page takes something you met during the day.
 Type the word (for Italian *la finestra* works too: the article is kept
@@ -182,7 +194,8 @@ says what comes next in that study, with a button for it (40 still due:
 Another 30; Review due: the grammar lessons to review; Next: the next lesson
 or text; the last song: Another song):
 
-1. **New words**: learn 5 or 10 words still to sort, one topic at a time.
+1. **New words**: learn 5 or 10 words still to sort, one topic at a time. It
+   rests on a day with more than 60 words to review.
 2. **Words**: review up to 30 different due words today, across as many
    sessions as needed. Session size controls how many words you see per
    round. Reviews can use the usual order or your Sort & filter in Settings.
@@ -298,9 +311,13 @@ right or a pass), reading unlocks, the three different reading lists, songs
 and videos and what counts as listening, and the difference between graded
 sessions and Free practice.
 
-**Box dates.** A flashcard box asks one direction, then the other the next
-day; with both right the word comes back 2, 4, 8, 16, 32 and 32 days later as
-it climbs the seven boxes. Level 2 is for words you already know, so it waits
+**Box dates.** A flashcard box asks one way: the word first, then its English,
+and the next box the other way round. A right answer moves the word up a box
+and it comes back 2, 4, 8, 16, 32 and 32 days later as it climbs the seven
+boxes. Asking every box both ways, as the desktop does, took two days and two
+answers a box, and with five new words a day the reviews grew faster than
+thirty a day could clear. The mark a card carries is the same on both devices:
+the desktop goes on with the way that is still missing there. Level 2 is for words you already know, so it waits
 longer: 3 days after the flashcards, then 3, 5, 8, 13 and 21 days after each
 clean pass, 2 days after a right answer with a letter or two of help, and a
 week before Writing. Writing asks for three sentences a week apart. A wrong
@@ -354,7 +371,22 @@ original puts back what it had there.
 counts them: a semicolon separates two meanings and a slash gives another
 wording of the same one, so *la visita*, "visit; appointment/examination",
 is two slots, *visit* and then *appointment* or *examination*. This holds for
-words added on the phone too, whose English comes as one line.
+words added on the phone too, whose English comes as one line. Three wrong
+tries send the word back to flashcards; a meaning given twice costs no try.
+
+An answer the app does not know may be right all the same (*flat* for
+*apartment*). Every refused answer has a button, **"flat" is right too**: the
+try is given back, the answer counts, and it is kept as another wording of
+that meaning (*apartment / flat*), which the games take from then on, on your
+other devices as well. With several meanings the app asks which one it stands
+for once they are all shown. The button is there after the answers are shown
+too, and then the word is graded again. Edit meanings shows and changes what
+was kept.
+
+**Another word with the same meaning** (*iniziare* where the card is
+*cominciare*, or *inizia* in a gap for *comincia*) is no mistake: the app says
+so, tells how the word it asks for starts, and takes no try. It looks through
+your words and the reading dictionary, in any form they have.
 
 A word written with alternatives or a note, such as *mi sono perso/a* or
 *la (pronome)*, is taken in any of its forms when you type it (in the
@@ -408,13 +440,23 @@ phone, for every language on it:
 * **Words in a session**: 10, 20, 30 or 50. It sets the length of a session,
   a sorting round and a round of free practice. Up to half of a session can be
   words not studied yet.
-* **New words a day**: 5 or 10, the size of the New words quest.
+* **New words a day**: 5 or 10, the size of the New words quest (it rests on a
+  day with more than 60 words to review).
 * **Today's review uses**: Start session, or your Sort & filter from the
   Words page.
 * **Voice**: every voice the phone has for the language open now, with
   *Automatic* (the best one) at the top. Tap one to choose it and hear it.
   Voices belong to each device, so each phone keeps its own choice. The
   switch for saying words by themselves is here too.
+
+## On a small screen
+
+A question, its answers and what the app says about them are meant to be on the
+screen together. Where they would run past the lower edge (Chrome on an iPhone
+leaves about 393 × 627 points), the page sets itself closer, in up to three
+steps, until they fit: in the word exercises, free practice, the sentence
+pieces, the grammar questions and the verbs. Nothing changes where there is
+room.
 
 ## Free practice
 
@@ -870,6 +912,9 @@ too. A phrase the text explains as one, such as *öğleden sonra* or *fare la
 spesa*, is tapped and added as one. Its sheet also lists the words inside it
 that the text explains on their own (*öğle*, *sonra*), each ready to add, and
 the word check after a text finds such a word inside its phrase.
+The page opens with the **Next text**: the one to read now, how much of it you
+know, and a button to read it or to meet its words first.
+
 The method follows exam-style reading books such as METU's *Reader at Work*:
 - **Before you read**, a question gets you thinking about the topic. It is
   folded to one line (*a question · 9 words to recall · 23 due or new*) so the
@@ -908,7 +953,8 @@ videos (see **Videos**) travel the same way.
 ## Grammar
 
 The **Grammar** tab has short lessons in order, grouped by level (A1 · Foundations,
-then A2 · Elementary). Italian has 26 A1 topics: the 20 of
+then A2 · Elementary). At the top is the **Next lesson**, with a button to start
+it or carry on where you stopped. Italian has 26 A1 topics: the 20 of
 its plan (noun gender, the articles, regular plurals, adjective agreement,
 subject pronouns, *essere* and its uses, *avere*, negation with *non*, basic
 questions, *c'è* and *ci sono*, regular *-are*, *-ere* and *-ire* verbs,
@@ -1129,7 +1175,8 @@ entry there to appear; the validator warns when one is missing.
 
 ## What the phone does and does not do
 
-It runs the same ladder with the same rules: flashcards in both directions,
+It runs the same ladder with the same rules, but for the flashcards, which ask
+one way per box here and both ways on the desktop (see Box dates):
 the six boxes of level 2, the letter hints, three tries at the meanings, the
 marks system and the demotion rules. The wording is generated by the same
 logic, so a card behaves identically on both devices.

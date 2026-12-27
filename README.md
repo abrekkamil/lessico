@@ -496,16 +496,30 @@ drift. A line kept as an example is a short quote in your own words list;
 the lyrics themselves are not copied into the app or its repository.
 
 **English under each line** (a switch on the song's card, remembered) puts
-a small machine translation under every lyric line, from
-[MyMemory](https://mymemory.translated.net)'s free service, which also
-answers the browser directly. A few lines go in each request and a line the
-song repeats only once. The English is kept with the song or video (the
-last 150 opened), so each line is translated once: opening it again asks
-MyMemory nothing, and it syncs to your other devices (as `english:<id>`
-rows of the `reading` table), which then show it without translating.
-Without a key MyMemory allows a few thousand characters a day from one
-connection, about three or four new songs; when they are used up the card
-says so and the lyrics carry on without English, and what had come is kept.
+a small machine translation under every lyric line. **Each line is translated
+once.** It happens when the song or video is opened, whether the switch is on
+or off, and the English is saved with it line by line as it comes (the last
+150 opened), so opening it again asks for nothing, and closing the app halfway
+loses nothing. It syncs to your other devices (as `english:<id>` rows of the
+`reading` table), and before anything is translated the app looks in the
+database, and in the other songs saved here, for the same lines.
+
+New lines come from, in this order:
+
+1. **Your AI**, when there is a free key (More › Settings › Writing, see
+   [Write a text](#write-a-text)). It gets up to 60 numbered lines a request and
+   reads them together, so the English fits better. What it leaves out or
+   refuses goes to MyMemory.
+2. [**MyMemory**](https://mymemory.translated.net/doc/usagelimits.php), a free
+   service without a key: 5,000 characters a day from one connection, about
+   three new songs, or **50,000 a day with an email address**. You type it under
+   More › Settings › Songs and videos. It stays in this device's own storage,
+   is never synced or exported, and goes to MyMemory with each request.
+
+When the day's amount is used up the card says how many lines are still without
+English and leads to these two ways. The next day only the missing lines are
+asked for. *Understand the lines* needs the English; until it comes the step
+after it is open too.
 
 Under the card, **Lyrics · Steps** turns the song into five steps that open one
 by one. Nothing in them changes when words are due.
@@ -516,16 +530,17 @@ by one. Nothing in them changes when words are due.
 4. **Build the lines**: the words of a line, shuffled, into their order.
 5. **Write the words**: hear the line and write its missing word.
 
-A line right at the first try counts for its step, once. A step is done with
-three quarters of the song's different lines (at most 28 of them, so 21 at
-most), in as many rounds as it takes: a round of gaps is a dozen lines, first
-those still missing. A line that cannot be asked (nothing in it to change, no
-English different from it) counts without being asked. The next step then
-opens; a step done stays open and can be played again, twelve lines or the
-whole song. The five together make the percentage shown on the Steps tab, in
-the lists of songs and videos and in Progress. With all five done the song is
-**conquered** and carries a trophy from then on, also after more lines are
-played. What was done before steps existed is counted from the rounds kept.
+A step takes you through **every line** of the song, and is done when each
+different line was right at the first try. The first round of gaps is the whole
+song from start to end; the next ones are only the lines missed. Understanding
+goes eight lines a round and building a share you choose, always the lines
+still to do. You can stop anywhere: the round and the lines done are kept. A
+line that cannot be asked (nothing in it to change, no English different from
+it) counts, and the round says so. The next step then opens; a step done stays
+open and can be played again, twelve lines or the whole song. The five together
+make the percentage shown on the Steps tab, in the lists of songs and videos and
+in Progress. With all five done the song is **conquered** and carries a trophy
+from then on, also after more lines are played. What was done before steps existed is counted from the rounds kept.
 The steps travel with sync: two devices' lines are joined.
 
 **Expressions** are asked and explained whole. *Ti va?* is one gap, "would you
@@ -541,14 +556,15 @@ What each step plays:
   each other: the right one with two or three of its details changed (who, what,
   when, how many, yes or no), each detail standing in two of the four, so one
   word heard is not enough and two or three have to be understood. Lines with
-  nothing to change, or longer than 140 characters, are left for last. After the
+  one thing to change, or longer than 140 characters, are left for last. After the
   answer the right details are marked in it and the wrong ones struck through.
   **Slower** plays it at three quarters of the speed;
   **Show the words** gives the text, and the line then counts as helped. There
   are two tries. Then the line appears with its English and up to four of its
   words explained, each opening its word sheet. A round is eight lines, in the
   order of the song. Lines missed come first next time and those understood
-  are left out until all are done; **From the top** forgets them. It needs the
+  are left out until all are done; after that the step can be played again, and
+  **From the top** starts it over. It needs the
   lines' English, which is fetched as for the lyrics. With no video the
   device's voice reads the line.
 - **Hear, Know and Write the words** hide one word in each line, your own words and due words
@@ -821,8 +837,9 @@ in [brackets]. What you wrote is kept as you go and syncs (a row per text,
   (Gemini; 18 or older; the free tier has a limit a day that Google sets), or at
   [Groq](https://console.groq.com/keys). It is typed into the app by you, stays
   in this device's own storage, is never synced or exported, and goes only to its
-  own service. When a model is used up, gone or busy the next one is asked. Only
-  the text, its words and your level are sent, and only when you ask. Google
+  own service. When a model is used up, gone or busy the next one is asked. Of
+  yours, only the text, its words and your level are sent, and only when you ask.
+  The same key translates the lines of the songs and videos you open. Google
   may use texts sent with a free key to improve its products, and people may
   read some, except in the EEA, Switzerland and the UK: write nothing private.
 - **Without a key**, the app's own rules look at every sentence, and **Copy it

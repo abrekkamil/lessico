@@ -1250,6 +1250,14 @@
   .use-label + .segment { margin-bottom:8px; }
   textarea { scroll-margin-top:10px; }
   .card-yes svg { width:19px; height:19px; margin-right:4px; vertical-align:-4px; color:var(--good); }
+  .ai-test > button { margin-top:12px; }
+  .ai-check { display:flex; gap:10px; align-items:flex-start; margin-top:12px; }
+  .ai-mark { flex:none; width:22px; height:22px; display:grid; place-items:center; }
+  .ai-mark svg { width:20px; height:20px; }
+  .ai-mark .spinner { width:18px; height:18px; margin:0; }
+  .ai-check > div { min-width:0; overflow-wrap:anywhere; }
+  .ai-check.good svg { color:var(--good); }
+  .ai-check.bad svg { color:var(--bad); }
   .use-way { margin:8px 4px 4px; font-size:14px; line-height:1.45; }
   .use-word { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:2px 9px; font-size:19px; }
   .use-word .muted { font-size:15px; }
@@ -11148,7 +11156,7 @@ async function storyFeedback(story) {
       el("div", "muted use-way", "The copied text has the question with it: paste it into any AI chat you use, and it corrects your text there."));
   }
   async function askAi() {
-    body.replaceChildren(el("div", "card story-wait", `<div class="spinner"></div><div><b>Reading your text…</b><div class="muted">The AI looks at every sentence. This can take half a minute.</div></div>`));
+    body.replaceChildren(el("div", "card story-wait", `<div class="spinner"></div><div><b>Reading your text…</b><div class="muted">The AI looks at every sentence. This can take half a minute. Keep the app open until it is done.</div></div>`));
     try {
       const ai = await askTeacher({ lang, text: story.text, words: story.words, ask: story.ask });
       story.ai = { ...ai, of: story.text };
@@ -11240,21 +11248,54 @@ let aiKey = "";
 idbGet("aiKey").then(key => { aiKey = typeof key === "string" ? key : ""; }).catch(() => {});
 const aiService = key => key.startsWith("gsk_") ? "groq" : "gemini";
 class AiTrouble extends Error { constructor(kind, message) { super(message); this.kind = kind; } }
+/* A phone drops a request when the app is left or the screen goes dark while
+   the AI thinks. One that breaks is sent again once, when the app is in front;
+   one that breaks twice is looked into, to say what stands in the way. */
+const inFront = () => new Promise(done => {
+  if (!document.hidden) return done();
+  const back = () => { if (!document.hidden) { document.removeEventListener("visibilitychange", back); done(); } };
+  document.addEventListener("visibilitychange", back);
+});
 async function aiFetch(url, options) {
-  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 90000);
-  try { return await fetch(url, { ...options, signal: stop.signal, referrerPolicy: "no-referrer" }); }
-  catch (error) { throw new AiTrouble("offline", error.name === "AbortError" ? "The AI took too long. Try again in a moment." : "The AI could not be reached. Are you online?"); }
-  finally { clearTimeout(timer); }
+  for (let again = false; ; again = true) {
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 60000);
+    try {
+      const response = await fetch(url, { ...options, signal: stop.signal, referrerPolicy: "no-referrer" }), text = await response.text();
+      let data = null;
+      try { data = JSON.parse(text); } catch { /* a stream, or a page */ }
+      return { ok: response.ok, status: response.status, text, data };
+    } catch (error) {
+      if (stop.signal.aborted) throw new AiTrouble("slow", "The AI took too long. Try again in a moment.");
+      // the address answers: the next model may be quicker
+      if (again) { const way = await wayToAi(url); throw new AiTrouble(way.reached ? "slow" : "offline", way.say); }
+    } finally { clearTimeout(timer); }
+    await inFront();
+    await new Promise(done => setTimeout(done, 700));
+  }
+}
+// is there a connection at all, and does it lead to the AI's address? Any answer will do
+async function answers(url, options) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 8000);
+  try { await fetch(url, { cache: "no-store", referrerPolicy: "no-referrer", ...options, signal: stop.signal }); return true; }
+  catch { return false; } finally { clearTimeout(timer); }
+}
+async function wayToAi(url) {
+  const { origin, host } = new URL(url);
+  // HEAD goes past the copy kept for offline use
+  const [online, reached] = await Promise.all([answers("./sw.js?way=" + Date.now(), { method: "HEAD" }), answers(origin + "/", { mode: "no-cors" })]);
+  return { online, reached, say: reached ? "The connection broke before the answer was here. Keep the app open until it comes, and ask again."
+    : online ? `You are online, but this device or its network does not let the app reach ${host}. An ad blocker, a VPN or the Wi-Fi's own filter can do that: turn it off, or try with mobile data.`
+    : "You seem to be offline. Connect and ask again." };
 }
 function aiProblem(status, data, service) {
   const said = String(data?.error?.message || ""), why = JSON.stringify(data?.error || "");
-  if (status === 401 || /API_KEY_INVALID|API key not valid|invalid_api_key/i.test(why)) return new AiTrouble("key", `${service} does not accept this key. Check it in Settings, under Writing.`);
+  if (status === 401 || /API_KEY_INVALID|API key not valid|invalid_api_key/i.test(why)) return new AiTrouble("key", `${service} does not accept this key. A new key can need a minute before it works. Check it in Settings, under Writing.`);
   if (/location is not supported|not available in your country/i.test(said)) return new AiTrouble("place", `${service}'s free use is not offered where you are.`);
   if (status === 403) return new AiTrouble("key", `${service} says this key may not be used for this. Make a new one, without limits on it.`);
   if (status === 429) return new AiTrouble("limit", "The free questions are used up for now. Try again in a few minutes, or tomorrow.");
   if (status === 404) return new AiTrouble("model", `${service} no longer has this model.`);
   if (status >= 500) return new AiTrouble("busy", `${service} is busy. Try again in a moment.`);
-  return new AiTrouble("other", `${service} did not answer (${status}).`);
+  return new AiTrouble("other", `${service} did not answer (${status}).${said ? ` It said: ${said.replace(aiKey || "\0", "…").slice(0, 160)}` : ""}`);
 }
 const AI_KINDS = { grammar: "Grammar", spelling: "Spelling", word: "Word choice", order: "Word order", new: "New word" };
 const aiText = { type: "string" };
@@ -11301,11 +11342,11 @@ async function askTeacher({ lang, text, words, ask }) {
   return cleanFeedback({ ...data, at: nowStr(), by: data.by });
 }
 // a question to the AI whose answer has the shape of `schema`; by says who gave it
-async function askAi({ role, text, schema, title, fits, smallFirst }) {
+async function askAi({ role, text, schema, title, fits, smallFirst, only }) {
   const which = aiService(aiKey), { name, models } = AI_SERVICES[which];
   let trouble = null;
-  // a model that is gone, busy or used up for today: the next one
-  for (const model of smallFirst ? [...models].reverse() : models) {
+  // a model that is gone, busy, slow or used up for today: the next one
+  for (const model of only ? [only] : smallFirst ? [...models].reverse() : models) {
     try {
       const said = which === "groq" ? await groqSays(model, role, text, schema, title) : await geminiSays(model, role, text, schema);
       let data;
@@ -11316,20 +11357,23 @@ async function askAi({ role, text, schema, title, fits, smallFirst }) {
       if (!(error instanceof AiTrouble)) throw error;
       // a limit says more than a model that is gone
       if (!trouble || trouble.kind !== "limit") trouble = error;
-      if (!["model", "limit", "busy", "other"].includes(error.kind)) throw error;
+      if (!["model", "limit", "busy", "slow", "other"].includes(error.kind)) throw error;
     }
   }
   throw trouble;
 }
 async function geminiSays(model, role, text, schema) {
-  const response = await aiFetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: "POST",
+  // in pieces, as it is written, and after a short think: a phone gives up on a connection that stays silent
+  const response = await aiFetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, { method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": aiKey },
     body: JSON.stringify({ systemInstruction: { parts: [{ text: role }] }, contents: [{ role: "user", parts: [{ text }] }], store: false,
-      generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema, maxOutputTokens: 16000 } }) });
-  const data = await response.json().catch(() => null);
-  if (!response.ok) throw aiProblem(response.status, data, "Gemini");
-  const said = (data?.candidates?.[0]?.content?.parts || []).filter(part => !part.thought).map(part => part.text || "").join("");
-  if (!said) throw new AiTrouble("other", data?.promptFeedback?.blockReason ? "The AI would not answer about this text. Change it a little and ask again." : "The AI sent an empty answer. Ask again.");
+      generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema, maxOutputTokens: 16000, thinkingConfig: { thinkingLevel: "LOW" } } }) });
+  if (!response.ok) throw aiProblem(response.status, Array.isArray(response.data) ? response.data[0] : response.data, "Gemini");
+  const pieces = response.data ? [response.data].flat() : response.text.split(/\r?\n/).filter(line => line.startsWith("data:")).map(line => { try { return JSON.parse(line.slice(5)); } catch { return null; } });
+  const broke = pieces.find(piece => piece?.error);
+  if (broke) throw aiProblem(Number(broke.error.code) || 500, broke, "Gemini");
+  const said = pieces.flatMap(piece => piece?.candidates?.[0]?.content?.parts || []).filter(part => !part.thought).map(part => part.text || "").join("");
+  if (!said) throw new AiTrouble("other", pieces.some(piece => piece?.promptFeedback?.blockReason) ? "The AI would not answer about this text. Change it a little and ask again." : "The AI sent an empty answer. Ask again.");
   return said;
 }
 async function groqSays(model, role, text, schema, title) {
@@ -11337,9 +11381,8 @@ async function groqSays(model, role, text, schema, title) {
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${aiKey}` },
     body: JSON.stringify({ model, messages: [{ role: "system", content: role }, { role: "user", content: text }], max_completion_tokens: 6000,
       response_format: { type: "json_schema", json_schema: { name: title, strict: true, schema } } }) });
-  const data = await response.json().catch(() => null);
-  if (!response.ok) throw aiProblem(response.status, data, "Groq");
-  return data?.choices?.[0]?.message?.content || "";
+  if (!response.ok) throw aiProblem(response.status, response.data, "Groq");
+  return response.data?.choices?.[0]?.message?.content || "";
 }
 /* The learner's text beside the corrected one, word by word: what goes is
    struck through, what comes is marked. */
@@ -11408,6 +11451,45 @@ function aiRow(back) {
     detail: aiKey ? `${AI_SERVICES[aiService(aiKey)].name}, with your own key` : "An AI reads your text and explains each mistake. It needs a free key of yours.", end: icon("chevron"), onTap: () => aiScreen(back) }));
   return list;
 }
+async function tryKey(key) {
+  const which = aiService(key), response = which === "groq" ? await aiFetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: `Bearer ${key}` } })
+    : await aiFetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { headers: { "x-goog-api-key": key } });
+  if (!response.ok) throw aiProblem(response.status, response.data, AI_SERVICES[which].name);
+}
+/* Where it stops, when the AI does not answer: the connection, the address,
+   the key, then each model with one small question. The key is never shown. */
+function aiTest() {
+  const box = el("div", "card ai-test"), rows = el("div", "ai-checks"), { name, models } = AI_SERVICES[aiService(aiKey)];
+  const start = button(icon("search") + "Test the connection", "soft", run);
+  async function check(title, work) {
+    const row = el("div", "ai-check", `<span class="ai-mark"><div class="spinner"></div></span><div><b>${esc(title)}</b><div class="muted"></div></div>`), at = performance.now();
+    rows.appendChild(row);
+    let good = true, say = "";
+    try { say = await work() || ""; } catch (error) { good = false; say = error.message; }
+    row.classList.add(good ? "good" : "bad");
+    row.querySelector(".ai-mark").innerHTML = icon(good ? "check" : "close");
+    row.querySelector(".muted").textContent = `${say}${say ? " " : ""}(${((performance.now() - at) / 1000).toFixed(1)} s)`;
+    return good;
+  }
+  async function run() {
+    start.disabled = true;
+    rows.replaceChildren();
+    const url = aiService(aiKey) === "groq" ? "https://api.groq.com" : "https://generativelanguage.googleapis.com";
+    let way = null;
+    await check("This device is online", async () => { way = await wayToAi(url); if (!way.online) throw new Error("The app's own address did not answer."); });
+    const reached = await check(`${name} can be reached`, async () => { if (!way.reached) throw new Error(way.say); });
+    if (reached && await check("The key is accepted", () => tryKey(aiKey))) {
+      let good = 0;
+      for (const model of models) if (await check(`${model} answers`, async () => { await askAi({ only: model, role: "Answer with the one word asked for.", text: "Say hello in Italian, in one word.", title: "word",
+        schema: { type: "object", properties: { word: { type: "string" } }, required: ["word"], additionalProperties: false }, fits: data => typeof data.word === "string" }); })) good++;
+      rows.appendChild(el("div", "muted use-way", good === models.length ? "Everything works." : good ? "It works: the app uses the models that answer." : "The key is right, but no model answers now."));
+    }
+    start.disabled = false;
+    start.innerHTML = icon("turn") + "Test again";
+  }
+  box.append(el("b", "", "Does it not answer?"), el("div", "muted", `This looks where it stops, and asks each of the ${models.length} models one small question.`), rows, start);
+  return box;
+}
 function aiScreen(back = home) {
   chrome(false); quitTo = null; setProgress("", 0);
   const head = pageHead("Your AI", "It corrects what you write, explains every mistake, and translates your songs and videos.");
@@ -11426,12 +11508,10 @@ function aiScreen(back = home) {
     const which = aiService(key), { name } = AI_SERVICES[which];
     status.textContent = "Trying the key…";
     try {
-      const response = which === "groq" ? await aiFetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: `Bearer ${key}` } })
-        : await aiFetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { headers: { "x-goog-api-key": key } });
-      if (!response.ok) throw aiProblem(response.status, await response.json().catch(() => null), name);
+      await tryKey(key);
     } catch (error) {
       if (!status.isConnected) return;
-      if (error.kind === "key") return status.textContent = `${name} does not accept this key. Copy all of it and paste it again.`;
+      if (error.kind === "key") return status.textContent = `${name} does not accept this key. Copy all of it and paste it again. A key made just now can need a minute before it works.`;
       if (error.kind !== "limit" && error.kind !== "busy") return status.textContent = error.message;
     }
     aiKey = key;
@@ -11443,7 +11523,7 @@ function aiScreen(back = home) {
   const privacy = el("div", "card", `<b>What is sent</b><div class="muted">The text you ask feedback on, the words it was for and your level; and the lines of songs and videos you open, once each. With a free key Google may use such texts to make its products better, and people there may read some of them. ` +
     `In the EEA, Switzerland and the UK it does not use them that way. So write no real names, addresses or secrets.</div>`);
   const site = button(icon("globe") + "Open Google AI Studio", "soft", () => window.open(AI_SERVICES.gemini.site, "_blank", "noopener"));
-  if (aiKey) return show([head, el("div", "card", `<b class="card-yes">${icon("check")} It is on</b><div class="muted">${AI_SERVICES[aiService(aiKey)].name}, with your own key, on this device only.</div>`), privacy],
+  if (aiKey) return show([head, el("div", "card", `<b class="card-yes">${icon("check")} It is on</b><div class="muted">${AI_SERVICES[aiService(aiKey)].name}, with your own key, on this device only.</div>`), aiTest(), privacy],
     [button("Back", "back", back), button("Remove the key", "grow", async () => {
       if (!await ask("Remove the key?", "It goes from this device. In Google AI Studio it stays until you delete it there.", [["Remove", true, "primary"], ["Keep it", false, "soft"]])) return;
       aiKey = ""; await idbDelete("aiKey"); aiScreen(back);

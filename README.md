@@ -837,7 +837,10 @@ in [brackets]. What you wrote is kept as you go and syncs (a row per text,
   (Gemini; 18 or older; the free tier has a limit a day that Google sets), or at
   [Groq](https://console.groq.com/keys). It is typed into the app by you, stays
   in this device's own storage, is never synced or exported, and goes only to its
-  own service. When a model is used up, gone or busy the next one is asked. Of
+  own service. When a model is used up, gone, slow or busy the next one is asked.
+  The answer comes in pieces, a request that breaks (a phone drops it when the
+  app is left) is sent again once, and **Test the connection** under *Your AI*
+  shows where it stops: the connection, the address, the key or a model. Of
   yours, only the text, its words and your level are sent, and only when you ask.
   The same key translates the lines of the songs and videos you open. Google
   may use texts sent with a free key to improve its products, and people may

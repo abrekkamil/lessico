@@ -133,8 +133,8 @@ the next one, and then each card takes whichever answer was later.
 
 The phone has the sorting pass too: the word alone, and you answer *I know
 this*, *Hint* or *New to me*. It is the quickest way to place a fresh list, and
-it works on a walk. Every day it comes as the **New words** quest: 5 or 10
-words (Settings), one topic at a time so the words met together belong
+it works on a walk. Every day it comes as the **New words** quest: 1 to
+10 words (your choice), one topic at a time so the words met together belong
 together. Words you added yourself come first, then the topic you sorted
 last until it runs out, then the biggest topic, with the words that have
 none (General) after all the others; inside a topic the easier levels come
@@ -186,25 +186,40 @@ own light or dark setting. Each study keeps its colour everywhere: words
 blue, grammar violet, reading orange, sentences green, words said and written
 lime, songs pink.
 
-**How long a day is** is your choice: 10, 15, 20, 30 or 45 minutes. Today asks
-once and starts with 15; the button under *Today's quests* and Settings change
-it, kept on the device. The choice decides which quests are asked for:
+**Your day** is your choice, in three numbers: 10, 15, 20, 30 or 45 **minutes**,
+1, 2, 3, 4, 5, 7 or 10 **new words** and 5, 10, 15, 20 or 30 **words to review**.
+Today asks for the minutes once and starts with 15; the button under *Today's
+quests* and Settings open the page with all three, kept on the device. Until
+you choose, there are 5 new words, and 15 reviews with 10 minutes or 30 with
+more.
 
-| Minutes | Words to review | Studies a day |
-|---|---|---|
-| 10 | up to 15 | one |
-| 15 | up to 30 | one |
-| 20 | up to 30 | two |
-| 30 | up to 30 | four |
-| 45 | up to 45 | all five |
+The words take their minutes first, about two new words or six reviews a
+minute, and the studies fill what is left. For example:
+
+| Minutes | New words | Reviews | Left for studies | Studies |
+|---|---|---|---|---|
+| 10 | 5 | 15 | 5 min | about one a day |
+| 10 | 10 | 30 | none | extras only |
+| 15 | 2 | 15 | 11 min | one or two a day |
+| 15 | 5 | 30 | 7 min | one or two a day |
+| 20 | 5 | 30 | 12 min | two a day |
+| 30 | 5 | 30 | 22 min | three or four a day |
+| 45 | 5 | 30 | 37 min | all five |
+
+The study whose turn it is comes even when it is longer than the time left (a
+lesson takes about eight minutes), and the next days pay it back, down to a day
+of words alone; another joins it when the day goes over by two minutes at most.
+So the days come to about the minutes you chose. One new word a day needs about
+six reviews a day: with fewer, the page says how many new words fit your
+reviews, as new words will rest on some days.
 
 New words, the words due and the grammar lessons due come every day. The five
 **studies take turns**, always in this order, so that a rule is learned, then
 met in a text, then used: grammar, reading, sentences, say & write, listening,
 and grammar again. With one a day a new lesson comes about every five days, with
-two every two or three. The page of the choice (*How long a day?*) shows the
-next five days with about how long each takes; a grammar review adds one to
-five minutes.
+two about every two. The page of the choice (*Your day*) shows the time for words and
+for studies, and the next five days with about how long each takes; a grammar
+review comes on top, one to five minutes.
 
 A study waits for its turn until it is done, so a day off moves everything on by
 a day and nothing piles up. One done **ahead of its day**, from the extras or
@@ -224,7 +239,7 @@ button for it (40 still due: Another 30; Next: the next lesson or text; the last
 song: Another one). **The next days** shows the studies of today and the four
 days after it, and says what you did ahead.
 
-1. **New words**: learn 5 or 10 words still to sort, one topic at a time. On a
+1. **New words**: learn your 1 to 10 words still to sort, one topic at a time. On a
    day with more than 60 words to review they rest and stand among the extras.
 2. **Words**: review the due words, up to the number for your day, across as many
    sessions as needed. Session size controls how many words you see per
@@ -242,7 +257,7 @@ days after it, and says what you did ahead.
    lesson learned today, or the one whose steps you studied today, else the
    lesson learned last (*On your latest lesson*).
 7. **Say & write**: say and write three words you know well (see Say it
-   and write it), once three words are that far. From 20 minutes a day it is
+   and write it), once three words are that far. With 10 minutes or more left for studies it is
    sometimes a **Long text** instead: one story with words of one topic (see
    Write a text). The line under it says how many days the next one is away.
 8. **Listening**: a song or a video (its Start asks which). It counts once it
@@ -468,10 +483,9 @@ phone, for every language on it:
 * **Words in a session**: 10, 20, 30 or 50. It sets the length of a session,
   a sorting round and a round of free practice. Up to half of a session can be
   words not studied yet.
-* **Your day**: how many minutes a day, which decides the quests (see Today's
-  quests).
-* **New words a day**: 5 or 10, the size of the New words quest (it rests on a
-  day with more than 60 words to review).
+* **Your day**: the minutes, the new words and the words to review a day, which
+  decide the quests (see Today's quests). New words rest on a day with more
+  than 60 words to review.
 * **Today's review uses**: Start session, or your Sort & filter from the
   Words page.
 * **Voice**: every voice the phone has for the language open now, with
@@ -905,8 +919,8 @@ choose, under Study › **Write a text**; 3 to begin with), at the earliest, Tod
 asks for one longer text in place of the three words of **Say & write**, when it
 is that study's turn and three words were written in short sentences since the
 last text. The text waits on Today until it is written; the page shows the days
-ahead under *A text every*. With 10 or 15 minutes a day a long text is an extra
-and never asked for.
+ahead under *A text every*. With fewer than 10 minutes left for studies a long
+text is an extra and never asked for.
 
 The words come in a group: 5, 7 or 10 of one topic, mostly past Level 2 box 5,
 those due in Writing first, not those of your last texts, and not nouns alone.

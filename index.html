@@ -1320,16 +1320,20 @@
   .day-ask b { font-size:17px; }
   .day-ask .segment { margin:12px 0 4px; }
   .day-ask > button { width:100%; }
-  .day-times .item { padding-top:9px; padding-bottom:9px; }
-  .day-times .item.on { background:var(--surface2); }
-  .day-icons { display:flex; align-items:center; gap:5px; margin-top:2px; }
-  .day-icons span { display:flex; }
-  .day-icons svg { width:17px; height:17px; color:var(--c); }
-  .day-icons span:last-child { margin-left:3px; }
-  .day-on { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; color:#14121c; background:var(--primary); }
-  .day-on svg { width:17px; height:17px; }
-  .day-min { flex:none; width:46px; text-align:center; font-size:12px; font-weight:700; line-height:1.15; color:var(--muted); }
-  .day-min b { display:block; font-size:22px; font-weight:900; color:var(--text); }
+  .day-card { padding:11px 13px 3px; }
+  .day-card .label { margin:0 2px 4px; font-size:15px; font-weight:700; }
+  .day-card .segment { margin:0 0 9px; padding:3px; }
+  .day-card .segment button { min-width:0; padding:8px 2px; font-size:16px; }
+  .day-card .segment button.on { background:var(--primary); color:#14121c; }
+  .day-split { margin:11px 2px 0; }
+  .day-split + div > .section:first-child { margin-top:14px; }
+  .day-bar { display:flex; gap:3px; height:12px; }
+  .day-bar i { min-width:4px; border-radius:4px; }
+  .day-studies { --c:linear-gradient(90deg, var(--a-grammar) 0 20%, var(--a-reading) 0 40%, var(--a-practice) 0 60%, var(--a-use) 0 80%, var(--a-songs) 0); }
+  .day-parts { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 10px; margin-top:7px; font-size:14.5px; color:var(--muted); }
+  .day-parts span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:3px; background:var(--c); }
+  .day-parts b { color:var(--text); }
+  .day-hint { margin-top:12px; }
   .own-note.wait { align-items:center; }
   .own-note .spinner { width:24px; height:24px; }
   .own-note button { margin-top:9px; }
@@ -3081,20 +3085,24 @@ const LADDER = [[0, "To sort", "var(--s0)"], [1, "Flashcards", "var(--s1)"],
                 [4, "Mastered", "var(--s4)"]];
 function onRung(stage) { return state.cards.filter(x => (x.stage ?? 1) === stage).length; }
 
-/* Today's quests. How long a day is, is the learner's choice: it sets how
-   many words to review and how many of the five studies are asked for. New
-   words, the words due and the grammar review come every day; the studies
-   take turns, one after the other: a lesson, a text that uses its grammar,
-   sentences with it, words said and written, a song or a video, then the
-   next lesson. A study waits for its day until it is done, and one done
-   ahead of its day, from the extras on Today or from anywhere in the app,
-   leaves the days to come. */
-const DAY_TIMES = { 10: [15, 1], 15: [30, 1], 20: [30, 2], 30: [30, 4], 45: [45, 5] };   // minutes: [words to review, studies]
-const dayMinutes = () => Object.hasOwn(DAY_TIMES, prefs.dayMinutes) ? prefs.dayMinutes : 15;
-const dayReviews = (time = dayMinutes()) => DAY_TIMES[time][0];
-const dayStudies = (time = dayMinutes()) => DAY_TIMES[time][1];
-// a long text takes a day of its own: with less time it is an extra
-const dayTexts = (time = dayMinutes()) => dayStudies(time) > 1;
+/* Today's quests. The learner chooses how long a day is, how many new words
+   it brings and how many words are reviewed. The words take their minutes
+   first; the five studies share what is left. They take turns, one after the
+   other: a lesson, a text that uses its grammar, sentences with it, words
+   said and written, a song or a video, then the next lesson. A study waits
+   for its day until it is done, and one done ahead of its day, from the
+   extras on Today or from anywhere in the app, leaves the days to come. */
+const DAY_TIMES = [10, 15, 20, 30, 45], NEW_WORDS = [1, 2, 3, 4, 5, 7, 10], REVIEWS = [5, 10, 15, 20, 30];
+const dayMinutes = () => DAY_TIMES.includes(prefs.dayMinutes) ? prefs.dayMinutes : 15;
+const newWordsPerDay = () => NEW_WORDS.includes(prefs.newWords) ? prefs.newWords : 5;
+const dayReviews = () => REVIEWS.includes(prefs.dayReviews) ? prefs.dayReviews : dayMinutes() < 15 ? 15 : 30;
+// about two new words or six reviews a minute
+const newMinutes = n => n / 2, reviewMinutes = n => n / 6;
+const wordMinutes = () => newMinutes(newWordsPerDay()) + reviewMinutes(dayReviews());
+const studyMinutes = () => Math.max(0, dayMinutes() - wordMinutes());
+/* Over ninety days of a simulated learner a new word brought six or seven
+   reviews. With fewer than that the words due pile up, and new words rest. */
+const REVIEWS_A_WORD = 6;
 const PATH_PRACTICE = 5;
 // the studies in their turn: name, icon, colour and about how many minutes
 const TURNS = {
@@ -3106,6 +3114,8 @@ const TURNS = {
   text: ["Long text", "file", "var(--a-use)", 10]         // on its day, in place of Say & write
 };
 const TURN_ORDER = ["grammar", "reading", "sentences", "use", "listening"];
+// a long text is asked for only where it fits: with less time it is an extra
+const dayTexts = () => studyMinutes() >= TURNS.text[3];
 /* What was done on which day, by the learner's own records, so that every
    device finds the same turn: a lesson with its test, a text, five
    sentences, three words written or a long text, a song or a video. */
@@ -3141,9 +3151,22 @@ function turnsAfter(had, did, all) {
   const next = new Set([...had, ...did]);
   return all.every(id => next.has(id)) ? new Set([...did].filter(id => had.has(id))) : next;
 }
-const turnsNext = (had, all, n) => [...all.filter(id => !had.has(id)), ...all.filter(id => had.has(id))].slice(0, n);
-// a day's studies, the lesson before what uses it
-const turnsOn = (had, all, n) => { const mine = turnsNext(had, all, n); return all.filter(id => mine.includes(id)); };
+const turnsNext = (had, all) => [...all.filter(id => !had.has(id)), ...all.filter(id => had.has(id))];
+/* The studies of a day with this many minutes free. The one whose turn it is
+   comes even when it is longer than that, and the next days pay it back: a
+   day too long leaves fewer minutes to the one after it, down to a day of
+   words alone. Another joins it when it goes over by two minutes at most.
+   They are shown in their order, the lesson before what uses it. */
+const TURN_OVER = 2;
+function turnsFit(had, all, free, cost) {
+  const ids = [];
+  for (const id of turnsNext(had, all)) {
+    if (ids.length ? free < cost(id) - TURN_OVER : free < .1) break;
+    ids.push(id);
+    free -= cost(id);
+  }
+  return all.filter(id => ids.includes(id));
+}
 
 /* New words rest on a day with more words to review than this. What the day
    began with counts, so the quest does not come back halfway through the
@@ -3158,8 +3181,9 @@ const HELLO = { tr: "Merhaba!", it: "Ciao!" };
 /* The day: { steps: the quests asked for, extras: what else there is to do,
    the study whose turn comes first at the front, days: today and the days to
    come as { day, ids, minutes }, ahead: studies done before their day,
-   nextText: in how many days a long text comes, or -1 }. */
-function dayPlan(time = dayMinutes()) {
+   nextText: in how many days a long text comes, or -1, lessonEvery: a lesson
+   comes about every so many days, or 0 }. */
+function dayPlan() {
   const activity = activityDays(), today = todayStr();
   const rec = activity.get(today) || {};
   const did = key => (rec[key] || [0])[0];
@@ -3177,7 +3201,7 @@ function dayPlan(time = dayMinutes()) {
   if (resting) {
     // the words already met come first: a rest, not a quest to do
     extras.push({ ...fresh, name: "New words", note: met.size ? `${met.size} learned` : "resting", rest: true,
-      have: 0, goal: 1, minutes: Math.ceil(perDay / 2), go: () => startNewWords(perDay) });
+      have: 0, goal: 1, minutes: Math.ceil(newMinutes(perDay)), go: () => startNewWords(perDay) });
   } else if (c.s0 || met.size) {
     const goal = Math.min(perDay, met.size + c.s0);
     const have = Math.min(met.size, goal);
@@ -3188,7 +3212,7 @@ function dayPlan(time = dayMinutes()) {
       next: c.s0 ? `Next: ${theme} \u00b7 ${c.s0} waiting` : "Every word is sorted",
       more: c.s0 ? "More new words" : "Add a word",
       moreGo: c.s0 ? () => startNewWords(perDay) : addWordScreen,
-      have, goal, minutes: Math.max(1, Math.ceil((goal - have) / 2)), go: () => startNewWords(goal - have) });
+      have, goal, minutes: Math.max(1, Math.ceil(newMinutes(goal - have))), go: () => startNewWords(goal - have) });
   } else steps.push({ ...fresh, title: "No new words waiting", detail: "Add words you meet, or sync from the desktop",
     next: "No new words waiting", more: "Add a word", moreGo: addWordScreen, have: 1, goal: 1, go: addWordScreen });
 
@@ -3205,7 +3229,7 @@ function dayPlan(time = dayMinutes()) {
     const left = goal - have;
     steps.push({ ...words, title: `Review ${goal} word${goal === 1 ? "" : "s"}`,
       detail: (have ? `${left} left` : resting ? `${waiting} due, so new words rest` : `${dueNow} due`) + (filtered ? " \u00b7 your sort & filter" : ""),
-      ...wordsNext, have, goal, minutes: Math.max(1, Math.ceil(left / 6)), go: startTodayReview });
+      ...wordsNext, have, goal, minutes: Math.max(1, Math.ceil(reviewMinutes(left))), go: startTodayReview });
   } else if (filtered && c.due) {
     steps.push({ ...words, title: "No due words match your filters", detail: `${c.due} due \u00b7 change the filters`,
       next: `${c.due} due`, more: "Sort & filter", moreGo: sortFilterScreen,
@@ -3287,7 +3311,7 @@ function dayPlan(time = dayMinutes()) {
   let lastText = storiesDone().map(story => localDayFromStamp(story.done)).find(day => day < today) || "";
   let shortSince = writingDays().some(day => day > lastText && day < today);
   // a text comes once its days are over and three words were written in between
-  const textOn = day => dayTexts(time) && textReady && (!lastText || shortSince && grammarDays(lastText, day) >= storyDays());
+  const textOn = day => dayTexts() && textReady && (!lastText || shortSince && grammarDays(lastText, day) >= storyDays());
   const short = ready >= USE_WORDS || wrote ? { ...turn("use"), title: `Say and write ${USE_WORDS} words`,
     next: "Three more words, or your sentences", more: `Another ${USE_WORDS} words`, bonus: `Say and write ${USE_WORDS} words`, short: "Say & write",
     have: Math.min(wrote, USE_WORDS), goal: USE_WORDS, go: () => { returnTo = home; sayWriteScreen(); } } : null;
@@ -3295,7 +3319,7 @@ function dayPlan(time = dayMinutes()) {
     detail: told.length ? told.map(story => story.title).join(" \u00b7 ") : begunText?.text.trim() ? `Begun: ${begunText.title}` : `One story with ${storySize()} words of one topic`,
     next: told.length ? `\u201c${told[0].title}\u201d is written` : "", more: "Another text", bonus: "Write a text", short: "Writing",
     have: told.length ? 1 : 0, go: () => { returnTo = home; storyScreen(); } } : null;
-  const textToday = !!told.length || (!wrote || wrote < USE_WORDS) && textOn(today) || (!short && dayTexts(time) && !!text);
+  const textToday = !!told.length || (!wrote || wrote < USE_WORDS) && textOn(today) || (!short && dayTexts() && !!text);
   study.use = textToday ? text : short;
   if (!study.use) delete study.use;
 
@@ -3309,16 +3333,28 @@ function dayPlan(time = dayMinutes()) {
     detail: songs[0]?.track ? `Last time: ${songs[0].track}${far(songs[0])}` : "Follow the lyrics or the subtitles line by line",
     go: listeningChoice };
 
-  // whose turn it is: what was done before today decides, so today's quests
-  // stay the same however the day goes
-  const all = TURN_ORDER.filter(id => study[id]), n = Math.min(all.length, dayStudies(time));
-  let had = new Set();
-  for (const day of [...turns.keys()].filter(day => day < today).sort()) had = turnsAfter(had, turns.get(day), all);
-  const ids = turnsOn(had, all, n);
+  // whose turn it is, and how many fit: what was done before today decides,
+  // so today's quests stay the same however the day goes
+  const all = TURN_ORDER.filter(id => study[id]), left = studyMinutes();
+  const costOn = isText => id => TURNS[id === "use" && isText ? "text" : id][3];
+  const costOf = (ids, cost) => ids.reduce((sum, id) => sum + cost(id), 0);
+  let had = new Set(), free = left, last = "";
+  const textDays = new Set(storiesDone().map(story => localDayFromStamp(story.done)));
+  // a day's own minutes, less what the day before went over; none are saved up
+  const open = day => { free = last ? Math.min(left, free + left * (grammarDays(last, day) || 1)) : left; last = day; };
+  for (const day of [...turns.keys()].filter(day => day < today).sort()) {
+    const done = turns.get(day), cost = costOn(textDays.has(day));
+    open(day);
+    free -= costOf(turnsFit(had, all, free, cost).filter(id => done.has(id)), cost);
+    had = turnsAfter(had, done, all);
+  }
+  open(today);
+  const ids = turnsFit(had, all, free, costOn(textOn(today)));
+  free -= costOf(turnsFit(had, all, free, costOn(textToday)), costOn(textToday));
   steps.push(...ids.map(id => study[id]));
   const typeOf = (id, isText) => id === "use" && isText ? "text" : id;
-  const daily = Math.ceil((resting ? 0 : perDay) / 2) + Math.ceil(dayReviews(time) / 6);
-  const planned = (day, list, done = []) => ({ day, ids: list, done, minutes: daily + list.reduce((sum, id) => sum + TURNS[id][3], 0) });
+  const planned = (day, list, done = []) => ({ day, ids: list, done,
+    minutes: Math.round((day === today && resting ? 0 : newMinutes(perDay)) + reviewMinutes(dayReviews()) + list.reduce((sum, id) => sum + TURNS[id][3], 0)) });
   const days = [planned(today, ids.map(id => typeOf(id, textToday)), ids.filter(id => doneNow.has(id)).map(id => typeOf(id, textToday)))];
   let nextText = textToday && !told.length && ids.includes("use") ? 0 : -1;
   const wrotePast = isText => { if (isText) { lastText = days.at(-1).day; shortSince = false; } else shortSince = true; };
@@ -3326,15 +3362,20 @@ function dayPlan(time = dayMinutes()) {
   const lapOver = all.every(id => had.has(id) || ids.includes(id) || doneNow.has(id));
   const ahead = all.filter(id => doneNow.has(id) && !ids.includes(id) && (lapOver || !had.has(id)));
   had = turnsAfter(had, new Set([...ids, ...doneNow]), all);
-  // the days to come, as far as the next long text
-  const order = turnsNext(had, all, all.length);
-  for (let k = 1; k <= 21; k++) {
-    const day = plusDays(k), list = turnsOn(had, all, n), isText = list.includes("use") && textOn(day);
+  // the days to come: six weeks, to say how often a lesson comes
+  const order = turnsNext(had, all);
+  for (let k = 1; k <= 42; k++) {
+    const day = plusDays(k), textDay = textOn(day), cost = costOn(textDay);
+    open(day);
+    const list = turnsFit(had, all, free, cost), isText = list.includes("use") && textDay;
+    free -= costOf(list, cost);
     days.push(planned(day, list.map(id => typeOf(id, isText))));
     if (list.includes("use")) wrotePast(isText);
     if (isText && nextText < 0) nextText = k;
     had = turnsAfter(had, new Set(list), all);
   }
+  const lessons = days.flatMap((day, k) => day.ids.includes("grammar") ? [k] : []);
+  const lessonEvery = lessons.length > 1 ? (lessons.at(-1) - lessons[0]) / (lessons.length - 1) : 0;
   if (short && nextText > 0) short.detail = `Your own short sentences \u00b7 long text ${inDays(nextText)}`;
   else if (short) short.detail = "Your own short sentences";
   if (short && wrote) short.detail = `${wrote} written`;
@@ -3343,7 +3384,7 @@ function dayPlan(time = dayMinutes()) {
   extras.unshift(...order.filter(id => !ids.includes(id)).map(id => study[id]), ...(other ? [other] : []));
   const isDone = step => step.have >= step.goal;
   extras.sort((a, b) => !!a.rest - !!b.rest || isDone(a) - isDone(b));
-  return { steps, extras, days: days.slice(0, 7), nextText, ahead };
+  return { steps, extras, days: days.slice(0, 7), nextText, ahead, lessonEvery };
 }
 
 /* The Listening quest: a song with its lyrics, or a video with its subtitles. */
@@ -3360,8 +3401,6 @@ async function listeningChoice() {
    first; then the topic you sorted last, until it runs out; then the
    biggest topic, with the words that have none after all the others. Inside a topic the
    easier levels come first. */
-const NEW_WORDS = [5, 10];
-const newWordsPerDay = () => NEW_WORDS.includes(prefs.newWords) ? prefs.newWords : 5;
 /* A word from a text or a song is kept with the topic "reading": where it came
    from, not what it is about. It goes by its meaning instead. */
 const meaningTopics = new Map();
@@ -3683,48 +3722,59 @@ function extraTiles(extras) {
   }
   return grid;
 }
-/* Today and the days to come: the studies whose turn it is on each. */
+/* Today and the days to come: the studies whose turn it is on each; a day
+   without one has its words. */
 function dayStrip(days, { minutes = false } = {}) {
   const few = Math.max(...days.map(day => day.ids.length)) < 3;
   const row = el("div", "turn-strip" + (few ? "" : " many"));
   days.slice(0, 5).forEach((day, k) => {
     const [y, m, d] = day.day.split("-").map(Number);
     const name = k ? new Date(y, m - 1, d).toLocaleDateString("en", { weekday: "short" }) : "Today";
-    const box = el("div", k ? "" : "on", `<small>${name}</small><div>` + day.ids.map(id =>
-      `<span style="--c:${TURNS[id][2]}">${icon(day.done.includes(id) ? "check" : TURNS[id][1])}${few ? `<i>${TURNS[id][0]}</i>` : ""}</span>`).join("") + "</div>" +
+    const turns = day.ids.length ? day.ids.map(id => [id, ...TURNS[id]]) : [["words", "Words", "words", "var(--a-words)"]];
+    const box = el("div", k ? "" : "on", `<small>${name}</small><div>` + turns.map(([id, title, sign, colour]) =>
+      `<span style="--c:${colour}">${icon(day.done.includes(id) ? "check" : sign)}${few ? `<i>${title}</i>` : ""}</span>`).join("") + "</div>" +
       (minutes ? `<small class="mins">${day.minutes} min</small>` : ""));
-    box.setAttribute("aria-label", `${name}: ${day.ids.map(id => TURNS[id][0]).join(", ")}`);
+    box.setAttribute("aria-label", `${name}: ${turns.map(([, title]) => title).join(", ")}${minutes ? `, ${day.minutes} minutes` : ""}`);
     row.appendChild(box);
   });
   return row;
 }
-const DAY_WORDS = { 1: "one study a day, taking turns", 2: "two studies a day, taking turns", 4: "four of the five studies", 5: "all five studies" };
-/* How long a day is: five choices, and what each would ask for. */
+/* The learner's day: the minutes, the new words and the reviews, what that
+   leaves for the studies, and the days it makes. */
 function dayScreen(back = home) {
   queue = []; setProgress("", 0); chrome(false);
-  const list = el("div", "list day-times"), ahead = el("div");
+  const card = el("div", "card day-card"), split = el("div", "day-split"), ahead = el("div");
+  const rows = [["Minutes a day", DAY_TIMES, "dayMinutes", dayMinutes, "minutes a day"],
+    ["New words a day", NEW_WORDS, "newWords", newWordsPerDay, "new words a day"],
+    ["Words to review a day", REVIEWS, "dayReviews", dayReviews, "words to review a day"]].map(([label, choices, key, now, said]) => {
+    const row = el("div", "segment");
+    row.setAttribute("role", "group"); row.setAttribute("aria-label", label);
+    for (const n of choices) {
+      const pick = button(String(n), "", () => { prefs[key] = n; savePrefs(); paint(); });
+      pick.setAttribute("aria-label", `${n} ${said}`);
+      row.appendChild(pick);
+    }
+    card.append(el("div", "label", label), row);
+    return () => [...row.children].forEach((pick, i) => {
+      pick.classList.toggle("on", choices[i] === now()); pick.setAttribute("aria-pressed", String(choices[i] === now())); });
+  });
   const paint = () => {
-    const now = prefs.dayMinutes === undefined ? 0 : dayMinutes();
-    list.replaceChildren(...Object.keys(DAY_TIMES).map(Number).map(time => {
-      const ids = dayPlan(time).days[0].ids, on = time === now;
-      const row = listItem({ lead: `<div class="day-min"><b>${time}</b>min</div>`, cls: on ? "on" : "",
-        title: `${newWordsPerDay()} new words, ${dayReviews(time)} reviews`,
-        detail: `<span class="day-icons">${ids.map(id => `<span style="--c:${TURNS[id][2]}">${icon(TURNS[id][1])}</span>`).join("")}` +
-          `<span>${ids.length === 1 ? `${TURNS[ids[0]][0]} today` : ids.length === 5 ? "all five studies" : `${ids.length} studies a day`}</span></span>`,
-        end: on ? `<span class="day-on">${icon("check")}</span>` : "",
-        onTap: () => { prefs.dayMinutes = time; savePrefs(); paint(); } });
-      row.setAttribute("aria-label", `${time} minutes a day: ${newWordsPerDay()} new words, ${dayReviews(time)} reviews, ${ids.map(id => TURNS[id][0]).join(", ")} today${on ? ". Chosen" : ""}`);
-      return row;
-    }));
-    const plan = dayPlan(), n = dayStudies();
-    ahead.replaceChildren(sectionHead(`With ${dayMinutes()} minutes a day`), dayStrip(plan.days, { minutes: true }),
-      el("div", "muted use-way", "The words come every day, and the grammar lessons due too: a review adds one to five minutes. " +
-        (n === 5 ? "Every study comes every day, a new lesson too. " : `A new lesson comes ${n === 1 ? "about every five days" : n === 2 ? "every two or three days" : "on most days"}, then a text that uses it, sentences with it, and so on. `) +
-        (dayTexts() ? "A day with a long text takes about five minutes more. " : "Long texts are an extra. ") +
-        "What is not asked for waits on Today as an extra, and one you do ahead leaves the days to come. A study you skip waits for you: nothing piles up."));
+    rows.forEach(row => row());
+    const { days, lessonEvery } = dayPlan();
+    const fresh = newWordsPerDay(), reviews = dayReviews(), left = studyMinutes(), words = Math.round(wordMinutes()), fit = Math.floor(reviews / REVIEWS_A_WORD);
+    split.innerHTML = `<div class="day-bar" aria-hidden="true"><i style="flex:${words};background:var(--a-words)"></i>${left ? `<i class="day-studies" style="flex:${dayMinutes() - words};background:var(--c)"></i>` : ""}</div>` +
+      `<div class="day-parts"><span style="--c:var(--a-words)"><b>Words</b> about ${words} min</span><span class="day-studies"><b>Studies</b> ${left ? `about ${dayMinutes() - words} min` : "no time left"}</span></div>`;
+    const note = !left ? "The words take the whole day, so every study is an extra. For a study, choose fewer words or more minutes."
+      : (!lessonEvery ? "The studies take turns. " : lessonEvery < 1.1 ? "Every study comes every day, a new lesson too. "
+        : `A new lesson comes ${lessonEvery < 1.7 ? "on most days" : lessonEvery < 12.5 ? `about every ${Math.round(lessonEvery)} days` : "about every two weeks"}, then a text that uses it, sentences with it, and so on. `) +
+        (dayTexts() ? "" : "Long texts are an extra. ") + "A study you skip waits: nothing piles up.";
+    const about = el("div", "muted use-way", note + " Grammar reviews come on top: one to five minutes on days when lessons are due.");
+    ahead.replaceChildren(...(left ? [sectionHead("So your days are"), dayStrip(days, { minutes: true })] : [about]),
+      ...(fresh * REVIEWS_A_WORD > reviews ? [el("div", "own-note look day-hint", `${icon("bolt")}<div>One new word a day needs about ${REVIEWS_A_WORD} reviews a day. With ${reviews} reviews, <b>${fit > 1 ? `${NEW_WORDS.filter(n => n <= fit).at(-1)} new words` : "1 new word"}</b> a day ${fit > 1 ? "are" : "is"} best. With ${fresh}, new words rest on some days: when more than ${NEW_WORDS_REST} words wait.</div>`)] : []),
+      ...(left ? [about] : []));
   };
   paint();
-  show([pageHead("How long a day?", "This much is asked of you. You can always do more."), list, ahead],
+  show([pageHead("Your day", "This much is asked of you. You can always do more."), card, split, ahead],
     [button("Done", "primary grow", back)]);
 }
 
@@ -3820,17 +3870,17 @@ function home() {
   // how long a day is: asked once, then a small button beside the ring
   let asked = null;
   if (prefs.dayMinutes === undefined) {
-    asked = el("div", "card day-ask", `<b>How many minutes a day?</b><div class="muted">It decides which quests are asked of you. The rest waits below as extras.</div>`);
+    asked = el("div", "card day-ask", `<b>How many minutes a day?</b><div class="muted">The words come first and the studies fill what is left. The rest waits below as extras.</div>`);
     const row = el("div", "segment");
-    for (const time of Object.keys(DAY_TIMES).map(Number)) {
+    for (const time of DAY_TIMES) {
       const pick = button(String(time), "", () => { prefs.dayMinutes = time; savePrefs(); home(); });
       pick.setAttribute("aria-label", `${time} minutes a day`);
       row.appendChild(pick);
     }
-    asked.append(row, button("See what each one asks for", "ghost small", () => dayScreen()));
+    asked.append(row, button("Choose the words too", "ghost small", () => dayScreen()));
   } else {
-    const time = button(`${dayMinutes()} min a day${icon("chevron")}`, "day-time", () => dayScreen());
-    time.setAttribute("aria-label", `${dayMinutes()} minutes a day. Change it`);
+    const time = button(`${dayMinutes()} min \u00b7 ${newWordsPerDay()} new \u00b7 ${dayReviews()} reviews${icon("chevron")}`, "day-time", () => dayScreen());
+    time.setAttribute("aria-label", `Your day: ${dayMinutes()} minutes, ${howMany(newWordsPerDay(), "new word", "new words")}, ${dayReviews()} reviews. Change it`);
     head.lastChild.appendChild(time);
   }
 
@@ -3846,7 +3896,8 @@ function home() {
   show([top, head, asked, grid,
         ...(extras.length ? [sectionHead(left.length ? "Extra, if you like" : "More, if you like"), extraTiles(extras)] : []),
         ...(finished.children.length ? [sectionHead("Done today"), finished] : []),
-        ...(dayStudies() < 5 ? [sectionHead("The next days"), dayStrip(coming),
+        ...(!studyMinutes() ? [el("div", "muted turn-note", `Your words take all ${dayMinutes()} minutes, so every study is an extra.`)]
+          : coming.some(day => day.ids.length < 5) ? [sectionHead("The next days"), dayStrip(coming),
           el("div", "muted turn-note", names.length ? `Done ahead of its day: ${names.join(", ")}.` : "An extra you do now leaves the days to come.")] : []),
         weekStrip(days)], tabBar("home"));
   homeVersion = screenVersion;
@@ -11929,7 +11980,7 @@ function storyScreen(options = {}) {
     every.replaceChildren(...(dayTexts() ? [dayStrip(days), el("div", "muted use-way", "A text comes when these days are over and it is the turn of Say & write, " +
       `with a day of ${USE_WORDS} words in short sentences in between. ` + (nextText > 0 ? `The next one comes ${inDays(nextText)}, but you can write one whenever you like.`
         : nextText ? "You can write one whenever you like." : "It waits on Today until it is written."))]
-      : [el("div", "muted use-way", `With ${dayMinutes()} minutes a day a long text is an extra: write one whenever you like. From 20 minutes a day it comes by itself.`)]));
+      : [el("div", "muted use-way", `A long text is an extra for you now: write one whenever you like. It comes by itself when your day leaves ${TURNS.text[3]} minutes or more for studies; now it leaves ${studyMinutes() ? `about ${Math.max(1, Math.floor(studyMinutes()))}` : "none"}.`)]));
   };
   sayWait();
   show([head, card, aiRow(() => storyScreen()),
@@ -14208,24 +14259,9 @@ function settingsScreen() {
   sizes.appendChild(seg);
   nodes.push(sizes);
 
-  // today's two word quests: how many new words, and which way to review
+  // which way to review today's words
   const daily = el("div", "card");
-  daily.appendChild(el("h2", "", "New words a day"));
-  daily.appendChild(el("div", "muted", "The first of today's quests: this many words you have not sorted " +
-    "yet, one topic at a time. A word new to you comes back at the end of the round. " +
-    `With more than ${NEW_WORDS_REST} words to review they rest that day; you can still ask for some.`));
-  const perDay = el("div", "segment");
-  perDay.style.margin = "14px 0 0";
-  const perButtons = NEW_WORDS.map(n => button(String(n), n === newWordsPerDay() ? "on" : "", () => {
-    prefs.newWords = n;
-    savePrefs();
-    perButtons.forEach(b => b.classList.toggle("on", b.textContent === String(n)));
-    flash(`${n} new words a day.`);
-  }));
-  perButtons.forEach(b => { b.setAttribute("aria-label", `${b.textContent} new words a day`); perDay.appendChild(b); });
-  daily.appendChild(perDay);
   const reviewHead = el("h2", "", "Today's review uses");
-  reviewHead.style.marginTop = "22px";
   daily.appendChild(reviewHead);
   daily.appendChild(el("div", "muted", "Start session takes the oldest due words first, with each topic's " +
     "words together. Sort & filter uses the order, boxes and topics you set on the Words page. " +
@@ -14244,7 +14280,7 @@ function settingsScreen() {
   daily.appendChild(way);
   const dayRow = el("div", "list");
   dayRow.appendChild(listItem({ lead: icobox("bolt", "var(--a-new)"), title: `${dayMinutes()} minutes a day`,
-    detail: `${dayReviews()} words to review and ${DAY_WORDS[dayStudies()]}`, end: icon("chevron"), onTap: () => dayScreen(settingsScreen) }));
+    detail: `${howMany(newWordsPerDay(), "new word", "new words")} and ${dayReviews()} reviews; studies in the time left`, end: icon("chevron"), onTap: () => dayScreen(settingsScreen) }));
   nodes.push(sectionHead("Your day"), dayRow);
   nodes.push(sectionHead("Today's words"), daily);
   nodes.push(sectionHead("Writing"), aiRow(settingsScreen));
@@ -16982,8 +17018,8 @@ function infoScreen() {
   const start = el("div", "card guide-steps");
   for (const [title, detail] of [
     ["Get one collection", "Download it from Sync or load an exported file. Each language keeps its own words and progress."],
-    ["Learn a few new words a day", "The first quest takes 5 or 10 words still to sort (Settings), one topic at a time, with words you added yourself first. Choose before seeing the meaning: known words go to Level 2, nearly known words to flashcard box 5, new words to flashcard box 1, and those come back once as a flashcard at the end of the round. On a day with more than 60 words to review they rest, so the words you have met come first; New words then stands among the extras."],
-    ["Say how long a day is", "10, 15, 20, 30 or 45 minutes (the button under Today's quests, or Settings). A few new words, the words due and the grammar lessons due come every day. The five studies take turns: a lesson with its test, a text that uses that grammar, sentences with it, three words said and written, and a song or video, then the next lesson. 10 or 15 minutes ask for one of them a day, 20 for two, 30 for four, 45 for all five."],
+    ["Learn a few new words a day", "The first quest takes 1 to 10 words still to sort (you choose how many), one topic at a time, with words you added yourself first. Choose before seeing the meaning: known words go to Level 2, nearly known words to flashcard box 5, new words to flashcard box 1, and those come back once as a flashcard at the end of the round. On a day with more than 60 words to review they rest, so the words you have met come first; New words then stands among the extras."],
+    ["Say how long a day is", "Choose the minutes (10 to 45), the new words (1 to 10) and the words to review (5 to 30): the button under Today's quests, or Settings. The words take their minutes first, and the studies fill what is left. They take turns: a lesson with its test, a text that uses that grammar, sentences with it, three words said and written, and a song or video, then the next lesson. After a longer day the next is shorter. One new word a day needs about six reviews a day."],
     ["Do more when you have time", "What is not asked for today stands on Today as small cards. One you do now leaves the days to come, and The next days shows the new order. A study you skip waits until it is done; nothing piles up. Next in the dock starts the quest still to do, then the extra whose turn comes next. What you pick under Study counts the same way."],
     ["Do what is due", "A due date is a local calendar date. Start session takes the oldest due words first, each topic's words together; Sort & filter on the Words page picks the order, boxes and topics. Either way a missed word comes back at the end of the session as practice, and its box keeps the first answer."],
     ["Read when a text opens", "A text opens after you have met 80% of its mapped words. Meeting a word once is enough; it does not need to be mastered."],
@@ -17087,7 +17123,7 @@ function infoScreen() {
     ["Written", "Your own sentence with the word. In Italian and Turkish the app looks at the letters, the endings, the verb with its pronoun and the time words (yesterday, tomorrow), in Italian the articles too. It says what to change and why."],
     ["What it cannot see", "Everything else: nothing marked does not mean perfect. What does it say in English? sends your sentence to a free translation service, only when you tap it, and shows what a reader understands. Sentences that are surely right stand below, to compare."],
     ["A whole text", "Some days Today asks for one longer text instead: 5, 7 or 10 words of one topic, all in one story. The words tick themselves off as you use them, in any form. A word you do not know can stand in English in [brackets]. You choose how often under Study › Write a text."],
-    ["When a long text comes", "From 20 minutes a day, Say & write is sometimes a long text: once the days you chose (2, 3 or 7) are over and you wrote three words in short sentences in between. The text waits for you until it is written. With 10 or 15 minutes a day it is always an extra."],
+    ["When a long text comes", "When your day leaves 10 minutes or more for the studies, Say & write is sometimes a long text: once the days you chose (2, 3 or 7) are over and you wrote three words in short sentences in between. The text waits for you until it is written. With less time it is an extra."],
     ["The AI teacher", "With a free key of your own from Google AI Studio, an AI corrects what you wrote, says why for each mistake, and names what to practise. Short sentences are checked by themselves, all in one question when a round ends; a long text when you tap Check my text. The key stays on this device. With a free key Google may use what is sent, so write nothing private. Without a key, Copy it for an AI chat gives you a text with the question ready to paste."],
     ["Your sentences", "The last five of each word are kept with their corrections and sync with your other devices. Sentences the AI has not read yet can be checked there. Tap one's speaker to hear it, put right, or its cross to remove it."]
   ]) using.appendChild(el("div", "guide-step", `<div><b>${title}</b><span>${detail}</span></div>`));

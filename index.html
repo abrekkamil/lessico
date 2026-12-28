@@ -1060,6 +1060,8 @@
   .song-game .label { margin:14px 0 2px; font-size:12.5px; font-weight:800; text-transform:uppercase;
     letter-spacing:.08em; color:var(--muted); }
   .song-score { font-size:15px; }
+  .line-points { display:inline-block; margin-left:4px; padding:1px 9px; border-radius:99px; font-size:14px;
+    color:var(--a-songs); background:color-mix(in srgb,var(--a-songs) 18%,transparent); }
   .song-game-start { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
   .song-game-start button { flex:1 1 140px; }
   .gap { display:inline-block; min-width:2.5em; padding:0 2px; border-bottom:2px solid var(--primary);
@@ -2550,8 +2552,11 @@ const GAP_MODES = ["meaning", "choose", "type"];
    step is done once every one of its lines was right at the first try, over
    as many rounds as it takes, and opens the next. All five done, the song is
    conquered.
+   A line picked, understood or written gives one point, a line built one for
+   each of its words: the points make the percentage.
    Kept with the song: steps = { ok: { step: marks of the lines right },
-   all: { step: how many lines it has }, won }. */
+   all: { step: how many lines it has }, words: { ok, all: of the lines to
+   build }, won }. */
 const SONG_STEPS = [["choose", "Hear the words", "A word is missing: pick the one you hear"],
   ["meaning", "Know the words", "Pick what the missing word means"],
   ["lines", "Understand the lines", "Hear a line and pick what it says"],
@@ -2566,6 +2571,14 @@ function lineMark(text) {
   return h.toString(36);
 }
 const stepMarks = (song, id) => new Set(String(song?.steps?.ok?.[id] || "").split(" ").filter(Boolean));
+/* The points of Build the lines, so far and in all. A song not opened since
+   they are counted has no word count yet: its lines go by an average one. */
+const WORDS_A_LINE = 6;
+function buildPoints(steps, have, need) {
+  const { ok, all } = isRecord(steps?.words) ? steps.words : {};
+  if (!(Number.isInteger(all) && all >= need && Number.isInteger(ok) && ok >= 0)) return [have * WORDS_A_LINE, need * WORDS_A_LINE];
+  return [have >= need ? all : Math.min(ok, all - 1), all];
+}
 function songSteps(song) {
   const all = isRecord(song?.steps?.all) ? song.steps.all : {};
   let before = true;                               // the first is always open
@@ -2573,17 +2586,19 @@ function songSteps(song) {
     const need = Math.min(all[id], STEP_MOST), have = stepMarks(song, id).size;
     // a game played before the steps came stays open
     const played = have > 0 || (id === "lines" ? song.games?.meaning?.plays > 0 : id === "build" ? song.games?.words?.plays > 0 : !!song.gaps?.[id]);
-    const step = { id, name, hint, need, have: Math.min(have, need), done: have >= need, open: before || played };
+    const done = Math.min(have, need), [points, most] = id === "build" ? buildPoints(song.steps, done, need) : [done, need];
+    const step = { id, name, hint, need, have: done, points, most, done: have >= need, open: before || played };
     before = step.done;
     return step;
   });
 }
+const songPoints = steps => steps.reduce(([points, most], step) => [points + step.points, most + step.most], [0, 0]);
 // how far a song or video is, 0 to 100, or null before it was ever opened with its steps
 function songPercent(song) {
   const steps = songSteps(song);
   if (!steps.length) return null;
   if (song.steps.won) return 100;
-  const share = steps.reduce((sum, step) => sum + step.have / step.need, 0) / steps.length;
+  const [points, most] = songPoints(steps), share = points / most;
   return share < 1 ? Math.min(99, Math.floor(share * 100)) : 100;
 }
 function mergeSongSteps(a, b) {
@@ -2594,6 +2609,14 @@ function mergeSongSteps(a, b) {
     if (marks.length) out.ok[id] = marks.slice(0, STEP_MOST).join(" ");
     const size = Math.max(...[a, b].map(x => Number.isInteger(x?.all?.[id]) ? x.all[id] : 0));
     if (size > 0) out.all[id] = size;
+  }
+  // the words built: the side that has every line knows, else the lines the other adds go by the average
+  const lines = String(out.ok.build || "").split(" ").filter(Boolean).length;
+  const sides = [a, b].filter(x => isRecord(x?.words) && Number.isInteger(x.words.all) && Number.isInteger(x.words.ok) && x.words.all > 0 && x.words.ok >= 0)
+    .map(x => ({ ...x.words, lines: new Set(String(x.ok?.build || "").split(" ").filter(Boolean)).size })).sort((x, y) => y.lines - x.lines || y.ok - x.ok);
+  if (sides.length && out.all.build) {
+    const all = Math.max(...sides.map(x => x.all));
+    out.words = { ok: Math.min(all, sides[0].ok + Math.round((lines - sides[0].lines) * all / out.all.build)), all };
   }
   const won = [a?.won, b?.won].filter(at => typeof at === "string" && at).sort()[0];
   return won ? { ...out, won: won.slice(0, 40) } : out;
@@ -7636,7 +7659,7 @@ async function openSong(record, { gapMode } = {}) {
   }
   let resultAt = -Infinity;
   function gameOver(box, title, how, missed, again, score) {
-    if (score) logSong(record, score.game, score.right, score.total);
+    if (score) logSong(record, score.game, score.right, score.total, { trackActivity: !score.counted });
     box.replaceChildren(el("h2", "", esc(title)), el("div", "song-score", how));
     if (book && missed.length) {
       box.appendChild(el("div", "label", "Have another look"));
@@ -7692,8 +7715,21 @@ async function openSong(record, { gapMode } = {}) {
       }
       if (right.length) steps.ok[id] = right.map(i => lineMark(lines[i].text)).join(" ");
     }
+    countBuilt(steps);
     // looking at a song does not put it among those played
     if (mySong()) song.steps = steps; else freshSteps = steps;
+  }
+  // a point for each word of a line built: how many so far, and in all
+  function countBuilt(steps) {
+    const right = new Set(String(steps.ok?.build || "").split(" ")), seen = new Set(), words = { ok: 0, all: 0 };
+    for (const line of linesToBuild()) {
+      const mark = lineMark(lines[line.i].text);
+      if (seen.has(mark)) continue;
+      seen.add(mark);
+      words.all += line.words.length;
+      if (right.has(mark)) words.ok += line.words.length;
+    }
+    if (words.all) steps.words = words;
   }
   let freshSteps = null;
   const stepsNow = () => songSteps(mySong()?.steps ? mySong() : { games: {}, steps: freshSteps });
@@ -7707,17 +7743,19 @@ async function openSong(record, { gapMode } = {}) {
     const step = steps.find(x => !x.done);
     nextStep.innerHTML = step ? `<span>Step ${steps.indexOf(step) + 1} of ${steps.length}</span>${esc(step.name)}` : `<span>All ${steps.length} steps done</span>Play them again`;
   }
-  // a line right at the first try counts for its step, once
+  // a line right at the first try counts for its step, once: whether it was new
   function creditStep(id, text) {
     const song = songProgressRecord(record);
     if (!isRecord(song.steps)) song.steps = freshSteps || { ok: {}, all: {} };
     if (!isRecord(song.steps.ok)) song.steps.ok = {};
-    const marks = stepMarks(song, id);
+    const marks = stepMarks(song, id), fresh = !marks.has(lineMark(text));
     marks.add(lineMark(text));
     song.steps.ok[id] = [...marks].slice(0, STEP_MOST).join(" ");
+    if (id === "build") countBuilt(song.steps);
     song.at = nowStr();
     if (!song.steps.won && songSteps(song).every(step => step.done)) song.steps.won = song.at;
     paintPercent();
+    return fresh;
   }
   // the lines of Understand the lines still to do that have no English yet
   const linesWithoutEnglish = () => { const right = stepMarks(mySong(), "lines"); return stepLines("lines").filter(i => !right.has(lineMark(lines[i].text)) && !english.has(lines[i].text)).length; };
@@ -7750,7 +7788,7 @@ async function openSong(record, { gapMode } = {}) {
     function paint() {
       const steps = stepsNow(), percent = percentNow(), won = mySong()?.steps?.won, at = steps.findIndex(step => !step.done);
       const top = el("div", "steps-top" + (won ? " won" : ""), `<div><b>${won ? `You conquered this ${noun}` : percent ? `${percent}% learned` : "Five steps to conquer it".replace("Five", ["No", "One", "Two", "Three", "Four", "Five"][steps.length])}</b>` +
-        `<span class="muted">${won ? `All ${steps.length} steps done, ${esc(agoDay(won))}.` : "Finish every line of a step to open the next."}</span></div>${won ? icon("trophy") : ""}` +
+        `<span class="muted">${won ? `All ${steps.length} steps done, ${esc(agoDay(won))}.` : percent ? `${songPoints(steps).join(" of ")} points. Finish every line of a step to open the next.` : "Finish every line of a step to open the next."}</span></div>${won ? icon("trophy") : ""}` +
         `<div class="steps-bar"><i style="width:${percent}%"></i></div>`);
       const list = el("div", "steps-list");
       steps.forEach((step, n) => {
@@ -7758,13 +7796,13 @@ async function openSong(record, { gapMode } = {}) {
         const waits = step.id === "lines" && step.open && !step.done && englishTrouble ? linesWithoutEnglish() : 0;
         const row = button(`<span class="step-dot">${step.done ? icon("check") : open ? n + 1 : icon("lock")}</span>` +
           `<span class="step-text"><b>${esc(step.name)}</b><small>${esc(saved.length && half < saved.length && half ? `Go on with your round: ${half} of ${saved.length}` : waits ? `The English of ${count(waits, "line is", "lines is")} still missing${steps[n + 1] ? `. ${steps[n + 1].name} is open meanwhile` : ""}` : step.hint)}</small></span>` +
-          `<span class="step-count">${step.done ? "done" : `${step.have}/${step.need}`}</span>`,
+          `<span class="step-count">${step.done ? "done" : `${step.points}/${step.most}`}</span>`,
           `step ${step.done ? "done" : open ? n === at ? "now" : "open" : "locked"}`, () => {
             if (!open) return flash(`First “${steps[n - 1].name}”: ${count(steps[n - 1].need - steps[n - 1].have, "line", "lines")} to go.`);
             if (step.done && GAP_MODES.includes(step.id) && !half) return againOrWhole(step);
             goStep(step.id);
           });
-        row.style.setProperty("--p", `${Math.round(100 * step.have / step.need)}%`);
+        row.style.setProperty("--p", `${Math.round(100 * step.points / step.most)}%`);
         list.appendChild(row);
       });
       const more = el("div", "song-game-start");
@@ -7772,7 +7810,8 @@ async function openSong(record, { gapMode } = {}) {
       if (verseSets().length) more.append(button(isVideo ? "A few lines in order" : "A verse in order", "soft", () => setMode("order", "lines")));
       page.replaceChildren(top, list, ...(more.childElementCount ? [el("div", "label", "Also to play"), more] : []),
         el("div", "muted song-ways", `A step takes you through every line of the ${noun}. A line is done when it is right at the first try. ` +
-          "What you miss comes back in the next round, until none is left. You can stop at any time and go on later."));
+          "What you miss comes back in the next round, until none is left. You can stop at any time and go on later. " +
+          "Each line gives 1 point, and a line you build gives 1 point for each of its words."));
     }
     refreshGapChoices = async () => { if (page.isConnected) { readySteps(); paint(); paintPercent(); } };
     paint();
@@ -7794,7 +7833,7 @@ async function openSong(record, { gapMode } = {}) {
     const following = steps.slice(n + 1).find(x => !x.done) || steps.find(x => !x.done);
     const news = el("div", "step-news" + (justWon ? " won" : justDone ? " done" : ""));
     news.innerHTML = justWon ? `<span class="big-cup">${icon("trophy")}</span><b>Conquered!</b><span>All ${steps.length} steps of “${esc(record.trackName || `this ${noun}`)}” are done.</span>`
-      : `<div class="step-line"><b>${justDone ? `${icon("check")}Step ${n + 1} done` : "This step so far"}</b><span>${step.have} of ${step.need} lines</span></div><div class="steps-bar"><i style="width:${Math.round(100 * step.have / step.need)}%"></i></div>` +
+      : `<div class="step-line"><b>${justDone ? `${icon("check")}Step ${n + 1} done` : "This step so far"}</b><span>${step.points} of ${step.most} ${id === "build" ? "points" : "lines"}</span></div><div class="steps-bar"><i style="width:${Math.round(100 * step.points / step.most)}%"></i></div>` +
         (justDone && following ? `<span>${following.have ? "Next" : "Now open"}: <b>${esc(following.name)}</b></span>` : "") +
         (step.done ? "" : `<span>${count(step.need - step.have, "line", "lines")} left. ${step.need - step.have === 1 ? "It comes" : "They come"} next.</span>`);
     box.querySelector(".song-score").after(news);
@@ -8782,10 +8821,12 @@ async function openSong(record, { gapMode } = {}) {
         if (right && !attempts && !hinted) clean++;
         wordsAll += words.length;
         wordsRight += firstRight || 0;
-        if (right && !attempts && !hinted) creditStep("build", lines[i].text);
+        // counted line by line, so a round left halfway counts too: a word a point
+        logStudy("songs", words.length, firstRight || 0);
+        const fresh = right && !attempts && !hinted && creditStep("build", lines[i].text);
         rememberOrder("words", lineKey, right && !attempts && !hinted);
         feedback.innerHTML = right
-          ? `<b class="good">Right.</b>${attempts || hinted ? " You worked it out." : " First try."}`
+          ? `<b class="good">Right.</b>${attempts || hinted ? " You worked it out." : " First try."}${fresh ? ` <b class="line-points">+${words.length} points</b>` : ""}`
           : `<b class="bad">Not this time.</b> Here is the line.`;
         const result = el("div", "sentence-result");
         result.appendChild(el("div", "text", esc(lines[i].text)));
@@ -8799,7 +8840,7 @@ async function openSong(record, { gapMode } = {}) {
           gameOver(box, stepName("build"), `<b>${wordsRight} of ${wordsAll}</b> words in place at the first try, ` +
             `${clean} of ${picks.length} ${picks.length === 1 ? "line" : "lines"} whole.` +
             (clean === picks.length ? " Every one!" : ""), [], () => orderGame("words"),
-            { game: "words", right: wordsRight, total: wordsAll });
+            { game: "words", right: wordsRight, total: wordsAll, counted: true });
           stepOver(box, "build", before, () => orderGame("words", playback));
         });
         board.replaceWith(result);
@@ -16857,7 +16898,7 @@ function infoScreen() {
     ["music", "var(--a-songs)", "Songs", "Find a song by name and follow its lyrics, your words marked. Play it here from a YouTube link, or anywhere else with Start pressed as it begins; −1s and +1s keep the lines in time."],
     ["play", "var(--a-songs)", "Videos", "A YouTube, TikTok or X link and your Supadata key: the video plays with its subtitles line by line below it. Subtitles a video has of its own cost one credit; made ones (by AI, from what is said) cost two credits a minute, only when you ask."],
     ["ladder", "var(--a-songs)", "Five steps", "Every song and video has its own: Hear the words (pick the one you hear), Know the words (what it means), Understand the lines, Build the lines, Write the words. Each takes you through every line. A line is done when it is right at the first try, what you miss comes back, and the next step opens when none is left."],
-    ["trophy", "var(--gold)", "The percentage and the trophy", "The lists of songs and videos show how much of each you have done. When all five steps are done it is conquered and gets its trophy. You can play any step again: other lines or words are asked."],
+    ["trophy", "var(--gold)", "The percentage and the trophy", "The lists of songs and videos show how much of each you have done. Each line gives 1 point, and a line you build gives 1 point for each of its words. When all five steps are done it is conquered and gets its trophy. You can play any step again: other lines or words are asked."],
     ["globe", "var(--a-songs)", "The English of the lines", "Every line is translated once and saved, here and with the sync, so opening a song or video again asks for nothing. New lines are free up to a limit a day. Settings, under Songs and videos, has two free ways to get more."],
     ["meanings", "var(--a-songs)", "Words that belong together", "Ti va? means “would you like to?”, not “you goes”. Such expressions are asked, shown and explained whole. A tap on one of their words says what it is part of."],
     ["check", "var(--s4)", "What counts", "A song or video counts as listening once it has played for a minute (a short video, all of it), or when you play one of its games."]

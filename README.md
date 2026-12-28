@@ -586,7 +586,10 @@ line that cannot be asked (nothing in it to change, no English different from
 it) counts, and the round says so. The next step then opens; a step done stays
 open and can be played again, twelve lines or the whole song. The five together
 make the percentage shown on the Steps tab, in the lists of songs and videos and
-in Progress. With all five done the song is **conquered** and carries a trophy
+in Progress, by points: a line picked, understood or written gives 1, a line
+built gives 1 for each of its words, so ten words in order count ten times as
+much as one word picked out of four. The day's count goes the same way, line by
+line, so a round of building left halfway counts too. With all five done the song is **conquered** and carries a trophy
 from then on, also after more lines are played. What was done before steps existed is counted from the rounds kept.
 The steps travel with sync: two devices' lines are joined.
 

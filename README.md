@@ -281,6 +281,11 @@ built, words said and written, and songs, and **Last 7 days** below it shows a
 column a day, stacked by study, with today on the right (both open Progress).
 The language and the sync button sit at the top of Today.
 
+**The bar on top** of a round says the same as the number beside it: at *15 of
+30* it is half full. Words that come back because they were missed (*Again · 2
+of 6*) or were new (*Check*) are a short round of their own with the bar in
+amber, so the number of words in the round never changes on the way.
+
 **The dock** along the bottom has five places. **Today** shows how many
 quests are left. **Study** holds every study on one page, a tile each in its
 colour: Words, Reading, Grammar, Songs, Videos, Sentences, Free practice, the grammar
@@ -877,8 +882,12 @@ Enter goes on: one press never does both.
 
 **On today's grammar.** The Sentences quest on Today practises the grammar
 topic studied today or the lesson learned last. Its button
-starts a round of that topic's sentences in Focus + order. A finished lesson
-step offers **Build sentences on this** too, so a rule learned can be used in
+starts a round of that topic's sentences in Focus + order, with the five the
+quest asks for, or those of them still to do. Beyond the quest nothing starts by
+itself: the extra, **Another round** and a lesson's button open the page with
+that lesson chosen, and **How many sentences** offers 5 (the start each time),
+10, 15 or 20, as far as the lesson has them, with about how long they take.
+A finished lesson step offers **Build sentences on this** too, so a rule learned can be used in
 sentences straight away.
 
 Every grammar topic has at least ten sentences. 707 come from the published

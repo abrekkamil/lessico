@@ -89,6 +89,8 @@
   #bar i { display:block; height:100%; width:0; border-radius:99px;
     background:linear-gradient(90deg,var(--primary),var(--primary-2));
     transition:width .35s cubic-bezier(.2,.8,.2,1); }
+  #bar i.again { background:var(--warn); }
+  .after-head { margin-top:18px; }
   #top .meta { color:var(--muted); font-size:13px; font-weight:700; min-width:54px;
     text-align:right; font-variant-numeric:tabular-nums; }
 
@@ -3138,6 +3140,16 @@ function setProgress(text, fraction) {
   counter.textContent = text || "";
   bar.style.width = `${Math.round((fraction || 0) * 100)}%`;
 }
+/* The place in a round: "15 of 30" with the bar at half, so that both say the
+   same. Words that come back ("Again") are a short round of their own, in
+   another colour, and leave the number of the first one as it was. */
+let placeTag = "";
+function setPlace(at, of, tag = "") {
+  bar.style.transition = tag === placeTag ? "" : "none";       // another round: no sliding back
+  bar.classList.toggle("again", !!tag);
+  placeTag = tag;
+  setProgress(`${tag ? `${tag} \u00b7 ` : ""}${at} of ${of}`, at / of);
+}
 
 /* ------------------------------------------------------------------- home */
 function counts() {
@@ -3815,28 +3827,33 @@ function sentenceTopicToday(topics) {
   const last = newest(rows.filter(([, p]) => p.completed_at), p => p.completed_at);
   return last ? { entry: last, today: false } : null;
 }
-// a round of sentences on one grammar topic, each asking for that topic's word
+/* Sentences on one grammar topic: today's quest, each sentence asking for that
+   topic's word, or else the page with that topic, where the learner says how many. */
 async function sentenceTopicRound(entry) {
   let data;
   try { data = await loadSentencePracticeData(); }
   catch { return sentencePracticeScreen(); }
   const pool = data.items.filter(item => item.topic_id === entry.id);
   if (!pool.length) return sentencePracticeScreen();
-  prefs.sentences = { ...(prefs.sentences || {}), topic: entry.id };
+  prefs.sentences = { ...(prefs.sentences || {}), topic: entry.id, started: todayStr() };
   savePrefs();
-  startSentenceRound(pool, "form");
+  // today's quest starts at once with what it still needs; an extra is chosen first
+  const quest = dayPlan().steps.find(step => step.id === "sentences"), left = quest ? quest.goal - quest.have : 0;
+  if (left <= 0) return sentencePracticeScreen();
+  startSentenceRound(pool, "form", left);
+  sentenceRound.quest = true;
 }
 
 // one arc of the ring per quest, lit as far as that quest has got
 function questRing(steps) {
-  const r = 38, round = 2 * Math.PI * r, part = round / steps.length, gap = steps.length > 1 ? 8 : 0;
+  const r = 38, round = 2 * Math.PI * r, part = round / steps.length, gap = steps.length > 1 ? 4 : 0;
   const arc = (step, i, share, opacity) => share <= 0 ? "" :
     `<circle cx="48" cy="48" r="${r}" style="stroke:${step.colour}" stroke-opacity="${opacity}" ` +
     `stroke-dasharray="${((part - gap) * share).toFixed(2)} ${round.toFixed(2)}" ` +
     `stroke-dashoffset="${(-part * i).toFixed(2)}"/>`;
   const done = steps.filter(step => step.have >= step.goal).length;
-  return `<svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke-width="10" stroke-linecap="round" ` +
-    `transform="rotate(-90 48 48)">` +
+  return `<svg viewBox="0 0 96 96" aria-hidden="true"><g fill="none" stroke-width="10" ` +
+    `transform="rotate(${(-90 + 180 * gap / round).toFixed(2)} 48 48)">` +
     steps.map((step, i) => arc(step, i, 1, .22) + arc(step, i, Math.min(1, step.have / step.goal), 1)).join("") +
     `</g><text x="48" y="55" text-anchor="middle" style="fill:var(--text);font:900 22px var(--display)">` +
     `${done}/${steps.length}</text></svg>`;
@@ -4412,13 +4429,23 @@ function start(kind) {
 
 function advance() { index++; next(); }
 
+/* Which word of how many: the words of the round without those that come back,
+   or, for one that comes back, its place among those beside it. */
+function placeInQueue() {
+  const tag = queueTag[index] || "", same = i => (queueTag[i] || "") === tag;
+  if (!tag) return [queue.filter((_, i) => i <= index && same(i)).length, queue.filter((_, i) => same(i)).length];
+  let from = index, to = index;
+  while (from > 0 && same(from - 1)) from--;
+  while (to < queue.length - 1 && same(to + 1)) to++;
+  return [index - from + 1, to - from + 1];
+}
 function next() {
   if (index >= queue.length) return summary(filter && filter.newWords ? "New words done" : "Session complete");
   const card = queue[index];
   const tag = queueTag[index];
   practising = tag === "again"; lastMiss = false;
-  setProgress((tag === "again" ? "Again \u00b7 " : tag === "check" ? "Check \u00b7 " : "") +
-    `${index + 1} of ${queue.length}`, index / queue.length);
+  const [at, of] = placeInQueue();
+  setPlace(at, of, tag === "again" ? "Again" : tag === "check" ? "Check" : "");
   const mode = modeFor(card);
   viewFor(card, mode);
   // the first word to type after the tapped ones: the keyboard is coming
@@ -11973,7 +12000,7 @@ function sayLevelNote() {
 function useNext() {
   const { say, write, at } = useRun, all = say.length + write.length;
   if (at >= all) return useSummary();
-  setProgress(`${at + 1} of ${all}`, at / all);
+  setPlace(at + 1, all);
   if (at < say.length) sayStep(say[at]); else writeStep(write[at - say.length]);
 }
 function useHead(card, step, of, name) {
@@ -16706,8 +16733,7 @@ function grammarNext() {
   }
   const exercise = grammarRun.items[grammarRun.index];
   if (grammarRun.mixed) Object.assign(grammarRun, grammarRun.owner.get(exercise.id));
-  setProgress(`${grammarRun.index + 1} of ${grammarRun.items.length}`,
-    grammarRun.index / grammarRun.items.length);
+  setPlace(grammarRun.index + 1, grammarRun.items.length);
   if (exercise.type === "multiple_choice") return grammarChoiceQuestion(exercise);
   if (exercise.scoring_mode === "self_check" || exercise.type === "guided_production")
     return grammarProductionQuestion(exercise);
@@ -17671,7 +17697,7 @@ function infoScreen() {
    generated from reviewed grammar examples: the English clue, target line
    and (where declared) exact verb form all come from the same checked item. */
 let sentenceRound = null;
-const SENTENCE_ROUND_SIZE = 10;
+const SENTENCE_ROUNDS = [5, 10, 15, 20];   // five unless more are chosen
 
 async function loadSentencePracticeData() {
   // Bypass a stale HTTP copy after reviewed exercises are republished. The
@@ -17707,8 +17733,9 @@ function turkishProgressiveHint(task, answer) {
   return "Check the verb stem and the vowel before -yor.";
 }
 
-async function sentencePracticeScreen() {
+async function sentencePracticeScreen(options) {
   chrome(false); setProgress("", 0); sentenceRound = null; quitTo = null;
+  let size = SENTENCE_ROUNDS.includes(options?.size) ? options.size : PATH_PRACTICE;
   let data;
   try { data = await loadSentencePracticeData(); }
   catch (error) { notify(error.message, "Could not open sentence practice"); return home(); }
@@ -17772,18 +17799,25 @@ async function sentencePracticeScreen() {
     modes.appendChild(control);
     return control;
   });
+  // a lesson of words in order has none to type
+  if (p.mode === "form" && !matching().length) p.mode = "mixed";
   const note = el("div", "muted");
   note.style.margin = "0 4px 4px";
   const about = el("div", "sentence-mode-note");
-  const go = button("Start", "primary grow", () => startSentenceRound(matching(), p.mode));
+  const sizes = el("div", "segment");
+  let count = 0;
+  const go = button("Start", "primary grow", () => startSentenceRound(matching(), p.mode, count));
 
   function paint() {
     const rows = matching();
     modeRows.forEach(([id], index) => modeButtons[index].classList.toggle("on", p.mode === id));
-    const count = Math.min(SENTENCE_ROUND_SIZE, rows.length);
+    // no more than there are: a lesson has ten to twelve
+    const fits = SENTENCE_ROUNDS.filter(n => n <= rows.length);
+    count = fits.length ? Math.min(size, fits.at(-1)) : rows.length;
+    sizes.replaceChildren(...(fits.length ? fits : [count]).map(n => button(String(n), n === count ? "on" : "", () => { size = n; paint(); })));
     note.textContent = rows.length
       ? `${rows.length} reviewed sentence${rows.length === 1 ? "" : "s"} match. ` +
-        `This round uses ${count}.` +
+        `${count} take about ${Math.max(1, Math.round(count / PATH_PRACTICE * turnMinutes("sentences")))} minutes.` +
         (p.topic && p.topic !== "all" && !learnedIds.has(p.topic) ? " This lesson is not learned yet." : "") +
         (p.topic && p.topic === todays?.entry?.id && todays.today ? " Today's lesson." : "")
       : "No sentences match. Choose another topic or mode.";
@@ -17795,7 +17829,7 @@ async function sentencePracticeScreen() {
   show([pageHead("Build sentences",
           "Start from the meaning, build the target-language sentence, and listen after checking. " +
           "This practice does not move word boxes or change review dates."),
-        filters, note, sectionHead("Challenge"), modes, about],
+        filters, note, sectionHead("How many sentences"), sizes, sectionHead("Challenge"), modes, about],
        [button("Back", "back", goBack), go]);
 }
 
@@ -17810,8 +17844,8 @@ function focusOf(item) {
     answers: form.accepted_answers?.length ? form.accepted_answers : [form.surface], base: form.lemma,
     cue_en: `the right form of ${form.lemma}`, form_key: form.form_key } : null;
 }
-function makeSentenceTasks(pool, mode) {
-  const total = Math.min(SENTENCE_ROUND_SIZE, pool.length);
+function makeSentenceTasks(pool, mode, count) {
+  const total = Math.min(count, pool.length);
   // a topic whose focus is the order itself plays its sentences in order
   if (mode !== "order" && !pool.some(focusOf)) mode = "order";
   if (mode === "form")
@@ -17831,22 +17865,21 @@ function makeSentenceTasks(pool, mode) {
   return shuffle(pool).slice(0, total).map(item => ({ ...item, challenge: "order" }));
 }
 
-function startSentenceTasks(tasks, mode, pool) {
+function startSentenceTasks(tasks, mode, pool, size) {
   studying("sentences");
-  sentenceRound = { list: tasks, mode, pool, i: 0, right: 0, missed: [] };
-  quitTo = sentencePracticeScreen;
+  sentenceRound = { list: tasks, mode, pool, size, i: 0, right: 0, missed: [] };
+  quitTo = () => sentencePracticeScreen({ size });
   chrome(true);
   sentenceNext();
 }
-function startSentenceRound(pool, mode) {
-  startSentenceTasks(makeSentenceTasks(pool, mode), mode, pool);
+function startSentenceRound(pool, mode, count = PATH_PRACTICE) {
+  startSentenceTasks(makeSentenceTasks(pool, mode, count), mode, pool, count);
 }
 function sentenceNext() {
   if (!sentenceRound) return;
   if (sentenceRound.i >= sentenceRound.list.length) return sentenceSummary();
   const task = sentenceRound.list[sentenceRound.i];
-  setProgress(`${sentenceRound.i + 1} of ${sentenceRound.list.length}`,
-    sentenceRound.i / sentenceRound.list.length);
+  setPlace(sentenceRound.i + 1, sentenceRound.list.length);
   sentenceQuestion(task);
 }
 function sentenceScore(task, right) {
@@ -18296,6 +18329,7 @@ function sentenceSummary() {
   head.appendChild(el("div", "muted", `${done.right} of ${done.list.length} completed before the answer was shown. ` +
     "Word boxes and review dates were not changed."));
   const nodes = [head];
+  if (done.quest) nodes.push(el("div", "card center after-head", `<b>Today's sentences are done.</b><div class="muted">For another round you choose how many.</div>`));
   if (done.missed.length) {
     nodes.push(sectionHead("Try again"));
     const list = el("div", "list");
@@ -18304,11 +18338,11 @@ function sentenceSummary() {
     nodes.push(list);
   }
   show(nodes, [
-    button("Menu", "back", sentencePracticeScreen),
-    done.missed.length ? button(`Again with the ${done.missed.length} missed`, "",
-      () => startSentenceTasks(shuffle(done.missed), done.mode, done.pool)) : null,
-    button(icon("turn") + "New round", "primary grow",
-      () => startSentenceRound(done.pool, done.mode)),
+    done.quest ? null : button("Today", "back", home),
+    done.missed.length ? button(`Again: ${done.missed.length} missed`, "",
+      () => startSentenceTasks(shuffle(done.missed), done.mode, done.pool, done.size)) : null,
+    button(icon("turn") + "Another round", done.quest ? "" : "primary grow", () => sentencePracticeScreen({ size: done.size })),
+    done.quest ? button("Back to today", "primary grow", home) : null,
   ]);
 }
 
@@ -18575,7 +18609,7 @@ function conjNext() {
   if (!conjRun) return;
   const { items, at, mode } = conjRun;
   if (at >= items.length) return conjSummary();
-  setProgress(`${at + 1} of ${items.length}`, at / items.length);
+  setPlace(at + 1, items.length);
   (mode === "table" ? conjTableQuestion : conjQuestion)(items[at]);
 }
 // an answer: counted for the day, and remembered while it is missed
@@ -18961,7 +18995,7 @@ function playNext() {
   if (!play) return;
   if (play.i >= play.list.length) return playSummary();
   const card = play.list[play.i];
-  setProgress(`${play.i + 1} of ${play.list.length}`, play.i / play.list.length);
+  setPlace(play.i + 1, play.list.length);
   const out = play.dir === "mixed" ? Math.random() < 0.5 : play.dir === "out";
   if (play.mode === "choose") return playChoose(card, out);
   if (play.mode === "type") return playType(card);

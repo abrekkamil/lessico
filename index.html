@@ -420,6 +420,9 @@
     margin-bottom:6px; }
   .bar-row .bar-label b { margin-left:auto; font-variant-numeric:tabular-nums; }
   .bar-row .bar-label small { color:var(--faint); font-size:12.5px; width:36px; text-align:right; }
+  .bar-note { margin-top:5px; font-size:13px; }
+  .time-span { margin:14px 0 16px; }
+  .time-end { font-size:14.5px; white-space:nowrap; font-variant-numeric:tabular-nums; }
   .meter { height:10px; border-radius:99px; background:var(--surface2); overflow:hidden; }
   .meter i { display:block; height:100%; border-radius:99px; background:var(--c, var(--primary)); }
   .chart { display:flex; align-items:flex-end; gap:5px; height:130px; margin-top:14px; }
@@ -1191,6 +1194,7 @@
   /* Fill gaps by meaning: the ways to play, and what a word just heard means */
   /* say it and write it */
   .use-label { margin:18px 4px 8px; }
+  .say-means { margin-top:10px; font-size:15.5px; font-weight:400; }
   /* a whole text */
   .story-plan h2 { margin:2px 0 4px; font-size:22px; }
   .story-words { display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:8px; margin:14px 0 0; }
@@ -1307,6 +1311,16 @@
   .turn-strip .mins { margin-top:auto; font-weight:600; }
   .turn-strip.many > div > div { display:grid; grid-template-columns:auto auto; justify-content:center; gap:7px 9px; }
   .turn-note { margin:8px 4px 0; font-size:13.5px; }
+  /* the studies chosen */
+  .studies-card { padding-top:8px; padding-bottom:8px; }
+  .studies-card .switch { padding:9px 0; }
+  .studies-card .switch + .switch { border-top:1px solid var(--border); }
+  .switch .study-switch { display:flex; align-items:center; gap:12px; min-width:0; }
+  .switch .study-switch .icobox { flex:none; }
+  .day-split + .list { margin-top:14px; }
+  .study-switch b { display:block; }
+  .study-switch small { display:block; margin-top:1px; color:var(--muted); font-size:13px; line-height:1.35; }
+  .stile.off { opacity:.55; }
   .xgrid { display:flex; flex-wrap:wrap; gap:8px; }
   .xtile { flex:1 1 calc(33.33% - 6px); min-width:0; min-height:0; flex-direction:column; gap:2px; padding:11px 4px 10px; border-radius:16px; background:var(--surface); box-shadow:none; text-align:center; }
   .xgrid.two .xtile { flex-basis:calc(50% - 4px); }
@@ -2497,6 +2511,11 @@ function mergeStudyDay(a, b) {
   if (typeof b.at === "string" && b.at > (a.at || "")) out.at = b.at;
   if (isRecord(a.review_boxes) && isRecord(b.review_boxes) && Object.keys(b.review_boxes).some(k => !(k in a.review_boxes)))
     out.review_boxes = { ...b.review_boxes, ...a.review_boxes };
+  // the time of a study only grows during a day
+  if (isRecord(a.time) && isRecord(b.time)) {
+    out.time = { ...a.time };
+    for (const [key, seconds] of Object.entries(b.time)) if (seconds > (+out.time[key] || 0)) out.time[key] = seconds;
+  }
   return out;
 }
 function logStudy(kind, done, right) {
@@ -2506,6 +2525,69 @@ function logStudy(kind, done, right) {
   rec[kind] = [d + done, r + (right || 0)];
   rec.at = nowStr();
 }
+/* ---- the study clock
+   How long each study takes. While one is open, on the screen and in use, its
+   seconds are added under the day, for the study and for the lesson, text or
+   song: studies[device][day].time = { grammar: 640, "grammar:tr.a1.vowels":
+   640 }. A page left alone for two minutes stops it; a song or a video that
+   plays keeps it going. The pages with the dock belong to no study. */
+const TIMED = {
+  new: ["New words", "var(--a-new)"], words: ["Words reviewed", "var(--a-words)"],
+  grammar: ["Grammar lessons", "var(--a-grammar)"], review: ["Grammar reviews", "var(--unit)"],
+  reading: ["Reading", "var(--a-reading)"], sentences: ["Sentences", "var(--a-practice)"],
+  use: ["Say & write", "var(--a-use)"], text: ["Writing", "var(--a-use)"],
+  listening: ["Listening", "var(--a-songs)"], practice: ["Free practice", "#ffd166"]
+};
+const CLOCK_IDLE = 120000, CLOCK_TICK = 5000;
+const clock = { kind: "", item: "", of: "", last: 0, touched: 0, part: 0, unsaved: 0 };
+const clockTouch = () => { clock.touched = Date.now(); };
+for (const type of ["pointerdown", "keydown", "input", "scroll"])
+  document.addEventListener(type, clockTouch, { capture: true, passive: true });
+function clockCount() {
+  const now = Date.now(), from = clock.last;
+  clock.last = now;
+  if (!clock.kind || !state || clock.of !== stateKey(state) || document.hidden || now - clock.touched > CLOCK_IDLE) return;
+  clock.part += Math.max(0, Math.min(now - from, 2 * CLOCK_TICK)) / 1000;
+  const seconds = Math.floor(clock.part);
+  if (!seconds) return;
+  clock.part -= seconds;
+  const rec = studyDayRecord(todayStr()), time = isRecord(rec.time) ? rec.time : (rec.time = {});
+  for (const key of [clock.kind, clock.item && `${clock.kind}:${clock.item}`]) if (key) time[key] = (+time[key] || 0) + seconds;
+  rec.at = nowStr();
+  clock.unsaved += seconds;
+}
+function clockKeep() {
+  if (clock.unsaved < 5 || !state || clock.of !== stateKey(state)) return;
+  clock.unsaved = 0;
+  save();
+}
+/* A study opens, with its lesson, text or song; "" when none is open. */
+function studying(kind, item = "") {
+  const of = state ? stateKey(state) : "";
+  if (kind === clock.kind && String(item) === clock.item && of === clock.of) return;
+  clockCount(); clockKeep();
+  Object.assign(clock, { kind, item: String(item), of, last: Date.now(), unsaved: of === clock.of ? clock.unsaved : 0 });
+  if (kind) clockTouch();
+}
+setInterval(clockCount, CLOCK_TICK);
+document.addEventListener("visibilitychange", () => { clock.last = Date.now(); if (document.hidden) clockKeep(); });
+// the seconds of every day, all devices together: day → { study: seconds }
+function timeDays() {
+  const days = new Map();
+  for (const byDay of Object.values(isRecord(state.studies) ? state.studies : {})) if (isRecord(byDay))
+    for (const [day, rec] of Object.entries(byDay)) {
+      if (!okDay(day) || !isRecord(rec) || !isRecord(rec.time)) continue;
+      const sum = days.get(day) || days.set(day, {}).get(day);
+      for (const [key, seconds] of Object.entries(rec.time)) if (seconds > 0 && seconds < 86400) sum[key] = (sum[key] || 0) + seconds;
+    }
+  return days;
+}
+const secondsOf = time => Object.keys(TIMED).reduce((sum, kind) => sum + ((time || {})[kind] || 0), 0);
+function timeText(seconds) {
+  const minutes = Math.round(seconds / 60);
+  return !seconds ? "0 min" : minutes < 1 ? "under 1 min" : minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ""}`;
+}
+
 /* Everything done, day by day and every device together: words from the
    review log, the rest from the study counts. */
 function activityDays(s) {
@@ -2850,6 +2932,7 @@ function show(nodes, buttons) {
   nodes.filter(Boolean).forEach(n => main.appendChild(n));
   (buttons || []).filter(Boolean).forEach(b => foot.appendChild(b));
   foot.classList.toggle("tabs", !!foot.querySelector(".tab"));
+  if (foot.classList.contains("tabs")) studying("");
   primaryButton = foot.querySelector("button.primary");
   main.scrollTop = 0;
 }
@@ -3096,8 +3179,71 @@ const DAY_TIMES = [10, 15, 20, 30, 45], NEW_WORDS = [1, 2, 3, 4, 5, 7, 10], REVI
 const dayMinutes = () => DAY_TIMES.includes(prefs.dayMinutes) ? prefs.dayMinutes : 15;
 const newWordsPerDay = () => NEW_WORDS.includes(prefs.newWords) ? prefs.newWords : 5;
 const dayReviews = () => REVIEWS.includes(prefs.dayReviews) ? prefs.dayReviews : dayMinutes() < 15 ? 15 : 30;
-// about two new words or six reviews a minute
-const newMinutes = n => n / 2, reviewMinutes = n => n / 6;
+/* How long things take. It begins with a guess: two new words or six reviews
+   a minute, and the minutes in TURNS. The days before today then bring the
+   learner's own times: the guess counts as two times, and the result stays
+   between half and twice the guess, so that one odd day changes little. */
+const EACH = { new: 1 / 2, words: 1 / 6 };
+let paceSeen = null;
+function studyPace() {
+  const today = todayStr(), mark = state ? `${stateKey(state)}|${today}|${state.saved_at}` : "";
+  if (paceSeen && paceSeen.mark === mark) return paceSeen;
+  const pace = { mark, minutes: {}, each: { ...EACH }, own: {} };
+  paceSeen = pace;
+  const times = state ? timeDays() : new Map();
+  if (![...times.keys()].some(day => day < today)) return pace;
+  const done = {}, count = (id, day, n = 1) => { if (day && day < today) { const days = done[id] ||= new Map(); days.set(day, (days.get(day) || 0) + n); } };
+  for (const progress of Object.values(isRecord(state.grammar?.topics) ? state.grammar.topics : {})) if (isRecord(progress))
+    for (const day of new Set(grammarEvents(progress).filter(([, kind]) => kind === "learned" || kind === "test").map(([at]) => localDayFromStamp(at)))) count("grammar", day);
+  for (const check of Object.values(isRecord(state.grammar?.checks) ? state.grammar.checks : {})) if (typeof check?.at === "string") count("grammar", localDayFromStamp(check.at));
+  for (const read of Object.values(reading().done || {})) if (typeof read?.at === "string") count("reading", localDayFromStamp(read.at));
+  for (const [day, rec] of activityDays()) {
+    if (rec.sentences && rec.sentences[0] >= PATH_PRACTICE) count("sentences", day, rec.sentences[0] / PATH_PRACTICE);
+    if (rec.listening || rec.songs) count("listening", day);
+  }
+  for (const day of writingDays()) count("use", day);
+  for (const story of storiesDone()) count("text", localDayFromStamp(story.done));
+  for (const [id, days] of Object.entries(done)) {
+    // the time of days on which it was not finished belongs to the next one
+    const guess = TURNS[id][3], samples = [];
+    let seconds = 0;
+    for (const day of [...new Set([...times.keys(), ...days.keys()])].filter(day => day < today).sort()) {
+      seconds += times.get(day)?.[id] || 0;
+      if (!days.has(day)) continue;
+      if (seconds >= 30) samples.push(Math.min(4 * guess, seconds / 60 / days.get(day)));
+      seconds = 0;
+    }
+    const last = samples.slice(-8);
+    if (!last.length) continue;
+    const mean = (2 * guess + last.reduce((sum, n) => sum + n, 0)) / (2 + last.length);
+    pace.minutes[id] = Math.max(1, Math.round(Math.min(2 * guess, Math.max(guess / 2, mean))));
+    pace.own[id] = last.reduce((sum, n) => sum + n, 0) / last.length;
+  }
+  // a new word and a review, over the last two weeks
+  const since = plusDays(-14), met = new Map(), seen = new Map();
+  for (const [word, stamp, , kind] of state.reviews || []) {
+    const day = localDayFromStamp(stamp);
+    if (!day || day >= today || day < since || !times.has(day)) continue;
+    const of = kind === "triage" ? met : seen;
+    (of.get(day) || of.set(day, new Set()).get(day)).add(word);
+  }
+  for (const [id, words, weight] of [["new", met, 20], ["words", seen, 60]]) {
+    let minutes = 0, n = 0;
+    for (const [day, set] of words) if (times.get(day)[id] >= 20) { minutes += times.get(day)[id] / 60; n += set.size; }
+    if (n) pace.each[id] = Math.min(2 * EACH[id], Math.max(EACH[id] / 2, (weight * EACH[id] + minutes) / (weight + n)));
+    if (n >= 10) pace.own[id] = minutes / n;
+  }
+  return pace;
+}
+const turnMinutes = id => studyPace().minutes[id] || TURNS[id][3];
+// where the learner's own times changed the plan, said in words
+function paceNote() {
+  const { own } = studyPace();
+  const known = TURN_ORDER.concat("text").filter(id => own[id] && studyOn(id));
+  return known.length ? ` Counted with your own times: ${known.slice(0, 3).map(id => `${PACE_NAMES[id]} takes you about ${howMany(Math.max(1, Math.round(own[id])), "minute", "minutes")}`).join(", ")}.` : "";
+}
+const PACE_NAMES = { grammar: "a lesson", reading: "a text to read", sentences: "a round of sentences", use: "Say & write", text: "a text of your own", listening: "a song or video" };
+const newMinutes = n => n * studyPace().each.new, reviewMinutes = n => n * studyPace().each.words;
 const wordMinutes = () => newMinutes(newWordsPerDay()) + reviewMinutes(dayReviews());
 const studyMinutes = () => Math.max(0, dayMinutes() - wordMinutes());
 /* Over ninety days of a simulated learner a new word brought six or seven
@@ -3111,14 +3257,28 @@ const TURNS = {
   sentences: ["Sentences", "write", "var(--a-practice)", 4],
   use: ["Say & write", "mic", "var(--a-use)", 5],
   listening: ["Listening", "music", "var(--a-songs)", 4],
-  text: ["Long text", "file", "var(--a-use)", 10]         // on its day, in place of Say & write
+  text: ["Writing", "file", "var(--a-use)", 10]           // on its day, in place of Say & write
 };
 const TURN_ORDER = ["grammar", "reading", "sentences", "use", "listening"];
-// a long text is asked for only where it fits: with less time it is an extra
-const dayTexts = () => studyMinutes() >= TURNS.text[3];
+/* The studies Today may ask for: name, icon, colour. The learner adds or
+   removes them in Settings, for each language; one removed stays under Study. */
+const STUDIES = {
+  grammar: ["Grammar lessons", "grammar", "var(--a-grammar)"], review: ["Grammar reviews", "turn", "var(--a-grammar)"],
+  reading: ["Reading", "read", "var(--a-reading)"], sentences: ["Sentences", "write", "var(--a-practice)"],
+  use: ["Say & write", "mic", "var(--a-use)"], text: ["Writing", "file", "var(--a-use)"], listening: ["Listening", "music", "var(--a-songs)"]
+};
+const studiesOff = () => {
+  const off = isRecord(prefs.offStudies) ? prefs.offStudies[speechLang()] : null;
+  return Array.isArray(off) ? off.filter(id => STUDIES[id]) : [];
+};
+const studyOn = id => !studiesOff().includes(id);
+const turnsChosen = () => TURN_ORDER.some(id => studyOn(id) || id === "use" && studyOn("text"));
+// a text of one's own is asked for only where it fits: with less time it is
+// an extra. Without Say & write it has that turn to itself.
+const dayTexts = () => studyOn("text") && (studyMinutes() >= TURNS.text[3] || !studyOn("use"));
 /* What was done on which day, by the learner's own records, so that every
    device finds the same turn: a lesson with its test, a text, five
-   sentences, three words written or a long text, a song or a video. */
+   sentences, three words written or a text, a song or a video. */
 function turnDays(activity = activityDays()) {
   const days = new Map();
   const add = (day, id) => { if (day) (days.get(day) || days.set(day, new Set()).get(day)).add(id); };
@@ -3181,7 +3341,7 @@ const HELLO = { tr: "Merhaba!", it: "Ciao!" };
 /* The day: { steps: the quests asked for, extras: what else there is to do,
    the study whose turn comes first at the front, days: today and the days to
    come as { day, ids, minutes }, ahead: studies done before their day,
-   nextText: in how many days a long text comes, or -1, lessonEvery: a lesson
+   nextText: in how many days a text to write comes, or -1, lessonEvery: a lesson
    comes about every so many days, or 0 }. */
 function dayPlan() {
   const activity = activityDays(), today = todayStr();
@@ -3249,7 +3409,8 @@ function dayPlan() {
     return typeof at === "string" && localDayFromStamp(at) === today;
   }).length;
   const openReview = () => { grammarBackTo = home; grammarReviewScreen(); };
-  if (reviews.length && reviewedToday < GRAMMAR_REVIEW_MAX) steps.push({ ...grammar, id: "review", kind: "Grammar review", have: 0, goal: 1,
+  if (!studyOn("review")) { /* removed in Settings */ }
+  else if (reviews.length && reviewedToday < GRAMMAR_REVIEW_MAX) steps.push({ ...grammar, id: "review", kind: "Grammar review", have: 0, goal: 1,
     title: reviews.length > 1 ? `Review ${reviews.length} lessons` : `Review: ${reviews[0].title_target}`,
     detail: reviews.length > 1 ? "One mixed test, choices first" : "A few questions",
     minutes: Math.max(1, Math.round(reviews.length * (reviews.length <= 4 ? 4 : 3) / 4)), go: openReview });
@@ -3259,8 +3420,8 @@ function dayPlan() {
     more: reviews.length ? "Review more" : "All lessons", go: reviews.length ? openReview : grammarScreen });
 
   // the studies, each with what it would be today
-  const turn = id => { const [name, icon, colour, minutes] = TURNS[id]; return { id, name, kind: name, icon, colour, minutes, have: doneNow.has(id) ? 1 : 0, goal: 1 }; };
-  if (topics.length || !grammarData.index) {
+  const turn = id => { const [name, icon, colour] = TURNS[id], minutes = turnMinutes(id); return { id, name, kind: name, icon, colour, minutes, have: doneNow.has(id) ? 1 : 0, goal: 1 }; };
+  if (studyOn("grammar") && (topics.length || !grammarData.index)) {
     // a step forward: a unit review waiting, else the lesson to carry on or the next one
     const { lesson } = grammarQuestTopics(topics), unit = grammarCheckWaiting(topics);
     const begun = lesson && grammarProgressOf(lesson.id)?.last_studied;
@@ -3277,7 +3438,7 @@ function dayPlan() {
   }
 
   const book = books[lang];
-  if (book || topics.length || !grammarData.index) {
+  if (studyOn("reading") && (book || topics.length || !grammarData.index)) {
     const grammarTopic = book && grammarReadingTopic(topics);
     const cards = book && cardIndex();
     const related = grammarTopic && grammarReadingChoices(book, grammarTopic, grammarData.index, cards)[0];
@@ -3290,13 +3451,13 @@ function dayPlan() {
       detail: !next ? "Short texts with questions"
         : `${next.level} \u00b7 ${related ? `Practise ${grammarTopic.title_en}` : next.title_en}` +
           (open ? "" : " \u00b7 meet its words first"),
-      minutes: next ? Math.max(1, Math.round(next.size / 90)) + 2 : TURNS.reading[3],
+      minutes: next ? Math.max(1, Math.round((Math.max(1, Math.round(next.size / 90)) + 2) * turnMinutes("reading") / TURNS.reading[3])) : turnMinutes("reading"),
       go: !next ? () => readScreen() : () => openText(book, next, related ? { grammarTopic: grammarTopic.id } : undefined) };
   }
 
   const practised = did("sentences") + did("practice");
   const sentenceTopic = sentenceTopicToday(topics), theme = sentenceTopic?.entry;
-  study.sentences = { ...turn("sentences"), title: `Build ${PATH_PRACTICE} sentences`,
+  if (studyOn("sentences")) study.sentences = { ...turn("sentences"), title: `Build ${PATH_PRACTICE} sentences`,
     detail: theme ? `${sentenceTopic.today ? "On today's grammar" : "On your latest lesson"}: ${theme.title_target}`
       : "Free practice counts too",
     next: theme ? `Another round on ${theme.title_target}` : "Another round, or free practice", more: "Another round",
@@ -3304,22 +3465,22 @@ function dayPlan() {
     have: Math.min(practised, PATH_PRACTICE), goal: PATH_PRACTICE,
     go: theme ? () => sentenceTopicRound(theme) : sentencePracticeScreen };
 
-  // the words known well, said and then written in a sentence; or, some days, a long text
+  // the words known well, said and then written in a sentence; or, some days, a text of one's own
   const ready = state.cards.filter(card => !card.suspended && usedWell(card)).length, wrote = wroteToday();
   const told = storiesDone().filter(story => doneToday(story.done)), begunText = storyDraft();
   const textReady = state.cards.filter(storyReady).length >= 5;
   let lastText = storiesDone().map(story => localDayFromStamp(story.done)).find(day => day < today) || "";
   let shortSince = writingDays().some(day => day > lastText && day < today);
   // a text comes once its days are over and three words were written in between
-  const textOn = day => dayTexts() && textReady && (!lastText || shortSince && grammarDays(lastText, day) >= storyDays());
-  const short = ready >= USE_WORDS || wrote ? { ...turn("use"), title: `Say and write ${USE_WORDS} words`,
+  const textOn = day => dayTexts() && textReady && (!studyOn("use") || !lastText || shortSince && grammarDays(lastText, day) >= storyDays());
+  const short = studyOn("use") && (ready >= USE_WORDS || wrote) ? { ...turn("use"), title: `Say and write ${USE_WORDS} words`,
     next: "Three more words, or your sentences", more: `Another ${USE_WORDS} words`, bonus: `Say and write ${USE_WORDS} words`, short: "Say & write",
     have: Math.min(wrote, USE_WORDS), goal: USE_WORDS, go: () => { returnTo = home; sayWriteScreen(); } } : null;
-  const text = textReady || told.length ? { ...turn("text"), title: "Write a text",
+  const text = studyOn("text") && (textReady || told.length) ? { ...turn("text"), title: "Write a text",
     detail: told.length ? told.map(story => story.title).join(" \u00b7 ") : begunText?.text.trim() ? `Begun: ${begunText.title}` : `One story with ${storySize()} words of one topic`,
     next: told.length ? `\u201c${told[0].title}\u201d is written` : "", more: "Another text", bonus: "Write a text", short: "Writing",
     have: told.length ? 1 : 0, go: () => { returnTo = home; storyScreen(); } } : null;
-  const textToday = !!told.length || (!wrote || wrote < USE_WORDS) && textOn(today) || (!short && dayTexts() && !!text);
+  const textToday = !!text && (!!told.length || (!wrote || wrote < USE_WORDS) && textOn(today) || (!short && dayTexts()));
   study.use = textToday ? text : short;
   if (!study.use) delete study.use;
 
@@ -3327,7 +3488,7 @@ function dayPlan() {
   const songs = Object.values(isRecord(state.songs) ? state.songs : {})
     .sort((a, b) => (b.at || "").localeCompare(a.at || ""));
   const far = song => { const percent = songPercent(song); return percent ? percent === 100 ? " \u00b7 conquered" : ` \u00b7 ${percent}%` : ""; };
-  study.listening = { ...turn("listening"), title: "Listen to a song or a video",
+  if (studyOn("listening")) study.listening = { ...turn("listening"), title: "Listen to a song or a video",
     next: songs[0]?.track ? `Last: ${songs[0].track}${far(songs[0])}` : "Find another to follow", more: "Another one",
     bonus: "A song or a video", short: "Listening",
     detail: songs[0]?.track ? `Last time: ${songs[0].track}${far(songs[0])}` : "Follow the lyrics or the subtitles line by line",
@@ -3336,7 +3497,7 @@ function dayPlan() {
   // whose turn it is, and how many fit: what was done before today decides,
   // so today's quests stay the same however the day goes
   const all = TURN_ORDER.filter(id => study[id]), left = studyMinutes();
-  const costOn = isText => id => TURNS[id === "use" && isText ? "text" : id][3];
+  const costOn = isText => id => turnMinutes(id === "use" && isText ? "text" : id);
   const costOf = (ids, cost) => ids.reduce((sum, id) => sum + cost(id), 0);
   let had = new Set(), free = left, last = "";
   const textDays = new Set(storiesDone().map(story => localDayFromStamp(story.done)));
@@ -3354,7 +3515,7 @@ function dayPlan() {
   steps.push(...ids.map(id => study[id]));
   const typeOf = (id, isText) => id === "use" && isText ? "text" : id;
   const planned = (day, list, done = []) => ({ day, ids: list, done,
-    minutes: Math.round((day === today && resting ? 0 : newMinutes(perDay)) + reviewMinutes(dayReviews()) + list.reduce((sum, id) => sum + TURNS[id][3], 0)) });
+    minutes: Math.round((day === today && resting ? 0 : newMinutes(perDay)) + reviewMinutes(dayReviews()) + list.reduce((sum, id) => sum + turnMinutes(id), 0)) });
   const days = [planned(today, ids.map(id => typeOf(id, textToday)), ids.filter(id => doneNow.has(id)).map(id => typeOf(id, textToday)))];
   let nextText = textToday && !told.length && ids.includes("use") ? 0 : -1;
   const wrotePast = isText => { if (isText) { lastText = days.at(-1).day; shortSince = false; } else shortSince = true; };
@@ -3376,7 +3537,7 @@ function dayPlan() {
   }
   const lessons = days.flatMap((day, k) => day.ids.includes("grammar") ? [k] : []);
   const lessonEvery = lessons.length > 1 ? (lessons.at(-1) - lessons[0]) / (lessons.length - 1) : 0;
-  if (short && nextText > 0) short.detail = `Your own short sentences \u00b7 long text ${inDays(nextText)}`;
+  if (short && nextText > 0) short.detail = `Your own short sentences \u00b7 Writing ${inDays(nextText)}`;
   else if (short) short.detail = "Your own short sentences";
   if (short && wrote) short.detail = `${wrote} written`;
 
@@ -3760,22 +3921,73 @@ function dayScreen(back = home) {
   });
   const paint = () => {
     rows.forEach(row => row());
-    const { days, lessonEvery } = dayPlan();
+    const { days, lessonEvery } = dayPlan(), chosen = turnsChosen(), off = studiesOff();
     const fresh = newWordsPerDay(), reviews = dayReviews(), left = studyMinutes(), words = Math.round(wordMinutes()), fit = Math.floor(reviews / REVIEWS_A_WORD);
     split.innerHTML = `<div class="day-bar" aria-hidden="true"><i style="flex:${words};background:var(--a-words)"></i>${left ? `<i class="day-studies" style="flex:${dayMinutes() - words};background:var(--c)"></i>` : ""}</div>` +
-      `<div class="day-parts"><span style="--c:var(--a-words)"><b>Words</b> about ${words} min</span><span class="day-studies"><b>Studies</b> ${left ? `about ${dayMinutes() - words} min` : "no time left"}</span></div>`;
-    const note = !left ? "The words take the whole day, so every study is an extra. For a study, choose fewer words or more minutes."
-      : (!lessonEvery ? "The studies take turns. " : lessonEvery < 1.1 ? "Every study comes every day, a new lesson too. "
-        : `A new lesson comes ${lessonEvery < 1.7 ? "on most days" : lessonEvery < 12.5 ? `about every ${Math.round(lessonEvery)} days` : "about every two weeks"}, then a text that uses it, sentences with it, and so on. `) +
-        (dayTexts() ? "" : "Long texts are an extra. ") + "A study you skip waits: nothing piles up.";
-    const about = el("div", "muted use-way", note + " Grammar reviews come on top: one to five minutes on days when lessons are due.");
-    ahead.replaceChildren(...(left ? [sectionHead("So your days are"), dayStrip(days, { minutes: true })] : [about]),
+      `<div class="day-parts"><span style="--c:var(--a-words)"><b>Words</b> about ${words} min</span><span class="day-studies"><b>Studies</b> ${!chosen ? "none chosen" : left ? `about ${dayMinutes() - words} min` : "no time left"}</span></div>`;
+    const note = !chosen ? "You removed every study, so Today asks for words only."
+      : !left ? "The words take the whole day, so every study is an extra. For a study, choose fewer words or more minutes."
+      : (!lessonEvery || !studyOn("grammar") ? "The studies take turns. " : lessonEvery < 1.1 ? "Every study comes every day, a new lesson too. "
+        : `A new lesson comes ${lessonEvery < 1.7 ? "on most days" : lessonEvery < 12.5 ? `about every ${Math.round(lessonEvery)} days` : "about every two weeks"}${off.includes("reading") || off.includes("sentences") ? "" : ", then a text that uses it, sentences with it, and so on"}. `) +
+        (dayTexts() || !studyOn("text") ? "" : "Writing is an extra. ") + "A study you skip waits: nothing piles up.";
+    const about = el("div", "muted use-way", note + (studyOn("review") ? " Grammar reviews come on top: one to five minutes on days when lessons are due." : "") + paceNote());
+    ahead.replaceChildren(...(left && chosen ? [sectionHead("So your days are"), dayStrip(days, { minutes: true })] : [about]),
       ...(fresh * REVIEWS_A_WORD > reviews ? [el("div", "own-note look day-hint", `${icon("bolt")}<div>One new word a day needs about ${REVIEWS_A_WORD} reviews a day. With ${reviews} reviews, <b>${fit > 1 ? `${NEW_WORDS.filter(n => n <= fit).at(-1)} new words` : "1 new word"}</b> a day ${fit > 1 ? "are" : "is"} best. With ${fresh}, new words rest on some days: when more than ${NEW_WORDS_REST} words wait.</div>`)] : []),
-      ...(left ? [about] : []));
+      ...(left && chosen ? [about] : []));
   };
   paint();
-  show([pageHead("Your day", "This much is asked of you. You can always do more."), card, split, ahead],
+  const mine = el("div", "list");
+  mine.appendChild(studiesRow(() => dayScreen(back)));
+  show([pageHead("Your day", "This much is asked of you. You can always do more."), card, split, mine, ahead],
     [button("Done", "primary grow", back)]);
+}
+
+/* The studies a learner wants, with a switch each. What a study waits for is
+   said too, so a beginner sees why it does not come yet. */
+function studiesCard(onChange = null) {
+  const card = el("div", "card studies-card");
+  const ready = state.cards.filter(c => !c.suspended && usedWell(c)).length;
+  const say = {
+    grammar: "The next lesson, up to its test", review: "Lessons you learned, when they are due",
+    reading: "A short text with questions", sentences: "Put words in order, on your latest grammar",
+    use: ready >= USE_WORDS ? "Three words you know well, in sentences" : `Starts once ${USE_WORDS} words are in Level 2 box 5: now ${ready || "none"}`,
+    text: state.cards.filter(storyReady).length < 5 ? "Starts once 5 words are in Level 2 box 3" : "A text of your own, with words of one topic",
+    listening: "A song or a video with its lines"
+  };
+  for (const [id, [name, sign, colour]] of Object.entries(STUDIES)) {
+    const check = document.createElement("input");
+    check.type = "checkbox"; check.checked = studyOn(id);
+    const row = el("label", "switch");
+    row.append(el("span", "study-switch", `${icobox(sign, colour)}<span><b>${esc(name)}</b><small>${esc(say[id])}</small></span>`), check);
+    check.addEventListener("change", () => {
+      const off = new Set(studiesOff());
+      if (check.checked) off.delete(id); else off.add(id);
+      prefs.offStudies = { ...(isRecord(prefs.offStudies) ? prefs.offStudies : {}), [speechLang()]: [...off] };
+      savePrefs();
+      if (onChange) onChange();
+    });
+    card.appendChild(row);
+  }
+  return card;
+}
+function studiesRow(back) {
+  const off = studiesOff(), all = Object.keys(STUDIES).length;
+  return listItem({ lead: icobox("study", "var(--a-practice)"), title: "Your studies", end: icon("chevron"), onTap: () => studiesScreen(back),
+    detail: !off.length ? `All ${all} of them. Remove what you do not want.` : off.length === all ? "None: words only"
+      : `${all - off.length} of ${all}, without ${off.map(id => STUDIES[id][0]).join(", ")}` });
+}
+function studiesScreen(back = settingsScreen) {
+  queue = []; setProgress("", 0); chrome(false);
+  const after = el("div");
+  const paint = () => {
+    const { days } = dayPlan();
+    after.replaceChildren(...(!turnsChosen() ? [el("div", "muted use-way", "Now Today asks for words only: new ones and the ones due.")]
+      : studyMinutes() ? [sectionHead("So your days are"), dayStrip(days, { minutes: true })]
+      : [el("div", "muted use-way", `Your words take all ${dayMinutes()} minutes, so these studies are extras.`)]));
+  };
+  paint();
+  show([pageHead("Your studies", `What Today asks for in ${esc(languageName(speechLang()) || "this language")}. What you remove stays under Study.`),
+    studiesCard(paint), after], [button("Done", "primary grow", back)]);
 }
 
 /* What today has added up to, study by study, each counted in things done:
@@ -3799,7 +4011,8 @@ function todaySoFar(rec) {
     ["Sentences", did("sentences"), "var(--a-practice)"],
     ["Words said and written", did("speaking"), "var(--a-use)"],
     ["Listening", Math.max(did("listening"), songsPlayedToday()), "var(--a-songs)"]];
-  card.innerHTML = `<span class="num">today</span><div class="ic">${icon("bolt")}</div>` +
+  const seconds = secondsOf(timeDays().get(todayStr()));
+  card.innerHTML = `<span class="num">${seconds >= 60 ? timeText(seconds) : "today"}</span><div class="ic">${icon("bolt")}</div>` +
     `<div class="k">Today so far</div><ul>` + rows.map(([name, n, colour]) =>
       `<li class="${n ? "" : "zero"}"><i style="--c:${colour}"></i><span>${name}</span><b>${n}</b></li>`).join("") +
     "</ul>";
@@ -3896,7 +4109,8 @@ function home() {
   show([top, head, asked, grid,
         ...(extras.length ? [sectionHead(left.length ? "Extra, if you like" : "More, if you like"), extraTiles(extras)] : []),
         ...(finished.children.length ? [sectionHead("Done today"), finished] : []),
-        ...(!studyMinutes() ? [el("div", "muted turn-note", `Your words take all ${dayMinutes()} minutes, so every study is an extra.`)]
+        ...(!turnsChosen() ? [el("div", "muted turn-note", "Today asks for words only: you removed the studies in Settings.")]
+          : !studyMinutes() ? [el("div", "muted turn-note", `Your words take all ${dayMinutes()} minutes, so every study is an extra.`)]
           : coming.some(day => day.ids.length < 5) ? [sectionHead("The next days"), dayStrip(coming),
           el("div", "muted turn-note", names.length ? `Done ahead of its day: ${names.join(", ")}.` : "An extra you do now leaves the days to come.")] : []),
         weekStrip(days)], tabBar("home"));
@@ -3939,17 +4153,20 @@ function studyScreen() {
     ["write", "Sentences", "Put words in order", "var(--a-practice)", sentencePracticeScreen],
     ["mic", "Say & write", ownWords().length ? `${howMany(ownWords().length, "word", "words")} used in your sentences` : "Your words, in your own sentences",
      "var(--a-use)", () => sayWriteScreen()],
-    ["file", "Write a text", storiesDone().length ? `${howMany(storiesDone().length, "text", "texts")} written` : "A story with words of one topic",
+    ["file", "Writing", storiesDone().length ? `${howMany(storiesDone().length, "text", "texts")} written` : "A story with words of one topic",
      "var(--a-use)", () => storyScreen()],
     ["play", "Free practice", "Any words, any game", "#ffd166", practiceScreen],
     ["verbs", "Conjugation", "Every person, every tense", "var(--a-grammar)", () => conjugationScreen()],
     ["table", "Grammar tables", "Every rule in colour", "var(--a-grammar)", grammarTablesScreen],
     ["plus", "Add words", "Browse suggestions or add your own", "var(--a-words)", discoverWordsScreen]
   ]) {
-    const tile = button(`<span class="sic">${icon(id)}</span><b>${label}</b><small>${esc(line)}</small>`, "stile", go);
+    const out = { read: "reading", music: "listening", video: "listening", write: "sentences", mic: "use", file: "text", grammar: "grammar" }[id];
+    const off = !!out && !studyOn(out) && (out !== "grammar" || !studyOn("review"));
+    const tile = button(`<span class="sic">${icon(id)}</span><b>${label}</b><small>${off ? "Not on Today" : esc(line)}</small>`, "stile" + (off ? " off" : ""), go);
     tile.style.setProperty("--c", colour);
     grid.appendChild(tile);
   }
+  grid.append(...grid.querySelectorAll(".off"));
   show([pageHead("Study", "Everything there is to learn. Whatever you choose counts for today, or ahead for the next days."),
         grid], tabBar("study"));
   // the next text and lesson are named once they have loaded
@@ -4181,6 +4398,7 @@ function comeBack(card, tag) {
 // words were being learnt, or to the free-practice menu
 let quitTo = null;
 function start(kind) {
+  studying(kind && kind.newWords ? "new" : "words");
   filter = kind;
   if (kind && kind.learn) addTextWords(kind.learn.book, kind.learn.t);
   queue = tapsFirst(buildQueue(kind));
@@ -5746,7 +5964,7 @@ function learnQueue(book, t) {
 }
 
 function learnFirst(book, t, words, options) {
-  setProgress("", 0); chrome(false);
+  studying("reading", t.id); setProgress("", 0); chrome(false);
   words = words || textWords(book, t, cardIndex());
   const pct = Math.round(100 * words.share);
   const target = Math.ceil(words.total * OPEN_AT - 1e-9);
@@ -5885,7 +6103,7 @@ async function readScreen(view) {
 }
 
 function readText(book, t, { grammarTopic } = {}) {
-  setProgress("", 0); chrome(false);
+  studying("reading", t.id); setProgress("", 0); chrome(false);
   if (!readSession || readSession.t !== t) readSession = { t, recall: {}, answers: [] };
   if (grammarTopic) readSession.grammar = { enabled: true, topic: grammarTopic };
   const grammar = readSession.grammar ||= { enabled: false, topic: "" };
@@ -7159,6 +7377,7 @@ async function openSong(record, { gapMode } = {}) {
   const videoLink = record.link || (isTikTok ? `https://www.tiktok.com/@/video/${record.video}`
     : isX ? `https://x.com/i/status/${record.video}` : `https://www.youtube.com/watch?v=${record.video}`);
   if (!isVideo) rememberSong(record);
+  studying("listening", record.id);
   const lang = speechLang() || book?.lang || "";
   const { lines, timed } = lyricLines(record);
   const cues = new Map();
@@ -7710,7 +7929,7 @@ async function openSong(record, { gapMode } = {}) {
     const tickAt = performance.now();
     const playerState = videoReady ? videoState() : null;
     if (heardAt && (videoReady ? playerState === PLAYER_STATE.PLAYING : start !== null))
-      heard += Math.min(1, (tickAt - heardAt) / 1000);
+      { heard += Math.min(1, (tickAt - heardAt) / 1000); clockTouch(); }
     heardAt = tickAt;
     // a minute counts, or the whole of a video shorter than that (most TikToks)
     let enough = isX ? Math.min(60, Math.max(8, lastLineAt)) : 60;
@@ -10840,6 +11059,14 @@ const TR_SAY = ["-m", "-n", "", "-z or -k", "-z"];
 // loans that take front endings after a back vowel
 const TR_FRONT = new Set(words1("saat harf hal rol gol kalp festival alkol kontrol petrol hayal ideal normal dikkat seyahat hakikat tabiat ihtimal misal meşgul usul sanat hat emlak terminal sinyal santral itfaiye kabul mahsul"));
 
+// a Turkish stem and what endings make of it: kitap, kitab-; başla-, başl-; şehir, şehr-
+function trRoots(stem) {
+  const roots = [stem];
+  if (/[kpçt]$/.test(stem)) roots.push(stem.slice(0, -1) + (stem.endsWith("nk") ? "g" : { k: "ğ", p: "b", ç: "c", t: "d" }[stem.at(-1)]));
+  if (/[ae]$/.test(stem)) roots.push(stem.slice(0, -1));
+  if (/[^aeıioöuü][ıiuü][^aeıioöuü]$/.test(stem)) roots.push(stem.slice(0, -2) + stem.at(-1));
+  return roots;
+}
 /* The words the app knows, by form: from the texts, the word list and the verb tables. */
 function sentenceKit(lang, book, verbs, cards) {
   const lemmas = new Map(), known = new Set(), folded = new Map(), tenses = new Map();
@@ -10878,7 +11105,7 @@ function sentenceKit(lang, book, verbs, cards) {
   });
   const pos = lemma => (dict[lemma] || [])[1] || "";
   const only = (word, kind) => { const all = lemmas.get(word); return !!all && [...all].every(l => kind.test(pos(l))); };
-  const stems = new Set();
+  const stems = new Set(), roots = new Map();
   regular = true;
   if (lang === "it") for (const lemma of Object.keys(dict)) {
     // the regular forms of each verb, and the endings of nouns and adjectives
@@ -10905,12 +11132,12 @@ function sentenceKit(lang, book, verbs, cards) {
   } else for (const lemma of Object.keys(dict)) {
     const w = low(lemma), stem = /verb$/.test(pos(lemma)) && !/adverb/.test(pos(lemma)) ? w.replace(/m[ae]k$/, "") : w;
     if (stem.length < 2) continue;
-    stems.add(stem);
-    if (/[kpçt]$/.test(stem)) stems.add(stem.slice(0, -1) + { k: "ğ", p: "b", ç: "c", t: "d" }[stem.at(-1)]);
-    if (/[ae]$/.test(stem)) stems.add(stem.slice(0, -1));
-    if (/[^aeıioöuü][ıiuü][^aeıioöuü]$/.test(stem)) stems.add(stem.slice(0, -2) + stem.at(-1));      // şehir, şehri
+    for (const root of trRoots(stem)) {
+      stems.add(root);
+      if (!w.includes(" ")) (roots.get(root) || roots.set(root, new Set()).get(root)).add(lemma);
+    }
   }
-  return { lang, dict, lemmas, known, core, folded, tenses, verbForms, pos, only, low, stems };
+  return { lang, dict, lemmas, known, core, folded, tenses, verbForms, pos, only, low, stems, roots };
 }
 /* Whether the word is in the sentence in any of its forms: cucino for
    cucinare, gidiyorum for gitmek, vado for andare. */
@@ -11228,36 +11455,222 @@ function wordsToUse(n = USE_WORDS) {
   };
   const pick = list => list.filter(card => !wrote(card)).map(card => [rank(card), card])
     .sort(([a], [b]) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1; return 0; }).map(([, card]) => card);
-  const ready = pick(cards.filter(usedWell)).slice(0, n);
+  let list = pick(cards.filter(usedWell));
+  // among the next two dozen, those with a sentence the learner can say
+  if (sayReady() && ownKit.kit) {
+    const book = books[speechLang()];
+    const rows = list.slice(0, 24).map(card => [doneToday(ownRecord(card)?.said) ? 0 : card.stage === 3 && due(card) ? 1 : sentencesWith(card, book, 1)[0]?.fits ? 2 : 3, card]);
+    list = rows.sort((a, b) => a[0] - b[0]).map(([, card]) => card);
+  }
+  const ready = list.slice(0, n);
   return ready.length >= n ? ready
     : [...ready, ...pick(cards.filter(card => card.stage === 2 && mbox(card) >= 3 && mbox(card) < 5)).slice(0, n - ready.length)];
 }
-/* A sentence of the word with its English, short enough to say in one go:
-   from the card, else from the app's texts. */
-function sentencesWith(card, book, most = 4) {
-  const out = [], seen = new Set();
-  const add = (it, en) => { const key = norm(it); if (it && !seen.has(key)) { seen.add(key); out.push({ it: it.trim(), en: (en || "").trim() }); } };
-  for (const row of card.sentences || []) if (row.it) add(row.it, row.en);
-  const key = wordKey(card.w), lemma = book && Object.keys(book.dict).find(l => wordKey(l) === key);
-  if (lemma) for (const t of book.texts) {
-    if (out.length >= most + 8) break;
-    if (!Object.values(t.words || {}).includes(lemma)) continue;
-    const hit = occurrence(book, t, lemma);
-    if (!hit) continue;
-    // several sentences kept as one: only the one with the word, when the English divides the same way
-    const parts = text => text.split(/(?<=[.!?…]["”’»]?)\s+(?=[\p{Lu}"“‘«])/u), mine = parts(hit.sentence), theirs = parts(hit.sentenceEn || "");
-    const k = mine.findIndex(part => part.includes(hit.token));
-    if (mine.length > 1 && mine.length === theirs.length && k >= 0) add(mine[k], theirs[k]);
-    else add(hit.sentence, hit.sentenceEn);
+/* ---- the sentences a learner can say
+   A sentence is asked for in English only when the learner could make it in
+   the language: its endings and tenses belong to lessons already learned, one
+   word of it at most is new, and it is short. `sayNeed` finds the lesson a
+   sentence needs. The sentences come from vocabulary/say.json (short
+   everyday ones written for this), the grammar exercises and the texts. */
+const SAY_BEYOND = 99;                     // a form no lesson teaches
+// by the number of words: the lesson from which a sentence is not too long
+const SAY_LENGTH = { tr: [1, 1, 1, 4, 12, 22, 29, 33, 38, 40], it: [1, 1, 1, 1, 5, 12, 22, 30, 42, 54] };
+const sayLong = (lang, n) => SAY_LENGTH[lang]?.[n] || SAY_BEYOND;
+/* The learner's level as a lesson's number: the last one learned. Without
+   lessons (or with few, as when Grammar is removed) the words met say it. */
+function sayLevel(lang = speechLang()) {
+  const topics = (grammarData.index?.topics || []).filter(entry => entry.language === lang && entry.status === "ready");
+  const learned = topics.filter(entry => grammarProgressOf(entry.id)?.completed_at).map(entry => entry.sequence);
+  const met = state.cards.filter(card => card.stage).length;
+  const byWords = learned.length && studyOn("grammar") ? 0 : met < 100 ? 8 : met < 250 ? 16 : met < 500 ? 20 : met < 900 ? 26 : 32;
+  const last = Math.max(0, ...learned);
+  return { lesson: Math.max(last, byWords) + (learned.length && learned.length === topics.length ? 6 : 0), last: last >= byWords ? last : 0 };
+}
+/* ---- Turkish: a word is a root with endings, and each ending has its lesson */
+const TR_WORD = new Map(Object.entries({ bu: 7, şu: 7, o: 7, ben: 6, sen: 6, biz: 8, siz: 8, onlar: 8, bunlar: 8, şunlar: 8, değil: 11, kim: 13, ne: 13, hangi: 13, neden: 13, nasıl: 13, kaç: 13,
+  nerede: 14, burada: 14, orada: 14, şurada: 14, var: 15, yok: 15, çünkü: 18, nereye: 24, nereden: 24, buraya: 22, oraya: 22, buradan: 23, oradan: 23, ile: 25, için: 22, kadar: 22, gibi: 16,
+  bana: 22, sana: 22, adın: 1, adım: 1, kişilik: 1, diliyorum: 18, ise: 99, ki: 99, diye: 99, eğer: 99, göre: 33, rağmen: 99 }));
+const TR_PRONOUN = [[/^(?:ben|sen|on|biz|siz|onlar|bun|şun|bunlar|şunlar)(?:im|in|un|ın)$/, 16], [/^(?:ben|sen|on|biz|siz|onlar|bun|şun|bunlar|şunlar)[iuı]$/, 21],
+  [/^(?:on|biz|siz|onlar|bun|şun|bunlar|şunlar)[ae]$/, 22], [/^(?:ben|sen|on|biz|siz|onlar|bun|şun)[dt][ae]$/, 14], [/^(?:ben|sen|on|biz|siz|onlar|bun|şun)[dt][ae]n$/, 23],
+  [/^(?:benim|senin|onun|bizim|sizin|onlar|bunun|şunun)l[ae]$/, 25]];
+const TR_VERB_ENDS = [[/^[ıiuü]?yor(?:um|sun|uz|sunuz|lar)?$/, 18], [/^m[ıiuü]yor(?:um|sun|uz|sunuz|lar)?$/, 19],
+  [/^[dt][ıiuü](?:m|n|k|n[ıiuü]z|l[ae]r)?$/, 27], [/^m[ae]d[ıi](?:m|n|k|n[ıi]z|l[ae]r)?$/, 28],
+  [/^[ıiuüae]?r(?:[ıiuü]m|s[ıiuü]n|[ıiuü]z|s[ıiuü]n[ıiuü]z|l[ae]r)?$/, 31], [/^m[ae](?:m|y[ıi]z|z(?:s[ıi]n|s[ıi]n[ıi]z|l[ae]r)?)$/, 32],
+  [/^y?[ae]c[ae](?:k(?:s[ıi]n|s[ıi]n[ıi]z|l[ae]r)?|ğ[ıi][mz])$/, 33], [/^m[ae]y[ae]c[ae](?:k(?:s[ıi]n|s[ıi]n[ıi]z|l[ae]r)?|ğ[ıi][mz])$/, 34],
+  [/^m[ae]k$/, 22], [/^$/, 18], [/^y?[ıiuü]n(?:[ıiuü]z)?$/, 20]];
+// plural, whose it is, case, and "am, are, is" or "was"
+const TR_NOUN_ENDS = /^(l[ae]r)?([ıiuü]?m[ıiuü]z|[ıiuü]?n[ıiuü]z|[ıiuü]?m|[ıiuü]?n|s[ıiuü]|[ıiuü])?(n?[dt][ae]n|n?[dt][ae]|[ny]?[ae]|[ny][ıiuü]|n?[ıiuü]n|y?l[ae])?(y?[ıiuü]m|s[ıiuü]n(?:[ıiuü]z)?|y?[ıiuü]z|l[ae]r|d[ıiuü]r|y?[dt][ıiuü](?:m|n|k|n[ıiuü]z|l[ae]r)?)?$/;
+function trNounNeed(end, kind = "") {
+  if (!end) return 1;
+  // yorgunum, öğretmenim: I am; güzelsin: you are
+  if (/^(?:y?[ıiuü]m|s[ıiuü]n)$/.test(end) && (/adj/.test(kind) || !/^[ıiuü]m$/.test(end))) return 6;
+  const m = TR_NOUN_ENDS.exec(end);
+  if (!m) return SAY_BEYOND;
+  const [, many, whose, how, being] = m;
+  return Math.max(many ? 4 : 1, whose ? /^[ıiuü]$/.test(whose) && !how ? 21 : 16 : 1,
+    !how ? 1 : /[dt][ae]n$/.test(how) ? 23 : /[dt][ae]$/.test(how) ? 14 : /l[ae]$/.test(how) ? 25 : /[ae]$/.test(how) ? 22 : /n$/.test(how) ? 16 : 21,
+    !being ? 1 : /^y?[dt][ıiuü]/.test(being) && !/r$/.test(being) ? 28 : 8);
+}
+function trWordNeed(kit, x) {
+  const w = x.w, name = x.w.indexOf("'");
+  if (name > 0) return { need: Math.max(trNounNeed(w.slice(name + 1)), 14), lemma: "" };
+  if (TR_WORD.has(w)) return { need: TR_WORD.get(w), lemma: "" };
+  if (/^m[ıiuü](?:y[ıiuü][mz]|s[ıiuü]n(?:[ıiuü]z)?)?$/.test(w)) return { need: 12, lemma: "" };
+  const pronoun = TR_PRONOUN.find(([form]) => form.test(w));
+  if (pronoun) return { need: pronoun[1], lemma: "" };
+  // where the texts name the word, only that one: başlar is başlamak, not baş
+  const named = kit.lemmas.get(w);
+  let best = null;
+  const take = (need, lemma) => { if (named && !named.has(lemma)) return; if (!best || need < best.need) best = { need, lemma }; };
+  for (const lemma of kit.lemmas.get(w) || []) if (kit.low(lemma) === w) take(1, lemma);
+  if (best && !/verb$/.test(kit.pos(best.lemma).replace("adverb", ""))) return best;
+  for (let n = w.length; n > 0; n--) {
+    const root = w.slice(0, n), end = w.slice(n);
+    // yemek and demek: ye-, but yiyor
+    const eat = /^y[ei]$/.test(root) ? "yemek" : /^d[ei]$/.test(root) ? "demek" : "";
+    for (const lemma of [...(eat ? [eat] : []), ...(kit.roots.get(root) || [])]) {
+      const kind = kit.pos(lemma), verb = lemma === eat || /m[ae]k$/.test(kit.low(lemma)) && /(?:^|[^d])verb/.test(kind);
+      if (!verb) take(trNounNeed(end, kind), lemma);
+      else if (root.endsWith("i") && lemma === eat ? /^yor/.test(end) : true) for (const [form, need] of TR_VERB_ENDS) if (form.test(end)) { take(need, lemma); break; }
+    }
   }
-  if (card.ex) add(card.ex, "");
-  // a whole plain sentence before a notice, a timetable or half a dialogue
-  const kit = ownKit?.kit, size = row => row.it.split(/\s+/).length;
-  const verb = row => !kit || sentenceTokens(kit, row.it).some(x => kit.tenses.has(x.w) || kit.verbForms.has(x.w) || (kit.lemmas.has(x.w) && kit.only(x.w, /(?:^|[^d])verb$/)) || (kit.lang === "tr" && TR_ENDS.some(([end]) => end.test(x.w))));
-  const fit = row => (row.en ? 0 : 40) + (size(row) > 14 ? size(row) : 0) + (size(row) < 4 ? 12 : 0) + (/[:–·\d]/.test(row.it) ? 15 : 0) +
-    (/[«“‘]/.test(row.it) ? 4 : 0) + (/[.!?]$/.test(row.it) ? 0 : 6) + (verb(row) ? 0 : 20);
-  const rows = out.map(row => [fit(row), row]).sort((a, b) => a[0] - b[0]);
-  return rows.filter(([n]) => n <= rows[0][0] + 10).map(([, row]) => row).slice(0, most);
+  if (best && best.need < SAY_BEYOND) return best;
+  return /^\p{Lu}/u.test(x.raw) ? { need: 1, lemma: "" } : { need: SAY_BEYOND, lemma: best?.lemma || w };
+}
+/* ---- Italian: each lesson says how its grammar shows in a text */
+const IT_VERB_LESSONS = new Set([8, 10, 13, 14, 15, 16, 17, 18, 21, 22, 23, 29, 30, 31, 33, 34, 35, 43, 44, 45, 46, 48]);
+function itNeed(kit, text, words) {
+  const book = books.it, t = { p: [[[text, ""]]], words };
+  if (!book) return SAY_BEYOND;
+  let need = 1;
+  const seen = [];
+  for (const entry of (grammarData.index?.topics || [])) {
+    // often and politeness are words, not forms; 32, 36 and 37 repeat others
+    if (entry.language !== "it" || !entry.reading || entry.reading.first || [9, 26, 32, 36, 37].includes(entry.sequence)) continue;
+    const hits = grammarHits(book, t, entry.reading).filter(([, , from]) => !(entry.sequence === 19 && /^per (?:favore|esempio)/.test(kit.low(text.slice(from)))));
+    if (!hits.length) continue;
+    need = Math.max(need, entry.sequence);
+    if (IT_VERB_LESSONS.has(entry.sequence)) seen.push(...hits.map(([, , from, to]) => [from, to]));
+  }
+  // a verb in a form that no lesson found
+  for (const x of sentenceTokens(kit, text)) {
+    const w = x.w.replace(/'$/, ""), lemma = words[w];
+    if (!lemma || seen.some(([from, to]) => x.at < to && x.end > from) || !/^(?:reflexive )?verb$/.test(kit.pos(lemma)) || kit.lemmas.get(w)?.size > 1) continue;
+    // è chiuso: a state, not a past; piove, vince: regular in the present
+    const now = kit.verbForms.get(w)?.lemma === lemma || (kit.tenses.get(w) || []).some(form => form.verb.lemma === lemma && form.tense === "present");
+    need = Math.max(need, w === kit.low(lemma) ? 18 : lemma === "essere" && /^(?:sono|sei|è|siamo|siete)$/.test(w) ? 8 : lemma === "avere" && now ? 10
+      : now ? /are$/.test(lemma) ? 14 : /ere$/.test(lemma) ? 15 : 17 : SAY_BEYOND);
+  }
+  return need;
+}
+const sayNeeds = new Map();                // sentence → { need, words }
+/* The lesson a sentence needs, and its words by their dictionary form. */
+function sayNeed(kit, text, tags = null) {
+  const key = `${kit.lang}|${text}`;
+  if (sayNeeds.has(key)) return sayNeeds.get(key);
+  const tokens = sentenceTokens(kit, text), size = tokens.filter(x => !x.w.endsWith("'")).length;
+  let need = sayLong(kit.lang, size);
+  const words = {};
+  // an expression of several words is known whole: hafta sonu, maden suyu
+  const whole = new Set((tags || []).filter(tag => tag.includes(" ")).flatMap(tag => kit.low(tag).split(" ")));
+  if (kit.lang === "tr") tokens.forEach((x, i) => {
+    const got = whole.has(x.w) ? { need: 1, lemma: "" } : trWordNeed(kit, x);
+    need = Math.max(need, got.need, /m[ae]k$/.test(x.w) && tokens[i + 1]?.w === "için" ? SAY_BEYOND : 1);
+    if (got.lemma) words[x.w] = got.lemma;
+  });
+  else {
+    for (const x of tokens) {
+      const w = x.w.replace(/'$/, ""), all = [...kit.lemmas.get(w) || []];
+      if (all.length) words[w] = (tags && all.find(lemma => tags.includes(lemma))) || all[0];
+      else if (!kit.known.has(w) && !/^\p{Lu}/u.test(x.raw)) need = SAY_BEYOND;
+    }
+    need = Math.max(need, itNeed(kit, text, words));
+  }
+  const got = { need, words: tags || [...new Set(Object.values(words))] };
+  sayNeeds.set(key, got);
+  return got;
+}
+/* What the sentences are taken from, by dictionary form; ready once loaded. */
+const SAY_ASSET = "vocabulary/say.json?v=1";
+let sayBank = null;                        // { languages, exercises, by: { it: Map, tr: Map } }
+let sayLoading = null;
+function readySay() {
+  sayLoading ||= Promise.all([fetch(SAY_ASSET).then(response => response.ok ? response.json() : null).catch(() => null), loadSentencePracticeData().catch(() => null)])
+    .then(([own, exercises]) => {
+      if (isRecord(own?.languages)) sayBank = { languages: own.languages, exercises: exercises?.items || [], by: {} };
+      else sayLoading = null;              // offline: tried again the next time
+    });
+  return Promise.all([sayLoading, loadBook().then(readyKit).catch(() => null), loadGrammarIndex().catch(() => null)]);
+}
+const sayReady = () => !!sayBank && ownKit?.lang === speechLang() && !!grammarData.index;
+function sayRows(kit) {
+  if (!sayBank) return new Map();
+  if (sayBank.by[kit.lang]) return sayBank.by[kit.lang];
+  const by = sayBank.by[kit.lang] = new Map();
+  const add = (lemma, row) => { const key = wordKey(lemma); (by.get(key) || by.set(key, []).get(key)).push(row); };
+  for (const [it, en, words] of sayBank.languages[kit.lang] || []) {
+    const tags = words.split("|");
+    tags.forEach((lemma, i) => add(lemma, { it, en, tags, from: i ? 1 : 0 }));
+  }
+  for (const item of sayBank.exercises) {
+    if (item.language !== kit.lang || !item.target || !item.meaning_en) continue;
+    const row = { it: item.target, en: item.meaning_en, from: 1 };
+    const lemmas = new Set(sentenceTokens(kit, item.target).flatMap(x => kit.lang === "tr" ? [trWordNeed(kit, x).lemma] : [...kit.lemmas.get(x.w.replace(/'$/, "")) || []]));
+    for (const lemma of lemmas) if (lemma) add(lemma, row);
+  }
+  return by;
+}
+/* The sentences of a word, those the learner can say first: { it, en, fits,
+   extra: its new words }. Without the word lists (another language) the
+   card's own, the shortest first. */
+function sentencesWith(card, book, most = 4) {
+  const kit = ownKit?.lang === speechLang() ? ownKit.kit : null, rows = [], seen = new Set(), key = wordKey(card.w);
+  const add = row => { const same = norm(row.it || ""); if (same && !seen.has(same)) { seen.add(same); rows.push({ ...row, it: row.it.trim(), en: (row.en || "").trim() }); } };
+  if (kit) for (const row of sayRows(kit).get(key) || []) add(row);
+  for (const row of card.sentences || []) add({ it: row.it, en: row.en, from: 2 });
+  const lemma = book && Object.keys(book.dict).find(l => wordKey(l) === key);
+  let found = 0;
+  if (lemma) for (const t of book.texts) {
+    if (found >= 24) break;
+    const forms = new Set(Object.entries(t.words || {}).filter(([, of]) => of === lemma).map(([form]) => form.toLocaleLowerCase(book.lang)));
+    if (!forms.size) continue;
+    for (const para of t.p) for (const [text, en] of para) {
+      // several sentences kept as one: each on its own, when the English divides the same way
+      const parts = s => (s || "").split(/(?<=[.!?…]["”’»]?)\s+(?=[\p{Lu}"“‘«])/u), mine = parts(text), theirs = parts(en), apart = mine.length === theirs.length;
+      for (const [k, part] of (apart ? mine : [text]).entries()) {
+        if (!(part.toLocaleLowerCase(book.lang).match(/\p{L}+(?:['’]\p{L}+)?/gu) || []).some(w => forms.has(w) || forms.has(w.replace(/^.*['’]/, "")))) continue;
+        add({ it: part, en: apart ? theirs[k] : en, from: 3 }); found++;
+      }
+    }
+  }
+  if (card.ex) add({ it: card.ex, en: "", from: 2 });
+  const level = kit ? sayLevel().lesson : 0, met = kit ? metWords() : null;
+  const plain = row => (row.en ? 0 : 60) + (/[:–·\d]/.test(row.it) ? 20 : 0) + (/[«“‘"]/.test(row.it) ? 12 : 0) + (/[.!?]$/.test(row.it) ? 0 : 12);
+  const scored = rows.map(row => {
+    const size = row.it.split(/\s+/).length;
+    if (!kit) return [plain(row) + size, { ...row, fits: size <= 8 && !!row.en, extra: [] }];
+    const { need, words } = sayNeed(kit, row.it, row.tags);
+    const extra = words.filter(w => wordKey(w) !== key && !met.has(wordKey(w)) && /noun|verb|adj/.test(kit.pos(w).replace("adverb", "")) && !/pronoun/.test(kit.pos(w)) && !TR_WORD.has(kit.low(w)));
+    const fits = need <= level && extra.length <= 1 && !!row.en && plain(row) < 12;
+    // near the learner's level, neither baby talk nor the hardest there is
+    return [plain(row) + row.from + (fits ? Math.abs(level * 0.75 - need) * 0.2 + extra.length * 2 : 100 + need + extra.length * 6), { ...row, fits, extra }];
+  });
+  return scored.sort((a, b) => a[0] - b[0]).slice(0, most).map(([, row]) => row);
+}
+// the words met, by their key: any that left the sorting pile
+let metSeen = null;
+function metWords() {
+  const mark = `${stateKey(state)}|${state.cards.length}|${(state.reviews || []).length}|${(state.reviews || []).at(-1)?.[1] || ""}`;
+  if (metSeen?.mark === mark) return metSeen.met;
+  const met = new Set();
+  for (const card of state.cards) if (card.stage) for (const form of answerForms(card.w)) met.add(wordKey(form));
+  metSeen = { mark, met };
+  return met;
+}
+/* One of the best sentences for a round: another one on another day. */
+function sentenceToSay(card, book) {
+  const rows = sentencesWith(card, book, 3), good = rows.filter(row => row.fits);
+  return good.length ? good[Math.floor(Math.random() * good.length)] : rows[0] || null;
 }
 /* What to write about, with a way to begin; those that need a past or a
    future wait for its lesson. */
@@ -11497,11 +11910,19 @@ function mergeOwn(mine, theirs) {
 /* ---- the screens */
 let useRun = null;
 async function sayWriteScreen(options = {}) {
+  studying("use");
   useRun = null; quitTo = null; chrome(false); setProgress("", 0);
   const again = options.again;
-  const picks = wordsToUse();
   const head = pageHead("Say it and write it", "Words you know well, used in sentences: first aloud, then in writing.");
   const back = button("Back", "back", () => (returnTo || home)());
+  if (!sayReady()) {
+    // the sentences, the word lists and the lessons say what the learner can say
+    show([head, el("div", "card muted", "Choosing your sentences…")], [back]);
+    const view = screenVersion;
+    await readySay().catch(() => {});
+    if (view !== screenVersion) return;
+  }
+  const picks = wordsToUse();
   const mine = ownWords().length;
   const kept = mine ? listItem({ lead: icobox("write", "var(--a-use)"), title: "Your sentences", detail: `${howMany(mine, "word", "words")} used`,
     end: icon("chevron"), onTap: ownSentencesScreen }) : null;
@@ -11531,19 +11952,23 @@ async function sayWriteScreen(options = {}) {
   const run = part => {
     const book = books[speechLang()];
     const start = picks.filter(card => part !== "say" || !doneToday(ownRecord(card)?.said));
-    useRun = { book, picks, say: part === "say" ? start.map(card => ({ card, row: sentencesWith(card, book).slice(0, 2).sort(() => Math.random() - 0.5)[0] || null })) : [], write: picks, at: 0,
+    useRun = { book, picks, say: part === "say" ? start.map(card => ({ card, row: sentenceToSay(card, book) })) : [], write: picks, at: 0,
       ideas: useIdeas(), said: [], wrote: [], back: sayWriteScreen };
     chrome(true); quitTo = sayWriteScreen;
     useNext();
   };
   const saidAll = picks.every(card => doneToday(ownRecord(card)?.said));
   show([head, el("div", "label use-label", again ? `Another ${picks.length}` : `${picks.length === 1 ? "The word" : "The words"} now`), list,
+    saidAll || !ownKit?.kit ? null : el("div", "muted use-way", sayLevelNote()),
     early ? el("div", "muted use-way", `${early === 1 ? "One is" : `${early} are`} still at the gaps: from box 5 on more of your words are ready.`) : null,
     ...(saidAll ? [] : [el("div", "label use-label", "When you speak"), ways, wayNote]), kept],
   [back, saidAll ? null : button("Only write", "soft", () => run("write")),
     button(saidAll ? "Now write" : icon("mic") + "Start", "primary grow", () => run(saidAll ? "write" : "say"))]);
-  // the sentences come from the texts too, and the feedback needs its word list
-  loadBook().then(readyKit).catch(() => {});
+}
+function sayLevelNote() {
+  const { lesson, last } = sayLevel();
+  return last ? `The sentences to say use words you have met and the grammar of your lessons, up to lesson ${last}.`
+    : `The sentences to say are ${lesson <= 16 ? "short and simple" : "short"}, with words you have met. They grow with your grammar lessons.`;
 }
 function useNext() {
   const { say, write, at } = useRun, all = say.length + write.length;
@@ -11558,11 +11983,14 @@ function useHead(card, step, of, name) {
 function sayStep({ card, row }) {
   const run = useRun, lang = speechLang();
   const [meta, top] = useHead(card, run.at + 1, run.say.length, "Say it");
-  // without a translation there is nothing to say from: the sentence is read aloud
-  const reading = !row?.en, text = row?.it || wordText(card);
-  const ask = el("div", "sentence", esc(reading ? text : row.en));
+  // without a translation, or above the learner's level, the sentence is read aloud
+  const reading = !row?.en || !row.fits, text = row?.it || wordText(card);
+  const ask = el("div", "sentence", esc(reading ? text : row.en) + (reading && row?.en ? `<div class="muted say-means" lang="en">${esc(row.en)}</div>` : ""));
   if (reading) ask.lang = lang;
-  const task = el("div", "instruction", reading ? "Read it aloud." : `Say it in ${esc(languageName(lang))}, with <b>${esc(card.w)}</b> in it.`);
+  // the one word of it not met yet is given
+  const fresh = !reading && row.extra?.[0], meaning = fresh && shortMeaning((books[lang]?.dict[fresh]?.[0] || "").split(/[;,]/)[0], 30);
+  if (meaning) ask.appendChild(el("div", "muted say-means", `<b lang="${lang}">${esc(fresh)}</b> ${esc(meaning)}`));
+  const task = el("div", "instruction", reading ? row?.en ? "Read it aloud. It is above your lessons, so you see all of it." : "Read it aloud." : `Say it in ${esc(languageName(lang))}, with <b>${esc(card.w)}</b> in it.`);
   const status = el("div", "say-status"), result = el("div", "say-result");
   let busy = false, tries = 0, best = 0, link = "";
   const alive = () => result.isConnected && useRun === run;
@@ -11817,8 +12245,8 @@ function ownSentencesScreen() {
     [button("Back", "back", () => sayWriteScreen())]);
 }
 
-/* ------------------------------------------------------------ a whole text
-   Every few days one longer text instead of single sentences: five, seven or
+/* ---------------------------------------------------- Writing: a whole text
+   Every few days a text of one's own instead of single sentences: five, seven or
    ten words of one topic, all to be used in it. The words are ones past
    their first gaps (Level 2 from box 3 on, Writing, mastered), the strong
    ones and those due in Writing first. The app ticks off each word in any
@@ -11930,13 +12358,14 @@ const wordTally = text => (text.match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu) || [
 
 /* ---- the screens */
 function storyScreen(options = {}) {
+  studying("text");
   quitTo = null; chrome(false); setProgress("", 0);
   const back = button("Back", "back", () => (returnTo || home)());
   const topics = storyTopics(), kept = storiesDone(), lang = speechLang();
   let story = (!options.fresh && storyDraft()) || newStory();
   const mine = kept.length ? el("div", "list") : null;
   if (mine) mine.appendChild(listItem({ lead: icobox("read", "var(--a-use)"), title: "Your texts", detail: `${howMany(kept.length, "text", "texts")}, the last one ${agoDay(kept[0].done)}`, end: icon("chevron"), onTap: storiesScreen }));
-  const head = pageHead("Write a text", "Words of one topic, all in one story of your own.");
+  const head = pageHead("Writing", "Words of one topic, all in one story of your own.");
   if (!story || story.words.length < 3) return show([head, el("div", "card", "<b>Not enough words are ready yet.</b><div class=\"muted\">A text needs words you know a little already: Level 2 from box 3 on. " +
     "Keep reviewing and the first text arrives.</div>"), mine], [back, button("Your words", "primary grow", wordsHub)]);
   const card = el("div", "card story-plan");
@@ -11977,18 +12406,21 @@ function storyScreen(options = {}) {
   const every = el("div", "story-every");
   const sayWait = () => {
     const { days, nextText } = dayPlan();
-    every.replaceChildren(...(dayTexts() ? [dayStrip(days), el("div", "muted use-way", "A text comes when these days are over and it is the turn of Say & write, " +
+    every.replaceChildren(...(!studyOn("text") ? [el("div", "muted use-way", "You removed Writing from your studies, so Today does not ask for it. Write a text here whenever you like, or add it again in Settings.")]
+      : dayTexts() && !studyOn("use") ? [dayStrip(days), el("div", "muted use-way", "A text comes when it is the turn of Writing, as Say & write is not among your studies.")]
+      : dayTexts() ? [dayStrip(days), el("div", "muted use-way", "A text comes when these days are over and it is the turn of Say & write, " +
       `with a day of ${USE_WORDS} words in short sentences in between. ` + (nextText > 0 ? `The next one comes ${inDays(nextText)}, but you can write one whenever you like.`
         : nextText ? "You can write one whenever you like." : "It waits on Today until it is written."))]
-      : [el("div", "muted use-way", `A long text is an extra for you now: write one whenever you like. It comes by itself when your day leaves ${TURNS.text[3]} minutes or more for studies; now it leaves ${studyMinutes() ? `about ${Math.max(1, Math.floor(studyMinutes()))}` : "none"}.`)]));
+      : [el("div", "muted use-way", `Writing is an extra for you now: write a text whenever you like. It comes by itself when your day leaves ${TURNS.text[3]} minutes or more for studies; now it leaves ${studyMinutes() ? `about ${Math.max(1, Math.floor(studyMinutes()))}` : "none"}.`)]));
   };
   sayWait();
   show([head, card, aiRow(() => storyScreen()),
     el("div", "label use-label", "How many words"), choose(STORY_SIZES, storySize(), n => { prefs.storyWords = n; if (!story.text.trim()) { story = { ...newStory(story.topic), id: story.id, title: story.title, ask: story.ask }; paint(); } }),
-    ...(dayTexts() ? [el("div", "label use-label", "A text every"), choose(STORY_DAYS, storyDays(), n => { prefs.storyDays = n; sayWait(); })] : []), every, mine], [back, go]);
+    ...(dayTexts() && studyOn("use") ? [el("div", "label use-label", "A text every"), choose(STORY_DAYS, storyDays(), n => { prefs.storyDays = n; sayWait(); })] : []), every, mine], [back, go]);
   loadBook().then(readyKit).catch(() => {});
 }
 function writeStory(story) {
+  studying("text");
   quitTo = null; chrome(false); setProgress("", 0);
   const lang = speechLang();
   let kit = null, timer = null, kept = story.text;
@@ -12136,7 +12568,7 @@ async function finishStory(story, used) {
   show([pageHead("Well written", `${howMany(wordTally(story.text), "word", "words")}, ${used.length} of your ${story.words.length} in them.`),
     // to read aloud, the corrected text where there is one
     storyShown(story.ai?.of === story.text && story.ai.corrected ? story.ai.corrected : story.text, speechLang()),
-    moved.length ? el("div", "own-report", `<div class="own-note good">${icon("check")}<div>Counted in Writing too: ${moved.map(w => `<b>${esc(w)}</b>`).join(", ")}.</div></div>`) : null,
+    moved.length ? el("div", "own-report", `<div class="own-note good">${icon("check")}<div>Also counted for words due in the Writing box: ${moved.map(w => `<b>${esc(w)}</b>`).join(", ")}.</div></div>`) : null,
     el("div", "muted use-way", `It is kept under Your texts. ${nextText > 0 ? `On Today the next one comes ${inDays(nextText)}. ` : ""}Read this one aloud once: it is yours.`)],
   [button("Your texts", "soft", storiesScreen), button("Back to today", "primary grow", home)]);
 }
@@ -12228,7 +12660,7 @@ async function wayToAi(url) {
 }
 function aiProblem(status, data, service) {
   const said = String(data?.error?.message || ""), why = JSON.stringify(data?.error || "");
-  if (status === 401 || /API_KEY_INVALID|API key not valid|invalid_api_key/i.test(why)) return new AiTrouble("key", `${service} does not accept this key. A new key can need a minute before it works. Check it in Settings, under Writing.`);
+  if (status === 401 || /API_KEY_INVALID|API key not valid|invalid_api_key/i.test(why)) return new AiTrouble("key", `${service} does not accept this key. A new key can need a minute before it works. Check it in Settings, under Your AI teacher.`);
   if (/location is not supported|not available in your country/i.test(said)) return new AiTrouble("place", `${service}'s free use is not offered where you are.`);
   if (status === 403) return new AiTrouble("key", `${service} says this key may not be used for this. Make a new one, without limits on it.`);
   if (status === 429) return new AiTrouble("limit", "The free questions are used up for now. Try again in a few minutes, or tomorrow.");
@@ -13203,7 +13635,7 @@ async function syncReading(target, cfg) {
       if (okMediaId(id) && isRecord(st) && st.lang === videoLang && isRecord(st.lines) &&
           typeof st.at === "string") englishIn.push([id, st]);
     } else if (kind === "story") {
-      // a longer text written, corrected or removed on another device
+      // a text of one's own written, corrected or removed on another device
       const story = okStoryId(id) && isRecord(st) && st.id === id && cleanStory(st);
       if (!story) continue;
       if (!isRecord(target.stories)) target.stories = {};
@@ -13763,6 +14195,7 @@ function progressScreen() {
   boxes.appendChild(grid);
 
   show([pageHead("Progress"), stats, activityCard(days, fortnight, answered),
+        sectionHead("Time", "Every lesson", () => timeScreen()), timeCard(),
         sectionHead("Words", "All words", () => wordsScreen()), ladder, flashBoxes, boxes,
         sectionHead("Reading", "Open", () => readScreen()), readingProgress(),
         sectionHead("Grammar", "Open", grammarScreen), grammarProgress(),
@@ -13783,7 +14216,7 @@ function activityCard(days, fortnight, answered) {
   const chart = el("div", "chart chart-days");
   const detail = el("div", "day-detail");
   detail.setAttribute("aria-live", "polite");
-  const today = todayStr();
+  const today = todayStr(), times = timeDays();
   const dateOf = day => { const [y, m, d] = day.split("-").map(Number); return new Date(y, m - 1, d); };
   const parts = rec => ACTIVITY.map(([key, name]) => [name, seriesOf(rec, key)]).filter(([, n]) => n);
   let picked = null;
@@ -13792,8 +14225,7 @@ function activityCard(days, fortnight, answered) {
     chart.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === col));
     const list = parts(days.get(day));
     detail.innerHTML = `<b>${esc(dateOf(day).toLocaleDateString(undefined,
-      { weekday: "long", day: "numeric", month: "short" }))}</b> · ` +
-      (list.length ? list.map(([name, n]) => `${esc(name)} ${n}`).join(" · ") : "nothing yet");
+      { weekday: "long", day: "numeric", month: "short" }))}</b> · ` + ([times.get(day) && `<b>${timeText(secondsOf(times.get(day)))}</b>`, ...list.map(([name, n]) => `${esc(name)} ${n}`)].filter(Boolean).join(" · ") || "nothing yet");
     // and what it was: the texts, the lessons, the songs and videos
     const done = dayDone(day);
     if (!done.length) return;
@@ -13844,6 +14276,77 @@ function activityCard(days, fortnight, answered) {
   card.append(chart, detail, legend);
   pick(today, chart.lastChild);
   return card;
+}
+
+/* Time: what each study took, in the last week, month or since the clock
+   began, and how long one lesson or text takes. */
+const TIME_SPANS = [["7", "7 days"], ["30", "30 days"], ["all", "All"]];
+function timeCard() {
+  const card = el("div", "card bars");
+  const days = timeDays(), pace = studyPace();
+  const span = TIME_SPANS.some(([id]) => id === prefs.timeSpan) ? prefs.timeSpan : "7";
+  const from = span === "all" ? "" : plusDays(1 - span);
+  const used = [...days].filter(([day, time]) => day >= from && secondsOf(time));
+  const sum = {};
+  for (const [, time] of used) for (const kind of Object.keys(TIMED)) sum[kind] = (sum[kind] || 0) + (time[kind] || 0);
+  const all = secondsOf(sum);
+  card.appendChild(el("h2", "", all ? timeText(all) : "No time yet"));
+  card.appendChild(el("div", "muted", all
+    ? `${used.length === 1 ? "On 1 day" : `On ${used.length} days, about ${timeText(all / used.length)} each`}. Your day is ${dayMinutes()} minutes.`
+    : "From now on the app measures how long each study takes you, while you are using it."));
+  const pick = el("div", "segment time-span");
+  for (const [id, label] of TIME_SPANS) pick.appendChild(button(label, id === span ? "on" : "", () => { prefs.timeSpan = id; savePrefs(); card.replaceWith(timeCard()); }));
+  if (days.size) card.appendChild(pick);
+  for (const [kind, [name, colour]] of Object.entries(TIMED).sort((a, b) => (sum[b[0]] || 0) - (sum[a[0]] || 0))) {
+    if (!sum[kind]) continue;
+    const share = Math.round(100 * sum[kind] / all), one = pace.own[kind];
+    const note = !one ? "" : kind === "new" || kind === "words" ? `${kind === "new" ? "A new word" : "A review"} takes you about ${Math.max(1, Math.round(60 * one))} seconds`
+      : `${PACE_NAMES[kind][0].toUpperCase()}${PACE_NAMES[kind].slice(1)} takes you about ${howMany(Math.max(1, Math.round(one)), "minute", "minutes")}`;
+    const row = el("div", "bar-row", `<div class="bar-label"><span class="dot" style="--c:${colour}"></span>${esc(name)}` +
+      `<b>${timeText(sum[kind])}</b><small>${share}%</small></div><div class="meter"><i style="--c:${colour};width:${Math.max(1, share)}%"></i></div>` +
+      (note ? `<div class="muted bar-note">${note}</div>` : ""));
+    card.appendChild(row);
+  }
+  return card;
+}
+/* Which lessons, texts, songs and videos the time went to, the longest first. */
+async function timeScreen(kind = "grammar") {
+  chrome(false); setProgress("", 0);
+  const view0 = screenVersion;
+  const [book, index] = await Promise.all([loadBook().catch(() => null), loadGrammarIndex().catch(() => null)]);
+  if (view0 !== screenVersion) return;
+  const lang = speechLang(), sum = new Map();
+  for (const time of timeDays().values()) for (const [key, seconds] of Object.entries(time)) if (key.includes(":")) sum.set(key, (sum.get(key) || 0) + seconds);
+  const topics = (index?.topics || []).filter(entry => entry.language === lang && entry.status === "ready").sort((a, b) => a.sequence - b.sequence);
+  const checks = topics.length ? grammarChecks(topics) : [], songs = Object.values(isRecord(state.songs) ? state.songs : {}).filter(isRecord);
+  const what = {
+    grammar: id => {
+      const entry = topics.find(topic => topic.id === id), check = checks.find(row => row.id === id);
+      if (check) return { title: `${check.name}: ${check.title}`, detail: grammarCheckOf(id)?.attempts ? "taken" : "not finished yet", go: () => { grammarBackTo = again; grammarCheckScreen(check); } };
+      return entry && { title: `${entry.sequence}. ${entry.title_target}`, detail: grammarProgressOf(id)?.completed_at ? `${entry.title_en} · learned` : `${entry.title_en} · not finished yet`,
+        go: () => { grammarBackTo = again; grammarTopicScreen(entry); } };
+    },
+    reading: id => {
+      const text = book?.texts.find(row => row.id === id), done = reading().done[id];
+      return text && { title: text.title, detail: `${text.level} · ${done ? done.total ? `${done.score} of ${done.total} questions right` : "read" : "not finished yet"}`, go: () => openText(book, text) };
+    },
+    listening: id => {
+      const song = songs.find(row => String(row.id) === id);
+      return song && { title: song.track || (okVideoId(song.id) ? "A video" : "A song"), detail: [song.artist, `${songPercent(song)}% learned`].filter(Boolean).join(" · "), go: () => openPlayed(song) };
+    }
+  };
+  const again = () => timeScreen(kind), kinds = [["grammar", "Lessons"], ["reading", "Texts"], ["listening", "Listening"]];
+  const tabs = el("div", "segment");
+  for (const [id, label] of kinds) tabs.appendChild(button(label, id === kind ? "on" : "", () => timeScreen(id)));
+  const list = el("div", "list"), rows = [...sum].filter(([key]) => key.startsWith(`${kind}:`)).sort((a, b) => b[1] - a[1]);
+  for (const [key, seconds] of rows) {
+    const row = what[kind](key.slice(kind.length + 1));
+    if (row) list.appendChild(listItem({ lead: icobox(TURNS[kind][1], TURNS[kind][2]), title: esc(row.title), detail: esc(row.detail),
+      end: `<b class="time-end">${timeText(seconds)}</b>`, onTap: () => { returnTo = again; row.go(); } }));
+  }
+  show([pageHead("Time", "What each one took you, all days together."), tabs,
+    list.children.length ? list : el("div", "card muted", `Nothing measured yet. Open ${{ grammar: "a lesson", reading: "a text", listening: "a song or a video" }[kind]} and its time stands here.`)],
+    [button("Back", "back", progressScreen)]);
 }
 
 const pct = (right, done) => done ? `${Math.round(100 * right / done)}%` : "–";
@@ -14162,7 +14665,7 @@ function dayDone(day) {
 }
 
 function sortingScreen() {
-  chrome(false);
+  studying("new"); chrome(false);
   const waiting = state.cards.filter(c => !c.stage && !c.suspended);
   const facet = field => {
     const counts = new Map();
@@ -14282,8 +14785,10 @@ function settingsScreen() {
   dayRow.appendChild(listItem({ lead: icobox("bolt", "var(--a-new)"), title: `${dayMinutes()} minutes a day`,
     detail: `${howMany(newWordsPerDay(), "new word", "new words")} and ${dayReviews()} reviews; studies in the time left`, end: icon("chevron"), onTap: () => dayScreen(settingsScreen) }));
   nodes.push(sectionHead("Your day"), dayRow);
+  if (state && state.cards && state.cards.length) nodes.push(sectionHead("Your studies"),
+    el("div", "muted use-way", `What Today asks for in ${esc(languageName(lang) || "this language")}. What you remove stays under Study.`), studiesCard());
   nodes.push(sectionHead("Today's words"), daily);
-  nodes.push(sectionHead("Writing"), aiRow(settingsScreen));
+  nodes.push(sectionHead("Your AI teacher"), aiRow(settingsScreen));
   nodes.push(sectionHead("Songs and videos"), englishRow(settingsScreen));
 
   if (speech) {
@@ -14575,6 +15080,7 @@ function grammarChartList(lang, index) {
   return tables;
 }
 async function grammarTablesScreen() {
+  studying("practice");
   grammarRun = null; quitTo = null; grammarBackTo = null; chrome(false); setProgress("", 0);
   const lang = speechLang();
   show([pageHead("Grammar tables", "Loading the tables…")], [button("Back", "back", goBack)]);
@@ -15564,6 +16070,7 @@ async function grammarScreen() {
 }
 
 async function grammarTopicScreen(entry, suppliedTopic) {
+  studying("grammar", entry.id);
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
   show([pageHead(entry.title_target, "Loading lesson…")], [button("Back", "back", grammarBackTo || grammarScreen)]);
   const view = screenVersion;
@@ -16727,6 +17234,7 @@ function grammarMissedReview(missed, exerciseOf, topicOf) {
    slip, as planned; more, it comes back tomorrow. Mixed practice is the same
    over the lessons learned, and moves no date. */
 async function grammarReviewScreen() {
+  studying("review");
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
   const back = grammarBackTo || grammarScreen;
   show([pageHead("Grammar review", "Loading…")], [button("Back", "back", back)]);
@@ -16761,6 +17269,7 @@ function grammarMixedPractice(learned) {
   return grammarMixedStart(shuffle(learned).slice(0, GRAMMAR_REVIEW_MAX), true);
 }
 async function grammarMixedStart(entries, practice, check = null) {
+  studying(check ? "grammar" : practice ? "practice" : "review", check ? check.id : "");
   const title = check ? check.name : practice ? "Mixed practice" : "Grammar review";
   show([pageHead(title, "Getting the questions ready…")], []);
   const view = screenVersion;
@@ -16856,6 +17365,7 @@ function grammarMixedSummary() {
    once its lessons are learned. A challenge takes 2–4 questions from each
    of its five lessons and one from each of up to ten learned before them. */
 function grammarCheckScreen(check) {
+  studying("grammar", check.id);
   grammarRun = null; quitTo = null; chrome(false); setProgress("", 0);
   const back = grammarBackTo || grammarScreen;
   const status = grammarCheckStatus(check), record = grammarCheckOf(check.id);
@@ -17020,6 +17530,8 @@ function infoScreen() {
     ["Get one collection", "Download it from Sync or load an exported file. Each language keeps its own words and progress."],
     ["Learn a few new words a day", "The first quest takes 1 to 10 words still to sort (you choose how many), one topic at a time, with words you added yourself first. Choose before seeing the meaning: known words go to Level 2, nearly known words to flashcard box 5, new words to flashcard box 1, and those come back once as a flashcard at the end of the round. On a day with more than 60 words to review they rest, so the words you have met come first; New words then stands among the extras."],
     ["Say how long a day is", "Choose the minutes (10 to 45), the new words (1 to 10) and the words to review (5 to 30): the button under Today's quests, or Settings. The words take their minutes first, and the studies fill what is left. They take turns: a lesson with its test, a text that uses that grammar, sentences with it, three words said and written, and a song or video, then the next lesson. After a longer day the next is shorter. One new word a day needs about six reviews a day."],
+    ["Choose your studies", "Under Settings › Your studies, remove what does not suit you now and add it back when it does. Today leaves out what you removed and gives its minutes to the others; it all stays under Study. Each language has its own choice."],
+    ["Your own times count", "While a study is open and in use, the app takes its time. Progress › Time shows how long each study, lesson, text and song took you. After a few of them the plan uses your own times, so a day is as long as you chose whether you are quick or slow."],
     ["Do more when you have time", "What is not asked for today stands on Today as small cards. One you do now leaves the days to come, and The next days shows the new order. A study you skip waits until it is done; nothing piles up. Next in the dock starts the quest still to do, then the extra whose turn comes next. What you pick under Study counts the same way."],
     ["Do what is due", "A due date is a local calendar date. Start session takes the oldest due words first, each topic's words together; Sort & filter on the Words page picks the order, boxes and topics. Either way a missed word comes back at the end of the session as practice, and its box keeps the first answer."],
     ["Read when a text opens", "A text opens after you have met 80% of its mapped words. Meeting a word once is enough; it does not need to be mastered."],
@@ -17119,12 +17631,12 @@ function infoScreen() {
   nodes.push(sectionHead("Say it and write it"));
   const using = el("div", "card guide-steps");
   for (const [title, detail] of [
-    ["Said aloud", "You see a sentence of the word in English and say it. Check me: the phone writes down what it hears, and the words that came through turn green. It shows if you can be understood, not a perfect accent. Where the phone cannot do that (an app on the iPhone's Home Screen often cannot), the app records you instead, and you compare."],
+    ["Said aloud", "You see a sentence of the word in English and say it. The sentences keep to the grammar of the lessons you learned and to words you have met, at most one new word, which is shown; they grow with your lessons. One that is still too hard is only read aloud. Check me: the phone writes down what it hears, and the words that came through turn green. It shows if you can be understood, not a perfect accent. Where the phone cannot do that (an app on the iPhone's Home Screen often cannot), the app records you instead, and you compare."],
     ["Written", "Your own sentence with the word. In Italian and Turkish the app looks at the letters, the endings, the verb with its pronoun and the time words (yesterday, tomorrow), in Italian the articles too. It says what to change and why."],
     ["What it cannot see", "Everything else: nothing marked does not mean perfect. What does it say in English? sends your sentence to a free translation service, only when you tap it, and shows what a reader understands. Sentences that are surely right stand below, to compare."],
-    ["A whole text", "Some days Today asks for one longer text instead: 5, 7 or 10 words of one topic, all in one story. The words tick themselves off as you use them, in any form. A word you do not know can stand in English in [brackets]. You choose how often under Study › Write a text."],
-    ["When a long text comes", "When your day leaves 10 minutes or more for the studies, Say & write is sometimes a long text: once the days you chose (2, 3 or 7) are over and you wrote three words in short sentences in between. The text waits for you until it is written. With less time it is an extra."],
-    ["The AI teacher", "With a free key of your own from Google AI Studio, an AI corrects what you wrote, says why for each mistake, and names what to practise. Short sentences are checked by themselves, all in one question when a round ends; a long text when you tap Check my text. The key stays on this device. With a free key Google may use what is sent, so write nothing private. Without a key, Copy it for an AI chat gives you a text with the question ready to paste."],
+    ["Writing", "On some days Today asks for a text of your own instead: 5, 7 or 10 words of one topic, all in one story. The words tick themselves off as you use them, in any form. A word you do not know can stand in English in [brackets]. You choose how often under Study › Writing."],
+    ["When Writing comes", "When your day leaves 10 minutes or more for the studies, Writing sometimes takes the turn of Say & write: once the days you chose (2, 3 or 7) are over and you wrote three words in short sentences in between. The text waits for you until it is written. With less time it is an extra."],
+    ["The AI teacher", "With a free key of your own from Google AI Studio, an AI corrects what you wrote, says why for each mistake, and names what to practise. Short sentences are checked by themselves, all in one question when a round ends; a text of your own when you tap Check my text. The key stays on this device. With a free key Google may use what is sent, so write nothing private. Without a key, Copy it for an AI chat gives you a text with the question ready to paste."],
     ["Your sentences", "The last five of each word are kept with their corrections and sync with your other devices. Sentences the AI has not read yet can be checked there. Tap one's speaker to hear it, put right, or its cross to remove it."]
   ]) using.appendChild(el("div", "guide-step", `<div><b>${title}</b><span>${detail}</span></div>`));
   nodes.push(using);
@@ -17320,6 +17832,7 @@ function makeSentenceTasks(pool, mode) {
 }
 
 function startSentenceTasks(tasks, mode, pool) {
+  studying("sentences");
   sentenceRound = { list: tasks, mode, pool, i: 0, right: 0, missed: [] };
   quitTo = sentencePracticeScreen;
   chrome(true);
@@ -17947,6 +18460,7 @@ function conjPick(pool, size, missed) {
 }
 
 async function conjugationScreen({ lesson = null, back = null } = {}) {
+  studying("practice");
   chrome(false); setProgress("", 0); quitTo = null; conjRun = null;
   const lang = speechLang(), leave = back || goBack;
   show([pageHead("Conjugation", "Loading the verbs…")], [button("Back", "back", leave)]);
@@ -18374,6 +18888,7 @@ const GAMES = [["flip", "Flip", "See the card, think of the answer, then turn it
 const DIRECTIONS = [["out", "Word → English"], ["in", "English → word"], ["mixed", "Mixed"]];
 
 async function practiceScreen() {
+  studying("practice");
   chrome(false); setProgress("", 0);
   play = null; quitTo = null;
   const book = await loadBook();

@@ -194,7 +194,8 @@ you choose, there are 5 new words, and 15 reviews with 10 minutes or 30 with
 more.
 
 The words take their minutes first, about two new words or six reviews a
-minute, and the studies fill what is left. For example:
+minute, and the studies fill what is left. (After a few studies your own times take the
+place of these numbers, see [Time](#time).) For example:
 
 | Minutes | New words | Reviews | Left for studies | Studies |
 |---|---|---|---|---|
@@ -220,6 +221,13 @@ and grammar again. With one a day a new lesson comes about every five days, with
 two about every two. The page of the choice (*Your day*) shows the time for words and
 for studies, and the next five days with about how long each takes; a grammar
 review comes on top, one to five minutes.
+
+**Your studies**, in Settings and on *Your day*, has a switch for each: grammar
+lessons, grammar reviews, reading, sentences, say & write, writing and listening.
+What you remove is not asked for, is not among the extras and gives its minutes
+to the others; it stays under Study, at the end and marked *Not on Today*.
+Without Say & write, Writing has that turn to itself. With all of them removed
+Today asks for words only. The choice is kept on the device, for each language.
 
 A study waits for its turn until it is done, so a day off moves everything on by
 a day and nothing piles up. One done **ahead of its day**, from the extras or
@@ -258,8 +266,8 @@ days after it, and says what you did ahead.
    lesson learned last (*On your latest lesson*).
 7. **Say & write**: say and write three words you know well (see Say it
    and write it), once three words are that far. With 10 minutes or more left for studies it is
-   sometimes a **Long text** instead: one story with words of one topic (see
-   Write a text). The line under it says how many days the next one is away.
+   sometimes **Writing** instead: a text of your own with words of one topic (see
+   Writing). The line under it says how many days the next one is away.
 8. **Listening**: a song or a video (its Start asks which). It counts once it
    has played for a minute, or all of a video shorter than that, or when you
    play one of its games.
@@ -310,6 +318,24 @@ has the texts, your reading words, Songs and Videos. **Grammar** has the lessons
 grammar tables and Build sentences.
 
 ## Words, progress and sorting on the phone
+
+### Time
+
+While a study is open, on the screen and in use, its seconds are counted: for
+the study and for the lesson, the text or the song. The clock stops two minutes
+after the last touch (a song or video that plays keeps it going), when the app is
+left, and on the pages with the dock. **Progress › Time** shows the time of the
+last 7 days, 30 days or all days, a bar for each study, with how long one lesson,
+text or round takes you; **Every lesson** lists the time of each lesson, text,
+song and video. *Today so far* and a day of *Last 14 days* show the day's time.
+
+The plan of the days uses these times. From the days before today (so nothing
+changes during a day), each study's time is divided by how many were done, and
+mixed with two of the app's own guesses, so a single odd day does not count for
+much; it stays between half and double the guess. The times are part of a
+device's day in the `reading` table; devices add up.
+
+### All your words
 
 **All your words** (on the Words page) lists everything
 with a search box and filters, showing where each word sits: which level,
@@ -486,6 +512,7 @@ phone, for every language on it:
 * **Your day**: the minutes, the new words and the words to review a day, which
   decide the quests (see Today's quests). New words rest on a day with more
   than 60 words to review.
+* **Your studies**: which studies Today asks for, for the language open now.
 * **Today's review uses**: Start session, or your Sort & filter from the
   Words page.
 * **Voice**: every voice the phone has for the language open now, with
@@ -595,8 +622,8 @@ database, and in the other songs saved here, for the same lines.
 
 New lines come from, in this order:
 
-1. **Your AI**, when there is a free key (More › Settings › Writing, see
-   [Write a text](#write-a-text)). It gets up to 60 numbered lines a request and
+1. **Your AI**, when there is a free key (More › Settings › Your AI teacher, see
+   [Writing](#writing)). It gets up to 60 numbered lines a request and
    reads them together, so the English fits better. What it leaves out or
    refuses goes to MyMemory.
 2. [**MyMemory**](https://mymemory.translated.net/doc/usagelimits.php), a free
@@ -876,8 +903,8 @@ used longest ago or never. Before three are that far, words from boxes 3 and 4
 fill up. Three at a time, from Today or Study: first all three are said, without
 the keyboard, then all three written.
 
-- **Say it** shows the word and the English of a sentence it was met in (one read
-  aloud when there is no English). *Check me* uses the phone's own speech
+- **Say it** shows the word and the English of a sentence the learner can make in
+  the language (see below). *Check me* uses the phone's own speech
   recognition (`SpeechRecognition`): it writes down what it hears, and each word
   of the sentence turns green, yellow (nearly) or red. 70% through counts as
   clear. That shows whether a listener would understand, not the accent, and a
@@ -912,15 +939,35 @@ A kept sentence for a word due in Writing is its Writing answer. No other box
 moves. The Writing exercise in a review gives the same feedback, and there you
 still decide whether the sentence works.
 
-## Write a text
+### Sentences for the learner's level
+
+A sentence to say is chosen by what it needs. `sayNeed` gives each sentence the
+number of the lesson that teaches its hardest form (Turkish: each word is taken
+apart into root and endings; Italian: the same patterns that mark the grammar in
+the texts) or that its length asks for: three words from the first lessons on,
+seven or eight only near the end of the course. A form no lesson teaches rules a
+sentence out. A sentence **fits** when its number is at most the last lesson
+learned and at most one of its words has not been met; that word is then shown
+with its meaning. Without lessons, the number of words met stands for the level.
+Of those that fit, one near the learner's level is taken, and among the words
+next in line those with such a sentence come first. When a word has none, its
+sentence is shown whole with its English and is read aloud.
+
+The sentences come from `vocabulary/say.json` (about 1,950 short everyday ones
+written for this, each with the dictionary forms of its words: `[sentence,
+English, "word|word"]`), from the grammar exercises and from the reading texts.
+Raise the `?v=` of `SAY_ASSET` in `index.html` and of the same file in `sw.js`
+after a change.
+
+## Writing
 
 Single sentences are practice; a text is use. Every 2, 3 or 7 days (you
-choose, under Study › **Write a text**; 3 to begin with), at the earliest, Today
-asks for one longer text in place of the three words of **Say & write**, when it
+choose, under Study › **Writing**; 3 to begin with), at the earliest, Today
+asks for a text in place of the three words of **Say & write**, when it
 is that study's turn and three words were written in short sentences since the
 last text. The text waits on Today until it is written; the page shows the days
-ahead under *A text every*. With fewer than 10 minutes left for studies a long
-text is an extra and never asked for.
+ahead under *A text every*. With fewer than 10 minutes left for studies a text
+is an extra and never asked for.
 
 The words come in a group: 5, 7 or 10 of one topic, mostly past Level 2 box 5,
 those due in Writing first, not those of your last texts, and not nouns alone.
@@ -935,7 +982,7 @@ in [brackets]. What you wrote is kept as you go and syncs (a row per text,
 
 **Check my text** says which words are missing and corrects the text:
 
-- With a **free AI key** of your own (More › Settings › Writing), a large
+- With a **free AI key** of your own (More › Settings › Your AI teacher), a large
   language model answers with the text corrected, each mistake with its kind and
   the reason, sentences that are right but said differently, whether each word
   was used rightly, what to practise next and the lesson that teaches it. It
@@ -948,7 +995,7 @@ in [brackets]. What you wrote is kept as you go and syncs (a row per text,
   The answer comes in pieces, a request that breaks (a phone drops it when the
   app is left) is sent again once, and **Test the connection** under *Your AI*
   shows where it stops: the connection, the address, the key or a model. Of
-  yours, only the text, its words and your level are sent: a long text when you
+  yours, only the text, its words and your level are sent: a text when you
   tap Check my text, the short sentences of a round when it ends.
   The same key translates the lines of the songs and videos you open. Google
   may use texts sent with a free key to improve its products, and people may

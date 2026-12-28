@@ -146,10 +146,10 @@ up in the review session: the daily quest is where they come in. The answer
 shows the word in a sentence with its English; from a text of several lines it
 is the one sentence with the word in it.
 
-On a day with more than 60 words to review, the quest **rests**: it says how
-many are waiting and moves under Done today, so the words you have met come
-first. **Learn some anyway** still starts a round. What the day began with
-counts, so the quest does not come back halfway through the reviews.
+On a day with more than 60 words to review, new words **rest**, so the words
+you have met come first: the Words quest says so, and **New words** stands among
+the extras, where a round can still be started. What the day began with counts,
+so the quest does not come back halfway through the reviews.
 
 A word from a text or a song is grouped by its meaning (*Food*, *House*,
 *Hobbies*…) rather than under Reading: that it came from reading is its own
@@ -186,39 +186,66 @@ own light or dark setting. Each study keeps its colour everywhere: words
 blue, grammar violet, reading orange, sentences green, words said and written
 lime, songs pink.
 
+**How long a day is** is your choice: 10, 15, 20, 30 or 45 minutes. Today asks
+once and starts with 15; the button under *Today's quests* and Settings change
+it, kept on the device. The choice decides which quests are asked for:
+
+| Minutes | Words to review | Studies a day |
+|---|---|---|
+| 10 | up to 15 | one |
+| 15 | up to 30 | one |
+| 20 | up to 30 | two |
+| 30 | up to 30 | four |
+| 45 | up to 45 | all five |
+
+New words, the words due and the grammar lessons due come every day. The five
+**studies take turns**, always in this order, so that a rule is learned, then
+met in a text, then used: grammar, reading, sentences, say & write, listening,
+and grammar again. With one a day a new lesson comes about every five days, with
+two every two or three. The page of the choice (*How long a day?*) shows the
+next five days with about how long each takes; a grammar review adds one to
+five minutes.
+
+A study waits for its turn until it is done, so a day off moves everything on by
+a day and nothing piles up. One done **ahead of its day**, from the extras or
+from anywhere in the app, leaves the days to come. Whose turn it is comes from
+your own records (lessons tested, texts read, sentences, own words, songs),
+which sync, so every device with the same choice shows the same day. Quests
+never change halfway through a day because of what you do in it.
+
 **Today** opens the app. At the top, a ring shows how many of today's quests
 are done, each quest an arc in its colour (tap it for Progress). Below it,
 a card for each quest still to do, two to a row, the one to do next
-outlined. A finished quest moves under **Done today** as a smaller card that
-says what comes next in that study, with a button for it (40 still due:
-Another 30; Review due: the grammar lessons to review; Next: the next lesson
-or text; the last song: Another song):
+outlined. Under them **Extra, if you like** has a small card for each study not
+asked for today, the one whose turn comes next at the front, with about how
+long it takes; one done today gets a tick. A finished quest moves under **Done
+today** as a smaller card that says what comes next in that study, with a
+button for it (40 still due: Another 30; Next: the next lesson or text; the last
+song: Another one). **The next days** shows the studies of today and the four
+days after it, and says what you did ahead.
 
-1. **New words**: learn 5 or 10 words still to sort, one topic at a time. It
-   rests on a day with more than 60 words to review.
-2. **Words**: review up to 30 different due words today, across as many
+1. **New words**: learn 5 or 10 words still to sort, one topic at a time. On a
+   day with more than 60 words to review they rest and stand among the extras.
+2. **Words**: review the due words, up to the number for your day, across as many
    sessions as needed. Session size controls how many words you see per
    round. Reviews can use the usual order or your Sort & filter in Settings.
-3. **Grammar**: two parts. When lessons are due, first the grammar review
-   (every lesson due, in one mixed test); then a step forward: a unit review
-   waiting (see Grammar), else the first unfinished lesson in course order,
-   continuing from its saved step. The card names both (*3 due · then
-   Lesson 9*) and fills by halves. A review alone does not finish it while
-   there is a lesson to learn, so a day of reviews still moves the course on;
-   a step of any lesson, its test, a unit review or a challenge counts as the
-   step forward. Mixed practice does not.
-4. **Reading**: an unread text using the grammar from a final test scored
-   above 90% today, when a match is available. Otherwise it offers the next
-   text in reading order.
-5. **Sentences**: build five (free practice counts too), on the grammar
-   lesson learned today, or the one whose steps you studied today. Reviews
-   and practice of older lessons are not new grammar, so on a day of reviews
-   only it is the lesson learned last (*On your latest lesson*).
-6. **Speaking & writing**: say and write three words you know well (see Say it
-   and write it), once three words are that far. On the days of a longer text it
-   is **Writing** instead: one story with words of one topic (see Write a text).
-   The line under it says how many days the next long text is away.
-7. **Listening**: a song or a video (its Start asks which). It counts once it
+3. **Grammar review**, on any day with lessons due: every lesson due, in one
+   mixed test of a few minutes.
+4. **Grammar**: a unit review waiting (see Grammar), else the first unfinished
+   lesson in course order, continuing from its saved step. It is done with the
+   lesson's final test, whatever the result; steps alone leave it to carry on,
+   as mixed practice does. The test of another lesson or a challenge counts too.
+5. **Reading**: a text using the grammar of the lesson tested last, when that
+   test was above 90%, no text was finished since and a match is available.
+   Otherwise it offers the next text in reading order.
+6. **Sentences**: build five (free practice counts too), on the grammar
+   lesson learned today, or the one whose steps you studied today, else the
+   lesson learned last (*On your latest lesson*).
+7. **Say & write**: say and write three words you know well (see Say it
+   and write it), once three words are that far. From 20 minutes a day it is
+   sometimes a **Long text** instead: one story with words of one topic (see
+   Write a text). The line under it says how many days the next one is away.
+8. **Listening**: a song or a video (its Start asks which). It counts once it
    has played for a minute, or all of a video shorter than that, or when you
    play one of its games.
 
@@ -236,10 +263,9 @@ quests are left. **Study** holds every study on one page, a tile each in its
 colour: Words, Reading, Grammar, Songs, Videos, Sentences, Free practice, the grammar
 tables and Add a word; its badge is the word reviews left for today's goal,
 and it stays lit inside any study's page. **Next**, in the middle, starts the next quest of
-the day from anywhere, in that quest's colour. Once all six are done it
-offers the most useful extra round and names it: a grammar lesson due for
-review (**Review**), the words still due (**951 due**), then the next grammar
-lesson (**Lesson 3**), the **Next text**, or **A song**.
+the day from anywhere, in that quest's colour. Once all are done it offers an
+extra and names it: the study whose turn comes next (**Lesson 3**, **Next
+text**, **Listening**), then the words still due (**951 due**).
 **Progress** is the history (the ring on Today opens it too).
 **More** has sync, settings, languages and the guide, with a mark when a
 sync has failed. A screen opened from a page (songs, settings, sorting…)
@@ -442,6 +468,8 @@ phone, for every language on it:
 * **Words in a session**: 10, 20, 30 or 50. It sets the length of a session,
   a sorting round and a round of free practice. Up to half of a session can be
   words not studied yet.
+* **Your day**: how many minutes a day, which decides the quests (see Today's
+  quests).
 * **New words a day**: 5 or 10, the size of the New words quest (it rests on a
   day with more than 60 words to review).
 * **Today's review uses**: Start session, or your Sort & filter from the
@@ -807,7 +835,7 @@ On every screen with a typing box, Enter (Go) checks the answer and the next
 Enter goes on: one press never does both.
 
 **On today's grammar.** The Sentences quest on Today practises the grammar
-topic studied today or the topic chosen for the Grammar quest. Its button
+topic studied today or the lesson learned last. Its button
 starts a round of that topic's sentences in Focus + order. A finished lesson
 step offers **Build sentences on this** too, so a rule learned can be used in
 sentences straight away.
@@ -873,11 +901,12 @@ still decide whether the sentence works.
 ## Write a text
 
 Single sentences are practice; a text is use. Every 2, 3 or 7 days (you
-choose, under Study › **Write a text**; 3 to begin with) Today asks for one
-longer text, and on that day not for the three words of **Say & write**. With 3
-that is: a long text, two days of short sentences, the next long text. The text
-waits on Today until it is written, and the short days are counted from then;
-the page shows the days ahead under *A text every*.
+choose, under Study › **Write a text**; 3 to begin with), at the earliest, Today
+asks for one longer text in place of the three words of **Say & write**, when it
+is that study's turn and three words were written in short sentences since the
+last text. The text waits on Today until it is written; the page shows the days
+ahead under *A text every*. With 10 or 15 minutes a day a long text is an extra
+and never asked for.
 
 The words come in a group: 5, 7 or 10 of one topic, mostly past Level 2 box 5,
 those due in Writing first, not those of your last texts, and not nouns alone.

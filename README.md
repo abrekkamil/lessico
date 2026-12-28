@@ -217,6 +217,7 @@ or text; the last song: Another song):
 6. **Speaking & writing**: say and write three words you know well (see Say it
    and write it), once three words are that far. On the days of a longer text it
    is **Writing** instead: one story with words of one topic (see Write a text).
+   The line under it says how many days the next long text is away.
 7. **Listening**: a song or a video (its Start asks which). It counts once it
    has played for a minute, or all of a video shorter than that, or when you
    play one of its games.
@@ -375,12 +376,13 @@ words added on the phone too, whose English comes as one line. Three wrong
 tries send the word back to flashcards; a meaning given twice costs no try.
 
 An answer the app does not know may be right all the same (*flat* for
-*apartment*). Every refused answer has a button, **"flat" is right too**: the
-try is given back, the answer counts, and it is kept as another wording of
+*apartment*). After every refused answer the app asks *Do you think "flat" is
+right too?*, with the button **Yes, count it**: the try is given back, the answer counts, and it is kept as another wording of
 that meaning (*apartment / flat*), which the games take from then on, on your
 other devices as well. With several meanings the app asks which one it stands
-for once they are all shown. The button is there after the answers are shown
-too, and then the word is graded again. Edit meanings shows and changes what
+for once they are all shown. The question is there after the answers are shown
+too (with several refused answers you tap the one that was right), and then the
+word is graded again. Edit meanings shows and changes what
 was kept.
 
 **Another word with the same meaning** (*iniziare* where the card is
@@ -847,8 +849,19 @@ the keyboard, then all three written.
   sentences of the reading texts it marks 14, all advertisements without a verb.
   **What does it say in English?** sends the sentence to MyMemory, only when
   tapped, and shows what a reader would understand.
-- **Your sentences** keeps the last five of each word. They sync through the
-  `reading` table, a row per word (`own:`), and two devices' lists are joined.
+- **Checked by Gemini** (or Groq), with a free AI key of your own: when the round
+  ends, its sentences go to the AI by themselves, all in one question, so a round
+  costs one of the day's free questions. Under *Well used* each sentence then
+  shows what was changed, why, and a more usual wording if there is one, and its
+  speaker says the corrected sentence. **Check it with Gemini** in the exercise
+  asks at once instead, and that sentence is not sent again. A missing capital
+  letter or full stop is no mistake. A word due in Writing that the AI says is
+  not used in its meaning stays due. When the free questions are used up or the
+  connection fails, the page says so and has **Check them again**.
+- **Your sentences** keeps the last five of each word with their corrections.
+  They sync through the `reading` table, a row per word (`own:`), and two
+  devices' lists are joined. **Check N with Gemini** there reads up to ten older
+  sentences at a time.
 
 A kept sentence for a word due in Writing is its Writing answer. No other box
 moves. The Writing exercise in a review gives the same feedback, and there you
@@ -858,7 +871,10 @@ still decide whether the sentence works.
 
 Single sentences are practice; a text is use. Every 2, 3 or 7 days (you
 choose, under Study › **Write a text**; 3 to begin with) Today asks for one
-longer text, and on that day not for the three words of **Say & write**.
+longer text, and on that day not for the three words of **Say & write**. With 3
+that is: a long text, two days of short sentences, the next long text. The text
+waits on Today until it is written, and the short days are counted from then;
+the page shows the days ahead under *A text every*.
 
 The words come in a group: 5, 7 or 10 of one topic, mostly past Level 2 box 5,
 those due in Writing first, not those of your last texts, and not nouns alone.
@@ -877,8 +893,8 @@ in [brackets]. What you wrote is kept as you go and syncs (a row per text,
   language model answers with the text corrected, each mistake with its kind and
   the reason, sentences that are right but said differently, whether each word
   was used rightly, what to practise next and the lesson that teaches it. It
-  works for single sentences in Say & write and in Writing too (**Ask the AI
-  teacher**). The key is made in [Google AI Studio](https://aistudio.google.com/apikey)
+  works for single sentences in Say & write and in Writing too (**Check it with
+  Gemini**). The key is made in [Google AI Studio](https://aistudio.google.com/apikey)
   (Gemini; 18 or older; the free tier has a limit a day that Google sets), or at
   [Groq](https://console.groq.com/keys). It is typed into the app by you, stays
   in this device's own storage, is never synced or exported, and goes only to its
@@ -886,7 +902,8 @@ in [brackets]. What you wrote is kept as you go and syncs (a row per text,
   The answer comes in pieces, a request that breaks (a phone drops it when the
   app is left) is sent again once, and **Test the connection** under *Your AI*
   shows where it stops: the connection, the address, the key or a model. Of
-  yours, only the text, its words and your level are sent, and only when you ask.
+  yours, only the text, its words and your level are sent: a long text when you
+  tap Check my text, the short sentences of a round when it ends.
   The same key translates the lines of the songs and videos you open. Google
   may use texts sent with a free key to improve its products, and people may
   read some, except in the EEA, Switzerland and the UK: write nothing private.

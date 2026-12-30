@@ -1155,6 +1155,18 @@ counts with it or without it (*Voi siete al parco* and *Siete al parco*,
 *Siz sabah okulda Can'ı gördünüz mü?* and *Sabah okulda Can'ı gördünüz
 mü?*), unless the question asks to keep, add or leave out the pronoun, or
 the lesson is about leaving it out.
+Every typed question says how much to type, in a line over the box: *only the
+missing word*, *only the 2 missing words: the verb, then the question word
+(mı, mi, mu, mü …)*, *the whole word*, *the whole sentence*. The gap in the
+sentence is one box for each missing word, and what is typed appears in the
+boxes. Any longer piece of the sentence with the right words in it counts too
+(*oynuyorlar mı*, *oyun oynuyorlar mı*, *Onlar oyun oynuyorlar mı?*). A right
+answer with a word missing is not a try: the app says what is right so far
+and how many words are missing (in a final test only that the answer is
+shorter, once). When writing a question, put the gap (`___`) exactly where
+the answer goes and all of the task in `instruction_en`; `"open_length": true`
+is for a gap whose number of words is itself the point (*c'è* or *non c'è*).
+The verbs and the sentence pieces follow the same rule.
 The final test uses separate questions and shows corrections afterward. A
 wrong typed sentence has the words that differ underlined, in practice and in
 the corrections. A slip in a word the question gives (a name, a noun to copy)

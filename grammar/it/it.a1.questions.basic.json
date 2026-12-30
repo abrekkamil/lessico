@@ -1392,10 +1392,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete the question with the present indicative of essere for tu.",
-      "context_target": "",
+      "instruction_en": "Complete “Are you tired?” using essere.",
+      "context_target": "tu · essere",
       "prompt_target": "___ stanco?",
-      "prompt_en": "Person: 2nd singular; polarity: affirmative.",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "Sei"
@@ -1439,10 +1439,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete the question with the present indicative of essere for Marco.",
-      "context_target": "",
+      "instruction_en": "Complete “Is Marco a student?” using essere.",
+      "context_target": "Marco · essere",
       "prompt_target": "Marco ___ uno studente?",
-      "prompt_en": "Person: 3rd singular; polarity: affirmative.",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "è"
@@ -1487,10 +1487,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete the question with the present indicative of essere for noi.",
-      "context_target": "",
+      "instruction_en": "Complete “Are we students?” using essere.",
+      "context_target": "noi · essere",
       "prompt_target": "___ studenti?",
-      "prompt_en": "Person: 1st plural; polarity: affirmative.",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "Siamo"
@@ -1534,10 +1534,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete the question with the present indicative of essere.",
-      "context_target": "",
+      "instruction_en": "Complete “Are the boys tired?” using essere.",
+      "context_target": "loro · essere",
       "prompt_target": "I ragazzi ___ stanchi?",
-      "prompt_en": "Subject: i ragazzi; person: 3rd plural; polarity: affirmative.",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "sono"
@@ -1583,10 +1583,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete the question with the present indicative of avere for tu.",
-      "context_target": "",
+      "instruction_en": "Complete “Are you hungry?” using avere.",
+      "context_target": "tu · avere",
       "prompt_target": "___ fame?",
-      "prompt_en": "Person: 2nd singular; polarity: affirmative.",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "Hai"
@@ -1630,10 +1630,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete the question with the present indicative of avere.",
-      "context_target": "",
+      "instruction_en": "Complete “Does Anna have a bicycle?” using avere.",
+      "context_target": "Anna · avere",
       "prompt_target": "Anna ___ una bicicletta?",
-      "prompt_en": "Subject: Anna; person: 3rd singular; polarity: affirmative.",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "ha"
@@ -1678,10 +1678,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete the question with the present indicative of avere for noi.",
-      "context_target": "",
+      "instruction_en": "Complete “Do we have a dog?” using avere.",
+      "context_target": "noi · avere",
       "prompt_target": "___ un cane?",
-      "prompt_en": "Person: 1st plural; polarity: affirmative.",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "Abbiamo"
@@ -1726,10 +1726,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete the question with the present indicative of avere.",
-      "context_target": "",
+      "instruction_en": "Complete “Do Anna and Marco have a car?” using avere.",
+      "context_target": "loro · avere",
       "prompt_target": "Anna e Marco ___ una macchina?",
-      "prompt_en": "Subject: Anna e Marco; person: 3rd plural; polarity: affirmative.",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "hanno"
@@ -1775,13 +1775,13 @@
       "type": "reorder",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Use all the words to ask where the keys are. Begin with dove.",
+      "instruction_en": "Put the words in order: “Where are the keys?”",
       "context_target": "",
       "prompt_target": "dove / sono / le chiavi",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Dove sono le chiavi"
+        "Dove sono le chiavi?"
       ],
       "normalization": {
         "trim": true,
@@ -1825,13 +1825,13 @@
       "type": "error_correction",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Change just the question word to match the answer. Write the full question.",
+      "instruction_en": "Correct the question word: “Where are the books?” Leave out the answer.",
       "context_target": "",
       "prompt_target": "Quando sono i libri? Sono qui.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Dove sono i libri"
+        "Dove sono i libri?"
       ],
       "normalization": {
         "trim": true,
@@ -1876,13 +1876,13 @@
       "type": "transform",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "Turn the statement into a direct yes/no question. Leave out the subject pronoun.",
+      "instruction_en": "Make it a question: “Are you thirsty?” Leave out the pronoun.",
       "context_target": "",
       "prompt_target": "Tu hai sete.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Hai sete"
+        "Hai sete?"
       ],
       "normalization": {
         "trim": true,

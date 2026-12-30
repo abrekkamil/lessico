@@ -721,6 +721,19 @@
   .grammar-feedback.bad { color:var(--bad); background:var(--bad-soft); }
   .grammar-feedback.hint { color:var(--primary-text); background:var(--primary-soft); }
   .grammar-answer { margin-top:14px; }
+  /* what to type: the same line over every answer box, and the place it
+     goes in the sentence, one box for each missing word */
+  .type-ask { display:flex; align-items:flex-start; gap:7px; margin:0 1px 7px; font-size:14.5px;
+    font-weight:650; line-height:1.4; }
+  .type-ask svg { width:17px; height:17px; flex:none; margin-top:2px; color:var(--primary-text); }
+  .type-ask b { color:var(--primary-text); font-weight:800; }
+  .gap-box { display:inline-block; min-width:1.9em; min-height:1.24em; margin:0 .06em; padding:0 .22em;
+    border-bottom:3px solid var(--primary); border-radius:.26em .26em 0 0; background:var(--primary-soft);
+    color:var(--primary-text); line-height:1.24; text-align:center; vertical-align:baseline; }
+  .gap-box + .gap-box { margin-left:.24em; }
+  .gap-box.letter { min-width:.8em; padding:0 .08em; }
+  .gap-box.open { min-width:3.4em; }
+  .gap-arrow { color:var(--muted); font-weight:500; }
   /* the question a lesson asks in English, under its instruction */
   .grammar-ask { margin:8px 0 4px; font-size:15.5px; font-weight:650; line-height:1.45; }
   /* links between a text and its grammar */
@@ -1164,8 +1177,7 @@
   .conj-who { display:inline-block; padding:4px 13px; border-radius:99px; font-size:15px; font-weight:800;
     color:var(--primary-text); background:var(--primary-soft); }
   .conj-line { margin:12px 0 2px; font-size:20px; font-weight:650; line-height:1.45; }
-  .conj-line .blank { display:inline-block; min-width:3.6em; border-bottom:2px solid var(--primary); }
-  .conj-line .blank.filled { display:inline; border-bottom:0; }
+  .conj-line .blank .gap-box { min-width:3em; }
   .conj-line::first-letter { text-transform:uppercase; }
   .conj-en { color:var(--muted); font-size:15px; }
   .conj-end { color:var(--primary-text); font-weight:850; }
@@ -1637,10 +1649,15 @@
   #main[data-fit] > .page-head .switch-note { margin-top:5px; }
   #main[data-fit] > .grammar-question { padding:14px 16px; margin-bottom:0; }
   #main[data-fit] .grammar-question .context { margin:2px 0 6px; }
+  #main[data-fit] .grammar-question .accent-keys { flex-wrap:nowrap; gap:4px; margin-top:6px; }
+  #main[data-fit] .grammar-question .accent-keys button { flex:1 1 0; min-width:0; padding-inline:0; }
+  #main[data-fit] .grammar-question .accent-keys button.accent-shift { flex:0 0 auto; padding-inline:7px; }
   #main[data-fit] .grammar-question .prompt { margin:5px 0 4px; font-size:24px; }
   #main[data-fit] .grammar-question :is(.instruction,.context) { font-size:14.5px; line-height:1.4; }
   #main[data-fit] .grammar-options { gap:7px; margin-top:10px; }
   #main[data-fit] .grammar-options button { min-height:44px; padding:8px 14px; }
+  #main[data-fit] .grammar-answer { margin-top:9px; }
+  #main[data-fit] .type-ask { margin-bottom:5px; font-size:14px; }
   #main[data-fit] .grammar-feedback { margin-top:9px; padding:9px 12px; line-height:1.4; }
   #main:is([data-fit="2"],[data-fit="3"]) > .eyebrow { display:none; }
   #main:is([data-fit="2"],[data-fit="3"]) > .sentence-face { padding:13px 16px 9px; margin-bottom:6px; }
@@ -1725,6 +1742,30 @@
   body.typing #main .qcard .qtools { display:none; }
   body.typing #main .feedback { margin-top:6px; font-size:14px; line-height:1.45; }
   body.typing #main .page-head { margin:4px 2px 10px; }
+  /* a grammar question: what is asked, the sentence, what to type and the
+     box all fit over the keyboard, the letters in one row */
+  body.typing #main > .page-head:has(+ .grammar-question) { display:none; }
+  body.typing #main > .grammar-question { padding:9px 12px; margin-bottom:0; }
+  body.typing #main .grammar-question .instruction { margin:0; font-size:14px; line-height:1.3; }
+  body.typing #main .grammar-question .grammar-ask { margin:3px 0 0; font-size:14px; line-height:1.3; }
+  body.typing #main .grammar-question .context { margin:1px 0 0; font-size:13.5px; line-height:1.3; }
+  body.typing #main .grammar-question .grammar-audio-row:has(> .context) > .say { display:none; }
+  body.typing #main .grammar-question .prompt { margin:2px 0; font-size:21px; line-height:1.25; }
+  body.typing #main .grammar-question .say { width:30px; height:30px; margin-top:0; }
+  body.typing #main .grammar-answer { margin-top:6px; }
+  body.typing #main .type-ask { margin-bottom:4px; font-size:13.5px; line-height:1.3; }
+  body.typing #main .type-ask svg { width:15px; height:15px; }
+  body.typing #main .grammar-answer input { min-height:44px; padding:8px 12px; }
+  body.typing #main .grammar-question .accent-keys { flex-wrap:nowrap; gap:4px; margin-top:5px; }
+  body.typing #main .grammar-question .accent-keys button { flex:1 1 0; min-width:0; min-height:34px; padding:4px 0; }
+  body.typing #main .grammar-question .accent-keys button.accent-shift { flex:0 0 auto; padding:4px 7px; }
+  body.typing #main .grammar-feedback { margin-top:6px; padding:7px 11px; font-size:13.5px; line-height:1.35; }
+  body.typing #main .conj-top { gap:4px 8px; }
+  body.typing #main .conj-verb { margin-top:4px; font-size:14px; }
+  body.typing #main .conj-verb b { font-size:18px; }
+  body.typing #main .conj-who { padding:2px 10px; font-size:14px; }
+  body.typing #main .conj-line { margin:4px 0 0; font-size:19px; line-height:1.3; }
+  body.typing #main .conj-en { font-size:14px; }
   body.typing #foot { padding-top:6px; padding-bottom:6px; gap:8px; }
   body.typing #foot.tabs { display:none; }
   body.typing #foot > button { flex:0 1 auto; min-height:42px; padding:8px 12px; font-size:14.5px; }
@@ -3141,6 +3182,8 @@ function keepInView() {
   if (gap) return keepSongGapInView(field, gap);
   const zone = field.closest(".sentence-zone");
   if (zone) return keepSentenceInView(zone);
+  const question = field.closest(".grammar-question");
+  if (question) return keepQuestionInView(question, field);
   const entry = field.closest(".answer-entry") || field;
   if (entry.parentNode === main && document.body.classList.contains("session")) {
     const after = entry.nextElementSibling;
@@ -3152,6 +3195,19 @@ function keepInView() {
   } else {
     entry.scrollIntoView({ block: "nearest" });
   }
+}
+
+/* A grammar question: from its first line when it all fits. Else down to the
+   letters, or to what the app has just said, as far as the sentence with its
+   gap stays in sight; and always the box itself. */
+function keepQuestionInView(card, field) {
+  const view = main.getBoundingClientRect(), top = node => node.getBoundingClientRect().top - view.top + main.scrollTop;
+  const entry = field.closest(".answer-entry") || field, said = card.querySelector(".grammar-feedback:not(.hidden)");
+  const last = said && said.textContent.trim() ? said : entry;
+  const asked = card.querySelector(".prompt, .conj-line, .context") || card.firstElementChild;
+  let at = Math.min(Math.max(0, top(last) + last.offsetHeight + 6 - main.clientHeight), Math.max(0, top(asked) - 4));
+  at = Math.max(at, top(field) + field.offsetHeight + 6 - main.clientHeight);
+  main.scrollTop = at;
 }
 
 /* A word typed in a sentence being built: the English (pinned at the top
@@ -15308,7 +15364,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 23;
+const GRAMMAR_ASSET_VERSION = 24;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -15946,9 +16002,9 @@ function grammarSpeechText(value) {
     .replace(/\s+/gu, " ")
     .trim();
 }
-function grammarAudioRow(value, textClass) {
+function grammarAudioRow(value, textClass, html = esc(value)) {
   const row = el("div", "grammar-audio-row");
-  row.appendChild(el("div", textClass, esc(value)));
+  row.appendChild(el("div", textClass, html));
   const audio = sayButton(grammarSpeechText(value));
   if (audio) row.appendChild(audio);
   return row;
@@ -17094,38 +17150,23 @@ function grammarFooter(buttons) {
   foot.classList.remove("tabs");
   primaryButton = foot.querySelector("button.primary");
 }
-// A one-word target "instruction" such as "Kelime" or "Doğru cevap" names
-// the field rather than the task, so the English instruction is shown.
-const GRAMMAR_LABELS = new Set(["cevap", "doğru cevap", "doğru kelime", "doğru soru", "kelime", "soru",
-  "cümle", "yeni cümle", "risposta", "risposta corretta", "parola", "domanda", "frase", "nuova frase"]);
-function grammarIsLabel(text) {
-  const value = String(text || "").trim().replace(/[.!:]+$/u, "").toLowerCase();
-  return !!value && (!/\s/u.test(value) || GRAMMAR_LABELS.has(value));
-}
+// What is asked stands in English, all of it in sight: nothing of the task
+// is behind a button, nor in a Turkish an A1 lesson has not taught yet.
 function grammarQuestionCard(exercise) {
   const card = el("div", "card grammar-question");
-  const instructionTarget = grammarIsLabel(exercise.instruction_target) ? "" : exercise.instruction_target;
-  // Without a target instruction the specific English question is the task,
-  // so it is shown instead of a generic English instruction.
-  const instructionEn = !instructionTarget && exercise.instruction_target && exercise.prompt_en
-    ? exercise.prompt_en : exercise.instruction_en;
-  const promptEn = instructionEn === exercise.prompt_en ? "" : exercise.prompt_en;
-  if (instructionTarget)
-    card.appendChild(grammarAudioRow(instructionTarget, "instruction"));
-  else if (instructionEn)
-    card.appendChild(el("div", "instruction", grammarRich(instructionEn, grammarRun?.topic, { keys: true })));
+  const own = exercise.instruction_target && exercise.prompt_en;   // the specific task, and a general line
+  const instruction = own ? exercise.prompt_en : exercise.instruction_en || exercise.instruction_target;
+  const more = own ? "" : exercise.prompt_en, bare = !exercise.prompt_target && !exercise.context_target;
+  if (instruction)
+    card.appendChild(el("div", "instruction", grammarRich(instruction, grammarRun?.topic, { keys: true })));
+  if (more) card.appendChild(el("div", bare && !/guided/u.test(exercise.type) ? "prompt" : "grammar-ask", esc(more)));
+  const task = grammarTask(exercise);
   if (exercise.context_target)
-    card.appendChild(grammarAudioRow(exercise.context_target, "context"));
+    card.appendChild(grammarAudioRow(exercise.context_target, "context", grammarBoxes(exercise.context_target, task)));
   if (exercise.prompt_target)
-    card.appendChild(grammarAudioRow(exercise.prompt_target, "prompt"));
-  const english = [];
-  if (instructionTarget && instructionEn) english.push(instructionEn);
-  if (promptEn) {
-    if (!exercise.prompt_target && !exercise.context_target && !instructionTarget)
-      card.appendChild(el("div", "prompt", esc(promptEn)));
-    else english.push(promptEn);
-  }
-  if (english.length) card.appendChild(grammarTranslationPanel(english, "Show English"));
+    card.appendChild(grammarAudioRow(exercise.prompt_target, "prompt", grammarBoxes(exercise.prompt_target, task) +
+      // a word on its own to change: its new form goes after the arrow
+      (task?.arrow ? ` <span class="gap-arrow">→</span> <span class="gap-box"></span>` : "")));
   return card;
 }
 function grammarHint(exercise, feedback, at) {
@@ -17285,23 +17326,176 @@ function grammarTypoDistance(a, b) {
     }
   return d[a.length][b.length];
 }
-// The right answers as typed: the accepted ones, and for a one-gap prompt
-// the whole sentence with the gap filled.
-function grammarAnswerForms(exercise) {
+/* What to type, worked out from the question and its answers, so that it is
+   said the same way everywhere and never differs from what is accepted:
+   { ask, short, words, boxes, letter, open, arrow, whole }. `ask` stands over
+   the answer box ("Type the 2 missing words: …"), `short` in it, and `boxes`
+   is how many boxes the gap is drawn with. A question whose number of words
+   is itself the point (c'è, non ci sono) has open_length: it gets one box. */
+const GRAMMAR_GAP = /_+/u;
+const grammarWordCount = text => String(text || "").trim().split(/\s+/u).filter(Boolean).length;
+function grammarTask(exercise) {
   const answers = exercise.accepted_answers || [];
-  const gaps = (exercise.prompt_target || "").match(/_{2,}/gu) || [];
-  const sentences = gaps.length === 1 ? answers.map(value => exercise.prompt_target.replace(/_{2,}/u, value)) : [];
-  // a gap's own answer may lose its pronoun, but one is only ever added to the whole sentence
-  return [...new Set([...answers, ...sentences, ...grammarPronounForms(exercise, answers, !sentences.length),
-    ...grammarPronounForms(exercise, sentences)])];
+  if (!answers.length || exercise.scoring_mode === "self_check" || exercise.type === "guided_production") return null;
+  const prompt = exercise.prompt_target || "", gapped = [prompt, exercise.context_target || ""].find(text => GRAMMAR_GAP.test(text));
+  const counts = answers.map(grammarWordCount), words = Math.min(...counts), same = words === Math.max(...counts);
+  const letter = answers.every(answer => [...answer].length === 1) &&
+    (!gapped || /\p{L}_|_\p{L}/u.test(gapped) || /\bletter|\bvowel/iu.test(exercise.instruction_en || ""));
+  const task = { words, letter, open: !!exercise.open_length || !same, gap: !!gapped, arrow: false, whole: false };
+  task.boxes = task.open || letter ? 1 : words;
+  if (exercise.type === "multiple_choice") return { ...task, boxes: 1, open: false };
+  const language = String(exercise.id || "").split(".")[0];
+  if (letter) return { ...task, ask: "Type <b>one letter</b>.", short: "one letter" };
+  if (gapped) {
+    if (exercise.open_length)
+      return { ...task, ask: "Type <b>only what is missing</b>: one word or more.", short: "only what is missing" };
+    if (!same) return { ...task, ask: "Type <b>only what is missing</b>: one word or two.", short: "only what is missing" };
+    if (words === 1) return { ...task, ask: "Type <b>only the missing word</b>.", short: "the missing word" };
+    const parts = grammarAnswerParts(language, answers[0]);
+    return { ...task, ask: `Type <b>only the ${words} missing words</b>${parts ? `: ${parts}` : ""}.`, short: `the ${words} missing words` };
+  }
+  if (same && words === 1) return { ...task, arrow: !!prompt && grammarWordCount(prompt) <= 3 && !/[?/+]/u.test(prompt),
+    ask: "Type <b>the whole word</b>.", short: "the whole word" };
+  const sentence = answers.some(answer => /[.!?]$/u.test(answer)) || words > 3;
+  if (!sentence) return { ...task, ask: `Type <b>${same ? `${words} words` : "the whole phrase"}</b>.`, short: same ? `${words} words` : "the whole phrase" };
+  // the pronoun can stay out: said only where that is so, without saying which
+  const pronoun = grammarPronounForms(exercise, answers, false).length &&
+    (language === "tr" ? "ben, sen, biz …" : "io, tu, noi …");
+  return { ...task, whole: true, ask: (exercise.type === "reorder" ? "Type <b>the whole sentence</b>, with all the words"
+    : "Type <b>the whole sentence</b>") + (pronoun && exercise.type !== "reorder" ? ` (${pronoun} can stay out)` : "") + ".",
+    short: "the whole sentence" };
+}
+// The parts of an answer of several words, named: the verb and mı, non and
+// the verb, mi/ti/si and the verb. "" where the instruction is enough.
+function grammarAnswerParts(language, answer) {
+  const words = answer.toLocaleLowerCase(language === "tr" ? "tr-TR" : "it-IT").replace(/[’]/gu, "'").split(/\s+/u);
+  if (language === "tr")
+    return words.length === 2 && /^m[ıiuü](?:y[ıiuü][mz]|s[ıiuü]n(?:[ıiuü]z)?)?$/u.test(words[1])
+      ? "the verb, then the question word (mı, mi, mu, mü …)" : "";
+  if (language !== "it") return "";
+  const helper = word => /^(?:ho|hai|ha|abbiamo|avete|hanno|sono|sei|è|siamo|siete)$/u.test(word);
+  const participle = word => /(?:t|s|rs|ss)[oaie]$/u.test(word);
+  const little = word => /^(?:mi|ti|si|ci|vi)$/u.test(word);
+  if (words.length === 2 && words[0] === "non") return "non and the verb";
+  if (words.length === 2 && helper(words[0]) && participle(words[1])) return "avere or essere, then the participle";
+  if (words.length === 3 && little(words[0]) && helper(words[1])) return "mi, ti, si …, then essere and the participle";
+  if (words.length === 2 && little(words[0])) return "mi, ti, si …, then the verb";
+  if (words.length === 2 && /^st(?:o|ai|a|iamo|ate|anno)$/u.test(words[0])) return "stare, then the -ndo form";
+  return "";
+}
+// The text with its gap drawn as boxes, one for each missing word.
+function grammarBoxes(text, task) {
+  if (!GRAMMAR_GAP.test(text)) return esc(text);
+  const box = `<span class="gap-box${task?.letter ? " letter" : task?.open ? " open" : ""}"></span>`;
+  return esc(text).replace(new RegExp(GRAMMAR_GAP.source, "gu"), Array(Math.max(1, task?.boxes || 1)).fill(box).join(""));
+}
+// What is typed shows in the boxes as it is typed, so a word still missing
+// is an empty box. The sentence's own words typed around it stay out of them.
+function fillGapBoxes(boxes, typed, around) {
+  const split = text => String(text || "").trim().split(/\s+/u).filter(Boolean);
+  const fold = text => text.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}]+/gu, "");
+  const alike = (a, b) => a.length === b.length && a.every((word, i) => fold(word) === fold(b[i]));
+  let words = split(typed);
+  const lead = split(around?.before), tail = split(around?.after).filter(fold), ended = /\s$/u.test(typed) ? 0 : 1;
+  for (const part of [...lead.map((_, i) => lead.slice(i)), lead.slice(0, 1)])
+    if (part.length && part.length <= words.length - ended && alike(part, words.slice(0, part.length))) { words = words.slice(part.length); break; }
+  for (let n = Math.min(tail.length, words.length - boxes.length); n > 0; n--)
+    if (alike(tail.slice(0, n), words.slice(-n))) { words = words.slice(0, -n); break; }
+  if (around?.after && words.length) words[words.length - 1] = words[words.length - 1].replace(/[.,!?;:…]+$/u, "");
+  boxes.forEach((box, i) => {
+    box.textContent = i === boxes.length - 1 ? words.slice(i).join(" ") : words[i] || "";
+  });
+}
+const typeAsk = html => el("div", "type-ask", icon("write") + `<span>${html}</span>`);
+// The sentence around the gap: what follows the last arrow, without a note
+// in brackets; "kitap + l_r" is one word.
+function grammarGapText(exercise) {
+  const text = [exercise.prompt_target, exercise.context_target].find(value => GRAMMAR_GAP.test(value || ""));
+  if (!text) return null;
+  const line = text.split(/→/u).pop().replace(/\s*\([^)]*\)/gu, "").trim(), at = GRAMMAR_GAP.exec(line);
+  return at && { before: line.slice(0, at.index), after: line.slice(at.index + at[0].length) };
+}
+/* The right answers as typed: the accepted ones, and in a question with a
+   gap any piece of the sentence that has the answer in it, up to the whole:
+   mı, oynuyorlar mı, Onlar oyun oynuyorlar mı. */
+function grammarAnswerForms(exercise) {
+  const answers = exercise.accepted_answers || [], gap = grammarGapText(exercise);
+  const out = [...answers], whole = [];
+  if (gap && (!/\p{L}/u.test(gap.before.slice(-1) + gap.after.slice(0, 1)) || /['’]$/u.test(answers[0] || ""))) {
+    const before = gap.before.trim().split(/\s+/u).filter(Boolean), after = gap.after.trim().split(/\s+/u).filter(Boolean);
+    const joined = /^\p{L}/u.test(gap.after) ? "" : " ";
+    for (const answer of answers) {
+      whole.push(gap.before + answer + gap.after);
+      for (let i = 0; i <= before.length; i++)
+        for (let j = joined ? 0 : 1; j <= after.length; j++)
+          out.push([...before.slice(i), answer + (j ? joined : "") + after.slice(0, j).join(" ")].join(" "));
+      // the subject with the answer, without what stands between them
+      if (before.length > 1 && exercise.type === "conjugate") out.push(`${before[0]} ${answer}`);
+    }
+  } else if (gap) {
+    // letters: l_r is lar, and kitap + l_r is kitaplar
+    for (const answer of answers) {
+      const piece = gap.before + answer + gap.after;
+      out.push(piece.replace(/\s*\+\s*/gu, ""), piece.split("+").pop().trim());
+    }
+  }
+  return [...new Set([...out, ...grammarPronounForms(exercise, answers), ...grammarPronounForms(exercise, whole)])];
+}
+/* An answer that is right as far as it goes: "mı" for "bekliyorlar mı", or
+   the changed word where the whole sentence is asked. Says what is missing,
+   or "" when the answer is simply wrong. */
+function grammarPartial(exercise, typedText) {
+  const task = grammarTask(exercise), rules = exercise.normalization;
+  if (!task || task.letter || exercise.open_length) return "";
+  const typed = grammarWords(typedText, rules).map(word => word.key), gap = grammarGapText(exercise);
+  const around = new Set(gap ? grammarWords(`${gap.before} ${gap.after}`, rules).map(word => word.key) : []);
+  const given = new Set(grammarWords([exercise.prompt_target, exercise.context_target].join(" "), rules).map(word => word.key));
+  const answers = exercise.accepted_answers || [];
+  // only the ending: "ler" for gözler
+  const ending = typed.length === 1 && typed[0].replace(/^-/u, "");
+  if (ending && answers.some(answer => {
+    const word = grammarWords(answer, rules).map(part => part.key), stem = word[0].slice(0, -ending.length);
+    return word.length === 1 && word[0].endsWith(ending) && [...stem].length >= 2 && (ending.length > 1 || given.has(stem));
+  })) return `<b>That is the right ending.</b> Type the whole word with it.`;
+  for (const form of [...answers, ...grammarPronounForms(exercise, answers, false)]) {
+    const right = grammarWords(form, rules).map(word => word.key), kept = [];
+    let at = 0, fits = true;
+    for (const word of typed) {
+      const next = right.indexOf(word, at);
+      if (next >= 0) { kept.push(word); at = next + 1; }
+      else if (!around.has(word)) { fits = false; break; }
+    }
+    if (!fits || !kept.length || kept.length >= right.length) continue;
+    if (!gap && exercise.type !== "reorder" && kept.every(word => given.has(word))) continue;
+    return exercise.type === "reorder" ? "<b>Use all the words.</b> Some are still missing."
+      : `<b>Right so far:</b> <span class="g-tw">${esc(typedText.trim())}</span>. ` + (task.whole ? "Type the whole sentence."
+        : right.length - kept.length === 1 ? "One more word is missing." : `${right.length - kept.length} more words are missing.`);
+  }
+  return "";
+}
+// In a test nothing is said about right or wrong, only that the answer is
+// shorter than the one asked for.
+function grammarTooShort(exercise, typedText) {
+  const task = grammarTask(exercise);
+  if (!task || task.letter || task.open && !task.whole) return false;
+  const shortest = Math.min(...[...(exercise.accepted_answers || []),
+    ...grammarPronounForms(exercise, exercise.accepted_answers || [], false)].map(grammarWordCount));
+  return grammarWordCount(typedText) < shortest;
+}
+// mı, mi, mu, mü written on to the word before it
+function grammarSpaceNote(exercise, typed) {
+  const packed = text => grammarNormalize(text, exercise.normalization).replace(/\s+/gu, "");
+  return String(exercise.id).startsWith("tr.") && (exercise.accepted_answers || []).some(answer =>
+    / m[ıiuü]\p{L}*[?.]?$/u.test(answer) && packed(answer) === packed(typed) && grammarWordCount(answer) !== grammarWordCount(typed))
+    ? "The question word is a word of its own: leave a space before it." : "";
 }
 /* Italian and Turkish say the subject pronoun only when it matters, so
    "Voi siete al parco." and "Siete al parco." are both right. An answer
    that starts with a subject pronoun is taken without it too, and one whose
    person the question names (2pl) with that pronoun put in front. Not in the
    lesson on leaving pronouns out, nor where the question says to keep the
-   subject (no dropping) or to write only the form, with no pronoun (no
-   adding). Turkish o is left alone: it is also "that". */
+   subject (no dropping) or to leave the pronoun out (no adding). Turkish o
+   is left alone: it is also "that". */
 const SUBJECT_PRONOUNS = {
   it: { "1sg": ["io"], "2sg": ["tu"], "3sg": ["lui", "lei"], "1pl": ["noi"], "2pl": ["voi"], "3pl": ["loro"] },
   tr: { "1sg": ["ben"], "2sg": ["sen"], "1pl": ["biz"], "2pl": ["siz"], "3pl": ["onlar"] }
@@ -17314,16 +17508,21 @@ function grammarPronounForms(exercise, forms, adding = true) {
   const pronouns = new Set(Object.values(table).flat());
   const task = [exercise.instruction_en, exercise.prompt_en].join(" ");
   const mayDrop = !/\b(?:keep|retain|insert|include|same)\b[^.]*\b(?:subject|pronoun)/iu.test(task);
-  const mayAdd = !/\bonly\b|\bno pronoun|without (?:a |the )?(?:subject )?pronoun|leave out|remove|omit/iu.test(task);
+  const mayAdd = !/\bno pronoun|without (?:a |the )?(?:subject )?pronoun|leave out|remove|omit/iu.test(task);
   const persons = [...new Set((exercise.form_keys || [])
     .map(key => /(?:^|\.)([12](?:sg|pl))(?:\.|$)/u.exec(key)?.[1]).filter(Boolean))];
-  const add = adding && mayAdd && persons.length === 1 && (exercise.form_keys || []).length === 1 ? table[persons[0]] || [] : [];
+  // the person named beside the verb ("sen · gelmek"), or else by its form key
+  const named = exercise.type === "conjugate" && String(exercise.context_target || "").split(/[·,]/u)
+    .map(part => lower(part.trim())).filter(part => pronouns.has(part));
+  const add = !adding || !mayAdd ? [] : named?.length === 1 ? named
+    : persons.length === 1 && (exercise.form_keys || []).length === 1 ? table[persons[0]] || [] : [];
   const out = [];
   for (const form of forms) {
     const words = String(form).trim().split(/\s+/u);
-    if (words.length < 2) continue;                    // one word: it may be the pronoun asked for
+    // one word may be the pronoun asked for; a verb form is not
+    if (words.length < 2 && exercise.type !== "conjugate") continue;
     const first = lower(words[0]).replace(/[^\p{L}]/gu, "");
-    if (pronouns.has(first)) {
+    if (pronouns.has(first) && words.length > 1) {
       if (!mayDrop) continue;
       const rest = words.slice(1).join(" ");
       out.push(words[0][0] === upper(words[0][0]) ? upper(rest[0]) + rest.slice(1) : rest);
@@ -17401,30 +17600,27 @@ function grammarTypedQuestion(exercise) {
   const card = grammarQuestionCard(exercise);
   const answer = el("div", "grammar-answer");
   const input = el("input");
-  // the lesson's typed answers, when they are a small set ("maschile or
-  // femminile"), say what is expected; otherwise a plain prompt
-  const answers = [...new Set(grammarRun.topic.exercises
-    .filter(item => item.type !== "multiple_choice" && item.type !== "guided_production" &&
-                    item.scoring_mode !== "self_check")
-    .flatMap(item => item.accepted_answers || []))];
-  input.placeholder = exercise.answer_placeholder_en || exercise.placeholder_en ||
-    (answers.length >= 2 && answers.length <= 3 ? `Type ${answers.join(" or ")}` : "Type your answer");
-  input.setAttribute("aria-label", exercise.answer_placeholder_en || exercise.prompt_en || "Type your answer");
-  input.autocapitalize = "none"; input.spellcheck = false;
-  answer.appendChild(answerWithLetters(input, grammarRun.topic.language)); card.appendChild(answer);
+  const task = grammarTask(exercise), ask = typeAsk(task?.ask || "Type your answer.");
+  input.placeholder = task?.short || "Type your answer";
+  input.setAttribute("aria-label", ask.textContent.trim());
+  input.autocapitalize = "none"; input.autocomplete = "off"; input.spellcheck = false;
+  answer.append(ask, answerWithLetters(input, grammarRun.topic.language)); card.appendChild(answer);
+  const boxes = [...card.querySelectorAll(".gap-box")], around = grammarGapText(exercise);
+  input.addEventListener("input", () => fillGapBoxes(boxes, input.value, around));
   const feedback = el("div", "grammar-feedback hidden"); card.appendChild(feedback);
   feedback.setAttribute("aria-live", "polite");
-  let attempts = 0, hintAt = 0, aided = false, answered = false;
+  let attempts = 0, hintAt = 0, aided = false, answered = false, notes = 0;
   const accepted = (exercise.accepted_answers || []).map(value => grammarNormalize(value, exercise.normalization));
   // Typing the whole sentence ("Ben doktorum.") for a one-gap prompt
-  // ("Ben _____.") counts the same as typing only the missing words.
-  const unpunctuated = value => value.replace(/[.!?…]+$/u, "").trim();
+  // ("Ben ___.") counts the same as typing only the missing words.
+  const unpunctuated = value => value.replace(/[.,!?;:…]+/gu, " ").replace(/\s+/gu, " ").trim();
   // and the same answer with the subject pronoun said or left out
   const sentences = grammarAnswerForms(exercise)
     .map(value => unpunctuated(grammarNormalize(value, exercise.normalization)));
   const isAccepted = typed => accepted.includes(typed) || sentences.includes(unpunctuated(typed));
   const hintButton = button("Hint", "ghost", () => {
     if (answered) return; aided = true; hintAt = grammarHint(exercise, feedback, hintAt);
+    requestAnimationFrame(keepInView);
   });
   const isTest = grammarRun.isTest;
   const check = button(isTest ? "Submit answer" : "Check", "primary grow", () => {
@@ -17435,6 +17631,16 @@ function grammarTypedQuestion(exercise) {
       feedback.textContent = "Write an answer first."; feedback.classList.remove("hidden"); return;
     }
     const slips = isAccepted(typed) ? null : grammarSlips(exercise, input.value);
+    // an answer with a part missing is not a try: it says what to add (twice at most)
+    const more = isAccepted(typed) || slips ? "" : isTest
+      ? !notes && grammarTooShort(exercise, input.value) ? `${task.whole ? "This question asks for <b>the whole sentence</b>" : `The answer has <b>${task.words} words</b>`}. Submit again when it is ready.` : ""
+      : notes < 2 ? grammarPartial(exercise, input.value) : "";
+    if (more) {
+      notes++;
+      feedback.className = "grammar-feedback hint"; feedback.innerHTML = more;
+      input.focus({ preventScroll: true });
+      return requestAnimationFrame(keepInView);
+    }
     if (isTest) {
       answered = true;
       return grammarAdvance({ scored: true, correct: isAccepted(typed) || !!slips, answer: input.value.trim(),
@@ -17446,18 +17652,21 @@ function grammarTypedQuestion(exercise) {
       feedback.innerHTML = grammarRich(exercise.feedback_correct_en || "Correct.", grammarRun.topic) +
         (slips ? ` <b>${grammarSlipNote(slips)}</b>` : "");
       feedback.classList.remove("hidden");
+      fitPage(feedback);     // what is said is in sight, also when the keyboard has gone
       return grammarFooter([button("Next", "primary grow", () =>
         grammarAdvance({ scored: true, correct: attempts === 0 && !aided }))]);
     }
     attempts++; aided = true;
     if (attempts >= 3) {
       answered = true; input.disabled = true;
+      fillGapBoxes(boxes, exercise.accepted_answers[0], around);     // the sentence as it should be
       feedback.className = "grammar-feedback bad";
       const marked = grammarMarkedAnswer(exercise, input.value);
       feedback.innerHTML = `${grammarRich(exercise.feedback_wrong_en || "Not quite.", grammarRun.topic)} ` +
         (marked.includes("g-miss") ? `You wrote: ${marked}. ` : "") +
         `Answer: <span class="g-tw">${esc((exercise.accepted_answers || []).join(" / "))}</span>`;
       feedback.classList.remove("hidden");
+      fitPage(feedback);     // what is said is in sight, also when the keyboard has gone
       return grammarFooter([button("Next", "primary grow", () =>
         grammarAdvance({ scored: true, correct: false }))]);
     }
@@ -17466,19 +17675,21 @@ function grammarTypedQuestion(exercise) {
     const hints = exercise.hint_steps || [];
     const hint = hints[Math.min(hintAt, hints.length - 1)];
     if (hint) hintAt = Math.min(hintAt + 1, hints.length);
-    const marked = grammarMarkedAnswer(exercise, input.value);
+    const marked = grammarMarkedAnswer(exercise, input.value), space = grammarSpaceNote(exercise, input.value);
     feedback.className = "grammar-feedback bad";
-    feedback.innerHTML = `Not quite — try again.` +
+    feedback.innerHTML = `Not quite — try again.${space ? ` ${space}` : ""}` +
       (marked.includes("g-miss") ? ` Look again at the underlined: ${marked}.` : "") +
       `${hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic, { keys: true })}` : ""} ` +
       `${3 - attempts} ${3 - attempts === 1 ? "try" : "tries"} left.`;
     feedback.classList.remove("hidden");
     input.focus({ preventScroll:true });
+    requestAnimationFrame(keepInView);
   });
   input.addEventListener("keydown", event => {
     if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); check.click(); }
   });
   show([grammarQuestionHead(), card], [isTest ? null : hintButton, check]);
+  fitPage();
   if (!touchScreen) input.focus({ preventScroll: true });
 }
 function grammarProductionQuestion(exercise) {
@@ -17488,7 +17699,8 @@ function grammarProductionQuestion(exercise) {
   input.placeholder = exercise.answer_placeholder_en || "Write your answer before checking the model";
   input.setAttribute("aria-label", exercise.answer_placeholder_en || exercise.prompt_en || "Write your answer");
   input.spellcheck = false;
-  answer.appendChild(answerWithLetters(input, grammarRun.topic.language)); card.appendChild(answer);
+  answer.append(typeAsk("Write <b>your own answer</b>. Then compare it with a model."),
+    answerWithLetters(input, grammarRun.topic.language)); card.appendChild(answer);
   const feedback = el("div", "grammar-feedback hidden"); card.appendChild(feedback);
   let hintAt = 0, aided = false, revealed = false;
   const hintButton = button("Hint", "ghost", () => {
@@ -17518,6 +17730,7 @@ function grammarProductionQuestion(exercise) {
     ]);
   });
   show([grammarQuestionHead(), card], [grammarRun.isTest ? null : hintButton, reveal]);
+  fitPage();
   if (!touchScreen) input.focus({ preventScroll: true });
 }
 function grammarStepSummary() {
@@ -17669,8 +17882,9 @@ function grammarMissedReview(missed, exerciseOf, topicOf) {
     const exercise = exerciseOf(result.id);
     if (!exercise) continue;
     const choice = exercise.type === "multiple_choice";
-    review.append(el("h3", "prompt", esc([exercise.prompt_target, exercise.prompt_en].filter(Boolean).join(" · ")
-      || exercise.instruction_en || exercise.instruction_target)),
+    const asked = [exercise.prompt_target, exercise.prompt_en].filter(Boolean).join(" · ");
+    review.append(el("h3", "prompt", esc(asked || exercise.instruction_en || exercise.instruction_target)),
+      ...(asked && exercise.instruction_en ? [el("div", "muted", esc(exercise.instruction_en))] : []),
       el("div", "muted", `Your answer: ${choice ? esc(result.answer || "") : grammarMarkedAnswer(exercise, result.answer)}`));
     const solution = choice && (exercise.options || []).some(option => option.correct)
       ? exercise.options.filter(option => option.correct).map(option => option.text).join(" / ")
@@ -18431,7 +18645,7 @@ function sentenceQuestion(task) {
   }));
   // other natural word orders, as lists of the pieces in the order said
   const orders = [canonical, ...(task.orders || []).map(order => order.map(index => canonical[index]))];
-  let bank = shuffle([...canonical, ...extras]), placed = [], history = [], attempts = 0;
+  let bank = shuffle([...canonical, ...extras]), placed = [], history = [], attempts = 0, notes = 0;
   let aided = false, done = false;
   if (bank.length > 1 && bank.every((piece, index) => piece.index === index))
     [bank[0], bank[1]] = [bank[1], bank[0]];
@@ -18445,11 +18659,17 @@ function sentenceQuestion(task) {
     /\.3pl\.(?:affirmative|negative)$/u.test(focus.form_key || "") &&
     focus.surface.match(/l[ae]r$/u)?.[0];
   const explicitPlural = pluralEnding && focus.answers.every(answer => answer.endsWith(pluralEnding));
+  // how much to type: "the right past" is one word or two, and which is the question
+  const formWords = formMode ? [...new Set(focus.answers.map(grammarWordCount))] : [];
+  const formParts = formMode ? grammarAnswerParts(task.language, focus.answers[0]) : "";
+  const formSize = !formMode ? "" : /right past/u.test(focus.cue_en) ? "one word or two"
+    : formWords.length > 1 ? `${Math.min(...formWords)} or ${Math.max(...formWords)} words`
+    : formWords[0] === 1 ? "one word" : `${formWords[0]} words${formParts ? `: ${formParts}` : ""}`;
   // the task first, in few words; how to drag only on a round's first sentence
   const instruction = el("div", "instruction", (formMode
     ? (choosing
         ? `Put the pieces in order, choosing <b>${esc(focus.cue_en)}</b>.`
-        : `Put the pieces in order. In “${esc(focus.base)} →”, type <b>${esc(focus.cue_en)}</b>.`) +
+        : `Put the pieces in order. In “${esc(focus.base)} →”, type only <b>${esc(focus.cue_en)}</b> (${esc(formSize)}).`) +
       (explicitPlural ? ` Include the plural ending -${pluralEnding}.` : "")
     : extras.length
       ? `Put the pieces in order. ${extras.length === 1 ? "One piece does" : "Two pieces do"} not belong.`
@@ -18500,7 +18720,19 @@ function sentenceQuestion(task) {
       choice.appendChild(pick);
     }
   }
-  const focusValue = () => choosing ? chosen : formInput ? formInput.value.trim() : "";
+  // "oynuyorlar mı" typed where only mı goes: the words of the other pieces are left out
+  const sentenceWords = new Set(task.pieces.flatMap(text => grammarWords(text).map(word => sentenceFormKey(word.key, task.language))));
+  function typedForm() {
+    const typed = formInput.value.trim(), words = typed.split(/\s+/u), key = text => sentenceFormKey(text, task.language);
+    for (const answer of focus.answers) {
+      const size = grammarWordCount(answer);
+      for (let at = 0; words.length > size && at + size <= words.length; at++)
+        if (key(words.slice(at, at + size).join(" ")) === key(answer) &&
+            [...words.slice(0, at), ...words.slice(at + size)].every(word => sentenceWords.has(key(word.replace(/[,;:]+$/u, ""))))) return answer;
+    }
+    return typed;
+  }
+  const focusValue = () => choosing ? chosen : formInput ? typedForm() : "";
   const board = el("div", "sentence-board");
   const tray = el("div", "sentence-zone");
   tray.setAttribute("role", "group"); tray.setAttribute("aria-label", "Your sentence");
@@ -18665,6 +18897,16 @@ function sentenceQuestion(task) {
     if (done || check.disabled) return;
     const goodOrder = matchingOrder(), goodForm = formCorrect();
     if (goodOrder && goodForm) return settle(true, goodOrder);
+    // one of the two words, and it is right: said, not counted
+    const typedWords = formInput ? sentenceFormKey(focusValue(), task.language).split(" ") : [];
+    if (formInput && !goodForm && notes < 2 && !/right past/u.test(focus.cue_en) && focus.answers.some(answer => {
+      const right = sentenceFormKey(answer, task.language).split(" ");
+      return typedWords.length < right.length && typedWords.every(word => right.includes(word));
+    })) {
+      notes++;
+      feedback.textContent = `Right so far: ${focusValue()}. There is more to type there: ${formSize}.`;
+      return fitPage();
+    }
     attempts++;
     if (attempts >= 3) return settle(false);
     const left = 3 - attempts;
@@ -19079,7 +19321,9 @@ function conjQuestion(item) {
   const accepted = conjAccepted(item, lang).map(form => conjFold(form, lang));
   const [who, whoEn] = conjPeople(set, tense, i), { before, after } = conjAround(lang, item);
   const card = el("div", "card grammar-question conj");
-  const line = el("div", "conj-line"), blank = el("span", "blank", "&nbsp;");
+  // one box for each word of the form, as in the lessons
+  const parts = verbForm(item).split(" ");
+  const line = el("div", "conj-line"), blank = el("span", "blank", parts.map(() => `<span class="gap-box"></span>`).join(""));
   line.lang = lang;
   line.append(before.charAt(0).toUpperCase() + before.slice(1), blank, after);
   const [top, name] = conjHead(item);
@@ -19087,7 +19331,7 @@ function conjQuestion(item) {
   card.append(top, name, line, el("div", "conj-en", esc(conjEnglishLine(set, item))));
   const feedback = el("div", "grammar-feedback hidden");
   feedback.setAttribute("aria-live", "polite");
-  let tries = 0, aided = false, done = false, field = null, options = null;
+  let tries = 0, aided = false, done = false, field = null, options = null, notes = 0;
   const tell = (cls, html) => {
     feedback.className = "grammar-feedback " + cls; feedback.innerHTML = html;
     if (mode === "tap") fitPage(feedback);
@@ -19176,25 +19420,48 @@ function conjQuestion(item) {
     field.setAttribute("autocapitalize", "none"); field.setAttribute("autocorrect", "off");
     field.setAttribute("aria-label", `${verb.lemma}, ${tense.name}, ${who}`);
     const answer = el("div", "grammar-answer");
-    answer.append(answerWithLetters(field, lang));
+    const named = grammarAnswerParts(lang, verbForm(item)), boxes = [...blank.children];
+    answer.append(typeAsk(parts.length > 1
+      ? `Type <b>only the ${parts.length} missing words</b>${named ? `: ${named}` : ""}.`
+      : "Type <b>only the missing word</b>."), answerWithLetters(field, lang));
     card.append(answer);
+    field.addEventListener("input", () => fillGapBoxes(boxes, field.value, { before, after }));
     field.addEventListener("keydown", event => {
       if (event.key === "Enter" && !event.isComposing) { event.preventDefault(); if (!done) check(); }
     });
   }
   const PRONOUN = lang === "tr" ? /^(?:ben|sen|o|biz|siz|onlar) /u : /^(?:io|tu|lui|lei|noi|voi|loro) /u;
   const plain = text => text.normalize("NFD").replace(/\p{M}+/gu, "");
-  const sentences = conjAccepted(item, lang).map(form => conjFold(conjSentence(lang, item, form), lang));
+  // the form with any of the sentence around it: oyun oynuyorlar mı
+  const windows = new Map();
+  for (const form of accepted) {
+    const lead = conjFold(before, lang).split(" ").filter(Boolean), tail = conjFold(after, lang).split(" ").filter(Boolean);
+    for (let a = 0; a <= lead.length; a++) for (let b = 0; b <= tail.length; b++)
+      windows.set([...lead.slice(a), form, ...tail.slice(0, b)].join(" "), form);
+  }
+  // some of its words, and nothing wrong: "mı" for "oynuyorlar mı"
+  const partial = typed => accepted.some(form => {
+    const right = form.split(" "), words = typed.split(" ");
+    let at = 0;
+    return words.length < right.length && words.every(word => (at = right.indexOf(word, at) + 1) > 0);
+  });
   function check() {
     let typed = conjFold(field.value, lang);
     if (!typed) return field.focus({ preventScroll: true });
     if (!accepted.includes(typed)) typed = typed.replace(PRONOUN, "");
     if (accepted.includes(typed)) return settle(true, typed);
-    if (sentences.includes(typed)) return settle(true, accepted[sentences.indexOf(typed)]);
+    if (windows.has(typed)) return settle(true, windows.get(typed));
+    if (notes < 2 && partial(typed)) {
+      notes++;
+      tell("hint", `<b>Right so far:</b> ${esc(field.value.trim())}. The form has ${parts.length} words.`);
+      field.focus({ preventScroll: true });
+      return requestAnimationFrame(keepInView);
+    }
     // in Italian a forgotten accent is told, not counted: parlero, parlerò
     if (lang === "it" && accepted.some(form => plain(form) === plain(typed)) && !why(typed)) {
       tell("hint", "Nearly: check the accent.");
-      return field.focus({ preventScroll: true });
+      field.focus({ preventScroll: true });
+      return requestAnimationFrame(keepInView);
     }
     const note = why(typed);
     if (++tries < 2) {

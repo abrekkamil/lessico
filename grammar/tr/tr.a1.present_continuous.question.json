@@ -720,7 +720,7 @@
       "stage": "notice",
       "difficulty": 1,
       "instruction_en": "Which version correctly asks a friend whether they are reading a book?",
-      "context_target": "Okul",
+      "context_target": null,
       "prompt_target": "Sen / kitap / okumak",
       "options": [
         {
@@ -1051,9 +1051,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write ONLY the complete question verb phrase for sen + gelmek, with no pronoun.",
-      "context_target": "Sen / gelmek",
-      "prompt_target": "Sen geliyor ...?",
+      "instruction_en": "Complete “Are you coming?” using gelmek.",
+      "context_target": "sen · gelmek",
+      "prompt_target": "Sen ___?",
       "options": [],
       "accepted_answers": [
         "geliyor musun"
@@ -1104,9 +1104,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write ONLY the complete question verb phrase for biz + okumak, with no pronoun.",
-      "context_target": "Biz / okumak",
-      "prompt_target": "Biz okuyor ...?",
+      "instruction_en": "Complete “Are we reading?” using okumak.",
+      "context_target": "biz · okumak",
+      "prompt_target": "Biz ___?",
       "options": [],
       "accepted_answers": [
         "okuyor muyuz"
@@ -1157,9 +1157,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write ONLY the complete question verb phrase for ben + konuşmak, with no pronoun.",
-      "context_target": "Ben / konuşmak",
-      "prompt_target": "Ben konuşuyor ...?",
+      "instruction_en": "Complete “Am I talking?” using konuşmak.",
+      "context_target": "ben · konuşmak",
+      "prompt_target": "Ben ___?",
       "options": [],
       "accepted_answers": [
         "konuşuyor muyum"
@@ -1210,9 +1210,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write ONLY the complete question verb phrase for polite or plural siz + yürümek, with no pronoun.",
-      "context_target": "Siz / yürümek",
-      "prompt_target": "Siz yürüyor ...?",
+      "instruction_en": "Complete “Are you walking?” using yürümek.",
+      "context_target": "siz · yürümek",
+      "prompt_target": "Siz ___?",
       "options": [],
       "accepted_answers": [
         "yürüyor musunuz"
@@ -1263,12 +1263,12 @@
       "type": "transform",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Ask the same person whether they are drinking water now. Keep Sen şimdi su and use a full question.",
+      "instruction_en": "Make it a question: “Are you drinking water now?”",
       "context_target": "",
       "prompt_target": "Sen şimdi su içiyorsun.",
       "options": [],
       "accepted_answers": [
-        "Sen şimdi su içiyor musun"
+        "Sen şimdi su içiyor musun?"
       ],
       "normalization": {
         "trim": true,
@@ -1318,12 +1318,12 @@
       "type": "transform",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Ask whether Zeynep is reading a book. Keep the same noun phrase.",
+      "instruction_en": "Make it a question: “Is Zeynep reading a book?”",
       "context_target": "",
       "prompt_target": "Zeynep kitap okuyor.",
       "options": [],
       "accepted_answers": [
-        "Zeynep kitap okuyor mu"
+        "Zeynep kitap okuyor mu?"
       ],
       "normalization": {
         "trim": true,
@@ -1371,9 +1371,9 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "In a polite question about studying, supply only the missing word after çalışıyor.",
+      "instruction_en": "Complete “Are you studying today?” The verb is there: only the question word is missing.",
       "context_target": "",
-      "prompt_target": "Siz bugün çalışıyor ____?",
+      "prompt_target": "Siz bugün çalışıyor ___?",
       "options": [],
       "accepted_answers": [
         "musunuz"
@@ -1425,9 +1425,9 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Fill the missing word in the question “Are we leaving now?”",
+      "instruction_en": "Complete “Are we leaving now?” The verb is there: only the question word is missing.",
       "context_target": "",
-      "prompt_target": "Biz şimdi gidiyor ____?",
+      "prompt_target": "Biz şimdi gidiyor ___?",
       "options": [],
       "accepted_answers": [
         "muyuz"
@@ -1479,9 +1479,9 @@
       "type": "conjugate",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Write ONLY the affirmative present-continuous yes/no question form of oturmak for o.",
-      "context_target": "O / oturmak",
-      "prompt_target": "O oturuyor ...?",
+      "instruction_en": "Complete “Is he or she sitting?” using oturmak.",
+      "context_target": "o · oturmak",
+      "prompt_target": "O ___?",
       "options": [],
       "accepted_answers": [
         "oturuyor mu"
@@ -1532,9 +1532,9 @@
       "type": "conjugate",
       "stage": "production",
       "difficulty": 3,
-      "instruction_en": "Write ONLY the complete present-continuous question form for onlar + beklemek, with overt -lar on the verb.",
-      "context_target": "Onlar / beklemek",
-      "prompt_target": "Onlar bekliyorlar ...?",
+      "instruction_en": "Complete “Are they waiting?” using beklemek, with the ending -lar on the verb.",
+      "context_target": "onlar · beklemek",
+      "prompt_target": "Onlar ___?",
       "options": [],
       "accepted_answers": [
         "bekliyorlar mı"
@@ -1585,12 +1585,12 @@
       "type": "transform",
       "stage": "production",
       "difficulty": 3,
-      "instruction_en": "Rewrite the full sentence to ask whether we are studying at home.",
+      "instruction_en": "Make it a question: “Are we studying at home?”",
       "context_target": "",
       "prompt_target": "Biz evde çalışıyoruz.",
       "options": [],
       "accepted_answers": [
-        "Biz evde çalışıyor muyuz"
+        "Biz evde çalışıyor muyuz?"
       ],
       "normalization": {
         "trim": true,
@@ -1639,12 +1639,12 @@
       "type": "error_correction",
       "stage": "production",
       "difficulty": 3,
-      "instruction_en": "Correct this question so that -sun attaches to the question particle.",
+      "instruction_en": "Correct the question “Are you coming today?”",
       "context_target": "",
       "prompt_target": "Sen bugün geliyorsun mu?",
       "options": [],
       "accepted_answers": [
-        "Sen bugün geliyor musun"
+        "Sen bugün geliyor musun?"
       ],
       "normalization": {
         "trim": true,
@@ -1694,9 +1694,9 @@
       "type": "conjugate",
       "stage": "transfer",
       "difficulty": 3,
-      "instruction_en": "Write ONLY the complete question verb phrase for siz + izlemek (watching a film), without the pronoun or film.",
-      "context_target": "Siz / film / izlemek",
-      "prompt_target": "Siz film ...?",
+      "instruction_en": "Complete “Are you watching a film?” using izlemek.",
+      "context_target": "siz · izlemek",
+      "prompt_target": "Siz film ___?",
       "options": [],
       "accepted_answers": [
         "izliyor musunuz"
@@ -1748,9 +1748,9 @@
       "type": "conjugate",
       "stage": "transfer",
       "difficulty": 3,
-      "instruction_en": "Write ONLY the complete question verb phrase for onlar + yazmak, explicitly marking -lar on the verb.",
-      "context_target": "Onlar / yazmak",
-      "prompt_target": "Onlar şimdi ...?",
+      "instruction_en": "Complete “Are they writing now?” using yazmak, with the ending -lar on the verb.",
+      "context_target": "onlar · yazmak",
+      "prompt_target": "Onlar şimdi ___?",
       "options": [],
       "accepted_answers": [
         "yazıyorlar mı"
@@ -1802,12 +1802,12 @@
       "type": "transform",
       "stage": "transfer",
       "difficulty": 3,
-      "instruction_en": "Ask whether Ayşe is listening to music. Retain the subject and object.",
+      "instruction_en": "Make it a question: “Is Ayşe listening to music?”",
       "context_target": "",
       "prompt_target": "Ayşe müzik dinliyor.",
       "options": [],
       "accepted_answers": [
-        "Ayşe müzik dinliyor mu"
+        "Ayşe müzik dinliyor mu?"
       ],
       "normalization": {
         "trim": true,
@@ -1855,12 +1855,12 @@
       "type": "transform",
       "stage": "transfer",
       "difficulty": 3,
-      "instruction_en": "Ask whether you are waiting today. Keep the same subject and time word.",
+      "instruction_en": "Make it a question: “Are you waiting today?”",
       "context_target": "",
       "prompt_target": "Sen bugün bekliyorsun.",
       "options": [],
       "accepted_answers": [
-        "Sen bugün bekliyor musun"
+        "Sen bugün bekliyor musun?"
       ],
       "normalization": {
         "trim": true,

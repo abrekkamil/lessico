@@ -555,7 +555,7 @@
       "stage": "notice",
       "difficulty": 1,
       "instruction_en": "Complete “Is he or she a doctor?”",
-      "context_target": "O doktor",
+      "context_target": null,
       "prompt_target": "O doktor ___?",
       "options": [
         {
@@ -635,7 +635,7 @@
       "stage": "notice",
       "difficulty": 1,
       "instruction_en": "Complete “Is this milk?”",
-      "context_target": "Bu süt",
+      "context_target": null,
       "prompt_target": "Bu süt ___?",
       "options": [
         {
@@ -715,7 +715,7 @@
       "stage": "notice",
       "difficulty": 1,
       "instruction_en": "Complete “Is this a house?”",
-      "context_target": "Bu ev",
+      "context_target": null,
       "prompt_target": "Bu ev ___?",
       "options": [
         {
@@ -795,7 +795,7 @@
       "stage": "notice",
       "difficulty": 1,
       "instruction_en": "Complete “Is this a bag?”",
-      "context_target": "Bu çanta",
+      "context_target": null,
       "prompt_target": "Bu çanta ___?",
       "options": [
         {
@@ -874,9 +874,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Ask one student: “Are you a student?” Supply only the missing word.",
-      "context_target": "Sen öğrenci",
-      "prompt_target": "Sen öğrenci ____?",
+      "instruction_en": "Complete “Are you a student?” Only the question word is missing.",
+      "context_target": null,
+      "prompt_target": "Sen öğrenci ___?",
       "options": [],
       "accepted_answers": [
         "misin"
@@ -923,9 +923,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Ask “Are you ready?” using sen. Supply the missing word.",
-      "context_target": "Sen hazır",
-      "prompt_target": "Sen hazır ____?",
+      "instruction_en": "Complete “Are you ready?” Only the question word is missing.",
+      "context_target": null,
+      "prompt_target": "Sen hazır ___?",
       "options": [],
       "accepted_answers": [
         "mısın"
@@ -972,9 +972,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Ask “Am I ill?” Supply the missing word.",
-      "context_target": "Ben hasta",
-      "prompt_target": "Ben hasta ____?",
+      "instruction_en": "Complete “Am I ill?” Only the question word is missing.",
+      "context_target": null,
+      "prompt_target": "Ben hasta ___?",
       "options": [],
       "accepted_answers": [
         "mıyım"
@@ -1021,9 +1021,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Ask “Are we ready?” Supply the missing word.",
-      "context_target": "Biz hazır",
-      "prompt_target": "Biz hazır ____?",
+      "instruction_en": "Complete “Are we ready?” Only the question word is missing.",
+      "context_target": null,
+      "prompt_target": "Biz hazır ___?",
       "options": [],
       "accepted_answers": [
         "mıyız"
@@ -1070,9 +1070,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Politely ask one person “Are you Turkish?” Supply the missing word.",
-      "context_target": "Siz Türk",
-      "prompt_target": "Siz Türk ____?",
+      "instruction_en": "Complete “Are you Turkish?” Only the question word is missing.",
+      "context_target": null,
+      "prompt_target": "Siz Türk ___?",
       "options": [],
       "accepted_answers": [
         "müsünüz"
@@ -1119,9 +1119,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Politely ask “Are you a doctor?” Supply the missing word.",
-      "context_target": "Siz doktor",
-      "prompt_target": "Siz doktor ____?",
+      "instruction_en": "Complete “Are you a doctor?” Only the question word is missing.",
+      "context_target": null,
+      "prompt_target": "Siz doktor ___?",
       "options": [],
       "accepted_answers": [
         "musunuz"
@@ -1169,7 +1169,7 @@
       "stage": "contextual",
       "difficulty": 2,
       "instruction_en": "At a café, ask whether this apple is sweet.",
-      "context_target": "Kafe: elma",
+      "context_target": null,
       "prompt_target": "Bu elma tatlı ___?",
       "options": [
         {
@@ -1252,7 +1252,7 @@
       "stage": "contextual",
       "difficulty": 2,
       "instruction_en": "At school, politely ask one person “Are you a student?”",
-      "context_target": "Okul: siz",
+      "context_target": null,
       "prompt_target": "Siz öğrenci ___?",
       "options": [
         {
@@ -1332,7 +1332,7 @@
       "stage": "contextual",
       "difficulty": 2,
       "instruction_en": "In a shop, ask whether that pair of glasses is cheap.",
-      "context_target": "Alışveriş: gözlük",
+      "context_target": null,
       "prompt_target": "Şu gözlük ucuz ___?",
       "options": [
         {
@@ -1415,7 +1415,7 @@
       "stage": "contextual",
       "difficulty": 2,
       "instruction_en": "At home, ask a sibling informally “Are you tired?”",
-      "context_target": "Aile: sen",
+      "context_target": null,
       "prompt_target": "Sen yorgun ___?",
       "options": [
         {
@@ -1494,8 +1494,8 @@
       "type": "transform",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Change “You are a teacher” into “Are you a teacher?” using Sen.",
-      "context_target": "Sen öğretmensin.",
+      "instruction_en": "Change “You are a teacher.” into “Are you a teacher?”",
+      "context_target": null,
       "prompt_target": "Sen öğretmensin.",
       "options": [],
       "accepted_answers": [
@@ -1543,8 +1543,8 @@
       "type": "transform",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Change “We are happy” into “Are we happy?” using Biz.",
-      "context_target": "Biz mutluyuz.",
+      "instruction_en": "Change “We are happy.” into “Are we happy?”",
+      "context_target": null,
       "prompt_target": "Biz mutluyuz.",
       "options": [],
       "accepted_answers": [
@@ -1592,8 +1592,8 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "Ask in a shop “Is that shirt expensive?”",
-      "context_target": "Alışveriş: gömlek",
+      "instruction_en": "Complete “Is that shirt expensive?” Only the question word is missing.",
+      "context_target": null,
       "prompt_target": "Şu gömlek pahalı ___?",
       "options": [],
       "accepted_answers": [
@@ -1643,8 +1643,8 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 3,
-      "instruction_en": "Politely ask one person “Are you hungry?” Type the missing word.",
-      "context_target": "Siz aç",
+      "instruction_en": "Complete “Are you hungry?” Only the question word is missing.",
+      "context_target": null,
       "prompt_target": "Siz aç ___?",
       "options": [],
       "accepted_answers": [
@@ -1692,8 +1692,8 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 3,
-      "instruction_en": "Ask “Am I strong?” Supply only the missing word.",
-      "context_target": "Ben güçlü",
+      "instruction_en": "Complete “Am I strong?” Only the question word is missing.",
+      "context_target": null,
       "prompt_target": "Ben güçlü ___?",
       "options": [],
       "accepted_answers": [
@@ -1741,8 +1741,8 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "Ask “Is this pen red?”",
-      "context_target": "Bu kalem kırmızı",
+      "instruction_en": "Complete “Is this pen red?” Only the question word is missing.",
+      "context_target": null,
       "prompt_target": "Bu kalem kırmızı ___?",
       "options": [],
       "accepted_answers": [

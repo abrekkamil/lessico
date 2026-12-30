@@ -995,9 +995,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete “my house”: benim + ev. Type the possessed noun only.",
-      "context_target": "Benim ev...",
-      "prompt_target": "ev",
+      "instruction_en": "Complete “my house” using ev.",
+      "context_target": "ev",
+      "prompt_target": "Benim ___",
       "options": [],
       "accepted_answers": [
         "evim"
@@ -1041,9 +1041,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete “your car”: senin + araba. Type the possessed noun only.",
-      "context_target": "Senin araba...",
-      "prompt_target": "araba",
+      "instruction_en": "Complete “your car” using araba.",
+      "context_target": "araba",
+      "prompt_target": "Senin ___",
       "options": [],
       "accepted_answers": [
         "araban"
@@ -1087,9 +1087,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Complete “his/her table”: onun + masa. Type the possessed noun only.",
-      "context_target": "Onun masa...",
-      "prompt_target": "masa",
+      "instruction_en": "Complete “his or her table” using masa.",
+      "context_target": "masa",
+      "prompt_target": "Onun ___",
       "options": [],
       "accepted_answers": [
         "masası"
@@ -1133,9 +1133,9 @@
       "type": "fill_gap",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Write the owner form “Zeynep’s”. Type only the inflected name.",
-      "context_target": "Çanta: Zeynep.",
-      "prompt_target": "Zeynep",
+      "instruction_en": "Complete “Zeynep’s bag” using Zeynep.",
+      "context_target": "Zeynep",
+      "prompt_target": "___ çantası",
       "options": [],
       "accepted_answers": [
         "Zeynep'in"
@@ -1253,9 +1253,9 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "The notebook belongs to me and is new: Benim ___ yeni. Type only the noun.",
-      "context_target": "Benim defter... yeni.",
-      "prompt_target": "defter",
+      "instruction_en": "Complete “My notebook is new.” using defter.",
+      "context_target": "defter",
+      "prompt_target": "Benim ___ yeni.",
       "options": [],
       "accepted_answers": [
         "defterim"
@@ -1301,7 +1301,7 @@
       "type": "error_correction",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Correct the possessive ending, keeping the owner, object and meaning unchanged.",
+      "instruction_en": "Correct the mistake in “His or her bag is here.”",
       "context_target": "",
       "prompt_target": "Onun çantam burada.",
       "options": [],
@@ -1424,8 +1424,8 @@
       "type": "transform",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Change the owner from me to informal singular you. Write the complete two-word phrase.",
-      "context_target": "Benim kalemim → sen",
+      "instruction_en": "Change “my pen” into “your pen”, to one friend.",
+      "context_target": "ben → sen",
       "prompt_target": "Benim kalemim",
       "options": [],
       "accepted_answers": [
@@ -1473,9 +1473,9 @@
       "type": "fill_gap",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Complete “my room”: benim + oda. Type the possessed noun only.",
-      "context_target": "Benim oda...",
-      "prompt_target": "oda",
+      "instruction_en": "Complete “my room” using oda.",
+      "context_target": "oda",
+      "prompt_target": "Benim ___",
       "options": [],
       "accepted_answers": [
         "odam"
@@ -1520,9 +1520,9 @@
       "type": "fill_gap",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Write the possessed noun in “Can’s notebook”. Type the noun only.",
-      "context_target": "Can: defter.",
-      "prompt_target": "defter",
+      "instruction_en": "Complete “Can’s notebook” using defter.",
+      "context_target": "defter",
+      "prompt_target": "Can'ın ___",
       "options": [],
       "accepted_answers": [
         "defteri"
@@ -1566,9 +1566,9 @@
       "type": "fill_gap",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Complete “his/her phone”: onun + telefon. Type the noun only.",
-      "context_target": "Onun telefon...",
-      "prompt_target": "telefon",
+      "instruction_en": "Complete “his or her phone” using telefon.",
+      "context_target": "telefon",
+      "prompt_target": "Onun ___",
       "options": [],
       "accepted_answers": [
         "telefonu"
@@ -1613,9 +1613,9 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "Give the first-person singular possessive for anahtar (“my key”). Type the noun only.",
-      "context_target": "Ben: anahtar.",
-      "prompt_target": "anahtar",
+      "instruction_en": "Complete “my key” using anahtar.",
+      "context_target": "anahtar",
+      "prompt_target": "Benim ___",
       "options": [],
       "accepted_answers": [
         "anahtarım"
@@ -1660,9 +1660,9 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "Produce the two-word phrase “Mehmet’s phone”. Include the apostrophe.",
-      "context_target": "Mehmet: telefon.",
-      "prompt_target": "Mehmet, telefon",
+      "instruction_en": "Write “Mehmet’s phone” in Turkish.",
+      "context_target": null,
+      "prompt_target": "Mehmet / telefon",
       "options": [],
       "accepted_answers": [
         "Mehmet'in telefonu"
@@ -1707,9 +1707,9 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "Produce the two-word phrase “your school” for one person informally.",
-      "context_target": "Sen: okul.",
-      "prompt_target": "sen, okul",
+      "instruction_en": "Write “your school” in Turkish, to one friend.",
+      "context_target": null,
+      "prompt_target": "sen / okul",
       "options": [],
       "accepted_answers": [
         "Senin okulun"
@@ -1755,9 +1755,9 @@
       "type": "fill_gap",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "Produce the two-word phrase “his/her coffee”.",
-      "context_target": "O: kahve.",
-      "prompt_target": "o, kahve",
+      "instruction_en": "Write “his or her coffee” in Turkish.",
+      "context_target": null,
+      "prompt_target": "o / kahve",
       "options": [],
       "accepted_answers": [
         "Onun kahvesi"

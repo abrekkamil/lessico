@@ -1077,10 +1077,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of sentire for io.",
-      "context_target": "",
-      "prompt_target": "sentire — io",
-      "prompt_en": "",
+      "instruction_en": "Complete “I hear” using sentire.",
+      "context_target": "io · sentire",
+      "prompt_target": "Io ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "sento"
@@ -1125,10 +1125,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of sentire for voi.",
-      "context_target": "",
-      "prompt_target": "sentire — voi",
-      "prompt_en": "",
+      "instruction_en": "Complete “you hear” using sentire.",
+      "context_target": "voi · sentire",
+      "prompt_target": "Voi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "sentite"
@@ -1173,10 +1173,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of aprire for tu.",
-      "context_target": "",
-      "prompt_target": "aprire — tu",
-      "prompt_en": "",
+      "instruction_en": "Complete “you open” using aprire.",
+      "context_target": "tu · aprire",
+      "prompt_target": "Tu ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "apri"
@@ -1221,10 +1221,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of aprire for loro.",
-      "context_target": "",
-      "prompt_target": "aprire — loro",
-      "prompt_en": "",
+      "instruction_en": "Complete “they open” using aprire.",
+      "context_target": "loro · aprire",
+      "prompt_target": "Loro ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "aprono"
@@ -1269,10 +1269,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of partire for noi.",
-      "context_target": "",
-      "prompt_target": "partire — noi",
-      "prompt_en": "",
+      "instruction_en": "Complete “we leave” using partire.",
+      "context_target": "noi · partire",
+      "prompt_target": "Noi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "partiamo"
@@ -1317,10 +1317,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of partire for lei.",
-      "context_target": "",
-      "prompt_target": "partire — lei",
-      "prompt_en": "",
+      "instruction_en": "Complete “she leaves” using partire.",
+      "context_target": "lei · partire",
+      "prompt_target": "Lei ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "parte"
@@ -1365,10 +1365,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of dormire for voi.",
-      "context_target": "",
-      "prompt_target": "dormire — voi",
-      "prompt_en": "",
+      "instruction_en": "Complete “you sleep” using dormire.",
+      "context_target": "voi · dormire",
+      "prompt_target": "Voi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "dormite"
@@ -1413,10 +1413,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of dormire for io.",
-      "context_target": "",
-      "prompt_target": "dormire — io",
-      "prompt_en": "",
+      "instruction_en": "Complete “I sleep” using dormire.",
+      "context_target": "io · dormire",
+      "prompt_target": "Io ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "dormo"
@@ -1461,10 +1461,10 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Complete the sentence with the correct present form of sentire.",
-      "context_target": "",
+      "instruction_en": "Complete “We hear the radio.” using sentire.",
+      "context_target": "noi · sentire",
       "prompt_target": "Noi ___ la radio.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "sentiamo"
@@ -1512,13 +1512,13 @@
       "type": "transform",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Change the subject from Luca to Luca e Sara and change the verb form.",
-      "context_target": "",
+      "instruction_en": "Change “Luca sleeps a lot.” into “Luca and Sara sleep a lot.”",
+      "context_target": "Luca → Luca e Sara",
       "prompt_target": "Luca dorme molto.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Luca e Sara dormono molto"
+        "Luca e Sara dormono molto."
       ],
       "normalization": {
         "trim": true,
@@ -1721,13 +1721,13 @@
       "type": "error_correction",
       "stage": "transfer",
       "difficulty": 3,
-      "instruction_en": "Correct the verb form.",
+      "instruction_en": "Correct the mistake in “You sleep well.”",
       "context_target": "",
       "prompt_target": "Voi dormono bene.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Voi dormite bene"
+        "Voi dormite bene."
       ],
       "normalization": {
         "trim": true,
@@ -1770,17 +1770,17 @@
       "type": "reorder",
       "stage": "transfer",
       "difficulty": 3,
-      "instruction_en": "Put the words in a natural order.",
+      "instruction_en": "Put the words in order: “We are leaving tomorrow.”",
       "context_target": "",
       "prompt_target": "domani / noi / partiamo",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Noi partiamo domani",
-        "Partiamo domani",
-        "Domani noi partiamo",
-        "Noi domani partiamo",
-        "Domani partiamo"
+        "Noi partiamo domani.",
+        "Partiamo domani.",
+        "Domani noi partiamo.",
+        "Noi domani partiamo.",
+        "Domani partiamo."
       ],
       "normalization": {
         "trim": true,

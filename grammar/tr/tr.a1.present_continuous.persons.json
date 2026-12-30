@@ -1051,9 +1051,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Write ONLY the affirmative present-continuous form of gelmek: you (singular) are coming.",
-      "context_target": "Şimdi",
-      "prompt_target": "gelmek",
+      "instruction_en": "Complete “You are coming.” using gelmek.",
+      "context_target": "sen · gelmek",
+      "prompt_target": "Sen ___.",
       "options": [],
       "accepted_answers": [
         "geliyorsun"
@@ -1102,9 +1102,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Write ONLY the affirmative present-continuous form of yazmak: we are writing.",
-      "context_target": "Şimdi",
-      "prompt_target": "yazmak",
+      "instruction_en": "Complete “We are writing.” using yazmak.",
+      "context_target": "biz · yazmak",
+      "prompt_target": "Biz ___.",
       "options": [],
       "accepted_answers": [
         "yazıyoruz"
@@ -1153,9 +1153,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Write ONLY the affirmative present-continuous form of okumak: he or she is reading.",
-      "context_target": "Şimdi",
-      "prompt_target": "okumak",
+      "instruction_en": "Complete “He or she is reading.” using okumak.",
+      "context_target": "o · okumak",
+      "prompt_target": "O ___.",
       "options": [],
       "accepted_answers": [
         "okuyor"
@@ -1204,9 +1204,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Write ONLY the affirmative present-continuous form of yürümek: you (plural/polite) are walking.",
-      "context_target": "Şimdi",
-      "prompt_target": "yürümek",
+      "instruction_en": "Complete “You are walking.” using yürümek.",
+      "context_target": "siz · yürümek",
+      "prompt_target": "Siz ___.",
       "options": [],
       "accepted_answers": [
         "yürüyorsunuz"
@@ -1255,9 +1255,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Write ONLY the affirmative present-continuous form of içmek: I am drinking.",
-      "context_target": "Şimdi",
-      "prompt_target": "içmek",
+      "instruction_en": "Complete “I am drinking.” using içmek.",
+      "context_target": "ben · içmek",
+      "prompt_target": "Ben ___.",
       "options": [],
       "accepted_answers": [
         "içiyorum"
@@ -1306,9 +1306,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Write ONLY the affirmative present-continuous form of oynamak: they are playing (explicitly plural marked). Use the explicit -lar plural marking.",
-      "context_target": "Şimdi",
-      "prompt_target": "oynamak",
+      "instruction_en": "Complete “They are playing.” using oynamak, with the ending -lar.",
+      "context_target": "onlar · oynamak",
+      "prompt_target": "Onlar ___.",
       "options": [],
       "accepted_answers": [
         "oynuyorlar"
@@ -1357,9 +1357,9 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 1,
-      "instruction_en": "Write ONLY the affirmative present-continuous form of beklemek: you (singular) are waiting.",
-      "context_target": "Şimdi",
-      "prompt_target": "beklemek",
+      "instruction_en": "Complete “You are waiting.” using beklemek.",
+      "context_target": "sen · beklemek",
+      "prompt_target": "Sen ___.",
       "options": [],
       "accepted_answers": [
         "bekliyorsun"
@@ -1408,9 +1408,9 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "You (singular) are studying at home now. Type ONLY the present-continuous verb from çalışmak.",
-      "context_target": "",
-      "prompt_target": "Sen evde ___ .",
+      "instruction_en": "Complete “You are studying at home.” using çalışmak.",
+      "context_target": "sen · çalışmak",
+      "prompt_target": "Sen evde ___.",
       "options": [],
       "accepted_answers": [
         "çalışıyorsun"
@@ -1460,9 +1460,9 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "We are writing now. Type ONLY the present-continuous verb from yazmak.",
-      "context_target": "Okul",
-      "prompt_target": "Biz şimdi ___ .",
+      "instruction_en": "Complete “We are writing now.” using yazmak.",
+      "context_target": "biz · yazmak",
+      "prompt_target": "Biz şimdi ___.",
       "options": [],
       "accepted_answers": [
         "yazıyoruz"
@@ -1513,9 +1513,9 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "He or she is listening to music. Type ONLY the present-continuous verb from dinlemek.",
-      "context_target": "",
-      "prompt_target": "O müzik ___ .",
+      "instruction_en": "Complete “He or she is listening to music.” using dinlemek.",
+      "context_target": "o · dinlemek",
+      "prompt_target": "O müzik ___.",
       "options": [],
       "accepted_answers": [
         "dinliyor"
@@ -1565,8 +1565,8 @@
       "type": "transform",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Replace ben with biz. Rewrite the whole affirmative sentence, keeping the verb yazmak in present continuous.",
-      "context_target": "Şimdi",
+      "instruction_en": "Change “I am writing.” into “We are writing.”",
+      "context_target": "ben → biz",
       "prompt_target": "Ben yazıyorum.",
       "options": [],
       "accepted_answers": [
@@ -1618,8 +1618,8 @@
       "type": "transform",
       "stage": "production",
       "difficulty": 2,
-      "instruction_en": "Replace sen with siz (polite singular). Rewrite the whole affirmative sentence in present continuous.",
-      "context_target": "",
+      "instruction_en": "Change “You are drinking water.” from sen to the polite siz.",
+      "context_target": "sen → siz",
       "prompt_target": "Sen su içiyorsun.",
       "options": [],
       "accepted_answers": [
@@ -1671,9 +1671,9 @@
       "type": "conjugate",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "You (plural/polite) are laughing. Use gülmek.",
-      "context_target": "Park",
-      "prompt_target": "Siz şimdi ___ .",
+      "instruction_en": "Complete “You are laughing now.” using gülmek.",
+      "context_target": "siz · gülmek",
+      "prompt_target": "Siz şimdi ___.",
       "options": [],
       "accepted_answers": [
         "gülüyorsunuz"
@@ -1725,9 +1725,9 @@
       "type": "conjugate",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "I am running in the park. Use koşmak.",
-      "context_target": "",
-      "prompt_target": "Ben parkta ___ .",
+      "instruction_en": "Complete “I am running in the park.” using koşmak.",
+      "context_target": "ben · koşmak",
+      "prompt_target": "Ben parkta ___.",
       "options": [],
       "accepted_answers": [
         "koşuyorum"
@@ -1778,9 +1778,9 @@
       "type": "conjugate",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "We are opening a door. Use açmak.",
-      "context_target": "Ev",
-      "prompt_target": "Biz kapı ___ .",
+      "instruction_en": "Complete “We are opening a door.” using açmak.",
+      "context_target": "biz · açmak",
+      "prompt_target": "Biz kapı ___.",
       "options": [],
       "accepted_answers": [
         "açıyoruz"
@@ -1832,9 +1832,9 @@
       "type": "conjugate",
       "stage": "transfer",
       "difficulty": 2,
-      "instruction_en": "They are preparing coffee. Use hazırlamak with the explicitly plural-marked -lar verb.",
-      "context_target": "",
-      "prompt_target": "Onlar kahve ___ .",
+      "instruction_en": "Complete “They are preparing coffee.” using hazırlamak, with the ending -lar.",
+      "context_target": "onlar · hazırlamak",
+      "prompt_target": "Onlar kahve ___.",
       "options": [],
       "accepted_answers": [
         "hazırlıyorlar"

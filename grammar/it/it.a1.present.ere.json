@@ -1323,10 +1323,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of prendere for io.",
-      "context_target": "",
-      "prompt_target": "prendere — io",
-      "prompt_en": "",
+      "instruction_en": "Complete “I take” using prendere.",
+      "context_target": "io · prendere",
+      "prompt_target": "Io ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "prendo"
@@ -1370,10 +1370,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of prendere for voi.",
-      "context_target": "",
-      "prompt_target": "prendere — voi",
-      "prompt_en": "",
+      "instruction_en": "Complete “you take” using prendere.",
+      "context_target": "voi · prendere",
+      "prompt_target": "Voi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "prendete"
@@ -1417,10 +1417,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of leggere for tu.",
-      "context_target": "",
-      "prompt_target": "leggere — tu",
-      "prompt_en": "",
+      "instruction_en": "Complete “you read” using leggere.",
+      "context_target": "tu · leggere",
+      "prompt_target": "Tu ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "leggi"
@@ -1464,10 +1464,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of leggere for loro.",
-      "context_target": "",
-      "prompt_target": "leggere — loro",
-      "prompt_en": "",
+      "instruction_en": "Complete “they read” using leggere.",
+      "context_target": "loro · leggere",
+      "prompt_target": "Loro ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "leggono"
@@ -1511,10 +1511,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of scrivere for noi.",
-      "context_target": "",
-      "prompt_target": "scrivere — noi",
-      "prompt_en": "",
+      "instruction_en": "Complete “we write” using scrivere.",
+      "context_target": "noi · scrivere",
+      "prompt_target": "Noi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "scriviamo"
@@ -1558,10 +1558,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of scrivere for lei.",
-      "context_target": "",
-      "prompt_target": "scrivere — lei",
-      "prompt_en": "",
+      "instruction_en": "Complete “she writes” using scrivere.",
+      "context_target": "lei · scrivere",
+      "prompt_target": "Lei ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "scrive"
@@ -1605,10 +1605,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of vedere for voi.",
-      "context_target": "",
-      "prompt_target": "vedere — voi",
-      "prompt_en": "",
+      "instruction_en": "Complete “you see” using vedere.",
+      "context_target": "voi · vedere",
+      "prompt_target": "Voi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "vedete"
@@ -1652,10 +1652,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of vedere for io.",
-      "context_target": "",
-      "prompt_target": "vedere — io",
-      "prompt_en": "",
+      "instruction_en": "Complete “I see” using vedere.",
+      "context_target": "io · vedere",
+      "prompt_target": "Io ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "vedo"
@@ -1699,10 +1699,10 @@
       "type": "fill_gap",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Complete the sentence with the correct present form of leggere.",
-      "context_target": "",
+      "instruction_en": "Complete “We read the newspaper.” using leggere.",
+      "context_target": "noi · leggere",
       "prompt_target": "Noi ___ il giornale.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "leggiamo"
@@ -1747,13 +1747,13 @@
       "type": "transform",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Change the subject from Paolo to Paolo e Giulia and change the verb form.",
-      "context_target": "",
+      "instruction_en": "Change “Paolo writes a letter.” into “Paolo and Giulia write a letter.”",
+      "context_target": "Paolo → Paolo e Giulia",
       "prompt_target": "Paolo scrive una lettera.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Paolo e Giulia scrivono una lettera"
+        "Paolo e Giulia scrivono una lettera."
       ],
       "normalization": {
         "trim": true,
@@ -1947,13 +1947,13 @@
       "type": "error_correction",
       "stage": "transfer",
       "difficulty": 3,
-      "instruction_en": "Correct the verb form.",
+      "instruction_en": "Correct the mistake in “You take the train.”",
       "context_target": "",
       "prompt_target": "Voi prendite il treno.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Voi prendete il treno"
+        "Voi prendete il treno."
       ],
       "normalization": {
         "trim": true,
@@ -1994,14 +1994,14 @@
       "type": "reorder",
       "stage": "transfer",
       "difficulty": 3,
-      "instruction_en": "Put the words in a natural order.",
+      "instruction_en": "Put the words in order: “They read the newspaper every day.”",
       "context_target": "",
       "prompt_target": "ogni giorno / il giornale / leggono",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Leggono il giornale ogni giorno",
-        "Ogni giorno leggono il giornale"
+        "Leggono il giornale ogni giorno.",
+        "Ogni giorno leggono il giornale."
       ],
       "normalization": {
         "trim": true,

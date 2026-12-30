@@ -1090,10 +1090,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of finire for io.",
-      "context_target": "",
-      "prompt_target": "finire — io",
-      "prompt_en": "",
+      "instruction_en": "Complete “I finish” using finire.",
+      "context_target": "io · finire",
+      "prompt_target": "Io ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "finisco"
@@ -1138,10 +1138,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of capire for noi.",
-      "context_target": "",
-      "prompt_target": "capire — noi",
-      "prompt_en": "",
+      "instruction_en": "Complete “we understand” using capire.",
+      "context_target": "noi · capire",
+      "prompt_target": "Noi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "capiamo"
@@ -1186,10 +1186,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of preferire for tu.",
-      "context_target": "",
-      "prompt_target": "preferire — tu",
-      "prompt_en": "",
+      "instruction_en": "Complete “you prefer” using preferire.",
+      "context_target": "tu · preferire",
+      "prompt_target": "Tu ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "preferisci"
@@ -1234,10 +1234,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of preferire for voi.",
-      "context_target": "",
-      "prompt_target": "preferire — voi",
-      "prompt_en": "",
+      "instruction_en": "Complete “you prefer” using preferire.",
+      "context_target": "voi · preferire",
+      "prompt_target": "Voi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "preferite"
@@ -1282,10 +1282,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of finire for lei.",
-      "context_target": "",
-      "prompt_target": "finire — lei",
-      "prompt_en": "",
+      "instruction_en": "Complete “she finishes” using finire.",
+      "context_target": "lei · finire",
+      "prompt_target": "Lei ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "finisce"
@@ -1330,10 +1330,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of finire for loro.",
-      "context_target": "",
-      "prompt_target": "finire — loro",
-      "prompt_en": "",
+      "instruction_en": "Complete “they finish” using finire.",
+      "context_target": "loro · finire",
+      "prompt_target": "Loro ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "finiscono"
@@ -1378,10 +1378,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of pulire for noi.",
-      "context_target": "",
-      "prompt_target": "pulire — noi",
-      "prompt_en": "",
+      "instruction_en": "Complete “we clean” using pulire.",
+      "context_target": "noi · pulire",
+      "prompt_target": "Noi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "puliamo"
@@ -1426,10 +1426,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of pulire for io.",
-      "context_target": "",
-      "prompt_target": "pulire — io",
-      "prompt_en": "",
+      "instruction_en": "Complete “I clean” using pulire.",
+      "context_target": "io · pulire",
+      "prompt_target": "Io ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "pulisco"
@@ -1474,13 +1474,13 @@
       "type": "transform",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Change the subject from Marco to Marco e Anna and change the verb form.",
-      "context_target": "",
+      "instruction_en": "Change “Marco finishes the work.” into “Marco and Anna finish the work.”",
+      "context_target": "Marco → Marco e Anna",
       "prompt_target": "Marco finisce il lavoro.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Marco e Anna finiscono il lavoro"
+        "Marco e Anna finiscono il lavoro."
       ],
       "normalization": {
         "trim": true,
@@ -1525,13 +1525,13 @@
       "type": "error_correction",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Correct the verb form.",
+      "instruction_en": "Correct the mistake in “We understand well.”",
       "context_target": "",
       "prompt_target": "Noi capisci bene.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Noi capiamo bene"
+        "Noi capiamo bene."
       ],
       "normalization": {
         "trim": true,

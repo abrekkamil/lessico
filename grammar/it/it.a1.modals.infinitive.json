@@ -1122,10 +1122,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of potere for io.",
-      "context_target": "",
-      "prompt_target": "potere — io",
-      "prompt_en": "",
+      "instruction_en": "Complete “I can” using potere.",
+      "context_target": "io · potere",
+      "prompt_target": "Io ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "posso"
@@ -1169,10 +1169,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of potere for voi.",
-      "context_target": "",
-      "prompt_target": "potere — voi",
-      "prompt_en": "",
+      "instruction_en": "Complete “you can” using potere.",
+      "context_target": "voi · potere",
+      "prompt_target": "Voi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "potete"
@@ -1216,10 +1216,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of potere for loro.",
-      "context_target": "",
-      "prompt_target": "potere — loro",
-      "prompt_en": "",
+      "instruction_en": "Complete “they can” using potere.",
+      "context_target": "loro · potere",
+      "prompt_target": "Loro ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "possono"
@@ -1263,10 +1263,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of volere for tu.",
-      "context_target": "",
-      "prompt_target": "volere — tu",
-      "prompt_en": "",
+      "instruction_en": "Complete “you want” using volere.",
+      "context_target": "tu · volere",
+      "prompt_target": "Tu ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "vuoi"
@@ -1310,10 +1310,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of volere for noi.",
-      "context_target": "",
-      "prompt_target": "volere — noi",
-      "prompt_en": "",
+      "instruction_en": "Complete “we want” using volere.",
+      "context_target": "noi · volere",
+      "prompt_target": "Noi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "vogliamo"
@@ -1357,10 +1357,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of volere for lei.",
-      "context_target": "",
-      "prompt_target": "volere — lei",
-      "prompt_en": "",
+      "instruction_en": "Complete “she wants” using volere.",
+      "context_target": "lei · volere",
+      "prompt_target": "Lei ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "vuole"
@@ -1404,10 +1404,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of dovere for io.",
-      "context_target": "",
-      "prompt_target": "dovere — io",
-      "prompt_en": "",
+      "instruction_en": "Complete “I have to” using dovere.",
+      "context_target": "io · dovere",
+      "prompt_target": "Io ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "devo",
@@ -1452,10 +1452,10 @@
       "type": "conjugate",
       "stage": "controlled",
       "difficulty": 2,
-      "instruction_en": "Write the affirmative present indicative form of dovere for noi.",
-      "context_target": "",
-      "prompt_target": "dovere — noi",
-      "prompt_en": "",
+      "instruction_en": "Complete “we have to” using dovere.",
+      "context_target": "noi · dovere",
+      "prompt_target": "Noi ___",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
         "dobbiamo"
@@ -1499,13 +1499,13 @@
       "type": "transform",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Change the subject from Marco to Marco e Anna and change the modal form.",
-      "context_target": "",
+      "instruction_en": "Change “Marco can visit the museum.” into “Marco and Anna can visit the museum.”",
+      "context_target": "Marco → Marco e Anna",
       "prompt_target": "Marco può visitare il museo.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Marco e Anna possono visitare il museo"
+        "Marco e Anna possono visitare il museo."
       ],
       "normalization": {
         "trim": true,
@@ -1551,13 +1551,13 @@
       "type": "error_correction",
       "stage": "contextual",
       "difficulty": 2,
-      "instruction_en": "Correct the verb structure.",
+      "instruction_en": "Correct the mistake in “We want to visit the museum.”",
       "context_target": "",
       "prompt_target": "Noi vogliamo visitiamo il museo.",
-      "prompt_en": "",
+      "prompt_en": null,
       "options": [],
       "accepted_answers": [
-        "Noi vogliamo visitare il museo"
+        "Noi vogliamo visitare il museo."
       ],
       "normalization": {
         "trim": true,

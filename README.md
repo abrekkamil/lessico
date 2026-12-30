@@ -1046,7 +1046,12 @@ instead of 70, still with A1 grammar only (the present, no past tense and no
 object pronouns), and 8 to 10 questions. The second group is texts 55 to 75:
 55 to 59 still with A1 grammar, and from 61 on the past tense (*ho mangiato*,
 *sono andata*), so these are marked A2. They have about 215 to 280 words and
-10 to 12 questions, the last two or three of them to write. A rewritten text
+10 to 12 questions, the last two or three of them to write. The third group is
+texts 76 to 95: about 260 to 310 words, 12 or 13 questions, and more kinds of
+text (a news story, notes on a fridge, a recipe, an interview, articles on real
+things such as the tower in the lake of Resia). The grammar goes up in three
+steps: 76 to 78 the past tense, from 79 on *era* and *aveva* too, and from 87 on
+*lo, la, li, le* and *gli*. A rewritten text
 keeps the place of the old one in the course even when its level is higher, and
 the list shows the texts in the order they are read. **A text you have already read is
 never changed**: it stays as you read it, with its score, and only texts not

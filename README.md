@@ -227,7 +227,12 @@ lessons, grammar reviews, reading, sentences, say & write, writing and listening
 What you remove is not asked for, is not among the extras and gives its minutes
 to the others; it stays under Study, at the end and marked *Not on Today*.
 Without Say & write, Writing has that turn to itself. With all of them removed
-Today asks for words only. The choice is kept on the device, for each language.
+Today asks for words only. The choice is kept for each language.
+
+The minutes, the new words, the reviews, the studies, the words in a session and
+the two choices for Writing **follow you to your other devices** with each sync,
+in one row for all your languages; the latest choice counts everywhere. Sound,
+voices and your AI key stay on the device.
 
 A study waits for its turn until it is done, so a day off moves everything on by
 a day and nothing piles up. One done **ahead of its day**, from the extras or

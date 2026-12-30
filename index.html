@@ -3981,7 +3981,7 @@ function dayScreen(back = home) {
     const row = el("div", "segment");
     row.setAttribute("role", "group"); row.setAttribute("aria-label", label);
     for (const n of choices) {
-      const pick = button(String(n), "", () => { prefs[key] = n; savePrefs(); paint(); });
+      const pick = button(String(n), "", () => { chooseShared(key, n); paint(); });
       pick.setAttribute("aria-label", `${n} ${said}`);
       row.appendChild(pick);
     }
@@ -4032,8 +4032,7 @@ function studiesCard(onChange = null) {
     check.addEventListener("change", () => {
       const off = new Set(studiesOff());
       if (check.checked) off.delete(id); else off.add(id);
-      prefs.offStudies = { ...(isRecord(prefs.offStudies) ? prefs.offStudies : {}), [speechLang()]: [...off] };
-      savePrefs();
+      chooseShared(OFF_KEY + speechLang(), [...off]);
       if (onChange) onChange();
     });
     card.appendChild(row);
@@ -4152,11 +4151,11 @@ function home() {
     "</p>"));
   // how long a day is: asked once, then a small button beside the ring
   let asked = null;
-  if (prefs.dayMinutes === undefined) {
+  if (prefs.dayMinutes === undefined && !choicesComing()) {
     asked = el("div", "card day-ask", `<b>How many minutes a day?</b><div class="muted">The words come first and the studies fill what is left. The rest waits below as extras.</div>`);
     const row = el("div", "segment");
     for (const time of DAY_TIMES) {
-      const pick = button(String(time), "", () => { prefs.dayMinutes = time; savePrefs(); home(); });
+      const pick = button(String(time), "", () => { chooseShared("dayMinutes", time); home(); });
       pick.setAttribute("aria-label", `${time} minutes a day`);
       row.appendChild(pick);
     }
@@ -4805,12 +4804,47 @@ function withSay(face, text) {
    it was the answer, once it has been answered. The speaker in the session
    bar turns this off for the whole phone, for a quiet train, say. */
 let autoSay = true;
-/* Choices kept for this device, whichever language is open: whether words
+/* Choices kept on this device, whichever language is open (some also go to
+   the other devices, see SHARED_CHOICES): whether words
    are said by themselves, how many words a session has, the voice picked for
    each language and the last free-practice set-up. */
 let prefs = { autoSay: true, size: 30, voices: {}, practice: {}, sentences: {} };
 function savePrefs() { idbSet("prefs", { ...prefs, autoSay }).catch(() => {}); }
 const SESSION_SIZES = [10, 20, 30, 50];
+/* The choices that belong to the learner and not to the device: how long a
+   day is, its words, the studies in it. Each carries the time it was made
+   (prefs.chosenAt), so that on every device the latest one counts. */
+const SHARED_CHOICES = {
+  dayMinutes: n => DAY_TIMES.includes(n), newWords: n => NEW_WORDS.includes(n), dayReviews: n => REVIEWS.includes(n),
+  size: n => SESSION_SIZES.includes(n), storyWords: n => STORY_SIZES.some(([size]) => size === n),
+  storyDays: n => STORY_DAYS.some(([days]) => days === n)
+};
+const OFF_KEY = "offStudies:";             // and the language: the studies removed in it
+const okChoice = (key, value) => key.startsWith(OFF_KEY)
+  ? /^[a-z-]{2,12}$/i.test(key.slice(OFF_KEY.length)) && Array.isArray(value) && value.every(id => Object.hasOwn(STUDIES, id))
+  : Object.hasOwn(SHARED_CHOICES, key) && SHARED_CHOICES[key](value);
+function keepChoice(key, value, at) {
+  if (key.startsWith(OFF_KEY))
+    prefs.offStudies = { ...(isRecord(prefs.offStudies) ? prefs.offStudies : {}), [key.slice(OFF_KEY.length)]: [...value] };
+  else prefs[key] = value;
+  prefs.chosenAt = { ...(isRecord(prefs.chosenAt) ? prefs.chosenAt : {}), [key]: at };
+}
+function chooseShared(key, value) {
+  keepChoice(key, value, nowStr());
+  savePrefs();
+  noteChange(5000);                        // so the other devices have it soon
+}
+// a choice made before choices had a time loses to any that has one
+const OLD_CHOICE = "2000-01-01 00:00:00";
+function sharedChoices() {
+  const at = isRecord(prefs.chosenAt) ? prefs.chosenAt : {}, out = {};
+  const add = (key, value, plain) => {
+    if (okChoice(key, value) && (at[key] || !plain)) out[key] = { value, at: at[key] || OLD_CHOICE };
+  };
+  for (const key of Object.keys(SHARED_CHOICES)) add(key, prefs[key], key === "size" && prefs.size === 30);
+  for (const [lang, off] of Object.entries(isRecord(prefs.offStudies) ? prefs.offStudies : {})) add(OFF_KEY + lang, off, !off?.length);
+  return out;
+}
 const sessionSize = () => SESSION_SIZES.includes(prefs.size) ? prefs.size : 30;
 const soundBtn = document.getElementById("sound");
 function paintSound() {
@@ -12711,8 +12745,8 @@ function storyScreen(options = {}) {
   };
   sayWait();
   show([head, card, aiRow(() => storyScreen()),
-    el("div", "label use-label", "How many words"), choose(STORY_SIZES, storySize(), n => { prefs.storyWords = n; if (!story.text.trim()) { story = { ...newStory(story.topic), id: story.id, title: story.title, ask: story.ask }; paint(); } }),
-    ...(dayTexts() && studyOn("use") ? [el("div", "label use-label", "A text every"), choose(STORY_DAYS, storyDays(), n => { prefs.storyDays = n; sayWait(); })] : []), every, mine], [back, go]);
+    el("div", "label use-label", "How many words"), choose(STORY_SIZES, storySize(), n => { chooseShared("storyWords", n); if (!story.text.trim()) { story = { ...newStory(story.topic), id: story.id, title: story.title, ask: story.ask }; paint(); } }),
+    ...(dayTexts() && studyOn("use") ? [el("div", "label use-label", "A text every"), choose(STORY_DAYS, storyDays(), n => { chooseShared("storyDays", n); sayWait(); })] : []), every, mine], [back, go]);
   loadBook().then(readyKit).catch(() => {});
 }
 function writeStory(story) {
@@ -13710,12 +13744,14 @@ async function syncCollection(target) {
   await save(target, { fromSync: true });
   // the cards are safe by now, so reading has its own try: a database
   // without the reading table yet still syncs every card
-  let readingNote = "", studyTaken = 0;
+  let readingNote = "", studyTaken = 0, choicesTaken = 0;
   try {
+    choicesTaken = await syncChoices(cfg);
     const r = await syncReading(target, cfg);
     target.cloud = { ...target.cloud, reading_missing: "" };
     studyTaken = r.took;
     if (r.took) readingNote = ` Reading: took in ${r.took}.`;
+    if (choicesTaken) readingNote += " Your settings came from your other device.";
   } catch (e) {
     const missing = e.status === 404 || e.code === "PGRST205" || e.code === "42P01";
     target.cloud = { ...target.cloud, reading_missing: missing ? nowStr() : "" };
@@ -13726,10 +13762,32 @@ async function syncCollection(target) {
   }
   await save(target, { fromSync: true });
   const summary = `Sent ${rows.length}, took in ${took}.` + readingNote;
-  lastSync = { sent: rows.length, took, seen: remote.length, reviewsTaken, studyTaken,
+  lastSync = { sent: rows.length, took, seen: remote.length, reviewsTaken, studyTaken, choicesTaken,
                collection: stateKey(target),
                pulledFrom: cutoffPull || "(everything)" };
   return summary;
+}
+
+/* The learner's own choices (SHARED_CHOICES) are one row for every language,
+   in the `reading` table under a name no collection has. It is read whole
+   each time: of two choices the later one wins, here and there. */
+const CHOICES_PLACE = "lessico-settings";
+async function syncChoices(cfg) {
+  const rows = await cloudRequest("GET", `reading?collection=eq.${CHOICES_PLACE}&item=eq.choices&select=state&limit=1`, undefined, cfg);
+  const theirs = isRecord(rows[0]?.state) ? rows[0].state : {}, mine = sharedChoices(), all = { ...theirs };
+  let took = 0, newer = 0;
+  for (const [key, choice] of Object.entries(theirs)) {
+    if (!isRecord(choice) || typeof choice.at !== "string" || !okChoice(key, choice.value)) continue;
+    if (mine[key] && mine[key].at > choice.at) continue;
+    if (JSON.stringify(mine[key]?.value) !== JSON.stringify(choice.value)) took++;
+    keepChoice(key, choice.value, choice.at);
+  }
+  for (const [key, choice] of Object.entries(mine))
+    if (!(isRecord(theirs[key]) && theirs[key].at >= choice.at)) { all[key] = choice; newer++; }
+  savePrefs();
+  if (newer) await cloudRequest("POST", "reading",
+    [{ collection: CHOICES_PLACE, item: "choices", updated_at: nowStr(), state: all }], cfg);
+  return took;
 }
 
 /* ------------------------------------------------------------ reading sync
@@ -14213,19 +14271,26 @@ function syncIfPending(reason) {
   // offline, it waits a couple of minutes rather than trying at every screen
   if (pendingSync && Date.now() - autoFailedAt > 120000) autoSync(reason, true);
 }
+/* On a device where no minutes were chosen, the first sync may bring them
+   from another one, so Today asks only when that sync is over. */
+function choicesComing() {
+  const cfg = cloudSettings();
+  return prefs.dayMinutes === undefined && !!(cfg.auto && cfg.url && cfg.key) && !lastSync && !autoFailedAt && navigator.onLine !== false;
+}
 async function autoSync(reason, quietly) {
   const cfg = cloudSettings();
   if (!cfg.auto || !cfg.url || !cfg.key) return;
   const target = state;
   if (autoJob?.target === target) return autoJob.work;
+  const waited = choicesComing();          // Today did not ask for the minutes yet
   const work = (async () => {
     try {
       const summary = await cloudSync(true, target);
       if (state !== target) return;
       autoFailedAt = 0;
       const took = lastSync && lastSync.took;
-      if (!quietly || took) flash(summary);
-      if (took || lastSync?.reviewsTaken || lastSync?.studyTaken) {
+      if (!quietly || took || lastSync?.choicesTaken) flash(summary);
+      if (took || waited || lastSync?.reviewsTaken || lastSync?.studyTaken || lastSync?.choicesTaken) {
         if (screenVersion === homeVersion) home();
         else if (screenVersion === progressVersion) {
           const scroll = main.scrollTop;
@@ -14236,6 +14301,7 @@ async function autoSync(reason, quietly) {
     } catch (e) {
       if (state !== target) return;
       autoFailedAt = Date.now();
+      if (waited && screenVersion === homeVersion) home();
       if (!quietly || !e.offline)
         flash(e.offline ? "Offline: answers will sync next time." : "Sync failed: " + e.message);
     }
@@ -15038,7 +15104,7 @@ if (speech && speech.addEventListener)
 function settingsScreen() {
   chrome(false);
   const lang = speechLang();
-  const nodes = [pageHead("Settings", "Kept on this phone, for every language on it.")];
+  const nodes = [pageHead("Settings", "Your day, your studies and the words in a session go to your other devices with each sync. The rest stays on this one.")];
 
   nodes.push(sectionHead("Sessions"));
   const sizes = el("div", "card");
@@ -15049,8 +15115,7 @@ function settingsScreen() {
   const seg = el("div", "segment");
   seg.style.margin = "14px 0 0";
   const sizeButtons = SESSION_SIZES.map(n => button(String(n), n === sessionSize() ? "on" : "", () => {
-    prefs.size = n;
-    savePrefs();
+    chooseShared("size", n);
     sizeButtons.forEach(b => b.classList.toggle("on", b.textContent === String(n)));
     flash(`${n} words a session.`);
   }));

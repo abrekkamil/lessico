@@ -5140,15 +5140,18 @@ function keptTexts(data) {
   const done = reading().done;
   return (data.texts || []).filter(t => t.was && done[t.was] && !done[t.id]).map(t => t.was).join();
 }
-/* Texts in level order, and for each one which of its words are new and
+/* Texts in level order, a rewritten one in the place of the text it replaces
+   even when it is harder, and for each one which of its words are new and
    which were first glossed in an earlier text. `uses` is in how many texts a
    word is explained, `byId` holds every text, the ones not shown too. */
 function prepareBook(data, lang) {
   const rank = level => LEVELS.findIndex(([l]) => l === level);
   const kept = keptTexts(data), stays = new Set(kept.split(","));
   const rewritten = new Set((data.texts || []).map(t => t.was).filter(Boolean));
+  const byId = new Map((data.texts || []).map(t => [t.id, t]));
+  const place = t => rank((byId.get(t.was) || t).level);
   const texts = (data.texts || []).filter(t => t.was ? !stays.has(t.was) : !rewritten.has(t.id) || stays.has(t.id))
-    .sort((a, b) => rank(a.level) - rank(b.level));
+    .sort((a, b) => place(a) - place(b));
   const firstIn = {}, uses = {};
   for (const t of texts) {
     const lemmas = [...new Set(Object.values(t.words || {}))];
@@ -5159,8 +5162,7 @@ function prepareBook(data, lang) {
     t.size = t.p.flat().reduce((n, [s]) => n + (s.match(WORD_RE) || []).length, 0);
     t.longest = Math.max(1, ...Object.keys(t.words || {}).map(k => k.split(" ").length));
   }
-  return { lang, dict: data.dict || {}, texts, firstIn, uses, data, kept,
-           byId: new Map((data.texts || []).map(t => [t.id, t])) };
+  return { lang, dict: data.dict || {}, texts, firstIn, uses, data, kept, byId };
 }
 /* A table counts an answer for each of its rows, and steps to put in order one
    for each step; every other question is one answer. */
@@ -6141,6 +6143,18 @@ function learnFirst(book, t, words, options) {
   ]);
 }
 
+/* The list of texts in parts of one level each. A first version kept because
+   it was read stays in the part around it. `again`: a part whose level came
+   before. */
+function readingSections(book) {
+  const stays = new Set(book.kept.split(",")), parts = [];
+  for (const t of book.texts) {
+    const last = parts[parts.length - 1];
+    if (last && (last.level === t.level || stays.has(t.id))) last.texts.push(t);
+    else parts.push({ level: t.level, texts: [t], again: parts.some(p => p.level === t.level) });
+  }
+  return parts;
+}
 async function readScreen(view) {
   view = view || "texts";
   setProgress("", 0); chrome(false);
@@ -6211,18 +6225,20 @@ async function readScreen(view) {
     const index = cardIndex();
     nodes.push(el("div", "muted read-note", `${icon("lock")}<span>A text opens once you have met 80% of ` +
       "its words. Tap a closed one to meet them first.</span>"));
-    for (const [level, name, colour] of LEVELS) {
-      const texts = book.texts.filter(t => t.level === level);
-      if (!texts.length) continue;
-      nodes.push(sectionHead(`${level} · ${name}`));
+    // in the order they are read: where the rewritten texts end, the level can
+    // go back to the shorter ones after them
+    for (const { level, texts, again } of readingSections(book)) {
+      const name = LEVELS.find(([l]) => l === level)?.[1];
+      nodes.push(sectionHead(`${level} · ${name}${again ? " · shorter texts" : ""}`));
       const list = el("div", "list");
       for (const t of texts) {
+        const colour = LEVELS.find(([l]) => l === t.level)?.[2];
         const done = r.done[t.id];
         const words = textWords(book, t, index);
         const open = textOpen(t, words);
         const pct = Math.round(100 * words.share);
         list.appendChild(listItem({
-          lead: `<span class="lvl" style="--c:${colour}">${level}</span>`,
+          lead: `<span class="lvl" style="--c:${colour}">${t.level}</span>`,
           title: esc(t.title),
           detail: `${esc(t.title_en)} · ${readMinutes(t)} min · ` +
             (done ? `${t.fresh.length} new, ${t.again.length} from before` : `${pct}% of its words met`),

@@ -1042,7 +1042,12 @@ know, and a button to read it or to meet its words first.
 **Longer texts.** The Italian texts are being rewritten in groups, longer and
 with better questions. The first group is texts 34 to 54: about 200 words each
 instead of 70, still with A1 grammar only (the present, no past tense and no
-object pronouns), and 8 to 10 questions. **A text you have already read is
+object pronouns), and 8 to 10 questions. The second group is texts 55 to 75:
+55 to 59 still with A1 grammar, and from 61 on the past tense (*ho mangiato*,
+*sono andata*), so these are marked A2. They have about 215 to 280 words and
+10 to 12 questions, the last two or three of them to write. A rewritten text
+keeps the place of the old one in the course even when its level is higher, and
+the list shows the texts in the order they are read. **A text you have already read is
 never changed**: it stays as you read it, with its score, and only texts not
 read yet come in their new form. In `reading/it.json` the new text stands right
 after the old one and names it in `was`.

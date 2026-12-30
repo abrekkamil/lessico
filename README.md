@@ -358,7 +358,7 @@ steps, or a test before it was passed), **Review** (a review, or a test taken
 again once learned, as reviews were before they were mixed) or **Practice**
 (mixed practice, or a step gone over again); unit reviews and challenges are
 reviews. Below the word ladder and boxes come **Reading** (texts finished per
-level, questions right, words added while reading, the last text), **Grammar**
+level, answers right, words added while reading, the last text), **Grammar**
 (lessons learned, due for review and in progress, average best test),
 **Sentences & practice** (sentences built and free practice answers, with how
 many were right) and **Listening** (the songs and the videos practised, each
@@ -1018,7 +1018,7 @@ review.
 
 ## Reading
 
-The **Read** tab has short texts from A1 to B2 in Italian and Turkish, from
+**Reading** has texts from A1 to B2 in Italian and Turkish, from
 easy to hard. They are original texts written for the app (in
 `reading/it.json` and `reading/tr.json`), each with its English translation.
 They start with a few sentences about one person and work up to ads, menus,
@@ -1034,16 +1034,38 @@ the word check after a text finds such a word inside its phrase.
 The page opens with the **Next text**: the one to read now, how much of it you
 know, and a button to read it or to meet its words first.
 
+**Longer texts.** The Italian texts are being rewritten in groups, longer and
+with better questions. The first group is texts 34 to 54: about 200 words each
+instead of 70, still with A1 grammar only (the present, no past tense and no
+object pronouns), and 8 to 10 questions. **A text you have already read is
+never changed**: it stays as you read it, with its score, and only texts not
+read yet come in their new form. In `reading/it.json` the new text stands right
+after the old one and names it in `was`.
+
 The method follows exam-style reading books such as METU's *Reader at Work*:
 - **Before you read**, a question gets you thinking about the topic. It is
   folded to one line (*a question · 9 words to recall · 23 due or new*) so the
   text starts on the first screen; tap it to open.
 - **Recycled words:** the words you met in earlier texts come back. They are
-  listed so you can check you still remember them, and marked in the text.
+  listed so you can check you still remember them, the least common first, and
+  marked in the text.
 - **Numbered paragraphs:** each can be heard aloud or shown in English.
-- **Questions after the text:** true, false or not given; details; what a
-  word refers to; a meaning guessed from context; the main idea. Then a quick
-  check on two words from before and two new ones.
+- **Questions after the text:** true, false or not given (the text doesn't
+  say); details; what a word refers to; a meaning guessed from context; the
+  main idea. The longer texts also ask you to **find a word** in a sentence,
+  **fill in a table**, **put steps in order** and, always last, **write an
+  answer** in a word or a sentence. *The text* opens it again at any question,
+  and × goes back to it.
+- **Writing an answer:** it is right when it has the word the question asks
+  for, alone or in a sentence, with or without accents; a slip of one letter in
+  a longer word still counts, and the app shows the spelling. If it says no and
+  you think you are right, tap *Yes, count it*.
+- **Points:** each row of a table and each step in the right order is an answer
+  of its own, so the bigger questions count for more.
+- **Words:** the longer texts ask about words inside their questions. The other
+  texts end with up to three words, only ones that belong to their topic: a
+  word that more than three texts explain (*notte*, *casa*) is not asked, nor
+  one that is the same in English (*video*).
 
 **A text opens once you have met 80% of its words.** Met means the word is
 in your words and past the sorting pass: it does not have to be learnt yet.

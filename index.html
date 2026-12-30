@@ -393,7 +393,8 @@
   .claims { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin-top:10px; }
   .claims > span { font-size:15px; line-height:1.35; color:var(--text); }
   .example-en { margin-top:6px; }
-  .feedback b.good, .feedback b.bad { font-size:16px; }
+  .feedback b.good, .feedback b.bad, .feedback b.part { font-size:16px; }
+  .feedback b.part { color:var(--warn); }
   .instruction { margin:14px 2px 10px; font-size:16px; line-height:1.5; }
   .slot { border:1.5px dashed var(--border-strong); border-radius:var(--radius-sm);
     padding:14px; text-align:center; margin-bottom:8px; color:var(--faint); font-weight:650;
@@ -1407,6 +1408,7 @@
   .qcard .qtext { font-size:19px; font-weight:600; line-height:1.45; }
   .qcard .prompt { margin-bottom:6px; }
   .qcard .qen { margin-top:8px; font-size:14.5px; }
+  .qtools { display:flex; align-items:center; gap:10px; margin-top:12px; }
   .qcard .ctx { margin-top:10px; color:var(--muted); font-size:15.5px; line-height:1.5; }
   .qcard mark, .ptext mark { background:var(--primary-soft); color:var(--primary-text); border-radius:5px;
     padding:0 3px; }
@@ -1416,6 +1418,41 @@
   .opts button:disabled { opacity:1; }
   .opts button.right { border-color:var(--good); background:var(--good-soft); color:var(--good); }
   .opts button.wrong { border-color:var(--bad); background:var(--bad-soft); color:var(--bad); }
+  .opts button small { margin-left:8px; font-size:13px; font-weight:500; color:var(--muted); }
+  /* a word to find: every word of the sentence can be tapped */
+  .find-line { padding:12px 14px; border-radius:var(--radius-sm); background:var(--surface); font-size:19px; line-height:2; }
+  .find-line button { display:inline; min-height:0; padding:4px 3px; margin:0 -3px; border:0; border-radius:7px; background:none;
+    box-shadow:none; color:inherit; font:inherit; }
+  .find-line button:disabled { opacity:1; }
+  .find-line button.picked { background:var(--primary-soft); color:var(--primary-text); }
+  .find-line button.right { background:var(--good-soft); color:var(--good); }
+  .find-line button.wrong { background:var(--bad-soft); color:var(--bad); }
+  /* a table to fill in: the marked row takes the next answer tapped */
+  .fill-table { display:flex; flex-direction:column; gap:6px; }
+  .fill-row { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:10px; align-items:center; min-height:46px;
+    padding:7px 12px; text-align:left; font-weight:500; font-size:15.5px; line-height:1.3; }
+  .fill-row b { font-weight:650; }
+  .fill-row span { min-height:1.3em; padding:4px 9px; border:1.5px dashed var(--border-strong); border-radius:9px; color:var(--faint); }
+  .fill-row.full span { border-style:solid; border-color:transparent; background:var(--primary-soft); color:var(--primary-text); }
+  .fill-row.now { border-color:var(--primary); }
+  .fill-row:disabled { opacity:1; }
+  .fill-row.right span { background:var(--good-soft); color:var(--good); }
+  .fill-row.wrong span { background:var(--bad-soft); color:var(--text); }
+  .fill-row s { color:var(--bad); }
+  .fill-chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+  .fill-chips button { min-height:42px; padding:7px 13px; font-size:15.5px; line-height:1.25; text-align:left; }
+  .fill-chips button.used { visibility:hidden; }
+  /* steps to put in order: the numbered ones are placed, on top */
+  .steps { display:flex; flex-direction:column; gap:7px; }
+  .step { display:flex; align-items:center; justify-content:flex-start; gap:11px; min-height:46px; padding:7px 12px; border:1px solid var(--border);
+    border-radius:var(--radius-sm); background:var(--surface); text-align:left; font-weight:600; font-size:15.5px; line-height:1.3; }
+  .step i { flex:none; display:grid; place-items:center; width:25px; height:25px; border:1.5px dashed var(--border-strong); border-radius:50%;
+    font-style:normal; font-size:13.5px; font-weight:700; }
+  .step.placed { background:var(--primary-soft); color:var(--primary-text); }
+  .step.placed i, .step.right i, .step.wrong i { border-style:solid; border-color:currentColor; }
+  .step.right { background:var(--good-soft); color:var(--good); }
+  .step.wrong { background:var(--bad-soft); color:var(--bad); }
+  .step small { font-weight:500; color:var(--muted); }
   /* a line of help with its icon, the meeting of a text's words first */
   .read-note { display:flex; gap:8px; align-items:flex-start; margin:0 4px 6px; font-size:13.5px; }
   .read-note svg { width:16px; height:16px; flex:none; margin-top:2px; color:var(--faint); }
@@ -1523,6 +1560,20 @@
   #main:is([data-fit="2"],[data-fit="3"]) > .opts { gap:5px; }
   #main:is([data-fit="2"],[data-fit="3"]) > .opts button { min-height:38px; padding-block:4px; line-height:1.25; }
   #main[data-fit] > .feedback { margin-top:9px; }
+  #main[data-fit] > .qcard .qtext { font-size:17.5px; line-height:1.35; }
+  #main[data-fit] > .qcard .qtools { margin-top:9px; }
+  #main[data-fit] > .qcard .prompt { font-size:27px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .qcard { padding:12px 14px 10px; margin-bottom:8px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .qcard .qtools > button { height:32px; min-height:32px; padding-block:3px; }
+  #main[data-fit] > :is(.fill-table,.steps) { gap:5px; }
+  #main[data-fit] > :is(.fill-table,.steps) > * { min-height:40px; padding-block:4px; font-size:15px; }
+  #main[data-fit] > .fill-chips { gap:6px; margin-top:9px; }
+  #main[data-fit] > .fill-chips button { min-height:38px; padding:5px 11px; font-size:15px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > :is(.fill-table,.steps) > * { min-height:35px; padding-block:3px; font-size:14.5px; line-height:1.2; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .fill-table .fill-row span { padding-block:2px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .fill-chips { gap:5px; margin-top:7px; }
+  #main:is([data-fit="2"],[data-fit="3"]) > .fill-chips button { min-height:33px; padding:3px 9px; font-size:14.5px; }
+  #main[data-fit] > .find-line { padding:8px 12px; font-size:17.5px; line-height:1.9; }
   #main[data-fit] > .context { margin-top:10px; }
   #main:is([data-fit="2"],[data-fit="3"]) > .face.compact { padding:10px 16px 9px; margin-bottom:8px; }
   #main:is([data-fit="2"],[data-fit="3"]) > .face.compact .prompt { font-size:clamp(22px,6.4vw,27px); }
@@ -1625,6 +1676,8 @@
   body.session.typing #main > textarea,
   body.session.typing #main > .answer-entry > textarea { height:calc(2.9em + 23px); min-height:0; padding:10px 14px; }
   body.session.typing #main > .answer-entry > .accent-keys { background:var(--bg); }
+  body.typing #main .qcard .qtext { font-size:17px; line-height:1.35; }
+  body.typing #main .qcard .qtools { display:none; }
   body.typing #main .feedback { margin-top:6px; font-size:14px; line-height:1.45; }
   body.typing #main .page-head { margin:4px 2px 10px; }
   body.typing #foot { padding-top:6px; padding-bottom:6px; gap:8px; }
@@ -3463,7 +3516,7 @@ function dayPlan() {
       detail: !next ? "Short texts with questions"
         : `${next.level} \u00b7 ${related ? `Practise ${grammarTopic.title_en}` : next.title_en}` +
           (open ? "" : " \u00b7 meet its words first"),
-      minutes: next ? Math.max(1, Math.round((Math.max(1, Math.round(next.size / 90)) + 2) * turnMinutes("reading") / TURNS.reading[3])) : turnMinutes("reading"),
+      minutes: next ? Math.max(1, Math.round((readMinutes(next) + askMinutes(next)) * turnMinutes("reading") / TURNS.reading[3])) : turnMinutes("reading"),
       go: !next ? () => readScreen() : () => openText(book, next, related ? { grammarTopic: grammarTopic.id } : undefined) };
   }
 
@@ -5035,7 +5088,9 @@ let readSession = null;      // the text open now: { t, recall: {lemma: remember
 async function loadBook() {
   const lang = speechLang();
   if (!lang) return null;
-  if (books[lang]) return books[lang];
+  // texts finished on another device can change which version is shown
+  if (books[lang]) return books[lang].kept === keptTexts(books[lang].data) ? books[lang]
+    : (books[lang] = prepareBook(books[lang].data, lang));
   try {
     const response = await fetch(`reading/${lang}.json`);
     if (!response.ok) return null;
@@ -5043,22 +5098,42 @@ async function loadBook() {
   } catch { return null; }
   return books[lang];
 }
+/* A rewritten text stands in the file right after the one it replaces, whose
+   id it keeps as `was`. A text already read stays exactly as it was read; one
+   not read yet is met only in its new form. Returns the ids of the first
+   versions that stay, as one string to compare. */
+function keptTexts(data) {
+  const done = reading().done;
+  return (data.texts || []).filter(t => t.was && done[t.was] && !done[t.id]).map(t => t.was).join();
+}
 /* Texts in level order, and for each one which of its words are new and
-   which were first glossed in an earlier text. */
+   which were first glossed in an earlier text. `uses` is in how many texts a
+   word is explained, `byId` holds every text, the ones not shown too. */
 function prepareBook(data, lang) {
   const rank = level => LEVELS.findIndex(([l]) => l === level);
-  const texts = (data.texts || []).slice().sort((a, b) => rank(a.level) - rank(b.level));
-  const firstIn = {};
+  const kept = keptTexts(data), stays = new Set(kept.split(","));
+  const rewritten = new Set((data.texts || []).map(t => t.was).filter(Boolean));
+  const texts = (data.texts || []).filter(t => t.was ? !stays.has(t.was) : !rewritten.has(t.id) || stays.has(t.id))
+    .sort((a, b) => rank(a.level) - rank(b.level));
+  const firstIn = {}, uses = {};
   for (const t of texts) {
     const lemmas = [...new Set(Object.values(t.words || {}))];
+    lemmas.forEach(l => { uses[l] = (uses[l] || 0) + 1; });
     t.fresh = lemmas.filter(l => !firstIn[l]);
     t.fresh.forEach(l => { firstIn[l] = t; });
     t.again = lemmas.filter(l => firstIn[l] !== t);
     t.size = t.p.flat().reduce((n, [s]) => n + (s.match(WORD_RE) || []).length, 0);
     t.longest = Math.max(1, ...Object.keys(t.words || {}).map(k => k.split(" ").length));
   }
-  return { lang, dict: data.dict || {}, texts, firstIn };
+  return { lang, dict: data.dict || {}, texts, firstIn, uses, data, kept,
+           byId: new Map((data.texts || []).map(t => [t.id, t])) };
 }
+/* A table counts an answer for each of its rows, and steps to put in order one
+   for each step; every other question is one answer. */
+const questionParts = q => q.t === "match" ? q.rows.length : q.t === "order" ? q.o.length : 1;
+// the minutes for reading a text once, and for its questions
+const readMinutes = t => Math.max(1, Math.round(t.size / 90));
+const askMinutes = t => Math.max(2, Math.round(t.q.reduce((n, q) => n + questionParts(q), 0) / 3.5));
 const reading = () => readingOf(state);
 const wordKey = w => keyIn(state)(w);
 const cardIndex = () => new Map(state.cards.map(c => [wordKey(c.w), c]));
@@ -6053,7 +6128,7 @@ async function readScreen(view) {
     const words = textWords(book, next, cardIndex()), open = textOpen(next, words);
     nodes.push(nextHero({ top: `Next text · ${book.texts.filter(t => r.done[t.id]).length} of ${book.texts.length} read`,
       title: next.title, colour: "var(--a-reading)",
-      detail: `${next.level} · ${next.title_en && next.title_en !== next.title ? `${next.title_en} · ` : ""}${open ? `${Math.max(1, Math.round(next.size / 90))} min`
+      detail: `${next.level} · ${next.title_en && next.title_en !== next.title ? `${next.title_en} · ` : ""}${open ? `${readMinutes(next)} min · ${next.q.length} questions`
         : `${Math.round(100 * words.share)}% of its words met`}`,
       label: open ? "Read it" : "Meet its words first", go: () => openText(book, next) }));
   }
@@ -6083,7 +6158,7 @@ async function readScreen(view) {
       for (const card of mine) {
         const s = stageOf(card);
         const source = r.words[wordKey(card.w)].text || "";
-        const from = book && book.texts.find(t => t.id === source);
+        const from = book && book.byId.get(source);
         list.appendChild(listItem({
           lead: `<span class="dot" style="--c:${s.colour}"></span>`,
           title: withArticle(card),
@@ -6115,7 +6190,7 @@ async function readScreen(view) {
         list.appendChild(listItem({
           lead: `<span class="lvl" style="--c:${colour}">${level}</span>`,
           title: esc(t.title),
-          detail: `${esc(t.title_en)} · ${Math.max(1, Math.round(t.size / 90))} min · ` +
+          detail: `${esc(t.title_en)} · ${readMinutes(t)} min · ` +
             (done ? `${t.fresh.length} new, ${t.again.length} from before` : `${pct}% of its words met`),
           end: done ? `<span class="badge" style="--c:var(--good)">${icon("check")}${done.score}/${done.total}</span>`
             : !open ? `<span class="badge" style="--c:var(--muted)">${icon("lock")}${pct}%</span>`
@@ -6145,7 +6220,7 @@ function readText(book, t, { grammarTopic } = {}) {
   if (t.before) before.appendChild(el("div", "", esc(t.before)));
   // the Reader at Work habit: words from earlier texts are met again, and
   // checked here before they turn up in the text
-  const old = contentFirst(book, t.again).slice(0, 10);
+  const old = contentFirst(book, t.again).slice().sort((a, b) => book.uses[a] - book.uses[b]).slice(0, 10);
   if (old.length) {
     before.appendChild(el("div", "label", "From earlier texts: do you remember?"))
       .style.marginTop = "14px";
@@ -10004,11 +10079,19 @@ async function videoScreen() {
 /* -------------------------------------------------------- reading questions
    Exam-style questions after each text: true / false / not given, details,
    what a word refers to, a meaning guessed from context and the main idea.
-   Then the words: two met in earlier texts and two new here, each shown in
-   its sentence from the text. */
+   The longer texts also have a word to find, a table to fill in, steps to put
+   in order and, last, answers to write: the taps come before the typing.
+   After the other texts come up to three words, only ones that belong to the
+   text's own topic: a word that many texts explain is not asked about, nor
+   one that is the same in English (il video). */
+const SPECIAL_WORD = 3;                // explained in no more texts than this
 function vocabQuestions(book, t) {
-  const old = shuffle(contentFirst(book, t.again)).slice(0, 2);
-  const fresh = shuffle(contentFirst(book, t.fresh)).slice(0, 4 - old.length);
+  if (t.was) return [];
+  const special = lemmas => shuffle(lemmas.filter(l =>
+    CONTENT_POS.includes((book.dict[l] || [])[1]) && book.uses[l] <= SPECIAL_WORD &&
+    !foldText(book.dict[l][0]).split(" ").includes(foldText(l))));
+  const old = special(t.again).slice(0, 1);
+  const fresh = special(t.fresh).slice(0, 3 - old.length);
   return [...old.map(l => [l, "old"]), ...fresh.map(l => [l, "new"])].map(([lemma, kind]) => {
     const [right, pos] = book.dict[lemma];
     const pool = Object.entries(book.dict).filter(([k, v]) => k !== lemma && v[0] !== right);
@@ -10028,12 +10111,19 @@ function startQuestions(book, t) {
   askQuestion(book, t, t.q.concat(vocabQuestions(book, t)), 0);
 }
 
+/* One question. How it is answered is up to its kind: each kind gives its
+   nodes and buttons, and says through `settle` which of its parts were right. */
 function askQuestion(book, t, list, i) {
+  chrome(true); setPlace(i + 1, list.length);
+  quitTo = () => readText(book, t);
   const q = list[i];
-  const kinds = { tf: t.level === "A1" ? "True or false?" : "True, false or not given?",
+  // starter texts without a "not given" among their answers ask true or false only
+  const notGiven = t.level !== "A1" || t.q.some(x => x.t === "tf" && x.a === "NG");
+  const kinds = { tf: notGiven ? "True, false or not given?" : "True or false?",
     mc: "Detail", ref: "What does it refer to?", context: "Guess from context", main: "Main idea",
+    find: "Find the word", match: "Fill in the table", order: "Put in order", write: "Write the answer",
     vocab: q.kind === "old" ? "A word from before" : "A new word" };
-  const card = el("div", "face text qcard");
+  const card = el("div", "face text qcard"), tools = el("div", "qtools");
   if (q.t === "vocab") {
     card.appendChild(el("div", "prompt", esc(q.q)));
     if (q.ctx) card.appendChild(el("div", "ctx", q.ctx));
@@ -10054,43 +10144,220 @@ function askQuestion(book, t, list, i) {
       english.classList.remove("hidden");
       show_.remove();
     });
-    show_.style.marginTop = "10px";
-    card.appendChild(show_);
+    tools.appendChild(show_);
   }
   const say_ = sayButton(q.q);     // every question is in the language being learned
-  if (say_) card.appendChild(say_);
+  if (say_) tools.appendChild(say_);
+  if (tools.childElementCount) card.appendChild(tools);
 
-  const choices = q.t === "tf"
-    ? [["T", "True"], ["F", "False"], ["NG", "Not given"]].slice(0, t.level === "A1" ? 2 : 3)
-    : q.o.map((text, k) => [k, text]);
-  const opts = el("div", "opts");
   const feedback = el("div", "feedback left hidden");
+  const back = button("The text", "back", () => textSheet(t));
   const next = button(i + 1 < list.length ? "Next" : "See how you did", "primary grow", () =>
     i + 1 < list.length ? askQuestion(book, t, list, i + 1) : readingSummary(book, t, list));
-  next.disabled = true;
-  const buttons = choices.map(([value, text]) => {
-    const b = button(esc(text), "", () => {
-      if (!next.disabled) return;
+  function settle(results, said = "", more = null) {
+    readSession.answers[i] = results;
+    if (q.t === "vocab" && q.kind === "old" && !(q.lemma in readSession.recall))
+      readSession.recall[q.lemma] = results[0];
+    const right = results.filter(Boolean).length, all = right === results.length;
+    feedback.innerHTML = `<b class="${all ? "good" : right ? "part" : "bad"}">${all ? "Right."
+      : right ? `${right} of ${results.length} right.` : "Not quite."}</b> ` +
+      said + esc(q.why) + (q.p ? ` <span class="muted">(Paragraph ${q.p}.)</span>` : "");
+    if (more) feedback.appendChild(more);
+    feedback.classList.remove("hidden");
+    next.disabled = false;
+    foot.replaceChildren(back, next);
+    primaryButton = next;
+    fitPage(feedback);
+  }
+  const kind = { find: findTheWord, match: fillTheTable, order: putInOrder, write: writeTheAnswer }[q.t] || pickAnAnswer;
+  const { nodes, buttons = [], ready } = kind(q, settle, { t, notGiven });
+  next.disabled = !buttons.length;                 // a choice shows Next at once, waiting
+  show([metaLine(kinds[q.t] || "Question"), card, ...nodes, feedback],
+       buttons.length ? [back, ...buttons] : [back, next]);
+  if (ready) ready();
+  fitPage();
+}
+
+function pickAnAnswer(q, settle, { notGiven }) {
+  const choices = q.t !== "tf" ? q.o.map((text, k) => [k, esc(text)])
+    : [["T", "True"], ["F", "False"], ["NG", "Not given<small>the text doesn’t say</small>"]].slice(0, notGiven ? 3 : 2);
+  const opts = el("div", "opts");
+  let done = false;
+  const buttons = choices.map(([value, html]) => {
+    const b = button(html, "", () => {
+      if (done) return;
+      done = true;
       const right = value === q.a;
-      readSession.answers[i] = right;
-      if (q.t === "vocab" && q.kind === "old" && !(q.lemma in readSession.recall))
-        readSession.recall[q.lemma] = right;
       b.classList.add(right ? "right" : "wrong");
       buttons.forEach(([v, other]) => { other.disabled = true; if (v === q.a) other.classList.add("right"); });
-      feedback.innerHTML = `<b class="${right ? "good" : "bad"}">${right ? "Right." : "Not quite."}</b> ` +
-        esc(q.why) + (q.p ? ` <span class="muted">(Paragraph ${q.p}.)</span>` : "");
-      feedback.classList.remove("hidden");
-      next.disabled = false;
-      primaryButton = next;
-      requestAnimationFrame(() => feedback.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+      settle([right]);
     });
     opts.appendChild(b);
     return [value, b];
   });
-  show([metaLine(`${kinds[q.t] || "Question"} · ${i + 1} of ${list.length}`), card, opts, feedback], [
-    button("The text", "back", () => textSheet(t)),
-    next
-  ]);
+  return { nodes: [opts] };
+}
+
+/* A word of the text's own that means what the question says: its sentence,
+   with every word to tap. Tapping only chooses, since the words are small. */
+function findTheWord(q, settle, { t }) {
+  const sentence = t.p[q.p - 1][q.s][0], line = el("div", "find-line");
+  const words = [];
+  let picked = null, at = 0;
+  for (const m of sentence.matchAll(WORD_RE)) {
+    const start = m.index + m[0].search(/['’]/) + 1;    // an elided article is not part of the word
+    line.append(sentence.slice(at, start));
+    const word = button(esc(sentence.slice(start, m.index + m[0].length)), "find-word", () => {
+      if (picked) picked.classList.remove("picked");
+      picked = word;
+      word.classList.add("picked");
+      check.disabled = false;
+    });
+    words.push(word);
+    line.append(word);
+    at = m.index + m[0].length;
+  }
+  line.append(sentence.slice(at));
+  const same = word => foldText(word.textContent) === foldText(q.a);
+  const check = button("Check", "primary grow", () => {
+    if (!picked) return;
+    words.forEach(word => { word.disabled = true; if (same(word)) word.classList.add("right"); });
+    if (!same(picked)) picked.classList.add("wrong");
+    settle([same(picked)]);
+  });
+  check.disabled = true;
+  return { nodes: [el("div", "instruction", "Tap the word in this sentence."), line], buttons: [check] };
+}
+
+/* A table with its right side empty. A tap on an answer puts it in the row
+   that is marked, and the mark moves on; a tap on a row empties it. */
+function fillTheTable(q, settle) {
+  const values = shuffle(q.rows.map(([, value]) => value).concat(q.x || []));
+  const put = q.rows.map(() => -1);
+  let at = 0;
+  const table = el("div", "fill-table"), chips = el("div", "fill-chips");
+  const rows = q.rows.map(([left], r) => {
+    const row = button("", "fill-row", () => { put[r] = -1; at = r; paint(); });
+    row.innerHTML = `<b>${esc(left)}</b><span></span>`;
+    table.appendChild(row);
+    return row;
+  });
+  const tiles = values.map((value, k) => {
+    const chip = button(esc(value), "soft", () => {
+      if (at < 0) return;
+      put[at] = k;
+      const later = put.findIndex((v, r) => v < 0 && r > at);
+      at = later < 0 ? put.indexOf(-1) : later;
+      paint();
+    });
+    chips.appendChild(chip);
+    return chip;
+  });
+  const check = button("Check", "primary grow", () => {
+    const results = q.rows.map(([, value], r) => values[put[r]] === value);
+    rows.forEach((row, r) => {
+      row.disabled = true;
+      row.classList.remove("now");
+      row.classList.add(results[r] ? "right" : "wrong");
+      if (!results[r]) row.lastChild.innerHTML = `<s>${esc(values[put[r]])}</s> ${esc(q.rows[r][1])}`;
+    });
+    chips.remove();
+    settle(results);
+  });
+  function paint() {
+    rows.forEach((row, r) => {
+      row.classList.toggle("now", r === at);
+      row.classList.toggle("full", put[r] >= 0);
+      row.lastChild.textContent = put[r] < 0 ? "…" : values[put[r]];
+    });
+    // a used answer keeps its place, so the others do not move under the finger
+    tiles.forEach((chip, k) => chip.classList.toggle("used", put.includes(k)));
+    check.disabled = put.includes(-1);
+  }
+  paint();
+  return { nodes: [table, chips], buttons: [check] };
+}
+
+/* Steps to tap in the order they happen; a placed one goes back with a tap.
+   What counts is the order: a single step in the wrong place costs that step
+   and not all those after it. */
+function putInOrder(q, settle) {
+  const all = q.o.map((_, k) => k);
+  let left = shuffle(all);
+  for (let tries = 0; tries < 6 && left.every((k, n) => k === n); tries++) left = shuffle(all);
+  const mixed = left.slice(), placed = [];
+  const box = el("div", "steps");
+  const check = button("Check", "primary grow", () => {
+    const right = stepsInOrder(placed);
+    box.replaceChildren(...all.map(k => el("div", `step ${right.has(k) ? "right" : "wrong"}`,
+      `<i>${k + 1}</i><span>${esc(q.o[k])}${right.has(k) ? "" : ` <small>you put it ${ordinal(placed.indexOf(k) + 1)}</small>`}</span>`)));
+    settle(all.map(k => right.has(k)));
+  });
+  function paint() {
+    const step = (k, n) => {
+      const b = button(`<i>${n < 0 ? "" : n + 1}</i><span>${esc(q.o[k])}</span>`, `step${n < 0 ? "" : " placed"}`, () => {
+        if (n < 0) placed.push(k); else placed.splice(n, 1);
+        paint();
+      });
+      return b;
+    };
+    box.replaceChildren(...placed.map(step), ...mixed.filter(k => !placed.includes(k)).map(k => step(k, -1)));
+    check.disabled = placed.length < all.length;
+  }
+  paint();
+  return { nodes: [el("div", "instruction", "Tap them in order, the first one first."), box], buttons: [check] };
+}
+const ordinal = n => `${n}${["th", "st", "nd", "rd"][n] || "th"}`;
+// the most steps that stand in the right order among themselves
+function stepsInOrder(placed) {
+  const best = [];
+  placed.forEach((k, i) => {
+    const before = best.filter((_, j) => placed[j] < k).sort((a, b) => b.length - a.length)[0] || [];
+    best[i] = [...before, k];
+  });
+  const longest = best.sort((a, b) => b.length - a.length)[0] || [];
+  return new Set(longest.length > 1 ? longest : []);
+}
+
+/* An answer to write, in a word or a sentence. It is right when it has the
+   word the question asks for, with or without its accents; the full answer is always shown to compare, and
+   one the app did not take can be counted by the learner. */
+function writeTheAnswer(q, settle) {
+  const input = el("input");
+  input.placeholder = "a word or a sentence";
+  input.autocapitalize = "none"; input.autocomplete = "off"; input.autocorrect = "off"; input.spellcheck = false;
+  input.enterKeyHint = "go";
+  const full = `<b>${esc(q.m)}</b> `;
+  const close = () => { input.disabled = true; input.blur(); };
+  function check() {
+    const typed = input.value.trim();
+    if (!typed || input.disabled) return;
+    const mark = writtenMark(typed, q.k);
+    close();
+    if (mark) return settle([true], mark < 2 ? `Look at the spelling: ${full}`
+      : foldText(typed) === foldText(q.m) ? "" : `In full: ${full}`);
+    const claim = el("div", "claims", `<span>Do you think “${esc(typed.length > 40 ? typed.slice(0, 39) + "…" : typed)}” is right too?</span>`);
+    claim.appendChild(button("Yes, count it", "soft small", () => settle([true], `The full answer: ${full}`)));
+    settle([false], `The answer: ${full}`, claim);
+  }
+  input.addEventListener("keydown", event => { if (event.key === "Enter") check(); });
+  return { nodes: [input],
+    buttons: [button("Show answer", "ghost", () => { close(); settle([false], `The answer: ${full}`); }),
+              button("Check", "primary grow", check)],
+    ready: () => setTimeout(() => input.focus(), 60) };
+}
+/* 2 when a word from every group was written, 1 when one of them has a slip of
+   a letter, 0 otherwise. Short words must be exact: "due" is not "tre". */
+function writtenMark(typed, groups) {
+  const words = foldText(typed).split(" "), line = ` ${words.join(" ")} `;
+  let mark = 2;
+  for (const group of groups) {
+    const forms = group.map(foldText);
+    if (forms.some(form => line.includes(` ${form} `))) continue;
+    if (!forms.some(form => form.length > 4 && words.some(word => grammarTypoDistance(word, form) <= 1))) return 0;
+    mark = 1;
+  }
+  return mark;
 }
 
 /* The text on its own, to look back at while answering. */
@@ -10107,12 +10374,14 @@ function textSheet(t) {
 }
 
 function readingSummary(book, t, list) {
-  const right = readSession.answers.filter(Boolean).length;
+  chrome(false); setProgress("", 0); quitTo = null;
+  // each answer is kept, right or wrong, and travels to the other devices;
+  // a table or an order gives one for each of its parts
+  const answers = list.flatMap((q, i) => readSession.answers[i] || Array(questionParts(q)).fill(false));
+  const right = answers.filter(Boolean).length;
   const r = reading();
-  // each answer is kept, right or wrong, and travels to the other devices
-  r.done[t.id] = { score: right, total: list.length, at: nowStr(),
-                   answers: list.map((q, i) => !!readSession.answers[i]) };
-  logStudy("reading", list.length, right);
+  r.done[t.id] = { score: right, total: answers.length, at: nowStr(), answers };
+  logStudy("reading", answers.length, right);
   save();
   autoSync("text finished");
   const recalled = Object.values(readSession.recall);
@@ -10120,15 +10389,15 @@ function readingSummary(book, t, list) {
   const head = el("div", "center");
   head.appendChild(el("div", "done-mark", icon("check")));
   head.appendChild(el("h1", "", "Text finished"));
-  head.appendChild(el("div", "muted", right / list.length >= 0.8
+  head.appendChild(el("div", "muted", right / answers.length >= 0.8
     ? "Well read. The words from this text will come back in the next ones."
     : "Worth another read later. Its words will come back in the next texts too."));
   const stats = el("div", "stats");
   stats.style.marginTop = "22px";
   for (const [name, value, label, colour] of [
-    ["check", `${right}/${list.length}`, "questions right", "var(--s4)"],
-    ["ladder", recalled.length ? `${recalled.filter(Boolean).length}/${recalled.length}` : "–",
-     "words from before remembered", "var(--warn)"],
+    ["check", `${right}/${answers.length}`, "answers right", "var(--s4)"],
+    ...(recalled.length ? [["ladder", `${recalled.filter(Boolean).length}/${recalled.length}`,
+     recalled.length === 1 ? "word from before remembered" : "words from before remembered", "var(--warn)"]] : []),
     ["plus", added, added === 1 ? "word added" : "words added", "var(--primary)"]])
     stats.appendChild(el("div", "stat", `${icobox(name, colour)}<b>${value}</b><span>${label}</span>`));
   const next = book.texts[book.texts.indexOf(t) + 1];
@@ -14354,8 +14623,8 @@ async function timeScreen(kind = "grammar") {
         go: () => { grammarBackTo = again; grammarTopicScreen(entry); } };
     },
     reading: id => {
-      const text = book?.texts.find(row => row.id === id), done = reading().done[id];
-      return text && { title: text.title, detail: `${text.level} · ${done ? done.total ? `${done.score} of ${done.total} questions right` : "read" : "not finished yet"}`, go: () => openText(book, text) };
+      const text = book?.byId.get(id), done = reading().done[id];
+      return text && { title: text.title, detail: `${text.level} · ${done ? done.total ? `${done.score} of ${done.total} answers right` : "read" : "not finished yet"}`, go: () => openText(book, text) };
     },
     listening: id => {
       const song = songs.find(row => String(row.id) === id);
@@ -14417,7 +14686,7 @@ function readingProgress() {
   }
   const last = finished.slice().sort((a, b) => (r.done[b.id].at || "").localeCompare(r.done[a.id].at || ""))[0];
   card.appendChild(facts([
-    [pct(right, asked), "questions right"],
+    [pct(right, asked), "answers right"],
     [Object.keys(r.words).length, "words added while reading"]]));
   if (last) {
     const d = r.done[last.id];
@@ -14427,7 +14696,7 @@ function readingProgress() {
   const days = groupByDay(finished.filter(t => typeof r.done[t.id].at === "string").map(t => {
     const d = r.done[t.id];
     return { at: d.at, title: t.title,
-      detail: [t.level, d.total ? `${d.score} of ${d.total} questions right` : "read"].filter(Boolean).join(" · "),
+      detail: [t.level, d.total ? `${d.score} of ${d.total} answers right` : "read"].filter(Boolean).join(" · "),
       onTap: () => openText(book, t) };
   }));
   if (days.length) card.appendChild(historyCard("Texts by day", days));
@@ -14672,7 +14941,7 @@ function dayDone(day) {
     const d = r.done[t.id];
     if (d && typeof d.at === "string" && localDayFromStamp(d.at) === day)
       rows.push({ at: d.at, kind: "Reading", colour: "var(--a-reading)", title: t.title,
-        detail: d.total ? `${d.score} of ${d.total} questions right` : "read", onTap: () => openText(book, t) });
+        detail: d.total ? `${d.score} of ${d.total} answers right` : "read", onTap: () => openText(book, t) });
   }
   const topics = (grammarData.index?.topics || []).filter(topic => topic.language === lang && topic.status === "ready");
   for (const [when, list] of topics.length ? grammarHistory(topics) : [])
@@ -17561,6 +17830,7 @@ function infoScreen() {
     ["Do more when you have time", "What is not asked for today stands on Today as small cards. One you do now leaves the days to come, and The next days shows the new order. A study you skip waits until it is done; nothing piles up. Next in the dock starts the quest still to do, then the extra whose turn comes next. What you pick under Study counts the same way."],
     ["Do what is due", "A due date is a local calendar date. Start session takes the oldest due words first, each topic's words together; Sort & filter on the Words page picks the order, boxes and topics. Either way a missed word comes back at the end of the session as practice, and its box keeps the first answer."],
     ["Read when a text opens", "A text opens after you have met 80% of its mapped words. Meeting a word once is enough; it does not need to be mastered."],
+    ["Answer about the text", "After a text come questions to tap and, last, some to write. A typed answer is right when it has the word the question asks for, with or without accents; if the app says no and you think you are right, tap “Yes, count it”. A table counts each row and an order each step. A text you have read never changes: only texts not read yet can come in a longer version."],
     ["Sync after studying", "Sync merges card by card. The state with the newest update time wins, including its box and next date."]
   ]) start.appendChild(el("div", "guide-step", `<div><b>${title}</b><span>${detail}</span></div>`));
   nodes.push(start);

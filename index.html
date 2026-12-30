@@ -1216,7 +1216,31 @@
   .story-chip { min-height:0; padding:6px 12px; border-radius:99px; border:none; box-shadow:none; background:var(--surface2); color:var(--text); font-size:15px; font-weight:700; white-space:nowrap; }
   .story-chip.used { background:color-mix(in srgb, var(--good) 18%, var(--surface)); color:var(--good); }
   .story-chip svg { width:15px; height:15px; margin-right:4px; vertical-align:-2px; }
-  .story-peek { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:10px 13px; border-radius:14px; background:var(--surface); font-size:15px; line-height:1.4; }
+  .story-chip small { display:none; }
+  .story-chip.on { box-shadow:0 0 0 2px var(--primary); }
+  /* the word that was tapped: its meaning, and a sentence with it */
+  .story-peek { display:flex; flex-direction:column; gap:8px; padding:11px 13px; border-radius:16px; background:var(--surface); border-left:4px solid var(--primary); }
+  .story-peek.shut { display:none; }
+  .peek-line { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .peek-line > div { min-width:0; overflow-wrap:anywhere; }
+  .peek-line .say { width:36px; height:36px; }
+  .peek-line .say svg { width:18px; height:18px; }
+  .peek-word { font-size:16px; line-height:1.35; }
+  .peek-word b { font-size:19px; margin-right:8px; }
+  .peek-word span.means { color:var(--muted); }
+  .peek-line.ex { padding-top:8px; border-top:1px solid var(--border); font-size:16px; line-height:1.4; }
+  .peek-line.ex mark { background:var(--primary-soft); color:var(--primary-text); border-radius:5px; padding:0 3px; }
+  .peek-line.ex .muted { font-size:14px; line-height:1.4; margin-top:1px; }
+  /* on a phone everything is one column: the words above the text, the
+     linking words under it. On a laptop they stand beside it. */
+  .story-side { display:contents; }
+  /* the open word takes its room from the text box, not from the page */
+  .story-side:has(.story-peek:not(.shut)) ~ .answer-entry { min-height:150px; }
+  .story-side:has(.story-peek:not(.shut)) ~ .answer-entry textarea { min-height:100px; }
+  .story-side > .label { display:none; }
+  .story-write > .answer-entry, .story-write > textarea { order:1; }
+  .story-write > .story-tally { order:2; }
+  .story-links { order:3; }
   .story-write > .answer-entry { flex:1 1 auto; display:flex; flex-direction:column; min-height:220px; }
   .story-write textarea { flex:1 1 auto; min-height:170px; margin:0; font-size:17px; line-height:1.5; resize:none; }
   .story-write > textarea { min-height:220px; }
@@ -1233,8 +1257,29 @@
   body.typing .story-chip { flex:none; padding:5px 11px; }
   body.typing .story-write > .answer-entry { flex:1 1 0; min-height:0; }
   body.typing .story-write textarea { flex:1 1 0; min-height:64px; padding:9px 12px; }
-  body.typing .story-tally, body.typing .story-peek .muted { display:none; }
+  body.typing .story-tally, body.typing .peek-line.ex { display:none; }
+  body.typing .story-peek { padding:5px 8px 5px 12px; }
   body.typing .story-links, body.typing .story-peek { flex:none; }
+  /* no swiping with a mouse: the linking words go on in a new line */
+  @media (min-width:600px) {
+    body:not(.typing) .story-links { flex-wrap:wrap; overflow:visible; margin:0; padding:0; }
+  }
+  /* a laptop: the text on the left, all the words on the right */
+  @media (min-width:900px) and (min-height:500px) {
+    body:has(.story-write) { --gutter:max(28px, calc((100vw - 1020px) / 2)); }
+    body:has(.story-write) .story-write { display:grid; column-gap:28px; row-gap:10px;
+      grid-template-columns:minmax(0,1fr) 350px; grid-template-rows:auto minmax(220px,1fr) auto; }
+    body:has(.story-write) .story-side { display:flex; flex-direction:column; gap:9px; min-height:0; grid-column:2; grid-row:1 / span 3; }
+    .story-side > .label { display:block; margin:0; }
+    .story-side > .label ~ .label { margin-top:9px; }
+    body:has(.story-write) .story-chips, body:has(.story-write) .story-links { flex:none; flex-wrap:wrap; overflow:visible; margin:0; padding:0; }
+    body:has(.story-write) .story-chip small { display:inline; font-size:12.5px; font-weight:500; color:var(--muted); }
+    /* it always has its place, so that nothing jumps when a word is opened */
+    body:has(.story-write) .story-peek { display:flex; min-height:138px; }
+    .story-peek.shut { justify-content:center; border-left-color:transparent; color:var(--muted); font-size:14.5px; line-height:1.45; }
+    body:has(.story-write) .story-write textarea { font-size:18px; line-height:1.6; padding:18px 20px; }
+    body:has(.story-write) #foot { padding-right:calc(var(--gutter) + 378px); }
+  }
   .story-body { margin-top:4px; }
   .story-body > button { margin-top:12px; width:100%; }
   .story-body > .item, .story-body > .list { margin-top:12px; }
@@ -11969,9 +12014,21 @@ function sayRows(kit) {
 /* The sentences of a word, those the learner can say first: { it, en, fits,
    extra: its new words }. Without the word lists (another language) the
    card's own, the shortest first. */
+/* A sentence taken out of what somebody says keeps one quotation mark without
+   its other half: «Buonasera, sono Karim. That one goes. */
+function wholeQuotes(text) {
+  text = (text || "").trim();
+  for (const [open, close] of ["«»", "“”", "‘’", "''", '""']) {
+    const inside = text.slice(1), mine = open === "'" ? /'(?!\p{L})/u.test(inside) : inside.includes(close);
+    if (text.startsWith(open) && !mine) text = inside.trim();
+    else if (open !== close && text.endsWith(close) && !text.includes(open) && close !== "’") text = text.slice(0, -1).trim();
+    else if (open === close && text.endsWith(close) && !new RegExp(`(^|[\\s(])${open}`).test(text.slice(0, -1)) && !/\p{L}s'$/u.test(text)) text = text.slice(0, -1).trim();
+  }
+  return text;
+}
 function sentencesWith(card, book, most = 4) {
   const kit = ownKit?.lang === speechLang() ? ownKit.kit : null, rows = [], seen = new Set(), key = wordKey(card.w);
-  const add = row => { const same = norm(row.it || ""); if (same && !seen.has(same)) { seen.add(same); rows.push({ ...row, it: row.it.trim(), en: (row.en || "").trim() }); } };
+  const add = row => { const same = norm(row.it || ""); if (same && !seen.has(same)) { seen.add(same); rows.push({ ...row, it: wholeQuotes(row.it), en: wholeQuotes(row.en) }); } };
   if (kit) for (const row of sayRows(kit).get(key) || []) add(row);
   for (const row of card.sentences || []) add({ it: row.it, en: row.en, from: 2 });
   const lemma = book && Object.keys(book.dict).find(l => wordKey(l) === key);
@@ -12765,6 +12822,15 @@ function storyScreen(options = {}) {
     ...(dayTexts() && studyOn("use") ? [el("div", "label use-label", "A text every"), choose(STORY_DAYS, storyDays(), n => { chooseShared("storyDays", n); sayWait(); })] : []), every, mine], [back, go]);
   loadBook().then(readyKit).catch(() => {});
 }
+/* A sentence with the word marked in it, in whatever form it stands there. */
+function markForms(kit, sentence, word) {
+  const low = text => text.toLocaleLowerCase(speechLang()), at = low(sentence).indexOf(low(word));
+  if (word.includes(" ") && at >= 0) return markIn(sentence, at, word.length);
+  // the word as it is written, or else any form of it
+  const same = answerForms(word).map(low), exact = (low(sentence).match(/\p{L}+/gu) || []).some(token => same.includes(token));
+  return esc(sentence).replace(/(^|[^\p{L}&#])(\p{L}{2,})(?![\p{L};])/gu, (all, before, token) =>
+    (exact ? same.includes(low(token)) : usesForm(kit, token, word)) ? `${before}<mark>${token}</mark>` : all);
+}
 function writeStory(story) {
   studying("text");
   quitTo = null; chrome(false); setProgress("", 0);
@@ -12774,7 +12840,7 @@ function writeStory(story) {
   Object.assign(field, { value: story.text, placeholder: `Write in ${languageName(lang)}. Don't know a word? Put it in English in [brackets].`, lang, spellcheck: false });
   field.setAttribute("aria-label", "Your text");
   field.setAttribute("autocapitalize", "sentences");
-  const chips = el("div", "story-chips"), peek = el("div", "story-peek hidden"), tally = el("div", "story-tally");
+  const chips = el("div", "story-chips"), peek = el("div", "story-peek shut"), tally = el("div", "story-tally");
   const keep = async () => {
     clearTimeout(timer); timer = null;
     if (story.text === kept) return;
@@ -12782,23 +12848,34 @@ function writeStory(story) {
     await keepStory(story);
     noteChange(4000);
   };
+  // the word opened last, with its meaning and a sentence; a second tap closes it
+  let shown = "";
+  const speakLine = (kind, html, text) => {
+    const row = el("div", `peek-line ${kind}`), voice = sayButton(text);
+    row.appendChild(el("div", kind === "word" ? "peek-word" : "", html));
+    if (voice) row.appendChild(voice);
+    return row;
+  };
+  const openWord = (w, card) => {
+    shown = w === shown ? "" : w;
+    peek.classList.toggle("shut", !shown);
+    for (const mark of marks) { mark.chip.classList.toggle("on", mark.w === shown); mark.chip.setAttribute("aria-expanded", String(mark.w === shown)); }
+    if (!shown) return peek.replaceChildren("Choose a word to see it in a sentence.");
+    const example = (card && sentencesWith(card, books[lang], 1)[0]) || null, name = card ? withArticle(card) : esc(w);
+    peek.replaceChildren(speakLine("word", `<b lang="${lang}">${name}</b><span class="means">${esc(card?.en || "")}</span>`, w),
+      ...(example ? [speakLine("ex", `<div lang="${lang}">${markForms(kit, example.it, w)}</div>${example.en ? `<div class="muted">${esc(example.en)}</div>` : ""}`, example.it)] : []));
+  };
   const marks = story.words.map(w => {
     const card = findCard(w);
-    const chip = button("", "story-chip", () => {
-      const open = !peek.classList.contains("hidden") && peek.dataset.w === w;
-      peek.classList.toggle("hidden", open);
-      if (open) return;
-      peek.dataset.w = w;
-      const example = (card && sentencesWith(card, books[lang], 1)[0]) || null, voice = sayButton(example?.it || w);
-      peek.replaceChildren(el("div", "", `<b lang="${lang}">${card ? withArticle(card) : esc(w)}</b> ${esc(card?.en || "")}${example ? `<div class="muted" lang="${lang}">${esc(example.it)}</div>` : ""}`), ...(voice ? [voice] : []));
-    });
+    const chip = button("", "story-chip", () => openWord(w, card));
     chip.addEventListener("pointerdown", event => { if (document.activeElement === field) event.preventDefault(); });
     chips.appendChild(chip);
-    return { w, chip };
+    return { w, chip, means: shortMeaning((card?.en || "").split(";")[0], 22) };
   });
+  peek.textContent = "Choose a word to see it in a sentence.";
   function count() {
     const used = new Set(wordsUsed(kit, story));
-    for (const { w, chip } of marks) { chip.classList.toggle("used", used.has(w)); chip.innerHTML = (used.has(w) ? icon("check") : "") + `<span lang="${lang}">${esc(w)}</span>`; }
+    for (const { w, chip, means } of marks) { chip.classList.toggle("used", used.has(w)); chip.innerHTML = (used.has(w) ? icon("check") : "") + `<span lang="${lang}">${esc(w)}</span>${means ? `<small>${esc(means)}</small>` : ""}`; }
     const n = wordTally(story.text), aim = story.words.length * 9;
     tally.innerHTML = `<b>${used.size} of ${story.words.length}</b> words used · ${n} ${n === 1 ? "word" : "words"} written${n < aim ? `, about ${aim} make a good text` : ""}`;
   }
@@ -12826,8 +12903,9 @@ function writeStory(story) {
     await keep();
     storyFeedback(story);
   });
-  const page = el("div", "story-write");
-  page.append(el("div", "story-idea", `<b>${esc(story.title)}</b><span class="muted">${esc(story.ask)}</span>`), chips, peek, answerWithLetters(field), tally, links);
+  const page = el("div", "story-write"), side = el("div", "story-side");
+  side.append(el("div", "label", "Your words"), chips, peek, ...(links.children.length ? [el("div", "label", "Linking words"), links] : []));
+  page.append(el("div", "story-idea", `<b>${esc(story.title)}</b><span class="muted">${esc(story.ask)}</span>`), side, answerWithLetters(field), tally);
   count();
   show([page], [button("Back", "back", async () => { await keep(); storyScreen(); }), check]);
   // leaving any other way keeps what was written

@@ -990,7 +990,8 @@ topic has three ideas with questions to answer; another topic, other words or
 another idea are a tap away. While you write, each word ticks itself off as
 soon as it stands in the text in any form; tap it for its meaning and an
 example. Below the text are the words that join sentences (*prima, poi, però,
-perché…; önce, sonra, ama, çünkü…*). What you do not know can stand in English
+perché…; önce, sonra, ama, çünkü…*). On a laptop all these words stand beside
+the text, each with its meaning. What you do not know can stand in English
 in [brackets]. What you wrote is kept as you go and syncs (a row per text,
 `story:`, the later one wins).
 

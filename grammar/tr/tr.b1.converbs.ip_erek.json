@@ -1,0 +1,2437 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [
+      "converb.ip",
+      "converb.erek",
+      "converb.meden"
+    ],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "tr.b1.converbs.ip_erek",
+    "cefr": "B1",
+    "sequence": 52,
+    "module_id": "tr.b1.converbs",
+    "title_target": "Gidip, Gülerek, Bakmadan",
+    "title_en": "And then, by doing, without doing: gidip, gülerek, bakmadan",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "tr.a1.present_continuous.persons",
+      "tr.a2.sound_changes.suffixation",
+      "tr.a2.time.before_after"
+    ],
+    "learning_objectives": [
+      "Join two things one person does: eve gidip uyudum.",
+      "Say how somebody does it: gülerek geldi.",
+      "Say what somebody doesn't do: bakmadan aldım.",
+      "Put the person and the tense only on the last verb."
+    ],
+    "scope_included": [
+      "-ip, -ıp, -up, -üp",
+      "-erek, -arak",
+      "-meden, -madan as “without”",
+      "one subject for both verbs"
+    ],
+    "scope_excluded": [
+      "two different subjects",
+      "-ince, -ken"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "tr.b1.converbs.ip_erek.skill.ip",
+      "description_en": "Join two actions with -ip.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.skill.erek",
+      "description_en": "Say how with -erek.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.skill.without",
+      "description_en": "Say “without doing” with -meden.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.skill.choose",
+      "description_en": "Choose between -ip, -erek and -meden.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.skill.prod",
+      "description_en": "Tell a day without repeating ve.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "tr.b1.converbs.ip_erek.step.01",
+      "title_en": "And then: -ip",
+      "explanation_en": "In place of “ve”, add -ip, -ıp, -up or -üp to the first verb: açıp baktı, “opened it and looked”.",
+      "example_ids": [
+        "tr.b1.converbs.ip_erek.example.01",
+        "tr.b1.converbs.ip_erek.example.02",
+        "tr.b1.converbs.ip_erek.example.03"
+      ],
+      "exercise_ids": [
+        "tr.b1.converbs.ip_erek.exercise.01",
+        "tr.b1.converbs.ip_erek.exercise.02"
+      ]
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.step.02",
+      "title_en": "After a vowel: -yip; and gidip",
+      "explanation_en": "After a vowel add y: okuyup, bekleyip. Git- and et- change t to d: gidip, edip.",
+      "example_ids": [
+        "tr.b1.converbs.ip_erek.example.04",
+        "tr.b1.converbs.ip_erek.example.05"
+      ],
+      "exercise_ids": [
+        "tr.b1.converbs.ip_erek.exercise.03",
+        "tr.b1.converbs.ip_erek.exercise.04"
+      ]
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.step.03",
+      "title_en": "How: -erek",
+      "explanation_en": "It answers “how?”: gülerek, “laughing”; yürüyerek, “on foot”; dinleyerek, “by listening”.",
+      "example_ids": [
+        "tr.b1.converbs.ip_erek.example.06",
+        "tr.b1.converbs.ip_erek.example.07",
+        "tr.b1.converbs.ip_erek.example.08"
+      ],
+      "exercise_ids": [
+        "tr.b1.converbs.ip_erek.exercise.05",
+        "tr.b1.converbs.ip_erek.exercise.06"
+      ]
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.step.04",
+      "title_en": "Without doing: -meden",
+      "explanation_en": "You know gitmeden önce. Without önce, -meden means “without”: söylemeden gitti, “he left without saying”.",
+      "example_ids": [
+        "tr.b1.converbs.ip_erek.example.09",
+        "tr.b1.converbs.ip_erek.example.10"
+      ],
+      "exercise_ids": [
+        "tr.b1.converbs.ip_erek.exercise.07",
+        "tr.b1.converbs.ip_erek.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Eve gittim ve uyudum is right, but Turkish likes it shorter: eve gidip uyudum. The first verb loses its person and its tense and takes -ip; the last verb tells who and when for both. In the same way -erek says how you do it: yürüyerek, “on foot”. And -meden says what you don't do: bakmadan, “without looking”.",
+    "rule_blocks": [
+      {
+        "id": "tr.b1.converbs.ip_erek.rule.01",
+        "heading_en": "And then: -ip",
+        "explanation_en": "The vowel follows the last vowel of the stem: gelip, yapıp, koşup, görüp. The person and the tense come only at the end: kalkıp gittim, kalkıp gittik, kalkıp gidelim.",
+        "example_ids": [
+          "tr.b1.converbs.ip_erek.example.01",
+          "tr.b1.converbs.ip_erek.example.02",
+          "tr.b1.converbs.ip_erek.example.03"
+        ],
+        "pattern": "stem + ip / ıp / up / üp … last verb",
+        "usage_notes_en": [
+          "Both verbs have the same person."
+        ],
+        "common_errors_en": [
+          "Kalktım gittim or kalkıptım gittim: say kalkıp gittim."
+        ]
+      },
+      {
+        "id": "tr.b1.converbs.ip_erek.rule.02",
+        "heading_en": "After a vowel: -yip; and gidip",
+        "explanation_en": "Yemek becomes yiyip. The y stands between the two vowels, as in okuyacak and yiyecek.",
+        "example_ids": [
+          "tr.b1.converbs.ip_erek.example.04",
+          "tr.b1.converbs.ip_erek.example.05"
+        ],
+        "pattern": "vowel + yip / yıp / yup / yüp · gidip, edip, yiyip",
+        "usage_notes_en": [
+          "Yemek yiyip çıktık: “we ate and went out”."
+        ],
+        "common_errors_en": [
+          "Gitip: say gidip."
+        ]
+      },
+      {
+        "id": "tr.b1.converbs.ip_erek.rule.03",
+        "heading_en": "How: -erek",
+        "explanation_en": "-erek after e, i, ö, ü and -arak after a, ı, o, u. After a vowel add y: ağlayarak. Both things happen at the same time, or the first is the way to the second: okuyarak öğrendim, “I learned it by reading”.",
+        "example_ids": [
+          "tr.b1.converbs.ip_erek.example.06",
+          "tr.b1.converbs.ip_erek.example.07",
+          "tr.b1.converbs.ip_erek.example.08"
+        ],
+        "pattern": "stem + (y)erek / (y)arak",
+        "usage_notes_en": [
+          "Yürüyerek gidiyorum: “I go on foot”."
+        ],
+        "common_errors_en": [
+          "Koşerek: after o comes -arak: koşarak."
+        ]
+      },
+      {
+        "id": "tr.b1.converbs.ip_erek.rule.04",
+        "heading_en": "Without doing: -meden",
+        "explanation_en": "-meden after e, i, ö, ü and -madan after a, ı, o, u. It is the opposite of -ip and -erek: bakıp aldı, “he looked and bought it”; bakmadan aldı, “he bought it without looking”.",
+        "example_ids": [
+          "tr.b1.converbs.ip_erek.example.09",
+          "tr.b1.converbs.ip_erek.example.10"
+        ],
+        "pattern": "stem + meden / madan",
+        "usage_notes_en": [
+          "Hiç makes it stronger: hiç uyumadan, “without sleeping at all”."
+        ],
+        "common_errors_en": [
+          "Bakmayıp aldım: “without looking” is bakmadan."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.b1.converbs.ip_erek.table.01",
+        "title_en": "Three endings",
+        "columns": [
+          "Verb",
+          "and then",
+          "by doing",
+          "without doing"
+        ],
+        "rows": [
+          [
+            "gelmek",
+            "gelip",
+            "gelerek",
+            "gelmeden"
+          ],
+          [
+            "yapmak",
+            "yapıp",
+            "yaparak",
+            "yapmadan"
+          ],
+          [
+            "koşmak",
+            "koşup",
+            "koşarak",
+            "koşmadan"
+          ],
+          [
+            "gülmek",
+            "gülüp",
+            "gülerek",
+            "gülmeden"
+          ],
+          [
+            "okumak",
+            "okuyup",
+            "okuyarak",
+            "okumadan"
+          ],
+          [
+            "beklemek",
+            "bekleyip",
+            "bekleyerek",
+            "beklemeden"
+          ],
+          [
+            "yemek",
+            "yiyip",
+            "yiyerek",
+            "yemeden"
+          ],
+          [
+            "gitmek",
+            "gidip",
+            "giderek",
+            "gitmeden"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "tr.b1.converbs.ip_erek.table.02",
+        "title_en": "Shorter",
+        "columns": [
+          "Two verbs",
+          "Shorter",
+          "English"
+        ],
+        "rows": [
+          [
+            "Kalktım ve gittim.",
+            "Kalkıp gittim.",
+            "I got up and went."
+          ],
+          [
+            "Oturduk ve konuştuk.",
+            "Oturup konuştuk.",
+            "We sat down and talked."
+          ],
+          [
+            "Gel ve bak!",
+            "Gelip bak!",
+            "Come and look!"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.b1.converbs.ip_erek.context.01",
+      "type": "dialogue",
+      "setting_en": "Ece and Deniz talk about learning.",
+      "lines": [
+        {
+          "speaker": "Ece",
+          "target": "Türkçeyi nasıl öğrendin?",
+          "translation_en": "How did you learn Turkish?"
+        },
+        {
+          "speaker": "Deniz",
+          "target": "Film izleyerek ve şarkı dinleyerek.",
+          "translation_en": "By watching films and listening to songs."
+        },
+        {
+          "speaker": "Ece",
+          "target": "Hiç kursa gitmeden mi?",
+          "translation_en": "Without going to a course at all?"
+        },
+        {
+          "speaker": "Deniz",
+          "target": "Evet. Her akşam oturup yeni kelimeler yazıyordum.",
+          "translation_en": "Yes. Every evening I used to sit down and write new words."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "türkçe",
+          "nasıl",
+          "öğrenmek",
+          "film",
+          "izlemek",
+          "ve",
+          "şarkı",
+          "dinlemek",
+          "hiç",
+          "kurs",
+          "gitmek",
+          "evet",
+          "her",
+          "akşam",
+          "oturmak",
+          "yeni",
+          "kelime",
+          "yazmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.context.02",
+      "type": "narrative",
+      "setting_en": "Ali's morning.",
+      "lines": [
+        {
+          "speaker": "Ali",
+          "target": "Bu sabah erken kalkıp duş aldım.",
+          "translation_en": "This morning I got up early and had a shower."
+        },
+        {
+          "speaker": "Ali",
+          "target": "Kahvaltı yapmadan evden çıktım.",
+          "translation_en": "I left the house without having breakfast."
+        },
+        {
+          "speaker": "Ali",
+          "target": "İşe yürüyerek gittim.",
+          "translation_en": "I went to work on foot."
+        },
+        {
+          "speaker": "Ali",
+          "target": "Yolda bir simit alıp yedim.",
+          "translation_en": "On the way I bought a simit and ate it."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "sabah",
+          "erken",
+          "kalkmak",
+          "duş",
+          "randevu almak",
+          "kahvaltı",
+          "yemek yapmak",
+          "ev",
+          "çıkmak",
+          "iş",
+          "yürümek",
+          "gitmek",
+          "yol",
+          "bir",
+          "yedi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.b1.converbs.ip_erek.example.01",
+      "target": "Pencereyi açıp dışarı baktı.",
+      "translation_en": "She opened the window and looked out.",
+      "note_en": "Aç + ıp: açtı ve baktı.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:açmak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "aç"
+          ],
+          "label_en": "The stem of açmak."
+        },
+        {
+          "parts": [
+            "aç",
+            "ıp"
+          ],
+          "label_en": "-ıp: “opened … and”."
+        },
+        {
+          "parts": [
+            "pencereyi açıp",
+            "dışarı baktı"
+          ],
+          "label_en": "She opened the window and looked out."
+        },
+        {
+          "parts": [
+            "Pencereyi açıp dışarı baktı."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "pencere",
+          "açmak",
+          "dışarı",
+          "bakmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.example.02",
+      "target": "Kahvaltı yapıp çıkalım.",
+      "translation_en": "Let's have breakfast and go out.",
+      "note_en": "Yap + ıp: yapalım ve çıkalım.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:yapmak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "yap"
+          ],
+          "label_en": "The stem of yapmak."
+        },
+        {
+          "parts": [
+            "yap",
+            "ıp"
+          ],
+          "label_en": "-ıp: “do … and”."
+        },
+        {
+          "parts": [
+            "kahvaltı yapıp",
+            "çıkalım"
+          ],
+          "label_en": "Let's have breakfast and go out."
+        },
+        {
+          "parts": [
+            "Kahvaltı yapıp çıkalım."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kahvaltı",
+          "yemek yapmak",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.example.03",
+      "target": "Bir kafede oturup konuştuk.",
+      "translation_en": "We sat down in a café and talked.",
+      "note_en": "Otur + up: oturduk ve konuştuk.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:oturmak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "otur"
+          ],
+          "label_en": "The stem of oturmak."
+        },
+        {
+          "parts": [
+            "otur",
+            "up"
+          ],
+          "label_en": "-up: “sat … and”."
+        },
+        {
+          "parts": [
+            "bir kafede oturup",
+            "konuştuk"
+          ],
+          "label_en": "We sat down in a café and talked."
+        },
+        {
+          "parts": [
+            "Bir kafede oturup konuştuk."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bir",
+          "kafe",
+          "oturmak",
+          "konuşmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.example.04",
+      "target": "Kitabı okuyup bana ver.",
+      "translation_en": "Read the book and give it to me.",
+      "note_en": "Oku + y + up.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:okumak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "oku"
+          ],
+          "label_en": "The stem of okumak."
+        },
+        {
+          "parts": [
+            "oku",
+            "y",
+            "up"
+          ],
+          "label_en": "After a vowel add y."
+        },
+        {
+          "parts": [
+            "kitabı okuyup",
+            "bana ver"
+          ],
+          "label_en": "Read the book and give it to me."
+        },
+        {
+          "parts": [
+            "Kitabı okuyup bana ver."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ders kitabı",
+          "okumak",
+          "bana",
+          "sipariş vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.example.05",
+      "target": "Eve gidip hemen uyudum.",
+      "translation_en": "I went home and fell asleep at once.",
+      "note_en": "Git → gid + ip.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:gitmek"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "git"
+          ],
+          "label_en": "The stem of gitmek."
+        },
+        {
+          "parts": [
+            "gid",
+            "ip"
+          ],
+          "label_en": "T becomes d."
+        },
+        {
+          "parts": [
+            "eve gidip",
+            "hemen uyudum"
+          ],
+          "label_en": "I went home and fell asleep at once."
+        },
+        {
+          "parts": [
+            "Eve gidip hemen uyudum."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "gitmek",
+          "hemen",
+          "uyumak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.example.06",
+      "target": "Çocuk ağlayarak eve geldi.",
+      "translation_en": "The child came home crying.",
+      "note_en": "Ağla + y + arak: how?",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.erek"
+      ],
+      "verb_ids": [
+        "tr:ağlamak"
+      ],
+      "form_keys": [
+        "converb.erek"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "ağla"
+          ],
+          "label_en": "The stem of ağlamak."
+        },
+        {
+          "parts": [
+            "ağla",
+            "y",
+            "arak"
+          ],
+          "label_en": "-arak says how; after a vowel add y."
+        },
+        {
+          "parts": [
+            "çocuk ağlayarak",
+            "eve geldi"
+          ],
+          "label_en": "The child came home crying."
+        },
+        {
+          "parts": [
+            "Çocuk ağlayarak eve geldi."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çocuk",
+          "ağlamak",
+          "ev",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.example.07",
+      "target": "Her sabah işe yürüyerek gidiyorum.",
+      "translation_en": "Every morning I go to work on foot.",
+      "note_en": "Yürü + y + erek: on foot.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.erek"
+      ],
+      "verb_ids": [
+        "tr:yürümek"
+      ],
+      "form_keys": [
+        "converb.erek"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "yürü"
+          ],
+          "label_en": "The stem of yürümek."
+        },
+        {
+          "parts": [
+            "yürü",
+            "y",
+            "erek"
+          ],
+          "label_en": "Walking: on foot."
+        },
+        {
+          "parts": [
+            "her sabah işe yürüyerek",
+            "gidiyorum"
+          ],
+          "label_en": "Every morning I go to work on foot."
+        },
+        {
+          "parts": [
+            "Her sabah işe yürüyerek gidiyorum."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "her",
+          "sabah",
+          "iş",
+          "yürümek",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.example.08",
+      "target": "İtalyancayı şarkı dinleyerek öğrendim.",
+      "translation_en": "I learned Italian by listening to songs.",
+      "note_en": "Dinle + y + erek: by listening.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.erek"
+      ],
+      "verb_ids": [
+        "tr:dinlemek"
+      ],
+      "form_keys": [
+        "converb.erek"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "dinle"
+          ],
+          "label_en": "The stem of dinlemek."
+        },
+        {
+          "parts": [
+            "dinle",
+            "y",
+            "erek"
+          ],
+          "label_en": "By listening."
+        },
+        {
+          "parts": [
+            "İtalyancayı şarkı dinleyerek",
+            "öğrendim"
+          ],
+          "label_en": "I learned Italian by listening to songs."
+        },
+        {
+          "parts": [
+            "İtalyancayı şarkı dinleyerek öğrendim."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "italyanca",
+          "şarkı",
+          "dinlemek",
+          "öğrenmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.example.09",
+      "target": "Hiçbir şey söylemeden gitti.",
+      "translation_en": "He left without saying anything.",
+      "note_en": "Söyle + meden: without saying.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.without"
+      ],
+      "verb_ids": [
+        "tr:söylemek"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "söyle"
+          ],
+          "label_en": "The stem of söylemek."
+        },
+        {
+          "parts": [
+            "söyle",
+            "meden"
+          ],
+          "label_en": "Without saying."
+        },
+        {
+          "parts": [
+            "hiçbir şey söylemeden",
+            "gitti"
+          ],
+          "label_en": "He left without saying anything."
+        },
+        {
+          "parts": [
+            "Hiçbir şey söylemeden gitti."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "hiçbir",
+          "şey",
+          "şarkı söylemek",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.example.10",
+      "target": "Bütün gün dinlenmeden çalıştık.",
+      "translation_en": "We worked all day without resting.",
+      "note_en": "Dinlen + meden: without resting.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.choose"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "dinlen"
+          ],
+          "label_en": "The stem of dinlenmek."
+        },
+        {
+          "parts": [
+            "dinlen",
+            "meden"
+          ],
+          "label_en": "Without resting."
+        },
+        {
+          "parts": [
+            "bütün gün dinlenmeden",
+            "çalıştık"
+          ],
+          "label_en": "We worked all day without resting."
+        },
+        {
+          "parts": [
+            "Bütün gün dinlenmeden çalıştık."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bütün",
+          "gün",
+          "dinlenmek",
+          "ders çalışmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.01",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I got up and opened the window.” with kalkmak: -ıp.",
+      "context_target": "kalkmak + açmak",
+      "prompt_target": "___ pencereyi açtım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Kalkıp"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Take the stem kalk.",
+        "The last vowel is a, so -ıp."
+      ],
+      "feedback_correct_en": "Kalk + ıp: kalkıp açtım.",
+      "feedback_wrong_en": "Look again at the form. Kalk + ıp: kalkıp açtım.",
+      "explanation_en": "Kalk + ıp: kalkıp açtım.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:kalkmak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kalkmak",
+          "pencere",
+          "aç"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Come and sit down.”",
+      "context_target": "gelmek + oturmak",
+      "prompt_target": "Buraya ___ otur.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.02.option.01",
+          "text": "gelüp",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After e comes i."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.02.option.02",
+          "text": "gelmeden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “without coming”."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.02.option.03",
+          "text": "gelip",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Gel + ip."
+        }
+      ],
+      "accepted_answers": [
+        "gelip"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "In place of ve.",
+        "The last vowel is e."
+      ],
+      "feedback_correct_en": "Gel + ip: gelip otur.",
+      "feedback_wrong_en": "Look again at the form. Gel + ip: gelip otur.",
+      "explanation_en": "Gel + ip: gelip otur.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:gelmek"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "buraya",
+          "gelmek",
+          "oturmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.03",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Read the message and answer.” with okumak: -yup.",
+      "context_target": "okumak + cevap vermek",
+      "prompt_target": "Mesajı ___ cevap ver.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "okuyup"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The stem ends in a vowel: oku.",
+        "So y comes first."
+      ],
+      "feedback_correct_en": "Oku + y + up: okuyup.",
+      "feedback_wrong_en": "Look again at the form. Oku + y + up: okuyup.",
+      "explanation_en": "Oku + y + up: okuyup.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:okumak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mesaj",
+          "okumak",
+          "cevap",
+          "sipariş vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “He went to the shop and bought bread.”",
+      "context_target": "gitmek + almak",
+      "prompt_target": "Markete ___ ekmek aldı.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.04.option.01",
+          "text": "gidip",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Git → gid + ip."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.04.option.02",
+          "text": "gitip",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "T becomes d before a vowel."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.04.option.03",
+          "text": "gidup",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After i comes i."
+        }
+      ],
+      "accepted_answers": [
+        "gidip"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think of gidiyor.",
+        "T becomes d."
+      ],
+      "feedback_correct_en": "Git → gid + ip: gidip.",
+      "feedback_wrong_en": "Look again at the form. Git → gid + ip: gidip.",
+      "explanation_en": "Git → gid + ip: gidip.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:gitmek"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "market",
+          "gitmek",
+          "ekmek",
+          "randevu almak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.05",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The children came running.” with koşmak: -arak.",
+      "context_target": "nasıl? · koşmak",
+      "prompt_target": "Çocuklar ___ geldi.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "koşarak"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It says how they came.",
+        "The last vowel is o."
+      ],
+      "feedback_correct_en": "Koş + arak: koşarak.",
+      "feedback_wrong_en": "Look again at the form. Koş + arak: koşarak.",
+      "explanation_en": "Koş + arak: koşarak.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.erek"
+      ],
+      "verb_ids": [
+        "tr:koşmak"
+      ],
+      "form_keys": [
+        "converb.erek"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çocuk",
+          "koşmak",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Ayşe always speaks with a smile.”",
+      "context_target": "nasıl? · gülümsemek",
+      "prompt_target": "Ayşe hep ___ konuşur.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.06.option.01",
+          "text": "gülümserek",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After a vowel add y."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.06.option.02",
+          "text": "gülümseyerek",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Gülümse + y + erek."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.06.option.03",
+          "text": "gülümseyarak",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After e comes -erek."
+        }
+      ],
+      "accepted_answers": [
+        "gülümseyerek"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The stem ends in a vowel: gülümse.",
+        "So y comes first."
+      ],
+      "feedback_correct_en": "Gülümse + y + erek: gülümseyerek.",
+      "feedback_wrong_en": "Look again at the form. Gülümse + y + erek: gülümseyerek.",
+      "explanation_en": "Gülümse + y + erek: gülümseyerek.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.erek"
+      ],
+      "verb_ids": [
+        "tr:gülümsemek"
+      ],
+      "form_keys": [
+        "converb.erek"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "hep",
+          "gülümsemek",
+          "konuşmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.07",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “He left the house without eating.” with yemek: -meden.",
+      "context_target": "yemek (ye-) + çıkmak",
+      "prompt_target": "Yemek ___ evden çıktı.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "yemeden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The stem is ye.",
+        "“Without” is one ending."
+      ],
+      "feedback_correct_en": "Ye + meden: yemeden.",
+      "feedback_wrong_en": "Look again at the form. Ye + meden: yemeden.",
+      "explanation_en": "Ye + meden: yemeden.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.without"
+      ],
+      "verb_ids": [
+        "tr:yemek"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yemek",
+          "ev",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Don't buy the house without seeing it.”",
+      "context_target": "görmek + almak",
+      "prompt_target": "Evi ___ alma.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.08.option.01",
+          "text": "görmeden",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Gör + meden: without seeing."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.08.option.02",
+          "text": "görüp",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “see it and”."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.08.option.03",
+          "text": "görerek",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “by seeing”."
+        }
+      ],
+      "accepted_answers": [
+        "görmeden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Without” is one ending.",
+        "It is the ending you know from önce."
+      ],
+      "feedback_correct_en": "Gör + meden: görmeden.",
+      "feedback_wrong_en": "Look again at the form. Gör + meden: görmeden.",
+      "explanation_en": "Gör + meden: görmeden.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.without"
+      ],
+      "verb_ids": [
+        "tr:görmek"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "görmek",
+          "randevu almak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.09",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I'll do the shopping and come home.” with yapmak: -ıp.",
+      "context_target": "yapmak + gelmek",
+      "prompt_target": "Alışveriş ___ eve geleceğim.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "yapıp"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Only the last verb is in the future.",
+        "The first one takes the short ending."
+      ],
+      "feedback_correct_en": "Yap + ıp: yapıp geleceğim.",
+      "feedback_wrong_en": "Look again at the form. Yap + ıp: yapıp geleceğim.",
+      "explanation_en": "Yap + ıp: yapıp geleceğim.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:yapmak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "alışveriş",
+          "yemek yapmak",
+          "ev",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I learned Turkish by watching films.”",
+      "context_target": "nasıl? · izlemek",
+      "prompt_target": "Türkçeyi film ___ öğrendim.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.10.option.01",
+          "text": "izlemeden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “without watching”."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.10.option.02",
+          "text": "izleyarak",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After e comes -erek."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.10.option.03",
+          "text": "izleyerek",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "İzle + y + erek: by watching."
+        }
+      ],
+      "accepted_answers": [
+        "izleyerek"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It says how you learned it.",
+        "The stem ends in a vowel."
+      ],
+      "feedback_correct_en": "İzle + y + erek: izleyerek.",
+      "feedback_wrong_en": "Look again at the form. İzle + y + erek: izleyerek.",
+      "explanation_en": "İzle + y + erek: izleyerek.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.erek"
+      ],
+      "verb_ids": [
+        "tr:izlemek"
+      ],
+      "form_keys": [
+        "converb.erek"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "türkçe",
+          "film",
+          "izlemek",
+          "öğrenmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.11",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Let's eat and talk.” with yemek: -ip.",
+      "context_target": "yemek (ye-) + konuşmak",
+      "prompt_target": "Yemek ___ konuşalım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "yiyip"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think of yiyor: ye becomes yi.",
+        "Then y and -ip."
+      ],
+      "feedback_correct_en": "Yi + y + ip: yiyip.",
+      "feedback_wrong_en": "Look again at the form. Yi + y + ip: yiyip.",
+      "explanation_en": "Yi + y + ip: yiyip.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:yemek"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yemek",
+          "konuşmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.12",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “She looked at me crying.” with ağlamak: -arak.",
+      "context_target": "nasıl? · ağlamak",
+      "prompt_target": "___ bana baktı.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Ağlayarak"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The stem ends in a vowel, so add y.",
+        "The last vowel is a."
+      ],
+      "feedback_correct_en": "Ağla + y + arak: ağlayarak.",
+      "feedback_wrong_en": "Look again at the form. Ağla + y + arak: ağlayarak.",
+      "explanation_en": "Ağla + y + arak: ağlayarak.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.erek"
+      ],
+      "verb_ids": [
+        "tr:ağlamak"
+      ],
+      "form_keys": [
+        "converb.erek"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ağlamak",
+          "bana",
+          "bakmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.13",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “We got up and went.”",
+      "context_target": "biz · kalkmak + gitmek",
+      "prompt_target": "___ gittik.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.13.option.01",
+          "text": "Kalktıkıp",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "No person before -ıp."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.13.option.02",
+          "text": "Kalkıpık",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "No person after -ıp."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.13.option.03",
+          "text": "Kalkıp",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "The person comes only at the end."
+        }
+      ],
+      "accepted_answers": [
+        "Kalkıp"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Gittik says “we” for both.",
+        "The first verb has no person."
+      ],
+      "feedback_correct_en": "Kalk + ıp, then gittik.",
+      "feedback_wrong_en": "Look again at the form. Kalk + ıp, then gittik.",
+      "explanation_en": "Kalk + ıp, then gittik.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.choose"
+      ],
+      "verb_ids": [
+        "tr:kalkmak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kalkmak",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.14",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I worked all night without sleeping.” with uyumak: -madan.",
+      "context_target": "uyumak + çalışmak",
+      "prompt_target": "Bütün gece ___ çalıştım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "uyumadan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The last vowel is u.",
+        "“Without” is one ending, with no y."
+      ],
+      "feedback_correct_en": "Uyu + madan: uyumadan.",
+      "feedback_wrong_en": "Look again at the form. Uyu + madan: uyumadan.",
+      "explanation_en": "Uyu + madan: uyumadan.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.without"
+      ],
+      "verb_ids": [
+        "tr:uyumak"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bütün",
+          "gece",
+          "uyumak",
+          "ders çalışmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.15",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “He closed the door and left.”",
+      "context_target": "kapatmak + gitmek",
+      "prompt_target": "Kapıyı ___ gitti.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.15.option.01",
+          "text": "kapatmadan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “without closing”."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.15.option.02",
+          "text": "kapatıp",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Kapat + ıp."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.15.option.03",
+          "text": "kapatarak",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “by closing”."
+        }
+      ],
+      "accepted_answers": [
+        "kapatıp"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "First one thing, then the other.",
+        "In place of ve."
+      ],
+      "feedback_correct_en": "Kapat + ıp: kapatıp gitti.",
+      "feedback_wrong_en": "Look again at the form. Kapat + ıp: kapatıp gitti.",
+      "explanation_en": "Kapat + ıp: kapatıp gitti.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.choose"
+      ],
+      "verb_ids": [
+        "tr:kapatmak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kapı",
+          "kapatmak",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.16",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the spelling mistake and write the whole sentence: “I went home and slept.”",
+      "context_target": "gitmek + uyumak",
+      "prompt_target": "Eve gitip uyudum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Eve gidip uyudum."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the first verb.",
+        "Before a vowel t becomes d."
+      ],
+      "feedback_correct_en": "Git → gid + ip: gidip.",
+      "feedback_wrong_en": "Look again at the form. Git → gid + ip: gidip.",
+      "explanation_en": "Git → gid + ip: gidip.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "gitmek",
+          "uyumak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “We go to school on foot.”",
+      "context_target": "nasıl? · yürümek",
+      "prompt_target": "Okula ___ gidiyoruz.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.17.option.01",
+          "text": "yürüyerek",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Yürü + y + erek: on foot."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.17.option.02",
+          "text": "yürüyarak",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After ü comes -erek."
+        },
+        {
+          "id": "tr.b1.converbs.ip_erek.exercise.17.option.03",
+          "text": "yürümeden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “without walking”."
+        }
+      ],
+      "accepted_answers": [
+        "yürüyerek"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It says how you go.",
+        "The last vowel is ü."
+      ],
+      "feedback_correct_en": "Yürü + y + erek: yürüyerek.",
+      "feedback_wrong_en": "Look again at the form. Yürü + y + erek: yürüyerek.",
+      "explanation_en": "Yürü + y + erek: yürüyerek.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.choose"
+      ],
+      "verb_ids": [
+        "tr:yürümek"
+      ],
+      "form_keys": [
+        "converb.erek"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "okul",
+          "yürümek",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.18",
+      "type": "conjugate",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Wash your hands and sit down at the table.” with yıkamak: -yıp.",
+      "context_target": "yıkamak + oturmak",
+      "prompt_target": "Ellerini ___ sofraya otur.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "yıkayıp"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The stem ends in a vowel: yıka.",
+        "So y comes first."
+      ],
+      "feedback_correct_en": "Yıka + y + ıp: yıkayıp.",
+      "feedback_wrong_en": "Look again at the form. Yıka + y + ıp: yıkayıp.",
+      "explanation_en": "Yıka + y + ıp: yıkayıp.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [
+        "tr:yıkamak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "el",
+          "yıkamak",
+          "sofra",
+          "oturmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.19",
+      "type": "conjugate",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “You can't learn without trying.” with denemek: -meden.",
+      "context_target": "denemek + öğrenmek",
+      "prompt_target": "___ öğrenemezsin.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Denemeden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The last vowel is e.",
+        "“Without” is one ending, with no y."
+      ],
+      "feedback_correct_en": "Dene + meden: denemeden.",
+      "feedback_wrong_en": "Look again at the form. Dene + meden: denemeden.",
+      "explanation_en": "Dene + meden: denemeden.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.without"
+      ],
+      "verb_ids": [
+        "tr:denemek"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "deneme",
+          "öğrenmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.20",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Join the two parts with -ıp in place of “ve”: “I had a shower and went to bed.”",
+      "context_target": "almak + yatmak",
+      "prompt_target": "Duş aldım ve yattım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Duş alıp yattım."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Aldım ve becomes one word.",
+        "Al + -ıp; the last verb stays."
+      ],
+      "feedback_correct_en": "Al + ıp: duş alıp yattım.",
+      "feedback_wrong_en": "Look again at the form. Al + ıp: duş alıp yattım.",
+      "explanation_en": "Al + ıp: duş alıp yattım.",
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "duş",
+          "randevu almak",
+          "yatmak",
+          "ve"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write what you did this morning, in two sentences with -ip.",
+      "context_target": "",
+      "prompt_target": "Bu sabah ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Kalkıp, yapıp, alıp, içip …",
+        "Only the last verb has the person."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Bu sabah erken kalkıp duş aldım. Kahvaltı yapıp evden çıktım.",
+      "rubric": {
+        "criteria_en": [
+          "The first verb ends in -ip, -ıp, -up or -üp.",
+          "The last verb has the person and the tense."
+        ]
+      },
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.prod",
+        "tr.b1.converbs.ip_erek.skill.ip"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "sabah",
+          "erken",
+          "kalkmak",
+          "duş",
+          "randevu almak",
+          "kahvaltı",
+          "yemek yapmak",
+          "ev",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.converbs.ip_erek.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write how you learn a language, and what you can't learn without.",
+      "context_target": "",
+      "prompt_target": "Türkçeyi ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Okuyarak, dinleyerek, konuşarak …",
+        "Konuşmadan, yazmadan …"
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Türkçeyi okuyarak ve konuşarak öğreniyorum. Çok konuşmadan öğrenemem.",
+      "rubric": {
+        "criteria_en": [
+          "“By doing” ends in -erek or -arak.",
+          "“Without doing” ends in -meden or -madan."
+        ]
+      },
+      "skill_ids": [
+        "tr.b1.converbs.ip_erek.skill.prod",
+        "tr.b1.converbs.ip_erek.skill.erek"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "türkçe",
+          "okumak",
+          "ve",
+          "konuşmak",
+          "öğrenmek",
+          "çok",
+          "konuşma"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "aç",
+      "açmak",
+      "ağlamak",
+      "akşam",
+      "alışveriş",
+      "bakmak",
+      "bana",
+      "bir",
+      "bu",
+      "buraya",
+      "bütün",
+      "cevap",
+      "çıkmak",
+      "çocuk",
+      "çok",
+      "deneme",
+      "ders çalışmak",
+      "ders kitabı",
+      "dışarı",
+      "dinlemek",
+      "dinlenmek",
+      "duş",
+      "ekmek",
+      "el",
+      "erken",
+      "ev",
+      "evet",
+      "film",
+      "gece",
+      "gelmek",
+      "gitmek",
+      "görmek",
+      "gülümsemek",
+      "gün",
+      "hemen",
+      "hep",
+      "her",
+      "hiç",
+      "hiçbir",
+      "iş",
+      "italyanca",
+      "izlemek",
+      "kafe",
+      "kahvaltı",
+      "kalkmak",
+      "kapatmak",
+      "kapı",
+      "kelime",
+      "konuşma",
+      "konuşmak",
+      "koşmak",
+      "kurs",
+      "market",
+      "mesaj",
+      "nasıl",
+      "okul",
+      "okumak",
+      "oturmak",
+      "öğrenmek",
+      "pencere",
+      "randevu almak",
+      "sabah",
+      "sipariş vermek",
+      "sofra",
+      "şarkı",
+      "şarkı söylemek",
+      "şey",
+      "türkçe",
+      "uyumak",
+      "ve",
+      "yatmak",
+      "yazmak",
+      "yedi",
+      "yemek",
+      "yemek yapmak",
+      "yeni",
+      "yıkamak",
+      "yol",
+      "yürümek"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ayşe"
+    ],
+    "grammar_only_tokens": [
+      "simit"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "B1",
+    "maximum_sentence_length_observed": 7,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a form builder written apart from the lesson; every word was rebuilt from its dictionary word in the reviewed A1 and A2 list, suffix by suffix, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

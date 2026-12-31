@@ -561,6 +561,7 @@
   .g-tw { --gw:#0a7472; color:var(--gw); background:color-mix(in srgb, var(--gw) 14%, transparent);
     font-weight:650; padding:0 .2em; border-radius:6px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
   .g-tw.g-end { --gw:#8a5a00; font-family:var(--mono); font-size:.92em; }
+  .g-tw.g-one { white-space:nowrap; } /* -tir never breaks after its hyphen */
   .g-tw.g-bad { --gw:#c62828; text-decoration:line-through; text-decoration-thickness:1.5px; }
   @media all {
     .g-tw { --gw:#4fd6cf; } .g-tw.g-end { --gw:#f0c552; } .g-tw.g-bad { --gw:#ff7b7b; }
@@ -11948,7 +11949,7 @@ function wordsToUse(n = USE_WORDS) {
    everyday ones written for this), the grammar exercises and the texts. */
 const SAY_BEYOND = 99;                     // a form no lesson teaches
 // by the number of words: the lesson from which a sentence is not too long
-const SAY_LENGTH = { tr: [1, 1, 1, 4, 12, 22, 29, 33, 38, 40], it: [1, 1, 1, 1, 5, 12, 22, 30, 42, 54] };
+const SAY_LENGTH = { tr: [1, 1, 1, 4, 12, 22, 29, 33, 38, 40, 50, 57], it: [1, 1, 1, 1, 5, 12, 22, 30, 42, 54] };
 const sayLong = (lang, n) => SAY_LENGTH[lang]?.[n] || SAY_BEYOND;
 /* The learner's level as a lesson's number: the last one learned. Without
    lessons (or with few, as when Grammar is removed) the words met say it. */
@@ -11963,7 +11964,7 @@ function sayLevel(lang = speechLang()) {
 /* ---- Turkish: a word is a root with endings, and each ending has its lesson */
 const TR_WORD = new Map(Object.entries({ bu: 7, şu: 7, o: 7, ben: 6, sen: 6, biz: 8, siz: 8, onlar: 8, bunlar: 8, şunlar: 8, değil: 11, kim: 13, ne: 13, hangi: 13, neden: 13, nasıl: 13, kaç: 13,
   nerede: 14, burada: 14, orada: 14, şurada: 14, var: 15, yok: 15, çünkü: 18, nereye: 24, nereden: 24, buraya: 22, oraya: 22, buradan: 23, oradan: 23, ile: 25, için: 22, kadar: 22, gibi: 16,
-  bana: 22, sana: 22, adın: 1, adım: 1, kişilik: 1, diliyorum: 18, ise: 99, ki: 99, diye: 99, eğer: 46, göre: 33, rağmen: 99, lazım: 41,
+  bana: 22, sana: 22, adın: 1, adım: 1, kişilik: 1, diliyorum: 18, ise: 99, ki: 99, diye: 60, keşke: 61, varken: 53, yokken: 53, eğer: 46, göre: 33, rağmen: 99, lazım: 41,
   vardı: 38, yoktu: 38, değildi: 38, değildim: 38, değildin: 38, değildik: 38, değildiniz: 38, varmış: 45, yokmuş: 45, varsa: 46, yoksa: 46,
   bugünkü: 49, dünkü: 49, yarınki: 49, benimki: 49, seninki: 49, onunki: 49, bizimki: 49, sizinki: 49, onlarınki: 49 }));
 const TR_PRONOUN = [[/^(?:ben|sen|on|biz|siz|onlar|bun|şun|bunlar|şunlar)(?:im|in|un|ın)$/, 16], [/^(?:ben|sen|on|biz|siz|onlar|bun|şun|bunlar|şunlar)[iuı]$/, 21],
@@ -11979,7 +11980,16 @@ const TR_VERB_ENDS = [[/^[ıiuü]?yor(?:um|sun|uz|sunuz|lar)?$/, 18], [/^m[ıiu�
   [/^y?[ae]bilir(?:im|sin|iz|siniz|ler)?$/, 40], [/^y?[ae]m[ae](?:m|y[ıi]z|z(?:s[ıi]n(?:[ıi]z)?|l[ae]r)?)$/, 40], [/^y?[ae]m[ıi]yor(?:um|sun|uz|sunuz|lar)?$/, 40],
   [/^(?:m[ae])?m[ae]l[ıi](?:y[ıi][mz]|s[ıi]n(?:[ıi]z)?|l[ae]r)?$/, 41], [/^m[ae](?:n|s[ıi]|[mn][ıi]z|l[ae]r[ıi])$/, 41],
   [/^(?:m[ae])?m[ıiuü]ş(?:[ıiuü][mz]|s[ıiuü]n(?:[ıiuü]z)?|l[ae]r)?$/, 45], [/^(?:[ıiuüae]?r|m[ae]z)(?:l[ae]r)?s[ae](?:[mnk]|n[ıi]z)?$/, 46],
-  [/^m[ae]d[ae]n$/, 47], [/^[dt][ıiuü]kt[ae]n$/, 47]];
+  [/^m[ae]d[ae]n$/, 47], [/^[dt][ıiuü]kt[ae]n$/, 47],
+  // was doing · had done · -ip, -erek · when, while · who does · that I did, and with a case · would · if it were, if it had been
+  [/^(?:m)?[ıiuü]?yor(?:du(?:m|n|k|nuz)?|lard[ıi])$/, 50], [/^(?:m[ae])?m[ıiuü]ş(?:t[ıiuü](?:m|n|k|n[ıiuü]z|l[ae]r)?|l[ae]rd[ıi])$/, 51],
+  [/^(?:m[ae])?y?(?:[ıiuü]p|[ae]r[ae]k)$/, 52], [/^(?:m[ae])?y?[ıiuü]nc[ae]$/, 53], [/^(?:[ıiuüae]?r|m[ae]z|[ıiuü]?yor)ken$/, 53],
+  [/^(?:m[ae])?y?[ae]n(?:l[ae]r)?(?:[ıi]n?|[ae]|d[ae]n?|l[ae])?$/, 57],
+  [/^(?:m[ae])?[dt][ıiuü](?:ğ[ıiuü](?:m|n|m[ıiuü]z|n[ıiuü]z)?|kl[ae]r[ıi])$/, 58],
+  [/^(?:m[ae])?[dt][ıiuü](?:ğ[ıiuü](?:m|n|m[ıiuü]z|n[ıiuü]z)?|kl[ae]r[ıi])(?:n?[ıiuü]|n?[ae]|n?d[ae]n?)$/, 59],
+  [/^(?:[ıiuüae]?r|m[ae]z)(?:d[ıiuü](?:m|n|k|n[ıiuü]z)?|l[ae]rd[ıi])$/, 61], [/^(?:m[ae])?s[ae](?:m|n|k|n[ıi]z|l[ae]r|yd[ıi](?:m|n|k|n[ıi]z)?|l[ae]rd[ıi])?$/, 61]];
+// a piece between the stem and those endings: it is done · make somebody do it · each other
+const TR_VOICE = [[/^(?:[ıiuü]l|[ıiuü]?n)(?=.)/, 54], [/^(?:[dt][ıiuü]r|[ıiuü]r|[ıiuü]?t)(?=.)/, 55], [/^[ıiuü]?ş(?=.)/, 56]];
 // plural, whose it is, case, and "am, are, is", "was", "I hear" or "if"
 const TR_NOUN_ENDS = /^(l[ae]r)?([ıiuü]?m[ıiuü]z|[ıiuü]?n[ıiuü]z|[ıiuü]?m|[ıiuü]?n|s[ıiuü]|[ıiuü])?(n?[dt][ae]n|n?[dt][ae]|[ny]?[ae]|[ny][ıiuü]|n?[ıiuü]n|y?l[ae])?(y?[ıiuü]m|s[ıiuü]n(?:[ıiuü]z)?|y?[ıiuü]z|l[ae]r|d[ıiuü]r|y?(?:[dt][ıiuü]|s[ae])(?:m|n|k|n[ıiuü]z|l[ae]r)?|y?m[ıiuü]ş(?:[ıiuü][mz]|s[ıiuü]n(?:[ıiuü]z)?|l[ae]r)?)?$/;
 function trNounNeed(end, kind = "") {
@@ -11989,6 +11999,9 @@ function trNounNeed(end, kind = "") {
   // masadaki, evdekiler: the one there
   const there = /^(.*[dt][ae])ki(?:l[ae]r)?(?:n[ıi]n?|n[ae]|nd[ae]n?)?$/.exec(end);
   if (there) return Math.max(49, trNounNeed(there[1], kind));
+  // evdeyken, çocukken: while there, as a child
+  const during = /^(.*?)y?ken$/.exec(end);
+  if (during) return Math.max(53, trNounNeed(during[1], kind));
   const m = TR_NOUN_ENDS.exec(end);
   if (!m) return SAY_BEYOND;
   const [, many, whose, how, being] = m;
@@ -12018,6 +12031,10 @@ function trWordNeed(kit, x) {
       const kind = kit.pos(lemma), verb = lemma === eat || /m[ae]k$/.test(kit.low(lemma)) && /(?:^|[^d])verb/.test(kind);
       if (!verb) take(trNounNeed(end, kind), lemma);
       else if (root.endsWith("i") && lemma === eat ? /^y/.test(end) : true) for (const [form, need] of TR_VERB_ENDS) if (form.test(end)) { take(need, lemma); break; }
+      if (verb && !(best && best.need < SAY_BEYOND)) for (const [piece, from] of TR_VOICE) if (piece.test(end)) {
+        const rest = end.replace(piece, ""), found = TR_VERB_ENDS.find(([form]) => form.test(rest));
+        if (found) { take(Math.max(from, found[1]), lemma); break; }
+      }
     }
   }
   if (best && best.need < SAY_BEYOND) return best;
@@ -15446,7 +15463,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 25;
+const GRAMMAR_ASSET_VERSION = 26;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -15846,6 +15863,16 @@ const GRAMMAR_UNITS = {
       "tr.a2.future.affirmative", "tr.a2.ability", "tr.a2.necessity", "tr.a2.evidential.mis", "tr.a2.condition.se_real"]],
     ["when-which", "If, before and after, kendi and ‑ki", ["tr.a2.condition.se_real", "tr.a2.time.before_after",
       "tr.a2.pronouns.reflexive_reciprocal", "tr.a2.suffix.ki"]],
+    ["back-then", "The pasts: geldi, geliyordu, gelmişti", ["tr.a1.past.di_affirmative", "tr.b1.compound.iyordu",
+      "tr.b1.compound.misti"]],
+    ["joining", "Joining sentences: ‑ip, ‑ince, ‑ken", ["tr.a2.time.before_after", "tr.b1.converbs.ip_erek",
+      "tr.b1.converbs.ince_ken"]],
+    ["voices", "It is done, have it done, each other", ["tr.b1.voice.passive", "tr.b1.voice.causative",
+      "tr.b1.voice.reflexive_reciprocal"]],
+    ["which-that", "Who, which and that: gelen, sevdiğim, geldiğini", ["tr.b1.participles.en", "tr.b1.participles.dik",
+      "tr.b1.embedded.dik"]],
+    ["say-wish", "Diye, if it were, word order, verbs and cases", ["tr.b1.reporting.diye", "tr.b1.condition.hypothetical",
+      "tr.b1.information_structure.focus", "tr.b1.case.verb_government"]],
   ],
 };
 const grammarUnitPer = n => Math.max(2, Math.min(6, Math.round(18 / n)));
@@ -17081,6 +17108,25 @@ function grammarMarkWords(text, lexicon, { bad = false, pattern = false, keys = 
     if (/['’]s$/u.test(word) && grammarWordKind(lexicon, word.slice(0, -2))) word = word.slice(0, -2);
     return { word, at, end: at + word.length, kind: grammarWordKind(lexicon, word) };
   });
+  // a Turkish word shown in its parts (aç-ıl-dı, bekle-t) is one word; first-person is English
+  for (let i = 0; lexicon.lang === "tr" && i < tokens.length; i++) {
+    let j = i;
+    while (j + 1 < tokens.length && tokens[j + 1].at === tokens[j].end + 1 && text[tokens[j].end] === "-") j++;
+    if (j === i) continue;
+    const parts = tokens.slice(i, j + 1), whole = parts.map(part => part.word.toLocaleLowerCase("tr").replace(/['’-]/gu, "")).join("");
+    const begins = value => value.length > 3 && [...lexicon.words].some(word => word.startsWith(value));
+    if (parts.some(part => lexicon.letters?.test(part.word)) || begins(whole) || parts[0].word.length > 5 && begins(parts[0].word.toLocaleLowerCase("tr")))
+      tokens.splice(i, parts.length, { word: parts[0].word, at: parts[0].at, end: parts.at(-1).end, kind: 2 });
+  }
+  // letters in a list (ç, k, p, s, ş, t) are all letters of the language, or none is
+  for (let i = 0; lexicon.lang === "tr" && i < tokens.length; i++) {
+    // “e, a front vowel”: this a is the English word
+    const letter = token => [...token.word].length === 1 && !(/^a$/iu.test(token.word) && /^ (?!or |and )\p{L}/u.test(text.slice(token.end)));
+    let j = i;
+    while (letter(tokens[j]) && tokens[j + 1] && letter(tokens[j + 1]) && /^(?:, | or |, or )$/u.test(text.slice(tokens[j].end, tokens[j + 1].at))) j++;
+    if (j > i && tokens.slice(i, j + 1).some(token => token.kind === 2)) for (let k = i; k <= j; k++) tokens[k].kind = 2;
+    i = j;
+  }
   // runs of target words with single spaces between them
   const runs = [];
   for (let i = 0; i < tokens.length; i++) {
@@ -17105,7 +17151,7 @@ function grammarMarkWords(text, lexicon, { bad = false, pattern = false, keys = 
   let out = "", at = 0;
   for (const [start, end, ending] of runs) {
     out += plain(text.slice(at, start)) +
-      `<span class="g-tw${ending ? " g-end" : ""}${bad ? " g-bad" : ""}">${esc(text.slice(start, end))}</span>`;
+      `<span class="g-tw${ending ? " g-end" : ""}${bad ? " g-bad" : ""}${ending && !/\s/u.test(text.slice(start, end)) ? " g-one" : ""}">${esc(text.slice(start, end))}</span>`;
     at = end;
   }
   return out + plain(text.slice(at));
@@ -19498,11 +19544,14 @@ function conjEnglish(set, { verb, tense, i }) {
   if (kind === "let") return yes || no ? `${i ? "let's" : "let me"} ${no ? "not " : ""}${base}` : `shall ${who} ${base}`;
   if (kind === "if") return `if ${who} ${no ? `${does} not ${base}` : he ? third : base}`;
   if (kind === "used") return `${who} used to ${base}`;
+  // -iyordu, -mişti, -seydi
+  if (kind === "had" || kind === "ifhad") return `${kind === "had" ? "" : "if "}${who} had ${no ? "not " : ""}${verb.had || past}`;
+  if (kind === "was" && !verb.state) return yes ? `${who} ${was} ${ing}` : no ? `${who} ${was} not ${ing}` : `${was} ${who} ${ing}`;
   if (/^(?:will|would|can|should)$/u.test(kind))
     return yes ? `${who} ${kind} ${base}` : no ? `${who} ${kind === "can" ? "cannot" : `${kind} not`} ${base}` : `${kind} ${who} ${base}`;
   if (kind === "ing") return yes ? `${who} ${be} ${ing}` : no ? `${who} ${be} not ${ing}` : `${be} ${who} ${ing}`;
   if (isBe) return `${who} ${kind === "past" ? was : be}${tail}`;
-  if (kind === "past" || kind === "heard") return yes ? `${who} ${past}` : no ? `${who} did not ${base}` : `did ${who} ${base}`;
+  if (kind === "past" || kind === "heard" || kind === "was") return yes ? `${who} ${past}` : no ? `${who} did not ${base}` : `did ${who} ${base}`;
   return yes ? `${who} ${he ? third : base}` : no ? `${who} ${does} not ${base}` : `${does} ${who} ${base}`;
 }
 function conjEnglishLine(set, item) {
@@ -19511,10 +19560,10 @@ function conjEnglishLine(set, item) {
   const said = [conjEnglish(set, item), verb.rest_en].filter(Boolean).join(" ") +
     (tense.en !== "heard" ? "" : item.i === 0 || item.i === 3 ? ", I see" : ", I hear"), when = conjWhen(item)?.[1];
   const text = !when ? said : tense.kind === "question" || (tense.kind && tense.en === "present") ? `${said} ${when.charAt(0).toLowerCase()}${when.slice(1)}`
-    : tense.en === "would" ? `${when}, ${said}` : `${when} ${said}`;
+    : tense.en === "would" || tense.en === "had" ? `${when}, ${said}` : `${when} ${said}`;
   return text.charAt(0).toUpperCase() + text.slice(1) + conjEnd(tense);
 }
-const conjEnd = tense => tense.en === "command" ? "!" : tense.en === "if" ? "…" : tense.kind === "question" ? "?" : ".";
+const conjEnd = tense => tense.en === "command" ? "!" : /^if/u.test(tense.en) ? "…" : tense.kind === "question" ? "?" : ".";
 // the sentence around the form: Italian puts the rest after the verb, Turkish before it
 function conjAround(lang, item) {
   const { verb, tense } = item, when = conjWhen(item)?.[0] || "";

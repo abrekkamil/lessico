@@ -1,0 +1,2345 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "tr.b1.case.verb_government",
+    "cefr": "B1",
+    "sequence": 63,
+    "module_id": "tr.b1.case",
+    "title_target": "Hangi Fiil Hangi Eki İster?",
+    "title_en": "Which ending each verb wants: sana bakıyorum, köpekten korkuyorum",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "tr.a1.case.accusative",
+      "tr.a1.case.dative",
+      "tr.a1.case.ablative",
+      "tr.a1.case.comitative",
+      "tr.a2.pronouns.cases"
+    ],
+    "learning_objectives": [
+      "Use -e with bakmak, inanmak, yardım etmek, binmek …",
+      "Use -den with korkmak, inmek, memnun olmak.",
+      "Use -i with beklemek, aramak, dinlemek, though English says for or to.",
+      "Use -le with evlenmek, tanışmak, konuşmak."
+    ],
+    "scope_included": [
+      "verbs with -e",
+      "verbs with -den",
+      "verbs with -i that surprise you",
+      "verbs with -le"
+    ],
+    "scope_excluded": [
+      "guessing the ending from English"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "tr.b1.case.verb_government.skill.e",
+      "description_en": "Use the verbs that want -e.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.b1.case.verb_government.skill.den",
+      "description_en": "Use the verbs that want -den.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.b1.case.verb_government.skill.i",
+      "description_en": "Use the verbs that want -i.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.b1.case.verb_government.skill.le",
+      "description_en": "Use the verbs that want -le, and tell all four apart.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.b1.case.verb_government.skill.prod",
+      "description_en": "Tell about people with the right endings.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "tr.b1.case.verb_government.step.01",
+      "title_en": "Verbs that want -e",
+      "explanation_en": "Bakmak, inanmak, yardım etmek, binmek, başlamak, kızmak, sormak: sana bakıyorum, otobüse biniyorum.",
+      "example_ids": [
+        "tr.b1.case.verb_government.example.01",
+        "tr.b1.case.verb_government.example.02",
+        "tr.b1.case.verb_government.example.03"
+      ],
+      "exercise_ids": [
+        "tr.b1.case.verb_government.exercise.01",
+        "tr.b1.case.verb_government.exercise.02"
+      ]
+    },
+    {
+      "id": "tr.b1.case.verb_government.step.02",
+      "title_en": "Verbs that want -den",
+      "explanation_en": "Korkmak, inmek, çıkmak, geçmek, memnun olmak: köpekten korkuyorum, otobüsten iniyorum.",
+      "example_ids": [
+        "tr.b1.case.verb_government.example.04",
+        "tr.b1.case.verb_government.example.05"
+      ],
+      "exercise_ids": [
+        "tr.b1.case.verb_government.exercise.03",
+        "tr.b1.case.verb_government.exercise.04"
+      ]
+    },
+    {
+      "id": "tr.b1.case.verb_government.step.03",
+      "title_en": "Verbs that want -i, though English has a small word",
+      "explanation_en": "Beklemek “wait for”, aramak “look for, call”, dinlemek “listen to”: seni bekledim, radyoyu dinliyorum.",
+      "example_ids": [
+        "tr.b1.case.verb_government.example.06",
+        "tr.b1.case.verb_government.example.07",
+        "tr.b1.case.verb_government.example.08"
+      ],
+      "exercise_ids": [
+        "tr.b1.case.verb_government.exercise.05",
+        "tr.b1.case.verb_government.exercise.06"
+      ]
+    },
+    {
+      "id": "tr.b1.case.verb_government.step.04",
+      "title_en": "Verbs that want -le, and all four",
+      "explanation_en": "Evlenmek, tanışmak, konuşmak, buluşmak, görüşmek: bir doktorla evlendi, annemle konuştum.",
+      "example_ids": [
+        "tr.b1.case.verb_government.example.09",
+        "tr.b1.case.verb_government.example.10"
+      ],
+      "exercise_ids": [
+        "tr.b1.case.verb_government.exercise.07",
+        "tr.b1.case.verb_government.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "English says “wait for”, “look at”, “be afraid of”, “marry” with nothing. Turkish verbs want an ending on the other word, and it is often not the one you expect: seni bekliyorum, sana bakıyorum, senden korkuyorum, seninle evleniyorum. Learn the verb together with its ending: birine yardım etmek, “to help somebody”.",
+    "rule_blocks": [
+      {
+        "id": "tr.b1.case.verb_government.rule.01",
+        "heading_en": "Verbs that want -e",
+        "explanation_en": "Many of them go towards something, but not all: sana inanıyorum, “I believe you”; anneme yardım ediyorum, “I help my mother”; işe başlıyorum, “I start work”. Telefon etmek also wants -e, but aramak wants -i.",
+        "example_ids": [
+          "tr.b1.case.verb_government.example.01",
+          "tr.b1.case.verb_government.example.02",
+          "tr.b1.case.verb_government.example.03"
+        ],
+        "pattern": "word + -e / -a + bakmak, inanmak, yardım etmek …",
+        "usage_notes_en": [
+          "Bana bak: “look at me”."
+        ],
+        "common_errors_en": [
+          "Seni yardım ediyorum: say sana yardım ediyorum."
+        ]
+      },
+      {
+        "id": "tr.b1.case.verb_government.rule.02",
+        "heading_en": "Verbs that want -den",
+        "explanation_en": "You come away from something: otobüsten inmek, evden çıkmak. With feelings it is where the feeling comes from: karanlıktan korkmak, “to be afraid of the dark”; otelden memnunum, “I'm pleased with the hotel”.",
+        "example_ids": [
+          "tr.b1.case.verb_government.example.04",
+          "tr.b1.case.verb_government.example.05"
+        ],
+        "pattern": "word + -den / -dan / -ten / -tan + korkmak, inmek …",
+        "usage_notes_en": [
+          "Otobüse bin, otobüsten in: get on, get off."
+        ],
+        "common_errors_en": [
+          "Köpeği korkuyorum: say köpekten korkuyorum."
+        ]
+      },
+      {
+        "id": "tr.b1.case.verb_government.rule.03",
+        "heading_en": "Verbs that want -i, though English has a small word",
+        "explanation_en": "In Turkish they take a plain object. If the thing isn't a certain one, there is no ending: müzik dinliyorum, taksi bekliyorum. A certain one takes -i: bu şarkıyı dinle.",
+        "example_ids": [
+          "tr.b1.case.verb_government.example.06",
+          "tr.b1.case.verb_government.example.07",
+          "tr.b1.case.verb_government.example.08"
+        ],
+        "pattern": "word + -i + beklemek, aramak, dinlemek, izlemek …",
+        "usage_notes_en": [
+          "Seni arıyorum: “I'm calling you” or “I'm looking for you”."
+        ],
+        "common_errors_en": [
+          "Sana bekliyorum: say seni bekliyorum."
+        ]
+      },
+      {
+        "id": "tr.b1.case.verb_government.rule.04",
+        "heading_en": "Verbs that want -le, and all four",
+        "explanation_en": "Two people do it together, so “with”: Cem'le evlendi, “she married Cem”. Compare: annemi aradım, anneme sordum, annemle konuştum, annemden korkuyorum. One mother, four endings: the verb decides.",
+        "example_ids": [
+          "tr.b1.case.verb_government.example.09",
+          "tr.b1.case.verb_government.example.10"
+        ],
+        "pattern": "word + -le / -la + evlenmek, konuşmak …",
+        "usage_notes_en": [
+          "Konuşmak: biriyle konuşmak, “to talk to somebody”."
+        ],
+        "common_errors_en": [
+          "Cem'i evlendi: say Cem'le evlendi."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.b1.case.verb_government.table.01",
+        "title_en": "Learn them together",
+        "columns": [
+          "Turkish",
+          "English",
+          "Wants"
+        ],
+        "rows": [
+          [
+            "sana bakmak",
+            "look at you",
+            "-e"
+          ],
+          [
+            "sana inanmak",
+            "believe you",
+            "-e"
+          ],
+          [
+            "sana yardım etmek",
+            "help you",
+            "-e"
+          ],
+          [
+            "sana kızmak",
+            "be angry with you",
+            "-e"
+          ],
+          [
+            "otobüse binmek",
+            "get on the bus",
+            "-e"
+          ],
+          [
+            "derse başlamak",
+            "start the lesson",
+            "-e"
+          ],
+          [
+            "senden korkmak",
+            "be afraid of you",
+            "-den"
+          ],
+          [
+            "otobüsten inmek",
+            "get off the bus",
+            "-den"
+          ],
+          [
+            "senden memnun olmak",
+            "be pleased with you",
+            "-den"
+          ],
+          [
+            "seni beklemek",
+            "wait for you",
+            "-i"
+          ],
+          [
+            "seni aramak",
+            "look for you, call you",
+            "-i"
+          ],
+          [
+            "seni dinlemek",
+            "listen to you",
+            "-i"
+          ],
+          [
+            "seninle evlenmek",
+            "marry you",
+            "-le"
+          ],
+          [
+            "seninle konuşmak",
+            "talk to you",
+            "-le"
+          ],
+          [
+            "seninle tanışmak",
+            "meet you",
+            "-le"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      },
+      {
+        "id": "tr.b1.case.verb_government.table.02",
+        "title_en": "Me, to me, from me, with me",
+        "columns": [
+          "-i",
+          "-e",
+          "-den",
+          "-le"
+        ],
+        "rows": [
+          [
+            "beni bekle",
+            "bana bak",
+            "benden korkma",
+            "benimle konuş"
+          ],
+          [
+            "seni arıyorum",
+            "sana inanıyorum",
+            "senden memnunum",
+            "seninle tanıştım"
+          ],
+          [
+            "onu dinle",
+            "ona yardım et",
+            "ondan korkuyor",
+            "onunla evlendi"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.b1.case.verb_government.context.01",
+      "type": "dialogue",
+      "setting_en": "Two friends at the bus stop.",
+      "lines": [
+        {
+          "speaker": "Elif",
+          "target": "Kimi bekliyorsun?",
+          "translation_en": "Who are you waiting for?"
+        },
+        {
+          "speaker": "Ali",
+          "target": "Selin'i bekliyorum. Ona yardım edeceğim, taşınıyor.",
+          "translation_en": "I'm waiting for Selin. I'm going to help her, she's moving house."
+        },
+        {
+          "speaker": "Elif",
+          "target": "Bak, otobüsten iniyor!",
+          "translation_en": "Look, she's getting off the bus!"
+        },
+        {
+          "speaker": "Ali",
+          "target": "Onunla tanıştın mı? Gel, birlikte konuşalım.",
+          "translation_en": "Have you met her? Come on, let's talk together."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kimi",
+          "beklemek",
+          "ona",
+          "yardım",
+          "acele etmek",
+          "taşınmak",
+          "kendine iyi bak",
+          "otobüs",
+          "inmek",
+          "onunla",
+          "tanışmak",
+          "gelmek",
+          "birlikte",
+          "konuşmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.context.02",
+      "type": "narrative",
+      "setting_en": "Emre and the dog.",
+      "lines": [
+        {
+          "speaker": "Emre",
+          "target": "Çocukken köpeklerden çok korkuyordum.",
+          "translation_en": "As a child I was very afraid of dogs."
+        },
+        {
+          "speaker": "Emre",
+          "target": "Bir gün komşumuz bana yardım etti.",
+          "translation_en": "One day our neighbour helped me."
+        },
+        {
+          "speaker": "Emre",
+          "target": "Köpeğine baktım, onunla oynadım.",
+          "translation_en": "I looked at their dog, I played with it."
+        },
+        {
+          "speaker": "Emre",
+          "target": "Artık her sabah onu bekliyorum!",
+          "translation_en": "Now I wait for it every morning!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çocuk",
+          "köpek",
+          "çok",
+          "korkmak",
+          "bir",
+          "gün",
+          "komşu",
+          "bana",
+          "yardım",
+          "et",
+          "bakmak",
+          "onunla",
+          "oynamak",
+          "artık",
+          "her",
+          "sabah",
+          "onu",
+          "beklemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.b1.case.verb_government.example.01",
+      "target": "Şu resme bakar mısın?",
+      "translation_en": "Could you look at this picture?",
+      "note_en": "Bakmak wants -e: resm + e.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "bakmak"
+          ],
+          "label_en": "It wants -e."
+        },
+        {
+          "parts": [
+            "resim",
+            "e"
+          ],
+          "label_en": "Resim loses its second i: resme."
+        },
+        {
+          "parts": [
+            "şu resme",
+            "bakar mısın"
+          ],
+          "label_en": "Could you look at this picture?"
+        },
+        {
+          "parts": [
+            "Şu resme bakar mısın?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şu",
+          "resim",
+          "bakmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.example.02",
+      "target": "Ben sana her zaman inanırım.",
+      "translation_en": "I always believe you.",
+      "note_en": "İnanmak wants -e: sana.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "inanmak"
+          ],
+          "label_en": "It wants -e."
+        },
+        {
+          "parts": [
+            "sen",
+            "e"
+          ],
+          "label_en": "Sana: to you."
+        },
+        {
+          "parts": [
+            "ben sana",
+            "her zaman inanırım"
+          ],
+          "label_en": "I always believe you."
+        },
+        {
+          "parts": [
+            "Ben sana her zaman inanırım."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ben",
+          "sana",
+          "her",
+          "zaman",
+          "inanmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.example.03",
+      "target": "Yarın yeni işime başlıyorum.",
+      "translation_en": "I'm starting my new job tomorrow.",
+      "note_en": "Başlamak wants -e: işim + e.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "başlamak"
+          ],
+          "label_en": "It wants -e."
+        },
+        {
+          "parts": [
+            "işim",
+            "e"
+          ],
+          "label_en": "My job, with -e."
+        },
+        {
+          "parts": [
+            "yarın yeni işime",
+            "başlıyorum"
+          ],
+          "label_en": "I'm starting my new job tomorrow."
+        },
+        {
+          "parts": [
+            "Yarın yeni işime başlıyorum."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yarın",
+          "yeni",
+          "iş",
+          "başlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.example.04",
+      "target": "Kardeşim köpeklerden korkuyor.",
+      "translation_en": "My brother is afraid of dogs.",
+      "note_en": "Korkmak wants -den.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.den"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "korkmak"
+          ],
+          "label_en": "It wants -den."
+        },
+        {
+          "parts": [
+            "köpekler",
+            "den"
+          ],
+          "label_en": "Of dogs."
+        },
+        {
+          "parts": [
+            "kardeşim köpeklerden",
+            "korkuyor"
+          ],
+          "label_en": "My brother is afraid of dogs."
+        },
+        {
+          "parts": [
+            "Kardeşim köpeklerden korkuyor."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kardeş",
+          "köpek",
+          "korkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.example.05",
+      "target": "Bu durakta otobüsten inelim.",
+      "translation_en": "Let's get off the bus at this stop.",
+      "note_en": "İnmek wants -den: otobüs + ten.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.den"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "inmek"
+          ],
+          "label_en": "It wants -den."
+        },
+        {
+          "parts": [
+            "otobüs",
+            "ten"
+          ],
+          "label_en": "After s comes -ten."
+        },
+        {
+          "parts": [
+            "bu durakta otobüsten",
+            "inelim"
+          ],
+          "label_en": "Let's get off the bus at this stop."
+        },
+        {
+          "parts": [
+            "Bu durakta otobüsten inelim."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "durak",
+          "otobüs",
+          "inmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.example.06",
+      "target": "Seni bir saat bekledim!",
+      "translation_en": "I waited for you for an hour!",
+      "note_en": "Beklemek wants -i: seni.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.i"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "beklemek"
+          ],
+          "label_en": "It wants -i, not “for”."
+        },
+        {
+          "parts": [
+            "sen",
+            "i"
+          ],
+          "label_en": "Seni."
+        },
+        {
+          "parts": [
+            "seni",
+            "bir saat bekledim"
+          ],
+          "label_en": "I waited for you for an hour!"
+        },
+        {
+          "parts": [
+            "Seni bir saat bekledim!"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "seni",
+          "bir",
+          "saat",
+          "beklemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.example.07",
+      "target": "Anahtarımı arıyorum, gördün mü?",
+      "translation_en": "I'm looking for my key, have you seen it?",
+      "note_en": "Aramak wants -i: anahtarım + ı.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.i"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "aramak"
+          ],
+          "label_en": "It wants -i, not “for”."
+        },
+        {
+          "parts": [
+            "anahtarım",
+            "ı"
+          ],
+          "label_en": "My key, with -ı."
+        },
+        {
+          "parts": [
+            "anahtarımı arıyorum",
+            "gördün mü"
+          ],
+          "label_en": "I'm looking for my key, have you seen it?"
+        },
+        {
+          "parts": [
+            "Anahtarımı arıyorum, gördün mü?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anahtar",
+          "aramak",
+          "görmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.example.08",
+      "target": "Lütfen öğretmeni iyi dinleyin.",
+      "translation_en": "Please listen well to the teacher.",
+      "note_en": "Dinlemek wants -i: öğretmen + i.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.i"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "dinlemek"
+          ],
+          "label_en": "It wants -i, not “to”."
+        },
+        {
+          "parts": [
+            "öğretmen",
+            "i"
+          ],
+          "label_en": "The teacher, with -i."
+        },
+        {
+          "parts": [
+            "lütfen öğretmeni",
+            "iyi dinleyin"
+          ],
+          "label_en": "Please listen well to the teacher."
+        },
+        {
+          "parts": [
+            "Lütfen öğretmeni iyi dinleyin."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lütfen",
+          "öğretmen",
+          "iyi",
+          "dinlemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.example.09",
+      "target": "Zeynep bir doktorla evlendi.",
+      "translation_en": "Zeynep married a doctor.",
+      "note_en": "Evlenmek wants -le: doktor + la.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.le"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "evlenmek"
+          ],
+          "label_en": "It wants -le: with."
+        },
+        {
+          "parts": [
+            "doktor",
+            "la"
+          ],
+          "label_en": "After o comes -la."
+        },
+        {
+          "parts": [
+            "Zeynep bir doktorla",
+            "evlendi"
+          ],
+          "label_en": "Zeynep married a doctor."
+        },
+        {
+          "parts": [
+            "Zeynep bir doktorla evlendi."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bir",
+          "doktor",
+          "evlenmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.example.10",
+      "target": "Annemle konuştum, ona yardım edeceğim.",
+      "translation_en": "I talked to my mother, I'm going to help her.",
+      "note_en": "Konuşmak wants -le, yardım etmek wants -e.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.le"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "annem",
+            "le",
+            "konuştum"
+          ],
+          "label_en": "Konuşmak wants -le."
+        },
+        {
+          "parts": [
+            "ona",
+            "yardım edeceğim"
+          ],
+          "label_en": "Yardım etmek wants -e."
+        },
+        {
+          "parts": [
+            "annemle konuştum",
+            "ona yardım edeceğim"
+          ],
+          "label_en": "I talked to my mother, I'm going to help her."
+        },
+        {
+          "parts": [
+            "Annemle konuştum, ona yardım edeceğim."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anne",
+          "konuşmak",
+          "ona",
+          "yardım",
+          "acele etmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.b1.case.verb_government.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Look at me!” with ben and the ending that bakmak wants.",
+      "context_target": "ben + bakmak",
+      "prompt_target": "___ bak!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Bana"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Bakmak wants -e.",
+        "Ben changes its vowel."
+      ],
+      "feedback_correct_en": "Bakmak wants -e: bana bak.",
+      "feedback_wrong_en": "Look again at the form. Bakmak wants -e: bana bak.",
+      "explanation_en": "Bakmak wants -e: bana bak.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the word with its ending",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bana",
+          "kendine iyi bak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We're helping our mother.”",
+      "context_target": "annemiz + yardım etmek",
+      "prompt_target": "___ yardım ediyoruz.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.case.verb_government.exercise.02.option.01",
+          "text": "Annemizi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Yardım etmek doesn't want -i."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.02.option.02",
+          "text": "Annemize",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Yardım etmek wants -e."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.02.option.03",
+          "text": "Annemizden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “from our mother”."
+        }
+      ],
+      "accepted_answers": [
+        "Annemize"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Yardım etmek is “give help”: to whom?",
+        "It wants -e."
+      ],
+      "feedback_correct_en": "Yardım etmek wants -e: annemize.",
+      "feedback_wrong_en": "Look again at the form. Yardım etmek wants -e: annemize.",
+      "explanation_en": "Yardım etmek wants -e: annemize.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anne",
+          "yardım",
+          "acele etmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.03",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Are you afraid of the dark?” with karanlık and the ending that korkmak wants.",
+      "context_target": "karanlık + korkmak",
+      "prompt_target": "___ korkuyor musun?",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Karanlıktan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Korkmak wants -den.",
+        "After k it begins with t, and the vowel is ı."
+      ],
+      "feedback_correct_en": "Korkmak wants -den: karanlıktan.",
+      "feedback_wrong_en": "Look again at the form. Korkmak wants -den: karanlıktan.",
+      "explanation_en": "Korkmak wants -den: karanlıktan.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.den"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the word with its ending",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "karanlık",
+          "korkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Let's get off the train.”",
+      "context_target": "tren + inmek",
+      "prompt_target": "___ inelim.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.case.verb_government.exercise.04.option.01",
+          "text": "Trenden",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "İnmek wants -den."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.04.option.02",
+          "text": "Treni",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "İnmek doesn't want -i."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.04.option.03",
+          "text": "Trene",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with binmek."
+        }
+      ],
+      "accepted_answers": [
+        "Trenden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You come out of the train.",
+        "It is the opposite of binmek."
+      ],
+      "feedback_correct_en": "İnmek wants -den: trenden.",
+      "feedback_wrong_en": "Look again at the form. İnmek wants -den: trenden.",
+      "explanation_en": "İnmek wants -den: trenden.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.den"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "tren",
+          "inmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I'm waiting for this bus.” with otobüs and the ending that beklemek wants.",
+      "context_target": "otobüs + beklemek",
+      "prompt_target": "Bu ___ bekliyorum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "otobüsü"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Beklemek wants -i, not “for”.",
+        "The last vowel is ü."
+      ],
+      "feedback_correct_en": "Beklemek wants -i: otobüsü.",
+      "feedback_wrong_en": "Look again at the form. Beklemek wants -i: otobüsü.",
+      "explanation_en": "Beklemek wants -i: otobüsü.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.i"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the word with its ending",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "otobüs",
+          "beklemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Who are you looking for?”",
+      "context_target": "kim + aramak",
+      "prompt_target": "___ arıyorsun?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.case.verb_government.exercise.06.option.01",
+          "text": "Kime",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with yardım etmek."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.06.option.02",
+          "text": "Kimden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with korkmak."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.06.option.03",
+          "text": "Kimi",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Aramak wants -i."
+        }
+      ],
+      "accepted_answers": [
+        "Kimi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Aramak takes a plain object.",
+        "It wants -i, not “for”."
+      ],
+      "feedback_correct_en": "Aramak wants -i: kimi.",
+      "feedback_wrong_en": "Look again at the form. Aramak wants -i: kimi.",
+      "explanation_en": "Aramak wants -i: kimi.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.i"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kimi",
+          "aramak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Ece married Cem.” with the name Cem and the ending that evlenmek wants.",
+      "context_target": "Cem + evlenmek",
+      "prompt_target": "Ece ___ evlendi.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Cem'le",
+        "Cem ile"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Evlenmek wants “with”.",
+        "After e comes -le."
+      ],
+      "feedback_correct_en": "Evlenmek wants -le: Cem'le.",
+      "feedback_wrong_en": "Look again at the form. Evlenmek wants -le: Cem'le.",
+      "explanation_en": "Evlenmek wants -le: Cem'le.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.le"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the name with its ending",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "evlenmek",
+          "ile"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I met a very kind man.”",
+      "context_target": "adam + tanışmak",
+      "prompt_target": "Çok nazik ___ tanıştım.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.case.verb_government.exercise.08.option.01",
+          "text": "bir adamı",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Tanışmak doesn't want -ı."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.08.option.02",
+          "text": "bir adama",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Tanışmak doesn't want -a."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.08.option.03",
+          "text": "bir adamla",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Tanışmak wants -la."
+        }
+      ],
+      "accepted_answers": [
+        "bir adamla"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Two people do it together.",
+        "It wants “with”."
+      ],
+      "feedback_correct_en": "Tanışmak wants -le: bir adamla.",
+      "feedback_wrong_en": "Look again at the form. Tanışmak wants -le: bir adamla.",
+      "explanation_en": "Tanışmak wants -le: bir adamla.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.le"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çok",
+          "nazik",
+          "bir",
+          "adam",
+          "tanışmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I don't believe this story.” with hikaye and the ending that inanmak wants.",
+      "context_target": "hikaye + inanmak",
+      "prompt_target": "Bu ___ inanmıyorum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "hikayeye"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "İnanmak wants -e.",
+        "After a vowel add y."
+      ],
+      "feedback_correct_en": "İnanmak wants -e: hikayeye.",
+      "feedback_wrong_en": "Look again at the form. İnanmak wants -e: hikayeye.",
+      "explanation_en": "İnanmak wants -e: hikayeye.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the word with its ending",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "hikaye",
+          "inanmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Listen to me!”",
+      "context_target": "ben + dinlemek",
+      "prompt_target": "___ dinle!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.case.verb_government.exercise.10.option.01",
+          "text": "Bana",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "English says “to”, but dinlemek wants -i."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.10.option.02",
+          "text": "Beni",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Dinlemek wants -i."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.10.option.03",
+          "text": "Benden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with korkmak."
+        }
+      ],
+      "accepted_answers": [
+        "Beni"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Dinlemek takes a plain object.",
+        "Don't think of the English “to”."
+      ],
+      "feedback_correct_en": "Dinlemek wants -i: beni dinle.",
+      "feedback_wrong_en": "Look again at the form. Dinlemek wants -i: beni dinle.",
+      "explanation_en": "Dinlemek wants -i: beni dinle.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.i"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "beni",
+          "dinlemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I got on the wrong train.” with tren and the ending that binmek wants.",
+      "context_target": "tren + binmek",
+      "prompt_target": "Yanlış ___ bindim.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "trene"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Binmek wants -e.",
+        "It is the opposite of inmek."
+      ],
+      "feedback_correct_en": "Binmek wants -e: trene.",
+      "feedback_wrong_en": "Look again at the form. Binmek wants -e: trene.",
+      "explanation_en": "Binmek wants -e: trene.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the word with its ending",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yanlış",
+          "tren",
+          "bin"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.12",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “My mother was angry with me.” with ben and the ending that kızmak wants.",
+      "context_target": "ben + kızmak",
+      "prompt_target": "Annem ___ kızdı.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "bana"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Kızmak wants -e.",
+        "Ben changes its vowel."
+      ],
+      "feedback_correct_en": "Kızmak wants -e: bana kızdı.",
+      "feedback_wrong_en": "Look again at the form. Kızmak wants -e: bana kızdı.",
+      "explanation_en": "Kızmak wants -e: bana kızdı.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the word with its ending",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anne",
+          "bana",
+          "kız"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.13",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I'm very pleased with this hotel.”",
+      "context_target": "otel + memnun",
+      "prompt_target": "Bu ___ çok memnunum.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.case.verb_government.exercise.13.option.01",
+          "text": "otelden",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Memnun wants -den."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.13.option.02",
+          "text": "otelle",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "English says “with”, but memnun wants -den."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.13.option.03",
+          "text": "oteli",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Memnun doesn't want -i."
+        }
+      ],
+      "accepted_answers": [
+        "otelden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The feeling comes from the hotel.",
+        "Don't think of the English “with”."
+      ],
+      "feedback_correct_en": "Memnun wants -den: otelden.",
+      "feedback_wrong_en": "Look again at the form. Memnun wants -den: otelden.",
+      "explanation_en": "Memnun wants -den: otelden.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.den"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "otel",
+          "çok",
+          "memnun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.14",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I understand you very well.” (politely) with siz and the ending that anlamak wants.",
+      "context_target": "siz + anlamak",
+      "prompt_target": "___ çok iyi anlıyorum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Sizi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Anlamak takes a plain object.",
+        "It wants -i."
+      ],
+      "feedback_correct_en": "Anlamak wants -i: sizi.",
+      "feedback_wrong_en": "Look again at the form. Anlamak wants -i: sizi.",
+      "explanation_en": "Anlamak wants -i: sizi.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.i"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the word with its ending",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sizi",
+          "çok",
+          "iyi",
+          "anlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.15",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The child asked her father.”",
+      "context_target": "babası + sormak",
+      "prompt_target": "Çocuk ___ sordu.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.case.verb_government.exercise.15.option.01",
+          "text": "babasını",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Sormak doesn't want -nı for the person."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.15.option.02",
+          "text": "babasına",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Sormak wants -na for the person."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.15.option.03",
+          "text": "babasından",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “from her father”."
+        }
+      ],
+      "accepted_answers": [
+        "babasına"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You put a question to somebody.",
+        "Then the person takes -e."
+      ],
+      "feedback_correct_en": "Sormak wants -e for the person: babasına.",
+      "feedback_wrong_en": "Look again at the form. Sormak wants -e for the person: babasına.",
+      "explanation_en": "Sormak wants -e for the person: babasına.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çocuk",
+          "baba",
+          "sormak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.16",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “I'm looking for my phone.”",
+      "context_target": "telefonum + aramak",
+      "prompt_target": "Telefonuma arıyorum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Telefonumu arıyorum."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Aramak wants another ending.",
+        "Don't think of the English “for”."
+      ],
+      "feedback_correct_en": "Aramak wants -i: telefonumu.",
+      "feedback_wrong_en": "Look again at the form. Aramak wants -i: telefonumu.",
+      "explanation_en": "Aramak wants -i: telefonumu.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.i"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cep telefonu",
+          "aramak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “My father is talking to the neighbour.”",
+      "context_target": "komşu + konuşmak",
+      "prompt_target": "Babam ___ konuşuyor.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b1.case.verb_government.exercise.17.option.01",
+          "text": "komşuyu",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Konuşmak doesn't want -yu."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.17.option.02",
+          "text": "komşudan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “from the neighbour”."
+        },
+        {
+          "id": "tr.b1.case.verb_government.exercise.17.option.03",
+          "text": "komşuyla",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Konuşmak wants -la."
+        }
+      ],
+      "accepted_answers": [
+        "komşuyla"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Two people do it together.",
+        "It wants “with”."
+      ],
+      "feedback_correct_en": "Konuşmak wants -le: komşuyla.",
+      "feedback_wrong_en": "Look again at the form. Konuşmak wants -le: komşuyla.",
+      "explanation_en": "Konuşmak wants -le: komşuyla.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.le"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "baba",
+          "komşu",
+          "türkçe konuşuyor musunuz?"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Let's start the lesson!” with ders and the ending that başlamak wants.",
+      "context_target": "ders + başlamak",
+      "prompt_target": "Hadi, ___ başlayalım!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "derse"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Başlamak wants -e.",
+        "The vowel is e."
+      ],
+      "feedback_correct_en": "Başlamak wants -e: derse.",
+      "feedback_wrong_en": "Look again at the form. Başlamak wants -e: derse.",
+      "explanation_en": "Başlamak wants -e: derse.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the word with its ending",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ders",
+          "başlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.19",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I'm not afraid of you.” (to a friend) with sen and the ending that korkmak wants.",
+      "context_target": "sen + korkmak",
+      "prompt_target": "Ben ___ korkmuyorum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "senden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Korkmak wants -den.",
+        "Sen keeps its vowel."
+      ],
+      "feedback_correct_en": "Korkmak wants -den: senden.",
+      "feedback_wrong_en": "Look again at the form. Korkmak wants -den: senden.",
+      "explanation_en": "Korkmak wants -den: senden.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.den"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the word with its ending",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ben",
+          "senden",
+          "korkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.20",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Change the verb to yardım ettim: “I helped Ayşe.” The name needs another ending.",
+      "context_target": "Ayşe + yardım etmek",
+      "prompt_target": "Ayşe'yi bekledim.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Ayşe'ye yardım ettim."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Yardım etmek wants -e.",
+        "After a vowel add y."
+      ],
+      "feedback_correct_en": "Yardım etmek wants -e: Ayşe'ye yardım ettim.",
+      "feedback_wrong_en": "Look again at the form. Yardım etmek wants -e: Ayşe'ye yardım ettim.",
+      "explanation_en": "Yardım etmek wants -e: Ayşe'ye yardım ettim.",
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.le"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yardım",
+          "et",
+          "beklemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write who you help and who you wait for or listen to, in two sentences.",
+      "context_target": "",
+      "prompt_target": "Ben ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Birine yardım etmek, birini beklemek …",
+        "Learn the verb with its ending."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Ben hafta sonu babama yardım ediyorum. Her sabah arkadaşımı durakta bekliyorum.",
+      "rubric": {
+        "criteria_en": [
+          "With yardım etmek the person takes -e.",
+          "With beklemek the person takes -i."
+        ]
+      },
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.prod",
+        "tr.b1.case.verb_government.skill.e"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ben",
+          "hafta",
+          "hafta sonu",
+          "baba",
+          "yardım",
+          "acele etmek",
+          "her",
+          "sabah",
+          "arkadaş",
+          "durak",
+          "beklemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b1.case.verb_government.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write what you are afraid of and who you talk to often.",
+      "context_target": "",
+      "prompt_target": "___ korkuyorum. ___ konuşuyorum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "-den korkmak, -le konuşmak",
+        "With korkmak the word takes -den."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Karanlıktan korkuyorum. Her akşam annemle konuşuyorum.",
+      "rubric": {
+        "criteria_en": [
+          "With korkmak the word takes -den.",
+          "With konuşmak the person takes -le."
+        ]
+      },
+      "skill_ids": [
+        "tr.b1.case.verb_government.skill.prod",
+        "tr.b1.case.verb_government.skill.den"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "karanlık",
+          "korkmak",
+          "her",
+          "akşam",
+          "anne",
+          "biraz türkçe konuşuyorum"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "acele etmek",
+      "adam",
+      "akşam",
+      "anahtar",
+      "anlamak",
+      "anne",
+      "aramak",
+      "arkadaş",
+      "artık",
+      "baba",
+      "bakmak",
+      "bana",
+      "başlamak",
+      "beklemek",
+      "ben",
+      "beni",
+      "bin",
+      "bir",
+      "biraz türkçe konuşuyorum",
+      "birlikte",
+      "bu",
+      "cep telefonu",
+      "çocuk",
+      "çok",
+      "ders",
+      "dinlemek",
+      "doktor",
+      "durak",
+      "et",
+      "evlenmek",
+      "gelmek",
+      "görmek",
+      "gün",
+      "hafta",
+      "hafta sonu",
+      "her",
+      "hikaye",
+      "ile",
+      "inanmak",
+      "inmek",
+      "iş",
+      "iyi",
+      "karanlık",
+      "kardeş",
+      "kendine iyi bak",
+      "kız",
+      "kimi",
+      "komşu",
+      "konuşmak",
+      "korkmak",
+      "köpek",
+      "lütfen",
+      "memnun",
+      "nazik",
+      "ona",
+      "onu",
+      "onunla",
+      "otel",
+      "otobüs",
+      "oynamak",
+      "öğretmen",
+      "resim",
+      "saat",
+      "sabah",
+      "sana",
+      "senden",
+      "seni",
+      "sizi",
+      "sormak",
+      "şu",
+      "tanışmak",
+      "taşınmak",
+      "tren",
+      "türkçe konuşuyor musunuz?",
+      "yanlış",
+      "yardım",
+      "yarın",
+      "yeni",
+      "zaman"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ayşe",
+      "Cem",
+      "Ece",
+      "Selin",
+      "Zeynep"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "B1",
+    "maximum_sentence_length_observed": 6,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a form builder written apart from the lesson; every word was rebuilt from its dictionary word in the reviewed A1 and A2 list, suffix by suffix, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

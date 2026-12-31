@@ -895,9 +895,9 @@ that lesson chosen, and **How many sentences** offers 5 (the start each time),
 A finished lesson step offers **Build sentences on this** too, so a rule learned can be used in
 sentences straight away.
 
-Every grammar topic has at least ten sentences. 857 come from the published
+Every grammar topic has at least ten sentences. 997 come from the published
 grammar examples and 131 more were written for the topics that had too few,
-988 in all (488 Italian, 500 Turkish). `grammar/sentence-focus.json` is kept
+1,128 in all (488 Italian, 640 Turkish). `grammar/sentence-focus.json` is kept
 by hand: the focus of each lesson example whose focus is not its verb or case
 form, and the written sentences with theirs. A focus may name its own
 `tiles`, the one or two words that do not belong: choose words that can
@@ -1159,7 +1159,13 @@ were (*yorgundum*, *vardı*); *gitmek istiyorum* and *okumayı seviyorum*;
 *-ebilir* and *-emez*; *-meli* and *lazım*; *daha*, *en* and *kadar*; *için*,
 *sonra*, *kadar*, *hakkında*; *annemin evi*; the past one hears of (*gelmiş*);
 *gelirsen* and *varsa*; *gitmeden önce* and *geldikten sonra*; *kendim* and
-*birbirimiz*; and *evdeki*, *bugünkü*, *benimki*. A lesson opens with its title and learning goals. The guided
+*birbirimiz*; and *evdeki*, *bugünkü*, *benimki*. Turkish B1 has 14 topics,
+lessons 50–63: was doing (*gidiyordum*); had done (*gitmiştim*); *gidip*,
+*gülerek*, *bakmadan*; *gelince*, *çalışırken*, *çocukken*; the passive (*kapı
+açıldı*); having it done (*yaptırmak*); each other and oneself (*görüşmek*,
+*yıkanmak*); *gelen otobüs*; *sevdiğim şarkı*; *geldiğini biliyorum*; *diye*;
+*olsa*, *olsaydı*, *keşke*; word order (the news stands before the verb); and
+which case each verb wants (*-i*, *-e*, *-den*, *-le*). A lesson opens with its title and learning goals. The guided
 steps pair a short rule with a replayable build and one worked example with
 audio. The practice questions appear one at a time with hints and feedback.
 A question missed on the first try (or answered with a hint) comes back once
@@ -1248,7 +1254,10 @@ changes (21, 29, 30); the aorist (31–32); every tense together (18–20, 27,
 28, 31–34); me and to me, commands and let’s (35–37); want to, can and must
 (39–41); comparing, for and until, my mother’s house (42–44); three pasts
 (27, 38, 45); every verb form together (18, 31, 33, 40, 41, 45, 46); if,
-before and after, *kendi* and *-ki* (46–49). Its questions come mixed, about 18–21 of them, the same number
+before and after, *kendi* and *-ki* (46–49); the pasts side by side (27, 50, 51);
+joining sentences (47, 52, 53); the passive, having it done, each other
+(54–56); who, which and that (57–59); *diye*, if it were, word order, verbs
+and their cases (60–63). Its questions come mixed, about 18–21 of them, the same number
 from each lesson, so each lesson has to be told from the others rather than
 remembered on its own. It opens once all its lessons are learned (until then
 it shows **Locked** and how many lessons are left), and Today asks for it as
@@ -1282,7 +1291,9 @@ underlined rather than chips, so they do not look like words of the language;
 words come from each lesson’s own sentences, tables and vocabulary list, so English
 words such as *film* or *a* are coloured only next to other target words. In the
 Lesson reference each rule card has its own colour and number, and its common
-mistakes are listed under **Watch out**.
+mistakes are listed under **Watch out**. A Turkish word shown in its parts
+(*aç-ıl-dı*, *bekle-t*) is coloured as one word, and the letters of a list
+(*ç, k, p, s, ş, t*) all alike.
 
 **Grammar tables** (Turkish and Italian) show every rule as a coloured table,
 like a printed grammar chart: words down the side, their forms across, the
@@ -1290,7 +1301,8 @@ ending in colour and an added or changed letter (the y in masaya, the b in
 kitabı) underlined. Tap any word or sentence to hear it, and again to hear
 it slower. The Grammar page (and Grammar tables under Study) opens all of them, starting with the ones at a glance
 (vowel harmony, the four cases, whose and with, verbs and the ending they
-take, person endings, the tenses and *beni, bana, benimle* side by side), then lesson by lesson. A lesson shows
+take, person endings, the tenses, the pasts and conditions, the endings that join
+two sentences, and *beni, bana, benimle* side by side), then lesson by lesson. A lesson shows
 its tables first, each step shows the rows that step teaches above the
 explanation, and the lesson reference starts with them. A case keeps its
 colour in every table: to (-a) blue, in/at (-da) green, from (-dan) orange,
@@ -1303,10 +1315,10 @@ teaches a tense as **Practise these verb forms**) asks for one verb form at a
 time, in a sentence with its meaning: *Ieri ___ al mercato*, noi, "Yesterday
 we went to the market". Italian has 50 verbs in seven tenses (present,
 passato prossimo, imperfetto, futuro, condizionale, imperativo, stare +
-gerundio); Turkish has 40 in ten forms (-iyor, -di, -er/-ir, -ecek, commands,
--elim, -ebilir, -meli, -miş, -irse), chosen once as **Yes**, **Not** or
+gerundio); Turkish has 40 in fourteen forms (-iyor, -di, -er/-ir, -ecek, commands,
+-elim, -ebilir, -meli, -miş, -iyordu, -mişti, -irse, -irdi, -seydi), chosen once as **Yes**, **Not** or
 **Question** for all of them; a form that has no question (commands, -miş,
--irse) is left out there. A verb is not asked in a form nobody uses (*bilmek*
+-mişti, -irse, -seydi) is left out there. A verb is not asked in a form nobody uses (*bilmek*
 has no command here). Choose the tenses (those of lessons not learned
 yet are faint) and the verbs: those of the lessons learned, a group (-isc-,
 irregular, reflexive), or one verb. Three ways: **Tap it** (four forms: other
@@ -1353,7 +1365,7 @@ rows fit their columns, colour marks are closed and steps exist.
 The verbs and forms of Conjugation are in `grammar/conjugation.json`, made by
 `node prepare-conjugation.mjs`: the verb list, the irregular forms and the
 rules are in that script. It compares every form with those the lessons teach
-(1,899 are in both) and writes nothing when one differs; `--check` says whether the file is
+(2,013 are in both) and writes nothing when one differs; `--check` says whether the file is
 up to date. Raise `GRAMMAR_ASSET_VERSION` in `index.html` and `sw.js` after a change, to the
 same number (the validator checks it): the lessons kept for use without a
 connection are found by it.

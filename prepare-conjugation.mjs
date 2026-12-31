@@ -122,6 +122,9 @@ function trForms(lemma, tense, kind) {
   const ySoft = stem === "ye" ? "yi" : stem === "de" ? "di" : soft;      // gid-, yi-
   const joined = ySoft + (endsInVowel(ySoft) ? "y" : "");                // gid-, yiy-, okuy-
   const ask = (forms, persons) => forms.map((form, i) => `${form} m${narrow(form)}${persons ? persons(form)[i] : ""}`);
+  // gidiyor muydum: the question word takes the past and the person
+  const askPast = (one, many) => ["m", "n", "", "k", "z"].map((end, i) => { const v = narrow(one); return `${one} m${v}yd${v}${i === 4 ? `n${v}z` : end}`; })
+    .concat(`${many} m${narrow(many)}yd${narrow(many)}`);
   const copula = form => { const v = narrow(form); return [`y${v}m`, `s${v}n`, "", `y${v}z`, `s${v}n${v}z`, ""]; };
   let out;
   if (tense === "present") {
@@ -152,6 +155,20 @@ function trForms(lemma, tense, kind) {
   } else if (tense === "heard") {
     const from = kind === "negative" ? no : stem, base = `${from}m${narrow(from)}ş`, I = narrow(base);
     out = [`${base}${I}m`, `${base}s${I}n`, base, `${base}${I}z`, `${base}s${I}n${I}z`, `${base}l${wide(base)}r`];
+  } else if (tense === "was") {
+    // on the present: gidiyor + du + m; with onlar -lar comes before -dı
+    const base = trForms(stem + "mek", "present", kind === "negative" ? kind : "")[2];
+    out = kind === "question" ? askPast(base, base + "lar") : [...persons(`${base}du`, ["m", "n", "", "k", "nuz"]), `${base}lardı`];
+  } else if (tense === "had") {
+    const base = trForms(stem + "mek", "heard", kind)[2], I = narrow(base);
+    out = [...persons(`${base}t${I}`, ["m", "n", "", "k", `n${I}z`]), `${base}l${wide(base)}rd${narrow(wide(base))}`];
+  } else if (tense === "would") {
+    // on the aorist: gider + di + m, gitmez + di + m
+    const base = trForms(stem + "mek", "aorist", kind === "negative" ? kind : "")[2], I = narrow(base), many = `${base}l${wide(base)}r`;
+    out = kind === "question" ? askPast(base, many) : [...persons(`${base}d${I}`, ["m", "n", "", "k", `n${I}z`]), `${many}d${narrow(many)}`];
+  } else if (tense === "ifhad") {
+    const from = kind === "negative" ? no : stem, a = wide(from), i = narrow(a), base = `${from}s${a}`;
+    out = [...persons(`${base}yd${i}`, ["m", "n", "", "k", `n${i}z`]), `${base}l${a}rd${i}|${base}yd${i}l${a}r`];
   } else if (tense === "can") {
     // gidebilir, yiyebilir; the negative is short: gidemem, yiyemem
     const a = wide(ySoft), i = narrow(a), base = joined + a;
@@ -244,14 +261,14 @@ const TR_VERBS = [
   ["konuşmak", "speak/speaks/spoke/speaking", "Türkçe", "Turkish", "consonant"],
   ["çalışmak", "work/works/worked/working", "ofiste", "at the office", "consonant"],
   ["oturmak", "sit/sits/sat/sitting", "parkta", "in the park", "consonant"],
-  ["kalkmak", "get up/gets up/got up/getting up", "erken", "early", "consonant"],
+  ["kalkmak", "get up/gets up/got up/getting up", "erken", "early", "consonant", "was"],
   ["almak", "buy/buys/bought/buying", "ekmek", "bread", "consonant"],
   ["vermek", "give/gives/gave/giving", "kediye yemek", "the cat some food", "consonant"],
   ["açmak", "open/opens/opened/opening", "kapıyı", "the door", "consonant"],
   ["kapatmak", "close/closes/closed/closing", "pencereyi", "the window", "consonant"],
-  ["görmek", "see/sees/saw/seeing", "denizi", "the sea", "consonant"],
-  ["bilmek", "know/knows/knew/knowing", "cevabı", "the answer", "consonant", "past past-negative past-question can let command", "~"],
-  ["sevmek", "like/likes/liked/liking", "filmi", "the film", "consonant", "can must let command", "~"],
+  ["görmek", "see/sees/saw/seeing", "denizi", "the sea", "consonant", "was"],
+  ["bilmek", "know/knows/knew/knowing", "cevabı", "the answer", "consonant", "past past-negative past-question can let command had", "~"],
+  ["sevmek", "like/likes/liked/liking", "filmi", "the film", "consonant", "can must let command had", "~"],
   ["öğrenmek", "learn/learns/learned/learning", "İtalyanca", "Italian", "consonant"],
   ["dönmek", "return/returns/returned/returning", "eve", "home", "consonant"],
   ["yüzmek", "swim/swims/swam/swimming", "denizde", "in the sea", "consonant"],
@@ -262,7 +279,7 @@ const TR_VERBS = [
   ["çıkmak", "go out/goes out/went out/going out", "dışarı", "", "consonant"],
   ["kullanmak", "use/uses/used/using", "telefon", "a phone", "consonant"],
   ["pişirmek", "cook/cooks/cooked/cooking", "yemek", "food", "consonant"],
-  ["bulmak", "find/finds/found/finding", "anahtarı", "the key", "consonant"],
+  ["bulmak", "find/finds/found/finding", "anahtarı", "the key", "consonant", "was"],
   ["yardım etmek", "help/helps/helped/helping", "anneme", "my mother", "consonant"],
   ["okumak", "read/reads/read/reading", "kitap", "a book", "vowel"],
   ["dinlemek", "listen/listens/listened/listening", "müzik", "to music", "vowel"],
@@ -274,7 +291,7 @@ const TR_VERBS = [
   ["uyumak", "sleep/sleeps/slept/sleeping", "evde", "at home", "vowel"],
   ["oynamak", "play/plays/played/playing", "futbol", "football", "vowel"],
   ["hazırlamak", "prepare/prepares/prepared/preparing", "kahvaltı", "breakfast", "vowel"],
-  ["istemek", "want/wants/wanted/wanting", "su", "water", "vowel", "can must let command", "~"],
+  ["istemek", "want/wants/wanted/wanting", "su", "water", "vowel", "can must let command had", "~"],
   ["yemek", "eat/eats/ate/eating", "elma", "an apple", "vowel"],
 ];
 
@@ -378,7 +395,9 @@ const LANGUAGES = {
       "tr.a2.future.affirmative": ["future", ""], "tr.a2.future.negative_question": ["future-negative,future-question", ""],
       "tr.a2.imperative.requests": ["command,command-negative", ""], "tr.a2.optative.suggestions": ["let,let-negative,let-question", ""],
       "tr.a2.ability": ["can,can-negative,can-question", ""], "tr.a2.necessity": ["must,must-negative,must-question", ""],
-      "tr.a2.evidential.mis": ["heard,heard-negative", ""], "tr.a2.condition.se_real": ["if,if-negative", ""] },
+      "tr.a2.evidential.mis": ["heard,heard-negative", ""], "tr.a2.condition.se_real": ["if,if-negative", ""],
+      "tr.b1.compound.iyordu": ["was,was-negative,was-question", ""], "tr.b1.compound.misti": ["had,had-negative", ""],
+      "tr.b1.condition.hypothetical": ["would,would-negative,would-question,ifhad,ifhad-negative", ""] },
     // the kinds a tense can be asked in, as they are chosen on the page
     kinds: [["", "yes", "geliyor"], ["negative", "not", "gelmiyor"], ["question", "question", "geliyor mu?"]],
     tenses: [
@@ -400,17 +419,30 @@ const LANGUAGES = {
         tip: "Stem + -meli or -malı, then the person: -yim, -sin, –, -yiz, -siniz, -ler: gelmeliyim, yapmalısın." },
       { id: "heard", name: "I hear, I see", target: ["-miş", "-memiş"], en: "heard",
         tip: "Stem + -mış, -miş, -muş or -müş, then the person: -im, -sin, –, -iz, -siniz, -ler: gelmişim, almışsın." },
+      { id: "was", name: "Was doing", target: ["-iyordu", "-miyordu", "-iyor muydu?"], en: "was", when: ["Dün bu saatte", "At this time yesterday"],
+        tip: "The present (gidiyor) + -du, then -m, -n, –, -k, -nuz: gidiyordum, gidiyordun. With onlar: gidiyorlardı." },
+      { id: "had", name: "Had done", target: ["-mişti", "-memişti"], en: "had", when: ["Ondan önce", "Before that"],
+        tip: "Stem + -mış, -miş, -muş or -müş + the past -tı, -ti, -tu, -tü: gitmiştim, almıştın. With onlar: gitmişlerdi." },
       { id: "if", name: "If", target: ["-irse", "-mezse"], en: "if",
         tip: "The aorist (gelir) + -se or -sa, then -m, -n, –, -k, -niz: gelirsem, gelirsen. With onlar: gelirlerse." },
+      { id: "would", name: "Would", target: ["-irdi", "-mezdi", "-ir miydi?"], en: "would", when: ["Mümkün olsa", "If it were possible"],
+        tip: "The aorist (gider) + -di or -dı, then -m, -n, –, -k, -niz: giderdim, alırdın. With onlar: giderlerdi." },
+      { id: "ifhad", name: "If … had", target: ["-seydi", "-meseydi"], en: "ifhad",
+        tip: "Stem + -seydi or -saydı, then -m, -n, –, -k, -niz: gitseydim, alsaydın. With onlar: gitselerdi." },
     ].flatMap(tense => ["", "negative", "question"].slice(0, tense.target.length).map(kind => kind ? { ...tense, id: `${tense.id}-${kind}`, of: tense.id, kind,
       ...(tense.id === "let" && kind === "question" ? { people: [["ben", "shall I"], null, null, ["biz", "shall we"], null, null] } : {}),
       name: `${tense.name}, ${kind}`, target: tense.target[kind === "negative" ? 1 : 2], tip: kind === "question"
         ? tense.id === "past" ? "The past form, then mı, mi, mu or mü as a word of its own: gittin mi?"
           : tense.id === "let" ? "The same form, then mi or mı as a word of its own: gidelim mi?, yapayım mı?"
+          : tense.id === "was" || tense.id === "would" ? "mı, mi, mu or mü takes the past and the person: gidiyor muydum?, gider miydin? With onlar, -lar or -ler stays on the verb."
           : "The question word mı, mi, mu, mü comes after the verb and carries the person: gidiyor musun? With onlar, -lar stays on the verb."
         : { command: "Stem + -ma or -me; for siz add -yın or -yin: gelme!, gelmeyin!", let: "Stem + -ma or -me, then -yalım or -yelim: gelmeyelim, yapmayalım. For ben: gelmeyeyim.",
             can: "Stem + -e or -a, then -mem, -mezsin, -mez, -meyiz: gelemem, gelemezsin; yapamam, yapamazsın.",
             must: "Stem + -ma or -me, then -malı or -meli: gelmemeliyim, yapmamalısın.", heard: "Stem + -ma or -me, then -mış or -miş: gelmemişim, almamış.",
+            was: "Stem + -mı, -mi, -mu or -mü + yordu, then the person: gitmiyordum, okumuyordun.",
+            had: "Stem + -ma or -me, then -mıştı or -mişti and the person: gitmemiştim, almamıştın.",
+            would: "The negative aorist (gitmez) + -di or -dı, then the person: gitmezdim, almazdın. The z is there with every person.",
+            ifhad: "Stem + -ma or -me, then -saydı or -seydi and the person: gitmeseydim, almasaydın.",
             if: "The negative aorist (gelmez) + -se or -sa: gelmezsem, yapmazsan. The z is there with every person.",
             present: "Stem + -mı, -mi, -mu or -mü + yor: gitmiyorum, okumuyor.", past: "Stem + -ma or -me + the past: gitmedim, okumadı.",
             aorist: "Stem + -mam/-mem, -mazsın/-mezsin, -maz/-mez, -mayız/-meyiz: içmem, içmezsin, içmez.",
@@ -418,6 +450,9 @@ const LANGUAGES = {
   },
 };
 
+// had gone: the English form where it isn't the one of the past (went)
+const HAD = { go: "gone", come: "come", drink: "drunk", write: "written", speak: "spoken", give: "given", see: "seen", know: "known",
+  swim: "swum", run: "run", "go out": "gone out", sing: "sung", eat: "eaten" };
 function build() {
   const languages = {};
   for (const [language, set] of Object.entries(LANGUAGES)) {
@@ -430,7 +465,8 @@ function build() {
         const tip = tense.kind ? "" : (language === "it" ? itTip : trTip)(lemma, group, tense.id);
         if (tip) tips[tense.id] = tip;
       }
-      return { lemma, gloss: GLOSS[lemma] || "to " + en.split("/")[0], en: en.split("/"), rest, rest_en: restEn, group, ...(state ? { state: true } : {}), forms, tips };
+      const had = language === "tr" && HAD[en.split("/")[0]];
+      return { lemma, gloss: GLOSS[lemma] || "to " + en.split("/")[0], en: en.split("/"), ...(had ? { had } : {}), rest, rest_en: restEn, group, ...(state ? { state: true } : {}), forms, tips };
     });
     languages[language] = { ...set, persons: set.persons.map(([target, english], i) => ({ key: PERSONS[i], target, en: english })), verbs };
   }
@@ -444,7 +480,8 @@ const LESSON_TENSE = {
     "indicative.present_progressive": "progressive" },
   tr: { "indicative.present_continuous": "present", "indicative.past_definite": "past", "indicative.aorist": "aorist",
     "indicative.future": "future", "imperative.present": "command", "optative.present": "let", "potential.aorist": "can",
-    "necessitative.present": "must", "indicative.evidential_past": "heard", "conditional.aorist": "if" },
+    "necessitative.present": "must", "indicative.evidential_past": "heard", "conditional.aorist": "if",
+    "indicative.past_continuous": "was", "indicative.past_perfect": "had", "indicative.past_habitual": "would", "conditional.past_hypothetical": "ifhad" },
 };
 async function compare(data) {
   const index = await readJson("index.json"), problems = [];

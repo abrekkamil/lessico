@@ -13326,7 +13326,7 @@ const AI_ANSWER = (() => {
 })();
 function learnerLevel() {
   const done = (grammarData.index?.topics || []).filter(topic => topic.language === speechLang() && grammarProgressOf(topic.id)?.completed_at).map(topic => topic.cefr);
-  return ["B1", "A2"].find(level => done.filter(x => x === level).length >= 3) || "A1";
+  return ["B2", "B1", "A2"].find(level => done.filter(x => x === level).length >= 3) || "A1";
 }
 /* The grammar the learner has learned, and the grammar still to come, by its
    lessons: a correction may need grammar nobody has shown them yet (the past,

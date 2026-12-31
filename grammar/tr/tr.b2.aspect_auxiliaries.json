@@ -1,0 +1,2441 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [
+      "converb.ip",
+      "imperative.present.2sg.affirmative",
+      "indicative.evidential_past.3sg.affirmative",
+      "indicative.past_definite.1sg.affirmative"
+    ],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "tr.b2.aspect_auxiliaries",
+    "cefr": "B2",
+    "sequence": 70,
+    "module_id": "tr.b2.aspect",
+    "title_target": "Yağmaya Başladı, Sorup Duruyor, Çıkmak Üzere",
+    "title_en": "Start to, keep doing, be about to: yağmaya başladı",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "tr.b1.converbs.ip_erek",
+      "tr.b1.case.verb_government",
+      "tr.b1.compound.misti"
+    ],
+    "learning_objectives": [
+      "Say that something starts or goes on: yağmaya başladı.",
+      "Say “keeps doing”: sorup duruyor.",
+      "Say “about to”: çıkmak üzereyim.",
+      "Say “just do it quickly” and “will have done”: açıver, bitirmiş olacağım."
+    ],
+    "scope_included": [
+      "-meye başlamak",
+      "-meye devam etmek",
+      "-ip durmak",
+      "-mek üzere, -mek üzereydi",
+      "-iver",
+      "-miş olacağım"
+    ],
+    "scope_excluded": [
+      "-ekalmak",
+      "-egelmek",
+      "-ayazmak"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "tr.b2.aspect_auxiliaries.skill.start",
+      "description_en": "Say what starts and what goes on.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.skill.keep",
+      "description_en": "Say that somebody keeps doing something.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.skill.about",
+      "description_en": "Say what is about to happen.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.skill.quick",
+      "description_en": "Say it was quick and easy, or will be done by then.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.skill.prod",
+      "description_en": "Tell how an action begins, goes on and ends.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "tr.b2.aspect_auxiliaries.step.01",
+      "title_en": "Start and go on: -meye",
+      "explanation_en": "Yağmur yağmaya başladı. Öğrenmeye devam ediyor.",
+      "example_ids": [
+        "tr.b2.aspect_auxiliaries.example.01",
+        "tr.b2.aspect_auxiliaries.example.02"
+      ],
+      "exercise_ids": [
+        "tr.b2.aspect_auxiliaries.exercise.01",
+        "tr.b2.aspect_auxiliaries.exercise.02"
+      ]
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.step.02",
+      "title_en": "Keeps doing: -ip durmak",
+      "explanation_en": "Aynı şeyi sorup duruyor. Bütün gece öksürüp durdum.",
+      "example_ids": [
+        "tr.b2.aspect_auxiliaries.example.03",
+        "tr.b2.aspect_auxiliaries.example.04"
+      ],
+      "exercise_ids": [
+        "tr.b2.aspect_auxiliaries.exercise.03",
+        "tr.b2.aspect_auxiliaries.exercise.04"
+      ]
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.step.03",
+      "title_en": "About to: -mek üzere",
+      "explanation_en": "Film başlamak üzere. Çıkmak üzereydik.",
+      "example_ids": [
+        "tr.b2.aspect_auxiliaries.example.05",
+        "tr.b2.aspect_auxiliaries.example.06"
+      ],
+      "exercise_ids": [
+        "tr.b2.aspect_auxiliaries.exercise.05",
+        "tr.b2.aspect_auxiliaries.exercise.06"
+      ]
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.step.04",
+      "title_en": "Quickly, and done by then",
+      "explanation_en": "Şu pencereyi açıver. Akşama kadar bitirmiş olacağım.",
+      "example_ids": [
+        "tr.b2.aspect_auxiliaries.example.07",
+        "tr.b2.aspect_auxiliaries.example.08",
+        "tr.b2.aspect_auxiliaries.example.09",
+        "tr.b2.aspect_auxiliaries.example.10"
+      ],
+      "exercise_ids": [
+        "tr.b2.aspect_auxiliaries.exercise.07",
+        "tr.b2.aspect_auxiliaries.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Rain starts, goes on, is about to stop. English uses small verbs for this: start to, keep, be about to. Turkish does the same with a second word after the verb: yağmaya başladı, yağıp duruyor, durmak üzere. You know the words; here they get a new job.",
+    "rule_blocks": [
+      {
+        "id": "tr.b2.aspect_auxiliaries.rule.01",
+        "heading_en": "Start and go on: -meye",
+        "explanation_en": "Başlamak and devam etmek want -e, and the verb before them becomes -me: yağ + ma + y + a, öğren + me + y + e. The person and the time stand on the second word: öğrenmeye başladım, öğrenmeye devam edeceğim.",
+        "example_ids": [
+          "tr.b2.aspect_auxiliaries.example.01",
+          "tr.b2.aspect_auxiliaries.example.02"
+        ],
+        "pattern": "stem + me + ye + başlamak / devam etmek",
+        "usage_notes_en": [
+          "Okumaya devam et: “Keep reading”, “Go on reading”."
+        ],
+        "common_errors_en": [
+          "Yağmak başladı: başlamak wants -e: yağmaya başladı."
+        ]
+      },
+      {
+        "id": "tr.b2.aspect_auxiliaries.rule.02",
+        "heading_en": "Keeps doing: -ip durmak",
+        "explanation_en": "Durmak is “stop”, but after -ip it means the opposite: “again and again, without stopping”. It often tells that you're tired of it: telefon çalıp duruyor, “the phone keeps ringing”. Sorup durma! “Stop asking all the time!”",
+        "example_ids": [
+          "tr.b2.aspect_auxiliaries.example.03",
+          "tr.b2.aspect_auxiliaries.example.04"
+        ],
+        "pattern": "stem + ip + durmak",
+        "usage_notes_en": [
+          "Yağmur yağıp duruyor: “It keeps raining”."
+        ],
+        "common_errors_en": [
+          "Soruyor duruyor: the first verb takes -ip: sorup duruyor."
+        ]
+      },
+      {
+        "id": "tr.b2.aspect_auxiliaries.rule.03",
+        "heading_en": "About to: -mek üzere",
+        "explanation_en": "It will happen in a minute. Üzere works like an adjective and takes the person: çıkmak üzereyim, “I'm about to go out”. In the past: çıkmak üzereydim, “I was about to go out”, and then something else happened.",
+        "example_ids": [
+          "tr.b2.aspect_auxiliaries.example.05",
+          "tr.b2.aspect_auxiliaries.example.06"
+        ],
+        "pattern": "-mek üzere + person",
+        "usage_notes_en": [
+          "Bitirmek üzereyim: “I've nearly finished”."
+        ],
+        "common_errors_en": [
+          "Çıkmaya üzereyim: before üzere stands -mek, with no ending."
+        ]
+      },
+      {
+        "id": "tr.b2.aspect_auxiliaries.rule.04",
+        "heading_en": "Quickly, and done by then",
+        "explanation_en": "-iver says it's quick or easy; in a request it makes it light: bakıver, “just have a look”. After a vowel y comes first: uyuyuverdi. For “will have done” put -miş before olacak: bitirmiş olacağım, “I will have finished” by then.",
+        "example_ids": [
+          "tr.b2.aspect_auxiliaries.example.07",
+          "tr.b2.aspect_auxiliaries.example.08",
+          "tr.b2.aspect_auxiliaries.example.09",
+          "tr.b2.aspect_auxiliaries.example.10"
+        ],
+        "pattern": "stem + iver + tense · stem + miş + olacak + person",
+        "usage_notes_en": [
+          "Saat beşte orada olmuş olacağız: “We'll be there by five”."
+        ],
+        "common_errors_en": [
+          "Bitirdim olacağım: say bitirmiş olacağım."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.b2.aspect_auxiliaries.table.01",
+        "title_en": "From start to end",
+        "columns": [
+          "Turkish",
+          "English"
+        ],
+        "rows": [
+          [
+            "Yağmak üzere.",
+            "It's about to rain."
+          ],
+          [
+            "Yağmaya başladı.",
+            "It has started to rain."
+          ],
+          [
+            "Yağıyor.",
+            "It's raining."
+          ],
+          [
+            "Yağmaya devam ediyor.",
+            "It's still raining."
+          ],
+          [
+            "Yağıp duruyor.",
+            "It keeps raining."
+          ],
+          [
+            "Bitmek üzere.",
+            "It's nearly over."
+          ],
+          [
+            "Bitmiş olacak.",
+            "It will be over by then."
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      },
+      {
+        "id": "tr.b2.aspect_auxiliaries.table.02",
+        "title_en": "I, you, we",
+        "columns": [
+          "Who",
+          "about to go",
+          "was about to go"
+        ],
+        "rows": [
+          [
+            "ben",
+            "gitmek üzereyim",
+            "gitmek üzereydim"
+          ],
+          [
+            "sen",
+            "gitmek üzeresin",
+            "gitmek üzereydin"
+          ],
+          [
+            "o",
+            "gitmek üzere",
+            "gitmek üzereydi"
+          ],
+          [
+            "biz",
+            "gitmek üzereyiz",
+            "gitmek üzereydik"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.b2.aspect_auxiliaries.context.01",
+      "type": "dialogue",
+      "setting_en": "Ece and Murat at the station.",
+      "lines": [
+        {
+          "speaker": "Ece",
+          "target": "Çabuk ol, tren kalkmak üzere!",
+          "translation_en": "Be quick, the train is about to leave!"
+        },
+        {
+          "speaker": "Murat",
+          "target": "Geliyorum! Telefonum çalıp duruyor.",
+          "translation_en": "I'm coming! My phone keeps ringing."
+        },
+        {
+          "speaker": "Ece",
+          "target": "Sonra bakarsın. Şu çantayı alıver lütfen.",
+          "translation_en": "You can look later. Just take that bag, please."
+        },
+        {
+          "speaker": "Murat",
+          "target": "Tamam. Akşama kadar İzmir'e varmış olacağız!",
+          "translation_en": "OK. We'll have arrived in İzmir by evening!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çabuk",
+          "sağ ol",
+          "tren",
+          "kalkmak",
+          "gelmek",
+          "cep telefonu",
+          "çalmak",
+          "durmak",
+          "sonra",
+          "bakmak",
+          "şu",
+          "çanta",
+          "almak",
+          "lütfen",
+          "tamam",
+          "akşam",
+          "kadar",
+          "var",
+          "tıraş olmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.context.02",
+      "type": "narrative",
+      "setting_en": "Zeynep is learning to swim.",
+      "lines": [
+        {
+          "speaker": "Zeynep",
+          "target": "Geçen ay yüzme öğrenmeye başladım.",
+          "translation_en": "Last month I started to learn to swim."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "İlk gün çok su içip durdum!",
+          "translation_en": "On the first day I kept swallowing a lot of water!"
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Bırakmak üzereydim ama arkadaşlarım yardım etti.",
+          "translation_en": "I was about to give up, but my friends helped."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Yaza kadar iyi öğrenmiş olacağım.",
+          "translation_en": "By summer I'll have learned it well."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "geçen",
+          "ay",
+          "yüzme",
+          "öğrenmek",
+          "başlamak",
+          "ilk",
+          "gün",
+          "çok",
+          "su",
+          "içmek",
+          "durmak",
+          "bırakmak",
+          "ama",
+          "arkadaş",
+          "yardım",
+          "et",
+          "yaz",
+          "kadar",
+          "iyi",
+          "tıraş olmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.b2.aspect_auxiliaries.example.01",
+      "target": "Dün akşam yağmur yağmaya başladı.",
+      "translation_en": "It started to rain yesterday evening.",
+      "note_en": "Yağ + ma + ya, because of başlamak.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.start"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "yağ",
+            "ma"
+          ],
+          "label_en": "Raining."
+        },
+        {
+          "parts": [
+            "yağ",
+            "ma",
+            "ya"
+          ],
+          "label_en": "-ya, because başlamak wants it."
+        },
+        {
+          "parts": [
+            "yağmaya",
+            "başladı"
+          ],
+          "label_en": "Started to rain."
+        },
+        {
+          "parts": [
+            "dün akşam yağmur",
+            "yağmaya başladı"
+          ],
+          "label_en": "It started to rain yesterday evening."
+        },
+        {
+          "parts": [
+            "Dün akşam yağmur yağmaya başladı."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "akşam",
+          "yağmur",
+          "yağmak",
+          "başlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.example.02",
+      "target": "Murat İtalyanca öğrenmeye devam ediyor.",
+      "translation_en": "Murat is still learning Italian.",
+      "note_en": "Öğren + me + ye, because of devam etmek.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.start"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "öğren",
+            "me",
+            "ye"
+          ],
+          "label_en": "-ye, because devam etmek wants it."
+        },
+        {
+          "parts": [
+            "öğrenmeye",
+            "devam ediyor"
+          ],
+          "label_en": "He goes on learning."
+        },
+        {
+          "parts": [
+            "Murat İtalyanca öğrenmeye",
+            "devam ediyor"
+          ],
+          "label_en": "Murat is still learning Italian."
+        },
+        {
+          "parts": [
+            "Murat İtalyanca öğrenmeye devam ediyor."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "italyanca",
+          "öğrenmek",
+          "devam",
+          "acele etmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.example.03",
+      "target": "Çocuk aynı şeyi sorup duruyor.",
+      "translation_en": "The child keeps asking the same thing.",
+      "note_en": "Sor + up + duruyor.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.keep"
+      ],
+      "verb_ids": [
+        "tr:sormak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "sor",
+            "up"
+          ],
+          "label_en": "Asking, and."
+        },
+        {
+          "parts": [
+            "sorup",
+            "duruyor"
+          ],
+          "label_en": "Keeps asking."
+        },
+        {
+          "parts": [
+            "çocuk aynı şeyi",
+            "sorup duruyor"
+          ],
+          "label_en": "The child keeps asking the same thing."
+        },
+        {
+          "parts": [
+            "Çocuk aynı şeyi sorup duruyor."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çocuk",
+          "aynı",
+          "şey",
+          "sormak",
+          "durmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.example.04",
+      "target": "Bütün gece öksürüp durdum.",
+      "translation_en": "I kept coughing all night.",
+      "note_en": "Durmak tells who and when: durdum.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.keep"
+      ],
+      "verb_ids": [
+        "tr:durmak"
+      ],
+      "form_keys": [
+        "indicative.past_definite.1sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "öksür",
+            "üp"
+          ],
+          "label_en": "Coughing, and."
+        },
+        {
+          "parts": [
+            "öksürüp",
+            "durdum"
+          ],
+          "label_en": "I kept coughing."
+        },
+        {
+          "parts": [
+            "bütün gece",
+            "öksürüp durdum"
+          ],
+          "label_en": "I kept coughing all night."
+        },
+        {
+          "parts": [
+            "Bütün gece öksürüp durdum."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bütün",
+          "gece",
+          "durmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.example.05",
+      "target": "Film başlamak üzere, çabuk ol!",
+      "translation_en": "The film is about to start; be quick!",
+      "note_en": "Başlamak + üzere.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.about"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "başlamak",
+            "üzere"
+          ],
+          "label_en": "About to start."
+        },
+        {
+          "parts": [
+            "film",
+            "başlamak üzere"
+          ],
+          "label_en": "The film is about to start."
+        },
+        {
+          "parts": [
+            "film başlamak üzere,",
+            "çabuk ol"
+          ],
+          "label_en": "The film is about to start; be quick!"
+        },
+        {
+          "parts": [
+            "Film başlamak üzere, çabuk ol!"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "film",
+          "başlamak",
+          "çabuk",
+          "sağ ol"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.example.06",
+      "target": "Evden çıkmak üzereydik, misafir geldi.",
+      "translation_en": "We were about to leave the house when a guest came.",
+      "note_en": "Üzere + ydi + k.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.about"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "çıkmak",
+            "üzere"
+          ],
+          "label_en": "About to go out."
+        },
+        {
+          "parts": [
+            "çıkmak",
+            "üzere",
+            "ydi",
+            "k"
+          ],
+          "label_en": "We were about to go out."
+        },
+        {
+          "parts": [
+            "evden çıkmak üzereydik,",
+            "misafir geldi"
+          ],
+          "label_en": "We were about to leave the house when a guest came."
+        },
+        {
+          "parts": [
+            "Evden çıkmak üzereydik, misafir geldi."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "çıkmak",
+          "misafir",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.example.07",
+      "target": "Şu pencereyi açıver lütfen.",
+      "translation_en": "Just open that window, please.",
+      "note_en": "Aç + ıver: quick and easy.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [
+        "tr:açıvermek"
+      ],
+      "form_keys": [
+        "imperative.present.2sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "aç"
+          ],
+          "label_en": "Open!"
+        },
+        {
+          "parts": [
+            "aç",
+            "ıver"
+          ],
+          "label_en": "Just open it, quickly."
+        },
+        {
+          "parts": [
+            "şu pencereyi açıver",
+            "lütfen"
+          ],
+          "label_en": "Just open that window, please."
+        },
+        {
+          "parts": [
+            "Şu pencereyi açıver lütfen."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şu",
+          "pencere",
+          "açmak",
+          "lütfen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.example.08",
+      "target": "Bebek beş dakikada uyuyuverdi.",
+      "translation_en": "The baby fell asleep in just five minutes.",
+      "note_en": "Uyu + y + uver + di.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [
+        "tr:uyuyuvermek"
+      ],
+      "form_keys": [
+        "indicative.past_definite.3sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "uyu",
+            "y",
+            "uver"
+          ],
+          "label_en": "Fall asleep quickly."
+        },
+        {
+          "parts": [
+            "uyu",
+            "y",
+            "uver",
+            "di"
+          ],
+          "label_en": "Fell asleep just like that."
+        },
+        {
+          "parts": [
+            "bebek beş dakikada",
+            "uyuyuverdi"
+          ],
+          "label_en": "The baby fell asleep in just five minutes."
+        },
+        {
+          "parts": [
+            "Bebek beş dakikada uyuyuverdi."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bebek",
+          "beş",
+          "dakika",
+          "uyumak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.example.09",
+      "target": "Akşama kadar ödevimi bitirmiş olacağım.",
+      "translation_en": "I'll have finished my homework by evening.",
+      "note_en": "Bitir + miş + olacağım.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [
+        "tr:bitirmek"
+      ],
+      "form_keys": [
+        "indicative.evidential_past.3sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "bitir",
+            "miş"
+          ],
+          "label_en": "Finished."
+        },
+        {
+          "parts": [
+            "bitirmiş",
+            "olacağım"
+          ],
+          "label_en": "I will have finished."
+        },
+        {
+          "parts": [
+            "akşama kadar ödevimi",
+            "bitirmiş olacağım"
+          ],
+          "label_en": "I'll have finished my homework by evening."
+        },
+        {
+          "parts": [
+            "Akşama kadar ödevimi bitirmiş olacağım."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "akşam",
+          "kadar",
+          "ödev",
+          "bitirmek",
+          "tıraş olmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.example.10",
+      "target": "Saat beşte işim bitmiş olacak.",
+      "translation_en": "My work will be finished by five o'clock.",
+      "note_en": "Bit + miş + olacak.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [
+        "tr:olmak"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "bit",
+            "miş"
+          ],
+          "label_en": "Is over."
+        },
+        {
+          "parts": [
+            "bitmiş",
+            "olacak"
+          ],
+          "label_en": "Will be over by then."
+        },
+        {
+          "parts": [
+            "saat beşte işim",
+            "bitmiş olacak"
+          ],
+          "label_en": "My work will be finished by five o'clock."
+        },
+        {
+          "parts": [
+            "Saat beşte işim bitmiş olacak."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "saat",
+          "beş",
+          "iş",
+          "bitmek",
+          "tıraş olmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.01",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The baby started to cry.” with ağlamak: the form başlamak wants.",
+      "context_target": "ağlamak + başlamak",
+      "prompt_target": "Bebek ___ başladı.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "ağlamaya"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The verb becomes a noun: -ma.",
+        "Then y and the -a that başlamak wants."
+      ],
+      "feedback_correct_en": "Ağla + ma + ya: ağlamaya başladı.",
+      "feedback_wrong_en": "Look again at the form. Ağla + ma + ya: ağlamaya başladı.",
+      "explanation_en": "Ağla + ma + ya: ağlamaya başladı.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.start"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bebek",
+          "ağlamak",
+          "başlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Keep reading.” (to a friend)",
+      "context_target": "okumak + devam etmek",
+      "prompt_target": "___ devam et.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.02.option.01",
+          "text": "Okumak",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The ending is missing."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.02.option.02",
+          "text": "Okumayı",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with sevmek."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.02.option.03",
+          "text": "Okumaya",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Oku + ma + ya."
+        }
+      ],
+      "accepted_answers": [
+        "Okumaya"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Devam etmek goes with bana, sana.",
+        "The verb becomes -ma, then an ending."
+      ],
+      "feedback_correct_en": "Oku + ma + ya devam et.",
+      "feedback_wrong_en": "Look again at the form. Oku + ma + ya devam et.",
+      "explanation_en": "Oku + ma + ya devam et.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.start"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "okuma",
+          "devam",
+          "et"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.03",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Can keeps looking at his phone.” with bakmak: -ıp.",
+      "context_target": "bakmak + durmak",
+      "prompt_target": "Can telefonuna ___ duruyor.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "bakıp"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The first verb takes one ending.",
+        "Stem and -ıp."
+      ],
+      "feedback_correct_en": "Bak + ıp duruyor: keeps looking.",
+      "feedback_wrong_en": "Look again at the form. Bak + ıp duruyor: keeps looking.",
+      "explanation_en": "Bak + ıp duruyor: keeps looking.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.keep"
+      ],
+      "verb_ids": [
+        "tr:bakmak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cep telefonu",
+          "bakmak",
+          "durmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The phone keeps ringing.”",
+      "context_target": "çalmak",
+      "prompt_target": "Telefon çalıp ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.04.option.01",
+          "text": "duruyor",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "After -ıp: again and again."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.04.option.02",
+          "text": "başlıyor",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Başlamak wants -maya."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.04.option.03",
+          "text": "devam",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Devam etmek wants -maya."
+        }
+      ],
+      "accepted_answers": [
+        "duruyor"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which verb goes with -ıp?",
+        "By itself it means “stop”."
+      ],
+      "feedback_correct_en": "Çalıp duruyor: keeps ringing.",
+      "feedback_wrong_en": "Look again at the form. Çalıp duruyor: keeps ringing.",
+      "explanation_en": "Çalıp duruyor: keeps ringing.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.keep"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "telefon",
+          "çalmak",
+          "durmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.05",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I'm about to go out.” with üzere: add “I”.",
+      "context_target": "ben + üzere",
+      "prompt_target": "Dışarı çıkmak ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "üzereyim"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "As in evdeyim, “I'm at home”.",
+        "After a vowel y comes first."
+      ],
+      "feedback_correct_en": "Üzere + y + im: üzereyim.",
+      "feedback_wrong_en": "Look again at the form. Üzere + y + im: üzereyim.",
+      "explanation_en": "Üzere + y + im: üzereyim.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.about"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dışarı",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Run, the bus is about to leave!”",
+      "context_target": "kalkmak",
+      "prompt_target": "Koş, otobüs kalkmak ___!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.06.option.01",
+          "text": "için",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “in order to leave”."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.06.option.02",
+          "text": "üzere",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "About to leave."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.06.option.03",
+          "text": "istiyor",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “wants to leave”."
+        }
+      ],
+      "accepted_answers": [
+        "üzere"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It'll happen in a minute.",
+        "It goes after -mak, with no ending."
+      ],
+      "feedback_correct_en": "Kalkmak üzere: about to leave.",
+      "feedback_wrong_en": "Look again at the form. Kalkmak üzere: about to leave.",
+      "explanation_en": "Kalkmak üzere: about to leave.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.about"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "koşmak",
+          "otobüs",
+          "kalkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.07",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Just have a look at that, please.” (to a friend) with bakmak: -ıver.",
+      "context_target": "sen · bakmak, quick and easy",
+      "prompt_target": "Şuna bir ___ lütfen.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "bakıver"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The stem, then the ending for “just, quickly”.",
+        "To a friend nothing more."
+      ],
+      "feedback_correct_en": "Bak + ıver: bakıver.",
+      "feedback_wrong_en": "Look again at the form. Bak + ıver: bakıver.",
+      "explanation_en": "Bak + ıver: bakıver.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [
+        "tr:bakıvermek"
+      ],
+      "form_keys": [
+        "imperative.present.2sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şuna",
+          "bir",
+          "bakmak",
+          "lütfen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I'll have finished the book by tomorrow.”",
+      "context_target": "ben · bitirmek",
+      "prompt_target": "Yarına kadar kitabı ___ olacağım.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.08.option.01",
+          "text": "bitirmiş",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Bitir + miş olacağım."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.08.option.02",
+          "text": "bitirip",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with durmak."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.08.option.03",
+          "text": "bitirmek",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with üzere."
+        }
+      ],
+      "accepted_answers": [
+        "bitirmiş"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Tomorrow it's already done.",
+        "Before olacağım comes the -miş form."
+      ],
+      "feedback_correct_en": "Bitirmiş olacağım: I'll have finished.",
+      "feedback_wrong_en": "Look again at the form. Bitirmiş olacağım: I'll have finished.",
+      "explanation_en": "Bitirmiş olacağım: I'll have finished.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [
+        "tr:bitirmek"
+      ],
+      "form_keys": [
+        "indicative.evidential_past.3sg.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yarın",
+          "kadar",
+          "ders kitabı",
+          "bitirmek",
+          "tıraş olmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.09",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Everybody started to laugh.” with gülmek: the form başlamak wants.",
+      "context_target": "gülmek + başlamak",
+      "prompt_target": "Herkes ___ başladı.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "gülmeye"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The verb becomes a noun: -me.",
+        "Then y and the -e that başlamak wants."
+      ],
+      "feedback_correct_en": "Gül + me + ye: gülmeye başladı.",
+      "feedback_wrong_en": "Look again at the form. Gül + me + ye: gülmeye başladı.",
+      "explanation_en": "Gül + me + ye: gülmeye başladı.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.start"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "herkes",
+          "gülmek",
+          "başlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “It keeps raining; it has been three days.”",
+      "context_target": "yağmak + durmak",
+      "prompt_target": "Üç gündür yağmur ___ duruyor.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.10.option.01",
+          "text": "yağmaya",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with başlamak."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.10.option.02",
+          "text": "yağmak",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with üzere."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.10.option.03",
+          "text": "yağıp",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Yağ + ıp duruyor."
+        }
+      ],
+      "accepted_answers": [
+        "yağıp"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Before durmak the verb takes one ending.",
+        "It's the ending in gidip geldi."
+      ],
+      "feedback_correct_en": "Yağ + ıp duruyor: keeps raining.",
+      "feedback_wrong_en": "Look again at the form. Yağ + ıp duruyor: keeps raining.",
+      "explanation_en": "Yağ + ıp duruyor: keeps raining.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.keep"
+      ],
+      "verb_ids": [
+        "tr:yağmak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "üç",
+          "gün",
+          "yağmur",
+          "yağmak",
+          "durmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.11",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I went on working until ten o'clock.” with çalışmak: the form devam etmek wants.",
+      "context_target": "çalışmak + devam etmek",
+      "prompt_target": "Saat ona kadar ___ devam ettim.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "çalışmaya"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The verb becomes a noun: -ma.",
+        "Then y and -a."
+      ],
+      "feedback_correct_en": "Çalış + ma + ya: çalışmaya devam ettim.",
+      "feedback_wrong_en": "Look again at the form. Çalış + ma + ya: çalışmaya devam ettim.",
+      "explanation_en": "Çalış + ma + ya: çalışmaya devam ettim.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.start"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "saat",
+          "ona",
+          "kadar",
+          "çalışma",
+          "devam",
+          "et"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I was about to sleep when the phone rang.”",
+      "context_target": "ben · uyumak",
+      "prompt_target": "Uyumak ___, telefon çaldı.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.12.option.01",
+          "text": "üzereyim",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “I'm about to”, now."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.12.option.02",
+          "text": "üzereydi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “he was about to”."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.12.option.03",
+          "text": "üzereydim",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Üzere + ydi + m."
+        }
+      ],
+      "accepted_answers": [
+        "üzereydim"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It was in the past.",
+        "The ending says “I”."
+      ],
+      "feedback_correct_en": "Üzere + ydi + m: üzereydim.",
+      "feedback_wrong_en": "Look again at the form. Üzere + ydi + m: üzereydim.",
+      "explanation_en": "Üzere + ydi + m: üzereydim.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.about"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "uyumak",
+          "telefon",
+          "çalmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.13",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Don't keep asking the same question!” (to a friend) with sormak: -up.",
+      "context_target": "sormak + durmak",
+      "prompt_target": "Aynı soruyu ___ durma!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "sorup"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The first verb takes one ending.",
+        "Stem and -up."
+      ],
+      "feedback_correct_en": "Sor + up durma: don't keep asking.",
+      "feedback_wrong_en": "Look again at the form. Sor + up durma: don't keep asking.",
+      "explanation_en": "Sor + up durma: don't keep asking.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.keep"
+      ],
+      "verb_ids": [
+        "tr:sormak"
+      ],
+      "form_keys": [
+        "converb.ip"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "aynı",
+          "soru",
+          "sormak",
+          "durmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I wrote the message in one minute, just like that.”",
+      "context_target": "ben · yazmak",
+      "prompt_target": "Mesajı bir dakikada ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.14.option.01",
+          "text": "yazıyordum",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “I was writing”."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.14.option.02",
+          "text": "yazıverdim",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Yaz + ıver + di + m."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.14.option.03",
+          "text": "yazıp durdum",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “I kept writing”."
+        }
+      ],
+      "accepted_answers": [
+        "yazıverdim"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It was quick and easy.",
+        "One long word, with -ıver-."
+      ],
+      "feedback_correct_en": "Yaz + ıver + di + m: yazıverdim.",
+      "feedback_wrong_en": "Look again at the form. Yaz + ıver + di + m: yazıverdim.",
+      "explanation_en": "Yaz + ıver + di + m: yazıverdim.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [
+        "tr:yazıvermek"
+      ],
+      "form_keys": [
+        "indicative.past_definite.1sg.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mesaj",
+          "bir",
+          "dakika",
+          "yazmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.15",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “By eight o'clock the guests will have come.” with gelmek: one word before olacak.",
+      "context_target": "misafirler · gelmek",
+      "prompt_target": "Saat sekize kadar misafirler ___ olacak.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "gelmiş"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "By then it's already done.",
+        "Stem and -miş."
+      ],
+      "feedback_correct_en": "Gel + miş olacak: will have come.",
+      "feedback_wrong_en": "Look again at the form. Gel + miş olacak: will have come.",
+      "explanation_en": "Gel + miş olacak: will have come.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [
+        "tr:gelmek"
+      ],
+      "form_keys": [
+        "indicative.evidential_past.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "saat",
+          "sekiz",
+          "kadar",
+          "misafir",
+          "gelmek",
+          "tıraş olmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.16",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “It started to snow.”",
+      "context_target": "yağmak + başlamak",
+      "prompt_target": "Kar yağmak başladı.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Kar yağmaya başladı."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Başlamak goes with bana, sana.",
+        "Yağ- + -ma + -ya."
+      ],
+      "feedback_correct_en": "Başlamak wants -e: yağmaya başladı.",
+      "feedback_wrong_en": "Look again at the form. Başlamak wants -e: yağmaya başladı.",
+      "explanation_en": "Başlamak wants -e: yağmaya başladı.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.start"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kar",
+          "yağmak",
+          "başlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.17",
+      "type": "conjugate",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Just write your name here, please.” (to a friend) with yazmak: -ıver.",
+      "context_target": "sen · yazmak, quick and easy",
+      "prompt_target": "Adını buraya ___ lütfen.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "yazıver"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The stem, then the ending for “just, quickly”.",
+        "To a friend nothing more."
+      ],
+      "feedback_correct_en": "Yaz + ıver: yazıver.",
+      "feedback_wrong_en": "Look again at the form. Yaz + ıver: yazıver.",
+      "explanation_en": "Yaz + ıver: yazıver.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [
+        "tr:yazıvermek"
+      ],
+      "form_keys": [
+        "imperative.present.2sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ad",
+          "buraya",
+          "yazmak",
+          "lütfen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.18",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “We're about to have dinner.”",
+      "context_target": "biz · yemek",
+      "prompt_target": "Akşam yemeği yemek ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.18.option.01",
+          "text": "üzereyiz",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Üzere + y + iz."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.18.option.02",
+          "text": "üzereydik",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “we were about to”."
+        },
+        {
+          "id": "tr.b2.aspect_auxiliaries.exercise.18.option.03",
+          "text": "üzere",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The ending for “we” is missing."
+        }
+      ],
+      "accepted_answers": [
+        "üzereyiz"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It's now.",
+        "The ending says “we”."
+      ],
+      "feedback_correct_en": "Üzere + y + iz: üzereyiz.",
+      "feedback_wrong_en": "Look again at the form. Üzere + y + iz: üzereyiz.",
+      "explanation_en": "Üzere + y + iz: üzereyiz.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.about"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "akşam",
+          "öğle yemeği",
+          "yemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.19",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Say it with -ıp durmak: “I kept looking at the clock all day.”",
+      "context_target": "ben · bakmak + durmak",
+      "prompt_target": "Bütün gün saate baktım, baktım, baktım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Bütün gün saate bakıp durdum.",
+        "Saate bakıp durdum bütün gün."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Keep Bütün gün saate.",
+        "Then bak- + -ıp, and durmak with -dum."
+      ],
+      "feedback_correct_en": "Bütün gün saate + bakıp durdum.",
+      "feedback_wrong_en": "Look again at the form. Bütün gün saate + bakıp durdum.",
+      "explanation_en": "Bütün gün saate + bakıp durdum.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.keep"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bütün",
+          "gün",
+          "saat",
+          "bakmak",
+          "durmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.20",
+      "type": "conjugate",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “By summer I'll have learned Turkish.” with öğrenmek: one word before olacağım.",
+      "context_target": "ben · öğrenmek",
+      "prompt_target": "Yaza kadar Türkçe ___ olacağım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "öğrenmiş"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "By then it's already done.",
+        "Stem and -miş."
+      ],
+      "feedback_correct_en": "Öğren + miş olacağım: I'll have learned.",
+      "feedback_wrong_en": "Look again at the form. Öğren + miş olacağım: I'll have learned.",
+      "explanation_en": "Öğren + miş olacağım: I'll have learned.",
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [
+        "tr:öğrenmek"
+      ],
+      "form_keys": [
+        "indicative.evidential_past.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yaz",
+          "kadar",
+          "türkçe",
+          "öğrenmek",
+          "tıraş olmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write one thing you started to do this year, and one you go on doing.",
+      "context_target": "",
+      "prompt_target": "Bu yıl ___ başladım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "-meye başladım",
+        "-meye devam ediyorum"
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Bu yıl yüzmeye başladım. Türkçe öğrenmeye devam ediyorum.",
+      "rubric": {
+        "criteria_en": [
+          "Before başlamak and devam etmek the verb ends in -meye or -maya.",
+          "The person is on the second word."
+        ]
+      },
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.prod",
+        "tr.b2.aspect_auxiliaries.skill.start"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "yıl",
+          "yüzme",
+          "başlamak",
+          "türkçe",
+          "öğrenmek",
+          "devam",
+          "acele etmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.b2.aspect_auxiliaries.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write one thing somebody keeps doing, and one thing you'll have done by tonight.",
+      "context_target": "",
+      "prompt_target": "___ duruyor. Akşama kadar ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "-ip duruyor",
+        "-miş olacağım"
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Komşum her gece şarkı söyleyip duruyor. Akşama kadar evi temizlemiş olacağım.",
+      "rubric": {
+        "criteria_en": [
+          "Before durmak the verb ends in -ip.",
+          "Before olacağım it ends in -miş."
+        ]
+      },
+      "skill_ids": [
+        "tr.b2.aspect_auxiliaries.skill.prod",
+        "tr.b2.aspect_auxiliaries.skill.quick"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "komşu",
+          "her",
+          "gece",
+          "şarkı",
+          "şarkı söylemek",
+          "durmak",
+          "akşam",
+          "kadar",
+          "ev",
+          "temizlemek",
+          "tıraş olmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "acele etmek",
+      "açmak",
+      "ad",
+      "ağlamak",
+      "akşam",
+      "almak",
+      "ama",
+      "arkadaş",
+      "ay",
+      "aynı",
+      "bakmak",
+      "başlamak",
+      "bebek",
+      "beş",
+      "bırakmak",
+      "bir",
+      "bitirmek",
+      "bitmek",
+      "bu",
+      "buraya",
+      "bütün",
+      "cep telefonu",
+      "çabuk",
+      "çalışma",
+      "çalmak",
+      "çanta",
+      "çıkmak",
+      "çocuk",
+      "çok",
+      "dakika",
+      "ders kitabı",
+      "devam",
+      "dışarı",
+      "durmak",
+      "dün",
+      "et",
+      "ev",
+      "film",
+      "gece",
+      "geçen",
+      "gelmek",
+      "gülmek",
+      "gün",
+      "her",
+      "herkes",
+      "içmek",
+      "ilk",
+      "iş",
+      "italyanca",
+      "iyi",
+      "kadar",
+      "kalkmak",
+      "kar",
+      "komşu",
+      "koşmak",
+      "lütfen",
+      "mesaj",
+      "misafir",
+      "okuma",
+      "ona",
+      "otobüs",
+      "ödev",
+      "öğle yemeği",
+      "öğrenmek",
+      "pencere",
+      "saat",
+      "sağ ol",
+      "sekiz",
+      "sonra",
+      "sormak",
+      "soru",
+      "su",
+      "şarkı",
+      "şarkı söylemek",
+      "şey",
+      "şu",
+      "şuna",
+      "tamam",
+      "telefon",
+      "temizlemek",
+      "tıraş olmak",
+      "tren",
+      "türkçe",
+      "uyumak",
+      "üç",
+      "var",
+      "yağmak",
+      "yağmur",
+      "yardım",
+      "yarın",
+      "yaz",
+      "yazmak",
+      "yemek",
+      "yıl",
+      "yüzme"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Can",
+      "Murat",
+      "İzmir"
+    ],
+    "grammar_only_tokens": [
+      "üzere",
+      "üzereyim",
+      "üzereyiz",
+      "üzereydi",
+      "üzereydim",
+      "üzereydik",
+      "öksürüp"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "B2",
+    "maximum_sentence_length_observed": 6,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a form builder written apart from the lesson; every word was rebuilt from its dictionary word in the reviewed A1 and A2 list, suffix by suffix, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

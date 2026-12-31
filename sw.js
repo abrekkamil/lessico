@@ -1,7 +1,7 @@
 // Cache the shell so the app opens with no signal. The collection itself
 // lives in IndexedDB, not here.
-const CACHE = 'lessico-v109';
-const GRAMMAR_ASSET_VERSION = 26;
+const CACHE = 'lessico-v110';
+const GRAMMAR_ASSET_VERSION = 27;
 const grammarAsset = file => `./grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg',
                './reading/it.json', './reading/tr.json', grammarAsset('index.json'),

@@ -1017,7 +1017,7 @@
     {
      "id": "tr.glance.back_then",
      "title_en": "Back then, and if it were so",
-     "title_target": "-iyordu, -mişti, -irdi, -se",
+     "title_target": "-iyordu, -mişti, -irdi, -ecekti, -se",
      "note_en": "All for ben. The last letter is the person: -m, -n, –, -k, -niz.",
      "columns": [
       {
@@ -1056,6 +1056,22 @@
          "cells": [
           "gel{irdi}m",
           "gel{mez}dim"
+         ]
+        },
+        {
+         "label": "-ecekti",
+         "en": "was going to",
+         "cells": [
+          "gel{ecekti}m",
+          "gel{me}yecektim"
+         ]
+        },
+        {
+         "label": "-meliydi",
+         "en": "should have done",
+         "cells": [
+          "gel{meliydi}m",
+          "gel{me}meliydim"
          ]
         },
         {
@@ -1176,6 +1192,46 @@
          "cells": [
           "gel{diği}",
           "yap{tığı}"
+         ]
+        },
+        {
+         "label": "-eceği",
+         "en": "that he will",
+         "cells": [
+          "gel{eceği}",
+          "yap{acağı}"
+         ]
+        },
+        {
+         "label": "-mesi",
+         "en": "his doing, that he does",
+         "cells": [
+          "gel{mesi}",
+          "yap{ması}"
+         ]
+        },
+        {
+         "label": "-diği için",
+         "en": "because he does, did",
+         "cells": [
+          "gel{diği için}",
+          "yap{tığı için}"
+         ]
+        },
+        {
+         "label": "-diği hâlde",
+         "en": "although he does, did",
+         "cells": [
+          "gel{diği hâlde}",
+          "yap{tığı hâlde}"
+         ]
+        },
+        {
+         "label": "-mesine rağmen",
+         "en": "although he does, did",
+         "cells": [
+          "gel{mesine rağmen}",
+          "yap{masına rağmen}"
          ]
         }
        ]
@@ -10156,6 +10212,1452 @@
          }
         ],
         "en": "I'm talking to my mother"
+       }
+      ]
+     }
+    ],
+    "tr.b2.participles.ecek": [
+     {
+      "id": "tr.ecek.build",
+      "title_en": "Piece by piece",
+      "title_target": "gideceğim yer",
+      "steps": [
+       0,
+       1
+      ],
+      "columns": [
+       {
+        "head": "to …",
+        "sub": "no person",
+        "tone": "green"
+       },
+       {
+        "head": "that I'll …",
+        "sub": "ben",
+        "tone": "blue"
+       },
+       {
+        "head": "that he'll …",
+        "sub": "o",
+        "tone": "blue"
+       }
+      ],
+      "rows": [
+       {
+        "label": "yapmak",
+        "en": "do",
+        "cells": [
+         "yap{green:acak}",
+         "yap{green:acağ}{ım}",
+         "yap{green:acağ}{ı}"
+        ]
+       },
+       {
+        "label": "içmek",
+        "en": "drink",
+        "cells": [
+         "iç{green:ecek}",
+         "iç{green:eceğ}{im}",
+         "iç{green:eceğ}{i}"
+        ]
+       },
+       {
+        "label": "yemek",
+        "en": "eat",
+        "cells": [
+         "yi{amber:y}{green:ecek}",
+         "yi{amber:y}{green:eceğ}{im}",
+         "yi{amber:y}{green:eceğ}{i}"
+        ]
+       },
+       {
+        "label": "gitmek",
+        "en": "go",
+        "cells": [
+         "gid{green:ecek}",
+         "gid{green:eceğ}{im}",
+         "gid{green:eceğ}{i}"
+        ]
+       }
+      ],
+      "note_en": "Green: what is still to come; k is ğ before a vowel. Blue: who. Amber: y after a vowel."
+     },
+     {
+      "id": "tr.ecek.sentence",
+      "kind": "strips",
+      "title_en": "In a sentence",
+      "title_target": "Trenin ne zaman geleceğini bilmiyorum",
+      "steps": [
+       2,
+       3
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "who"
+       },
+       {
+        "tone": "amber",
+        "en": "question word"
+       },
+       {
+        "tone": "green",
+        "en": "what will happen"
+       },
+       {
+        "tone": "orange",
+        "en": "main words"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Trenin",
+          "tone": "blue"
+         },
+         {
+          "t": "ne zaman",
+          "tone": "amber"
+         },
+         {
+          "t": "geleceğini",
+          "tone": "green"
+         },
+         {
+          "t": "bilmiyorum.",
+          "tone": "orange"
+         }
+        ],
+        "en": "I don't know when the train will come"
+       },
+       {
+        "parts": [
+         {
+          "t": "Selin'in",
+          "tone": "blue"
+         },
+         {
+          "t": "kazanacağından",
+          "tone": "green"
+         },
+         {
+          "t": "eminim.",
+          "tone": "orange"
+         }
+        ],
+        "en": "I'm sure that Selin will win"
+       },
+       {
+        "parts": [
+         {
+          "t": "Yağmur",
+          "tone": "blue"
+         },
+         {
+          "t": "yağacağını",
+          "tone": "green"
+         },
+         {
+          "t": "söylediler.",
+          "tone": "orange"
+         }
+        ],
+        "en": "They said that it would rain"
+       }
+      ]
+     }
+    ],
+    "tr.b2.nominalization.advanced": [
+     {
+      "id": "tr.mesi.build",
+      "title_en": "Piece by piece",
+      "title_target": "gelmeni istiyorum",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "me to …",
+        "sub": "ben",
+        "tone": "blue"
+       },
+       {
+        "head": "you to …",
+        "sub": "sen",
+        "tone": "blue"
+       },
+       {
+        "head": "him, her to …",
+        "sub": "o",
+        "tone": "blue"
+       }
+      ],
+      "rows": [
+       {
+        "label": "gelmek",
+        "en": "come",
+        "cells": [
+         "gel{green:me}{m}{red:i}",
+         "gel{green:me}{n}{red:i}",
+         "gel{green:me}{si}{red:ni}"
+        ]
+       },
+       {
+        "label": "kalmak",
+        "en": "stay",
+        "cells": [
+         "kal{green:ma}{m}{red:ı}",
+         "kal{green:ma}{n}{red:ı}",
+         "kal{green:ma}{sı}{red:nı}"
+        ]
+       },
+       {
+        "label": "okumak",
+        "en": "read",
+        "cells": [
+         "oku{green:ma}{m}{red:ı}",
+         "oku{green:ma}{n}{red:ı}",
+         "oku{green:ma}{sı}{red:nı}"
+        ]
+       }
+      ],
+      "note_en": "Green: the verb as a noun (not “not”!). Blue: who. Red: the -i of istemek; gerek and lazım have none."
+     },
+     {
+      "id": "tr.mesi.sentence",
+      "kind": "strips",
+      "title_en": "In a sentence",
+      "title_target": "Ali'nin gelmesini istiyoruz",
+      "steps": [
+       1,
+       2,
+       3
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "who does it"
+       },
+       {
+        "tone": "green",
+        "en": "what"
+       },
+       {
+        "tone": "orange",
+        "en": "main words"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Ali'nin",
+          "tone": "blue"
+         },
+         {
+          "t": "gelmesini",
+          "tone": "green"
+         },
+         {
+          "t": "istiyoruz.",
+          "tone": "orange"
+         }
+        ],
+        "en": "We want Ali to come"
+       },
+       {
+        "parts": [
+         {
+          "t": "Erken yatman",
+          "tone": "green"
+         },
+         {
+          "t": "gerek.",
+          "tone": "orange"
+         }
+        ],
+        "en": "You need to go to bed early"
+       },
+       {
+        "parts": [
+         {
+          "t": "Yağmurun",
+          "tone": "blue"
+         },
+         {
+          "t": "durmasını",
+          "tone": "green"
+         },
+         {
+          "t": "bekliyoruz.",
+          "tone": "orange"
+         }
+        ],
+        "en": "We're waiting for the rain to stop"
+       }
+      ]
+     }
+    ],
+    "tr.b2.reporting.advanced": [
+     {
+      "id": "tr.said.build",
+      "title_en": "News, order, question",
+      "title_target": "gelmemi söyledi",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "said that I …",
+        "sub": "söyledi",
+        "tone": "green"
+       },
+       {
+        "head": "told me to …",
+        "sub": "söyledi",
+        "tone": "amber"
+       },
+       {
+        "head": "asked if I …",
+        "sub": "sordu",
+        "tone": "red"
+       }
+      ],
+      "rows": [
+       {
+        "label": "gelmek",
+        "en": "come",
+        "cells": [
+         "gel{green:diğ}{im}i",
+         "gel{amber:me}{m}i",
+         "gel{red:ip} gel{red:me}{green:diğ}{im}i"
+        ]
+       },
+       {
+        "label": "yemek",
+        "en": "eat",
+        "cells": [
+         "ye{green:diğ}{im}i",
+         "ye{amber:me}{m}i",
+         "yi{red:yip} ye{red:me}{green:diğ}{im}i"
+        ]
+       },
+       {
+        "label": "uyumak",
+        "en": "sleep",
+        "cells": [
+         "uyu{green:duğ}{um}u",
+         "uyu{amber:ma}{m}ı",
+         "uyu{red:yup} uyu{red:ma}{green:dığ}{ım}ı"
+        ]
+       }
+      ],
+      "note_en": "Green: news. Amber: an order. Red: a yes-or-no question says the verb twice. Blue: who."
+     },
+     {
+      "id": "tr.said.sentence",
+      "kind": "strips",
+      "title_en": "In a sentence",
+      "title_target": "Otelde oda olup olmadığını sorduk",
+      "steps": [
+       1,
+       2,
+       3
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "who"
+       },
+       {
+        "tone": "green",
+        "en": "what was said"
+       },
+       {
+        "tone": "orange",
+        "en": "main verb"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Doktor",
+          "tone": "blue"
+         },
+         {
+          "t": "su içmemi",
+          "tone": "green"
+         },
+         {
+          "t": "söyledi.",
+          "tone": "orange"
+         }
+        ],
+        "en": "The doctor told me to drink water"
+       },
+       {
+        "parts": [
+         {
+          "t": "Otelde oda olup olmadığını",
+          "tone": "green"
+         },
+         {
+          "t": "sorduk.",
+          "tone": "orange"
+         }
+        ],
+        "en": "We asked if there was a room at the hotel"
+       },
+       {
+        "parts": [
+         {
+          "t": "Ali'nin",
+          "tone": "blue"
+         },
+         {
+          "t": "dediğine göre",
+          "tone": "orange"
+         },
+         {
+          "t": "sınav zormuş.",
+          "tone": "green"
+         }
+        ],
+        "en": "According to Ali, the exam was hard"
+       }
+      ]
+     }
+    ],
+    "tr.b2.concessives": [
+     {
+      "id": "tr.although.build",
+      "title_en": "Three ways",
+      "title_target": "yağmasına rağmen, yağdığı hâlde, yağsa da",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "although I …",
+        "sub": "-meme rağmen",
+        "tone": "green"
+       },
+       {
+        "head": "although I …",
+        "sub": "-diğim hâlde",
+        "tone": "amber"
+       },
+       {
+        "head": "even if I …",
+        "sub": "-sem de",
+        "tone": "red"
+       }
+      ],
+      "rows": [
+       {
+        "label": "gitmek",
+        "en": "go",
+        "cells": [
+         "git{green:me}{m}{green:e rağmen}",
+         "git{amber:tiğ}{im}{amber: hâlde}",
+         "git{red:se}{m}{red: de}"
+        ]
+       },
+       {
+        "label": "aramak",
+        "en": "call",
+        "cells": [
+         "ara{green:ma}{m}{green:a rağmen}",
+         "ara{amber:dığ}{ım}{amber: hâlde}",
+         "ara{red:sa}{m}{red: da}"
+        ]
+       },
+       {
+        "label": "bilmek",
+        "en": "know",
+        "cells": [
+         "bil{green:me}{m}{green:e rağmen}",
+         "bil{amber:diğ}{im}{amber: hâlde}",
+         "bil{red:se}{m}{red: de}"
+        ]
+       }
+      ],
+      "note_en": "Green and amber: it's really so. Red: only maybe. Blue: who."
+     },
+     {
+      "id": "tr.although.sentence",
+      "kind": "strips",
+      "title_en": "In a sentence",
+      "title_target": "Ne olursa olsun seni bırakmam",
+      "steps": [
+       1,
+       2,
+       3
+      ],
+      "legend": [
+       {
+        "tone": "green",
+        "en": "what is in the way"
+       },
+       {
+        "tone": "orange",
+        "en": "what happens all the same"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Yağmur yağdığı hâlde",
+          "tone": "green"
+         },
+         {
+          "t": "yürüdük.",
+          "tone": "orange"
+         }
+        ],
+        "en": "Although it was raining, we walked"
+       },
+       {
+        "parts": [
+         {
+          "t": "Pahalı olsa bile",
+          "tone": "green"
+         },
+         {
+          "t": "alacağım.",
+          "tone": "orange"
+         }
+        ],
+        "en": "Even if it's expensive, I'll buy it"
+       },
+       {
+        "parts": [
+         {
+          "t": "Ne olursa olsun",
+          "tone": "green"
+         },
+         {
+          "t": "gideceğiz.",
+          "tone": "orange"
+         }
+        ],
+        "en": "Whatever happens, we'll go"
+       }
+      ]
+     }
+    ],
+    "tr.b2.voice.chains": [
+     {
+      "id": "tr.chain.build",
+      "title_en": "Piece by piece",
+      "title_target": "uyandırıldım",
+      "steps": [
+       1,
+       2,
+       3
+      ],
+      "columns": [
+       {
+        "head": "be made to …",
+        "sub": "-tır + -ıl",
+        "tone": "red"
+       },
+       {
+        "head": "can't be …",
+        "sub": "+ -amaz",
+        "tone": "blue"
+       }
+      ],
+      "rows": [
+       {
+        "label": "uyanmak",
+        "en": "wake up",
+        "cells": [
+         "uyan{green:dır}{red:ıl}mak",
+         "uyan{green:dır}{red:ıl}{amaz}"
+        ]
+       },
+       {
+        "label": "uyumak",
+        "en": "sleep",
+        "cells": [
+         "uyu{green:t}{red:ul}mak",
+         "uyu{green:t}{red:ul}{amaz}"
+        ]
+       },
+       {
+        "label": "değişmek",
+        "en": "change",
+        "cells": [
+         "değiş{green:tir}{red:il}mek",
+         "değiş{green:tir}{red:il}{emez}"
+        ]
+       },
+       {
+        "label": "tanışmak",
+        "en": "meet",
+        "cells": [
+         "tan{amber:ış}{green:tır}{red:ıl}mak",
+         "tan{amber:ış}{green:tır}{red:ıl}{amaz}"
+        ]
+       }
+      ],
+      "note_en": "Amber: each other. Green: make. Red: be done. Blue: can't. Always in this order."
+     },
+     {
+      "id": "tr.chain.sentence",
+      "kind": "strips",
+      "title_en": "In a sentence",
+      "title_target": "Bu köprü ünlü bir mimar tarafından yapıldı",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "what"
+       },
+       {
+        "tone": "amber",
+        "en": "by whom, with whom"
+       },
+       {
+        "tone": "green",
+        "en": "what was done"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Mektup",
+          "tone": "blue"
+         },
+         {
+          "t": "annem tarafından",
+          "tone": "amber"
+         },
+         {
+          "t": "yazıldı.",
+          "tone": "green"
+         }
+        ],
+        "en": "The letter was written by my mother"
+       },
+       {
+        "parts": [
+         {
+          "t": "Yeni öğretmenle",
+          "tone": "amber"
+         },
+         {
+          "t": "tanıştırıldık.",
+          "tone": "green"
+         }
+        ],
+        "en": "We were introduced to the new teacher"
+       },
+       {
+        "parts": [
+         {
+          "t": "Bu ürün",
+          "tone": "blue"
+         },
+         {
+          "t": "değiştirilemez.",
+          "tone": "green"
+         }
+        ],
+        "en": "This product can't be exchanged"
+       }
+      ]
+     }
+    ],
+    "tr.b2.modality_evidentiality": [
+     {
+      "id": "tr.modal.build",
+      "title_en": "Piece by piece",
+      "title_target": "arayacaktım, söylemeliydin",
+      "steps": [
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "I was going to …",
+        "sub": "-ecekti + ben",
+        "tone": "green"
+       },
+       {
+        "head": "I should have …",
+        "sub": "-meliydi + ben",
+        "tone": "amber"
+       },
+       {
+        "head": "he has surely …",
+        "sub": "-miştir",
+        "tone": "red"
+       }
+      ],
+      "rows": [
+       {
+        "label": "gitmek",
+        "en": "go",
+        "cells": [
+         "gid{green:ecek}ti{m}",
+         "git{amber:meli}ydi{m}",
+         "git{red:miş}{red:tir}"
+        ]
+       },
+       {
+        "label": "almak",
+        "en": "buy",
+        "cells": [
+         "al{green:acak}tı{m}",
+         "al{amber:malı}ydı{m}",
+         "al{red:mış}{red:tır}"
+        ]
+       },
+       {
+        "label": "içmek",
+        "en": "drink",
+        "cells": [
+         "iç{green:ecek}ti{m}",
+         "iç{amber:meli}ydi{m}",
+         "iç{red:miş}{red:tir}"
+        ]
+       },
+       {
+        "label": "yapmak",
+        "en": "do",
+        "cells": [
+         "yap{green:acak}tı{m}",
+         "yap{amber:malı}ydı{m}",
+         "yap{red:mış}{red:tır}"
+        ]
+       }
+      ],
+      "note_en": "Green: later. Amber: must. -di puts them in the past. Blue: who, always last."
+     },
+     {
+      "id": "tr.modal.sentence",
+      "kind": "strips",
+      "title_en": "What you see, what you guess",
+      "title_target": "Işıklar açık, Ali evde olmalı",
+      "steps": [
+       0,
+       1,
+       3
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "what you see or know"
+       },
+       {
+        "tone": "green",
+        "en": "the verb"
+       },
+       {
+        "tone": "orange",
+        "en": "how sure, how strong"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Yerler ıslak,",
+          "tone": "blue"
+         },
+         {
+          "t": "yağmur yağmış",
+          "tone": "green"
+         },
+         {
+          "t": "olmalı.",
+          "tone": "orange"
+         }
+        ],
+        "en": "The ground is wet; it must have rained"
+       },
+       {
+        "parts": [
+         {
+          "t": "Yarın erken",
+          "tone": "blue"
+         },
+         {
+          "t": "kalkmak",
+          "tone": "green"
+         },
+         {
+          "t": "zorundayım.",
+          "tone": "orange"
+         }
+        ],
+        "en": "I have to get up early tomorrow"
+       },
+       {
+        "parts": [
+         {
+          "t": "Bugün",
+          "tone": "blue"
+         },
+         {
+          "t": "gelmesen",
+          "tone": "green"
+         },
+         {
+          "t": "de olur.",
+          "tone": "orange"
+         }
+        ],
+        "en": "It's fine if you don't come today"
+       }
+      ]
+     }
+    ],
+    "tr.b2.aspect_auxiliaries": [
+     {
+      "id": "tr.aspect.build",
+      "title_en": "The first word",
+      "title_target": "yağmaya, yağıp, yağmak",
+      "steps": [
+       0,
+       1,
+       2
+      ],
+      "columns": [
+       {
+        "head": "start, go on",
+        "sub": "+ başlamak",
+        "tone": "green"
+       },
+       {
+        "head": "keep …",
+        "sub": "+ durmak",
+        "tone": "amber"
+       },
+       {
+        "head": "about to",
+        "sub": "+ üzere",
+        "tone": "red"
+       }
+      ],
+      "rows": [
+       {
+        "label": "sormak",
+        "en": "ask",
+        "cells": [
+         "sor{green:maya}",
+         "sor{amber:up}",
+         "sor{red:mak}"
+        ]
+       },
+       {
+        "label": "okumak",
+        "en": "read",
+        "cells": [
+         "oku{green:maya}",
+         "oku{amber:yup}",
+         "oku{red:mak}"
+        ]
+       },
+       {
+        "label": "gülmek",
+        "en": "laugh",
+        "cells": [
+         "gül{green:meye}",
+         "gül{amber:üp}",
+         "gül{red:mek}"
+        ]
+       },
+       {
+        "label": "çalmak",
+        "en": "ring",
+        "cells": [
+         "çal{green:maya}",
+         "çal{amber:ıp}",
+         "çal{red:mak}"
+        ]
+       }
+      ],
+      "note_en": "The second word takes the time and the person: sormaya başladım, sorup duruyor, sormak üzereydik."
+     },
+     {
+      "id": "tr.aspect.sentence",
+      "kind": "strips",
+      "title_en": "In a sentence",
+      "title_target": "Akşama kadar ödevimi bitirmiş olacağım",
+      "steps": [
+       1,
+       2,
+       3
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "who, when"
+       },
+       {
+        "tone": "green",
+        "en": "what"
+       },
+       {
+        "tone": "orange",
+        "en": "how: again, soon, done"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Çocuk",
+          "tone": "blue"
+         },
+         {
+          "t": "aynı şeyi sorup",
+          "tone": "green"
+         },
+         {
+          "t": "duruyor.",
+          "tone": "orange"
+         }
+        ],
+        "en": "The child keeps asking the same thing"
+       },
+       {
+        "parts": [
+         {
+          "t": "Tren",
+          "tone": "blue"
+         },
+         {
+          "t": "kalkmak",
+          "tone": "green"
+         },
+         {
+          "t": "üzere.",
+          "tone": "orange"
+         }
+        ],
+        "en": "The train is about to leave"
+       },
+       {
+        "parts": [
+         {
+          "t": "Akşama kadar",
+          "tone": "blue"
+         },
+         {
+          "t": "ödevimi bitirmiş",
+          "tone": "green"
+         },
+         {
+          "t": "olacağım.",
+          "tone": "orange"
+         }
+        ],
+        "en": "I'll have finished my homework by evening"
+       }
+      ]
+     }
+    ],
+    "tr.b2.information_structure.advanced": [
+     {
+      "id": "tr.topic.two",
+      "kind": "strips",
+      "title_en": "Two people side by side",
+      "title_target": "Ben çay içerim, eşim ise kahve",
+      "steps": [
+       0,
+       1
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "the first one"
+       },
+       {
+        "tone": "green",
+        "en": "the other one"
+       },
+       {
+        "tone": "orange",
+        "en": "ise"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Ben çay içerim,",
+          "tone": "blue"
+         },
+         {
+          "t": "eşim",
+          "tone": "green"
+         },
+         {
+          "t": "ise",
+          "tone": "orange"
+         },
+         {
+          "t": "kahve.",
+          "tone": "green"
+         }
+        ],
+        "en": "I drink tea; my wife, though, drinks coffee"
+       },
+       {
+        "parts": [
+         {
+          "t": "Ankara'da kar var,",
+          "tone": "blue"
+         },
+         {
+          "t": "İzmir'de",
+          "tone": "green"
+         },
+         {
+          "t": "ise",
+          "tone": "orange"
+         },
+         {
+          "t": "güneş.",
+          "tone": "green"
+         }
+        ],
+        "en": "There's snow in Ankara, but sun in İzmir"
+       },
+       {
+        "parts": [
+         {
+          "t": "Pastayı ben yaptım,",
+          "tone": "blue"
+         },
+         {
+          "t": "çayı Elif.",
+          "tone": "green"
+         }
+        ],
+        "en": "I made the cake, and Elif the tea"
+       }
+      ]
+     },
+     {
+      "id": "tr.topic.small",
+      "kind": "strips",
+      "title_en": "The small word and its word",
+      "title_target": "Çocuklar bile biliyor",
+      "steps": [
+       2,
+       3
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "the word it is about"
+       },
+       {
+        "tone": "orange",
+        "en": "the small word"
+       },
+       {
+        "tone": "green",
+        "en": "the rest"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Seni",
+          "tone": "green"
+         },
+         {
+          "t": "dün",
+          "tone": "blue"
+         },
+         {
+          "t": "de",
+          "tone": "orange"
+         },
+         {
+          "t": "aradım.",
+          "tone": "green"
+         }
+        ],
+        "en": "I called you yesterday too"
+       },
+       {
+        "parts": [
+         {
+          "t": "Bunu",
+          "tone": "green"
+         },
+         {
+          "t": "çocuklar",
+          "tone": "blue"
+         },
+         {
+          "t": "bile",
+          "tone": "orange"
+         },
+         {
+          "t": "biliyor.",
+          "tone": "green"
+         }
+        ],
+        "en": "Even children know this"
+       },
+       {
+        "parts": [
+         {
+          "t": "Paraya",
+          "tone": "blue"
+         },
+         {
+          "t": "gelince,",
+          "tone": "orange"
+         },
+         {
+          "t": "hiç sorun değil.",
+          "tone": "green"
+         }
+        ],
+        "en": "As for the money, it's no problem at all"
+       },
+       {
+        "parts": [
+         {
+          "t": "Yarın",
+          "tone": "blue"
+         },
+         {
+          "t": "mı?",
+          "tone": "orange"
+         },
+         {
+          "t": "Evdeyim.",
+          "tone": "green"
+         }
+        ],
+        "en": "Tomorrow? I'm at home"
+       }
+      ]
+     }
+    ],
+    "tr.b2.register.formality": [
+     {
+      "id": "tr.formal.build",
+      "title_en": "Piece by piece",
+      "title_target": "açılmaktadır",
+      "steps": [
+       0,
+       2,
+       3
+      ],
+      "columns": [
+       {
+        "head": "it is …",
+        "sub": "-mektedir",
+        "tone": "green"
+       },
+       {
+        "head": "please …",
+        "sub": "-iniz",
+        "tone": "amber"
+       },
+       {
+        "head": "we ask you to …",
+        "sub": "rica ederiz",
+        "tone": "blue"
+       }
+      ],
+      "rows": [
+       {
+        "label": "yapmak",
+        "en": "do",
+        "cells": [
+         "yap{red:ıl}{green:maktadır}",
+         "yap{amber:ınız}",
+         "yap{ma}{nız}{ı}"
+        ]
+       },
+       {
+        "label": "açmak",
+        "en": "open",
+        "cells": [
+         "aç{red:ıl}{green:maktadır}",
+         "aç{amber:ınız}",
+         "aç{ma}{nız}{ı}"
+        ]
+       },
+       {
+        "label": "vermek",
+        "en": "give",
+        "cells": [
+         "ver{red:il}{green:mektedir}",
+         "ver{amber:iniz}",
+         "ver{me}{niz}{i}"
+        ]
+       },
+       {
+        "label": "içmek",
+        "en": "drink",
+        "cells": [
+         "iç{red:il}{green:mektedir}",
+         "iç{amber:iniz}",
+         "iç{me}{niz}{i}"
+        ]
+       }
+      ],
+      "note_en": "Red: be done. Green: the formal present. Amber: a polite “do!”. Blue: your doing it."
+     },
+     {
+      "id": "tr.formal.sentence",
+      "kind": "strips",
+      "title_en": "Read a sign",
+      "title_target": "Ödemenin bugün yapılması gerekmektedir",
+      "steps": [
+       1,
+       2,
+       3
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "what it is about"
+       },
+       {
+        "tone": "green",
+        "en": "what is done"
+       },
+       {
+        "tone": "orange",
+        "en": "the rule, the link"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Kar nedeniyle",
+          "tone": "orange"
+         },
+         {
+          "t": "okullar",
+          "tone": "blue"
+         },
+         {
+          "t": "kapalıdır.",
+          "tone": "green"
+         }
+        ],
+        "en": "The schools are closed because of snow"
+       },
+       {
+        "parts": [
+         {
+          "t": "Bu formu",
+          "tone": "blue"
+         },
+         {
+          "t": "doldurmanızı",
+          "tone": "green"
+         },
+         {
+          "t": "rica ederiz.",
+          "tone": "orange"
+         }
+        ],
+        "en": "We kindly ask you to fill in this form"
+       },
+       {
+        "parts": [
+         {
+          "t": "Ödemenin",
+          "tone": "blue"
+         },
+         {
+          "t": "bugün yapılması",
+          "tone": "green"
+         },
+         {
+          "t": "gerekmektedir.",
+          "tone": "orange"
+         }
+        ],
+        "en": "The payment must be made today"
+       }
+      ]
+     }
+    ],
+    "tr.b2.complex_clause_integration": [
+     {
+      "id": "tr.long.groups",
+      "kind": "strips",
+      "title_en": "Find the groups",
+      "title_target": "Dün tanıştığım kadın bizi evine davet etti",
+      "steps": [
+       0,
+       1
+      ],
+      "legend": [
+       {
+        "tone": "blue",
+        "en": "which one?"
+       },
+       {
+        "tone": "green",
+        "en": "the noun"
+       },
+       {
+        "tone": "orange",
+        "en": "the main verb"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Dün tanıştığım",
+          "tone": "blue"
+         },
+         {
+          "t": "kadın",
+          "tone": "green"
+         },
+         {
+          "t": "bizi davet etti.",
+          "tone": "orange"
+         }
+        ],
+        "en": "The woman I met yesterday invited us"
+       },
+       {
+        "parts": [
+         {
+          "t": "Aldığım",
+          "tone": "blue"
+         },
+         {
+          "t": "kitabı",
+          "tone": "green"
+         },
+         {
+          "t": "sana vereceğim.",
+          "tone": "orange"
+         }
+        ],
+        "en": "I'll give you the book that I bought"
+       },
+       {
+        "parts": [
+         {
+          "t": "Kapıda bekleyen",
+          "tone": "blue"
+         },
+         {
+          "t": "adamı",
+          "tone": "green"
+         },
+         {
+          "t": "tanımıyorum.",
+          "tone": "orange"
+         }
+        ],
+        "en": "I don't know the man who is waiting at the door"
+       }
+      ]
+     },
+     {
+      "id": "tr.long.why",
+      "kind": "strips",
+      "title_en": "Reason, what, who says it",
+      "title_target": "Hasta olduğu için gelemeyeceğini söyledi",
+      "steps": [
+       2,
+       3
+      ],
+      "legend": [
+       {
+        "tone": "amber",
+        "en": "why, when, although"
+       },
+       {
+        "tone": "green",
+        "en": "what"
+       },
+       {
+        "tone": "orange",
+        "en": "the main verb"
+       }
+      ],
+      "strips": [
+       {
+        "parts": [
+         {
+          "t": "Hasta olduğu için",
+          "tone": "amber"
+         },
+         {
+          "t": "gelemeyeceğini",
+          "tone": "green"
+         },
+         {
+          "t": "söyledi.",
+          "tone": "orange"
+         }
+        ],
+        "en": "He said that he couldn't come because he was ill"
+       },
+       {
+        "parts": [
+         {
+          "t": "Çok aramama rağmen",
+          "tone": "amber"
+         },
+         {
+          "t": "anahtarı",
+          "tone": "green"
+         },
+         {
+          "t": "bulamadım.",
+          "tone": "orange"
+         }
+        ],
+        "en": "Although I searched a lot, I couldn't find the key"
+       },
+       {
+        "parts": [
+         {
+          "t": "Eve gelince",
+          "tone": "amber"
+         },
+         {
+          "t": "yapacağım ilk şey",
+          "tone": "green"
+         },
+         {
+          "t": "uyumak.",
+          "tone": "orange"
+         }
+        ],
+        "en": "The first thing I'll do when I come home is sleep"
        }
       ]
      }

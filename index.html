@@ -12032,7 +12032,7 @@ function wordsToUse(n = USE_WORDS) {
    everyday ones written for this), the grammar exercises and the texts. */
 const SAY_BEYOND = 99;                     // a form no lesson teaches
 // by the number of words: the lesson from which a sentence is not too long
-const SAY_LENGTH = { tr: [1, 1, 1, 4, 12, 22, 29, 33, 38, 40, 50, 57], it: [1, 1, 1, 1, 5, 12, 22, 30, 42, 54] };
+const SAY_LENGTH = { tr: [1, 1, 1, 4, 12, 22, 29, 33, 38, 40, 50, 57, 64], it: [1, 1, 1, 1, 5, 12, 22, 30, 42, 54] };
 const sayLong = (lang, n) => SAY_LENGTH[lang]?.[n] || SAY_BEYOND;
 /* The learner's level as a lesson's number: the last one learned. Without
    lessons (or with few, as when Grammar is removed) the words met say it. */
@@ -12047,9 +12047,11 @@ function sayLevel(lang = speechLang()) {
 /* ---- Turkish: a word is a root with endings, and each ending has its lesson */
 const TR_WORD = new Map(Object.entries({ bu: 7, şu: 7, o: 7, ben: 6, sen: 6, biz: 8, siz: 8, onlar: 8, bunlar: 8, şunlar: 8, değil: 11, kim: 13, ne: 13, hangi: 13, neden: 13, nasıl: 13, kaç: 13,
   nerede: 14, burada: 14, orada: 14, şurada: 14, var: 15, yok: 15, çünkü: 18, nereye: 24, nereden: 24, buraya: 22, oraya: 22, buradan: 23, oradan: 23, ile: 25, için: 22, kadar: 22, gibi: 16,
-  bana: 22, sana: 22, adın: 1, adım: 1, kişilik: 1, diliyorum: 18, ise: 99, ki: 99, diye: 60, keşke: 61, varken: 53, yokken: 53, eğer: 46, göre: 33, rağmen: 99, lazım: 41,
+  bana: 22, sana: 22, adın: 1, adım: 1, kişilik: 1, diliyorum: 18, ise: 71, bile: 67, ki: 99, diye: 60, keşke: 61, varken: 53, yokken: 53, eğer: 46, göre: 33, rağmen: 67, hâlde: 67, halde: 67, lazım: 41,
   vardı: 38, yoktu: 38, değildi: 38, değildim: 38, değildin: 38, değildik: 38, değildiniz: 38, varmış: 45, yokmuş: 45, varsa: 46, yoksa: 46,
-  bugünkü: 49, dünkü: 49, yarınki: 49, benimki: 49, seninki: 49, onunki: 49, bizimki: 49, sizinki: 49, onlarınki: 49 }));
+  bugünkü: 49, dünkü: 49, yarınki: 49, benimki: 49, seninki: 49, onunki: 49, bizimki: 49, sizinki: 49, onlarınki: 49,
+  zorunda: 69, zorundayım: 69, zorundasın: 69, zorundayız: 69, zorundasınız: 69, zorundalar: 69, zorundaydım: 69, zorundaydık: 69, zorundaydı: 69,
+  üzere: 70, üzereyim: 70, üzeresin: 70, üzereyiz: 70, üzereydim: 70, üzereydi: 70, üzereydik: 70, ancak: 72, ayrıca: 72, nedenle: 72, nedeniyle: 72, sayın: 72, rica: 72 }));
 const TR_PRONOUN = [[/^(?:ben|sen|on|biz|siz|onlar|bun|şun|bunlar|şunlar)(?:im|in|un|ın)$/, 16], [/^(?:ben|sen|on|biz|siz|onlar|bun|şun|bunlar|şunlar)[iuı]$/, 21],
   [/^(?:on|biz|siz|onlar|bun|şun|bunlar|şunlar)[ae]$/, 22], [/^(?:ben|sen|on|biz|siz|onlar|bun|şun)[dt][ae]$/, 14], [/^(?:ben|sen|on|biz|siz|onlar|bun|şun)[dt][ae]n$/, 23],
   [/^(?:benim|senin|onun|bizim|sizin|onlar|bunun|şunun)l[ae]$/, 25], [/^(?:kendi(?:m|n|si|leri)?|birbir(?:i|leri))(?:[mn]iz)?(?:[ynd]?[iıeu]|[nd]*[ed]en?|n?in|y?le)?$/, 48]];
@@ -12070,11 +12072,19 @@ const TR_VERB_ENDS = [[/^[ıiuü]?yor(?:um|sun|uz|sunuz|lar)?$/, 18], [/^m[ıiu�
   [/^(?:m[ae])?y?[ae]n(?:l[ae]r)?(?:[ıi]n?|[ae]|d[ae]n?|l[ae])?$/, 57],
   [/^(?:m[ae])?[dt][ıiuü](?:ğ[ıiuü](?:m|n|m[ıiuü]z|n[ıiuü]z)?|kl[ae]r[ıi])$/, 58],
   [/^(?:m[ae])?[dt][ıiuü](?:ğ[ıiuü](?:m|n|m[ıiuü]z|n[ıiuü]z)?|kl[ae]r[ıi])(?:n?[ıiuü]|n?[ae]|n?d[ae]n?)$/, 59],
-  [/^(?:[ıiuüae]?r|m[ae]z)(?:d[ıiuü](?:m|n|k|n[ıiuü]z)?|l[ae]rd[ıi])$/, 61], [/^(?:m[ae])?s[ae](?:m|n|k|n[ıi]z|l[ae]r|yd[ıi](?:m|n|k|n[ıi]z)?|l[ae]rd[ıi])?$/, 61]];
-// a piece between the stem and those endings: it is done · make somebody do it · each other
-const TR_VOICE = [[/^(?:[ıiuü]l|[ıiuü]?n)(?=.)/, 54], [/^(?:[dt][ıiuü]r|[ıiuü]r|[ıiuü]?t)(?=.)/, 55], [/^[ıiuü]?ş(?=.)/, 56]];
+  [/^(?:[ıiuüae]?r|m[ae]z)(?:d[ıiuü](?:m|n|k|n[ıiuü]z)?|l[ae]rd[ıi])$/, 61], [/^(?:m[ae])?s[ae](?:m|n|k|n[ıi]z|l[ae]r|yd[ıi](?:m|n|k|n[ıi]z)?|l[ae]rd[ıi])?$/, 61],
+  // let him, may it · that I will · I want you to · was going to, should have, surely has · it is done, on a sign
+  [/^(?:m[ae])?s[ıiuü]n(?:l[ae]r)?$/, 60], [/^(?:m[ae])?y?[ae]c[ae](?:ğ[ıi](?:m|n|m[ıi]z|n[ıi]z)?|kl[ae]r[ıi])(?:n?[ıi]|n?[ae]|n?d[ae]n?)?$/, 64],
+  [/^(?:m[ae])?m[ae](?:m|n|s[ıi]|m[ıi]z|n[ıi]z|l[ae]r[ıi])(?:n?[ıi]n?|n?[ae]|n?d[ae]n?)$/, 65],
+  [/^(?:m[ae])?y?[ae]c[ae]k(?:t[ıi](?:m|n|k|n[ıi]z|l[ae]r)?|l[ae]rd[ıi])$/, 69], [/^(?:m[ae])?m[ae]l[ıi](?:yd[ıi](?:m|n|k|n[ıi]z|l[ae]r)?|l[ae]rd[ıi])$/, 69],
+  [/^(?:m[ae])?m[ıiuü]şt[ıiuü]r(?:l[ae]r)?$/, 69], [/^(?:m[ae])?m[ae]kt[ae](?:d[ıi]r(?:l[ae]r)?|y[ıi][mz]|s[ıi]n(?:[ıi]z)?)?$/, 72]];
+// a piece between the stem and those endings: it is done · make somebody do it · each other · couldn't · two of them · just do it
+const TR_VOICE = [[/^(?:[ıiuü]l|[ıiuü]?n)(?=.)/, 54], [/^(?:[dt][ıiuü]r|[ıiuü]r|[ıiuü]?t)(?=.)/, 55], [/^[ıiuü]?ş(?=.)/, 56], [/^y?[ae](?=m[ae])/, 40],
+  [/^(?:(?:[dt][ıiuü]r|[ıiuü]r|[ıiuü]?t)[ıiuü]l|[ıiuü]?ş(?:t[ıiuü]r(?:[ıiuü]l)?|[ıiuü]l))(?=.)/, 68], [/^y?[ıiuü]ver/, 70]];
+// two words that belong to a lesson together: must have, will have, keeps doing, neither … nor
+const TR_PAIR = [[/(?:m[ıiuü]ş|yor)$/, /^olmalı/, 69], [/m[ıiuü]ş$/, /^olaca/, 70], [/[ıiuü]p$/, /^dur/, 70], [/^ne$/, /^de$/, 71]];
 // plural, whose it is, case, and "am, are, is", "was", "I hear" or "if"
-const TR_NOUN_ENDS = /^(l[ae]r)?([ıiuü]?m[ıiuü]z|[ıiuü]?n[ıiuü]z|[ıiuü]?m|[ıiuü]?n|s[ıiuü]|[ıiuü])?(n?[dt][ae]n|n?[dt][ae]|[ny]?[ae]|[ny][ıiuü]|n?[ıiuü]n|y?l[ae])?(y?[ıiuü]m|s[ıiuü]n(?:[ıiuü]z)?|y?[ıiuü]z|l[ae]r|d[ıiuü]r|y?(?:[dt][ıiuü]|s[ae])(?:m|n|k|n[ıiuü]z|l[ae]r)?|y?m[ıiuü]ş(?:[ıiuü][mz]|s[ıiuü]n(?:[ıiuü]z)?|l[ae]r)?)?$/;
+const TR_NOUN_ENDS = /^(l[ae]r)?([ıiuü]?m[ıiuü]z|[ıiuü]?n[ıiuü]z|[ıiuü]?m|[ıiuü]?n|s[ıiuü]|[ıiuü])?(n?[dt][ae]n|n?[dt][ae]|[ny]?[ae]|[ny]?[ıiuü]|n?[ıiuü]n|y?l[ae])?(y?[ıiuü]m|s[ıiuü]n(?:[ıiuü]z)?|y?[ıiuü]z|l[ae]r|[dt][ıiuü]r|y?(?:[dt][ıiuü]|s[ae])(?:m|n|k|n[ıiuü]z|l[ae]r)?|y?m[ıiuü]ş(?:[ıiuü][mz]|s[ıiuü]n(?:[ıiuü]z)?|l[ae]r)?)?$/;
 function trNounNeed(end, kind = "") {
   if (!end) return 1;
   // yorgunum, öğretmenim: I am; güzelsin: you are
@@ -12088,7 +12098,7 @@ function trNounNeed(end, kind = "") {
   const m = TR_NOUN_ENDS.exec(end);
   if (!m) return SAY_BEYOND;
   const [, many, whose, how, being] = m;
-  if (being && /^(?:[ny]?[ae]|[ny][ıiuü])$/.test(how || "")) return SAY_BEYOND;    // edeyim is et-, not et (meat)
+  if (being && /^[ny]?[aeıiuü]$/.test(how || "")) return SAY_BEYOND;    // edeyim is et-, not et (meat)
   return Math.max(many ? 4 : 1, whose ? /^[ıiuü]$/.test(whose) && !how ? 21 : 16 : 1,
     !how ? 1 : /[dt][ae]n$/.test(how) ? 23 : /[dt][ae]$/.test(how) ? 14 : /l[ae]$/.test(how) ? 25 : /[ae]$/.test(how) ? 22 : /n$/.test(how) ? 16 : 21,
     !being ? 1 : /^y?m[ıiuü]ş/.test(being) ? 45 : /^y?s[ae](?![\p{L}]*n[ıi]z)/u.test(being) ? 46 : /^y?[dt][ıiuü]/.test(being) && !/r$/.test(being) ? 38 : 8);
@@ -12161,7 +12171,8 @@ function sayNeed(kit, text, tags = null) {
   const whole = new Set((tags || []).filter(tag => tag.includes(" ")).flatMap(tag => kit.low(tag).split(" ")));
   if (kit.lang === "tr") tokens.forEach((x, i) => {
     const got = whole.has(x.w) ? { need: 1, lemma: "" } : trWordNeed(kit, x);
-    need = Math.max(need, got.need, /m[ae]k$/.test(x.w) && /^(?:için|ist)/.test(tokens[i + 1]?.w || "") ? 39 : 1);
+    const next = tokens[i + 1]?.w || "", pair = TR_PAIR.find(([one, two]) => one.test(x.w) && two.test(next));
+    need = Math.max(need, got.need, pair ? pair[2] : /m[ae]k$/.test(x.w) && /^(?:için|ist)/.test(next) ? 39 : 1);
     if (got.lemma) words[x.w] = got.lemma;
   });
   else {
@@ -15546,7 +15557,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 26;
+const GRAMMAR_ASSET_VERSION = 27;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -15956,6 +15967,14 @@ const GRAMMAR_UNITS = {
       "tr.b1.embedded.dik"]],
     ["say-wish", "Diye, if it were, word order, verbs and cases", ["tr.b1.reporting.diye", "tr.b1.condition.hypothetical",
       "tr.b1.information_structure.focus", "tr.b1.case.verb_government"]],
+    ["said-that", "That you will come, I want you to come, he asked if", ["tr.b2.participles.ecek",
+      "tr.b2.nominalization.advanced", "tr.b2.reporting.advanced"]],
+    ["although-must", "Although, must have, about to", ["tr.b2.concessives", "tr.b2.modality_evidentiality",
+      "tr.b2.aspect_auxiliaries"]],
+    ["signs", "Signs and rules: it is done, it must be done", ["tr.b1.voice.passive", "tr.b2.voice.chains",
+      "tr.b2.register.formality"]],
+    ["long-sentences", "Long sentences, ise, bile and gelince", ["tr.b2.reporting.advanced",
+      "tr.b2.information_structure.advanced", "tr.b2.complex_clause_integration"]],
   ],
 };
 const grammarUnitPer = n => Math.max(2, Math.min(6, Math.round(18 / n)));
@@ -19638,7 +19657,9 @@ function conjEnglish(set, { verb, tense, i }) {
   if (kind === "let") return yes || no ? `${i ? "let's" : "let me"} ${no ? "not " : ""}${base}` : `shall ${who} ${base}`;
   if (kind === "if") return `if ${who} ${no ? `${does} not ${base}` : he ? third : base}`;
   if (kind === "used") return `${who} used to ${base}`;
-  // -iyordu, -mişti, -seydi
+  // -ecekti, -meliydi, -mişti, -seydi, -iyordu
+  if (kind === "planned") return `${who} ${was} ${no ? "not " : ""}going to ${base}`;
+  if (kind === "shouldhave") return `${who} should ${no ? "not " : ""}have ${verb.had || past}`;
   if (kind === "had" || kind === "ifhad") return `${kind === "had" ? "" : "if "}${who} had ${no ? "not " : ""}${verb.had || past}`;
   if (kind === "was" && !verb.state) return yes ? `${who} ${was} ${ing}` : no ? `${who} ${was} not ${ing}` : `${was} ${who} ${ing}`;
   if (/^(?:will|would|can|should)$/u.test(kind))

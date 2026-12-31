@@ -1051,7 +1051,11 @@ texts 76 to 95: about 260 to 310 words, 12 or 13 questions, and more kinds of
 text (a news story, notes on a fridge, a recipe, an interview, articles on real
 things such as the tower in the lake of Resia). The grammar goes up in three
 steps: 76 to 78 the past tense, from 79 on *era* and *aveva* too, and from 87 on
-*lo, la, li, le* and *gli*. A rewritten text
+*lo, la, li, le* and *gli*. The fourth group is texts 96 to 115: about 300 to
+390 words and 13 or 14 questions, with new kinds of text (a gym diary, flat
+adverts, restaurant reviews, letters to Juliet, a radio programme, a horoscope).
+Its three steps are comparisons (*più tranquilla di*) from 96, the future
+(*farò*) from 103, and sentences joined with *che* from 110. A rewritten text
 keeps the place of the old one in the course even when its level is higher, and
 the list shows the texts in the order they are read. **A text you have already read is
 never changed**: it stays as you read it, with its score, and only texts not

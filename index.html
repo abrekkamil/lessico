@@ -404,7 +404,7 @@
   .slot.missed { border-style:solid; border-color:transparent; background:var(--bad-soft);
     color:var(--bad); letter-spacing:normal; }
   .slot + input { margin-top:6px; }
-  .shape { font-family:var(--mono); font-size:22px; letter-spacing:.22em; text-align:center;
+  .shape { overflow-wrap:anywhere; font-family:var(--mono); font-size:22px; letter-spacing:.22em; text-align:center;
     margin:0 0 12px; padding:12px; border-radius:var(--radius-sm); background:var(--surface2); }
   .context { margin-top:16px; text-align:left; }
   .context > div { padding:12px 14px; border-radius:var(--radius-sm); background:var(--surface);
@@ -578,6 +578,13 @@
   /* in a typed answer, the word that differs from the right answer */
   .g-miss { text-decoration:underline wavy #ff7b7b; text-decoration-thickness:1.5px; text-underline-offset:4px;
     color:var(--text); }
+  /* the wrong letters of a typed answer, and the ones that were missed */
+  .kept-line .g-miss, .wrote-try .g-miss { text-decoration:none; color:#fff; background:#c93a3a; border-radius:4px; padding:0 2px; }
+  .kept-line .g-miss.g-gap, .wrote-try .g-miss.g-gap { display:inline-block; width:.6em; height:1.05em; padding:0; margin:0 1px;
+    vertical-align:-.18em; background:none; border:1.5px dashed #ff7b7b; }
+  .g-add { color:#fff; background:#1d7f55; border-radius:4px; padding:0 2px; }
+  .wrote-try { color:var(--text); font-weight:650; }
+  .wrote { text-align:left; margin:8px 0 10px; color:var(--text); }
   .g-op { color:var(--faint); font-weight:800; }
   .grammar-table-wrap { overflow-x:auto; margin:14px -18px -18px; }
   .grammar-table { width:100%; border-collapse:collapse; min-width:430px; font-size:14px; }
@@ -2252,6 +2259,7 @@ const STOP = new Set(["the","a","an","of","to","in","on","at","is","are","am",
    acceptable for 'k\u0131rm\u0131z\u0131' as 'sehir' already was for '\u015fehir'. */
 const FOLD = { "\u0131": "i", "\u0142": "l", "\u00f8": "o", "\u0111": "d" };
 const norm = s => (s || "").toLowerCase().replace(/[\u0131\u0142\u00f8\u0111]/g, c => FOLD[c])
+  .replace(/[\u2018\u2019\u02bc`\u00b4]/g, "'")          // an iPhone types Dov\u2019\u00e8, the words have Dov'\u00e8
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .replace(/[^\p{L}\p{M}' ]/gu, " ").trim().replace(/\s+/g, " ");
 
@@ -2262,7 +2270,7 @@ function glossKey(text) {
   return (trimmed.length ? trimmed : words).join(" ");
 }
 function contentWords(text) {
-  return new Set(norm(text).split(" ").filter(w => w && !STOP.has(w)));
+  return new Set(norm(text).split(/[ ']+/).filter(w => w && !STOP.has(w)));
 }
 function ratio(a, b) {                       // Dice coefficient on bigrams
   if (a === b) return 1;
@@ -2381,14 +2389,72 @@ function closeness(typed, targets) {
   for (const t of targets) {
     let a = glossKey(typed), b = glossKey(t);
     if (!a || !b) { a = (typed || "").trim().toLowerCase(); b = (t || "").trim().toLowerCase(); }
-    score = Math.max(score, ratio(a, b));
+    // two letters changed round (bango for bagno) leave few pairs alike, but most letters
+    const alike = compareTyped(a, b).near;
+    score = Math.max(score, ratio(a, b), alike >= 0.75 ? alike : 0);
   }
   const verdict = score >= 0.8 ? "almost: check the spelling"
     : score >= 0.55 ? "close, but not the word"
     : score >= 0.3 ? "some way off" : "not one of them";
   return { score, verdict };
 }
-const looseEq = (a, b) => norm(a).replace(/'/g, "") === norm(b).replace(/'/g, "");
+// the apostrophe can be left out, have a space after it, or be a space: dove, dov' è, dov è
+const looseEq = (a, b) => [/' */g, /' */g].map((mark, i) => [a, b].map(s => norm(s).replace(mark, i ? " " : "").trim()))
+  .some(([x, y]) => x === y);
+
+/* What was typed beside the right answer, letter by letter, so a slip can be
+   seen. In `typed` the letters that do not belong are marked and an empty
+   place stands where one is missing; in `right` the letters that were missed
+   are marked. Accents, capitals and punctuation are no mistakes, unless strict
+   names the language whose accents count. Two different words are not compared
+   (near is then under a half). */
+function compareTyped(typed, right, strict = "") {
+  const key = ch => /\s/u.test(ch) ? " " : /[.,!?;:…'’‘ʼ`´«»"“”-]/u.test(ch) ? ""
+    : strict ? ch.toLocaleLowerCase(strict === "tr" ? "tr-TR" : "it-IT") : norm(ch) || ch;
+  const letters = text => [...String(text || "").normalize("NFC").trim().replace(/\s+/gu, " ")].map(ch => ({ ch, key: key(ch), kept: false }));
+  const a = letters(typed), b = letters(right), A = a.filter(x => x.key), B = b.filter(x => x.key);
+  const common = Array.from({ length: A.length + 1 }, () => Array(B.length + 1).fill(0));
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--)
+    common[i][j] = A[i].key === B[j].key ? common[i + 1][j + 1] + 1 : Math.max(common[i + 1][j], common[i][j + 1]);
+  const near = A.length + B.length ? 2 * common[0][0] / (A.length + B.length) : 0;
+  if (near < 0.5) return { typed: esc(String(typed || "").trim()), right: esc(right), near };
+  for (let i = 0, j = 0, from = 0; ; ) {
+    const end = i >= A.length || j >= B.length;
+    if (end || A[i].key === B[j].key) {
+      const missed = end ? j < B.length || from < j : from < j;
+      const at = end ? A.length : i;
+      // something is missing here and nothing stands in its place
+      if (missed && !(at > 0 && !A[at - 1].kept)) (A[at] || (A.end = {})).gap = true;
+      if (end) break;
+      A[i].kept = B[j].kept = true; i++; j++; from = j;
+    } else if (common[i + 1][j] >= common[i][j + 1]) i++;
+    else j++;
+  }
+  const paint = (list, cls, last) => {
+    let out = "", run = "";
+    const flush = () => { if (run) out += `<span class="${cls}">${esc(run)}</span>`; run = ""; };
+    for (const x of list) {
+      if (x.gap) { flush(); out += '<span class="g-miss g-gap"></span>'; }
+      if (x.key && !x.kept) run += x.ch; else { flush(); out += esc(x.ch); }
+    }
+    flush();
+    return out + (last ? '<span class="g-miss g-gap"></span>' : "");
+  };
+  return { typed: paint(a, "g-miss", A.end?.gap), right: paint(b, "g-add"), near };
+}
+const nearestTyped = (typed, rights, strict = "") => rights.map(right => compareTyped(typed, right, strict))
+  .reduce((best, one) => one.near > best.near ? one : best);
+/* Shown when a typed answer was not taken: the last try with its slips marked,
+   the right answer under it, and the tries before. */
+function wroteBox(tries, rights, strict = "") {
+  const last = tries.at(-1);
+  if (!last) return "";
+  const { typed, right } = nearestTyped(last, rights, strict);
+  const before = [...new Set(tries.slice(0, -1))].filter(one => one !== last);
+  return `<div class="wrote"><div class="kept-line bad"><small>You wrote</small><div>${typed}</div></div>` +
+    `<div class="kept-line good"><small>Right</small><div>${right}</div></div>` +
+    (before.length ? `<div class="muted">Before that you wrote: ${before.map(esc).join(" · ")}</div>` : "") + "</div>";
+}
 
 /* letters revealed one at a time, the initial first. A letter is any letter
    of any alphabet: \w only knows a-z, so 'à' and 'ı' used to show from the
@@ -2416,7 +2482,7 @@ function makeHint(word) {
       used++; return true;
     },
     pattern() {
-      return chars.map((ch, i) => LETTER.test(ch) ? (shown.has(i) ? ch : "_") : ch).join(" ");
+      return chars.map((ch, i) => LETTER.test(ch) ? (shown.has(i) ? ch : "_") : ch).join("\u00a0").replace(/(?:\u00a0? \u00a0?)+/gu, "\u2003\u2003");
     }
   };
 }
@@ -2449,7 +2515,7 @@ const isTheWord = (typed, card) =>
    spesa' is looked for word by word; as one token it could never be found.
    Any one of the word's forms will do. */
 function usesWord(text, word) {
-  const tokens = norm(text).split(" ");
+  const tokens = [...norm(text).split(" "), ...norm(text).split(/[' ]+/)];      // dell'acqua uses acqua
   return answerForms(word).some(form => norm(form).split(" ").filter(Boolean).every(part => {
     const stem = part.slice(0, Math.max(4, part.length - 2));
     return tokens.some(t => t === part || t.startsWith(stem));
@@ -8865,7 +8931,8 @@ async function openSong(record, { gapMode } = {}) {
           if (!foldText(field.value)) return field.focus({ preventScroll: true });
           if (sameLetters(field.value) === sameLetters(g.word)) return settle(g);
           markMiss(g);
-          verdict.textContent = "Not quite. Try again, hear the line or show the word.";
+          const said = compareTyped(field.value, g.word);
+          verdict.innerHTML = `Not quite${said.near >= 0.5 ? `: <b class="wrote-try">${said.typed}</b>` : ""}. Try again, hear the line or show the word.`;
           field.select();
           requestAnimationFrame(keepInView);
         };
@@ -10919,10 +10986,22 @@ function viewMeanings(card) {
   setTimeout(() => input.focus(), 60);
 }
 
+/* While tries are left: the answer as it was typed, its slips marked. A near
+   one stays in the box, to be put right there. */
+function wroteLine(typed, rights, input) {
+  const said = nearestTyped(typed, rights);
+  if (said.near >= 0.5) { input.value = typed; input.select(); }
+  return `You wrote <b class="wrote-try">${said.typed}</b><br>`;
+}
+function sameTry(feedback, input, typed) {
+  feedback.innerHTML = `<b class="wrote-try">${esc(typed)}</b> is what you wrote before. It does not count as a try.`;
+  input.value = typed; input.select();
+}
 function viewReverse(card) {
   const senses = meaningsOf(card);
   const hint = makeHint(answerForms(card.w)[0]);
   let letters = 0, wrongs = 0, done = false, correct = false, gaveUp = false;
+  const tries = [];
 
   const meta = metaLine(
     `Meanings \u00b7 box 2 of ${LEVEL2_TOP} \u00b7 English \u2192 native`);
@@ -10943,14 +11022,15 @@ function viewReverse(card) {
     input.value = "";
     const twin = sameMeaningWord(typed, card);
     if (twin) { feedback.innerHTML = sameMeaningNote(typed, twin, answerForms(card.w)[0], "This card asks for"); return; }
-    wrongs++;
+    if (tries.length && looseEq(typed, tries.at(-1))) return sameTry(feedback, input, typed);
+    wrongs++; tries.push(typed);
     const left = WRONG_LIMIT - wrongs;
     if (left > 0) {
       const { score, verdict } = closeness(typed, answerForms(card.w));
-      feedback.textContent = `${verdict} (${Math.round(score * 100)}% match) \u00b7 ${left} ${left === 1 ? "try" : "tries"} left`;
+      feedback.innerHTML = `${wroteLine(typed, answerForms(card.w), input)}${verdict} (${Math.round(score * 100)}% match) \u00b7 ${left} ${left === 1 ? "try" : "tries"} left`;
       return;
     }
-    settle(`<b class="bad">Not this time.</b> The word is <b>${esc(card.w)}</b>.`);
+    settle(`<b class="bad">Not this time.</b>${wroteBox(tries, answerForms(card.w))}`);
   }
   function showLetter() {
     if (done || !hint.more()) return;
@@ -11290,6 +11370,7 @@ function viewCloze(card, blind) {
   }
   const hint = makeHint(row.surface);
   let letters = 0, wrongs = 0, done = false, correct = false, told = false;
+  const tries = [], many = row.surface.trim().split(/\s+/u).length;
   const asked = formOfWord(card, row), alone = blind && asked.known;
 
   const meta = metaLine(
@@ -11300,11 +11381,11 @@ function viewCloze(card, blind) {
   // a form without a name is asked with its English, which says who and when
   const translation = alone ? null : el("div", "muted", esc(row.en || ""));
   const form = gapFormLabel(card, row);
-  const instruction = el("div", "instruction", `The missing word means <b>${esc(card.en)}</b>` +
+  const instruction = el("div", "instruction", `${many > 1 ? `The ${many} missing words mean` : "The missing word means"} <b>${esc(card.en)}</b>` +
     (form ? ` <span class="badge" style="--c:var(--primary)">${esc(form)}</span>` : ""));
   const shape = el("div", "shape hidden");
   const input = el("input");
-  input.placeholder = "the missing word";
+  input.placeholder = many > 1 ? `the ${many} missing words` : "the missing word";
   input.autocapitalize = "none"; input.autocomplete = "off"; input.autocorrect = "off";
   input.enterKeyHint = "go";
   const feedback = el("div", "feedback left");
@@ -11332,7 +11413,8 @@ function viewCloze(card, blind) {
     }
     const twin = listed || other.label ? "" : sameMeaningWord(typed, card);
     if (twin) { feedback.innerHTML = sameMeaningNote(typed, twin, row.surface, "This gap asks for"); return; }
-    wrongs++;
+    if (tries.length && looseEq(typed, tries.at(-1))) return sameTry(feedback, input, typed);
+    wrongs++; tries.push(typed);
     const left = WRONG_LIMIT - wrongs;
     if (left > 0) {
       if (hint.more()) {
@@ -11349,7 +11431,8 @@ function viewCloze(card, blind) {
           ? (isVerb ? "Close — check the spelling or conjugation."
                     : "Close — check the spelling, ending, number or agreement.")
           : `Not that form. A letter has been opened for you.`;
-      feedback.textContent = `${!listed && other.label && other.label !== form ? `Right word, but that is ${other.label}.` : advice} ${left} ${left === 1 ? "try" : "tries"} left.`;
+      feedback.innerHTML = wroteLine(typed, [row.surface], input) +
+        esc(`${!listed && other.label && other.label !== form ? `Right word, but that is ${other.label}.` : advice} ${left} ${left === 1 ? "try" : "tries"} left.`);
       return;
     }
     settle(`${WRONG_LIMIT} wrong tries`);
@@ -11364,7 +11447,7 @@ function viewCloze(card, blind) {
     });
     feedback.innerHTML = (correct
       ? `<b class="good">Correct${wrongs ? ` after ${wrongs + 1} tries` : ""}.</b> ${esc(row.it)}`
-      : `<b class="bad">Not this time.</b> The answer is <b>${esc(row.surface)}</b>.<br>${esc(row.it)}`) +
+      : `<b class="bad">Not this time.</b>${wroteBox(tries, [row.surface])}${esc(row.it)}`) +
       `<br><span class="accent">${esc(message)}</span>`;
     sayAnswer(row.surface);
     offerDetails(card);
@@ -17803,13 +17886,14 @@ function grammarSlipNote(slips) {
     `<span class="g-tw">${esc(slip.right.replace(/[.,!?;:…]+$/u, ""))}</span>, not ` +
     `<span class="g-tw g-bad">${esc(slip.typed.replace(/[.,!?;:…]+$/u, ""))}</span>`).join("; ") + ".";
 }
-// The typed answer with the words that differ from the nearest right answer
-// underlined, so one wrong word in a sentence is easy to find. A one-word
-// answer, or one with nothing in common, is shown as it is.
+// The typed answer with what differs from the nearest right answer marked: the
+// wrong letters of a word, or the whole word when it is another one. An answer
+// with nothing in common is shown as it is.
 function grammarMarkedAnswer(exercise, typedText) {
   const rules = exercise.normalization;
   const typed = grammarWords(typedText, rules);
-  if (typed.length < 2) return esc(typedText);
+  const language = /^tr/iu.test(rules?.locale || "") ? "tr" : "it";
+  if (typed.length < 2) return nearestTyped(typedText, exercise.accepted_answers?.length ? exercise.accepted_answers : [""], language).typed;
   let best = null;
   for (const form of grammarAnswerForms(exercise)) {
     const right = grammarWords(form, rules).map(word => word.key);
@@ -17818,18 +17902,25 @@ function grammarMarkedAnswer(exercise, typedText) {
       for (let j = right.length - 1; j >= 0; j--)
         common[i][j] = typed[i].key === right[j] ? common[i + 1][j + 1] + 1
           : Math.max(common[i + 1][j], common[i][j + 1]);
-    const kept = new Set();
+    const kept = new Set(), left = right.slice();
     for (let i = 0, j = 0; i < typed.length && j < right.length;) {
-      if (typed[i].key === right[j]) { kept.add(i); i++; j++; }
+      if (typed[i].key === right[j]) { kept.add(i); left[j] = ""; i++; j++; }
       else if (common[i + 1][j] >= common[i][j + 1]) i++;
       else j++;
     }
     const apart = typed.length + right.length - 2 * kept.size;
-    if (!best || apart < best.apart) best = { apart, kept };
+    if (!best || apart < best.apart) best = { apart, kept, left: left.filter(Boolean) };
   }
-  if (!best || !best.kept.size) return esc(typedText);
-  return typed.map((word, i) => best.kept.has(i) ? esc(word.raw)
-    : `<span class="g-miss">${esc(word.raw)}</span>`).join(" ");
+  // a word with a slip in it: only its wrong letters
+  const slip = word => {
+    if (!best.left.length) return null;
+    const said = nearestTyped(word.raw, best.left, language);
+    return said.near >= 0.6 && said.typed.includes("g-miss") ? said.typed : null;
+  };
+  if (!best) return esc(typedText);
+  const parts = typed.map((word, i) => best.kept.has(i) ? esc(word.raw) : slip(word));
+  if (parts.every(part => part === null)) return esc(typedText);
+  return parts.map((part, i) => part ?? `<span class="g-miss">${esc(typed[i].raw)}</span>`).join(" ");
 }
 function grammarTypedQuestion(exercise) {
   const card = grammarQuestionCard(exercise);
@@ -17898,7 +17989,7 @@ function grammarTypedQuestion(exercise) {
       feedback.className = "grammar-feedback bad";
       const marked = grammarMarkedAnswer(exercise, input.value);
       feedback.innerHTML = `${grammarRich(exercise.feedback_wrong_en || "Not quite.", grammarRun.topic)} ` +
-        (marked.includes("g-miss") ? `You wrote: ${marked}. ` : "") +
+        `You wrote: <b class="wrote-try">${marked}</b>. ` +
         `Answer: <span class="g-tw">${esc((exercise.accepted_answers || []).join(" / "))}</span>`;
       feedback.classList.remove("hidden");
       fitPage(feedback);     // what is said is in sight, also when the keyboard has gone
@@ -17913,7 +18004,7 @@ function grammarTypedQuestion(exercise) {
     const marked = grammarMarkedAnswer(exercise, input.value), space = grammarSpaceNote(exercise, input.value);
     feedback.className = "grammar-feedback bad";
     feedback.innerHTML = `Not quite — try again.${space ? ` ${space}` : ""}` +
-      (marked.includes("g-miss") ? ` Look again at the underlined: ${marked}.` : "") +
+      (marked.includes("g-miss") ? ` Look again at the red part: <b class="wrote-try">${marked}</b>.` : "") +
       `${hint ? ` <b>Hint:</b> ${grammarRich(hint, grammarRun.topic, { keys: true })}` : ""} ` +
       `${3 - attempts} ${3 - attempts === 1 ? "try" : "tries"} left.`;
     feedback.classList.remove("hidden");
@@ -18122,7 +18213,7 @@ function grammarMissedReview(missed, exerciseOf, topicOf) {
   return review;
 }
 /* One question of a test with its answer: what was asked, what was answered
-   (the words that differ underlined), the right answer and why. exercise is
+   (what differs marked), the right answer and why. exercise is
    null when the lesson no longer has this question as it was then. */
 function grammarAnswerView(item, exercise, topic, label = "") {
   const view = el("div", "kept-answer"), asked = exercise ? grammarAsked(exercise) : { i: item.i || "", p: item.p || "" };
@@ -19382,7 +19473,9 @@ function sentenceQuestion(task) {
       const cue = turkishProgressiveHint(task, formInput.value);
       if (cue) feedback.textContent += " " + cue;
     }
+    const said = !goodForm && formInput ? nearestTyped(focusValue(), focus.answers, task.language) : null;
     if (attempts === 2 && !goodOrder) feedback.textContent += " " + firstPieceHint();
+    if (said?.near >= 0.5) feedback.insertAdjacentHTML("beforeend", ` You wrote <b class="wrote-try">${said.typed}</b>.`);
     fitPage();
   }
   function resultSentence(order) {
@@ -19398,6 +19491,7 @@ function sentenceQuestion(task) {
   }
   function settle(right, order) {
     done = true;
+    const wrote = !right && formInput && !formCorrect() ? focusValue() : "";
     if (!right) {
       placed = canonical.slice(); bank = [];
       if (formInput) formInput.value = focus.surface;
@@ -19413,7 +19507,7 @@ function sentenceQuestion(task) {
     render();
     feedback.innerHTML = right
       ? `<b class="good">Correct.</b>${attempts || aided ? " You worked it out." : " First try."}`
-      : `<b class="bad">Not this time.</b> Here is the reviewed sentence.`;
+      : `<b class="bad">Not this time.</b>${wrote ? wroteBox([wrote], focus.answers, task.language) : " Here is the reviewed sentence."}`;
     const answer = resultSentence(order);
     const result = el("div", "sentence-result");
     result.appendChild(el("div", "text", esc(answer) +
@@ -19840,7 +19934,8 @@ function conjQuestion(item) {
     blank.innerHTML = mine === forms[0] ? conjMark(item) : esc(mine);
     conjLog(item, first);
     const said = conjSentence(lang, item, mine), shown = conjShown(verb.forms[tense.id][i]);
-    tell(right ? "good" : "bad", (right ? first ? "<b>Right.</b>" : "<b>Right, in the end.</b>" : `<b>It is ${esc(shown)}.</b>`) +
+    const wrote = !right && field?.value.trim() ? nearestTyped(field.value, conjAccepted(item, lang), lang).typed : "";
+    tell(right ? "good" : "bad", (wrote ? `You wrote: <b class="wrote-try">${wrote}</b>. ` : "") + (right ? first ? "<b>Right.</b>" : "<b>Right, in the end.</b>" : `<b>It is ${esc(shown)}.</b>`) +
       (right && others.length ? ` Also right: ${esc(others.join(", "))}.` : "") +
       (first ? "" : ` <span class="muted">${esc(conjTip(item))}</span>`));
     const audio = sayPair(said);
@@ -19945,7 +20040,8 @@ function conjQuestion(item) {
     }
     const note = why(typed);
     if (++tries < 2) {
-      tell("bad", `${note || "Not quite."} ${note ? "" : esc(conjTip(item))} Try once more.`);
+      const said = nearestTyped(field.value, conjAccepted(item, lang), lang);
+      tell("bad", `${note || `Not quite${said.near >= 0.5 ? `: <b class="wrote-try">${said.typed}</b>` : ""}.`} ${note ? "" : esc(conjTip(item))} Try once more.`);
       field.select();
       requestAnimationFrame(keepInView);
       return;
@@ -20280,7 +20376,7 @@ function playType(card) {
     input.disabled = true;
     const { verdict } = closeness(typed, answerForms(card.w));
     feedback.innerHTML = (right ? `<b class="good">Right.</b> ${withArticle(card)}`
-      : `<b class="bad">Not quite</b> (${esc(verdict)}). The word is <b>${withArticle(card)}</b>.`) +
+      : `<b class="bad">Not quite</b> (${esc(verdict)}). The word is <b>${withArticle(card)}</b>.${wroteBox([typed], answerForms(card.w))}`) +
       exampleNote(card);
     sayAnswer(wordText(card));
     offerDetails(card);

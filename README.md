@@ -483,6 +483,15 @@ and is asked with the sentence's English, in box 4 as well. Typing the right
 word in another form (*hai* for *ho*) says which form that is and which is
 asked for; the first time it costs no try. *io ho* is right too.
 
+**A wrong typed answer is shown beside the right one**, with the wrong letters
+in red, an empty place where a letter is missing, and the missed letters marked
+in the right answer: in Gaps, English → word, free practice's Type, songs and
+videos, grammar, Conjugation and Build sentences. While tries are left, a near
+answer also stays in the box to be put right; sending the same answer again
+costs no try. Accents and the kind of apostrophe never count as mistakes in the
+word exercises: *Dov’è* as an iPhone types it, *dov'e* and *dovè* are all
+*Dov'è* (grammar and Conjugation do ask for the accents).
+
 When a collection includes the generated `reading_texts` index, All your words
 also shows how many reading texts contain each word and can filter to **In
 reading texts** or **Not in reading texts**. Word details list the text title,
@@ -1195,8 +1204,8 @@ the answer goes and all of the task in `instruction_en`; `"open_length": true`
 is for a gap whose number of words is itself the point (*c'è* or *non c'è*).
 The verbs and the sentence pieces follow the same rule.
 The final test uses separate questions and shows corrections afterward. A
-wrong typed sentence has the words that differ underlined, in practice and in
-the corrections. A slip in a word the question gives (a name, a noun to copy)
+wrong typed answer has what differs marked in red, letter by letter, in practice
+and in the corrections. A slip in a word the question gives (a name, a noun to copy)
 counts as right with a note to check the spelling; the words the question asks
 for, short words and every word ending must be exact, since one letter there
 is the grammar. A

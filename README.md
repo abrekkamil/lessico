@@ -939,7 +939,11 @@ the keyboard, then all three written.
   ends, its sentences go to the AI by themselves, all in one question, so a round
   costs one of the day's free questions. Under *Well used* each sentence then
   shows what was changed, why, and a more usual wording if there is one, and its
-  speaker says the corrected sentence. **Check it with Gemini** in the exercise
+  speaker says the corrected sentence. The AI is told which grammar lessons are
+  learned and which are not: where the natural sentence needs grammar still to
+  come (a past in *-di* for somebody who only knows *-yor*), it stands as the
+  right one, and under it **At your level** is a second right sentence without
+  that grammar, with the name of what is new. **Check it with Gemini** in the exercise
   asks at once instead, and that sentence is not sent again. A missing capital
   letter or full stop is no mistake. A word due in Writing that the AI says is
   not used in its meaning stays due. When the free questions are used up or the
@@ -1000,7 +1004,9 @@ in [brackets]. What you wrote is kept as you go and syncs (a row per text,
 - With a **free AI key** of your own (More › Settings › Your AI teacher), a large
   language model answers with the text corrected, each mistake with its kind and
   the reason, sentences that are right but said differently, whether each word
-  was used rightly, what to practise next and the lesson that teaches it. It
+  was used rightly, what to practise next and the lesson that teaches it. A
+  sentence that needs grammar not learned yet also gets one **with the grammar
+  you know**, and ideas told in the past wait until the past is learned. It
   works for single sentences in Say & write and in Writing too (**Check it with
   Gemini**). The key is made in [Google AI Studio](https://aistudio.google.com/apikey)
   (Gemini; 18 or older; the free tier has a limit a day that Google sets), or at
@@ -1010,7 +1016,7 @@ in [brackets]. What you wrote is kept as you go and syncs (a row per text,
   The answer comes in pieces, a request that breaks (a phone drops it when the
   app is left) is sent again once, and **Test the connection** under *Your AI*
   shows where it stops: the connection, the address, the key or a model. Of
-  yours, only the text, its words and your level are sent: a text when you
+  yours, only the text, its words, your level and the names of your grammar lessons are sent: a text when you
   tap Check my text, the short sentences of a round when it ends.
   The same key translates the lines of the songs and videos you open. Google
   may use texts sent with a free key to improve its products, and people may
@@ -1202,6 +1208,20 @@ practice** on the Grammar page (once two lessons are learned) mixes questions
 from the learned lessons and moves no dates. **Reset lesson progress** on a started lesson clears that
 lesson's step bookmarks, scores and review date and marks it as new. The
 reset travels with grammar progress when the collection syncs.
+
+**My tests and mistakes.** Every test you finish is kept with its answers: final
+tests, grammar reviews, unit reviews, challenges and mixed practice. They
+stand under **My tests and mistakes** on the Grammar page, in Progress, and on
+each lesson as **Your tests on this lesson**. *Tests* lists them by day; open one
+to see each question, your answer (the words that differ underlined), the right
+answer and why, then your writing beside the model and what was right.
+*Mistakes* lists every question missed, lesson by lesson, until it is answered
+right in a later test, and **Practise** asks up to twelve of them again (it moves no
+review dates). Tests from before this was added show only their scores.
+A test stopped halfway is not kept, and resetting a lesson leaves its tests
+there. The last 500 are kept in `grammar.tests`, and each syncs once as its own
+`gtest:` row in the `reading` table. A missed question is stored with its own
+words and answer, so it stays readable when the lesson is changed later.
 
 **Unit reviews and challenges.** The lesson list has two kinds of mixed test
 between the lessons, each after the last lesson it takes and in its own

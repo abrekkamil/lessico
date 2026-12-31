@@ -1225,6 +1225,7 @@
   .conj-chips .fchip { flex-direction:column; align-items:flex-start; gap:0; line-height:1.25; }
   .conj-chips + .muted { margin:-6px 4px 12px; font-size:13px; }
   .conj-all > summary { cursor:pointer; font-weight:750; padding:2px 0; }
+  .conj-kind { margin:22px 0 4px; padding-top:16px; border-top:1px solid var(--border); font-size:16px; }
   .conj-tip { margin:10px 0 0; color:var(--muted); font-size:14px; line-height:1.5; }
   body.typing .conj-verb { margin-top:6px; }
   body.typing .conj-line { margin:6px 0 0; font-size:18px; }
@@ -11962,27 +11963,39 @@ function sayLevel(lang = speechLang()) {
 /* ---- Turkish: a word is a root with endings, and each ending has its lesson */
 const TR_WORD = new Map(Object.entries({ bu: 7, şu: 7, o: 7, ben: 6, sen: 6, biz: 8, siz: 8, onlar: 8, bunlar: 8, şunlar: 8, değil: 11, kim: 13, ne: 13, hangi: 13, neden: 13, nasıl: 13, kaç: 13,
   nerede: 14, burada: 14, orada: 14, şurada: 14, var: 15, yok: 15, çünkü: 18, nereye: 24, nereden: 24, buraya: 22, oraya: 22, buradan: 23, oradan: 23, ile: 25, için: 22, kadar: 22, gibi: 16,
-  bana: 22, sana: 22, adın: 1, adım: 1, kişilik: 1, diliyorum: 18, ise: 99, ki: 99, diye: 99, eğer: 99, göre: 33, rağmen: 99 }));
+  bana: 22, sana: 22, adın: 1, adım: 1, kişilik: 1, diliyorum: 18, ise: 99, ki: 99, diye: 99, eğer: 46, göre: 33, rağmen: 99, lazım: 41,
+  vardı: 38, yoktu: 38, değildi: 38, değildim: 38, değildin: 38, değildik: 38, değildiniz: 38, varmış: 45, yokmuş: 45, varsa: 46, yoksa: 46,
+  bugünkü: 49, dünkü: 49, yarınki: 49, benimki: 49, seninki: 49, onunki: 49, bizimki: 49, sizinki: 49, onlarınki: 49 }));
 const TR_PRONOUN = [[/^(?:ben|sen|on|biz|siz|onlar|bun|şun|bunlar|şunlar)(?:im|in|un|ın)$/, 16], [/^(?:ben|sen|on|biz|siz|onlar|bun|şun|bunlar|şunlar)[iuı]$/, 21],
   [/^(?:on|biz|siz|onlar|bun|şun|bunlar|şunlar)[ae]$/, 22], [/^(?:ben|sen|on|biz|siz|onlar|bun|şun)[dt][ae]$/, 14], [/^(?:ben|sen|on|biz|siz|onlar|bun|şun)[dt][ae]n$/, 23],
-  [/^(?:benim|senin|onun|bizim|sizin|onlar|bunun|şunun)l[ae]$/, 25]];
+  [/^(?:benim|senin|onun|bizim|sizin|onlar|bunun|şunun)l[ae]$/, 25], [/^(?:kendi(?:m|n|si|leri)?|birbir(?:i|leri))(?:[mn]iz)?(?:[ynd]?[iıeu]|[nd]*[ed]en?|n?in|y?le)?$/, 48]];
 const TR_VERB_ENDS = [[/^[ıiuü]?yor(?:um|sun|uz|sunuz|lar)?$/, 18], [/^m[ıiuü]yor(?:um|sun|uz|sunuz|lar)?$/, 19],
   [/^[dt][ıiuü](?:m|n|k|n[ıiuü]z|l[ae]r)?$/, 27], [/^m[ae]d[ıi](?:m|n|k|n[ıi]z|l[ae]r)?$/, 28],
   [/^[ıiuüae]?r(?:[ıiuü]m|s[ıiuü]n|[ıiuü]z|s[ıiuü]n[ıiuü]z|l[ae]r)?$/, 31], [/^m[ae](?:m|y[ıi]z|z(?:s[ıi]n|s[ıi]n[ıi]z|l[ae]r)?)$/, 32],
   [/^y?[ae]c[ae](?:k(?:s[ıi]n|s[ıi]n[ıi]z|l[ae]r)?|ğ[ıi][mz])$/, 33], [/^m[ae]y[ae]c[ae](?:k(?:s[ıi]n|s[ıi]n[ıi]z|l[ae]r)?|ğ[ıi][mz])$/, 34],
-  [/^m[ae]k$/, 22], [/^$/, 18], [/^y?[ıiuü]n(?:[ıiuü]z)?$/, 20]];
-// plural, whose it is, case, and "am, are, is" or "was"
-const TR_NOUN_ENDS = /^(l[ae]r)?([ıiuü]?m[ıiuü]z|[ıiuü]?n[ıiuü]z|[ıiuü]?m|[ıiuü]?n|s[ıiuü]|[ıiuü])?(n?[dt][ae]n|n?[dt][ae]|[ny]?[ae]|[ny][ıiuü]|n?[ıiuü]n|y?l[ae])?(y?[ıiuü]m|s[ıiuü]n(?:[ıiuü]z)?|y?[ıiuü]z|l[ae]r|d[ıiuü]r|y?[dt][ıiuü](?:m|n|k|n[ıiuü]z|l[ae]r)?)?$/;
+  [/^m[ae]k$/, 22], [/^$/, 18], [/^y?[ıiuü]n(?:[ıiuü]z)?$/, 20],
+  // don't · let's, let me · to do, doing · can · should, have to · I hear · if · before and after doing
+  [/^m[ae](?:y[ıi]n(?:[ıi]z)?)?$/, 36], [/^(?:m[ae])?y?[ae][yl][ıi]m$/, 37], [/^m[ae]y[ıiae]$/, 39],
+  [/^y?[ae]bilir(?:im|sin|iz|siniz|ler)?$/, 40], [/^y?[ae]m[ae](?:m|y[ıi]z|z(?:s[ıi]n(?:[ıi]z)?|l[ae]r)?)$/, 40], [/^y?[ae]m[ıi]yor(?:um|sun|uz|sunuz|lar)?$/, 40],
+  [/^(?:m[ae])?m[ae]l[ıi](?:y[ıi][mz]|s[ıi]n(?:[ıi]z)?|l[ae]r)?$/, 41], [/^m[ae](?:n|s[ıi]|[mn][ıi]z|l[ae]r[ıi])$/, 41],
+  [/^(?:m[ae])?m[ıiuü]ş(?:[ıiuü][mz]|s[ıiuü]n(?:[ıiuü]z)?|l[ae]r)?$/, 45], [/^(?:[ıiuüae]?r|m[ae]z)(?:l[ae]r)?s[ae](?:[mnk]|n[ıi]z)?$/, 46],
+  [/^m[ae]d[ae]n$/, 47], [/^[dt][ıiuü]kt[ae]n$/, 47]];
+// plural, whose it is, case, and "am, are, is", "was", "I hear" or "if"
+const TR_NOUN_ENDS = /^(l[ae]r)?([ıiuü]?m[ıiuü]z|[ıiuü]?n[ıiuü]z|[ıiuü]?m|[ıiuü]?n|s[ıiuü]|[ıiuü])?(n?[dt][ae]n|n?[dt][ae]|[ny]?[ae]|[ny][ıiuü]|n?[ıiuü]n|y?l[ae])?(y?[ıiuü]m|s[ıiuü]n(?:[ıiuü]z)?|y?[ıiuü]z|l[ae]r|d[ıiuü]r|y?(?:[dt][ıiuü]|s[ae])(?:m|n|k|n[ıiuü]z|l[ae]r)?|y?m[ıiuü]ş(?:[ıiuü][mz]|s[ıiuü]n(?:[ıiuü]z)?|l[ae]r)?)?$/;
 function trNounNeed(end, kind = "") {
   if (!end) return 1;
   // yorgunum, öğretmenim: I am; güzelsin: you are
   if (/^(?:y?[ıiuü]m|s[ıiuü]n)$/.test(end) && (/adj/.test(kind) || !/^[ıiuü]m$/.test(end))) return 6;
+  // masadaki, evdekiler: the one there
+  const there = /^(.*[dt][ae])ki(?:l[ae]r)?(?:n[ıi]n?|n[ae]|nd[ae]n?)?$/.exec(end);
+  if (there) return Math.max(49, trNounNeed(there[1], kind));
   const m = TR_NOUN_ENDS.exec(end);
   if (!m) return SAY_BEYOND;
   const [, many, whose, how, being] = m;
+  if (being && /^(?:[ny]?[ae]|[ny][ıiuü])$/.test(how || "")) return SAY_BEYOND;    // edeyim is et-, not et (meat)
   return Math.max(many ? 4 : 1, whose ? /^[ıiuü]$/.test(whose) && !how ? 21 : 16 : 1,
     !how ? 1 : /[dt][ae]n$/.test(how) ? 23 : /[dt][ae]$/.test(how) ? 14 : /l[ae]$/.test(how) ? 25 : /[ae]$/.test(how) ? 22 : /n$/.test(how) ? 16 : 21,
-    !being ? 1 : /^y?[dt][ıiuü]/.test(being) && !/r$/.test(being) ? 28 : 8);
+    !being ? 1 : /^y?m[ıiuü]ş/.test(being) ? 45 : /^y?s[ae](?![\p{L}]*n[ıi]z)/u.test(being) ? 46 : /^y?[dt][ıiuü]/.test(being) && !/r$/.test(being) ? 38 : 8);
 }
 function trWordNeed(kit, x) {
   const w = x.w, name = x.w.indexOf("'");
@@ -12004,7 +12017,7 @@ function trWordNeed(kit, x) {
     for (const lemma of [...(eat ? [eat] : []), ...(kit.roots.get(root) || [])]) {
       const kind = kit.pos(lemma), verb = lemma === eat || /m[ae]k$/.test(kit.low(lemma)) && /(?:^|[^d])verb/.test(kind);
       if (!verb) take(trNounNeed(end, kind), lemma);
-      else if (root.endsWith("i") && lemma === eat ? /^yor/.test(end) : true) for (const [form, need] of TR_VERB_ENDS) if (form.test(end)) { take(need, lemma); break; }
+      else if (root.endsWith("i") && lemma === eat ? /^y/.test(end) : true) for (const [form, need] of TR_VERB_ENDS) if (form.test(end)) { take(need, lemma); break; }
     }
   }
   if (best && best.need < SAY_BEYOND) return best;
@@ -12048,7 +12061,7 @@ function sayNeed(kit, text, tags = null) {
   const whole = new Set((tags || []).filter(tag => tag.includes(" ")).flatMap(tag => kit.low(tag).split(" ")));
   if (kit.lang === "tr") tokens.forEach((x, i) => {
     const got = whole.has(x.w) ? { need: 1, lemma: "" } : trWordNeed(kit, x);
-    need = Math.max(need, got.need, /m[ae]k$/.test(x.w) && tokens[i + 1]?.w === "için" ? SAY_BEYOND : 1);
+    need = Math.max(need, got.need, /m[ae]k$/.test(x.w) && /^(?:için|ist)/.test(tokens[i + 1]?.w || "") ? 39 : 1);
     if (got.lemma) words[x.w] = got.lemma;
   });
   else {
@@ -15433,7 +15446,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 24;
+const GRAMMAR_ASSET_VERSION = 25;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -15822,6 +15835,17 @@ const GRAMMAR_UNITS = {
       "tr.a1.present_continuous.question", "tr.a1.past.di_affirmative", "tr.a1.past.di_negative_question",
       "tr.a2.aorist.affirmative", "tr.a2.aorist.negative_question", "tr.a2.future.affirmative",
       "tr.a2.future.negative_question"]],
+    ["requests", "Me and to me, commands and let’s", ["tr.a2.pronouns.cases", "tr.a2.imperative.requests",
+      "tr.a2.optative.suggestions"]],
+    ["can-must", "Want to, can and must", ["tr.a2.verbal_nouns.mek_me", "tr.a2.ability", "tr.a2.necessity"]],
+    ["comparing", "Comparing, for and until, my mother’s house", ["tr.a2.comparison", "tr.a2.postpositions.core",
+      "tr.a2.possession.chains"]],
+    ["pasts", "Three pasts: geldi, evdeydi, gelmiş", ["tr.a1.past.di_affirmative", "tr.a2.nominal.past",
+      "tr.a2.evidential.mis"]],
+    ["all-forms", "Every verb form together", ["tr.a1.present_continuous.persons", "tr.a2.aorist.affirmative",
+      "tr.a2.future.affirmative", "tr.a2.ability", "tr.a2.necessity", "tr.a2.evidential.mis", "tr.a2.condition.se_real"]],
+    ["when-which", "If, before and after, kendi and ‑ki", ["tr.a2.condition.se_real", "tr.a2.time.before_after",
+      "tr.a2.pronouns.reflexive_reciprocal", "tr.a2.suffix.ki"]],
   ],
 };
 const grammarUnitPer = n => Math.max(2, Math.min(6, Math.round(18 / n)));
@@ -19470,23 +19494,27 @@ function conjEnglish(set, { verb, tense, i }) {
   const yes = !tense.kind, no = tense.kind === "negative", does = he ? "does" : "do";
   // a verb English does not put in -ing: I know, not I am knowing
   const kind = tense.en === "ing" && verb.state ? "present" : tense.en;
-  if (kind === "command") return i === 3 ? `let's ${base}` : base;
+  if (kind === "command") return no ? `don't ${base}` : i === 3 ? `let's ${base}` : base;
+  if (kind === "let") return yes || no ? `${i ? "let's" : "let me"} ${no ? "not " : ""}${base}` : `shall ${who} ${base}`;
+  if (kind === "if") return `if ${who} ${no ? `${does} not ${base}` : he ? third : base}`;
   if (kind === "used") return `${who} used to ${base}`;
-  if (kind === "will" || kind === "would")
-    return yes ? `${who} ${kind} ${base}` : no ? `${who} ${kind} not ${base}` : `${kind} ${who} ${base}`;
+  if (/^(?:will|would|can|should)$/u.test(kind))
+    return yes ? `${who} ${kind} ${base}` : no ? `${who} ${kind === "can" ? "cannot" : `${kind} not`} ${base}` : `${kind} ${who} ${base}`;
   if (kind === "ing") return yes ? `${who} ${be} ${ing}` : no ? `${who} ${be} not ${ing}` : `${be} ${who} ${ing}`;
   if (isBe) return `${who} ${kind === "past" ? was : be}${tail}`;
-  if (kind === "past") return yes ? `${who} ${past}` : no ? `${who} did not ${base}` : `did ${who} ${base}`;
+  if (kind === "past" || kind === "heard") return yes ? `${who} ${past}` : no ? `${who} did not ${base}` : `did ${who} ${base}`;
   return yes ? `${who} ${he ? third : base}` : no ? `${who} ${does} not ${base}` : `${does} ${who} ${base}`;
 }
 function conjEnglishLine(set, item) {
   const { verb, tense } = item;
-  const said = [conjEnglish(set, item), verb.rest_en].filter(Boolean).join(" "), when = conjWhen(item)?.[1];
+  // -miş: I hear it from somebody, or I see it only now
+  const said = [conjEnglish(set, item), verb.rest_en].filter(Boolean).join(" ") +
+    (tense.en !== "heard" ? "" : item.i === 0 || item.i === 3 ? ", I see" : ", I hear"), when = conjWhen(item)?.[1];
   const text = !when ? said : tense.kind === "question" || (tense.kind && tense.en === "present") ? `${said} ${when.charAt(0).toLowerCase()}${when.slice(1)}`
     : tense.en === "would" ? `${when}, ${said}` : `${when} ${said}`;
   return text.charAt(0).toUpperCase() + text.slice(1) + conjEnd(tense);
 }
-const conjEnd = tense => tense.en === "command" ? "!" : tense.kind === "question" ? "?" : ".";
+const conjEnd = tense => tense.en === "command" ? "!" : tense.en === "if" ? "…" : tense.kind === "question" ? "?" : ".";
 // the sentence around the form: Italian puts the rest after the verb, Turkish before it
 function conjAround(lang, item) {
   const { verb, tense } = item, when = conjWhen(item)?.[0] || "";
@@ -19585,17 +19613,30 @@ async function conjugationScreen({ lesson = null, back = null } = {}) {
     savePrefs();
   };
 
-  const chips = el("div", "fchips conj-chips");
-  chips.style.setProperty("--c", "var(--a-grammar)");
-  const chipButtons = set.tenses.map(tense => {
-    const chip = button(`${esc(tense.name)}<small>${esc(tense.target)}</small>`,
-      "fchip" + (learned.has(tense.id) || own?.tenses.includes(tense.id) ? "" : " none"), () => {
-        p.tenses = p.tenses.includes(tense.id) ? p.tenses.filter(id => id !== tense.id) : [...p.tenses, tense.id];
-        remember(); paint();
-      });
-    chips.appendChild(chip);
-    return [tense, chip];
-  });
+  // where each tense also has a negative and a question, those are chosen once for all of them
+  const kindsOf = ids => set.tenses.filter(tense => ids.includes(tense.id));
+  const chosen = { tenses: new Set(kindsOf(p.tenses).map(tense => tense.of || tense.id)), kinds: new Set(kindsOf(p.tenses).map(tense => tense.kind || "")) };
+  const choose = (from, id) => {
+    if (!from.delete(id)) from.add(id);
+    if (from === chosen.kinds && !from.size) from.add(id);           // one kind at least
+    p.tenses = set.tenses.filter(tense => chosen.tenses.has(tense.of || tense.id) && chosen.kinds.has(tense.kind || "")).map(tense => tense.id);
+    remember(); paint();
+  };
+  const chipRow = (list, cls) => {
+    const row = el("div", "fchips conj-chips" + cls);
+    row.style.setProperty("--c", "var(--a-grammar)");
+    return [row, list.map(([id, html, faint, from]) => {
+      const chip = button(html, "fchip" + (faint ? " none" : ""), () => choose(from, id));
+      row.appendChild(chip);
+      return [id, chip, from];
+    })];
+  };
+  const taught = id => set.tenses.some(tense => (tense.of || tense.id) === id && (learned.has(tense.id) || own?.tenses.includes(tense.id)));
+  const [chips, tenseChips] = chipRow(set.tenses.filter(tense => !tense.of).map(tense =>
+    [tense.id, `${esc(tense.name)}<small>${esc(tense.target)}</small>`, !taught(tense.id), chosen.tenses]), "");
+  const [kindChips, kindButtons] = set.kinds ? chipRow(set.kinds.map(([id, name, target]) =>
+    [id, `${esc(name.charAt(0).toUpperCase() + name.slice(1))}<small>${esc(target)}</small>`, false, chosen.kinds]), " conj-kinds") : [null, []];
+  const chipButtons = [...tenseChips, ...kindButtons];
   const select = selectFrom([...(own ? [["lesson", `Verbs of Lesson ${index.topics.find(topic => topic.id === own.id)?.sequence}`]] : []),
     ...(learned.size ? [["mine", "Verbs of the lessons you have learned"]] : []), ["all", `All ${set.verbs.length} verbs`],
     ...set.groups.map(([id, name]) => ["group:" + id, name]),
@@ -19615,8 +19656,8 @@ async function conjugationScreen({ lesson = null, back = null } = {}) {
     conjTablesScreen(lang, set, (pool[0] || { verb: set.verbs[0] }).verb.lemma, p.tenses, () => conjugationScreen({ lesson, back }));
   });
   function paint() {
-    for (const [tense, chip] of chipButtons) {
-      const on = p.tenses.includes(tense.id);
+    for (const [id, chip, from] of chipButtons) {
+      const on = from.has(id);
       chip.classList.toggle("on", on); chip.setAttribute("aria-pressed", String(on));
     }
     ways.forEach(([id], n) => wayButtons[n].classList.toggle("on", id === p.mode));
@@ -19625,7 +19666,8 @@ async function conjugationScreen({ lesson = null, back = null } = {}) {
     const { missed = [], stats = {} } = prefs.conjugation?.[lang] || {};
     const waiting = pool.filter(item => missed.includes(conjKey(item))).length;
     const [done, right] = p.tenses.reduce(([d, r], id) => [d + (stats[id]?.[0] || 0), r + (stats[id]?.[1] || 0)], [0, 0]);
-    note.textContent = !pool.length ? (p.tenses.length ? "No verbs match. Choose other verbs or another tense." : "Choose a tense.")
+    note.textContent = !pool.length ? (p.tenses.length ? "No verbs match. Choose other verbs or another tense."
+        : chosen.tenses.size && set.kinds ? "This one has no such form: choose Yes or Not too." : "Choose a tense.")
       : `${verbs} ${verbs === 1 ? "verb" : "verbs"}, ${pool.length} forms.` +
         (waiting ? ` ${waiting} missed before ${waiting === 1 ? "comes" : "come"} back first.` : "") +
         (done ? ` So far ${Math.round(100 * right / done)}% right at the first try.` : "");
@@ -19636,6 +19678,7 @@ async function conjugationScreen({ lesson = null, back = null } = {}) {
       : "Put verbs in the right form, in a sentence with its meaning."),
     sectionHead("Tenses"), chips,
     chipButtons.some(([, chip]) => chip.classList.contains("none")) ? el("div", "muted", "The faint ones are in lessons you have not learned yet.") : null,
+    kindChips,
     sectionHead("Verbs"), select, sectionHead("Exercise"), segment, about, note, tables],
     [button("Back", "back", leave), go]);
 }
@@ -19959,12 +20002,18 @@ function conjTablesScreen(lang, set, lemma, open, back) {
   select.value = verb.lemma;
   select.setAttribute("aria-label", "Verb");
   select.classList.add("conj-pick");
-  const cards = set.tenses.filter(tense => verb.forms[tense.id]).map(tense => {
+  // one card for a tense, with its negative and its question inside
+  const cards = set.tenses.filter(tense => !tense.of && verb.forms[tense.id]).map(base => {
+    const own = set.tenses.filter(tense => (tense === base || tense.of === base.id) && verb.forms[tense.id]);
     const details = el("details", "card conj-all");
-    details.open = open.includes(tense.id);
-    const example = { verb, tense, i: 3 };
-    details.append(el("summary", "", esc(conjTenseName(tense))), conjGrid(lang, set, verb, tense), el("div", "conj-tip", esc(conjTip(example))),
-      grammarAudioRow(conjSentence(lang, example), "conj-line"), el("div", "conj-en", esc(conjEnglishLine(set, example))));
+    details.open = own.some(tense => open.includes(tense.id));
+    details.append(el("summary", "", esc(conjTenseName(base))));
+    for (const tense of own) {
+      const example = { verb, tense, i: verb.forms[tense.id][3] ? 3 : 4 };
+      if (tense.of) details.append(el("h3", "conj-kind", esc(conjTenseName(tense))));
+      details.append(conjGrid(lang, set, verb, tense), el("div", "conj-tip", esc(conjTip(example))),
+        grammarAudioRow(conjSentence(lang, example), "conj-line"), el("div", "conj-en", esc(conjEnglishLine(set, example))));
+    }
     return details;
   });
   show([pageHead(esc(verb.lemma), `${esc(verb.gloss)}. ${speech ? "Tap a form to hear it." : ""}`), select, ...cards],

@@ -895,9 +895,9 @@ that lesson chosen, and **How many sentences** offers 5 (the start each time),
 A finished lesson step offers **Build sentences on this** too, so a rule learned can be used in
 sentences straight away.
 
-Every grammar topic has at least ten sentences. 707 come from the published
+Every grammar topic has at least ten sentences. 857 come from the published
 grammar examples and 131 more were written for the topics that had too few,
-838 in all (488 Italian, 350 Turkish). `grammar/sentence-focus.json` is kept
+988 in all (488 Italian, 500 Turkish). `grammar/sentence-focus.json` is kept
 by hand: the focus of each lesson example whose focus is not its verb or case
 form, and the written sentences with theirs. A focus may name its own
 `tiles`, the one or two words that do not belong: choose words that can
@@ -1147,13 +1147,19 @@ yes/no questions, *kim/ne/hangi*, the locative, *var/yok*, possession, the
 present continuous with *-yor* (forms, persons, negative and questions), the
 accusative, dative, ablative and *ile*, *nerede/nereye/nereden*, case endings
 after names, and the past in *-di*: statements, then negatives and questions
-(*gitmedim*, *geldin mi?*, *içmediniz mi?*). Turkish A2 has begun with the
-first six topics of its plan: sound changes when an ending is added
+(*gitmedim*, *geldin mi?*, *içmediniz mi?*). Turkish A2 has 21 topics,
+lessons 29–49: sound changes when an ending is added
 (*kitabı*, *ağacı*, *ağzı*), specific and nonspecific objects (*bir kitap
 aldım* / *kitabı okudum*), the aorist for habits, facts and offers (*her gün
 çay içerim*, *kahve içer misin?*) with its negatives and questions (*içmem*,
-*gelmez mi?*), and the future in *-ecek* with its negatives and questions
-(*yarın geleceğim*, *gelmeyecek misin?*). A lesson opens with its title and learning goals. The guided
+*gelmez mi?*), the future in *-ecek* with its negatives and questions
+(*yarın geleceğim*, *gelmeyecek misin?*); *beni, bana, benimle*; commands and
+polite requests (*gelin*, *açar mısınız?*); *gidelim* and *açayım*; was and
+were (*yorgundum*, *vardı*); *gitmek istiyorum* and *okumayı seviyorum*;
+*-ebilir* and *-emez*; *-meli* and *lazım*; *daha*, *en* and *kadar*; *için*,
+*sonra*, *kadar*, *hakkında*; *annemin evi*; the past one hears of (*gelmiş*);
+*gelirsen* and *varsa*; *gitmeden önce* and *geldikten sonra*; *kendim* and
+*birbirimiz*; and *evdeki*, *bugünkü*, *benimki*. A lesson opens with its title and learning goals. The guided
 steps pair a short rule with a replayable build and one worked example with
 audio. The practice questions appear one at a time with hints and feedback.
 A question missed on the first try (or answered with a hint) comes back once
@@ -1239,7 +1245,10 @@ it? (6, 8, 11, 12); this and that, word order and question words (7, 9, 10,
 13); where, var and yok, and possession (14–16); the present continuous
 (17–20); the cases (14, 21–26); the definite past (27–28); objects and sound
 changes (21, 29, 30); the aorist (31–32); every tense together (18–20, 27,
-28, 31–34). Its questions come mixed, about 18–21 of them, the same number
+28, 31–34); me and to me, commands and let’s (35–37); want to, can and must
+(39–41); comparing, for and until, my mother’s house (42–44); three pasts
+(27, 38, 45); every verb form together (18, 31, 33, 40, 41, 45, 46); if,
+before and after, *kendi* and *-ki* (46–49). Its questions come mixed, about 18–21 of them, the same number
 from each lesson, so each lesson has to be told from the others rather than
 remembered on its own. It opens once all its lessons are learned (until then
 it shows **Locked** and how many lessons are left), and Today asks for it as
@@ -1281,7 +1290,7 @@ ending in colour and an added or changed letter (the y in masaya, the b in
 kitabı) underlined. Tap any word or sentence to hear it, and again to hear
 it slower. The Grammar page (and Grammar tables under Study) opens all of them, starting with the ones at a glance
 (vowel harmony, the four cases, whose and with, verbs and the ending they
-take, person endings side by side), then lesson by lesson. A lesson shows
+take, person endings, the tenses and *beni, bana, benimle* side by side), then lesson by lesson. A lesson shows
 its tables first, each step shows the rows that step teaches above the
 explanation, and the lesson reference starts with them. A case keeps its
 colour in every table: to (-a) blue, in/at (-da) green, from (-dan) orange,
@@ -1294,8 +1303,11 @@ teaches a tense as **Practise these verb forms**) asks for one verb form at a
 time, in a sentence with its meaning: *Ieri ___ al mercato*, noi, "Yesterday
 we went to the market". Italian has 50 verbs in seven tenses (present,
 passato prossimo, imperfetto, futuro, condizionale, imperativo, stare +
-gerundio); Turkish has 40 in four (-iyor, -di, -er/-ir, -ecek), each also
-negative and as a question. Choose the tenses (those of lessons not learned
+gerundio); Turkish has 40 in ten forms (-iyor, -di, -er/-ir, -ecek, commands,
+-elim, -ebilir, -meli, -miş, -irse), chosen once as **Yes**, **Not** or
+**Question** for all of them; a form that has no question (commands, -miş,
+-irse) is left out there. A verb is not asked in a form nobody uses (*bilmek*
+has no command here). Choose the tenses (those of lessons not learned
 yet are faint) and the verbs: those of the lessons learned, a group (-isc-,
 irregular, reflexive), or one verb. Three ways: **Tap it** (four forms: other
 persons and another tense of the same verb), **Type it** (with or without the
@@ -1305,7 +1317,8 @@ into its place). A round is 12 forms. A wrong answer says whose form or which te
 is, the hint gives the rule for that verb, and after a miss the whole table is
 there with its endings in colour. *andato* and *andata* are both right, as are
 *gidiyorlar* and *gidiyor* with onlar. Forms missed come back first (kept on
-the device). **See the tables** shows every form of a verb, to tap and hear.
+the device). **See the tables** shows every form of a verb, to tap and hear, a tense's
+negative and question in the same card.
 Answers count as grammar for the day; they move no lesson's date and do not
 finish the day's grammar quest.
 
@@ -1340,8 +1353,10 @@ rows fit their columns, colour marks are closed and steps exist.
 The verbs and forms of Conjugation are in `grammar/conjugation.json`, made by
 `node prepare-conjugation.mjs`: the verb list, the irregular forms and the
 rules are in that script. It compares every form with those the lessons teach
-(1,719 are in both) and writes nothing when one differs; `--check` says whether the file is
-up to date. Raise `GRAMMAR_ASSET_VERSION` in `index.html` and `sw.js` after a change.
+(1,899 are in both) and writes nothing when one differs; `--check` says whether the file is
+up to date. Raise `GRAMMAR_ASSET_VERSION` in `index.html` and `sw.js` after a change, to the
+same number (the validator checks it): the lessons kept for use without a
+connection are found by it.
 The final test uses the exercises not referenced by the guided steps.
 Run `node prepare-grammar-lessons.mjs <reviewed-lesson.json>` to add or update
 an explicitly selected lesson, then run `node validate-grammar-production.mjs`.

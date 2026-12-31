@@ -1,0 +1,2270 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "tr.a2.nominal.past",
+    "cefr": "A2",
+    "sequence": 38,
+    "module_id": "tr.a2.nominal",
+    "title_target": "Geçmişte Olmak: Yorgundum, Vardı",
+    "title_en": "Was and were: yorgundum, evdeydi, vardı",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "tr.a1.nominal.affirmative",
+      "tr.a1.nominal.negative",
+      "tr.a1.existence.var_yok",
+      "tr.a1.past.di_affirmative"
+    ],
+    "learning_objectives": [
+      "Say how things were: hava güzeldi.",
+      "Say where people were: evdeydim.",
+      "Say “wasn't” and ask “was it?”",
+      "Say there was and I had: vardı, yoktu."
+    ],
+    "scope_included": [
+      "-(y)di after adjectives, nouns and places",
+      "değildi",
+      "miydi",
+      "vardı and yoktu"
+    ],
+    "scope_excluded": [
+      "-(y)miş",
+      "-iyordu"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "tr.a2.nominal.past.skill.was",
+      "description_en": "Add -(y)di to an adjective, a noun or a place.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.nominal.past.skill.person",
+      "description_en": "Add the person to “was”.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.nominal.past.skill.neg",
+      "description_en": "Say “wasn't” and ask “was it?”",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.nominal.past.skill.var",
+      "description_en": "Use vardı and yoktu.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.nominal.past.skill.prod",
+      "description_en": "Describe a day or a place in the past.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "tr.a2.nominal.past.step.01",
+      "title_en": "It was: -(y)di",
+      "explanation_en": "After a consonant add -dı, -di, -du, -dü: güzeldi. After ç, f, h, k, p, s, ş, t it is -tı, -ti: gençti. After a vowel add y: iyiydi.",
+      "example_ids": [
+        "tr.a2.nominal.past.example.01",
+        "tr.a2.nominal.past.example.02"
+      ],
+      "exercise_ids": [
+        "tr.a2.nominal.past.exercise.01",
+        "tr.a2.nominal.past.exercise.02"
+      ]
+    },
+    {
+      "id": "tr.a2.nominal.past.step.02",
+      "title_en": "I was, we were",
+      "explanation_en": "Add the person: -m, -n, –, -k, -niz, -ler: yorgundum, yorgundun, yorgundu, yorgunduk.",
+      "example_ids": [
+        "tr.a2.nominal.past.example.03",
+        "tr.a2.nominal.past.example.04",
+        "tr.a2.nominal.past.example.05"
+      ],
+      "exercise_ids": [
+        "tr.a2.nominal.past.exercise.03",
+        "tr.a2.nominal.past.exercise.04"
+      ]
+    },
+    {
+      "id": "tr.a2.nominal.past.step.03",
+      "title_en": "Wasn't, and was it?",
+      "explanation_en": "“Wasn't” is değildi with the person: değildim. For a question, mi comes first and carries it all: evde miydin?",
+      "example_ids": [
+        "tr.a2.nominal.past.example.06",
+        "tr.a2.nominal.past.example.07",
+        "tr.a2.nominal.past.example.08"
+      ],
+      "exercise_ids": [
+        "tr.a2.nominal.past.exercise.05",
+        "tr.a2.nominal.past.exercise.06"
+      ]
+    },
+    {
+      "id": "tr.a2.nominal.past.step.04",
+      "title_en": "There was: vardı, yoktu",
+      "explanation_en": "Var becomes vardı and yok becomes yoktu. They also mean “had” and “didn't have”.",
+      "example_ids": [
+        "tr.a2.nominal.past.example.09",
+        "tr.a2.nominal.past.example.10"
+      ],
+      "exercise_ids": [
+        "tr.a2.nominal.past.exercise.07",
+        "tr.a2.nominal.past.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Turkish has no separate word for “was”. The past ending -di goes on the adjective, the noun or the place: güzel → güzeldi, “it was nice”; evde → evdeydi, “he was at home”. The persons are the ones you know from geldim, geldin: yorgundum, “I was tired”. “Wasn't” is değildi, “there was” is vardı and “there wasn't” is yoktu.",
+    "rule_blocks": [
+      {
+        "id": "tr.a2.nominal.past.rule.01",
+        "heading_en": "It was: -(y)di",
+        "explanation_en": "Three patterns: güzel + di, genç + ti, iyi + ydi. The vowel follows the last vowel of the word: soğuktu, kısaydı, mutluydu.",
+        "example_ids": [
+          "tr.a2.nominal.past.example.01",
+          "tr.a2.nominal.past.example.02"
+        ],
+        "pattern": "word + (y)di / ti",
+        "usage_notes_en": [
+          "A job works the same way: doktordu, “he was a doctor”."
+        ],
+        "common_errors_en": [
+          "İyidi: after a vowel add y: iyiydi."
+        ]
+      },
+      {
+        "id": "tr.a2.nominal.past.rule.02",
+        "heading_en": "I was, we were",
+        "explanation_en": "These are the endings of geldim, geldin, geldi, geldik. With a place: evde + ydi + m → evdeydim. Question words take them too: neredeydin?, “where were you?”",
+        "example_ids": [
+          "tr.a2.nominal.past.example.03",
+          "tr.a2.nominal.past.example.04",
+          "tr.a2.nominal.past.example.05"
+        ],
+        "pattern": "word + (y)di + m / n / – / k / niz / ler",
+        "usage_notes_en": [
+          "Beş yaşındaydım: “I was five years old”."
+        ],
+        "common_errors_en": [
+          "Yorgunduz: “we were” ends in -k: yorgunduk."
+        ]
+      },
+      {
+        "id": "tr.a2.nominal.past.rule.03",
+        "heading_en": "Wasn't, and was it?",
+        "explanation_en": "Değil + di + person: hasta değildim. In a question: mı, mi, mu, mü + ydı … + person, as one separate word: yorgun muydun?, okulda mıydınız?",
+        "example_ids": [
+          "tr.a2.nominal.past.example.06",
+          "tr.a2.nominal.past.example.07",
+          "tr.a2.nominal.past.example.08"
+        ],
+        "pattern": "değildi- · mi + ydi-",
+        "usage_notes_en": [
+          "Güzel miydi? asks how something was."
+        ],
+        "common_errors_en": [
+          "Yorgundun mu?: say yorgun muydun?"
+        ]
+      },
+      {
+        "id": "tr.a2.nominal.past.rule.04",
+        "heading_en": "There was: vardı, yoktu",
+        "explanation_en": "Köyde bir okul vardı: “there was a school”. Param yoktu: “I had no money”, with the ending of “my” on the thing.",
+        "example_ids": [
+          "tr.a2.nominal.past.example.09",
+          "tr.a2.nominal.past.example.10"
+        ],
+        "pattern": "… vardı · … yoktu",
+        "usage_notes_en": [
+          "Question: var mıydı?, “was there?”"
+        ],
+        "common_errors_en": [
+          "Var değildi: say yoktu."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a2.nominal.past.table.01",
+        "title_en": "I was, you were",
+        "columns": [
+          "Who",
+          "yorgun",
+          "evde",
+          "değil"
+        ],
+        "rows": [
+          [
+            "ben",
+            "yorgundum",
+            "evdeydim",
+            "değildim"
+          ],
+          [
+            "sen",
+            "yorgundun",
+            "evdeydin",
+            "değildin"
+          ],
+          [
+            "o",
+            "yorgundu",
+            "evdeydi",
+            "değildi"
+          ],
+          [
+            "biz",
+            "yorgunduk",
+            "evdeydik",
+            "değildik"
+          ],
+          [
+            "siz",
+            "yorgundunuz",
+            "evdeydiniz",
+            "değildiniz"
+          ],
+          [
+            "onlar",
+            "yorgundular",
+            "evdeydiler",
+            "değildiler"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "tr.a2.nominal.past.table.02",
+        "title_en": "Now and then",
+        "columns": [
+          "Now",
+          "Then",
+          "English"
+        ],
+        "rows": [
+          [
+            "Hava güzel.",
+            "Hava güzeldi.",
+            "The weather was nice."
+          ],
+          [
+            "Hazır değilim.",
+            "Hazır değildim.",
+            "I wasn't ready."
+          ],
+          [
+            "Evde misin?",
+            "Evde miydin?",
+            "Were you at home?"
+          ],
+          [
+            "Zamanım yok.",
+            "Zamanım yoktu.",
+            "I had no time."
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a2.nominal.past.context.01",
+      "type": "dialogue",
+      "setting_en": "Ayşe and Can talk on the phone.",
+      "lines": [
+        {
+          "speaker": "Ayşe",
+          "target": "Dün neredeydin? Seni aradım.",
+          "translation_en": "Where were you yesterday? I called you."
+        },
+        {
+          "speaker": "Can",
+          "target": "Evdeydim ama hastaydım.",
+          "translation_en": "I was at home, but I was ill."
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Ateşin var mıydı?",
+          "translation_en": "Did you have a temperature?"
+        },
+        {
+          "speaker": "Can",
+          "target": "Evet, vardı. Bugün iyiyim.",
+          "translation_en": "Yes, I did. I'm fine today."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "nerede",
+          "seni",
+          "aramak",
+          "ev",
+          "ama",
+          "hasta",
+          "ateş",
+          "var",
+          "evet",
+          "bugün",
+          "iyiyim"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.context.02",
+      "type": "narrative",
+      "setting_en": "Somebody describes an old photograph.",
+      "lines": [
+        {
+          "speaker": "Grandfather",
+          "target": "Bu fotoğrafta beş yaşındaydım.",
+          "translation_en": "In this photo I was five years old."
+        },
+        {
+          "speaker": "Grandfather",
+          "target": "Evimiz küçüktü ama bahçe çok güzeldi.",
+          "translation_en": "Our house was small, but the garden was very beautiful."
+        },
+        {
+          "speaker": "Grandfather",
+          "target": "Bahçede büyük bir ağaç vardı.",
+          "translation_en": "There was a big tree in the garden."
+        },
+        {
+          "speaker": "Grandfather",
+          "target": "Televizyonumuz yoktu ama mutluyduk.",
+          "translation_en": "We had no television, but we were happy."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "fotoğraf",
+          "beş",
+          "yaş",
+          "ev",
+          "küçük",
+          "ama",
+          "bahçe",
+          "çok",
+          "güzel",
+          "büyük",
+          "bir",
+          "ağaç",
+          "var",
+          "televizyon",
+          "yok",
+          "mutlu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a2.nominal.past.example.01",
+      "target": "Dün hava çok güzeldi.",
+      "translation_en": "The weather was very nice yesterday.",
+      "note_en": "Güzel + di.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.was"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "güzel"
+          ],
+          "label_en": "Nice."
+        },
+        {
+          "parts": [
+            "güzel",
+            "di"
+          ],
+          "label_en": "-di: “it was”."
+        },
+        {
+          "parts": [
+            "dün hava",
+            "çok güzeldi"
+          ],
+          "label_en": "The weather was very nice yesterday."
+        },
+        {
+          "parts": [
+            "Dün hava çok güzeldi."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "hava",
+          "çok",
+          "güzel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.example.02",
+      "target": "Dedem doktordu.",
+      "translation_en": "My grandfather was a doctor.",
+      "note_en": "Doktor + du.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.was"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "doktor"
+          ],
+          "label_en": "A doctor."
+        },
+        {
+          "parts": [
+            "doktor",
+            "du"
+          ],
+          "label_en": "The last vowel is o: -du."
+        },
+        {
+          "parts": [
+            "dedem",
+            "doktordu"
+          ],
+          "label_en": "My grandfather was a doctor."
+        },
+        {
+          "parts": [
+            "Dedem doktordu."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dede",
+          "doktor"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.example.03",
+      "target": "Dün çok yorgundum.",
+      "translation_en": "I was very tired yesterday.",
+      "note_en": "Yorgun + du + m.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "yorgun"
+          ],
+          "label_en": "Tired."
+        },
+        {
+          "parts": [
+            "yorgun",
+            "du"
+          ],
+          "label_en": "He was tired."
+        },
+        {
+          "parts": [
+            "yorgun",
+            "du",
+            "m"
+          ],
+          "label_en": "Add -m for ben."
+        },
+        {
+          "parts": [
+            "Dün çok yorgundum."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "çok",
+          "yorgun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.example.04",
+      "target": "Sabah evdeydik.",
+      "translation_en": "We were at home in the morning.",
+      "note_en": "Evde + ydi + k.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "evde"
+          ],
+          "label_en": "At home."
+        },
+        {
+          "parts": [
+            "evde",
+            "ydi"
+          ],
+          "label_en": "After a vowel add y: -ydi."
+        },
+        {
+          "parts": [
+            "evde",
+            "ydi",
+            "k"
+          ],
+          "label_en": "Add -k for biz."
+        },
+        {
+          "parts": [
+            "Sabah evdeydik."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sabah",
+          "ev"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.example.05",
+      "target": "Sen dün neredeydin?",
+      "translation_en": "Where were you yesterday?",
+      "note_en": "Nerede + ydi + n.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "nerede"
+          ],
+          "label_en": "Where?"
+        },
+        {
+          "parts": [
+            "nerede",
+            "ydi"
+          ],
+          "label_en": "Where was he?"
+        },
+        {
+          "parts": [
+            "nerede",
+            "ydi",
+            "n"
+          ],
+          "label_en": "Add -n for sen."
+        },
+        {
+          "parts": [
+            "Sen dün neredeydin?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sen",
+          "dün",
+          "nerede"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.example.06",
+      "target": "Sınav zor değildi.",
+      "translation_en": "The exam wasn't hard.",
+      "note_en": "Değil + di.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.neg"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "zor değil"
+          ],
+          "label_en": "Not hard."
+        },
+        {
+          "parts": [
+            "değil",
+            "di"
+          ],
+          "label_en": "-di: “wasn't”."
+        },
+        {
+          "parts": [
+            "sınav",
+            "zor değildi"
+          ],
+          "label_en": "The exam wasn't hard."
+        },
+        {
+          "parts": [
+            "Sınav zor değildi."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sınav",
+          "zor",
+          "değil"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.example.07",
+      "target": "Ben hasta değildim.",
+      "translation_en": "I wasn't ill.",
+      "note_en": "Değil + di + m.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.neg"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "hasta değil"
+          ],
+          "label_en": "Not ill."
+        },
+        {
+          "parts": [
+            "değil",
+            "di",
+            "m"
+          ],
+          "label_en": "Add -di, then -m for ben."
+        },
+        {
+          "parts": [
+            "ben hasta",
+            "değildim"
+          ],
+          "label_en": "I wasn't ill."
+        },
+        {
+          "parts": [
+            "Ben hasta değildim."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ben",
+          "hasta",
+          "değil"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.example.08",
+      "target": "Dün okulda mıydın?",
+      "translation_en": "Were you at school yesterday?",
+      "note_en": "Mı + ydı + n: one separate word.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.neg"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "okulda"
+          ],
+          "label_en": "At school."
+        },
+        {
+          "parts": [
+            "mı",
+            "ydı",
+            "n"
+          ],
+          "label_en": "The question word carries -ydı and -n."
+        },
+        {
+          "parts": [
+            "dün okulda",
+            "mıydın"
+          ],
+          "label_en": "Were you at school yesterday?"
+        },
+        {
+          "parts": [
+            "Dün okulda mıydın?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "okul"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.example.09",
+      "target": "Köyde bir okul vardı.",
+      "translation_en": "There was a school in the village.",
+      "note_en": "Var + dı.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.var"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "var"
+          ],
+          "label_en": "There is."
+        },
+        {
+          "parts": [
+            "var",
+            "dı"
+          ],
+          "label_en": "There was."
+        },
+        {
+          "parts": [
+            "köyde bir okul",
+            "vardı"
+          ],
+          "label_en": "There was a school in the village."
+        },
+        {
+          "parts": [
+            "Köyde bir okul vardı."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "köy",
+          "bir",
+          "okul",
+          "var"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.example.10",
+      "target": "Benim param yoktu.",
+      "translation_en": "I had no money.",
+      "note_en": "Param + yoktu.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.var"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "param"
+          ],
+          "label_en": "My money."
+        },
+        {
+          "parts": [
+            "yok",
+            "tu"
+          ],
+          "label_en": "After k comes -tu."
+        },
+        {
+          "parts": [
+            "benim param",
+            "yoktu"
+          ],
+          "label_en": "I had no money."
+        },
+        {
+          "parts": [
+            "Benim param yoktu."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "benim",
+          "para",
+          "yok"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a2.nominal.past.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The film was good.” with iyi and the past ending.",
+      "context_target": "iyi",
+      "prompt_target": "Film ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "iyiydi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The word ends in a vowel.",
+        "So y comes before -di."
+      ],
+      "feedback_correct_en": "İyi + y + di: iyiydi.",
+      "feedback_wrong_en": "Look again at the form. İyi + y + di: iyiydi.",
+      "explanation_en": "İyi + y + di: iyiydi.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.was"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "film",
+          "iyi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Our teacher was young.”",
+      "context_target": "genç",
+      "prompt_target": "Öğretmenimiz ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.nominal.past.exercise.02.option.01",
+          "text": "gençdi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After ç the ending starts with t."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.02.option.02",
+          "text": "gençydi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Y comes only after a vowel."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.02.option.03",
+          "text": "gençti",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Genç + ti."
+        }
+      ],
+      "accepted_answers": [
+        "gençti"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The word ends in ç.",
+        "After ç the d becomes t."
+      ],
+      "feedback_correct_en": "Genç + ti: gençti.",
+      "feedback_wrong_en": "Look again at the form. Genç + ti: gençti.",
+      "explanation_en": "Genç + ti: gençti.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.was"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "öğretmen",
+          "genç"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.03",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I was at work yesterday.” with işte and the past ending for ben.",
+      "context_target": "ben · işte",
+      "prompt_target": "Dün ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "işteydim"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "İşte ends in a vowel, so add y.",
+        "Then -di and the ending for ben."
+      ],
+      "feedback_correct_en": "İşte + ydi + m: işteydim.",
+      "feedback_wrong_en": "Look again at the form. İşte + ydi + m: işteydim.",
+      "explanation_en": "İşte + ydi + m: işteydim.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "iş"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We were very happy.”",
+      "context_target": "biz · mutlu",
+      "prompt_target": "Çok ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.nominal.past.exercise.04.option.01",
+          "text": "mutluyduz",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "“We were” ends in -k."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.04.option.02",
+          "text": "mutluyuz",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “we are happy”."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.04.option.03",
+          "text": "mutluyduk",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Mutlu + ydu + k."
+        }
+      ],
+      "accepted_answers": [
+        "mutluyduk"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“We” ends as in geldik.",
+        "Mutlu ends in a vowel, so add y."
+      ],
+      "feedback_correct_en": "Mutlu + ydu + k: mutluyduk.",
+      "feedback_wrong_en": "Look again at the form. Mutlu + ydu + k: mutluyduk.",
+      "explanation_en": "Mutlu + ydu + k: mutluyduk.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çok",
+          "mutlu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The water wasn't hot.” with one word.",
+      "context_target": "değil",
+      "prompt_target": "Su sıcak ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "değildi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Not” is değil.",
+        "Add the past ending to it."
+      ],
+      "feedback_correct_en": "Değil + di: değildi.",
+      "feedback_wrong_en": "Look again at the form. Değil + di: değildi.",
+      "explanation_en": "Değil + di: değildi.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.neg"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "su",
+          "sıcak",
+          "değil"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Were you tired?” (to a friend)",
+      "context_target": "sen · yorgun",
+      "prompt_target": "Dün akşam ___?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.nominal.past.exercise.06.option.01",
+          "text": "yorgundun mu",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The endings go on the question word."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.06.option.02",
+          "text": "yorgun muydun",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Mu carries -ydu and -n."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.06.option.03",
+          "text": "yorgun musun",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “are you tired?”"
+        }
+      ],
+      "accepted_answers": [
+        "yorgun muydun"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The question word comes right after yorgun.",
+        "It carries the past and the person."
+      ],
+      "feedback_correct_en": "Yorgun + muydun, as a separate word.",
+      "feedback_wrong_en": "Look again at the form. Yorgun + muydun, as a separate word.",
+      "explanation_en": "Yorgun + muydun, as a separate word.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.neg"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "akşam",
+          "yorgun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “There was a cat in the garden.” with one word.",
+      "context_target": "var",
+      "prompt_target": "Bahçede bir kedi ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "vardı"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“There is” is var.",
+        "Add the past ending."
+      ],
+      "feedback_correct_en": "Var + dı: vardı.",
+      "feedback_wrong_en": "Look again at the form. Var + dı: vardı.",
+      "explanation_en": "Var + dı: vardı.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.var"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bahçe",
+          "bir",
+          "kedi",
+          "var"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I had no time.”",
+      "context_target": "zamanım + yok",
+      "prompt_target": "Zamanım ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.nominal.past.exercise.08.option.01",
+          "text": "yoktu",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Yok + tu."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.08.option.02",
+          "text": "var değildi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "“There wasn't” is one word."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.08.option.03",
+          "text": "değildi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “it wasn't”."
+        }
+      ],
+      "accepted_answers": [
+        "yoktu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The opposite of var.",
+        "After k comes -tu."
+      ],
+      "feedback_correct_en": "Yok + tu: zamanım yoktu.",
+      "feedback_wrong_en": "Look again at the form. Yok + tu: zamanım yoktu.",
+      "explanation_en": "Yok + tu: zamanım yoktu.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.var"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "zaman",
+          "yok"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “You were very ill.” with hasta and the past ending for sen.",
+      "context_target": "sen · hasta",
+      "prompt_target": "Çok ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "hastaydın"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Hasta ends in a vowel, so add y.",
+        "Then -dı and the ending for sen."
+      ],
+      "feedback_correct_en": "Hasta + ydı + n: hastaydın.",
+      "feedback_wrong_en": "Look again at the form. Hasta + ydı + n: hastaydın.",
+      "explanation_en": "Hasta + ydı + n: hastaydın.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çok",
+          "hasta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The shop was closed.”",
+      "context_target": "kapalı",
+      "prompt_target": "Mağaza ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.nominal.past.exercise.10.option.01",
+          "text": "kapalıdı",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After a vowel add y."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.10.option.02",
+          "text": "kapalıydı",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Kapalı + ydı."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.10.option.03",
+          "text": "kapalıydi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The last vowel is ı, so -dı."
+        }
+      ],
+      "accepted_answers": [
+        "kapalıydı"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The word ends in a vowel.",
+        "The ending follows the vowel ı."
+      ],
+      "feedback_correct_en": "Kapalı + ydı: kapalıydı.",
+      "feedback_wrong_en": "Look again at the form. Kapalı + ydı: kapalıydı.",
+      "explanation_en": "Kapalı + ydı: kapalıydı.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.was"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mağaza",
+          "kapalı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I wasn't at the office.” with one word.",
+      "context_target": "ben · değil",
+      "prompt_target": "Ofiste ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "değildim"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Değil takes the past ending.",
+        "Then the ending for ben."
+      ],
+      "feedback_correct_en": "Değil + di + m: değildim.",
+      "feedback_wrong_en": "Look again at the form. Değil + di + m: değildim.",
+      "explanation_en": "Değil + di + m: değildim.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.neg"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ofis",
+          "değil"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.12",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “It was cold yesterday.” with soğuk and the past ending.",
+      "context_target": "soğuk",
+      "prompt_target": "Dün hava ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "soğuktu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The word ends in k.",
+        "After k the d becomes t."
+      ],
+      "feedback_correct_en": "Soğuk + tu: soğuktu.",
+      "feedback_wrong_en": "Look again at the form. Soğuk + tu: soğuktu.",
+      "explanation_en": "Soğuk + tu: soğuktu.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.was"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "hava",
+          "soğuk"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.13",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Were they at the party?”",
+      "context_target": "onlar · partide",
+      "prompt_target": "Onlar ___?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.nominal.past.exercise.13.option.01",
+          "text": "partideydi mi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The ending goes on the question word."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.13.option.02",
+          "text": "partide mi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “are they?”"
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.13.option.03",
+          "text": "partide miydi",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Mi carries -ydi."
+        }
+      ],
+      "accepted_answers": [
+        "partide miydi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The question word comes after partide.",
+        "It carries the past."
+      ],
+      "feedback_correct_en": "Partide + miydi.",
+      "feedback_wrong_en": "Look again at the form. Partide + miydi.",
+      "explanation_en": "Partide + miydi.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.neg"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "onlar",
+          "parti"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.14",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “We weren't ready.” with one word.",
+      "context_target": "biz · değil",
+      "prompt_target": "Biz hazır ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "değildik"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Değil takes the past ending.",
+        "“We” ends as in geldik."
+      ],
+      "feedback_correct_en": "Değil + di + k: değildik.",
+      "feedback_wrong_en": "Look again at the form. Değil + di + k: değildik.",
+      "explanation_en": "Değil + di + k: değildik.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.neg"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "biz",
+          "hazır",
+          "değil"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.15",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “I had no ticket.”",
+      "context_target": "biletim + yok",
+      "prompt_target": "Biletim var değildi.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Biletim yoktu."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Turkish has one word for “there wasn't”.",
+        "It comes from yok."
+      ],
+      "feedback_correct_en": "“There wasn't” is yoktu: biletim yoktu.",
+      "feedback_wrong_en": "Look again at the form. “There wasn't” is yoktu: biletim yoktu.",
+      "explanation_en": "“There wasn't” is yoktu: biletim yoktu.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.var"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bilet",
+          "yok"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.16",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Where were you?” (to siz)",
+      "context_target": "siz · nerede",
+      "prompt_target": "Siz ___?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.nominal.past.exercise.16.option.01",
+          "text": "neredeydiniz",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Nerede + ydi + niz."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.16.option.02",
+          "text": "neredesiniz",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “where are you?”"
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.16.option.03",
+          "text": "neredeydin",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is for a friend."
+        }
+      ],
+      "accepted_answers": [
+        "neredeydiniz"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Nerede ends in a vowel, so add y.",
+        "Siz ends in -niz here."
+      ],
+      "feedback_correct_en": "Nerede + ydi + niz: neredeydiniz?",
+      "feedback_wrong_en": "Look again at the form. Nerede + ydi + niz: neredeydiniz?",
+      "explanation_en": "Nerede + ydi + niz: neredeydiniz?",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "siz",
+          "nerede"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “My mother was a teacher.” with öğretmen and the past ending.",
+      "context_target": "öğretmen",
+      "prompt_target": "Annem ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "öğretmendi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The word ends in n.",
+        "The last vowel is e."
+      ],
+      "feedback_correct_en": "Öğretmen + di: öğretmendi.",
+      "feedback_wrong_en": "Look again at the form. Öğretmen + di: öğretmendi.",
+      "explanation_en": "Öğretmen + di: öğretmendi.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.was"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anne",
+          "öğretmen"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Was the hotel clean?” with the question word in the past.",
+      "context_target": "mi",
+      "prompt_target": "Otel temiz ___?",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "miydi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The question word follows the vowel i.",
+        "It carries the past ending, with y."
+      ],
+      "feedback_correct_en": "Mi + ydi: temiz miydi?",
+      "feedback_wrong_en": "Look again at the form. Mi + ydi: temiz miydi?",
+      "explanation_en": "Mi + ydi: temiz miydi?",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.neg"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "otel",
+          "temiz"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.19",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “There was no bread at home.”",
+      "context_target": "yok",
+      "prompt_target": "Evde ekmek ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.nominal.past.exercise.19.option.01",
+          "text": "yokdu",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After k comes -tu."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.19.option.02",
+          "text": "yoktu",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Yok + tu."
+        },
+        {
+          "id": "tr.a2.nominal.past.exercise.19.option.03",
+          "text": "değildi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “it wasn't”."
+        }
+      ],
+      "accepted_answers": [
+        "yoktu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Start from yok.",
+        "After k the d becomes t."
+      ],
+      "feedback_correct_en": "Yok + tu: yoktu.",
+      "feedback_wrong_en": "Look again at the form. Yok + tu: yoktu.",
+      "explanation_en": "Yok + tu: yoktu.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.var"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "ekmek",
+          "yok"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.20",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Put the sentence in the past: “I was at the cinema with my friends.”",
+      "context_target": "ben · sinemada",
+      "prompt_target": "Arkadaşlarımla sinemadayım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Arkadaşlarımla sinemadaydım."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Change only the last word.",
+        "Sinemada + y + dı + the ending for ben."
+      ],
+      "feedback_correct_en": "Sinemada + ydı + m: sinemadaydım.",
+      "feedback_wrong_en": "Look again at the form. Sinemada + ydı + m: sinemadaydım.",
+      "explanation_en": "Sinemada + ydı + m: sinemadaydım.",
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "arkadaş",
+          "sinema"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write two sentences about yesterday: where you were and how you were.",
+      "context_target": "",
+      "prompt_target": "Dün ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Evde, işte, okulda + -ydi- + -m.",
+        "Yorgun, mutlu, hasta + the past ending."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Dün evdeydim. Çok yorgundum ama mutluydum.",
+      "rubric": {
+        "criteria_en": [
+          "Each sentence has -dım, -dim, -dum or -düm.",
+          "After a vowel there is a y."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.prod",
+        "tr.a2.nominal.past.skill.person"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "ev",
+          "çok",
+          "yorgun",
+          "ama",
+          "mutlu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.nominal.past.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Describe the house or the town of your childhood in two sentences. Use vardı or yoktu.",
+      "context_target": "",
+      "prompt_target": "Evimiz ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Büyük, küçük, güzel + the past ending.",
+        "Vardı: “there was”. Yoktu: “there wasn't”."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Evimiz küçüktü. Bahçede bir ağaç vardı ama araba yoktu.",
+      "rubric": {
+        "criteria_en": [
+          "The adjective has the past ending.",
+          "Vardı or yoktu comes at the end."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.nominal.past.skill.prod",
+        "tr.a2.nominal.past.skill.was",
+        "tr.a2.nominal.past.skill.var"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "küçük",
+          "bahçe",
+          "bir",
+          "ağaç",
+          "var",
+          "ama",
+          "araba",
+          "yok"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "ağaç",
+      "akşam",
+      "ama",
+      "anne",
+      "araba",
+      "aramak",
+      "arkadaş",
+      "ateş",
+      "bahçe",
+      "ben",
+      "benim",
+      "beş",
+      "bilet",
+      "bir",
+      "biz",
+      "bu",
+      "bugün",
+      "büyük",
+      "çok",
+      "dede",
+      "değil",
+      "doktor",
+      "dün",
+      "ekmek",
+      "ev",
+      "evet",
+      "film",
+      "fotoğraf",
+      "genç",
+      "güzel",
+      "hasta",
+      "hava",
+      "hazır",
+      "iş",
+      "iyi",
+      "iyiyim",
+      "kapalı",
+      "kedi",
+      "köy",
+      "küçük",
+      "mağaza",
+      "mutlu",
+      "nerede",
+      "ofis",
+      "okul",
+      "onlar",
+      "otel",
+      "öğretmen",
+      "para",
+      "parti",
+      "sabah",
+      "sen",
+      "seni",
+      "sıcak",
+      "sınav",
+      "sinema",
+      "siz",
+      "soğuk",
+      "su",
+      "televizyon",
+      "temiz",
+      "var",
+      "yaş",
+      "yok",
+      "yorgun",
+      "zaman",
+      "zor"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A2",
+    "maximum_sentence_length_observed": 6,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a form builder written apart from the lesson; every word was rebuilt from its dictionary word in the reviewed A1 and A2 list, suffix by suffix, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

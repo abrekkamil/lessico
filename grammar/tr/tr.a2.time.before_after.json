@@ -1,0 +1,2426 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [
+      "converb.meden",
+      "converb.dikten"
+    ],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "tr.a2.time.before_after",
+    "cefr": "A2",
+    "sequence": 47,
+    "module_id": "tr.a2.time",
+    "title_target": "Gitmeden Önce, Geldikten Sonra",
+    "title_en": "Before and after doing: gitmeden önce, geldikten sonra",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "tr.a1.past.di_affirmative",
+      "tr.a2.postpositions.core"
+    ],
+    "learning_objectives": [
+      "Say “before doing”: uyumadan önce.",
+      "Say “after doing”: yedikten sonra.",
+      "Use the same form for every person.",
+      "Choose between a noun and a verb: dersten önce, derse girmeden önce."
+    ],
+    "scope_included": [
+      "-meden önce, -madan önce",
+      "-dikten sonra with its sound changes",
+      "a different person in each part"
+    ],
+    "scope_excluded": [
+      "-meden without önce: without doing",
+      "-ince, -ken"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "tr.a2.time.before_after.skill.before",
+      "description_en": "Say “before doing”.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.time.before_after.skill.after",
+      "description_en": "Say “after doing”.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.time.before_after.skill.who",
+      "description_en": "Put another person in the first part.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.time.before_after.skill.choose",
+      "description_en": "Choose between a noun and a verb.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.time.before_after.skill.prod",
+      "description_en": "Tell a day in the right order.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "tr.a2.time.before_after.step.01",
+      "title_en": "Before doing: -meden önce",
+      "explanation_en": "Add -meden or -madan to the stem and say önce: gitmeden önce, uyumadan önce.",
+      "example_ids": [
+        "tr.a2.time.before_after.example.01",
+        "tr.a2.time.before_after.example.02",
+        "tr.a2.time.before_after.example.03"
+      ],
+      "exercise_ids": [
+        "tr.a2.time.before_after.exercise.01",
+        "tr.a2.time.before_after.exercise.02"
+      ]
+    },
+    {
+      "id": "tr.a2.time.before_after.step.02",
+      "title_en": "After doing: -dikten sonra",
+      "explanation_en": "Add -dikten, -dıktan, -duktan or -dükten and say sonra: geldikten sonra, aldıktan sonra.",
+      "example_ids": [
+        "tr.a2.time.before_after.example.04",
+        "tr.a2.time.before_after.example.05",
+        "tr.a2.time.before_after.example.06"
+      ],
+      "exercise_ids": [
+        "tr.a2.time.before_after.exercise.03",
+        "tr.a2.time.before_after.exercise.04"
+      ]
+    },
+    {
+      "id": "tr.a2.time.before_after.step.03",
+      "title_en": "Somebody else",
+      "explanation_en": "The first part can have its own person, with no ending: annem gelmeden önce, sen gittikten sonra.",
+      "example_ids": [
+        "tr.a2.time.before_after.example.07",
+        "tr.a2.time.before_after.example.08"
+      ],
+      "exercise_ids": [
+        "tr.a2.time.before_after.exercise.05",
+        "tr.a2.time.before_after.exercise.06"
+      ]
+    },
+    {
+      "id": "tr.a2.time.before_after.step.04",
+      "title_en": "Noun or verb?",
+      "explanation_en": "With a noun: dersten önce. With a verb: derse girmeden önce.",
+      "example_ids": [
+        "tr.a2.time.before_after.example.09",
+        "tr.a2.time.before_after.example.10"
+      ],
+      "exercise_ids": [
+        "tr.a2.time.before_after.exercise.07",
+        "tr.a2.time.before_after.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "You know dersten önce and dersten sonra. With a verb the endings are longer: gitmeden önce, “before going”, and geldikten sonra, “after coming”. These forms have no person and no tense: uyumadan önce can be “before I sleep”, “before you slept” or “before she sleeps”. The main verb at the end tells you who and when.",
+    "rule_blocks": [
+      {
+        "id": "tr.a2.time.before_after.rule.01",
+        "heading_en": "Before doing: -meden önce",
+        "explanation_en": "-meden after e, i, ö, ü and -madan after a, ı, o, u. The stem doesn't change: yemeden önce, etmeden önce.",
+        "example_ids": [
+          "tr.a2.time.before_after.example.01",
+          "tr.a2.time.before_after.example.02",
+          "tr.a2.time.before_after.example.03"
+        ],
+        "pattern": "stem + meden / madan + önce",
+        "usage_notes_en": [
+          "Yemek yemeden önce: “before eating”."
+        ],
+        "common_errors_en": [
+          "Gitmekten önce: say gitmeden önce."
+        ]
+      },
+      {
+        "id": "tr.a2.time.before_after.rule.02",
+        "heading_en": "After doing: -dikten sonra",
+        "explanation_en": "After ç, f, h, k, p, s, ş, t it begins with t: bittikten, yaptıktan, içtikten. The first vowel works as in geldi, aldı, okudu, gördü.",
+        "example_ids": [
+          "tr.a2.time.before_after.example.04",
+          "tr.a2.time.before_after.example.05",
+          "tr.a2.time.before_after.example.06"
+        ],
+        "pattern": "stem + dikten / dıktan / duktan / dükten + sonra",
+        "usage_notes_en": [
+          "Think of the past: içti → içtikten."
+        ],
+        "common_errors_en": [
+          "İçdikten: after ç comes t: içtikten."
+        ]
+      },
+      {
+        "id": "tr.a2.time.before_after.rule.03",
+        "heading_en": "Somebody else",
+        "explanation_en": "The person stands before it as it is, without -in: sen gittikten sonra Ali geldi, “after you left, Ali came”. The form of the verb stays the same.",
+        "example_ids": [
+          "tr.a2.time.before_after.example.07",
+          "tr.a2.time.before_after.example.08"
+        ],
+        "pattern": "person + -meden önce / -dikten sonra",
+        "usage_notes_en": [
+          "Film bittikten sonra: “after the film ends” or “ended”."
+        ],
+        "common_errors_en": [
+          "Senin gittikten sonra: say sen gittikten sonra."
+        ]
+      },
+      {
+        "id": "tr.a2.time.before_after.rule.04",
+        "heading_en": "Noun or verb?",
+        "explanation_en": "A noun takes -den or -dan: yemekten sonra. A verb takes the long form: yemek yedikten sonra. Both are right; they mean almost the same.",
+        "example_ids": [
+          "tr.a2.time.before_after.example.09",
+          "tr.a2.time.before_after.example.10"
+        ],
+        "pattern": "noun + -den önce · verb + -meden önce",
+        "usage_notes_en": [
+          "Kahvaltıdan sonra = kahvaltı yaptıktan sonra."
+        ],
+        "common_errors_en": [
+          "Yemek yemekten sonra: say yemek yedikten sonra."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a2.time.before_after.table.01",
+        "title_en": "Before and after",
+        "columns": [
+          "Verb",
+          "before",
+          "after"
+        ],
+        "rows": [
+          [
+            "gitmek",
+            "gitmeden önce",
+            "gittikten sonra"
+          ],
+          [
+            "gelmek",
+            "gelmeden önce",
+            "geldikten sonra"
+          ],
+          [
+            "almak",
+            "almadan önce",
+            "aldıktan sonra"
+          ],
+          [
+            "yapmak",
+            "yapmadan önce",
+            "yaptıktan sonra"
+          ],
+          [
+            "okumak",
+            "okumadan önce",
+            "okuduktan sonra"
+          ],
+          [
+            "görmek",
+            "görmeden önce",
+            "gördükten sonra"
+          ],
+          [
+            "yemek",
+            "yemeden önce",
+            "yedikten sonra"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "tr.a2.time.before_after.table.02",
+        "title_en": "Noun or verb",
+        "columns": [
+          "Noun",
+          "Verb",
+          "English"
+        ],
+        "rows": [
+          [
+            "yemekten önce",
+            "yemek yemeden önce",
+            "before eating"
+          ],
+          [
+            "dersten sonra",
+            "ders bittikten sonra",
+            "after the lesson"
+          ],
+          [
+            "kahvaltıdan sonra",
+            "kahvaltı yaptıktan sonra",
+            "after breakfast"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a2.time.before_after.context.01",
+      "type": "dialogue",
+      "setting_en": "Cem and his mother.",
+      "lines": [
+        {
+          "speaker": "Mother",
+          "target": "Dışarı çıkmadan önce ödevini yap!",
+          "translation_en": "Do your homework before you go out!"
+        },
+        {
+          "speaker": "Cem",
+          "target": "Yemek yedikten sonra yapabilir miyim?",
+          "translation_en": "Can I do it after we've eaten?"
+        },
+        {
+          "speaker": "Mother",
+          "target": "Olur. Ama baban gelmeden önce bitir.",
+          "translation_en": "All right. But finish before your father comes."
+        },
+        {
+          "speaker": "Cem",
+          "target": "Tamam. Bitirdikten sonra futbol oynayacağım.",
+          "translation_en": "OK. After I finish, I'm going to play football."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dışarı",
+          "çıkmak",
+          "önce",
+          "ödev",
+          "yemek yapmak",
+          "yemek",
+          "sonra",
+          "olur",
+          "ama",
+          "baba",
+          "gelmek",
+          "bitirmek",
+          "tamam",
+          "futbol",
+          "oynamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.context.02",
+      "type": "narrative",
+      "setting_en": "Zeynep's morning.",
+      "lines": [
+        {
+          "speaker": "Zeynep",
+          "target": "Uyandıktan sonra bir bardak su içerim.",
+          "translation_en": "After waking up I drink a glass of water."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Kahvaltı yapmadan önce biraz yürürüm.",
+          "translation_en": "Before having breakfast I walk a little."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Duş aldıktan sonra işe giderim.",
+          "translation_en": "After having a shower I go to work."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Evden çıkmadan önce kediye yemek veririm.",
+          "translation_en": "Before leaving the house I give the cat some food."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "uyanmak",
+          "sonra",
+          "bir",
+          "bardak",
+          "su",
+          "içmek",
+          "kahvaltı",
+          "yemek yapmak",
+          "önce",
+          "biraz",
+          "yürümek",
+          "duş",
+          "randevu almak",
+          "iş",
+          "gitmek",
+          "ev",
+          "çıkmak",
+          "kedi",
+          "yemek",
+          "sipariş vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a2.time.before_after.example.01",
+      "target": "Uyumadan önce kitap okurum.",
+      "translation_en": "I read before going to sleep.",
+      "note_en": "Uyu + madan önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.before"
+      ],
+      "verb_ids": [
+        "tr:uyumak"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "uyu"
+          ],
+          "label_en": "The stem of uyumak."
+        },
+        {
+          "parts": [
+            "uyu",
+            "madan"
+          ],
+          "label_en": "The last vowel is u: -madan."
+        },
+        {
+          "parts": [
+            "uyumadan önce",
+            "kitap okurum"
+          ],
+          "label_en": "I read before going to sleep."
+        },
+        {
+          "parts": [
+            "Uyumadan önce kitap okurum."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "uyumak",
+          "önce",
+          "kitap",
+          "okumak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.example.02",
+      "target": "Evden çıkmadan önce beni ara.",
+      "translation_en": "Call me before you leave the house.",
+      "note_en": "Çık + madan önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.before"
+      ],
+      "verb_ids": [
+        "tr:çıkmak"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "çık"
+          ],
+          "label_en": "The stem of çıkmak."
+        },
+        {
+          "parts": [
+            "çık",
+            "madan"
+          ],
+          "label_en": "The last vowel is ı: -madan."
+        },
+        {
+          "parts": [
+            "evden çıkmadan önce",
+            "beni ara"
+          ],
+          "label_en": "Call me before you leave the house."
+        },
+        {
+          "parts": [
+            "Evden çıkmadan önce beni ara."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "çıkmak",
+          "önce",
+          "beni",
+          "ara"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.example.03",
+      "target": "Gitmeden önce bir çay iç.",
+      "translation_en": "Have a tea before you go.",
+      "note_en": "Git + meden önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.before"
+      ],
+      "verb_ids": [
+        "tr:gitmek"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "git"
+          ],
+          "label_en": "The stem of gitmek."
+        },
+        {
+          "parts": [
+            "git",
+            "meden"
+          ],
+          "label_en": "The last vowel is i: -meden."
+        },
+        {
+          "parts": [
+            "gitmeden önce",
+            "bir çay iç"
+          ],
+          "label_en": "Have a tea before you go."
+        },
+        {
+          "parts": [
+            "Gitmeden önce bir çay iç."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gitmek",
+          "önce",
+          "bir",
+          "çay",
+          "iç çamaşırı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.example.04",
+      "target": "Yemek yedikten sonra yürüyelim.",
+      "translation_en": "Let's go for a walk after eating.",
+      "note_en": "Ye + dikten sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.after"
+      ],
+      "verb_ids": [
+        "tr:yemek"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "ye"
+          ],
+          "label_en": "The stem of yemek."
+        },
+        {
+          "parts": [
+            "ye",
+            "dikten"
+          ],
+          "label_en": "As in yedi: -dikten."
+        },
+        {
+          "parts": [
+            "yemek yedikten sonra",
+            "yürüyelim"
+          ],
+          "label_en": "Let's go for a walk after eating."
+        },
+        {
+          "parts": [
+            "Yemek yedikten sonra yürüyelim."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yemek",
+          "sonra",
+          "yürümek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.example.05",
+      "target": "Duş aldıktan sonra kahvaltı yaptım.",
+      "translation_en": "After having a shower I had breakfast.",
+      "note_en": "Al + dıktan sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.after"
+      ],
+      "verb_ids": [
+        "tr:almak"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "al"
+          ],
+          "label_en": "The stem of almak."
+        },
+        {
+          "parts": [
+            "al",
+            "dıktan"
+          ],
+          "label_en": "As in aldı: -dıktan."
+        },
+        {
+          "parts": [
+            "duş aldıktan sonra",
+            "kahvaltı yaptım"
+          ],
+          "label_en": "After having a shower I had breakfast."
+        },
+        {
+          "parts": [
+            "Duş aldıktan sonra kahvaltı yaptım."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "duş",
+          "randevu almak",
+          "sonra",
+          "kahvaltı",
+          "yemek yapmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.example.06",
+      "target": "Çay içtikten sonra çalışmaya başladık.",
+      "translation_en": "After having tea we started working.",
+      "note_en": "İç + tikten sonra: t after ç.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.after"
+      ],
+      "verb_ids": [
+        "tr:içmek"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "iç"
+          ],
+          "label_en": "The stem of içmek."
+        },
+        {
+          "parts": [
+            "iç",
+            "tikten"
+          ],
+          "label_en": "After ç comes t, as in içti."
+        },
+        {
+          "parts": [
+            "çay içtikten sonra",
+            "çalışmaya başladık"
+          ],
+          "label_en": "After having tea we started working."
+        },
+        {
+          "parts": [
+            "Çay içtikten sonra çalışmaya başladık."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çay",
+          "içmek",
+          "sonra",
+          "çalışma",
+          "başlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.example.07",
+      "target": "Annem gelmeden önce evi temizledim.",
+      "translation_en": "I cleaned the house before my mother came.",
+      "note_en": "Annem has no extra ending.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.who"
+      ],
+      "verb_ids": [
+        "tr:gelmek"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "annem"
+          ],
+          "label_en": "My mother."
+        },
+        {
+          "parts": [
+            "annem",
+            "gelmeden önce"
+          ],
+          "label_en": "Before my mother came."
+        },
+        {
+          "parts": [
+            "annem gelmeden önce",
+            "evi temizledim"
+          ],
+          "label_en": "I cleaned the house before my mother came."
+        },
+        {
+          "parts": [
+            "Annem gelmeden önce evi temizledim."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anne",
+          "gelmek",
+          "önce",
+          "ev",
+          "temizlemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.example.08",
+      "target": "Sen gittikten sonra Ali geldi.",
+      "translation_en": "After you left, Ali came.",
+      "note_en": "Sen, not senin.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.who"
+      ],
+      "verb_ids": [
+        "tr:gitmek"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "sen"
+          ],
+          "label_en": "You: no ending."
+        },
+        {
+          "parts": [
+            "sen",
+            "gittikten sonra"
+          ],
+          "label_en": "After you left."
+        },
+        {
+          "parts": [
+            "sen gittikten sonra",
+            "Ali geldi"
+          ],
+          "label_en": "After you left, Ali came."
+        },
+        {
+          "parts": [
+            "Sen gittikten sonra Ali geldi."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sen",
+          "gitmek",
+          "sonra",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.example.09",
+      "target": "Dersten önce bir kahve içtim.",
+      "translation_en": "I had a coffee before the lesson.",
+      "note_en": "A noun: ders + ten.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.choose"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "ders"
+          ],
+          "label_en": "The lesson: a noun."
+        },
+        {
+          "parts": [
+            "ders",
+            "ten",
+            "önce"
+          ],
+          "label_en": "A noun takes -den."
+        },
+        {
+          "parts": [
+            "dersten önce",
+            "bir kahve içtim"
+          ],
+          "label_en": "I had a coffee before the lesson."
+        },
+        {
+          "parts": [
+            "Dersten önce bir kahve içtim."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ders",
+          "önce",
+          "bir",
+          "kahve",
+          "iç çamaşırı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.example.10",
+      "target": "Derse girmeden önce telefonunu kapat.",
+      "translation_en": "Turn off your phone before going into the lesson.",
+      "note_en": "A verb: gir + meden.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.choose"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "derse gir"
+          ],
+          "label_en": "Go into the lesson: a verb."
+        },
+        {
+          "parts": [
+            "gir",
+            "meden",
+            "önce"
+          ],
+          "label_en": "A verb takes -meden."
+        },
+        {
+          "parts": [
+            "derse girmeden önce",
+            "telefonunu kapat"
+          ],
+          "label_en": "Turn off your phone first."
+        },
+        {
+          "parts": [
+            "Derse girmeden önce telefonunu kapat."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ders",
+          "girmek",
+          "önce",
+          "cep telefonu",
+          "kapatmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a2.time.before_after.exercise.01",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I drink water before eating.” with yemek: -meden.",
+      "context_target": "yemek + önce",
+      "prompt_target": "Yemek ___ önce su içerim.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "yemeden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The stem is ye.",
+        "The last vowel is e."
+      ],
+      "feedback_correct_en": "Ye + meden: yemeden önce.",
+      "feedback_wrong_en": "Look again at the form. Ye + meden: yemeden önce.",
+      "explanation_en": "Ye + meden: yemeden önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.before"
+      ],
+      "verb_ids": [
+        "tr:yemek"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yemek",
+          "önce",
+          "su",
+          "içmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Read the question before answering.”",
+      "context_target": "cevap vermek + önce",
+      "prompt_target": "Cevap ___ önce soruyu oku.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.time.before_after.exercise.02.option.01",
+          "text": "vermekten",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "A verb takes -meden here."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.02.option.02",
+          "text": "verdikten",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with sonra."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.02.option.03",
+          "text": "vermeden",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Ver + meden."
+        }
+      ],
+      "accepted_answers": [
+        "vermeden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Before doing” is one long ending.",
+        "The last vowel is e."
+      ],
+      "feedback_correct_en": "Ver + meden: vermeden önce.",
+      "feedback_wrong_en": "Look again at the form. Ver + meden: vermeden önce.",
+      "explanation_en": "Ver + meden: vermeden önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.before"
+      ],
+      "verb_ids": [
+        "tr:vermek"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "cevap",
+          "sipariş vermek",
+          "önce",
+          "soru",
+          "okumak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.03",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “After reading the book I slept.” with okumak: -duktan.",
+      "context_target": "okumak + sonra",
+      "prompt_target": "Kitabı ___ sonra uyudum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "okuduktan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think of the past: okudu.",
+        "Then -ktan."
+      ],
+      "feedback_correct_en": "Oku + duktan: okuduktan sonra.",
+      "feedback_wrong_en": "Look again at the form. Oku + duktan: okuduktan sonra.",
+      "explanation_en": "Oku + duktan: okuduktan sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.after"
+      ],
+      "verb_ids": [
+        "tr:okumak"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ders kitabı",
+          "okumak",
+          "sonra",
+          "uyumak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “After doing the shopping we went home.”",
+      "context_target": "yapmak + sonra",
+      "prompt_target": "Alışveriş ___ sonra eve gittik.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.time.before_after.exercise.04.option.01",
+          "text": "yapdıktan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After p comes t."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.04.option.02",
+          "text": "yapmadan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with önce."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.04.option.03",
+          "text": "yaptıktan",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Yap + tıktan."
+        }
+      ],
+      "accepted_answers": [
+        "yaptıktan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think of the past: yaptı.",
+        "After p comes t."
+      ],
+      "feedback_correct_en": "Yap + tıktan: yaptıktan sonra.",
+      "feedback_wrong_en": "Look again at the form. Yap + tıktan: yaptıktan sonra.",
+      "explanation_en": "Yap + tıktan: yaptıktan sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.after"
+      ],
+      "verb_ids": [
+        "tr:yapmak"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "alışveriş",
+          "yemek yapmak",
+          "sonra",
+          "ev",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.05",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Let's buy the present before the children come.” with gelmek: -meden.",
+      "context_target": "çocuklar + gelmek + önce",
+      "prompt_target": "Çocuklar ___ önce hediyeyi alalım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "gelmeden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "No ending for the person.",
+        "The last vowel is e."
+      ],
+      "feedback_correct_en": "Gel + meden: çocuklar gelmeden önce.",
+      "feedback_wrong_en": "Look again at the form. Gel + meden: çocuklar gelmeden önce.",
+      "explanation_en": "Gel + meden: çocuklar gelmeden önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.who"
+      ],
+      "verb_ids": [
+        "tr:gelmek"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çocuk",
+          "gelmek",
+          "önce",
+          "hediye",
+          "randevu almak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “After you called, I came at once.”",
+      "context_target": "aramak + sonra",
+      "prompt_target": "___ aradıktan sonra hemen geldim.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.time.before_after.exercise.06.option.01",
+          "text": "Senin",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "No -in in this pattern."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.06.option.02",
+          "text": "Sen",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "The person has no ending here."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.06.option.03",
+          "text": "Seni",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is the object: “you”, called by me."
+        }
+      ],
+      "accepted_answers": [
+        "Sen"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The person stands as it is.",
+        "It has no ending."
+      ],
+      "feedback_correct_en": "Sen aradıktan sonra: no ending on sen.",
+      "feedback_wrong_en": "Look again at the form. Sen aradıktan sonra: no ending on sen.",
+      "explanation_en": "Sen aradıktan sonra: no ending on sen.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.who"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sen",
+          "aramak",
+          "sonra",
+          "hemen",
+          "gelmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I go home after work.” with the noun iş.",
+      "context_target": "iş + sonra",
+      "prompt_target": "___ sonra eve giderim.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "İşten"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It is a noun, not a verb.",
+        "After ş comes -ten."
+      ],
+      "feedback_correct_en": "A noun takes -den: işten sonra.",
+      "feedback_wrong_en": "Look again at the form. A noun takes -den: işten sonra.",
+      "explanation_en": "A noun takes -den: işten sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.choose"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "iş",
+          "sonra",
+          "ev",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Before starting work I have a coffee.”",
+      "context_target": "işe başlamak + önce",
+      "prompt_target": "İşe ___ önce kahve içerim.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.time.before_after.exercise.08.option.01",
+          "text": "başlamadan",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Başla + madan."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.08.option.02",
+          "text": "başlamaktan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "A verb takes -madan here."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.08.option.03",
+          "text": "başladan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is not a form."
+        }
+      ],
+      "accepted_answers": [
+        "başlamadan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Başlamak is a verb.",
+        "“Before doing” is -madan."
+      ],
+      "feedback_correct_en": "Başla + madan: başlamadan önce.",
+      "feedback_wrong_en": "Look again at the form. Başla + madan: başlamadan önce.",
+      "explanation_en": "Başla + madan: başlamadan önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.choose"
+      ],
+      "verb_ids": [
+        "tr:başlamak"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "iş",
+          "başlamak",
+          "önce",
+          "kahve",
+          "içmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.09",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “After seeing this film, I cried.” with görmek: -dükten.",
+      "context_target": "görmek + sonra",
+      "prompt_target": "Bu filmi ___ sonra ağladım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "gördükten"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think of the past: gördü.",
+        "Then -kten."
+      ],
+      "feedback_correct_en": "Gör + dükten: gördükten sonra.",
+      "feedback_wrong_en": "Look again at the form. Gör + dükten: gördükten sonra.",
+      "explanation_en": "Gör + dükten: gördükten sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.after"
+      ],
+      "verb_ids": [
+        "tr:görmek"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "film",
+          "görmek",
+          "sonra",
+          "ağlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Wash your hands before you cook.”",
+      "context_target": "yemek yapmak + önce",
+      "prompt_target": "Yemek ___ önce ellerini yıka.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.time.before_after.exercise.10.option.01",
+          "text": "yapmeden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The last vowel is a, so -madan."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.10.option.02",
+          "text": "yapmadan",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Yap + madan."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.10.option.03",
+          "text": "yaptıktan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with sonra."
+        }
+      ],
+      "accepted_answers": [
+        "yapmadan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Önce goes with -meden or -madan.",
+        "The last vowel is a."
+      ],
+      "feedback_correct_en": "Yap + madan: yapmadan önce.",
+      "feedback_wrong_en": "Look again at the form. Yap + madan: yapmadan önce.",
+      "explanation_en": "Yap + madan: yapmadan önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.before"
+      ],
+      "verb_ids": [
+        "tr:yapmak"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yemek",
+          "yemek yapmak",
+          "önce",
+          "el",
+          "yıkamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.11",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “After the film finished, we talked.” with bitmek: -tikten.",
+      "context_target": "film + bitmek + sonra",
+      "prompt_target": "Film ___ sonra konuştuk.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "bittikten"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think of the past: bitti.",
+        "Then -kten."
+      ],
+      "feedback_correct_en": "Bit + tikten: bittikten sonra.",
+      "feedback_wrong_en": "Look again at the form. Bit + tikten: bittikten sonra.",
+      "explanation_en": "Bit + tikten: bittikten sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.who"
+      ],
+      "verb_ids": [
+        "tr:bitmek"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "film",
+          "bitmek",
+          "sonra",
+          "konuşmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.12",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Close the window before you go to bed.” with yatmak: -madan.",
+      "context_target": "yatmak + önce",
+      "prompt_target": "___ önce pencereyi kapat.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Yatmadan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The last vowel is a.",
+        "“Before doing” is one long ending."
+      ],
+      "feedback_correct_en": "Yat + madan: yatmadan önce.",
+      "feedback_wrong_en": "Look again at the form. Yat + madan: yatmadan önce.",
+      "explanation_en": "Yat + madan: yatmadan önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.before"
+      ],
+      "verb_ids": [
+        "tr:yatmak"
+      ],
+      "form_keys": [
+        "converb.meden"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "yatmak",
+          "önce",
+          "pencere",
+          "kapatmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.13",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “After drinking the coffee she went out.”",
+      "context_target": "içmek + sonra",
+      "prompt_target": "Kahveyi ___ sonra çıktı.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.time.before_after.exercise.13.option.01",
+          "text": "içdikten",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After ç comes t."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.13.option.02",
+          "text": "içmekten",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "A verb takes -dikten before sonra."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.13.option.03",
+          "text": "içtikten",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "İç + tikten."
+        }
+      ],
+      "accepted_answers": [
+        "içtikten"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think of the past: içti.",
+        "After ç comes t."
+      ],
+      "feedback_correct_en": "İç + tikten: içtikten sonra.",
+      "feedback_wrong_en": "Look again at the form. İç + tikten: içtikten sonra.",
+      "explanation_en": "İç + tikten: içtikten sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.after"
+      ],
+      "verb_ids": [
+        "tr:içmek"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kahve",
+          "içmek",
+          "sonra",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.14",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “I called you before leaving.”",
+      "context_target": "çıkmak + önce",
+      "prompt_target": "Çıkmaktan önce seni aradım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Çıkmadan önce seni aradım."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A verb needs another form before önce.",
+        "Take -maktan off and add -madan."
+      ],
+      "feedback_correct_en": "Çık + madan: çıkmadan önce.",
+      "feedback_wrong_en": "Look again at the form. Çık + madan: çıkmadan önce.",
+      "explanation_en": "Çık + madan: çıkmadan önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.before"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çıkmak",
+          "önce",
+          "seni",
+          "aramak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.15",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Before my father came, we ate.”",
+      "context_target": "gelmek + önce",
+      "prompt_target": "___ gelmeden önce yemek yedik.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.time.before_after.exercise.15.option.01",
+          "text": "Babam",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "The person has no extra ending."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.15.option.02",
+          "text": "Babamın",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "No -ın in this pattern."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.15.option.03",
+          "text": "Babamdan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “from my father”."
+        }
+      ],
+      "accepted_answers": [
+        "Babam"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The person stands as it is.",
+        "“My father” needs only one ending: -m."
+      ],
+      "feedback_correct_en": "Babam gelmeden önce: no extra ending.",
+      "feedback_wrong_en": "Look again at the form. Babam gelmeden önce: no extra ending.",
+      "explanation_en": "Babam gelmeden önce: no extra ending.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.who"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "baba",
+          "gelmek",
+          "önce",
+          "yemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.16",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “After I got up, I had a shower.” with kalkmak: -tıktan.",
+      "context_target": "kalkmak + sonra",
+      "prompt_target": "___ sonra duş aldım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Kalktıktan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think of the past: kalktı.",
+        "Then -ktan."
+      ],
+      "feedback_correct_en": "Kalk + tıktan: kalktıktan sonra.",
+      "feedback_wrong_en": "Look again at the form. Kalk + tıktan: kalktıktan sonra.",
+      "explanation_en": "Kalk + tıktan: kalktıktan sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.after"
+      ],
+      "verb_ids": [
+        "tr:kalkmak"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kalkmak",
+          "sonra",
+          "duş",
+          "randevu almak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.17",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Let's meet before the concert.” with the noun konser.",
+      "context_target": "konser + önce",
+      "prompt_target": "___ önce buluşalım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Konserden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It is a noun, not a verb.",
+        "A noun takes -den."
+      ],
+      "feedback_correct_en": "A noun takes -den: konserden önce.",
+      "feedback_wrong_en": "Look again at the form. A noun takes -den: konserden önce.",
+      "explanation_en": "A noun takes -den: konserden önce.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.choose"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "konser",
+          "önce",
+          "buluşmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.18",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “After learning Turkish I'll live in İzmir.”",
+      "context_target": "öğrenmek + sonra",
+      "prompt_target": "Türkçe ___ sonra İzmir'de yaşayacağım.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.time.before_after.exercise.18.option.01",
+          "text": "öğrenmekten",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "A verb takes -dikten before sonra."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.18.option.02",
+          "text": "öğrendikten",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Öğren + dikten."
+        },
+        {
+          "id": "tr.a2.time.before_after.exercise.18.option.03",
+          "text": "öğrenmeden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That goes with önce."
+        }
+      ],
+      "accepted_answers": [
+        "öğrendikten"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Sonra goes with the long form with -d-.",
+        "Think of the past: öğrendi."
+      ],
+      "feedback_correct_en": "Öğren + dikten: öğrendikten sonra.",
+      "feedback_wrong_en": "Look again at the form. Öğren + dikten: öğrendikten sonra.",
+      "explanation_en": "Öğren + dikten: öğrendikten sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.choose"
+      ],
+      "verb_ids": [
+        "tr:öğrenmek"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "türkçe",
+          "öğrenmek",
+          "sonra",
+          "yaşamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.19",
+      "type": "conjugate",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “After you go, I'll be sad.” with gitmek: -tikten.",
+      "context_target": "sen + gitmek + sonra",
+      "prompt_target": "Sen ___ sonra üzüleceğim.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "gittikten"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Think of the past: gitti.",
+        "Then -kten."
+      ],
+      "feedback_correct_en": "Git + tikten: sen gittikten sonra.",
+      "feedback_wrong_en": "Look again at the form. Git + tikten: sen gittikten sonra.",
+      "explanation_en": "Git + tikten: sen gittikten sonra.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.who"
+      ],
+      "verb_ids": [
+        "tr:gitmek"
+      ],
+      "form_keys": [
+        "converb.dikten"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sen",
+          "gitmek",
+          "sonra",
+          "üzülmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.20",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Join the two sentences with -dıktan sonra: “After having breakfast I went out.”",
+      "context_target": "yapmak + sonra",
+      "prompt_target": "Kahvaltı yaptım. Sonra dışarı çıktım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Kahvaltı yaptıktan sonra dışarı çıktım."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Yaptım becomes yaptıktan.",
+        "Then sonra and the second sentence."
+      ],
+      "feedback_correct_en": "Yap + tıktan sonra, then the main verb.",
+      "feedback_wrong_en": "Look again at the form. Yap + tıktan sonra, then the main verb.",
+      "explanation_en": "Yap + tıktan sonra, then the main verb.",
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.after"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kahvaltı",
+          "yemek yapmak",
+          "sonra",
+          "dışarı",
+          "çıkmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write what you do before going to sleep, in two sentences.",
+      "context_target": "",
+      "prompt_target": "Uyumadan önce ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "-madan önce, -meden önce.",
+        "The main verb: içerim, okurum, kapatırım …"
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Uyumadan önce dişlerimi fırçalarım. Yatmadan önce de biraz kitap okurum.",
+      "rubric": {
+        "criteria_en": [
+          "The first verb ends in -madan or -meden.",
+          "The main verb is at the end."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.prod",
+        "tr.a2.time.before_after.skill.before"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "uyumak",
+          "önce",
+          "diş",
+          "fırça",
+          "yatmak",
+          "de",
+          "biraz",
+          "kitap",
+          "okumak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.time.before_after.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write what you did yesterday after work or school, in two sentences.",
+      "context_target": "",
+      "prompt_target": "Dün ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "-dıktan sonra, -dikten sonra …",
+        "The main verb is in the past."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Dün işten çıktıktan sonra alışveriş yaptım. Yemek yedikten sonra film izledim.",
+      "rubric": {
+        "criteria_en": [
+          "The first verb ends in -dikten, -dıktan, -tikten …",
+          "The main verb ends in -dım, -dim …"
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.time.before_after.skill.prod",
+        "tr.a2.time.before_after.skill.after"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "iş",
+          "çıkmak",
+          "sonra",
+          "alışveriş",
+          "yemek yapmak",
+          "yemek",
+          "film",
+          "izlemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "ağlamak",
+      "alışveriş",
+      "ama",
+      "anne",
+      "ara",
+      "aramak",
+      "baba",
+      "bardak",
+      "başlamak",
+      "beni",
+      "bir",
+      "biraz",
+      "bitirmek",
+      "bitmek",
+      "bu",
+      "buluşmak",
+      "cep telefonu",
+      "cevap",
+      "çalışma",
+      "çay",
+      "çıkmak",
+      "çocuk",
+      "de",
+      "ders",
+      "ders kitabı",
+      "dışarı",
+      "diş",
+      "duş",
+      "dün",
+      "el",
+      "ev",
+      "fırça",
+      "film",
+      "futbol",
+      "gelmek",
+      "girmek",
+      "gitmek",
+      "görmek",
+      "hediye",
+      "hemen",
+      "iç çamaşırı",
+      "içmek",
+      "iş",
+      "izlemek",
+      "kahvaltı",
+      "kahve",
+      "kalkmak",
+      "kapatmak",
+      "kedi",
+      "kitap",
+      "konser",
+      "konuşmak",
+      "okumak",
+      "olur",
+      "oynamak",
+      "ödev",
+      "öğrenmek",
+      "önce",
+      "pencere",
+      "randevu almak",
+      "sen",
+      "seni",
+      "sipariş vermek",
+      "sonra",
+      "soru",
+      "su",
+      "tamam",
+      "temizlemek",
+      "türkçe",
+      "uyanmak",
+      "uyumak",
+      "üzülmek",
+      "yaşamak",
+      "yatmak",
+      "yemek",
+      "yemek yapmak",
+      "yıkamak",
+      "yürümek"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ali",
+      "İzmir"
+    ],
+    "grammar_only_tokens": [],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A2",
+    "maximum_sentence_length_observed": 6,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a form builder written apart from the lesson; every word was rebuilt from its dictionary word in the reviewed A1 and A2 list, suffix by suffix, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

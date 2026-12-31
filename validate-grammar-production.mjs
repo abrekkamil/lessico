@@ -10,6 +10,9 @@ const buildFile = await readJson(path.join(root, "grammar", "example-builds.json
 const errors = [];
 const warnings = [];
 const fail = (topic, message) => errors.push(`${topic}: ${message}`);
+// the page and the offline copy must ask for the same files
+const assetVersions = await Promise.all(["index.html", "sw.js"].map(async file => /GRAMMAR_ASSET_VERSION = (\d+)/.exec(await readFile(path.join(root, file), "utf8"))?.[1]));
+if (assetVersions[0] !== assetVersions[1]) fail("GRAMMAR_ASSET_VERSION", `index.html has ${assetVersions[0]}, sw.js has ${assetVersions[1]}`);
 const warn = (topic, message) => warnings.push(`${topic}: ${message}`);
 const topicIds = new Set();
 if (stepFile.schema_version !== "lessico-grammar-steps-v1" || !stepFile.topics)

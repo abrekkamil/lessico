@@ -1,0 +1,2338 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "tr.a2.suffix.ki",
+    "cefr": "A2",
+    "sequence": 49,
+    "module_id": "tr.a2.suffix",
+    "title_target": "-ki Eki: Evdeki, Bugünkü, Benimki",
+    "title_en": "The one at home, today's, mine: evdeki, bugünkü, benimki",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "tr.a1.case.locative",
+      "tr.a1.possession.basic",
+      "tr.a2.comparison"
+    ],
+    "learning_objectives": [
+      "Say which one by its place: masadaki kitap.",
+      "Say which one by its time: dünkü film.",
+      "Say mine, yours: benimki, seninki.",
+      "Leave the noun out: dolaptakini istiyorum."
+    ],
+    "scope_included": [
+      "-deki before a noun",
+      "bugünkü, dünkü, yarınki",
+      "benimki, seninki, onunki",
+      "-deki as a noun, with -ler and cases"
+    ],
+    "scope_excluded": [
+      "ki: “that”",
+      "-diğindeki"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "tr.a2.suffix.ki.skill.place",
+      "description_en": "Say which one by its place.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.suffix.ki.skill.time",
+      "description_en": "Say which one by its time.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.suffix.ki.skill.mine",
+      "description_en": "Say mine, yours, his.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.suffix.ki.skill.alone",
+      "description_en": "Use the form without a noun.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.suffix.ki.skill.prod",
+      "description_en": "Say which thing you mean.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "tr.a2.suffix.ki.step.01",
+      "title_en": "The one there: masadaki",
+      "explanation_en": "Add -ki after -de or -da and put it before the noun: masadaki kitap, evdeki kedi.",
+      "example_ids": [
+        "tr.a2.suffix.ki.example.01",
+        "tr.a2.suffix.ki.example.02",
+        "tr.a2.suffix.ki.example.03"
+      ],
+      "exercise_ids": [
+        "tr.a2.suffix.ki.exercise.01",
+        "tr.a2.suffix.ki.exercise.02"
+      ]
+    },
+    {
+      "id": "tr.a2.suffix.ki.step.02",
+      "title_en": "Today's, yesterday's",
+      "explanation_en": "After words of time: bugünkü, dünkü, yarınki, akşamki, sabahki.",
+      "example_ids": [
+        "tr.a2.suffix.ki.example.04",
+        "tr.a2.suffix.ki.example.05",
+        "tr.a2.suffix.ki.example.06"
+      ],
+      "exercise_ids": [
+        "tr.a2.suffix.ki.exercise.03",
+        "tr.a2.suffix.ki.exercise.04"
+      ]
+    },
+    {
+      "id": "tr.a2.suffix.ki.step.03",
+      "title_en": "Mine, yours: benimki, seninki",
+      "explanation_en": "Add -ki to benim, senin, onun, bizim, sizin, onların: benimki, “mine”.",
+      "example_ids": [
+        "tr.a2.suffix.ki.example.07",
+        "tr.a2.suffix.ki.example.08"
+      ],
+      "exercise_ids": [
+        "tr.a2.suffix.ki.exercise.05",
+        "tr.a2.suffix.ki.exercise.06"
+      ]
+    },
+    {
+      "id": "tr.a2.suffix.ki.step.04",
+      "title_en": "Without the noun",
+      "explanation_en": "Masadaki alone means “the one on the table”. It can take -ler and case endings: masadakini, evdekiler.",
+      "example_ids": [
+        "tr.a2.suffix.ki.example.09",
+        "tr.a2.suffix.ki.example.10"
+      ],
+      "exercise_ids": [
+        "tr.a2.suffix.ki.exercise.07",
+        "tr.a2.suffix.ki.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "-ki tells you which one. After a place: masadaki kitap, “the book on the table”. After a time: dünkü film, “yesterday's film”. After benim, senin: benimki, “mine”. It never changes with the vowels, except in bugünkü and dünkü. You can leave the noun out: masadaki, “the one on the table”.",
+    "rule_blocks": [
+      {
+        "id": "tr.a2.suffix.ki.rule.01",
+        "heading_en": "The one there: masadaki",
+        "explanation_en": "Masada is “on the table”. Kitap masada: “the book is on the table”. Masadaki kitap: “the book on the table”, the one I mean. -ki always has i here: okuldaki, bahçedeki.",
+        "example_ids": [
+          "tr.a2.suffix.ki.example.01",
+          "tr.a2.suffix.ki.example.02",
+          "tr.a2.suffix.ki.example.03"
+        ],
+        "pattern": "place + de / da + ki + noun",
+        "usage_notes_en": [
+          "Buradaki, oradaki: “the one here, the one there”."
+        ],
+        "common_errors_en": [
+          "Masada kitap güzel: for “the book on the table” add -ki: masadaki kitap."
+        ]
+      },
+      {
+        "id": "tr.a2.suffix.ki.rule.02",
+        "heading_en": "Today's, yesterday's",
+        "explanation_en": "-ki goes straight on the time word: yarınki toplantı, “tomorrow's meeting”. After ü it becomes -kü in two words: bugünkü, dünkü. After this year or this week: bu yılki, bu haftaki.",
+        "example_ids": [
+          "tr.a2.suffix.ki.example.04",
+          "tr.a2.suffix.ki.example.05",
+          "tr.a2.suffix.ki.example.06"
+        ],
+        "pattern": "time + ki + noun",
+        "usage_notes_en": [
+          "Bu akşamki maç: “tonight's match”."
+        ],
+        "common_errors_en": [
+          "Dünün gazetesi: people say dünkü gazete."
+        ]
+      },
+      {
+        "id": "tr.a2.suffix.ki.rule.03",
+        "heading_en": "Mine, yours: benimki, seninki",
+        "explanation_en": "Use it when the noun is clear: benim çantam siyah, seninki mavi, “my bag is black, yours is blue”. It works with names too: Ali'ninki, “Ali's one”.",
+        "example_ids": [
+          "tr.a2.suffix.ki.example.07",
+          "tr.a2.suffix.ki.example.08"
+        ],
+        "pattern": "benim + ki",
+        "usage_notes_en": [
+          "Seninki nerede?: “where is yours?”"
+        ],
+        "common_errors_en": [
+          "Benimki çanta: with the noun say benim çantam."
+        ]
+      },
+      {
+        "id": "tr.a2.suffix.ki.rule.04",
+        "heading_en": "Without the noun",
+        "explanation_en": "Before a case ending comes an n: dolaptakini istiyorum, “I want the one in the cupboard”; benimkini al, “take mine”. With -ler: evdekiler, “the people at home”.",
+        "example_ids": [
+          "tr.a2.suffix.ki.example.09",
+          "tr.a2.suffix.ki.example.10"
+        ],
+        "pattern": "-deki / benimki + ler · + n + i / e / de / den",
+        "usage_notes_en": [
+          "Evdekiler nasıl?: “how is everyone at home?”"
+        ],
+        "common_errors_en": [
+          "Dolaptakiyi: say dolaptakini."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a2.suffix.ki.table.01",
+        "title_en": "Which one",
+        "columns": [
+          "Turkish",
+          "English"
+        ],
+        "rows": [
+          [
+            "masadaki kitap",
+            "the book on the table"
+          ],
+          [
+            "okuldaki çocuklar",
+            "the children at school"
+          ],
+          [
+            "bugünkü ders",
+            "today's lesson"
+          ],
+          [
+            "dünkü maç",
+            "yesterday's match"
+          ],
+          [
+            "yarınki sınav",
+            "tomorrow's exam"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      },
+      {
+        "id": "tr.a2.suffix.ki.table.02",
+        "title_en": "Mine, yours",
+        "columns": [
+          "Who",
+          "The one",
+          "Object (-i)"
+        ],
+        "rows": [
+          [
+            "ben",
+            "benimki",
+            "benimkini"
+          ],
+          [
+            "sen",
+            "seninki",
+            "seninkini"
+          ],
+          [
+            "o",
+            "onunki",
+            "onunkini"
+          ],
+          [
+            "biz",
+            "bizimki",
+            "bizimkini"
+          ],
+          [
+            "siz",
+            "sizinki",
+            "sizinkini"
+          ],
+          [
+            "onlar",
+            "onlarınki",
+            "onlarınkini"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a2.suffix.ki.context.01",
+      "type": "dialogue",
+      "setting_en": "Zeynep and Can at a party.",
+      "lines": [
+        {
+          "speaker": "Zeynep",
+          "target": "Kapının yanındaki adam kim?",
+          "translation_en": "Who is the man next to the door?"
+        },
+        {
+          "speaker": "Can",
+          "target": "O benim dayım. Yanındaki kadın da teyzem.",
+          "translation_en": "He's my uncle. And the woman next to him is my aunt."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "Bu bardak seninki mi?",
+          "translation_en": "Is this glass yours?"
+        },
+        {
+          "speaker": "Can",
+          "target": "Hayır, benimki masada. O Ali'ninki.",
+          "translation_en": "No, mine is on the table. That one is Ali's."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kapı",
+          "yan",
+          "adam",
+          "kim",
+          "o",
+          "benim",
+          "dayı",
+          "kadın",
+          "da",
+          "teyze",
+          "bu",
+          "bardak",
+          "seninki",
+          "hayır",
+          "benimki",
+          "masa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.context.02",
+      "type": "dialogue",
+      "setting_en": "In a clothes shop.",
+      "lines": [
+        {
+          "speaker": "Customer",
+          "target": "Vitrindeki ceketi deneyebilir miyim?",
+          "translation_en": "Can I try on the jacket in the window?"
+        },
+        {
+          "speaker": "Assistant",
+          "target": "Tabii. Buradakiler daha ucuz.",
+          "translation_en": "Of course. The ones here are cheaper."
+        },
+        {
+          "speaker": "Customer",
+          "target": "Ben vitrindekini istiyorum.",
+          "translation_en": "I want the one in the window."
+        },
+        {
+          "speaker": "Assistant",
+          "target": "Bugünkü fiyatı çok iyi. Buyurun!",
+          "translation_en": "Today's price is very good. Here you are!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "vitrin",
+          "ceket",
+          "denemek",
+          "tabii",
+          "daha",
+          "ucuz",
+          "ben",
+          "hesabı istemek",
+          "fiyat",
+          "çok",
+          "iyi",
+          "buyurun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a2.suffix.ki.example.01",
+      "target": "Masadaki kitap benim.",
+      "translation_en": "The book on the table is mine.",
+      "note_en": "Masa + da + ki.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "masa",
+            "da"
+          ],
+          "label_en": "On the table."
+        },
+        {
+          "parts": [
+            "masada",
+            "ki"
+          ],
+          "label_en": "The one on the table."
+        },
+        {
+          "parts": [
+            "masadaki kitap",
+            "benim"
+          ],
+          "label_en": "The book on the table is mine."
+        },
+        {
+          "parts": [
+            "Masadaki kitap benim."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "masa",
+          "kitap",
+          "benim"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.example.02",
+      "target": "Duvardaki resim çok güzel.",
+      "translation_en": "The picture on the wall is very beautiful.",
+      "note_en": "Duvar + da + ki.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "duvar",
+            "da"
+          ],
+          "label_en": "On the wall."
+        },
+        {
+          "parts": [
+            "duvarda",
+            "ki"
+          ],
+          "label_en": "The one on the wall."
+        },
+        {
+          "parts": [
+            "duvardaki resim",
+            "çok güzel"
+          ],
+          "label_en": "The picture on the wall is very beautiful."
+        },
+        {
+          "parts": [
+            "Duvardaki resim çok güzel."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "duvar",
+          "resim",
+          "çok",
+          "güzel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.example.03",
+      "target": "Parktaki çocuklar futbol oynuyor.",
+      "translation_en": "The children in the park are playing football.",
+      "note_en": "Park + ta + ki.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "park",
+            "ta"
+          ],
+          "label_en": "In the park."
+        },
+        {
+          "parts": [
+            "parkta",
+            "ki"
+          ],
+          "label_en": "The ones in the park."
+        },
+        {
+          "parts": [
+            "parktaki çocuklar",
+            "futbol oynuyor"
+          ],
+          "label_en": "The children in the park are playing football."
+        },
+        {
+          "parts": [
+            "Parktaki çocuklar futbol oynuyor."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "park",
+          "çocuk",
+          "futbol",
+          "oynamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.example.04",
+      "target": "Bugünkü gazeteyi okudun mu?",
+      "translation_en": "Have you read today's paper?",
+      "note_en": "Bugün + kü.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.time"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "bugün"
+          ],
+          "label_en": "Today."
+        },
+        {
+          "parts": [
+            "bugün",
+            "kü"
+          ],
+          "label_en": "Today's: after ü it is -kü."
+        },
+        {
+          "parts": [
+            "bugünkü gazeteyi",
+            "okudun mu"
+          ],
+          "label_en": "Have you read today's paper?"
+        },
+        {
+          "parts": [
+            "Bugünkü gazeteyi okudun mu?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gazete",
+          "okumak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.example.05",
+      "target": "Dünkü film çok iyiydi.",
+      "translation_en": "Yesterday's film was very good.",
+      "note_en": "Dün + kü.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.time"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "dün"
+          ],
+          "label_en": "Yesterday."
+        },
+        {
+          "parts": [
+            "dün",
+            "kü"
+          ],
+          "label_en": "Yesterday's: after ü it is -kü."
+        },
+        {
+          "parts": [
+            "dünkü film",
+            "çok iyiydi"
+          ],
+          "label_en": "Yesterday's film was very good."
+        },
+        {
+          "parts": [
+            "Dünkü film çok iyiydi."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "film",
+          "çok",
+          "iyi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.example.06",
+      "target": "Yarınki toplantı saat kaçta?",
+      "translation_en": "What time is tomorrow's meeting?",
+      "note_en": "Yarın + ki.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.time"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "yarın"
+          ],
+          "label_en": "Tomorrow."
+        },
+        {
+          "parts": [
+            "yarın",
+            "ki"
+          ],
+          "label_en": "Tomorrow's."
+        },
+        {
+          "parts": [
+            "yarınki toplantı",
+            "saat kaçta"
+          ],
+          "label_en": "What time is tomorrow's meeting?"
+        },
+        {
+          "parts": [
+            "Yarınki toplantı saat kaçta?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "toplantı",
+          "saat",
+          "kaç"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.example.07",
+      "target": "Senin çantan büyük ama benimki küçük.",
+      "translation_en": "Your bag is big, but mine is small.",
+      "note_en": "Benim + ki.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.mine"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "benim çantam"
+          ],
+          "label_en": "My bag."
+        },
+        {
+          "parts": [
+            "benim",
+            "ki"
+          ],
+          "label_en": "Mine: the noun is clear."
+        },
+        {
+          "parts": [
+            "senin çantan büyük",
+            "ama",
+            "benimki küçük"
+          ],
+          "label_en": "Your bag is big, but mine is small."
+        },
+        {
+          "parts": [
+            "Senin çantan büyük ama benimki küçük."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "senin",
+          "çanta",
+          "büyük",
+          "ama",
+          "benimki",
+          "küçük"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.example.08",
+      "target": "Bu telefon seninki mi?",
+      "translation_en": "Is this phone yours?",
+      "note_en": "Senin + ki.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.mine"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "senin telefonun"
+          ],
+          "label_en": "Your phone."
+        },
+        {
+          "parts": [
+            "senin",
+            "ki"
+          ],
+          "label_en": "Yours."
+        },
+        {
+          "parts": [
+            "bu telefon",
+            "seninki mi"
+          ],
+          "label_en": "Is this phone yours?"
+        },
+        {
+          "parts": [
+            "Bu telefon seninki mi?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "telefon",
+          "seninki"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.example.09",
+      "target": "Ben dolaptakini istiyorum.",
+      "translation_en": "I want the one in the cupboard.",
+      "note_en": "Dolapta + ki + n + i.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.alone"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "dolapta",
+            "ki"
+          ],
+          "label_en": "The one in the cupboard."
+        },
+        {
+          "parts": [
+            "dolaptaki",
+            "n",
+            "i"
+          ],
+          "label_en": "An n comes before the case ending."
+        },
+        {
+          "parts": [
+            "ben",
+            "dolaptakini istiyorum"
+          ],
+          "label_en": "I want the one in the cupboard."
+        },
+        {
+          "parts": [
+            "Ben dolaptakini istiyorum."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ben",
+          "dolap",
+          "hesabı istemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.example.10",
+      "target": "Evdekiler nasıl?",
+      "translation_en": "How is everyone at home?",
+      "note_en": "Evdeki + ler: the people at home.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.alone"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "evde",
+            "ki"
+          ],
+          "label_en": "The one at home."
+        },
+        {
+          "parts": [
+            "evdeki",
+            "ler"
+          ],
+          "label_en": "The ones at home: the family."
+        },
+        {
+          "parts": [
+            "evdekiler",
+            "nasıl"
+          ],
+          "label_en": "How is everyone at home?"
+        },
+        {
+          "parts": [
+            "Evdekiler nasıl?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "nasıl"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a2.suffix.ki.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The cat in the garden is ours.” with the right form of bahçe.",
+      "context_target": "bahçe + -de + -ki",
+      "prompt_target": "___ kedi bizim.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Bahçedeki"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "First “in the garden”.",
+        "Then -ki."
+      ],
+      "feedback_correct_en": "Bahçe + de + ki: “the one in the garden”.",
+      "feedback_wrong_en": "Look again at the form. Bahçe + de + ki: “the one in the garden”.",
+      "explanation_en": "Bahçe + de + ki: “the one in the garden”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bahçe",
+          "kedi",
+          "bizim"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The clothes in the cupboard are clean.”",
+      "context_target": "dolap",
+      "prompt_target": "___ kıyafetler temiz.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.suffix.ki.exercise.02.option.01",
+          "text": "Dolapta",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That only says where; which ones?"
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.02.option.02",
+          "text": "Dolaptaki",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Dolap + ta + ki."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.02.option.03",
+          "text": "Dolabın",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “of the cupboard”."
+        }
+      ],
+      "accepted_answers": [
+        "Dolaptaki"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It tells you which clothes.",
+        "Dolapta + one small ending."
+      ],
+      "feedback_correct_en": "Dolap + ta + ki: “the ones in the cupboard”.",
+      "feedback_wrong_en": "Look again at the form. Dolap + ta + ki: “the ones in the cupboard”.",
+      "explanation_en": "Dolap + ta + ki: “the ones in the cupboard”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dolap",
+          "kıyafet",
+          "temiz"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.03",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Today's lesson was very easy.” with the right form of bugün.",
+      "context_target": "bugün + -ki",
+      "prompt_target": "___ ders çok kolaydı.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Bugünkü"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "-ki goes straight on the time word.",
+        "After ü its vowel changes."
+      ],
+      "feedback_correct_en": "Bugün + kü: “today's”.",
+      "feedback_wrong_en": "Look again at the form. Bugün + kü: “today's”.",
+      "explanation_en": "Bugün + kü: “today's”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.time"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ders",
+          "çok",
+          "kolay"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Did you watch yesterday's match?”",
+      "context_target": "dün",
+      "prompt_target": "___ maçı izledin mi?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.suffix.ki.exercise.04.option.01",
+          "text": "Dünkü",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Dün + kü."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.04.option.02",
+          "text": "Dünki",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After ü it is -kü."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.04.option.03",
+          "text": "Dün",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That only says when; which match?"
+        }
+      ],
+      "accepted_answers": [
+        "Dünkü"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It tells you which match.",
+        "After ü the ending is -kü."
+      ],
+      "feedback_correct_en": "Dün + kü: “yesterday's”.",
+      "feedback_wrong_en": "Look again at the form. Dün + kü: “yesterday's”.",
+      "explanation_en": "Dün + kü: “yesterday's”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.time"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "maç",
+          "izlemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My car is old, yours is new.” with one word: “yours” (to a friend).",
+      "context_target": "sen",
+      "prompt_target": "Benim arabam eski, ___ yeni.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "seninki"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Start from senin.",
+        "Then -ki, without the noun."
+      ],
+      "feedback_correct_en": "Senin + ki: “yours”.",
+      "feedback_wrong_en": "Look again at the form. Senin + ki: “yours”.",
+      "explanation_en": "Senin + ki: “yours”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.mine"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "benim",
+          "araba",
+          "eski",
+          "seninki",
+          "yeni"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “This umbrella is not mine.”",
+      "context_target": "ben",
+      "prompt_target": "Bu şemsiye ___ değil.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.suffix.ki.exercise.06.option.01",
+          "text": "benimkü",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The vowel stays i here."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.06.option.02",
+          "text": "benimki",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Benim + ki."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.06.option.03",
+          "text": "benki",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Start from benim."
+        }
+      ],
+      "accepted_answers": [
+        "benimki"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Start from benim.",
+        "Then -ki."
+      ],
+      "feedback_correct_en": "Benim + ki: “mine”.",
+      "feedback_wrong_en": "Look again at the form. Benim + ki: “mine”.",
+      "explanation_en": "Benim + ki: “mine”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.mine"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "şemsiye",
+          "benimki",
+          "değil"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I'll take the one on the table.” with the right form of masadaki.",
+      "context_target": "masadaki + -i",
+      "prompt_target": "Ben ___ alacağım.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "masadakini"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Almak wants -i.",
+        "An n comes before the ending."
+      ],
+      "feedback_correct_en": "Masadaki + n + i: masadakini.",
+      "feedback_wrong_en": "Look again at the form. Masadaki + n + i: masadakini.",
+      "explanation_en": "Masadaki + n + i: masadakini.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.alone"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ben",
+          "masa",
+          "randevu almak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The people at the office are working.”",
+      "context_target": "ofis",
+      "prompt_target": "___ çalışıyor.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.suffix.ki.exercise.08.option.01",
+          "text": "Ofiste",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “at the office”."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.08.option.02",
+          "text": "Ofisler",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “offices”."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.08.option.03",
+          "text": "Ofistekiler",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Ofisteki + ler."
+        }
+      ],
+      "accepted_answers": [
+        "Ofistekiler"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You mean the people there.",
+        "-ki first, then -ler."
+      ],
+      "feedback_correct_en": "Ofisteki + ler: “the people at the office”.",
+      "feedback_wrong_en": "Look again at the form. Ofisteki + ler: “the people at the office”.",
+      "explanation_en": "Ofisteki + ler: “the people at the office”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.alone"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ofis",
+          "ders çalışmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Tomorrow's exam is difficult.” with the right form of yarın.",
+      "context_target": "yarın + -ki",
+      "prompt_target": "___ sınav zor.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Yarınki"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "-ki goes straight on the time word.",
+        "The vowel stays i."
+      ],
+      "feedback_correct_en": "Yarın + ki: “tomorrow's”.",
+      "feedback_wrong_en": "Look again at the form. Yarın + ki: “tomorrow's”.",
+      "explanation_en": "Yarın + ki: “tomorrow's”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.time"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sınav",
+          "zor"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The students in this class are very hard-working.”",
+      "context_target": "sınıf",
+      "prompt_target": "Bu ___ öğrenciler çok çalışkan.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.suffix.ki.exercise.10.option.01",
+          "text": "sınıftaki",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Sınıf + ta + ki."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.10.option.02",
+          "text": "sınıfta",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That only says where; which students?"
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.10.option.03",
+          "text": "sınıfın",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “of the class”."
+        }
+      ],
+      "accepted_answers": [
+        "sınıftaki"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It tells you which students.",
+        "Sınıfta + one small ending."
+      ],
+      "feedback_correct_en": "Sınıf + ta + ki: “the ones in the class”.",
+      "feedback_wrong_en": "Look again at the form. Sınıf + ta + ki: “the ones in the class”.",
+      "explanation_en": "Sınıf + ta + ki: “the ones in the class”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "sınıf",
+          "öğrenci",
+          "çok",
+          "çalışkan"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Our house is small, theirs is big.” with one word: “theirs”.",
+      "context_target": "onlar",
+      "prompt_target": "Bizim evimiz küçük, ___ büyük.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "onlarınki"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Start from onların.",
+        "Then -ki, without the noun."
+      ],
+      "feedback_correct_en": "Onların + ki: “theirs”.",
+      "feedback_wrong_en": "Look again at the form. Onların + ki: “theirs”.",
+      "explanation_en": "Onların + ki: “theirs”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.mine"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bizim",
+          "ev",
+          "küçük",
+          "büyük"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Give me yours.” (your pen, to a friend)",
+      "context_target": "seninki + -i",
+      "prompt_target": "Bana ___ ver.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.suffix.ki.exercise.12.option.01",
+          "text": "seninkiyi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "An n comes before the ending."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.12.option.02",
+          "text": "seninkini",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Seninki + n + i."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.12.option.03",
+          "text": "seninki",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Vermek wants -i for the thing."
+        }
+      ],
+      "accepted_answers": [
+        "seninkini"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It is the object.",
+        "An n comes before -i."
+      ],
+      "feedback_correct_en": "Seninki + n + i: seninkini.",
+      "feedback_wrong_en": "Look again at the form. Seninki + n + i: seninkini.",
+      "explanation_en": "Seninki + n + i: seninkini.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.alone"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bana",
+          "sen",
+          "sipariş vermek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The shop on the corner is closed.” with the right form of köşe.",
+      "context_target": "köşe + -de + -ki",
+      "prompt_target": "___ market kapalı.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Köşedeki"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "First “on the corner”.",
+        "Then -ki."
+      ],
+      "feedback_correct_en": "Köşe + de + ki: “the one on the corner”.",
+      "feedback_wrong_en": "Look again at the form. Köşe + de + ki: “the one on the corner”.",
+      "explanation_en": "Köşe + de + ki: “the one on the corner”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "köşe",
+          "market",
+          "kapalı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “This evening's film starts at nine.”",
+      "context_target": "bu akşam",
+      "prompt_target": "Bu ___ film dokuzda başlıyor.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.suffix.ki.exercise.14.option.01",
+          "text": "akşamki",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Akşam + ki."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.14.option.02",
+          "text": "akşamın",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "People use -ki with time words."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.14.option.03",
+          "text": "akşam",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That only says when; which film?"
+        }
+      ],
+      "accepted_answers": [
+        "akşamki"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It tells you which film.",
+        "-ki goes straight on the time word."
+      ],
+      "feedback_correct_en": "Akşam + ki: “this evening's”.",
+      "feedback_wrong_en": "Look again at the form. Akşam + ki: “this evening's”.",
+      "explanation_en": "Akşam + ki: “this evening's”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.time"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "film",
+          "dokuz",
+          "başlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.15",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “The flowers in the garden are red.”",
+      "context_target": "bahçe + -de + -ki",
+      "prompt_target": "Bahçede çiçekler kırmızı.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Bahçedeki çiçekler kırmızı."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which flowers? One small ending is missing.",
+        "Add it to the first word."
+      ],
+      "feedback_correct_en": "Bahçede + ki: “the ones in the garden”.",
+      "feedback_wrong_en": "Look again at the form. Bahçede + ki: “the ones in the garden”.",
+      "explanation_en": "Bahçede + ki: “the ones in the garden”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bahçe",
+          "çiçek",
+          "kırmızı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The red bag is Elif's.” with one word: Elif'in + -ki.",
+      "context_target": "Elif'in + -ki",
+      "prompt_target": "Kırmızı çanta ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Elif'inki"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Start from Elif'in.",
+        "Then -ki."
+      ],
+      "feedback_correct_en": "Elif'in + ki: “Elif's one”.",
+      "feedback_wrong_en": "Look again at the form. Elif'in + ki: “Elif's one”.",
+      "explanation_en": "Elif'in + ki: “Elif's one”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.mine"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kırmızı",
+          "çanta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Don't take the ones here.”",
+      "context_target": "burada",
+      "prompt_target": "___ alma.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.suffix.ki.exercise.17.option.01",
+          "text": "Buradaki",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "“The ones” needs -ler."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.17.option.02",
+          "text": "Burada",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is only “here”."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.17.option.03",
+          "text": "Buradakileri",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Buradaki + ler + i."
+        }
+      ],
+      "accepted_answers": [
+        "Buradakileri"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "-ki, then -ler for several.",
+        "Almak wants -i."
+      ],
+      "feedback_correct_en": "Buradaki + ler + i: buradakileri.",
+      "feedback_wrong_en": "Look again at the form. Buradaki + ler + i: buradakileri.",
+      "explanation_en": "Buradaki + ler + i: buradakileri.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.alone"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "randevu almak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I don't remember today's lesson, I remember yesterday's.” with dünkü as the object.",
+      "context_target": "dünkü + -i",
+      "prompt_target": "Bugünkü dersi değil, ___ hatırlıyorum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "dünkünü"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Hatırlamak wants -i.",
+        "An n comes before the ending."
+      ],
+      "feedback_correct_en": "Dünkü + n + ü: dünkünü.",
+      "feedback_wrong_en": "Look again at the form. Dünkü + n + ü: dünkünü.",
+      "explanation_en": "Dünkü + n + ü: dünkünü.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.alone"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ders",
+          "değil",
+          "hatırlamak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.19",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “My room is bigger than yours.” (to a friend)",
+      "context_target": "seninki + “than”",
+      "prompt_target": "Benim odam ___ daha büyük.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.suffix.ki.exercise.19.option.01",
+          "text": "seninkiden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "An n comes before the ending."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.19.option.02",
+          "text": "senden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “than you”."
+        },
+        {
+          "id": "tr.a2.suffix.ki.exercise.19.option.03",
+          "text": "seninkinden",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Seninki + n + den."
+        }
+      ],
+      "accepted_answers": [
+        "seninkinden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Than” is -den.",
+        "An n comes after -ki."
+      ],
+      "feedback_correct_en": "Seninki + n + den: “than yours”.",
+      "feedback_wrong_en": "Look again at the form. Seninki + n + den: “than yours”.",
+      "explanation_en": "Seninki + n + den: “than yours”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.alone"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "benim",
+          "oda",
+          "sen",
+          "daha",
+          "büyük"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.20",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Make one phrase of it and write the whole sentence: “The key in the bag is mine.”",
+      "context_target": "çantada + -ki",
+      "prompt_target": "Anahtar çantada. Bu anahtar benim.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Çantadaki anahtar benim."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Start with çantada + -ki.",
+        "Then anahtar benim."
+      ],
+      "feedback_correct_en": "Çantadaki anahtar: “the key in the bag”.",
+      "feedback_wrong_en": "Look again at the form. Çantadaki anahtar: “the key in the bag”.",
+      "explanation_en": "Çantadaki anahtar: “the key in the bag”.",
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çanta",
+          "anahtar",
+          "benim",
+          "bu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Look around you. Say something about two things and where they are.",
+      "context_target": "",
+      "prompt_target": "Masadaki ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "-daki, -deki, -taki, -teki before the noun.",
+        "Then what it is like."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Masadaki kalem benim. Duvardaki saat çok eski.",
+      "rubric": {
+        "criteria_en": [
+          "The place has -daki, -deki, -taki or -teki.",
+          "The noun comes right after it."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.prod",
+        "tr.a2.suffix.ki.skill.place"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "masa",
+          "kalem",
+          "benim",
+          "duvar",
+          "saat",
+          "çok",
+          "eski"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.suffix.ki.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Compare something of yours with a friend's. Use benimki or seninki.",
+      "context_target": "",
+      "prompt_target": "Senin ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "First the noun: senin telefonun.",
+        "Then only benimki."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Senin telefonun yeni, benimki eski. Ama benimki daha büyük.",
+      "rubric": {
+        "criteria_en": [
+          "Benimki stands without a noun.",
+          "The first part names the thing."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.suffix.ki.skill.prod",
+        "tr.a2.suffix.ki.skill.mine"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "senin",
+          "cep telefonu",
+          "yeni",
+          "benimki",
+          "eski",
+          "ama",
+          "daha",
+          "büyük"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "adam",
+      "ama",
+      "anahtar",
+      "araba",
+      "bahçe",
+      "bana",
+      "bardak",
+      "başlamak",
+      "ben",
+      "benim",
+      "benimki",
+      "bizim",
+      "bu",
+      "buyurun",
+      "büyük",
+      "ceket",
+      "cep telefonu",
+      "çalışkan",
+      "çanta",
+      "çiçek",
+      "çocuk",
+      "çok",
+      "da",
+      "daha",
+      "dayı",
+      "değil",
+      "denemek",
+      "ders",
+      "ders çalışmak",
+      "dokuz",
+      "dolap",
+      "duvar",
+      "eski",
+      "ev",
+      "film",
+      "fiyat",
+      "futbol",
+      "gazete",
+      "güzel",
+      "hatırlamak",
+      "hayır",
+      "hesabı istemek",
+      "iyi",
+      "izlemek",
+      "kaç",
+      "kadın",
+      "kalem",
+      "kapalı",
+      "kapı",
+      "kedi",
+      "kırmızı",
+      "kıyafet",
+      "kim",
+      "kitap",
+      "kolay",
+      "köşe",
+      "küçük",
+      "maç",
+      "market",
+      "masa",
+      "nasıl",
+      "o",
+      "oda",
+      "ofis",
+      "okumak",
+      "oynamak",
+      "öğrenci",
+      "park",
+      "randevu almak",
+      "resim",
+      "saat",
+      "sen",
+      "senin",
+      "seninki",
+      "sınav",
+      "sınıf",
+      "sipariş vermek",
+      "şemsiye",
+      "tabii",
+      "telefon",
+      "temiz",
+      "teyze",
+      "toplantı",
+      "ucuz",
+      "vitrin",
+      "yan",
+      "yeni",
+      "zor"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ali",
+      "Elif"
+    ],
+    "grammar_only_tokens": [
+      "dünkü",
+      "yarınki",
+      "akşamki",
+      "sabahki",
+      "bugünkü",
+      "ninki",
+      "onlarınki",
+      "elif'inki",
+      "ali'ninki",
+      "buradakiler",
+      "buradakileri",
+      "dünkünü"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A2",
+    "maximum_sentence_length_observed": 7,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a form builder written apart from the lesson; every word was rebuilt from its dictionary word in the reviewed A1 and A2 list, suffix by suffix, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

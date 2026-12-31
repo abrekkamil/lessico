@@ -1,0 +1,2312 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "tr.a2.possession.chains",
+    "cefr": "A2",
+    "sequence": 44,
+    "module_id": "tr.a2.possession",
+    "title_target": "Tamlamalar: Annemin Evi, Çocukların Odası",
+    "title_en": "My mother's house, the children's room: annemin evi",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "tr.a1.possession.basic",
+      "tr.a2.sound_changes.suffixation"
+    ],
+    "learning_objectives": [
+      "Say whose something is: Ali'nin arabası.",
+      "Say “my friend's house”: arkadaşımın evi.",
+      "Tell the owner from the kind: çocuğun odası, çocuk odası.",
+      "Add a case ending after it: annemin evinde."
+    ],
+    "scope_included": [
+      "-(n)in and -(s)i together",
+      "two owners: arkadaşımın annesinin adı",
+      "the kind with only -(s)i",
+      "the n before a case ending"
+    ],
+    "scope_excluded": [
+      "-diği: the book I read",
+      "adjectives with -li"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "tr.a2.possession.chains.skill.owner",
+      "description_en": "Join the owner and the thing.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.possession.chains.skill.my",
+      "description_en": "Say “my friend's house”.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.possession.chains.skill.kind",
+      "description_en": "Tell a kind of thing from an owner.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.possession.chains.skill.cases",
+      "description_en": "Add a case ending after -(s)i.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.possession.chains.skill.prod",
+      "description_en": "Describe a family and a home.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "tr.a2.possession.chains.step.01",
+      "title_en": "Two endings: Ali'nin arabası",
+      "explanation_en": "The owner takes -in, -ın, -un, -ün. The thing takes -i, -ı, -u, -ü, or -si after a vowel.",
+      "example_ids": [
+        "tr.a2.possession.chains.example.01",
+        "tr.a2.possession.chains.example.02",
+        "tr.a2.possession.chains.example.03"
+      ],
+      "exercise_ids": [
+        "tr.a2.possession.chains.exercise.01",
+        "tr.a2.possession.chains.exercise.02"
+      ]
+    },
+    {
+      "id": "tr.a2.possession.chains.step.02",
+      "title_en": "My friend's house: arkadaşımın evi",
+      "explanation_en": "First “my”, then the owner's ending: arkadaş + ım + ın. Then the thing: evi.",
+      "example_ids": [
+        "tr.a2.possession.chains.example.04",
+        "tr.a2.possession.chains.example.05",
+        "tr.a2.possession.chains.example.06"
+      ],
+      "exercise_ids": [
+        "tr.a2.possession.chains.exercise.03",
+        "tr.a2.possession.chains.exercise.04"
+      ]
+    },
+    {
+      "id": "tr.a2.possession.chains.step.03",
+      "title_en": "Owner or kind?",
+      "explanation_en": "Çocuğun odası is the room of one child. Çocuk odası is a kind of room: a children's room.",
+      "example_ids": [
+        "tr.a2.possession.chains.example.07",
+        "tr.a2.possession.chains.example.08"
+      ],
+      "exercise_ids": [
+        "tr.a2.possession.chains.exercise.05",
+        "tr.a2.possession.chains.exercise.06"
+      ]
+    },
+    {
+      "id": "tr.a2.possession.chains.step.04",
+      "title_en": "With a case ending: an n comes in",
+      "explanation_en": "After -i or -si put n before the case ending: evinde, arabasını, odasına.",
+      "example_ids": [
+        "tr.a2.possession.chains.example.09",
+        "tr.a2.possession.chains.example.10"
+      ],
+      "exercise_ids": [
+        "tr.a2.possession.chains.exercise.07",
+        "tr.a2.possession.chains.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "In “Ali's car” both words get an ending in Turkish: Ali'nin arabası. The owner takes -in and the thing takes -i or -si. It works for longer chains too: arkadaşımın evi, “my friend's house”; arkadaşımın evinin kapısı, “the door of my friend's house”. When you say what kind of thing it is, only the second word takes an ending: çocuk odası, “children's room”.",
+    "rule_blocks": [
+      {
+        "id": "tr.a2.possession.chains.rule.01",
+        "heading_en": "Two endings: Ali'nin arabası",
+        "explanation_en": "Owner: Ali'nin, kızın, okulun; after a vowel add n: annenin. Thing: evi, okulu, arabası, çantası. Both endings are needed.",
+        "example_ids": [
+          "tr.a2.possession.chains.example.01",
+          "tr.a2.possession.chains.example.02",
+          "tr.a2.possession.chains.example.03"
+        ],
+        "pattern": "owner + (n)in · thing + (s)i",
+        "usage_notes_en": [
+          "Kimin? asks “whose?”: bu kimin çantası?"
+        ],
+        "common_errors_en": [
+          "Ali'nin araba: the thing needs its ending too: Ali'nin arabası."
+        ]
+      },
+      {
+        "id": "tr.a2.possession.chains.rule.02",
+        "heading_en": "My friend's house: arkadaşımın evi",
+        "explanation_en": "Annemin evi, babanın arabası, kardeşimizin okulu. For a longer chain, go on in the same way: arkadaşımın annesinin adı, “my friend's mother's name”. After -si the ending is -nin.",
+        "example_ids": [
+          "tr.a2.possession.chains.example.04",
+          "tr.a2.possession.chains.example.05",
+          "tr.a2.possession.chains.example.06"
+        ],
+        "pattern": "noun + my + in · thing + (s)i",
+        "usage_notes_en": [
+          "Read it from left to right: the big owner comes first."
+        ],
+        "common_errors_en": [
+          "Benim arkadaş evi: say arkadaşımın evi."
+        ]
+      },
+      {
+        "id": "tr.a2.possession.chains.rule.03",
+        "heading_en": "Owner or kind?",
+        "explanation_en": "For a kind of thing, the first word has no ending: otobüs durağı, “bus stop”; çocuk kitabı, “children's book”; doğum günü, “birthday”. For a real owner, use both endings.",
+        "example_ids": [
+          "tr.a2.possession.chains.example.07",
+          "tr.a2.possession.chains.example.08"
+        ],
+        "pattern": "word + thing + (s)i",
+        "usage_notes_en": [
+          "Many words you know are made like this: diş fırçası, yatak odası."
+        ],
+        "common_errors_en": [
+          "Otobüsün durağı: a bus stop is a kind of stop: otobüs durağı."
+        ]
+      },
+      {
+        "id": "tr.a2.possession.chains.rule.04",
+        "heading_en": "With a case ending: an n comes in",
+        "explanation_en": "Annemin evi + de → annemin evinde, “at my mother's house”. Ali'nin arabası + ı → Ali'nin arabasını. This n comes after “his, her, their” only. After “my” there is none: evimde.",
+        "example_ids": [
+          "tr.a2.possession.chains.example.09",
+          "tr.a2.possession.chains.example.10"
+        ],
+        "pattern": "thing + (s)i + n + de / den / e / i",
+        "usage_notes_en": [
+          "Durağında, odasında, bahçesinden: you see this n everywhere."
+        ],
+        "common_errors_en": [
+          "Annemin evide: say annemin evinde."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a2.possession.chains.table.01",
+        "title_en": "Owner and thing",
+        "columns": [
+          "Owner",
+          "Thing",
+          "Together",
+          "English"
+        ],
+        "rows": [
+          [
+            "Ali",
+            "araba",
+            "Ali'nin arabası",
+            "Ali's car"
+          ],
+          [
+            "annem",
+            "ev",
+            "annemin evi",
+            "my mother's house"
+          ],
+          [
+            "çocuk",
+            "oda",
+            "çocuğun odası",
+            "the child's room"
+          ],
+          [
+            "öğrenciler",
+            "soru",
+            "öğrencilerin sorusu",
+            "the students' question"
+          ],
+          [
+            "okul",
+            "bahçe",
+            "okulun bahçesi",
+            "the school's garden"
+          ]
+        ],
+        "speak_columns": [
+          2
+        ]
+      },
+      {
+        "id": "tr.a2.possession.chains.table.02",
+        "title_en": "With a case ending",
+        "columns": [
+          "Turkish",
+          "English"
+        ],
+        "rows": [
+          [
+            "annemin evi",
+            "my mother's house"
+          ],
+          [
+            "annemin evinde",
+            "at my mother's house"
+          ],
+          [
+            "annemin evine",
+            "to my mother's house"
+          ],
+          [
+            "annemin evinden",
+            "from my mother's house"
+          ],
+          [
+            "annemin evini",
+            "my mother's house (object)"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a2.possession.chains.context.01",
+      "type": "dialogue",
+      "setting_en": "Ayşe shows Deniz a photo.",
+      "lines": [
+        {
+          "speaker": "Deniz",
+          "target": "Bu kimin evi?",
+          "translation_en": "Whose house is this?"
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Dedemin evi. Bahçesinde büyük bir ağaç var.",
+          "translation_en": "My grandfather's house. There's a big tree in its garden."
+        },
+        {
+          "speaker": "Deniz",
+          "target": "Ağacın yanında kim var?",
+          "translation_en": "Who is next to the tree?"
+        },
+        {
+          "speaker": "Ayşe",
+          "target": "Babamın kardeşi. Onun kızının adı da Ayşe!",
+          "translation_en": "My father's brother. His daughter's name is Ayşe too!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "kimin",
+          "ev",
+          "dede",
+          "bahçe",
+          "büyük",
+          "bir",
+          "ağaç",
+          "var",
+          "yanında",
+          "kim",
+          "baba",
+          "kardeş",
+          "onun",
+          "kız",
+          "ad",
+          "da"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.context.02",
+      "type": "narrative",
+      "setting_en": "Can writes about his street.",
+      "lines": [
+        {
+          "speaker": "Can",
+          "target": "Evimizin karşısında bir okul var.",
+          "translation_en": "There is a school opposite our house."
+        },
+        {
+          "speaker": "Can",
+          "target": "Okulun bahçesinde çocuklar oynuyor.",
+          "translation_en": "Children are playing in the school's garden."
+        },
+        {
+          "speaker": "Can",
+          "target": "Otobüs durağı köşede.",
+          "translation_en": "The bus stop is on the corner."
+        },
+        {
+          "speaker": "Can",
+          "target": "Arkadaşımın dükkânı da bu sokakta.",
+          "translation_en": "My friend's shop is in this street too."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ev",
+          "karşı",
+          "bir",
+          "okul",
+          "var",
+          "bahçe",
+          "çocuk",
+          "oynamak",
+          "otobüs",
+          "durak",
+          "köşe",
+          "arkadaş",
+          "da",
+          "bu",
+          "sokak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a2.possession.chains.example.01",
+      "target": "Bu Ali'nin arabası.",
+      "translation_en": "This is Ali's car.",
+      "note_en": "Ali'nin + arabası.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.owner"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "Ali",
+            "nin"
+          ],
+          "label_en": "The owner takes -nin after a vowel."
+        },
+        {
+          "parts": [
+            "araba",
+            "sı"
+          ],
+          "label_en": "The thing takes -sı after a vowel."
+        },
+        {
+          "parts": [
+            "bu",
+            "Ali'nin arabası"
+          ],
+          "label_en": "This is Ali's car."
+        },
+        {
+          "parts": [
+            "Bu Ali'nin arabası."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "araba"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.example.02",
+      "target": "Okulun bahçesi çok büyük.",
+      "translation_en": "The school's garden is very big.",
+      "note_en": "Okul + un, bahçe + si.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.owner"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "okul",
+            "un"
+          ],
+          "label_en": "The owner takes -un."
+        },
+        {
+          "parts": [
+            "bahçe",
+            "si"
+          ],
+          "label_en": "The thing takes -si after a vowel."
+        },
+        {
+          "parts": [
+            "okulun bahçesi",
+            "çok büyük"
+          ],
+          "label_en": "The school's garden is very big."
+        },
+        {
+          "parts": [
+            "Okulun bahçesi çok büyük."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "okul",
+          "bahçe",
+          "çok",
+          "büyük"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.example.03",
+      "target": "Çocuğun adı ne?",
+      "translation_en": "What is the child's name?",
+      "note_en": "Çocuk → çocuğun: k becomes ğ.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.owner"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "çocuğ",
+            "un"
+          ],
+          "label_en": "The owner takes -un. The k becomes ğ."
+        },
+        {
+          "parts": [
+            "ad",
+            "ı"
+          ],
+          "label_en": "The thing takes -ı."
+        },
+        {
+          "parts": [
+            "çocuğun adı",
+            "ne"
+          ],
+          "label_en": "What is the child's name?"
+        },
+        {
+          "parts": [
+            "Çocuğun adı ne?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kız çocuğu",
+          "ad",
+          "ne"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.example.04",
+      "target": "Arkadaşımın evi çok yakın.",
+      "translation_en": "My friend's house is very near.",
+      "note_en": "Arkadaş + ım + ın.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.my"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "arkadaş",
+            "ım"
+          ],
+          "label_en": "My friend."
+        },
+        {
+          "parts": [
+            "arkadaş",
+            "ım",
+            "ın"
+          ],
+          "label_en": "Of my friend."
+        },
+        {
+          "parts": [
+            "arkadaşımın evi",
+            "çok yakın"
+          ],
+          "label_en": "My friend's house is very near."
+        },
+        {
+          "parts": [
+            "Arkadaşımın evi çok yakın."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "arkadaş",
+          "ev",
+          "çok",
+          "yakın"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.example.05",
+      "target": "Annemin doğum günü yarın.",
+      "translation_en": "My mother's birthday is tomorrow.",
+      "note_en": "Annem + in.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.my"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "annem"
+          ],
+          "label_en": "My mother."
+        },
+        {
+          "parts": [
+            "annem",
+            "in"
+          ],
+          "label_en": "Of my mother."
+        },
+        {
+          "parts": [
+            "annemin doğum günü",
+            "yarın"
+          ],
+          "label_en": "My mother's birthday is tomorrow."
+        },
+        {
+          "parts": [
+            "Annemin doğum günü yarın."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anne",
+          "doğum günü",
+          "yarın"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.example.06",
+      "target": "Arkadaşımın annesinin adı Ece.",
+      "translation_en": "My friend's mother's name is Ece.",
+      "note_en": "Annesi + nin.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.my"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "arkadaşımın",
+            "annesi"
+          ],
+          "label_en": "My friend's mother."
+        },
+        {
+          "parts": [
+            "annesi",
+            "nin"
+          ],
+          "label_en": "Of his mother: after -si comes -nin."
+        },
+        {
+          "parts": [
+            "arkadaşımın annesinin",
+            "adı",
+            "Ece"
+          ],
+          "label_en": "Two owners, then the thing."
+        },
+        {
+          "parts": [
+            "Arkadaşımın annesinin adı Ece."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "arkadaş",
+          "anne",
+          "ad"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.example.07",
+      "target": "Otobüs durağı nerede?",
+      "translation_en": "Where is the bus stop?",
+      "note_en": "A kind of stop: otobüs has no ending.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.kind"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "durak"
+          ],
+          "label_en": "A stop."
+        },
+        {
+          "parts": [
+            "otobüs",
+            "durağı"
+          ],
+          "label_en": "A kind of stop: only the second word takes an ending."
+        },
+        {
+          "parts": [
+            "otobüs durağı",
+            "nerede"
+          ],
+          "label_en": "Where is the bus stop?"
+        },
+        {
+          "parts": [
+            "Otobüs durağı nerede?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "otobüs",
+          "durak",
+          "nerede"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.example.08",
+      "target": "Çocuğun odası küçük.",
+      "translation_en": "The child's room is small.",
+      "note_en": "One child's own room: both endings.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.kind"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "çocuk odası"
+          ],
+          "label_en": "A children's room: a kind of room."
+        },
+        {
+          "parts": [
+            "çocuğ",
+            "un",
+            "odası"
+          ],
+          "label_en": "The room of one child: both endings."
+        },
+        {
+          "parts": [
+            "çocuğun odası",
+            "küçük"
+          ],
+          "label_en": "The child's room is small."
+        },
+        {
+          "parts": [
+            "Çocuğun odası küçük."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kız çocuğu",
+          "oturma odası",
+          "küçük"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.example.09",
+      "target": "Dün annemin evindeydim.",
+      "translation_en": "I was at my mother's house yesterday.",
+      "note_en": "Evi + n + de.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.cases"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "annemin evi"
+          ],
+          "label_en": "My mother's house."
+        },
+        {
+          "parts": [
+            "evi",
+            "n",
+            "de"
+          ],
+          "label_en": "An n comes before the case ending."
+        },
+        {
+          "parts": [
+            "dün",
+            "annemin evinde",
+            "ydim"
+          ],
+          "label_en": "I was at my mother's house yesterday."
+        },
+        {
+          "parts": [
+            "Dün annemin evindeydim."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dün",
+          "anne",
+          "ev"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.example.10",
+      "target": "Ali'nin arabasını gördüm.",
+      "translation_en": "I saw Ali's car.",
+      "note_en": "Arabası + n + ı.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.cases"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "Ali'nin arabası"
+          ],
+          "label_en": "Ali's car."
+        },
+        {
+          "parts": [
+            "arabası",
+            "n",
+            "ı"
+          ],
+          "label_en": "An n comes before the case ending."
+        },
+        {
+          "parts": [
+            "Ali'nin arabasını",
+            "gördüm"
+          ],
+          "label_en": "I saw Ali's car."
+        },
+        {
+          "parts": [
+            "Ali'nin arabasını gördüm."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "araba",
+          "görmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a2.possession.chains.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Ayşe's bag is blue.” with the right form of çanta.",
+      "context_target": "Ayşe'nin + çanta",
+      "prompt_target": "Ayşe'nin ___ mavi.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "çantası"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The thing takes an ending too.",
+        "Çanta ends in a vowel, so -sı."
+      ],
+      "feedback_correct_en": "Çanta + sı: Ayşe'nin çantası.",
+      "feedback_wrong_en": "Look again at the form. Çanta + sı: Ayşe'nin çantası.",
+      "explanation_en": "Çanta + sı: Ayşe'nin çantası.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.owner"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sırt çantası",
+          "mavi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “What is the name of the street?”",
+      "context_target": "sokak + ad",
+      "prompt_target": "___ adı ne?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.possession.chains.exercise.02.option.01",
+          "text": "Sokağın",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Sokak + ın: k becomes ğ."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.02.option.02",
+          "text": "Sokağı",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is the object."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.02.option.03",
+          "text": "Sokakta",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “in the street”."
+        }
+      ],
+      "accepted_answers": [
+        "Sokağın"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The owner takes -ın.",
+        "The k changes before a vowel."
+      ],
+      "feedback_correct_en": "Sokak → sokağın adı.",
+      "feedback_wrong_en": "Look again at the form. Sokak → sokağın adı.",
+      "explanation_en": "Sokak → sokağın adı.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.owner"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sokak",
+          "ad",
+          "ne"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.03",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My mother's job is hard.” with the right form of annem.",
+      "context_target": "annem + iş",
+      "prompt_target": "___ işi zor.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Annemin"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The owner takes -in.",
+        "It goes after annem."
+      ],
+      "feedback_correct_en": "Annem + in: annemin işi.",
+      "feedback_wrong_en": "Look again at the form. Annem + in: annemin işi.",
+      "explanation_en": "Annem + in: annemin işi.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.my"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anne",
+          "iş",
+          "zor"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My friend's brother is a doctor.”",
+      "context_target": "arkadaşım + kardeş",
+      "prompt_target": "Arkadaşımın ___ doktor.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.possession.chains.exercise.04.option.01",
+          "text": "kardeş",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The thing needs its ending too."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.04.option.02",
+          "text": "kardeşi",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Kardeş + i."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.04.option.03",
+          "text": "kardeşim",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “my brother”."
+        }
+      ],
+      "accepted_answers": [
+        "kardeşi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The second word needs an ending too.",
+        "“His brother” ends in -i."
+      ],
+      "feedback_correct_en": "Arkadaşımın kardeşi: both words have an ending.",
+      "feedback_wrong_en": "Look again at the form. Arkadaşımın kardeşi: both words have an ending.",
+      "explanation_en": "Arkadaşımın kardeşi: both words have an ending.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.my"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "arkadaş",
+          "kardeş",
+          "doktor"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “This is a children's book.” (a kind of book) with the right form of kitap.",
+      "context_target": "çocuk + kitap",
+      "prompt_target": "Bu bir çocuk ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "kitabı"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The second word takes -ı.",
+        "The p changes before a vowel."
+      ],
+      "feedback_correct_en": "Çocuk kitabı: a kind of book.",
+      "feedback_wrong_en": "Look again at the form. Çocuk kitabı: a kind of book.",
+      "explanation_en": "Çocuk kitabı: a kind of book.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.kind"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "bir",
+          "çocuk",
+          "ders kitabı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Where is the train station?”",
+      "context_target": "tren + istasyon",
+      "prompt_target": "___ nerede?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.possession.chains.exercise.06.option.01",
+          "text": "Tren istasyonu",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "A kind of station: only the second word changes."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.06.option.02",
+          "text": "Trenin istasyonu",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "A station is not owned by a train."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.06.option.03",
+          "text": "Tren istasyon",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The second word needs its ending."
+        }
+      ],
+      "accepted_answers": [
+        "Tren istasyonu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It is a kind of station.",
+        "Only the second word takes an ending."
+      ],
+      "feedback_correct_en": "Tren istasyonu: a kind of station.",
+      "feedback_wrong_en": "Look again at the form. Tren istasyonu: a kind of station.",
+      "explanation_en": "Tren istasyonu: a kind of station.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.kind"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "tren",
+          "tren istasyonu",
+          "nerede"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The phone is in Ali's room.” with the right form of odası.",
+      "context_target": "odası + -da",
+      "prompt_target": "Telefon Ali'nin ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "odasında"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "After -sı an extra letter comes in.",
+        "Then -da."
+      ],
+      "feedback_correct_en": "Odası + n + da: odasında.",
+      "feedback_wrong_en": "Look again at the form. Odası + n + da: odasında.",
+      "explanation_en": "Odası + n + da: odasında.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.cases"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "telefon",
+          "oturma odası"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We're going to my sister's house.”",
+      "context_target": "evi + -e",
+      "prompt_target": "Ablamın ___ gidiyoruz.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.possession.chains.exercise.08.option.01",
+          "text": "evie",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "An n comes before the case ending."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.08.option.02",
+          "text": "eve",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “home”, without the owner."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.08.option.03",
+          "text": "evine",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Evi + n + e."
+        }
+      ],
+      "accepted_answers": [
+        "evine"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "After -i an n comes in.",
+        "Gitmek wants -e."
+      ],
+      "feedback_correct_en": "Evi + n + e: ablamın evine.",
+      "feedback_wrong_en": "Look again at the form. Evi + n + e: ablamın evine.",
+      "explanation_en": "Evi + n + e: ablamın evine.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.cases"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "abla",
+          "ev",
+          "gitmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The students' teacher is ill.” with the right form of öğrenciler.",
+      "context_target": "öğrenciler + öğretmen",
+      "prompt_target": "___ öğretmeni hasta.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Öğrencilerin"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The owner takes -in.",
+        "It goes after -ler."
+      ],
+      "feedback_correct_en": "Öğrenciler + in: öğrencilerin öğretmeni.",
+      "feedback_wrong_en": "Look again at the form. Öğrenciler + in: öğrencilerin öğretmeni.",
+      "explanation_en": "Öğrenciler + in: öğrencilerin öğretmeni.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.owner"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "öğrenci",
+          "öğretmen",
+          "hasta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Whose key is this?”",
+      "context_target": "kim + anahtar",
+      "prompt_target": "Bu ___ anahtarı?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.possession.chains.exercise.10.option.01",
+          "text": "kim",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "“Whose” needs -in."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.10.option.02",
+          "text": "kimi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “whom”."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.10.option.03",
+          "text": "kimin",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Kim + in: “whose”."
+        }
+      ],
+      "accepted_answers": [
+        "kimin"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Whose” is the owner form of kim.",
+        "It ends in -in."
+      ],
+      "feedback_correct_en": "Kimin anahtarı?: “whose key?”",
+      "feedback_wrong_en": "Look again at the form. Kimin anahtarı?: “whose key?”",
+      "explanation_en": "Kimin anahtarı?: “whose key?”",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.owner"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "kimin",
+          "anahtar"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “My father's car is old.” with the right form of babam.",
+      "context_target": "babam + araba",
+      "prompt_target": "___ arabası eski.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Babamın"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The owner takes -ın.",
+        "It goes after babam."
+      ],
+      "feedback_correct_en": "Babam + ın: babamın arabası.",
+      "feedback_wrong_en": "Look again at the form. Babam + ın: babamın arabası.",
+      "explanation_en": "Babam + ın: babamın arabası.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.my"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "baba",
+          "araba",
+          "eski"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The door of my friend's house is red.”",
+      "context_target": "arkadaşım + ev + kapı",
+      "prompt_target": "Arkadaşımın evinin ___ kırmızı.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.possession.chains.exercise.12.option.01",
+          "text": "kapı",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The last word needs its ending."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.12.option.02",
+          "text": "kapısı",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Kapı + sı."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.12.option.03",
+          "text": "kapının",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is an owner; the chain ends here."
+        }
+      ],
+      "accepted_answers": [
+        "kapısı"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The last word is the thing.",
+        "After a vowel the ending is -sı."
+      ],
+      "feedback_correct_en": "Arkadaşımın evinin kapısı: two owners, then the thing.",
+      "feedback_wrong_en": "Look again at the form. Arkadaşımın evinin kapısı: two owners, then the thing.",
+      "explanation_en": "Arkadaşımın evinin kapısı: two owners, then the thing.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.my"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "arkadaş",
+          "ev",
+          "kapı",
+          "kırmızı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I like your mother's food.” with the right form of yemekleri.",
+      "context_target": "yemekleri + -i",
+      "prompt_target": "Annenin ___ seviyorum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "yemeklerini"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "After -leri an n comes in.",
+        "Sevmek wants -i."
+      ],
+      "feedback_correct_en": "Yemekleri + n + i: yemeklerini.",
+      "feedback_wrong_en": "Look again at the form. Yemekleri + n + i: yemeklerini.",
+      "explanation_en": "Yemekleri + n + i: yemeklerini.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.cases"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anne",
+          "yemek",
+          "sevmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I need a toothbrush.” (a kind of brush)",
+      "context_target": "diş + fırça",
+      "prompt_target": "Bana bir ___ lazım.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.possession.chains.exercise.14.option.01",
+          "text": "diş fırçası",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "A kind of brush: only the second word changes."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.14.option.02",
+          "text": "dişin fırçası",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "A brush is not owned by a tooth."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.14.option.03",
+          "text": "diş fırça",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The second word needs its ending."
+        }
+      ],
+      "accepted_answers": [
+        "diş fırçası"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It is a kind of brush.",
+        "Only the second word takes an ending."
+      ],
+      "feedback_correct_en": "Diş fırçası: a kind of brush.",
+      "feedback_wrong_en": "Look again at the form. Diş fırçası: a kind of brush.",
+      "explanation_en": "Diş fırçası: a kind of brush.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.kind"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bana",
+          "bir",
+          "diş",
+          "diş fırçası",
+          "lazım"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.15",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “My friend's house is near.”",
+      "context_target": "arkadaşım + ev",
+      "prompt_target": "Arkadaşımın ev yakın.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Arkadaşımın evi yakın."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The owner is right.",
+        "The thing needs its ending too."
+      ],
+      "feedback_correct_en": "Both words need an ending: arkadaşımın evi.",
+      "feedback_wrong_en": "Look again at the form. Both words need an ending: arkadaşımın evi.",
+      "explanation_en": "Both words need an ending: arkadaşımın evi.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.my"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "arkadaş",
+          "ev",
+          "yakın"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The colour of the car is very nice.” with the right form of renk.",
+      "context_target": "araba + renk",
+      "prompt_target": "Arabanın ___ çok güzel.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "rengi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The thing takes -i.",
+        "The k changes before a vowel."
+      ],
+      "feedback_correct_en": "Renk → rengi: arabanın rengi.",
+      "feedback_wrong_en": "Look again at the form. Renk → rengi: arabanın rengi.",
+      "explanation_en": "Renk → rengi: arabanın rengi.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.owner"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "araba",
+          "renk",
+          "çok",
+          "güzel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I got the book from Elif's bag.”",
+      "context_target": "çantası + -dan",
+      "prompt_target": "Kitabı Elif'in ___ aldım.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.possession.chains.exercise.17.option.01",
+          "text": "çantasıdan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "An n comes before the case ending."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.17.option.02",
+          "text": "çantasından",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Çantası + n + dan."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.17.option.03",
+          "text": "çantadan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The ending for “her” is missing."
+        }
+      ],
+      "accepted_answers": [
+        "çantasından"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "After -sı an n comes in.",
+        "“From” is -dan."
+      ],
+      "feedback_correct_en": "Çantası + n + dan: çantasından.",
+      "feedback_wrong_en": "Look again at the form. Çantası + n + dan: çantasından.",
+      "explanation_en": "Çantası + n + dan: çantasından.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.cases"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ders kitabı",
+          "sırt çantası",
+          "randevu almak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “This is a kitchen table.” (a kind of table) with the right form of masa.",
+      "context_target": "mutfak + masa",
+      "prompt_target": "Bu bir mutfak ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "masası"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It is a kind of table, so only this word changes.",
+        "Masa ends in a vowel, so -sı."
+      ],
+      "feedback_correct_en": "Mutfak masası: a kind of table.",
+      "feedback_wrong_en": "Look again at the form. Mutfak masası: a kind of table.",
+      "explanation_en": "Mutfak masası: a kind of table.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.kind"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "bir",
+          "mutfak",
+          "masa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.19",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “This is the child's toy.” (One child owns it.)",
+      "context_target": "one child's toy",
+      "prompt_target": "Bu, ___ oyuncağı.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.possession.chains.exercise.19.option.01",
+          "text": "çocuk",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is a kind of toy."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.19.option.02",
+          "text": "çocuğu",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is the object."
+        },
+        {
+          "id": "tr.a2.possession.chains.exercise.19.option.03",
+          "text": "çocuğun",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "The toy of one child."
+        }
+      ],
+      "accepted_answers": [
+        "çocuğun"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "One child owns it.",
+        "The owner takes -un."
+      ],
+      "feedback_correct_en": "Çocuğun oyuncağı: the toy of one child.",
+      "feedback_wrong_en": "Look again at the form. Çocuğun oyuncağı: the toy of one child.",
+      "explanation_en": "Çocuğun oyuncağı: the toy of one child.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.kind"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "kız çocuğu",
+          "oyuncak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.20",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Write the sentence “My mother's garden is beautiful.” with these three words.",
+      "context_target": "annem and bahçe need an ending",
+      "prompt_target": "annem · bahçe · güzel",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Annemin bahçesi güzel."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Annem takes -in.",
+        "Bahçe ends in a vowel, so -si."
+      ],
+      "feedback_correct_en": "Annemin bahçesi: both words have an ending.",
+      "feedback_wrong_en": "Look again at the form. Annemin bahçesi: both words have an ending.",
+      "explanation_en": "Annemin bahçesi: both words have an ending.",
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.my"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "anne",
+          "bahçe",
+          "güzel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write two sentences about the family or the home of a friend.",
+      "context_target": "",
+      "prompt_target": "Arkadaşımın ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Arkadaşımın annesi, kardeşi, evi, odası …",
+        "Both words need an ending."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Arkadaşımın evi çok büyük. Annesinin adı Zeynep.",
+      "rubric": {
+        "criteria_en": [
+          "The owner ends in -ın, -in, -un or -ün.",
+          "The thing ends in -ı, -i or -sı, -si."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.prod",
+        "tr.a2.possession.chains.skill.my",
+        "tr.a2.possession.chains.skill.owner"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "arkadaş",
+          "ev",
+          "çok",
+          "büyük",
+          "anne",
+          "ad"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.possession.chains.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Say where two things are. Use a place with an owner.",
+      "context_target": "",
+      "prompt_target": "Kitabım ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Annemin evinde, Ali'nin odasında …",
+        "An n comes before -de or -da."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Kitabım Elif'in çantasında. Arabam okulun bahçesinde.",
+      "rubric": {
+        "criteria_en": [
+          "The place has n before -de or -da.",
+          "The owner has its own ending."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.possession.chains.skill.prod",
+        "tr.a2.possession.chains.skill.cases"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ders kitabı",
+          "sırt çantası",
+          "araba",
+          "okul",
+          "bahçe"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "abla",
+      "ad",
+      "ağaç",
+      "anahtar",
+      "anne",
+      "araba",
+      "arkadaş",
+      "baba",
+      "bahçe",
+      "bana",
+      "bir",
+      "bu",
+      "büyük",
+      "çocuk",
+      "çok",
+      "da",
+      "dede",
+      "ders kitabı",
+      "diş",
+      "diş fırçası",
+      "doğum günü",
+      "doktor",
+      "durak",
+      "dün",
+      "eski",
+      "ev",
+      "gitmek",
+      "görmek",
+      "güzel",
+      "hasta",
+      "iş",
+      "kapı",
+      "kardeş",
+      "karşı",
+      "kırmızı",
+      "kız",
+      "kız çocuğu",
+      "kim",
+      "kimin",
+      "köşe",
+      "küçük",
+      "lazım",
+      "masa",
+      "mavi",
+      "mutfak",
+      "ne",
+      "nerede",
+      "okul",
+      "onun",
+      "otobüs",
+      "oturma odası",
+      "oynamak",
+      "oyuncak",
+      "öğrenci",
+      "öğretmen",
+      "randevu almak",
+      "renk",
+      "sevmek",
+      "sırt çantası",
+      "sokak",
+      "telefon",
+      "tren",
+      "tren istasyonu",
+      "var",
+      "yakın",
+      "yanında",
+      "yarın",
+      "yemek",
+      "zor"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ali",
+      "Ayşe",
+      "Ece",
+      "Elif",
+      "Zeynep"
+    ],
+    "grammar_only_tokens": [
+      "dükkânı"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A2",
+    "maximum_sentence_length_observed": 7,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a form builder written apart from the lesson; every word was rebuilt from its dictionary word in the reviewed A1 and A2 list, suffix by suffix, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

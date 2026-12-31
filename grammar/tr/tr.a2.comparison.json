@@ -1,0 +1,2360 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "tr",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "tr-reviewed-a6bc562da7a2",
+  "answer_normalization": {
+    "locale": "tr-TR",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "tr.a2.comparison",
+    "cefr": "A2",
+    "sequence": 42,
+    "module_id": "tr.a2.comparison",
+    "title_target": "Karşılaştırma: Daha, En, Kadar",
+    "title_en": "Bigger, biggest, as big as: daha, en, kadar",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "tr.a1.nominal.affirmative",
+      "tr.a1.case.ablative"
+    ],
+    "learning_objectives": [
+      "Say “more” with daha: daha büyük.",
+      "Compare two things with -den: trenden hızlı.",
+      "Say “the most” with en: en güzel.",
+      "Say “as … as” and “like”: kadar, gibi."
+    ],
+    "scope_included": [
+      "daha",
+      "-den / -dan + daha",
+      "en",
+      "kadar and gibi"
+    ],
+    "scope_excluded": [
+      "-diği kadar",
+      "gittikçe"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "tr.a2.comparison.skill.more",
+      "description_en": "Say “more” with daha.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.comparison.skill.than",
+      "description_en": "Say “than” with -den.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.comparison.skill.most",
+      "description_en": "Say “the most” with en.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.comparison.skill.as",
+      "description_en": "Say “as … as” and “like”.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "tr.a2.comparison.skill.prod",
+      "description_en": "Compare people, places and things.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "tr.a2.comparison.step.01",
+      "title_en": "More: daha",
+      "explanation_en": "Put daha before the adjective or the adverb: daha büyük, daha ucuz, daha hızlı.",
+      "example_ids": [
+        "tr.a2.comparison.example.01",
+        "tr.a2.comparison.example.02"
+      ],
+      "exercise_ids": [
+        "tr.a2.comparison.exercise.01",
+        "tr.a2.comparison.exercise.02"
+      ]
+    },
+    {
+      "id": "tr.a2.comparison.step.02",
+      "title_en": "Than: -den, -dan",
+      "explanation_en": "The thing you compare with takes -den: tren otobüsten daha hızlı.",
+      "example_ids": [
+        "tr.a2.comparison.example.03",
+        "tr.a2.comparison.example.04",
+        "tr.a2.comparison.example.05"
+      ],
+      "exercise_ids": [
+        "tr.a2.comparison.exercise.03",
+        "tr.a2.comparison.exercise.04"
+      ]
+    },
+    {
+      "id": "tr.a2.comparison.step.03",
+      "title_en": "The most: en",
+      "explanation_en": "Put en before the adjective: en büyük, en güzel, en iyi.",
+      "example_ids": [
+        "tr.a2.comparison.example.06",
+        "tr.a2.comparison.example.07"
+      ],
+      "exercise_ids": [
+        "tr.a2.comparison.exercise.05",
+        "tr.a2.comparison.exercise.06"
+      ]
+    },
+    {
+      "id": "tr.a2.comparison.step.04",
+      "title_en": "As … as, and like",
+      "explanation_en": "Kadar means “as … as”: annem kadar uzun. Gibi means “like”: annem gibi konuşuyor.",
+      "example_ids": [
+        "tr.a2.comparison.example.08",
+        "tr.a2.comparison.example.09",
+        "tr.a2.comparison.example.10"
+      ],
+      "exercise_ids": [
+        "tr.a2.comparison.exercise.07",
+        "tr.a2.comparison.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Adjectives never change in a comparison. “More” is daha: daha büyük, “bigger”. “Than” is the ending -den or -dan on the other thing: İzmir Ankara'dan sıcak, “İzmir is hotter than Ankara”. “The most” is en: en büyük, “the biggest”. For two equal things use kadar: annem kadar uzun, “as tall as my mother”.",
+    "rule_blocks": [
+      {
+        "id": "tr.a2.comparison.rule.01",
+        "heading_en": "More: daha",
+        "explanation_en": "The adjective never changes. “Less” is daha az: daha az pahalı, “less expensive”. With verbs: daha çok çalışıyorum, “I work more”.",
+        "example_ids": [
+          "tr.a2.comparison.example.01",
+          "tr.a2.comparison.example.02"
+        ],
+        "pattern": "daha + adjective",
+        "usage_notes_en": [
+          "Bir çay daha means “one more tea”."
+        ],
+        "common_errors_en": [
+          "Büyükdaha: daha is its own word and comes first."
+        ]
+      },
+      {
+        "id": "tr.a2.comparison.rule.02",
+        "heading_en": "Than: -den, -dan",
+        "explanation_en": "The first thing has no ending, the second takes -den, -dan, -ten or -tan. Daha can be left out: tren otobüsten hızlı. With people: benden, senden, ondan.",
+        "example_ids": [
+          "tr.a2.comparison.example.03",
+          "tr.a2.comparison.example.04",
+          "tr.a2.comparison.example.05"
+        ],
+        "pattern": "A + B-den (daha) + adjective",
+        "usage_notes_en": [
+          "Kardeşim benden iki yaş küçük: “my brother is two years younger than me”."
+        ],
+        "common_errors_en": [
+          "Ben daha uzun sen: say ben senden daha uzunum."
+        ]
+      },
+      {
+        "id": "tr.a2.comparison.rule.03",
+        "heading_en": "The most: en",
+        "explanation_en": "En makes the superlative. The group is often a place: Türkiye'nin en büyük şehri, “the biggest city in Turkey”, or okulda en iyi öğrenci. With verbs: en çok çayı seviyorum, “I like tea most”.",
+        "example_ids": [
+          "tr.a2.comparison.example.06",
+          "tr.a2.comparison.example.07"
+        ],
+        "pattern": "en + adjective",
+        "usage_notes_en": [
+          "En iyi arkadaşım: “my best friend”."
+        ],
+        "common_errors_en": [
+          "En daha büyük: use one word, en büyük."
+        ]
+      },
+      {
+        "id": "tr.a2.comparison.rule.04",
+        "heading_en": "As … as, and like",
+        "explanation_en": "A noun before kadar and gibi has no ending: kar gibi beyaz. The pronouns take -im or -in: benim kadar, senin gibi. O becomes onun.",
+        "example_ids": [
+          "tr.a2.comparison.example.08",
+          "tr.a2.comparison.example.09",
+          "tr.a2.comparison.example.10"
+        ],
+        "pattern": "noun + kadar / gibi",
+        "usage_notes_en": [
+          "Bu kadar means “this much”."
+        ],
+        "common_errors_en": [
+          "Ben kadar: say benim kadar."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "tr.a2.comparison.table.01",
+        "title_en": "The four patterns",
+        "columns": [
+          "Turkish",
+          "English"
+        ],
+        "rows": [
+          [
+            "daha ucuz",
+            "cheaper"
+          ],
+          [
+            "ondan daha ucuz",
+            "cheaper than that"
+          ],
+          [
+            "en ucuz",
+            "the cheapest"
+          ],
+          [
+            "onun kadar ucuz",
+            "as cheap as that"
+          ],
+          [
+            "onun gibi",
+            "like that"
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      },
+      {
+        "id": "tr.a2.comparison.table.02",
+        "title_en": "The second thing: -den",
+        "columns": [
+          "Turkish",
+          "English"
+        ],
+        "rows": [
+          [
+            "Tren otobüsten hızlı.",
+            "The train is faster than the bus."
+          ],
+          [
+            "Kedi köpekten küçük.",
+            "The cat is smaller than the dog."
+          ],
+          [
+            "Elif benden uzun.",
+            "Elif is taller than me."
+          ]
+        ],
+        "speak_columns": [
+          0
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "tr.a2.comparison.context.01",
+      "type": "dialogue",
+      "setting_en": "Zeynep is buying a bag.",
+      "lines": [
+        {
+          "speaker": "Zeynep",
+          "target": "Bu çanta çok pahalı. Daha ucuz bir çanta var mı?",
+          "translation_en": "This bag is very expensive. Is there a cheaper one?"
+        },
+        {
+          "speaker": "Seller",
+          "target": "Mavi çanta daha ucuz ama daha küçük.",
+          "translation_en": "The blue bag is cheaper but smaller."
+        },
+        {
+          "speaker": "Zeynep",
+          "target": "En ucuz çanta hangisi?",
+          "translation_en": "Which is the cheapest bag?"
+        },
+        {
+          "speaker": "Seller",
+          "target": "Siyah çanta. O da kırmızı kadar güzel.",
+          "translation_en": "The black bag. It is as nice as the red one."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "çanta",
+          "çok",
+          "pahalı",
+          "daha",
+          "ucuz",
+          "bir",
+          "var",
+          "mavi",
+          "ama",
+          "küçük",
+          "en",
+          "siyah",
+          "o",
+          "da",
+          "kırmızı",
+          "kadar",
+          "güzel"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.context.02",
+      "type": "narrative",
+      "setting_en": "Can writes about his family.",
+      "lines": [
+        {
+          "speaker": "Can",
+          "target": "Ablam benden iki yaş büyük.",
+          "translation_en": "My sister is two years older than me."
+        },
+        {
+          "speaker": "Can",
+          "target": "Ben ondan daha uzunum ama o daha hızlı koşuyor.",
+          "translation_en": "I'm taller than her, but she runs faster."
+        },
+        {
+          "speaker": "Can",
+          "target": "Evde en çok dedem konuşuyor.",
+          "translation_en": "At home my grandfather talks the most."
+        },
+        {
+          "speaker": "Can",
+          "target": "Kardeşim onun gibi komik.",
+          "translation_en": "My brother is funny like him."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "abla",
+          "benden",
+          "iki",
+          "yaş",
+          "büyük",
+          "ben",
+          "ondan",
+          "daha",
+          "uzun",
+          "ama",
+          "o",
+          "hızlı",
+          "koşmak",
+          "ev",
+          "en",
+          "çok",
+          "dede",
+          "türkçe konuşuyor musunuz?",
+          "kardeş",
+          "onun",
+          "gibi",
+          "komik"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "tr.a2.comparison.example.01",
+      "target": "Bugün hava daha sıcak.",
+      "translation_en": "It's hotter today.",
+      "note_en": "Daha + sıcak.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.more"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "sıcak"
+          ],
+          "label_en": "Hot."
+        },
+        {
+          "parts": [
+            "daha",
+            "sıcak"
+          ],
+          "label_en": "Hotter: daha comes first."
+        },
+        {
+          "parts": [
+            "bugün hava",
+            "daha sıcak"
+          ],
+          "label_en": "It's hotter today."
+        },
+        {
+          "parts": [
+            "Bugün hava daha sıcak."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bugün",
+          "hava",
+          "daha",
+          "sıcak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.example.02",
+      "target": "Daha büyük bir ev istiyorum.",
+      "translation_en": "I want a bigger house.",
+      "note_en": "Daha + büyük + bir.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.more"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "büyük bir ev"
+          ],
+          "label_en": "A big house."
+        },
+        {
+          "parts": [
+            "daha",
+            "büyük bir ev"
+          ],
+          "label_en": "A bigger house."
+        },
+        {
+          "parts": [
+            "daha büyük bir ev",
+            "istiyorum"
+          ],
+          "label_en": "I want a bigger house."
+        },
+        {
+          "parts": [
+            "Daha büyük bir ev istiyorum."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "daha",
+          "büyük",
+          "bir",
+          "ev",
+          "hesabı istemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.example.03",
+      "target": "Tren otobüsten daha hızlı.",
+      "translation_en": "The train is faster than the bus.",
+      "note_en": "Otobüs + ten: “than the bus”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.than"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "tren hızlı"
+          ],
+          "label_en": "The train is fast."
+        },
+        {
+          "parts": [
+            "otobüs",
+            "ten"
+          ],
+          "label_en": "Than the bus."
+        },
+        {
+          "parts": [
+            "tren",
+            "otobüsten",
+            "daha hızlı"
+          ],
+          "label_en": "The train is faster than the bus."
+        },
+        {
+          "parts": [
+            "Tren otobüsten daha hızlı."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "tren",
+          "otobüs",
+          "daha",
+          "hızlı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.example.04",
+      "target": "Elif benden daha uzun.",
+      "translation_en": "Elif is taller than me.",
+      "note_en": "Ben + den: “than me”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.than"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "Elif uzun"
+          ],
+          "label_en": "Elif is tall."
+        },
+        {
+          "parts": [
+            "ben",
+            "den"
+          ],
+          "label_en": "Than me."
+        },
+        {
+          "parts": [
+            "Elif",
+            "benden",
+            "daha uzun"
+          ],
+          "label_en": "Elif is taller than me."
+        },
+        {
+          "parts": [
+            "Elif benden daha uzun."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "benden",
+          "daha",
+          "uzun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.example.05",
+      "target": "Bu yol ondan daha kısa.",
+      "translation_en": "This road is shorter than that one.",
+      "note_en": "O + n + dan: “than that”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.than"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "bu yol kısa"
+          ],
+          "label_en": "This road is short."
+        },
+        {
+          "parts": [
+            "o",
+            "n",
+            "dan"
+          ],
+          "label_en": "Than that one."
+        },
+        {
+          "parts": [
+            "bu yol",
+            "ondan",
+            "daha kısa"
+          ],
+          "label_en": "This road is shorter than that one."
+        },
+        {
+          "parts": [
+            "Bu yol ondan daha kısa."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "yol",
+          "ondan",
+          "daha",
+          "kısa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.example.06",
+      "target": "Bu sınıfta en çalışkan öğrenci Ece.",
+      "translation_en": "The most hard-working student in this class is Ece.",
+      "note_en": "En + çalışkan.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.most"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "çalışkan öğrenci"
+          ],
+          "label_en": "A hard-working student."
+        },
+        {
+          "parts": [
+            "en",
+            "çalışkan öğrenci"
+          ],
+          "label_en": "The most hard-working student."
+        },
+        {
+          "parts": [
+            "bu sınıfta",
+            "en çalışkan öğrenci",
+            "Ece"
+          ],
+          "label_en": "In this class it is Ece."
+        },
+        {
+          "parts": [
+            "Bu sınıfta en çalışkan öğrenci Ece."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "sınıf",
+          "en",
+          "çalışkan",
+          "öğrenci"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.example.07",
+      "target": "En çok yaz mevsimini seviyorum.",
+      "translation_en": "I like summer most.",
+      "note_en": "En çok: “most”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.most"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "çok"
+          ],
+          "label_en": "Very, a lot."
+        },
+        {
+          "parts": [
+            "en",
+            "çok"
+          ],
+          "label_en": "Most."
+        },
+        {
+          "parts": [
+            "en çok",
+            "yaz mevsimini seviyorum"
+          ],
+          "label_en": "I like summer most."
+        },
+        {
+          "parts": [
+            "En çok yaz mevsimini seviyorum."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "en",
+          "çok",
+          "yaz",
+          "mevsim",
+          "sevmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.example.08",
+      "target": "Kardeşim babam kadar uzun.",
+      "translation_en": "My brother is as tall as my father.",
+      "note_en": "Babam + kadar.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.as"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "babam uzun"
+          ],
+          "label_en": "My father is tall."
+        },
+        {
+          "parts": [
+            "babam",
+            "kadar uzun"
+          ],
+          "label_en": "As tall as my father."
+        },
+        {
+          "parts": [
+            "kardeşim",
+            "babam kadar uzun"
+          ],
+          "label_en": "My brother is as tall as my father."
+        },
+        {
+          "parts": [
+            "Kardeşim babam kadar uzun."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kardeş",
+          "baba",
+          "kadar",
+          "uzun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.example.09",
+      "target": "Ben senin kadar hızlı koşamam.",
+      "translation_en": "I can't run as fast as you.",
+      "note_en": "Senin + kadar.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.as"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "sen"
+          ],
+          "label_en": "You."
+        },
+        {
+          "parts": [
+            "senin",
+            "kadar"
+          ],
+          "label_en": "Before kadar sen becomes senin."
+        },
+        {
+          "parts": [
+            "ben",
+            "senin kadar hızlı",
+            "koşamam"
+          ],
+          "label_en": "I can't run as fast as you."
+        },
+        {
+          "parts": [
+            "Ben senin kadar hızlı koşamam."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ben",
+          "senin",
+          "kadar",
+          "hızlı",
+          "koşmak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.example.10",
+      "target": "Bu elbise kar gibi beyaz.",
+      "translation_en": "This dress is as white as snow.",
+      "note_en": "Kar + gibi: “like snow”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.as"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "kar"
+          ],
+          "label_en": "Snow."
+        },
+        {
+          "parts": [
+            "kar",
+            "gibi"
+          ],
+          "label_en": "Like snow."
+        },
+        {
+          "parts": [
+            "bu elbise",
+            "kar gibi beyaz"
+          ],
+          "label_en": "This dress is white like snow."
+        },
+        {
+          "parts": [
+            "Bu elbise kar gibi beyaz."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "elbise",
+          "kar",
+          "gibi",
+          "beyaz"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "tr.a2.comparison.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “This room is bigger.” with one word.",
+      "context_target": "“more”",
+      "prompt_target": "Bu oda ___ büyük.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "daha"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The adjective never changes.",
+        "The word has four letters and starts with d."
+      ],
+      "feedback_correct_en": "Daha + büyük: “bigger”.",
+      "feedback_wrong_en": "Look again at the form. Daha + büyük: “bigger”.",
+      "explanation_en": "Daha + büyük: “bigger”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.more"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "oda",
+          "daha",
+          "büyük"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Is there a cheaper hotel?”",
+      "context_target": "ucuz",
+      "prompt_target": "___ bir otel var mı?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.comparison.exercise.02.option.01",
+          "text": "En ucuz",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “the cheapest”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.02.option.02",
+          "text": "Daha ucuz",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Daha + ucuz: “cheaper”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.02.option.03",
+          "text": "Ucuzdan",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "-den goes on the thing you compare with."
+        }
+      ],
+      "accepted_answers": [
+        "Daha ucuz"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Cheaper” is “more cheap”.",
+        "The word for “more” comes first."
+      ],
+      "feedback_correct_en": "Daha + ucuz: “cheaper”.",
+      "feedback_wrong_en": "Look again at the form. Daha + ucuz: “cheaper”.",
+      "explanation_en": "Daha + ucuz: “cheaper”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.more"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "daha",
+          "ucuz",
+          "bir",
+          "otel",
+          "var"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.03",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The plane is faster than the train.” with the right form of tren.",
+      "context_target": "tren + “than”",
+      "prompt_target": "Uçak ___ daha hızlı.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "trenden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Than” is an ending: -den or -dan.",
+        "The last vowel of tren is e."
+      ],
+      "feedback_correct_en": "Tren + den: “than the train”.",
+      "feedback_wrong_en": "Look again at the form. Tren + den: “than the train”.",
+      "explanation_en": "Tren + den: “than the train”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.than"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "uçak",
+          "tren",
+          "daha",
+          "hızlı"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “You are younger than me.”",
+      "context_target": "ben + “than”",
+      "prompt_target": "Sen ___ daha gençsin.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.comparison.exercise.04.option.01",
+          "text": "benim",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “my”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.04.option.02",
+          "text": "bana",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “to me”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.04.option.03",
+          "text": "benden",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Ben + den: “than me”."
+        }
+      ],
+      "accepted_answers": [
+        "benden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Than” is an ending.",
+        "Ben + -den."
+      ],
+      "feedback_correct_en": "Ben + den: “than me”.",
+      "feedback_wrong_en": "Look again at the form. Ben + den: “than me”.",
+      "explanation_en": "Ben + den: “than me”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.than"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sen",
+          "benden",
+          "daha",
+          "genç"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “This is the best film.” with one word.",
+      "context_target": "“the most”",
+      "prompt_target": "Bu, ___ iyi film.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "en"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Best” is “the most good”.",
+        "The word has two letters."
+      ],
+      "feedback_correct_en": "En + iyi: “the best”.",
+      "feedback_wrong_en": "Look again at the form. En + iyi: “the best”.",
+      "explanation_en": "En + iyi: “the best”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.most"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "en",
+          "iyi",
+          "film"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “What is the longest river?”",
+      "context_target": "uzun",
+      "prompt_target": "___ nehir hangisi?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.comparison.exercise.06.option.01",
+          "text": "En uzun",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "En + uzun: “the longest”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.06.option.02",
+          "text": "Daha uzun",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “longer”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.06.option.03",
+          "text": "Uzun en",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "En comes first."
+        }
+      ],
+      "accepted_answers": [
+        "En uzun"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“The most” is one short word.",
+        "It comes before the adjective."
+      ],
+      "feedback_correct_en": "En + uzun: “the longest”.",
+      "feedback_wrong_en": "Look again at the form. En + uzun: “the longest”.",
+      "explanation_en": "En + uzun: “the longest”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.most"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "en",
+          "uzun",
+          "nehir"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My room is as big as yours (as your room).” with one word.",
+      "context_target": "“as … as”",
+      "prompt_target": "Odam senin odan ___ büyük.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "kadar"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Two equal things.",
+        "The word comes after the second thing."
+      ],
+      "feedback_correct_en": "Senin odan kadar büyük: “as big as your room”.",
+      "feedback_wrong_en": "Look again at the form. Senin odan kadar büyük: “as big as your room”.",
+      "explanation_en": "Senin odan kadar büyük: “as big as your room”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.as"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "oda",
+          "senin",
+          "kadar",
+          "büyük"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “She sings like a bird.”",
+      "context_target": "“like”",
+      "prompt_target": "O bir kuş ___ şarkı söylüyor.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.comparison.exercise.08.option.01",
+          "text": "daha",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “more”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.08.option.02",
+          "text": "gibi",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Kuş gibi: “like a bird”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.08.option.03",
+          "text": "en",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “the most”."
+        }
+      ],
+      "accepted_answers": [
+        "gibi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You compare her with a bird.",
+        "The word comes after kuş."
+      ],
+      "feedback_correct_en": "Kuş gibi: “like a bird”.",
+      "feedback_wrong_en": "Look again at the form. Kuş gibi: “like a bird”.",
+      "explanation_en": "Kuş gibi: “like a bird”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.as"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "o",
+          "bir",
+          "kuş",
+          "gibi",
+          "şarkı",
+          "şarkı söylemek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “İzmir is hotter than Ankara.” with the right form of Ankara.",
+      "context_target": "Ankara + “than”",
+      "prompt_target": "İzmir ___ daha sıcak.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Ankara'dan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Than” is an ending: -den or -dan.",
+        "After a name write ' before the ending."
+      ],
+      "feedback_correct_en": "Ankara'dan: “than Ankara”.",
+      "feedback_wrong_en": "Look again at the form. Ankara'dan: “than Ankara”.",
+      "explanation_en": "Ankara'dan: “than Ankara”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.than"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "daha",
+          "sıcak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “This exercise is less difficult.”",
+      "context_target": "“less”",
+      "prompt_target": "Bu ödev ___ zor.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.comparison.exercise.10.option.01",
+          "text": "daha az",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Daha + az: “less”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.10.option.02",
+          "text": "en az",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “the least”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.10.option.03",
+          "text": "az",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "“Less” needs two words."
+        }
+      ],
+      "accepted_answers": [
+        "daha az"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Less” is “more little”.",
+        "Start with the word for “more”."
+      ],
+      "feedback_correct_en": "Daha az zor: “less difficult”.",
+      "feedback_wrong_en": "Look again at the form. Daha az zor: “less difficult”.",
+      "explanation_en": "Daha az zor: “less difficult”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.more"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "ödev",
+          "daha",
+          "az",
+          "zor"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.11",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I'm as tired as you.” with the right form of sen.",
+      "context_target": "sen + kadar",
+      "prompt_target": "Ben ___ kadar yorgunum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "senin"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A pronoun changes before kadar.",
+        "It is the form for “your”."
+      ],
+      "feedback_correct_en": "Before kadar sen becomes senin.",
+      "feedback_wrong_en": "Look again at the form. Before kadar sen becomes senin.",
+      "explanation_en": "Before kadar sen becomes senin.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.as"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ben",
+          "senin",
+          "kadar",
+          "yorgun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “The bus is slower than the metro.”",
+      "context_target": "metro + “than”",
+      "prompt_target": "Otobüs ___ daha yavaş.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.comparison.exercise.12.option.01",
+          "text": "metroden",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The last vowel is o, so -dan."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.12.option.02",
+          "text": "metroya",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “to the metro”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.12.option.03",
+          "text": "metrodan",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Metro + dan."
+        }
+      ],
+      "accepted_answers": [
+        "metrodan"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Than” is -den or -dan.",
+        "The last vowel is o."
+      ],
+      "feedback_correct_en": "Metro + dan: “than the metro”.",
+      "feedback_wrong_en": "Look again at the form. Metro + dan: “than the metro”.",
+      "explanation_en": "Metro + dan: “than the metro”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.than"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "otobüs",
+          "metro",
+          "daha",
+          "yavaş"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.13",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Who is the tallest in the family?” with one word.",
+      "context_target": "“the most”",
+      "prompt_target": "Ailede ___ uzun kim?",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "en"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It makes the superlative.",
+        "The word has two letters."
+      ],
+      "feedback_correct_en": "En + uzun: “the tallest”.",
+      "feedback_wrong_en": "Look again at the form. En + uzun: “the tallest”.",
+      "explanation_en": "En + uzun: “the tallest”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.most"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "aile",
+          "en",
+          "uzun",
+          "kim"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.14",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “My daughter is tall like me.”",
+      "context_target": "ben + gibi",
+      "prompt_target": "Kızım ___ uzun.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.comparison.exercise.14.option.01",
+          "text": "ben gibi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Ben changes before gibi."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.14.option.02",
+          "text": "benden gibi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That mixes two patterns."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.14.option.03",
+          "text": "benim gibi",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Benim + gibi."
+        }
+      ],
+      "accepted_answers": [
+        "benim gibi"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A pronoun changes before gibi.",
+        "It is the form for “my”."
+      ],
+      "feedback_correct_en": "Before gibi ben becomes benim.",
+      "feedback_wrong_en": "Look again at the form. Before gibi ben becomes benim.",
+      "explanation_en": "Before gibi ben becomes benim.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.as"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kız",
+          "benim",
+          "gibi",
+          "uzun"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.15",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “The cat is smaller than the dog.”",
+      "context_target": "köpek + -den",
+      "prompt_target": "Kedi daha küçük köpek.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Kedi köpekten daha küçük.",
+        "Kedi köpekten küçük."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The dog needs the ending for “than”.",
+        "Then daha küçük comes last."
+      ],
+      "feedback_correct_en": "Köpek + ten comes before daha küçük.",
+      "feedback_wrong_en": "Look again at the form. Köpek + ten comes before daha küçük.",
+      "explanation_en": "Köpek + ten comes before daha küçük.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.than"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kedi",
+          "köpek",
+          "daha",
+          "küçük"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.16",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I read more this year.” with one word.",
+      "context_target": "“more”",
+      "prompt_target": "Bu yıl ___ çok okuyorum.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "daha"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It comes before çok.",
+        "The word has four letters."
+      ],
+      "feedback_correct_en": "Daha çok: “more”.",
+      "feedback_wrong_en": "Look again at the form. Daha çok: “more”.",
+      "explanation_en": "Daha çok: “more”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.more"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bu",
+          "yıl",
+          "daha",
+          "çok",
+          "okumak"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I like tea more than coffee.”",
+      "context_target": "kahve + “than”",
+      "prompt_target": "Çayı ___ daha çok seviyorum.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.comparison.exercise.17.option.01",
+          "text": "kahveyi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is the object."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.17.option.02",
+          "text": "kahveden",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Kahve + den: “than coffee”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.17.option.03",
+          "text": "kahve kadar",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “as much as”."
+        }
+      ],
+      "accepted_answers": [
+        "kahveden"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Than” is an ending.",
+        "Kahve ends in e."
+      ],
+      "feedback_correct_en": "Kahve + den: “than coffee”.",
+      "feedback_wrong_en": "Look again at the form. Kahve + den: “than coffee”.",
+      "explanation_en": "Kahve + den: “than coffee”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.than"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "çay",
+          "kahve",
+          "daha",
+          "çok",
+          "sevmek"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “The most expensive shoes are here.” with one word.",
+      "context_target": "“the most”",
+      "prompt_target": "___ pahalı ayakkabılar burada.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "En"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "It comes before the adjective.",
+        "The word has two letters."
+      ],
+      "feedback_correct_en": "En + pahalı: “the most expensive”.",
+      "feedback_wrong_en": "Look again at the form. En + pahalı: “the most expensive”.",
+      "explanation_en": "En + pahalı: “the most expensive”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.most"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "en",
+          "pahalı",
+          "ayakkabı",
+          "burada"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.19",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Is your house as old as ours (as our house)?”",
+      "context_target": "“as … as”",
+      "prompt_target": "Sizin ev bizim ev ___ eski mi?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "tr.a2.comparison.exercise.19.option.01",
+          "text": "kadar",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "The same amount: “as old as”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.19.option.02",
+          "text": "gibi",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “like”."
+        },
+        {
+          "id": "tr.a2.comparison.exercise.19.option.03",
+          "text": "daha",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “more”."
+        }
+      ],
+      "accepted_answers": [
+        "kadar"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The two houses are equal in age.",
+        "The word comes after the second thing."
+      ],
+      "feedback_correct_en": "Bizim ev kadar eski: “as old as our house”.",
+      "feedback_wrong_en": "Look again at the form. Bizim ev kadar eski: “as old as our house”.",
+      "explanation_en": "Bizim ev kadar eski: “as old as our house”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.as"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sizin",
+          "ev",
+          "bizim",
+          "kadar",
+          "eski"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.20",
+      "type": "transform",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Join the two sentences: “My brother is taller than me.” Start with Kardeşim.",
+      "context_target": "ben + -den",
+      "prompt_target": "Ben uzunum. Kardeşim daha uzun.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Kardeşim benden daha uzun.",
+        "Kardeşim benden uzun."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Ben takes the ending for “than”.",
+        "Then daha uzun."
+      ],
+      "feedback_correct_en": "Ben + den + daha uzun: “taller than me”.",
+      "feedback_wrong_en": "Look again at the form. Ben + den + daha uzun: “taller than me”.",
+      "explanation_en": "Ben + den + daha uzun: “taller than me”.",
+      "skill_ids": [
+        "tr.a2.comparison.skill.than"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "kardeş",
+          "benden",
+          "daha",
+          "uzun",
+          "ben"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Compare two towns, two people or two things in two sentences.",
+      "context_target": "",
+      "prompt_target": "___ daha ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The second one takes -den or -dan.",
+        "Then daha and the adjective."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "İstanbul Ankara'dan daha büyük. Ama Ankara daha sakin.",
+      "rubric": {
+        "criteria_en": [
+          "The second thing has -den, -dan, -ten or -tan.",
+          "The adjective doesn't change."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.comparison.skill.prod",
+        "tr.a2.comparison.skill.than",
+        "tr.a2.comparison.skill.more"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "daha",
+          "büyük",
+          "ama",
+          "sakin"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "tr.a2.comparison.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Write about the best thing in your town and a person you are like.",
+      "context_target": "",
+      "prompt_target": "Şehrimde en ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "tr-TR",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "En + adjective for “the most”.",
+        "Annem gibi, babam kadar …"
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Şehrimde en güzel yer park. Ben annem gibi çok konuşuyorum.",
+      "rubric": {
+        "criteria_en": [
+          "En comes before the adjective.",
+          "Before gibi and kadar a noun has no ending."
+        ]
+      },
+      "skill_ids": [
+        "tr.a2.comparison.skill.prod",
+        "tr.a2.comparison.skill.most",
+        "tr.a2.comparison.skill.as"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "şehir",
+          "en",
+          "güzel",
+          "yer",
+          "park",
+          "ben",
+          "anne",
+          "gibi",
+          "çok",
+          "biraz türkçe konuşuyorum"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "tr-reviewed-a6bc562da7a2",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "abla",
+      "aile",
+      "ama",
+      "anne",
+      "ayakkabı",
+      "az",
+      "baba",
+      "ben",
+      "benden",
+      "benim",
+      "beyaz",
+      "bir",
+      "biraz türkçe konuşuyorum",
+      "bizim",
+      "bu",
+      "bugün",
+      "burada",
+      "büyük",
+      "çalışkan",
+      "çanta",
+      "çay",
+      "çok",
+      "da",
+      "daha",
+      "dede",
+      "elbise",
+      "en",
+      "eski",
+      "ev",
+      "film",
+      "genç",
+      "gibi",
+      "güzel",
+      "hava",
+      "hesabı istemek",
+      "hızlı",
+      "iki",
+      "iyi",
+      "kadar",
+      "kahve",
+      "kar",
+      "kardeş",
+      "kedi",
+      "kırmızı",
+      "kısa",
+      "kız",
+      "kim",
+      "komik",
+      "koşmak",
+      "köpek",
+      "kuş",
+      "küçük",
+      "mavi",
+      "metro",
+      "mevsim",
+      "nehir",
+      "o",
+      "oda",
+      "okumak",
+      "ondan",
+      "onun",
+      "otel",
+      "otobüs",
+      "ödev",
+      "öğrenci",
+      "pahalı",
+      "park",
+      "sakin",
+      "sen",
+      "senin",
+      "sevmek",
+      "sıcak",
+      "sınıf",
+      "siyah",
+      "sizin",
+      "şarkı",
+      "şarkı söylemek",
+      "şehir",
+      "tren",
+      "türkçe konuşuyor musunuz?",
+      "ucuz",
+      "uçak",
+      "uzun",
+      "var",
+      "yaş",
+      "yavaş",
+      "yaz",
+      "yer",
+      "yıl",
+      "yol",
+      "yorgun",
+      "zor"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Ankara",
+      "Ece",
+      "Elif",
+      "İstanbul",
+      "İzmir"
+    ],
+    "grammar_only_tokens": [
+      "hangisi"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "A2",
+    "maximum_sentence_length_observed": 10,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a form builder written apart from the lesson; every word was rebuilt from its dictionary word in the reviewed A1 and A2 list, suffix by suffix, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

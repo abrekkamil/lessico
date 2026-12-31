@@ -1075,9 +1075,16 @@ texts 116 to 135: about 350 to 450 words and 14 questions, many of them on what
 a sentence in the text really means. More of them tell a true story (Meucci's
 telephone, the theft of the Mona Lisa, the city that kept silent for its
 violins). The three steps are the conditional (*vorrei*, *potresti*) from 116,
-commands and *sto leggendo* from 122, and *cui* (*in cui, a cui*) from 129. A
-rewritten text keeps the place of the old one in the course even when its level is higher, and
-the list shows the texts in the order they are read. **A text you have already read is
+commands and *sto leggendo* from 122, and *cui* (*in cui, a cui*) from 129. The
+sixth group is texts 136 to 155: about 390 to 440 words and 14 questions. More
+than half tell something true (the railway dog Lampo, Fermi's goldfish, a
+painting hung upside down for 75 years); the others are invented (a stolen cake,
+an advice page, a cardboard tram). The three steps are *aveva già mangiato* from 136, the passive
+(*è stato costruito*, *viene lavorata*) with *si* from 143, and the first
+subjunctive (*spero che piova*) from 150. Texts 136 to 142 are marked A2 and
+those from 143 on B1. A rewritten text keeps the place of the old one in the
+course even when its level is higher, and the list shows the texts in the order
+they are read. **A text you have already read is
 never changed**: it stays as you read it, with its score, and only texts not
 read yet come in their new form. In `reading/it.json` the new text stands right
 after the old one and names it in `was`.

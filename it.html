@@ -873,6 +873,90 @@
   .demo-pieces { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:10px; }
   .demo-pieces span { padding:8px 12px; border-radius:12px; border:1px solid var(--border-strong); font-weight:650; }
 
+  /* the English lessons */
+  .lesson-map { display:block; width:100%; margin:14px 0; padding:15px 16px 16px; border-radius:var(--radius); background:var(--surface); border:1px solid var(--border); text-align:left; }
+  .map-title { display:block; margin-bottom:11px; font-size:15px; font-weight:700; }
+  .map-dots { display:grid; grid-template-columns:repeat(10, 1fr); gap:5px; }
+  .map-dots i { aspect-ratio:1; max-width:44px; width:100%; display:grid; place-items:center; border-radius:50%; background:var(--surface2); color:var(--muted); font-style:normal; font-size:13px; font-weight:750; }
+  .map-dots i svg { width:60%; height:60%; }
+  .map-dots i.done { background:var(--good-soft); color:var(--good); }
+  .map-dots i.next { background:var(--a-new); color:#14121c; }
+  .item.later { opacity:.55; }
+  .lesson-n { background:var(--primary-soft); color:var(--primary-text); }
+  .sound-list .title { font-size:17.5px; }
+  .sound-of { display:block; margin-top:2px; font-size:14px; color:var(--primary-text); }
+  .sound-list .say { display:grid; place-items:center; }
+  .lesson-mark { font-family:var(--display); font-size:34px; font-weight:800; }
+  .intro-goals { max-width:340px; margin:18px auto 0; text-align:left; }
+  .intro-goals div { display:flex; align-items:flex-start; gap:11px; margin-bottom:12px; font-size:17.5px; font-weight:650; line-height:1.35; }
+  .intro-goals i { flex:none; width:10px; height:10px; margin-top:7px; border-radius:50%; background:var(--a-new); }
+  .prompt.long { font-size:clamp(25px,7.6vw,34px); }
+  .sound-row { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:8px; }
+  .sound { display:inline-flex; align-items:center; gap:9px; min-height:46px; padding:8px 18px 8px 14px; border:none; border-radius:99px; background:var(--primary-soft); color:var(--primary-text); font-size:19px; font-weight:700; }
+  .sound svg { flex:none; width:22px; height:22px; }
+  .sound.speaking { background:var(--primary); color:var(--on-primary); }
+  .sound-row .say.slow { width:46px; height:46px; }
+  .course-ex { margin-top:18px; padding-top:15px; border-top:1px solid var(--border); width:100%; font-size:17px; line-height:1.4; }
+  .course-ex span { display:block; color:var(--muted); font-size:15.5px; }
+  .course-tip { display:flex; align-items:flex-start; gap:10px; margin:0 0 10px; padding:12px 14px; border-radius:16px; background:color-mix(in srgb, var(--a-new) 20%, var(--surface)); font-size:15.5px; line-height:1.42; }
+  .course-tip svg { flex:none; width:20px; height:20px; margin-top:1px; }
+  .hear-big { display:flex; align-items:center; justify-content:center; gap:14px; margin:4px 0; }
+  .hear-big .say { width:76px; height:76px; }
+  .hear-big .say svg { width:36px; height:36px; }
+  .hear-big .say.slow { width:54px; height:54px; }
+  .hear-big .say.slow svg { width:28px; height:28px; }
+  .meet .hear-big { margin-top:20px; }
+  .course-after { display:flex; align-items:center; gap:10px; min-height:58px; padding:9px 10px 9px 16px; font-size:17px; line-height:1.35; text-align:left; }
+  .course-after.waiting { visibility:hidden; }
+  .course-after > div { flex:1; min-width:0; }
+  .course-after small { color:var(--primary-text); font-size:15px; }
+  .course-after .muted { margin-top:2px; font-size:14px; }
+  .lesson-end { margin-bottom:18px; }
+  .course-note h2 { margin:0 0 6px; font-size:21px; }
+  .course-note p { margin:0 0 6px; font-size:16.5px; line-height:1.5; }
+  .course-note .note-row { display:flex; align-items:center; gap:12px; padding:11px 0; border-top:1px solid var(--border); }
+  .course-note .note-row > div { flex:1; font-size:18px; line-height:1.4; }
+  .course-note .note-row span { display:block; font-size:16px; }
+  mark.same { background:none; color:var(--tc); font-weight:800; }
+  .demo-face svg { width:22px; height:22px; vertical-align:-3px; }
+  .course-word { min-height:24px; margin:6px 4px; font-size:16.5px; line-height:1.45; }
+  .course-word.good { color:var(--good); }
+  .course-word .says { flex-direction:row; float:right; }
+  .sentence-zone.answering.right { border-color:var(--good); background:var(--good-soft); }
+  .talk { display:flex; flex-direction:column; gap:9px; margin:0 0 12px; }
+  .talk-place { margin:2px 4px 12px; font-size:16px; line-height:1.45; color:var(--muted); }
+  .bubble { display:flex; align-items:center; gap:9px; max-width:94%; align-self:flex-start; }
+  .bubble > i { flex:none; align-self:flex-end; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:var(--a-use); color:#14121c; font-style:normal; font-size:15px; font-weight:800; }
+  .bubble > div { min-width:0; padding:11px 15px; border-radius:20px 20px 20px 6px; background:var(--surface); border:1px solid var(--border); font-size:18px; line-height:1.35; }
+  .bubble > div > span { display:block; margin-top:3px; font-size:15px; color:var(--muted); }
+  .bubble.me { align-self:flex-end; flex-direction:row-reverse; }
+  .bubble.me > div { border-radius:20px 20px 6px 20px; border-color:transparent; background:var(--primary-soft); }
+  .in-italian { display:block; min-height:30px; margin:5px 0 -4px; padding:2px 0; border:none; background:none; color:var(--primary-text); font-size:14.5px; font-weight:650; text-decoration:underline; text-underline-offset:3px; }
+  .opts-label { margin:4px 4px 8px; font-size:15px; font-weight:700; color:var(--muted); }
+  .sound-key { margin:14px 0 4px; }
+  .sound-key div { display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--border); font-size:15.5px; line-height:1.4; }
+  .sound-key b { flex:0 0 74px; color:var(--primary-text); font-size:17px; }
+  #main[data-fit] > .course-ask .sound { min-height:38px; font-size:17px; }
+  #main[data-fit] > .course-ask .sound-row .say.slow { width:38px; height:38px; }
+  #main[data-fit] > .course-ask .hear-big .say { width:58px; height:58px; }
+  #main[data-fit] > .course-ask .hear-big .say.slow { width:44px; height:44px; }
+  #main[data-fit] > .course-after { min-height:50px; padding:6px 8px 6px 14px; font-size:16px; }
+  #main[data-fit] > .coach { padding-top:10px; }
+  #main[data-fit] .coach-mark { width:50px; height:50px; margin-bottom:8px; border-radius:17px; }
+  #main[data-fit] .coach-mark svg { width:26px; height:26px; }
+  #main[data-fit] .coach h1 { font-size:25px; margin-block:6px; }
+  #main[data-fit] .coach-text { font-size:16px; line-height:1.42; }
+  #main[data-fit] .coach-demo { margin-top:12px; padding:9px 12px 12px; }
+  #main[data-fit] .coach-demo .label { margin-bottom:6px; }
+  #main[data-fit] .demo-face { padding:9px; font-size:20px; }
+  #main[data-fit] .demo-opts { gap:5px; margin-top:6px; }
+  #main[data-fit] .demo-opts span { padding:5px 9px; }
+  #main[data-fit] .course-ex { margin-top:11px; padding-top:10px; }
+  #main[data-fit] .course-note p { font-size:15.5px; line-height:1.42; }
+  #main[data-fit] .course-note .note-row { padding:8px 0; }
+  #main[data-fit] .bubble > div { padding:8px 13px; font-size:16.5px; }
+  #main[data-fit] .talk { gap:6px; margin-bottom:8px; }
+
   /* ------------------------------------------------------------ overlays */
   .toast { position:fixed; left:50%; z-index:30; transform:translateX(-50%);
     bottom:calc(96px + env(safe-area-inset-bottom)); max-width:calc(100% - 32px);
@@ -3712,13 +3796,14 @@ function reviewsOfToday(met = sortedToday()) {
   for (const card of state.cards) if (card.stage && due(card) && !met.has(wordKey(card.w))) words.add(wordKey(card.w));
   return words.size;
 }
-const HELLO = { tr: "Merhaba!", it: "Ciao!" };
+const HELLO = { tr: "Merhaba!", it: "Ciao!", en: "Hello!" };
 /* The day: { steps: the quests asked for, extras: what else there is to do,
    the study whose turn comes first at the front, days: today and the days to
    come as { day, ids, minutes }, ahead: studies done before their day,
    nextText: in how many days a text to write comes, or -1, lessonEvery: a lesson
    comes about every so many days, or 0 }. */
 function dayPlan() {
+  if (onCourse()) return courseDay();
   const activity = activityDays(), today = todayStr();
   const rec = activity.get(today) || {};
   const did = key => (rec[key] || [0])[0];
@@ -4421,6 +4506,7 @@ function weekStrip(days) {
 function home() {
   queue = []; setProgress("", 0); chrome(false);
   if (!state || !state.cards.length) return firstPage();
+  if (onCourse()) { cameFrom = ""; returnTo = home; return courseHome(); }
   if (guided()) { cameFrom = ""; returnTo = home; return guidedHome(); }
   helpNow = "today";
   cameFrom = ""; returnTo = home;
@@ -4507,6 +4593,7 @@ async function firstPage() {
 /* Study: every study in one place, each opening its own page. Whatever is
    chosen here counts, for today or ahead of its day. */
 function studyScreen() {
+  if (onCourse()) return lessonsScreen();
   queue = []; setProgress("", 0); chrome(false);
   if (!state || !state.cards.length) return setup();
   returnTo = studyScreen; helpNow = "study";
@@ -4667,7 +4754,8 @@ function moreScreen() {
       : `Tieni uguali telefono e computer`,
     end: icon("chevron"), onTap: cloudScreen }));
   list.appendChild(listItem({ lead: icobox("gear"), title: `Impostazioni`,
-    detail: `${sessionSize()} parole a sessione · ${newWordsPerDay()} nuove al giorno${speech ? ` · voce` : ""}`,
+    detail: (onCourse() ? howMany(lessonsPerDay(), `lezione al giorno`, `lezioni al giorno`) : `${sessionSize()} parole a sessione · ${newWordsPerDay()} nuove al giorno`) +
+      (speech ? ` · voce` : ""),
     end: icon("chevron"), onTap: settingsScreen }));
   list.appendChild(listItem({ lead: icobox("globe", "var(--a-reading)"), title: `Le tue lingue`,
     detail: `${state ? esc(capital(languageName(state.language))) : ""} · cambia lingua o aggiungine una`,
@@ -5022,8 +5110,10 @@ function voicesFor(lang) {
   const mine = voices.filter(v => voiceTag(v).split("-")[0] === lang ||
                                   (lang === "nb" && voiceTag(v).split("-")[0] === "no"));
   const score = v => (/premium/i.test(v.name) ? 8 : /enhanced|neural|natural/i.test(v.name) ? 4 : 0) +
-    (voiceTag(v) === `${lang}-${lang}` ? 2 : 0) + (v.localService ? 1 : 0) -
-    (/^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(v.name) ? 6 : 0);
+    (voiceTag(v) === (lang === "en" ? "en-gb" : `${lang}-${lang}`) ? 2 : 0) + (v.localService ? 1 : 0) -
+    (/^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i.test(v.name) ? 6 : 0) -
+    // the joke voices an iPhone has in English
+    (/^(albert|bad news|bahh|bells|boing|bubbles|cellos|fred|good news|jester|junior|kathy|organ|ralph|superstar|trinoids|whisper|wobble|zarvox)\b/i.test(v.name) ? 20 : 0);
   return mine.sort((a, b) => score(b) - score(a));
 }
 /* The voice picked in Settings when this device still has it, otherwise
@@ -5088,7 +5178,7 @@ function say(text, from, how = {}) {
   line.rate = slower ? SLOW_RATE : 0.92;
   // only a tap on the speaker counts towards "again, slower"
   lastSaid = plainTap ? { text, at: Date.now() } : { text: "", at: 0 };
-  document.querySelectorAll(".say.speaking, .gc-say.speaking").forEach(b => b.classList.remove("speaking"));
+  document.querySelectorAll(".say.speaking, .gc-say.speaking, .sound.speaking").forEach(b => b.classList.remove("speaking"));
   if (from) {
     from.classList.add("speaking");
     line.onend = line.onerror = () => from.classList.remove("speaking");
@@ -5441,7 +5531,7 @@ let readSession = null;      // the text open now: { t, recall: {lemma: remember
 
 async function loadBook() {
   const lang = speechLang();
-  if (!lang) return null;
+  if (!lang || onCourse()) return null;             // the English lessons have no texts yet
   // texts finished on another device can change which version is shown
   if (books[lang]) return books[lang].kept === keptTexts(books[lang].data) ? books[lang]
     : (books[lang] = prepareBook(books[lang].data, lang));
@@ -14924,6 +15014,7 @@ function wordsScreen(options) {
 }
 
 function progressScreen() {
+  if (onCourse()) return courseProgress();
   helpNow = "progress";
   chrome(false);
   returnTo = progressScreen;
@@ -15000,7 +15091,7 @@ function activityCard(days, fortnight, answered) {
   const card = el("div", "card");
   card.appendChild(el("h2", "", `Ultimi 14 giorni`));
   card.appendChild(el("div", "muted",
-    `${answered} ${(answered) == 1 ? "risposta" : "risposte"} nelle tue attività, ${fortnight.filter(d => dayTotal(days.get(d))).length} con l’esercizio libero. Tocca un giorno per vedere che cosa hai fatto.`));
+    `${answered} ${(answered) == 1 ? "risposta" : "risposte"} in ${fortnight.filter(d => dayTotal(days.get(d))).length} ${(fortnight.filter(d => dayTotal(days.get(d))).length) == 1 ? "giorno" : "giorni"}. Tocca un giorno per vedere che cosa hai fatto.`));
   const peak = Math.max(1, ...fortnight.map(d => dayTotal(days.get(d))));
   const chart = el("div", "chart chart-days");
   const detail = el("div", "day-detail");
@@ -15059,7 +15150,7 @@ function activityCard(days, fortnight, answered) {
     chart.appendChild(col);
   }
   const legend = el("div", "legend");
-  for (const [key, name, colour] of ACTIVITY)
+  for (const [key, name, colour] of ACTIVITY) if (!onCourse() || key === "words" || key === "practice")
     legend.appendChild(el("div", "", `<span class="dot" style="--c:${colour}"></span>${esc(name)}<b>${
       fortnight.reduce((t, d) => t + seriesOf(days.get(d), key), 0)}</b>`));
   card.append(chart, detail, legend);
@@ -15240,7 +15331,7 @@ function grammarEvents(progress) {
     events.push([progress.last_tested, "test", progress.last_scored_correct, progress.last_scored_total, 0, progress.last_score]);
   if (progress.last_review?.at) events.push([progress.last_review.at, "review", progress.last_review.right, progress.last_review.total]);
   if (progress.last_studied && !events.some(event => event[0] === progress.last_studied))
-    events.push([progress.last_studied, "studied"]);
+    events.push([progress.last_studied, `di studio`]);
   return events.filter(event => typeof event[0] === "string");
 }
 function grammarEventText([, kind, right, total, step, score]) {
@@ -15421,6 +15512,10 @@ async function openPlayed(song) {
    unit reviews and challenges, and the songs and videos last played then. */
 function dayDone(day) {
   const lang = speechLang(), rows = [];
+  for (const lesson of onCourse() && course ? course.lessons : []) {
+    const done = lessonDone(lesson);
+    if (done && localDayFromStamp(done.at) === day) rows.push({ at: done.at, kind: `Lezione`, colour: "var(--a-new)", title: `${lesson.id} · ${lesson.title}`, detail: "", onTap: () => lessonPage(lesson) });
+  }
   const book = books[lang], r = reading();
   if (book) for (const t of book.texts) {
     const d = r.done[t.id];
@@ -15522,11 +15617,14 @@ if (speech && speech.addEventListener)
 function settingsScreen() {
   chrome(false);
   const lang = speechLang();
-  const nodes = [pageHead(`Impostazioni`, `La tua giornata, le tue attività e le parole a sessione arrivano sugli altri tuoi dispositivi a ogni sincronizzazione. Il resto rimane su questo.`)];
+  const nodes = [pageHead(`Impostazioni`, onCourse() ? "" : `La tua giornata, le tue attività e le parole a sessione arrivano sugli altri tuoi dispositivi a ogni sincronizzazione. Il resto rimane su questo.`)];
   nodes.push(appLanguageCard());
   if (guide()) nodes.push(sectionHead(`Aiuto per chi comincia`), guideCard());
+  if (onCourse()) nodes.push(sectionHead(`La tua giornata`), courseDayCard());
+  // the English lessons have no sessions, studies, AI or songs to set
+  const full = onCourse() ? [] : nodes;
 
-  nodes.push(sectionHead(`Sessioni`));
+  full.push(sectionHead(`Sessioni`));
   const sizes = el("div", "card");
   sizes.appendChild(el("h2", "", `Parole a sessione`));
   sizes.appendChild(el("div", "muted", `Quante parole ci sono in una sessione, in un giro da smistare o nell’esercizio libero. Fino a metà di una sessione possono essere parole non ancora studiate. L’obiettivo di ripasso di oggi arriva a ${dayReviews()} parole, in più sessioni.`));
@@ -15539,7 +15637,7 @@ function settingsScreen() {
   }));
   sizeButtons.forEach(b => { b.setAttribute("aria-label", `${b.textContent} parole`); seg.appendChild(b); });
   sizes.appendChild(seg);
-  nodes.push(sizes);
+  full.push(sizes);
 
   // which way to review today's words
   const daily = el("div", "card");
@@ -15561,12 +15659,12 @@ function settingsScreen() {
   const dayRow = el("div", "list");
   dayRow.appendChild(listItem({ lead: icobox("bolt", "var(--a-new)"), title: `${dayMinutes()} minuti al giorno`,
     detail: `${howMany(newWordsPerDay(), `parola nuova`, `parole nuove`)} e ${dayReviews()} ripassi; le attività nel tempo che resta`, end: icon("chevron"), onTap: () => dayScreen(settingsScreen) }));
-  nodes.push(sectionHead(`La tua giornata`), dayRow);
-  if (state && state.cards && state.cards.length) nodes.push(sectionHead(`Le tue attività`),
+  full.push(sectionHead(`La tua giornata`), dayRow);
+  if (state && state.cards && state.cards.length) full.push(sectionHead(`Le tue attività`),
     el("div", "muted use-way", `Che cosa chiede Oggi in ${esc(languageName(lang) || `questa lingua`)}. Quello che togli resta sotto Studia.`), studiesCard());
-  nodes.push(sectionHead(`Le parole di oggi`), daily);
-  nodes.push(sectionHead(`La tua AI`), aiRow(settingsScreen));
-  nodes.push(sectionHead(`Canzoni e video`), englishRow(settingsScreen));
+  full.push(sectionHead(`Le parole di oggi`), daily);
+  full.push(sectionHead(`La tua AI`), aiRow(settingsScreen));
+  full.push(sectionHead(`Canzoni e video`), englishRow(settingsScreen));
 
   if (speech) {
     nodes.push(sectionHead(`Ascolto`));
@@ -21053,7 +21151,8 @@ function collectionRow(entry, current) {
   return listItem({
     lead: langAvatar(s),
     title: esc(s.language || s.language_name ? capital(languageName(s.language, s.language_name)) : "?"),
-    detail: `${s.cards.length} parole · ${due_} da ripassare${s.cloud && s.cloud.collection ? ` · si sincronizza come ${esc(s.cloud.collection)}` : ""}`,
+    // of the English lessons only the words met count: the next lesson's are there already
+    detail: `${(s.guide?.lessons ? s.cards.filter(card => card.stage) : s.cards).length} parole · ${due_} da ripassare${s.cloud && s.cloud.collection ? ` · si sincronizza come ${esc(s.cloud.collection)}` : ""}`,
     end: current ? `<span class="good">${icon("check")}</span>` : icon("chevron"),
     onTap: current ? null : () => switchTo(entry.key),
     cls: current ? "current" : ""
@@ -21497,7 +21596,7 @@ function chooseApp(lang) {
   location.replace(lang === "it" ? "it.html" : "./");
   return true;
 }
-const COURSES = { en: { name: `Inglese`, soon: true }, it: { name: `Italiano` }, tr: { name: `Turco` } };
+const COURSES = { en: { name: `Inglese` }, it: { name: `Italiano` }, tr: { name: `Turco` } };
 const COURSE_FLAG = { en: "EN", it: "IT", tr: "TR" };
 const coursesHere = () => Object.keys(COURSES).filter(lang => lang !== APP_LANG);
 
@@ -21546,11 +21645,9 @@ function startPage(nodes, buttons) {
   nodes.filter(Boolean).forEach(n => wrap.appendChild(n));
   show([wrap], buttons);
 }
-function startOption({ lead, title, detail = "", go, soon = false }) {
-  const b = button(lead + `<span class="body"><span class="title">${title}</span>` +
-    (detail ? `<span class="detail">${detail}</span>` : "") + `</span>${soon ? "" : icon("chevron")}`, "option", go);
-  b.disabled = soon;
-  return b;
+function startOption({ lead, title, detail = "", go }) {
+  return button(lead + `<span class="body"><span class="title">${title}</span>` +
+    (detail ? `<span class="detail">${detail}</span>` : "") + `</span>${icon("chevron")}`, "option", go);
 }
 function startScreen() {
   if (!appPicked()) return startLanguage();
@@ -21589,8 +21686,9 @@ async function startCourse() {
   const back = cameFrom;
   startPage([el("h1", "", `Che cosa vuoi imparare?`),
     ...list.map(lang => startOption({ lead: `<span class="avatar flag">${COURSE_FLAG[lang]}</span>`, title: COURSES[lang].name,
-      detail: COURSES[lang].soon ? `In arrivo` : APP_LANG === "en" ? `Dalla prima parola al B2` : `Parole e lezioni sono spiegate in inglese`,
-      soon: COURSES[lang].soon, go: () => startLevel(lang) })),
+      // the English lessons are for people who know none, so nothing is asked about it
+      detail: lang === "en" ? `Da zero, spiegato in italiano` : APP_LANG === "en" ? `Dalla prima parola al B2` : `Parole e lezioni sono spiegate in inglese`,
+      go: () => lang === "en" ? startMinutes(lang, true) : startLevel(lang) })),
     el("div", "muted start-note", `Usi già Lessico su un altro dispositivo?`),
     button(`Porta qui le mie parole`, "soft wide", () => setup(startCourse))],
     [button(`Indietro`, "back", () => back ? switchTo(back) : startLanguage())]);
@@ -21607,29 +21705,31 @@ function startLevel(lang) {
 function startMinutes(lang, zero) {
   // chosen once for the whole app: a second language keeps it
   if (prefs.dayMinutes !== undefined) return beginCourse(lang, zero);
-  const options = [[10, `Un inizio tranquillo`], [15, `Un po’ di tutto`], [20, `Parole, grammatica e un testo`], [30, `Per chi ha fretta`]];
+  const options = lang === "en" ? [[10, `Una piccola lezione al giorno`], [20, `Due piccole lezioni al giorno`]]
+    : [[10, `Un inizio tranquillo`], [15, `Un po’ di tutto`], [20, `Parole, grammatica e un testo`], [30, `Per chi ha fretta`]];
   startPage([el("h1", "", `Quanto tempo hai ogni giorno?`),
     el("div", "muted", `Un po’ ogni giorno funziona meglio di tanto in una volta. Puoi cambiarlo quando vuoi.`),
     ...options.map(([n, detail]) => startOption({ lead: `<span class="avatar flag">${n}</span>`, title: `${n} minuti`, detail,
       go: () => { chooseShared("dayMinutes", n); beginCourse(lang, zero); } }))],
-    [button(`Indietro`, "back", () => startLevel(lang))]);
+    [button(`Indietro`, "back", () => lang === "en" ? startCourse() : startLevel(lang))]);
 }
 async function beginCourse(lang, zero) {
   startPage([el("div", "muted center", `Preparo le tue prime parole…`)]);
   const fresh = { language: lang, language_name: inEnglish(lang), cards: [], reviews: [], cloud: {},
     guide: { from: todayStr(), zero: zero ? 1 : 0, met: [], open: [] } };
   let first;
-  try { first = zero ? await loadStartWords(lang) : []; } catch { first = null; }
+  try { first = lang === "en" ? (await loadCourse(), []) : zero ? await loadStartWords(lang) : []; } catch { first = null; }
   const before = state;
   state = fresh;
+  if (lang === "en") state.guide.lessons = {};
   const book = await loadBook();
-  if (!first || !book) {
+  if (!first || (!book && lang !== "en")) {
     state = before;
     return startPage([el("h1", "", `Non è stato possibile caricare le parole`), el("div", "muted", `Controlla di avere internet, poi riprova.`)],
       [button(`Riprova`, "primary grow", () => beginCourse(lang, zero))]);
   }
   first.forEach((row, i) => state.cards.push(startCard(row, i)));
-  if (!zero) feedWords();
+  if (lang === "en") feedCourse(); else if (!zero) feedWords();
   cameFrom = "";
   await save();
   try { navigator.storage?.persist?.(); } catch {}
@@ -21716,7 +21816,7 @@ function guideStep(step, now) {
     `<span class="sic">${icon(done ? "check" : step.icon)}</span><div class="body">${opened && !done ? `<span class="guide-new">Novità</span>` : ""}<b>${title}</b>` +
     (done ? "" : `<small>${GUIDE_STEPS[step.id] || esc(step.detail || "")}</small>`) + "</div>");
   row.style.setProperty("--c", step.colour);
-  if (now) row.appendChild(button(`Inizia`, "guide-go", step.go));
+  if (now) row.appendChild(button(step.start || `Inizia`, "guide-go", step.go));
   return row;
 }
 async function askFullPage() {
@@ -21819,7 +21919,9 @@ const DEMO = {
   it: { word: "grazie", means: "thank you", no: ["hello", "water"], words: ["ciao", "acqua"], gap: ["", ", Marco!"], gapped: "Grazie", gapEn: "Thank you, Marco!",
     pieces: ["per favore.", "Un", "caffè,"], whole: "Un caffè, per favore.", wholeEn: "A coffee, please.", own: "Sono a casa." },
   tr: { word: "lütfen", means: "please", no: ["hello", "water"], words: ["merhaba", "su"], gap: ["Bir çay, ", "."], gapped: "lütfen", gapEn: "A tea, please.",
-    pieces: ["lütfen.", "Bir", "çay,"], whole: "Bir çay, lütfen.", wholeEn: "A tea, please.", own: "Çay güzel." }
+    pieces: ["lütfen.", "Bir", "çay,"], whole: "Bir çay, lütfen.", wholeEn: "A tea, please.", own: "Çay güzel." },
+  en: { word: "goodbye", sound: "gudbài", means: "arrivederci", no: ["buongiorno", "acqua"], words: ["yes", "coffee"], pieces: ["Anna.", "My name", "is"], wholeEn: "Mi chiamo Anna.",
+    line: "How are you?", reply: "I'm fine.", replies: ["Goodbye!", "Yes, please."] }
 };
 const demoFace = text => `<div class="demo-face">${text}</div>`;
 const demoOpts = (right, wrong) => `<div class="demo-opts"><span>${wrong[0]}</span><span class="right">${icon("check")}${right}</span><span>${wrong[1]}</span></div>`;
@@ -21859,8 +21961,21 @@ const COACH = {
   video: { icon: "video", title: `Impara con un video`, text: `Incolla il link di un video. I sottotitoli diventano righe da leggere, toccare e usare per giocare.`, demo: null },
   say: { icon: "mic", title: `Dillo e scrivilo`, text: `Ti diamo parole che sai già. Di’ una frase ad alta voce, poi scrivine una tua.`, demo: null },
   story: { icon: "file", title: `Scrivi un testo`, text: `Scegli di che cosa scrivere. Vedi alcune parole che puoi usare. Bastano tre o quattro frasi brevi.`, demo: null },
-  verbs: { icon: "verbs", title: `Esercitati con i verbi`, text: `Scegli una forma del verbo alla volta, prima con un tocco, più avanti scrivendola.`, demo: null }
+  verbs: { icon: "verbs", title: `Esercitati con i verbi`, text: `Scegli una forma del verbo alla volta, prima con un tocco, più avanti scrivendola.`, demo: null },
+  // the English lessons
+  lessons: { icon: "study", title: `Tutte le lezioni`, text: `Non hai bisogno di questa pagina: la prossima lezione la trovi in Oggi. Vieni qui per rifarne una o per riascoltare le parole.` },
+  newword: { icon: "star", title: `Una parola nuova`, text: `Guarda la parola e ascolta. Sotto vedi come si pronuncia, scritto come lo leggeresti in italiano: tocca lì per risentirla. Non devi ancora ricordarla.`,
+    demo: d => demoFace(`${d.word}<small>${icon("speaker")} ${d.sound}</small><small>${d.means}</small>`) },
+  listen: { icon: "speaker", title: `Ascolta e scegli`, text: `Senti solo la parola. Tocca l'altoparlante grande quante volte vuoi, poi tocca la parola che hai sentito. Non senti niente? Alza il volume e togli la modalità silenziosa.`,
+    demo: d => demoFace(icon("speaker")) + demoOpts(d.word, d.words) },
+  build: { icon: "write", title: `Costruisci la frase`, text: `Tocca le parole nell'ordine giusto. Sopra leggi che cosa vuol dire la frase. Tocca di nuovo una parola per toglierla. A volte c'è una parola di troppo.`,
+    demo: d => demoFace(d.wholeEn) + `<div class="demo-pieces">${d.pieces.map(x => `<span>${x}</span>`).join("")}</div>` },
+  talk: { icon: "mic", title: `Una breve conversazione`, text: `Una persona ti dice qualcosa. Ascolta, poi tocca la risposta adatta. Se non capisci, tocca “In italiano”.`,
+    demo: d => demoFace(d.line) + demoOpts(d.reply, d.replies) },
+  aloud: { icon: "mic", title: `Dillo ad alta voce`, text: `Ascolta e ripeti con la tua voce. Niente viene registrato e nessuno ti sente: serve solo ad abituarti a parlare.`, demo: null }
 };
+const ONLY_LESSONS = ["lessons", "newword", "listen", "build", "talk", "aloud"];
+const LESSON_HELP = ["today", "lessons", "progress", "more", "newword", "pick", "pickword", "listen", "build", "talk", "aloud"];
 let helpNow = "";                         // the explanation that belongs to the open page
 function coachNodes(key) {
   const { title, text, demo, icon: sign } = COACH[key], lang = speechLang();
@@ -21878,6 +21993,7 @@ function coachFirst(key, go) {
   const wrap = el("div", "coach");
   wrap.append(...coachNodes(key));
   show([wrap], [button(`Ho capito`, "primary grow", go)]);
+  fitPage();
   return true;
 }
 const helpBtn = document.getElementById("help");
@@ -21893,9 +22009,10 @@ function helpSheet() {
 function helpScreen() {
   chrome(false); helpNow = "";
   const list = el("div", "list");
-  for (const [key, { icon: sign, title, text }] of Object.entries(COACH)) if (key !== "sort" && key !== "flash" && key !== "words")
+  for (const [key, { icon: sign, title, text }] of Object.entries(COACH)) if (onCourse() ? LESSON_HELP.includes(key) : !["sort", "flash", "words", ...ONLY_LESSONS].includes(key))
     list.appendChild(listItem({ lead: icobox(sign, "var(--s2)"), title, detail: text, end: icon("chevron"), onTap: () => { helpNow = key; helpSheet(); helpNow = ""; } }));
-  show([pageHead(`Come funziona Lessico`, `Ogni giorno fai quello che chiede Oggi: qualche parola nuova, qualche parola da ripassare e una sola attività. È tutto qui.`), list], [button(`Indietro`, "back", goBack)]);
+  show([pageHead(`Come funziona Lessico`, onCourse() ? `Ogni giorno fai quello che trovi in Oggi: un po' di parole già viste e una piccola lezione. Tutto qui.`
+    : `Ogni giorno fai quello che chiede Oggi: qualche parola nuova, qualche parola da ripassare e una sola attività. È tutto qui.`), list], [button(`Indietro`, "back", goBack)]);
 }
 helpBtn.addEventListener("click", helpSheet);
 /* The “?”: in the bar of a session, and in the corner of every other page. */
@@ -21918,7 +22035,7 @@ function copyScreen() {
   const more = el("div", "list");
   more.appendChild(listItem({ lead: icobox("cloud", "var(--muted)"), title: `Usa un database`, detail: `Per più dispositivi, se qualcuno te ne ha preparato uno`, end: icon("chevron"), onTap: cloudScreen }));
   show([pageHead(`Una copia dei tuoi progressi`, `Le tue parole e i tuoi progressi sono solo su questo telefono. Ogni tanto salva una copia, nei tuoi file o in un messaggio a te.`),
-    list, sectionHead(`Più dispositivi`), more], [button(`Indietro`, "back", goBack)]);
+    list, ...(onCourse() ? [] : [sectionHead(`Più dispositivi`), more])], [button(`Indietro`, "back", goBack)]);
 }
 async function saveCopy() {
   await save();
@@ -21963,8 +22080,485 @@ function guideCard() {
     label.appendChild(box);
     return label;
   };
-  card.append(line(`Pagina Oggi semplice, una cosa alla volta`, guided(), on => { state.guide.zero = 1; state.guide.all = on ? 0 : 1; }),
+  card.append(onCourse() ? "" : line(`Pagina Oggi semplice, una cosa alla volta`, guided(), on => { state.guide.zero = 1; state.guide.all = on ? 0 : 1; }),
     line(`Spiega ogni esercizio nuovo, e mostra il “?”`, !guide().quiet, on => { state.guide.quiet = on ? 0 : 1; }));
+  return card;
+}
+
+/* ------------------------------------------------------------ English from zero
+   Ten small lessons for Italian speakers who know no English at all, kept in
+   vocabulary/english-lessons.json and explained in Italian. Everything is a
+   tap, nothing is typed. A lesson shows each word with its sound written as
+   in Italian, asks it back, then builds sentences and plays a short talk.
+   The words of a lesson come back from the next day on, by tapping too: they
+   climb the flashcard boxes and stay in the last one. The guide keeps the
+   lessons done: { lessons: { 3: { at, right, asked } }, place: where an
+   unfinished lesson stopped }. */
+let course = null;
+const onCourse = () => isRecord(guide()?.lessons);
+async function loadCourse() {
+  if (!course) {
+    const response = await fetch("vocabulary/english-lessons.json?v=1");
+    if (!response.ok) throw new Error(`Non è stato possibile caricare le lezioni.`);
+    const data = await response.json();
+    for (const lesson of data.lessons) lesson.parts.forEach((part, i) => part.forEach(item => { item.lesson = lesson.id; item.part = i; }));
+    course = data;
+  }
+  return course;
+}
+const lessonItems = lesson => lesson.parts.flat();
+const lessonDone = lesson => guide().lessons[lesson.id];
+const nextLesson = () => course.lessons.find(lesson => !lessonDone(lesson));
+const lessonsPerDay = () => dayMinutes() >= 20 ? 2 : 1;
+const courseReviews = () => dayMinutes() >= 20 ? 30 : 20;
+const courseSays = item => item.say || item.w.replace(/…/g, "").trim();
+const canHear = () => !!speech && !(voices.length && !voiceFor("en"));
+const markSame = text => esc(text).replace(/\{([^}]*)\}/g, '<mark class="same t-pink">$1</mark>');
+function courseCards() {
+  const cards = new Map(state.cards.map(card => [wordKey(card.w), card]));
+  return item => cards.get(wordKey(item.w));
+}
+/* The words of the lessons done and of the next one: the others are not
+   counted anywhere before their lesson. */
+function feedCourse() {
+  const card = courseCards(), next = nextLesson();
+  for (const lesson of course.lessons) if (lessonDone(lesson) || lesson === next) for (const item of lessonItems(lesson)) if (!card(item))
+    state.cards.push({ w: item.w, en: item.it, pos: "", spos: "", art: "", coll: "", ex: item.ex || "", topic: "general", cefr: "A1", explain: "", explain_native: "",
+      stage: 0, box: 1, mbox: 1, marks: 0, flags: 0, due: "", reviews: 0, correct: 0, lapses: 0, manual: 1, lead: state.cards.length + 1, updated_at: nowStr(), senses: [],
+      sentences: item.ex ? [{ it: item.ex, en: item.exIt }] : [] });
+}
+
+/* ---- a day: the words that come back, then the lesson */
+function courseDue(met = sortedToday(), reviewed = reviewedToday(met)) {
+  return state.cards.filter(card => card.stage && due(card) && !met.has(wordKey(card.w)) && !reviewed.has(wordKey(card.w)));
+}
+function courseDay() {
+  const steps = [];
+  if (!course) return { steps, extras: [] };
+  const today = todayStr(), on = lesson => localDayFromStamp(lessonDone(lesson).at);
+  const met = sortedToday(), reviewed = reviewedToday(met);
+  const goal = Math.min(courseReviews(), reviewed.size + courseDue(met, reviewed).length);
+  if (goal) steps.push({ id: "again", kind: `Parole`, icon: "words", colour: "var(--a-words)", title: `Le parole dei giorni scorsi`, detail: `Tocca la risposta giusta. Alla fine, due frasi.`,
+    have: Math.min(reviewed.size, goal), goal, minutes: Math.ceil(goal / 8), go: playReview });
+  const before = course.lessons.filter(lesson => lessonDone(lesson) && on(lesson) < today);
+  const now = course.lessons.filter(lesson => lessonDone(lesson) && on(lesson) === today);
+  const coming = course.lessons.filter(lesson => !lessonDone(lesson)).slice(0, Math.max(0, lessonsPerDay() - now.length));
+  for (const lesson of [...now, ...coming]) steps.push({ id: "lesson", kind: `Lezione`, icon: "study", colour: "var(--a-new)",
+    title: `Lezione ${lesson.id}: ${lesson.title}`, detail: capital(lesson.goals.join(", ")) + ".", have: lessonDone(lesson) ? 1 : 0, goal: 1, minutes: 5,
+    start: lessonPlace(lesson) ? `Continua` : "", go: () => playLesson(lesson) });
+  // the lessons are finished: one conversation a day keeps the sentences alive
+  if (before.length === course.lessons.length) {
+    const lesson = before[grammarDays("2026-01-01", today) % before.length];
+    steps.push({ id: "talk", kind: `Conversazione`, icon: "mic", colour: "var(--a-use)", title: `Una breve conversazione`, detail: lesson.talk.place,
+      have: guide().talked === today ? 1 : 0, goal: 1, minutes: 2, go: () => playTalk(lesson, true) });
+  }
+  return { steps, extras: [] };
+}
+const lessonPlace = lesson => { const place = guide().place; return place?.id === lesson.id && place.day === todayStr() ? place.at : 0; };
+
+function courseHome() {
+  helpNow = "today";
+  if (!course) {
+    startPage([el("div", "muted center", `Apro le tue lezioni…`)]);
+    const view = screenVersion;
+    return loadCourse().then(() => view === screenVersion && home(), () => view === screenVersion &&
+      startPage([el("h1", "", `Non riesco a caricare le lezioni`), el("div", "muted", `Controlla di avere internet, poi riprova.`)],
+        [button(`Riprova`, "primary grow", home)]));
+  }
+  feedCourse();
+  const { steps } = courseDay(), left = steps.filter(step => step.have < step.goal), now = left[0], n = guideDay(), next = nextLesson();
+  const minutes = left.reduce((total, step) => total + step.minutes, 0);
+  const top = el("div", "today-top"), who = button(langAvatar(state), "today-av", collectionsScreen);
+  who.setAttribute("aria-label", `Cambia o aggiungi una lingua`);
+  top.append(who, el("div", "today-hi", `<b>${HELLO.en}</b><span>${esc(capital(languageName("en")))}</span>`));
+  const head = el("div", "guide-head", `<div class="guide-day">Giorno ${n}</div><h1>${!now ? `Per oggi è tutto` : left.length < steps.length ? `Ben fatto. Adesso questo:` : n === 1 ? `Il tuo primo giorno` : `Oggi`}</h1><p>${now ? `${howMany(left.length, `cosa da fare`, `cose da fare`)} · circa ${minutes} min` : `Torna domani. Un po' ogni giorno: è così che le parole restano.`}</p>`);
+  const path = el("div", "guide-path");
+  steps.forEach(step => path.appendChild(guideStep(step, step === now)));
+  const soon = el("div", "list");
+  if (!next) soon.appendChild(listItem({ lead: icobox("trophy", "var(--a-new)"), title: `Hai finito le prime dieci lezioni`, detail: `Ne arriveranno altre. Intanto le parole continuano a tornare, così non le dimentichi.` }));
+  if (n > 3 && !prefs.copiedAt)
+    soon.appendChild(listItem({ lead: icobox("file", "var(--s1)"), title: `Salva una copia dei tuoi progressi`, detail: `Se cambi o perdi il telefono`, end: icon("chevron"), onTap: copyScreen }));
+  show([top, head, path, !now && next ? button(`Un'altra lezione: ${esc(next.title)}`, "soft wide", () => playLesson(next)) : null,
+    lessonMap(), soon.children.length ? soon : null], tabBar("home"));
+  homeVersion = screenVersion;
+}
+/* The ten lessons at a glance. */
+function lessonMap() {
+  const done = course.lessons.filter(lessonDone).length, next = nextLesson();
+  const map = button(`<span class="map-title">${done ? `Lezioni fatte: ${done} di ${course.lessons.length}` : `${course.lessons.length} piccole lezioni`}</span><span class="map-dots">` +
+    course.lessons.map(lesson => `<i class="${lessonDone(lesson) ? "done" : lesson === next ? "next" : ""}">${lessonDone(lesson) ? icon("check") : lesson.id}</i>`).join("") + "</span>", "lesson-map", lessonsScreen);
+  return map;
+}
+
+/* ---- the lessons and their words */
+function lessonsScreen() {
+  chrome(false); setProgress("", 0);
+  returnTo = lessonsScreen; helpNow = "lessons";
+  if (!course) return home();
+  const list = el("div", "list"), next = nextLesson();
+  for (const lesson of course.lessons) {
+    const done = lessonDone(lesson), open = done || lesson === next;
+    list.appendChild(listItem({ lead: done ? icobox("check", "var(--good)") : `<span class="avatar flag lesson-n">${lesson.id}</span>`, title: `${lesson.id} · ${esc(lesson.title)}`,
+      detail: open ? esc(capital(lesson.goals.join(", "))) : `Si apre dopo la lezione ${lesson.id - 1}`, end: icon(open ? "chevron" : "lock"), cls: open ? "" : "later",
+      onTap: done ? () => lessonPage(lesson) : open ? () => playLesson(lesson) : null }));
+  }
+  const words = el("div", "list"), met = state.cards.filter(card => card.stage).length;
+  if (met) words.appendChild(listItem({ lead: icobox("words", "var(--a-words)"), title: `Le tue parole`, detail: `${howMany(met, `parola`, `parole`)} finora. Toccane una per sentirla.`, end: icon("chevron"), onTap: courseWords }));
+  show([pageHead(`Le lezioni`, `Ognuna dura circa cinque minuti. Puoi rifare una lezione finita quando vuoi.`), met ? words : null, list], tabBar("study"));
+}
+function soundRows(items) {
+  const list = el("div", "list sound-list");
+  for (const item of items) {
+    const row = listItem({ title: esc(item.w), detail: `${esc(item.it)}<small class="sound-of">${esc(item.s)}</small>`, end: speech ? `<span class="say">${icon("speaker")}</span>` : "",
+      onTap: () => say(courseSays(item), row.querySelector(".say")) });
+    list.appendChild(row);
+  }
+  return list;
+}
+function lessonPage(lesson) {
+  chrome(false); helpNow = "";
+  show([pageHead(`Lezione ${lesson.id}: ${esc(lesson.title)}`, `Tocca una parola o una frase per sentirla.`), sectionHead(`Le parole`), soundRows(lessonItems(lesson)),
+    sectionHead(`Da sapere`), courseNote(lesson.note), sectionHead(`La conversazione`), talkBubbles(lesson.talk, lesson.talk.turns.length)],
+    [button(`Indietro`, "back", lessonsScreen), button(`Rifai la lezione`, "primary grow", () => playLesson(lesson, true))]);
+}
+function courseWords() {
+  chrome(false); helpNow = "";
+  const nodes = [pageHead(`Le tue parole`, `Toccane una per sentirla. L'app te le chiede di nuovo da sola, poco prima che tu le dimentichi.`)];
+  for (const lesson of course.lessons.filter(lessonDone).reverse()) nodes.push(sectionHead(`${lesson.id} · ${esc(lesson.title)}`), soundRows(lessonItems(lesson)));
+  show(nodes, [button(`Indietro`, "back", goBack), button(`Come leggere i suoni`, "soft grow", soundSheet)]);
+}
+function courseProgress() {
+  chrome(false); helpNow = "progress";
+  returnTo = progressScreen;
+  const days = activityDays(), fortnight = Array.from({ length: 14 }, (_, i) => plusDays(i - 13));
+  const stats = el("div", "stats"), seconds = [...timeDays().values()].reduce((sum, time) => sum + secondsOf(time), 0);
+  for (const [name, value, label, colour] of [
+    ["words", state.cards.filter(card => card.stage).length, `parole incontrate`, "var(--a-words)"],
+    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 10}`, `lezioni fatte`, "var(--a-new)"],
+    ["flame", streak(days), `giorni di fila`, "var(--warn)"],
+    ["bolt", timeText(seconds), `di studio`, "var(--s1)"]])
+    stats.appendChild(el("div", "stat", `${icobox(name, colour)}<b>${value}</b><span>${label}</span>`));
+  show([pageHead(`Progressi`), stats, activityCard(days, fortnight, fortnight.reduce((sum, day) => sum + dayTotal(days.get(day)), 0))], tabBar("progress"));
+}
+/* How the sounds are written: the few signs an Italian reader does not know. */
+function soundSheet() {
+  const s = openSheet([el("h2", "", `Come leggere i suoni`), el("div", "muted", `Sono scritti come li leggeresti in italiano. Solo questi segni sono diversi:`),
+    el("div", "sound-key", course.sounds.map(([sign, text]) => `<div><b>${esc(sign)}</b><span>${esc(text)}</span></div>`).join(""))]);
+  const ok = button(`Ho capito`, "primary", s.close);
+  s.actions.appendChild(ok);
+  s.primary(ok);
+}
+
+/* ---- playing: a lesson, a review or a conversation is a list of steps */
+let playing = null;
+const COURSE_COACH = { meet: "newword", means: "pick", word: "pickword", listen: "listen", build: "build", talk: "talk", aloud: "aloud" };
+function lessonSteps(lesson) {
+  const steps = [{ kind: "intro" }];
+  lesson.parts.forEach((part, p) => {
+    part.forEach(item => steps.push({ kind: "meet", item }));
+    [...part.slice(1), part[0]].forEach(item => steps.push({ kind: "means", item }));
+    [...part].reverse().forEach((item, i) => steps.push({ kind: (i + p) % 2 ? "word" : "listen", item }));
+  });
+  steps.push({ kind: "note" }, ...lesson.builds.map(build => ({ kind: "build", build })), ...lesson.talk.turns.map((_, turn) => ({ kind: "talk", turn })),
+    ...lesson.aloud.map(line => ({ kind: "aloud", line })));
+  return steps.map((step, base) => ({ ...step, lesson, base }));
+}
+function playLesson(lesson, again = false) {
+  const steps = lessonSteps(lesson);
+  studying("new");
+  playCourse({ steps, at: again ? 0 : Math.min(lessonPlace(lesson), steps.length - 1), title: `Lezione ${lesson.id}`, lesson: again ? null : lesson,
+    back: again ? () => lessonPage(lesson) : home, end: () => lessonEnd(lesson, again) });
+}
+function playTalk(lesson, daily) {
+  studying("use");
+  playCourse({ steps: lessonSteps(lesson).filter(step => step.kind === "talk" || step.kind === "aloud"), title: `Conversazione`, back: home,
+    end: () => { if (daily) guide().talked = todayStr(); playedWell(`Hai detto tutto in inglese.`); } });
+}
+function playReview() {
+  const { steps } = courseDay(), today = steps.find(step => step.id === "again"), card = courseCards();
+  const open = courseDue().sort((a, b) => a.due.localeCompare(b.due) || a.box - b.box).slice(0, today ? today.goal - today.have : 0);
+  if (!open.length) return home();
+  const items = course.lessons.flatMap(lessonItems);
+  const list = shuffle(open).map(one => ({ card: one, item: items.find(item => card(item) === one) })).filter(step => step.item)
+    .map(step => ({ ...step, kind: step.card.flags & 1 ? "word" : step.card.box % 4 === 3 ? "listen" : "means" }));
+  // and two sentences from the lessons of these words
+  const from = course.lessons.filter(lesson => lessonDone(lesson) && list.some(step => step.item.lesson === lesson.id));
+  const day = grammarDays("2026-01-01", todayStr());
+  const builds = shuffle(from).slice(0, 2).map(lesson => ({ kind: "build", lesson, build: lesson.builds[day % lesson.builds.length] }));
+  studying("words");
+  playCourse({ steps: [...list, ...builds], title: `Le tue parole`, back: home, end: () => {
+    const lost = list.filter(step => step.missed).length;
+    playedWell(lost ? `Oggi difficili: ${howMany(lost, `parola`, `parole`)}. Tornano presto.` : `Te le sei ricordate tutte.`);
+  } });
+}
+function playCourse(how) {
+  playing = { at: 0, asked: 0, right: 0, lesson: null, ...how };
+  queue = []; practising = false;
+  quitTo = () => { const { back } = how; courseLog(); playing = null; save(); back(); };
+  chrome(true);
+  courseStep();
+}
+// what was answered so far counts for the day, also when the round is left
+function courseLog() {
+  if (playing) logStudy("practice", playing.asked, playing.right);
+}
+function courseStep() {
+  const step = playing.steps[playing.at];
+  if (!step) { courseLog(); return playing.end(); }
+  if (playing.lesson && step.base !== undefined) { guide().place = { id: playing.lesson.id, at: step.base, day: todayStr() }; save(); }
+  setProgress(playing.title, playing.at / playing.steps.length);
+  helpNow = "";
+  if (COURSE_COACH[step.kind] && coachFirst(COURSE_COACH[step.kind], courseStep)) return;
+  ({ intro: courseIntro, meet: courseMeet, means: courseAsk, word: courseAsk, listen: courseAsk, note: courseNoteStep, build: courseBuild, talk: courseTalk, aloud: courseAloud })[step.kind](step);
+}
+function courseNext() { playing.at++; courseStep(); }
+const nextStep = () => button(`Avanti`, "primary grow", courseNext);
+function settled(button_) { foot.replaceChildren(button_); primaryButton = button_; }
+
+function courseIntro({ lesson }) {
+  const list = el("div", "intro-goals", lesson.goals.map(goal => `<div><i></i><span>${esc(capital(goal))}</span></div>`).join(""));
+  const wrap = el("div", "coach");
+  wrap.append(el("div", "coach-mark lesson-mark", String(lesson.id)), el("h1", "", esc(lesson.title)), el("div", "coach-text", `In cinque minuti impari a:`), list);
+  show([wrap], [button(`Inizia`, "primary grow", courseNext)]);
+  fitPage();
+}
+/* The sound of a word, written as in Italian: a tap plays it. */
+function soundRow(item) {
+  const row = el("div", "sound-row"), text = courseSays(item);
+  const play = button(`${speech ? icon("speaker") : ""}<span>${esc(item.s)}</span>`, "sound", () => say(text, play));
+  play.setAttribute("aria-label", `Ascolta: ${text}`);
+  row.appendChild(play);
+  if (speech) row.appendChild(sayButton(text, true));
+  return row;
+}
+const hearCourse = text => { if (autoSay) say(text, main.querySelector(".sound"), { auto: true }); };
+function courseMeet({ item }) {
+  const face = faceCard([el("div", "prompt" + (item.w.length > 14 ? " long" : ""), esc(item.w)), soundRow(item), el("div", "meet-means", esc(item.it)),
+    item.ex ? el("div", "course-ex", `<b>${esc(item.ex)}</b><span>${esc(item.exIt)}</span>`) : null], "meet");
+  show([metaLine(/\s/.test(item.w) ? `Una frase nuova` : `Una parola nuova`), face, item.tip ? el("div", "course-tip", `${icon("info")}<span>${esc(item.tip)}</span>`) : null],
+    [button(`I suoni`, "ghost", soundSheet), nextStep()]);
+  fitPage();
+  hearCourse(courseSays(item));
+}
+/* Three other words already met, the closest ones first: the same part of the
+   lesson, and a phrase among phrases. */
+function courseOthers(item) {
+  const met = new Set(playing.steps.slice(0, playing.at).filter(step => step.kind === "meet").map(step => step.item));
+  const phrase = one => /[\s…]/.test(one.w), inLesson = !!playing.steps[playing.at].lesson;
+  const known = course.lessons.filter(lesson => inLesson ? lesson.id <= item.lesson : lessonDone(lesson)).flatMap(lessonItems)
+    .filter(one => one !== item && (!inLesson || one.lesson < item.lesson || met.has(one)));
+  return known.map(one => [(phrase(one) === phrase(item) ? 0 : 1.5) + (one.lesson !== item.lesson ? 1 : one.part !== item.part ? .5 : 0) + Math.random(), one])
+    .sort((a, b) => a[0] - b[0]).slice(0, 3).map(pair => pair[1]);
+}
+function courseAsk(step) {
+  const { item, card } = step, kind = step.kind === "listen" && !canHear() ? "word" : step.kind;
+  const toMeaning = kind === "means", hear = kind === "listen";
+  const face = faceCard(hear ? [el("div", "hear-big")] : [el("div", "prompt" + ((toMeaning ? item.w : item.it).length > 14 ? " long" : ""), esc(toMeaning ? item.w : item.it)),
+    toMeaning ? soundRow(item) : null], "compact course-ask");
+  if (hear) face.firstChild.append(sayButton(courseSays(item)), sayButton(courseSays(item), true));
+  const opts = el("div", "opts"), after = el("div", "reveal course-after waiting");
+  // its place is kept from the start, so that nothing moves with the answer
+  const tell = (right, note) => {
+    after.innerHTML = `<div><span class="${right ? "good" : ""}"><b>${right ? `Giusto!` : `È questa:`}</b> ${esc(item.w)}</span> <small>${esc(item.s)}</small> = ${esc(item.it)}` +
+      (note ? `<div class="muted">${note}</div>` : "") + "</div>";
+    const play = sayButton(courseSays(item));
+    if (play) after.appendChild(play);
+  };
+  tell(false, `Nessun problema: torna tra poco.`);
+  let done = false;
+  const settle = (right, chosen) => {
+    if (done) return;
+    done = true;
+    for (const b of opts.children) { b.disabled = true; if (b.item === item) b.classList.add("right"); else if (b === chosen) b.classList.add("wrong"); }
+    let note = "";
+    if (card && !step.again) {                     // a review: it counts as a word of the day
+      gradeFlash(card, right);
+      // no typing in these lessons: the last box is the end of the climb
+      if (card.stage > 1) Object.assign(card, { stage: 1, box: 7, flags: 0, due: plusDays(INTERVALS[INTERVALS.length - 1]) });
+      if (right) note = `La rivedi ${inDays(Math.max(1, grammarDays(todayStr(), card.due)))}.`;
+      save();
+    } else { playing.asked++; if (right) playing.right++; }
+    if (!right && !step.again) {
+      step.missed = true;
+      const quiz = one => ["meet", "means", "word", "listen"].includes(one.kind), end = playing.steps.findIndex((one, i) => i > playing.at && !quiz(one));
+      playing.steps.splice(Math.min(playing.at + 4, end < 0 ? playing.steps.length : end), 0, { ...step, again: 1, base: undefined });
+      note = `Nessun problema: torna tra poco.`;
+    }
+    tell(right, note);
+    after.classList.remove("waiting");
+    settled(nextStep());
+    fitPage(after);
+    if (!hear || !right) hearCourse(courseSays(item));
+  };
+  for (const one of shuffle([item, ...courseOthers(item)])) {
+    const b = button(esc(toMeaning ? one.it : one.w), "", () => settle(one === item, b));
+    b.item = one;
+    opts.appendChild(b);
+  }
+  const skip = button(`Non lo so`, "ghost", () => settle(false, null));
+  const quiet = hear ? button(`Ora non posso ascoltare`, "ghost", () => { face.replaceChildren(el("div", "prompt", esc(item.s)), el("div", "muted", `Si pronuncia così.`)); quiet.remove(); }) : null;
+  show([metaLine(hear ? `Quale senti?` : toMeaning ? `Che cosa significa?` : `Come si dice in inglese?`), face, opts, after], [quiet, skip]);
+  fitPage();
+  if (hear || toMeaning) { if (autoSay) say(courseSays(item), face.querySelector(hear ? ".say" : ".sound"), { auto: true }); }
+}
+function courseNote(note) {
+  const box = el("div", "card course-note");
+  box.append(el("h2", "", esc(note.title)), el("p", "", markSame(note.text)));
+  for (const [en, it] of note.rows) {
+    const row = el("div", "note-row", `<div><b>${markSame(en)}</b><span>${markSame(it)}</span></div>`), play = sayButton(en.replace(/[{}]/g, ""));
+    if (play) row.appendChild(play);
+    box.appendChild(row);
+  }
+  return box;
+}
+function courseNoteStep({ lesson }) {
+  show([metaLine(`Da sapere`), courseNote(lesson.note)], [nextStep()]);
+  fitPage();
+}
+/* A sentence from its pieces. What is right from the start of the sentence
+   stays; after a second miss the sentence is shown. */
+function courseBuild({ build }) {
+  const right = build.pieces.map((text, i) => ({ text, i })), extra = (build.extra || []).map(text => ({ text, i: -1 }));
+  let tiles = shuffle([...right, ...extra]), placed = [], tries = 0, done = false;
+  if (tiles.every((tile, i) => i === tile.i || tile.i < 0)) tiles = [...tiles.slice(1), tiles[0]];
+  const face = faceCard([el("div", "prompt long", esc(build.it))], "compact"), zone = el("div", "sentence-zone answering"), bank = el("div", "sentence-bank");
+  const board = el("div", "sentence-board"), word = el("div", "course-word"), check = button(`Controlla`, "primary grow", () => judge());
+  board.append(zone, bank);
+  const tileButton = (tile, fn) => { const b = button(esc(tile.text), "sentence-tile", fn); b.disabled = done; return b; };
+  const paint = () => {
+    zone.replaceChildren(...placed.map(tile => tileButton(tile, () => { placed = placed.filter(x => x !== tile); word.textContent = ""; paint(); })));
+    if (!placed.length) zone.appendChild(el("div", "empty", `Tocca le parole nell'ordine giusto`));
+    bank.replaceChildren(...tiles.filter(tile => !placed.includes(tile)).map(tile => tileButton(tile, () => { placed.push(tile); word.textContent = ""; paint(); })));
+    check.disabled = !placed.length;
+  };
+  const end = good => {
+    done = true; placed = right.slice(); paint();
+    playing.asked++; if (good) playing.right++;
+    zone.classList.add(good ? "right" : "shown");
+    bank.remove();
+    word.className = "course-word" + (good ? " good" : "");
+    word.innerHTML = good ? `<b>Giusto!</b>` : `<b>La frase è questa.</b>`;
+    const play = sayPair(build.en);
+    if (play) { play.classList.add("row"); word.prepend(play); }
+    settled(nextStep());
+    hearCourse(build.en);
+  };
+  const judge = () => {
+    if (placed.map(tile => tile.text).join(" ") === build.en) return end(!tries);
+    if (++tries > 2) return end(false);
+    let same = 0;
+    while (same < placed.length && placed[same].text === build.pieces[same]) same++;
+    const short = same === placed.length;
+    placed = placed.slice(0, same); paint();
+    word.textContent = short ? `Fin qui è giusto. Manca qualcosa.` : same ? `L'inizio è giusto. Continua da lì.` : `Non ancora. Comincia con un'altra parola.`;
+  };
+  paint();
+  show([metaLine(`Costruisci la frase`), face, board, word], [button(`Mostra la frase`, "ghost", () => end(false)), check]);
+  fitPage();
+}
+/* ---- a conversation: the other person speaks, the answer is a tap */
+function talkBubble(who, en, it, me) {
+  const b = el("div", "bubble" + (me ? " me" : ""), `${me ? "" : `<i>${esc(who.slice(0, 1))}</i>`}<div><b>${esc(en)}</b>${it ? `<span>${esc(it)}</span>` : ""}</div>`);
+  const play = sayButton(en);
+  if (play) b.lastChild.after(play);
+  return b;
+}
+function talkBubbles(talk, upTo, from = 0) {
+  const box = el("div", "talk");
+  talk.turns.slice(from, upTo).forEach(turn => {
+    if (turn.en) box.appendChild(talkBubble(talk.who, turn.en, turn.it));
+    box.appendChild(talkBubble("", turn.say[0], turn.sayIt, true));
+  });
+  return box;
+}
+function courseTalk({ lesson, turn }) {
+  const { talk } = lesson, now = talk.turns[turn];
+  // the answer before, so that the thread is not lost
+  const box = turn ? talkBubbles({ ...talk, turns: [{ ...talk.turns[turn - 1], en: "" }] }, 1) : el("div", "talk");
+  const line = now.en ? talkBubble(talk.who, now.en, now.help ? now.it : "") : null;
+  if (line) {
+    box.appendChild(line);
+    if (!now.help && !now.hard) {
+      const more = button(`In italiano`, "in-italian", () => { more.replaceWith(el("span", "", esc(now.it))); });
+      line.querySelector("div").appendChild(more);
+    }
+  }
+  if (now.task || now.hard) box.appendChild(el("div", "course-tip", `${icon("info")}<span>${esc(now.task || now.hard)}</span>`));
+  const opts = el("div", "opts"), word = el("div", "course-word"), label = el("div", "opts-label", `Che cosa dici?`);
+  let missed = false;
+  for (const text of shuffle(now.say)) {
+    const b = button(esc(text), "", () => {
+      if (text !== now.say[0]) { missed = true; b.disabled = true; b.classList.add("wrong"); word.textContent = `Non questa. Prova con un'altra.`; return; }
+      playing.asked++; if (!missed) playing.right++;
+      opts.remove(); label.remove(); word.className = "course-word good"; word.innerHTML = `<b>Giusto!</b>`;
+      line?.querySelector(".in-italian")?.click();
+      if (now.hard) line.querySelector("div").appendChild(el("span", "", esc(now.it)));
+      box.appendChild(talkBubble("", text, now.sayIt, true));
+      settled(nextStep());
+      fitPage(word);
+      hearCourse(text);
+    });
+    opts.appendChild(b);
+  }
+  show([turn ? null : el("div", "talk-place", esc(talk.place)), box, label, opts, word], []);
+  fitPage();
+  if (now.en) hearCourse(now.en);
+}
+function courseAloud({ line: [en, it] }) {
+  const face = faceCard([el("div", "prompt long", esc(en)), el("div", "meet-means", esc(it)), el("div", "hear-big")], "meet");
+  const play = sayButton(en);
+  if (play) face.lastChild.append(play, sayButton(en, true));
+  show([metaLine(`Dillo ad alta voce`), face, el("div", "course-tip", `${icon("mic")}<span>Ascolta, poi ripeti con la tua voce. Due o tre volte è ancora meglio.</span>`)],
+    [button(`L’ho detto`, "primary grow", courseNext)]);
+  fitPage();
+  hearCourse(en);
+}
+/* ---- the end of a round */
+function lessonEnd(lesson, again) {
+  const g = guide(), first = !lessonDone(lesson);
+  if (first) {
+    const card = courseCards();
+    for (const item of lessonItems(lesson)) { const one = card(item); if (one && !one.stage) { gradeTriage(one, "new"); one.due = plusDays(1); } }
+    g.lessons[lesson.id] = { at: nowStr(), right: playing.right, asked: playing.asked };
+    delete g.place;
+    feedCourse();
+  }
+  const last = first && !nextLesson();
+  const list = el("div", "list sound-list");
+  for (const [en, it] of lesson.can) {
+    const row = listItem({ title: esc(en), detail: esc(it), end: speech ? `<span class="say">${icon("speaker")}</span>` : "", onTap: () => say(en, row.querySelector(".say")) });
+    list.appendChild(row);
+  }
+  const head = el("div", "center lesson-end");
+  head.append(el("div", "done-mark", icon(last ? "trophy" : "check")), el("h1", "", last ? `Dieci lezioni finite!` : `Lezione ${lesson.id} finita!`),
+    el("div", "muted", last ? `Hai cominciato da zero, e adesso sai salutare, ordinare al bar, chiedere dov'è una cosa e dire chi sei.` : `Adesso sai dire queste cose. Toccane una per risentirla.`));
+  courseEnd([head, list], again ? () => lessonPage(lesson) : home);
+}
+function playedWell(text) {
+  const head = el("div", "center");
+  head.append(el("div", "done-mark", icon("check")), el("h1", "", `Ben fatto!`), el("div", "muted", text));
+  courseEnd([head], home);
+}
+function courseEnd(nodes, go) {
+  playing = null; quitTo = null;
+  chrome(false); setProgress("", 1); helpNow = "";
+  save();
+  autoSync("session end");
+  show(nodes, [button(`Continua`, "primary grow", go)]);
+}
+/* How many lessons a day, in Settings. */
+function courseDayCard() {
+  const card = el("div", "card"), row = el("div", "segment");
+  row.style.margin = "14px 0 0";
+  card.append(el("h2", "", `Lezioni al giorno`), el("div", "muted", `Una richiede circa dieci minuti, con le parole già viste. Due, circa venti.`));
+  const ways = [[10, `Una`], [20, `Due`]].map(([minutes, label]) => {
+    const b = button(label, "", () => { chooseShared("dayMinutes", minutes); paint(); });
+    row.appendChild(b);
+    return [b, minutes];
+  });
+  const paint = () => ways.forEach(([b, minutes]) => b.classList.toggle("on", (minutes >= 20 ? 2 : 1) === lessonsPerDay()));
+  paint();
+  card.appendChild(row);
   return card;
 }
 

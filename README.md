@@ -192,7 +192,32 @@ The choice is kept on the device (`lessico-app` in its local storage) and
 changes in Settings → Language of the app. Words and progress are the same in
 both. Only a phone that uses the Italian page keeps it for offline use. The
 lessons, texts and meanings of Italian and Turkish are still explained in
-English; English itself is marked “Coming soon”.
+English. English is explained in Italian.
+
+### English for Italian speakers
+
+For someone who knows no English at all: ten lessons of about five minutes in
+`vocabulary/english-lessons.json`, 76 words and phrases, everything by tapping.
+A lesson shows what you will be able to say, then a few words at a time: shown
+and said, with the sound written the way an Italian would read it, then tapped.
+After that come one thing to know, three sentences to build, a short
+conversation, and the sentences to say aloud. A question answered wrongly comes
+back a little later in the same lesson.
+
+A day is the words of the days before, twenty at most, and one lesson. With
+twenty minutes a day it is thirty words and two lessons. Once all ten lessons are
+done, a conversation takes the place of the lesson. A word comes back after one
+day, then after longer and longer gaps, and it is never typed. Lessons can be
+left in the middle and done again; doing one again changes nothing in the words.
+
+In the file a word has `w`, `it`, the sound `s`, an example `ex` with `exIt`, and
+sometimes a `tip`, or `say` when the voice should say something else than `w`.
+`{…}` in a note marks what belongs together in the two languages. Use a word in a
+sentence only after the lesson that teaches it. When the file changes, raise its
+`?v=` in `index.html` and in `sw.js`.
+
+`state.guide.lessons` keeps what was done and makes a collection one of these.
+Readings, grammar, songs and the other studies are not there for English yet.
 
 ## Sorting and adding words
 

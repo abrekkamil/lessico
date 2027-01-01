@@ -1,0 +1,337 @@
+{
+ "language": "en",
+ "for": "it",
+ "sounds": [
+  ["h", "Un piccolo soffio, come quando appanni un vetro: helóu."],
+  ["th", "La punta della lingua tra i denti, e soffi: thènk iù."],
+  ["dh", "Una d con la punta della lingua tra i denti: màdha."],
+  ["z", "Il ronzio di un'ape, mai la z di «pizza»: pliiz."],
+  ["sh", "Come in «shopping»: ìnglish."],
+  ["ng", "Come alla fine di «shopping», con la g che quasi non si sente."],
+  ["ii, uu, oo, aa", "Due vocali uguali sono un suono lungo: tii, tuu."],
+  ["à è é ì ò ó ù", "L'accento dice dove la voce è più forte."]
+ ],
+ "lessons": [
+  {
+   "id": 1, "title": "Ciao!", "goals": ["salutare", "dire sì e no", "chiedere per favore e ringraziare"],
+   "parts": [
+    [
+     {"w": "hello", "it": "ciao, salve", "s": "helóu", "ex": "Hello, Anna!", "exIt": "Ciao, Anna!", "tip": "La h si sente: è un piccolo soffio, come quando appanni un vetro."},
+     {"w": "good morning", "it": "buongiorno", "s": "gud mòoning", "ex": "Good morning, Anna!", "exIt": "Buongiorno, Anna!", "tip": "Si dice solo la mattina."},
+     {"w": "goodbye", "it": "arrivederci", "s": "gudbài", "ex": "Goodbye, Tom!", "exIt": "Arrivederci, Tom!"}
+    ],
+    [
+     {"w": "yes", "it": "sì", "s": "iès", "ex": "Yes, please.", "exIt": "Sì, per favore."},
+     {"w": "no", "it": "no", "s": "nóu", "ex": "No, thank you.", "exIt": "No, grazie.", "tip": "Si scrive come in italiano, ma la o finisce in u."},
+     {"w": "please", "it": "per favore", "s": "pliiz", "ex": "A coffee, please.", "exIt": "Un caffè, per favore.", "tip": "La i è lunga. La z è il ronzio di un'ape."},
+     {"w": "thank you", "it": "grazie", "s": "thènk iù", "ex": "Thank you, Anna!", "exIt": "Grazie, Anna!", "tip": "Per il th metti la punta della lingua tra i denti e soffia."}
+    ]
+   ],
+   "note": {"title": "Ciao quando arrivi, ciao quando vai via",
+    "text": "In inglese sono due parole diverse. Con gli amici si usano quelle corte.",
+    "rows": [["{Hello}, Tom!", "Ciao, Tom! (arrivi)"], ["{Hi}, Tom!", "Ciao, Tom! (arrivi, tra amici)"], ["{Bye}, Tom!", "Ciao, Tom! (vai via, tra amici)"]]},
+   "builds": [
+    {"en": "Good morning, Anna!", "it": "Buongiorno, Anna!", "pieces": ["Good", "morning,", "Anna!"]},
+    {"en": "No, thank you.", "it": "No, grazie.", "pieces": ["No,", "thank", "you."]},
+    {"en": "Yes, please.", "it": "Sì, per favore.", "pieces": ["Yes,", "please."], "extra": ["goodbye."]}
+   ],
+   "talk": {"place": "Vai a casa di Tom. Tom apre la porta.", "who": "Tom", "turns": [
+    {"en": "Good morning!", "it": "Buongiorno!", "say": ["Good morning, Tom!", "Goodbye, Tom!", "No, thank you."], "sayIt": "Buongiorno, Tom!"},
+    {"en": "Coffee?", "it": "Un caffè?", "help": 1, "say": ["Yes, please.", "Hello!", "Goodbye!"], "sayIt": "Sì, per favore."},
+    {"en": "Milk?", "it": "Latte?", "help": 1, "say": ["No, thank you.", "Good morning!", "Hello!"], "sayIt": "No, grazie."},
+    {"en": "Goodbye!", "it": "Arrivederci!", "say": ["Goodbye, Tom!", "Good morning, Tom!", "Please, Tom!"], "sayIt": "Arrivederci, Tom!"}
+   ]},
+   "aloud": [["Good morning!", "Buongiorno!"], ["No, thank you.", "No, grazie."]],
+   "can": [["Hello!", "Ciao!"], ["Good morning!", "Buongiorno!"], ["Yes, please.", "Sì, per favore."], ["No, thank you.", "No, grazie."], ["Goodbye!", "Arrivederci!"]]
+  },
+  {
+   "id": 2, "title": "Mi chiamo…", "goals": ["dire come ti chiami", "chiedere il nome", "dire «piacere»"],
+   "parts": [
+    [
+     {"w": "name", "it": "nome", "s": "néim", "ex": "my name", "exIt": "il mio nome", "tip": "La e alla fine non si legge."},
+     {"w": "my", "it": "mio, mia", "s": "mài", "ex": "my name", "exIt": "il mio nome"},
+     {"w": "My name is…", "it": "mi chiamo…", "s": "mài néim iz", "ex": "My name is Anna.", "exIt": "Mi chiamo Anna.", "tip": "Parola per parola: «il mio nome è»."}
+    ],
+    [
+     {"w": "your", "it": "tuo, tua", "s": "iòo", "ex": "your name", "exIt": "il tuo nome", "tip": "La r alla fine quasi non si sente."},
+     {"w": "What's your name?", "it": "come ti chiami?", "s": "uòts iòo néim", "tip": "Parola per parola: «qual è il tuo nome?»."},
+     {"w": "And you?", "it": "e tu?", "s": "end iù", "ex": "My name is Anna. And you?", "exIt": "Mi chiamo Anna. E tu?"},
+     {"w": "Nice to meet you.", "it": "piacere!", "s": "nàis tu miit iù", "tip": "Si dice quando incontri una persona per la prima volta."}
+    ]
+   ],
+   "note": {"title": "My e your non cambiano mai",
+    "text": "In italiano scegli tra mio e mia, tuo e tua. In inglese la parola è una sola, e davanti non c'è «il» o «la».",
+    "rows": [["{my} name", "il {mio} nome"], ["{my} house", "la {mia} casa"], ["{your} house", "la {tua} casa"]]},
+   "builds": [
+    {"en": "My name is Anna.", "it": "Mi chiamo Anna.", "pieces": ["My", "name", "is", "Anna."]},
+    {"en": "What's your name?", "it": "Come ti chiami?", "pieces": ["What's", "your", "name?"], "extra": ["my"]},
+    {"en": "Nice to meet you.", "it": "Piacere!", "pieces": ["Nice", "to", "meet", "you."]}
+   ],
+   "talk": {"place": "Sei a una festa. Ti chiami Sara.", "who": "Ben", "turns": [
+    {"en": "Hello! What's your name?", "it": "Ciao! Come ti chiami?", "say": ["My name is Sara. And you?", "Goodbye!", "No, thank you."], "sayIt": "Mi chiamo Sara. E tu?"},
+    {"en": "My name is Ben.", "it": "Mi chiamo Ben.", "say": ["Nice to meet you, Ben.", "What's your name?", "Yes, please."], "sayIt": "Piacere, Ben."},
+    {"en": "Nice to meet you, Sara. Coffee?", "it": "Piacere, Sara. Un caffè?", "help": 1, "say": ["Yes, please.", "My name is Sara.", "And you?"], "sayIt": "Sì, per favore."}
+   ]},
+   "aloud": [["Nice to meet you.", "Piacere!"], ["What's your name?", "Come ti chiami?"]],
+   "can": [["My name is Anna.", "Mi chiamo Anna."], ["What's your name?", "Come ti chiami?"], ["And you?", "E tu?"], ["Nice to meet you.", "Piacere!"]]
+  },
+  {
+   "id": 3, "title": "Come stai?", "goals": ["chiedere come va", "dire che stai bene o che sei stanco", "dire «mi dispiace»"],
+   "parts": [
+    [
+     {"w": "How are you?", "it": "come stai?", "s": "hàu a iù"},
+     {"w": "I'm…", "it": "io sono…, io sto…", "s": "àim", "say": "I'm", "ex": "I'm Anna.", "exIt": "Sono Anna.", "tip": "I vuol dire «io»: si scrive sempre maiuscola e non si può lasciare via."},
+     {"w": "fine", "it": "bene", "s": "fàin", "ex": "I'm fine.", "exIt": "Sto bene."}
+    ],
+    [
+     {"w": "tired", "it": "stanco, stanca", "s": "tàiad", "ex": "I'm tired.", "exIt": "Sono stanco. / Sono stanca.", "tip": "Uomo o donna, la parola è la stessa."},
+     {"w": "happy", "it": "felice", "s": "hèpi", "ex": "I'm happy.", "exIt": "Sono felice.", "tip": "Ricordi il soffio della h?"},
+     {"w": "very", "it": "molto", "s": "vèri", "ex": "I'm very happy.", "exIt": "Sono molto felice."},
+     {"w": "I'm sorry.", "it": "mi dispiace", "s": "àim sòri", "tip": "Si dice anche per chiedere scusa."}
+    ]
+   ],
+   "note": {"title": "I'm: sono e sto",
+    "text": "{I'm} è la forma breve di {I am}. In inglese «sono» e «sto» sono la stessa parola.",
+    "rows": [["{I'm} Anna.", "{Sono} Anna."], ["{I'm} tired.", "{Sono} stanca."], ["{I'm} fine.", "{Sto} bene."]]},
+   "builds": [
+    {"en": "How are you, Anna?", "it": "Come stai, Anna?", "pieces": ["How", "are", "you,", "Anna?"]},
+    {"en": "I'm very tired.", "it": "Sono molto stanco.", "pieces": ["I'm", "very", "tired."], "extra": ["happy."]},
+    {"en": "I'm fine, thank you.", "it": "Sto bene, grazie.", "pieces": ["I'm", "fine,", "thank", "you."]}
+   ],
+   "talk": {"place": "Incontri Tom per strada.", "who": "Tom", "turns": [
+    {"en": "Hello, Sara! How are you?", "it": "Ciao, Sara! Come stai?", "say": ["I'm fine, thank you. And you?", "My name is Sara.", "Yes, please."], "sayIt": "Sto bene, grazie. E tu?"},
+    {"en": "I'm very tired.", "it": "Sono molto stanco.", "say": ["I'm sorry.", "Nice to meet you.", "Good morning!"], "sayIt": "Mi dispiace."},
+    {"en": "Coffee?", "it": "Un caffè?", "say": ["Yes, please!", "How are you?", "My name is Sara."], "sayIt": "Sì, per favore!"}
+   ]},
+   "aloud": [["How are you?", "Come stai?"], ["I'm fine, thank you.", "Sto bene, grazie."]],
+   "can": [["How are you?", "Come stai?"], ["I'm fine, thank you.", "Sto bene, grazie."], ["I'm very happy.", "Sono molto felice."], ["I'm tired.", "Sono stanco. / Sono stanca."], ["I'm sorry.", "Mi dispiace."]]
+  },
+  {
+   "id": 4, "title": "Di dove sei?", "goals": ["dire da dove vieni", "chiedere a una persona di dove è", "dire che parli un po' di inglese"],
+   "parts": [
+    [
+     {"w": "Where are you from?", "it": "di dove sei?", "s": "uèr a iù fròm"},
+     {"w": "I'm from…", "it": "vengo da…", "s": "àim fròm", "say": "I'm from", "ex": "I'm from Rome.", "exIt": "Vengo da Roma."},
+     {"w": "Italy", "it": "Italia", "s": "ìtali", "ex": "I'm from Italy.", "exIt": "Vengo dall'Italia.", "tip": "La voce è forte all'inizio: ì-tali."}
+    ],
+    [
+     {"w": "Italian", "it": "italiano, italiana", "s": "itèlian", "ex": "I'm Italian.", "exIt": "Sono italiano. / Sono italiana."},
+     {"w": "English", "it": "inglese", "s": "ìnglish", "ex": "Tom is English.", "exIt": "Tom è inglese."},
+     {"w": "I speak…", "it": "parlo…", "s": "ài spiik", "say": "I speak", "ex": "I speak Italian.", "exIt": "Parlo italiano."},
+     {"w": "a little", "it": "un po'", "s": "a lìtol", "ex": "I speak a little English.", "exIt": "Parlo un po' di inglese."}
+    ]
+   ],
+   "note": {"title": "Italy o Italian?",
+    "text": "{Italy} è il paese. {Italian} è la persona e anche la lingua. Tutti e due vogliono la maiuscola.",
+    "rows": [["I'm from {Italy}.", "Vengo dall'{Italia}."], ["I'm {Italian}.", "Sono {italiana}."], ["I speak {Italian}.", "Parlo {italiano}."]]},
+   "builds": [
+    {"en": "Where are you from?", "it": "Di dove sei?", "pieces": ["Where", "are", "you", "from?"]},
+    {"en": "I'm from Italy.", "it": "Vengo dall'Italia.", "pieces": ["I'm", "from", "Italy."], "extra": ["Italian."]},
+    {"en": "I speak a little English.", "it": "Parlo un po' di inglese.", "pieces": ["I", "speak", "a little", "English."]}
+   ],
+   "talk": {"place": "Sei in vacanza. Una signora ti parla.", "who": "Emma", "turns": [
+    {"en": "Hello! Where are you from?", "it": "Ciao! Di dove sei?", "say": ["I'm from Italy.", "I'm fine, thank you.", "My name is Sara."], "sayIt": "Vengo dall'Italia."},
+    {"en": "Do you speak English?", "it": "Parli inglese?", "help": 1, "say": ["Yes, a little.", "I'm very tired.", "And you?"], "sayIt": "Sì, un po'."},
+    {"en": "Very good!", "it": "Molto bene!", "help": 1, "say": ["Thank you!", "I'm sorry.", "Hello!"], "sayIt": "Grazie!"}
+   ]},
+   "aloud": [["I'm from Italy.", "Vengo dall'Italia."], ["I speak a little English.", "Parlo un po' di inglese."]],
+   "can": [["Where are you from?", "Di dove sei?"], ["I'm from Italy.", "Vengo dall'Italia."], ["I'm Italian.", "Sono italiano. / Sono italiana."], ["I speak a little English.", "Parlo un po' di inglese."]]
+  },
+  {
+   "id": 5, "title": "Da uno a dieci", "goals": ["contare fino a dieci", "capire i numeri quando li senti", "ordinare due caffè"],
+   "parts": [
+    [
+     {"w": "one", "it": "uno (1)", "s": "uàn", "ex": "one coffee", "exIt": "un caffè", "tip": "Si scrive con la o, ma si dice uàn."},
+     {"w": "two", "it": "due (2)", "s": "tuu", "ex": "two coffees", "exIt": "due caffè", "tip": "La w non si sente."},
+     {"w": "three", "it": "tre (3)", "s": "thrii", "ex": "three coffees", "exIt": "tre caffè", "tip": "Lingua tra i denti, come in thank you."}
+    ],
+    [
+     {"w": "four", "it": "quattro (4)", "s": "fòo", "ex": "four names", "exIt": "quattro nomi"},
+     {"w": "five", "it": "cinque (5)", "s": "fàiv", "ex": "five names", "exIt": "cinque nomi"},
+     {"w": "six", "it": "sei (6)", "s": "sìks", "ex": "six coffees", "exIt": "sei caffè"}
+    ],
+    [
+     {"w": "seven", "it": "sette (7)", "s": "sèvn", "ex": "seven coffees", "exIt": "sette caffè"},
+     {"w": "eight", "it": "otto (8)", "s": "éit", "ex": "eight names", "exIt": "otto nomi", "tip": "Le lettere gh non si sentono."},
+     {"w": "nine", "it": "nove (9)", "s": "nàin", "ex": "nine names", "exIt": "nove nomi"},
+     {"w": "ten", "it": "dieci (10)", "s": "tèn", "ex": "ten coffees", "exIt": "dieci caffè"}
+    ]
+   ],
+   "note": {"title": "Da due in poi, una s",
+    "text": "Quando le cose sono più di una, alla parola si aggiunge una {s}. Vale per quasi tutte le parole.",
+    "rows": [["one coffee", "un caffè"], ["two coffee{s}", "due caffè"], ["five name{s}", "cinque nomi"]]},
+   "builds": [
+    {"en": "one, two, three, four, five", "it": "uno, due, tre, quattro, cinque", "pieces": ["one,", "two,", "three,", "four,", "five"]},
+    {"en": "ten, nine, eight, seven, six", "it": "dieci, nove, otto, sette, sei", "pieces": ["ten,", "nine,", "eight,", "seven,", "six"]},
+    {"en": "Two coffees, please.", "it": "Due caffè, per favore.", "pieces": ["Two", "coffees,", "please."], "extra": ["coffee,"]}
+   ],
+   "talk": {"place": "Sei alla cassa di un museo. Ti servono due biglietti.", "who": "Ben", "turns": [
+    {"en": "Hello! How many tickets?", "it": "Salve! Quanti biglietti?", "help": 1, "say": ["Two, please.", "I'm from Italy.", "I'm fine, thank you."], "sayIt": "Due, per favore."},
+    {"en": "Where are you from?", "it": "Di dove sei?", "say": ["I'm from Italy.", "Three, please.", "I'm very tired."], "sayIt": "Vengo dall'Italia."},
+    {"en": "Ten pounds, please.", "it": "Dieci sterline, per favore.", "help": 1, "say": ["Ten? Yes. Thank you!", "Eight coffees, please.", "My name is Sara."], "sayIt": "Dieci? Sì. Grazie!"}
+   ]},
+   "aloud": [["one, two, three, four, five", "uno, due, tre, quattro, cinque"], ["six, seven, eight, nine, ten", "sei, sette, otto, nove, dieci"]],
+   "can": [["one, two, three, four, five", "uno, due, tre, quattro, cinque"], ["six, seven, eight, nine, ten", "sei, sette, otto, nove, dieci"], ["Two coffees, please.", "Due caffè, per favore."]]
+  },
+  {
+   "id": 6, "title": "Al bar", "goals": ["ordinare da bere", "chiedere una cosa con gentilezza", "capire quando ti servono"],
+   "parts": [
+    [
+     {"w": "water", "it": "acqua", "s": "uòota", "ex": "Water, please.", "exIt": "Dell'acqua, per favore.", "tip": "La w è una u: uòota."},
+     {"w": "coffee", "it": "caffè", "s": "kòfi", "ex": "a coffee", "exIt": "un caffè", "tip": "La voce è forte all'inizio, non alla fine."},
+     {"w": "tea", "it": "tè", "s": "tii", "ex": "a tea", "exIt": "un tè"}
+    ],
+    [
+     {"w": "milk", "it": "latte", "s": "mìlk", "ex": "a coffee with milk", "exIt": "un caffè con il latte"},
+     {"w": "with", "it": "con", "s": "uìdh", "ex": "tea with milk", "exIt": "tè con il latte", "tip": "dh è una d con la punta della lingua tra i denti."},
+     {"w": "Can I have…?", "it": "posso avere…?", "s": "ken ài hèv", "say": "Can I have", "ex": "Can I have a tea, please?", "exIt": "Posso avere un tè, per favore?"},
+     {"w": "Here you are.", "it": "ecco a te", "s": "hìa iù àa", "tip": "Lo dice chi ti dà una cosa."}
+    ]
+   ],
+   "note": {"title": "Un e una: basta a",
+    "text": "{A} vale per «un» e per «una». Davanti a una vocale diventa {an}.",
+    "rows": [["{a} coffee", "{un} caffè"], ["{a} house", "{una} casa"], ["{an} apple", "{una} mela"]]},
+   "builds": [
+    {"en": "A coffee, please.", "it": "Un caffè, per favore.", "pieces": ["A", "coffee,", "please."], "extra": ["tea,"]},
+    {"en": "A tea with milk, please.", "it": "Un tè con il latte, per favore.", "pieces": ["A tea", "with", "milk,", "please."]},
+    {"en": "Can I have a coffee, please?", "it": "Posso avere un caffè, per favore?", "pieces": ["Can", "I", "have", "a coffee,", "please?"]}
+   ],
+   "talk": {"place": "Entri in un bar.", "who": "Kate", "turns": [
+    {"en": "Good morning!", "it": "Buongiorno!", "say": ["Good morning! Can I have a coffee, please?", "I'm from Italy.", "Goodbye!"], "sayIt": "Buongiorno! Posso avere un caffè, per favore?"},
+    {"en": "With milk?", "it": "Con il latte?", "say": ["Yes, please.", "Nice to meet you.", "I'm Italian."], "sayIt": "Sì, per favore."},
+    {"en": "Here you are.", "it": "Ecco a te.", "say": ["Thank you!", "What's your name?", "How are you?"], "sayIt": "Grazie!"}
+   ]},
+   "aloud": [["Can I have a coffee, please?", "Posso avere un caffè, per favore?"], ["A tea with milk, please.", "Un tè con il latte, per favore."]],
+   "can": [["Can I have a coffee, please?", "Posso avere un caffè, per favore?"], ["A tea with milk, please.", "Un tè con il latte, per favore."], ["Water, please.", "Dell'acqua, per favore."], ["Here you are.", "Ecco a te."]]
+  },
+  {
+   "id": 7, "title": "Mi piace", "goals": ["dire che cosa ti piace", "dire che cosa non ti piace", "chiederlo a un'altra persona"],
+   "parts": [
+    [
+     {"w": "I like…", "it": "mi piace…", "s": "ài làik", "say": "I like", "ex": "I like coffee.", "exIt": "Mi piace il caffè."},
+     {"w": "bread", "it": "pane", "s": "brèd", "ex": "I like bread.", "exIt": "Mi piace il pane."},
+     {"w": "cheese", "it": "formaggio", "s": "ciiz", "ex": "bread and cheese", "exIt": "pane e formaggio", "tip": "ch si legge come in «ciao»."},
+     {"w": "apple", "it": "mela", "s": "èpol", "ex": "an apple", "exIt": "una mela"}
+    ],
+    [
+     {"w": "I don't like…", "it": "non mi piace…", "s": "ài dóunt làik", "say": "I don't like", "ex": "I don't like milk.", "exIt": "Non mi piace il latte.", "tip": "don't è il nostro «non» davanti a un'azione."},
+     {"w": "fish", "it": "pesce", "s": "fìsh", "ex": "I don't like fish.", "exIt": "Non mi piace il pesce."},
+     {"w": "meat", "it": "carne", "s": "miit", "ex": "I like meat.", "exIt": "Mi piace la carne.", "tip": "Si dice come meet in Nice to meet you."},
+     {"w": "Do you like…?", "it": "ti piace…?", "s": "du iù làik", "say": "Do you like", "ex": "Do you like cheese?", "exIt": "Ti piace il formaggio?"}
+    ]
+   ],
+   "note": {"title": "Mi piace, mi piacciono",
+    "text": "{I like} non cambia, con una cosa o con tante. E non serve «il» o «la».",
+    "rows": [["{I like} cheese.", "{Mi piace} il formaggio."], ["{I like} apples.", "{Mi piacciono} le mele."], ["{I don't like} fish.", "{Non mi piace} il pesce."]]},
+   "builds": [
+    {"en": "I like bread and cheese.", "it": "Mi piacciono il pane e il formaggio.", "pieces": ["I", "like", "bread", "and", "cheese."]},
+    {"en": "I don't like fish.", "it": "Non mi piace il pesce.", "pieces": ["I", "don't", "like", "fish."], "extra": ["meat."]},
+    {"en": "Do you like coffee?", "it": "Ti piace il caffè?", "pieces": ["Do", "you", "like", "coffee?"]}
+   ],
+   "talk": {"place": "Sei a cena da Tom.", "who": "Tom", "turns": [
+    {"en": "Do you like fish?", "it": "Ti piace il pesce?", "say": ["No, I don't like fish.", "I'm from Italy.", "Nice to meet you."], "sayIt": "No, non mi piace il pesce."},
+    {"en": "Do you like cheese?", "it": "Ti piace il formaggio?", "say": ["Yes, I like cheese.", "Yes, I'm tired.", "Goodbye!"], "sayIt": "Sì, mi piace il formaggio."},
+    {"en": "Here you are: bread and cheese!", "it": "Ecco a te: pane e formaggio!", "say": ["Thank you, Tom!", "I'm sorry, Tom.", "Hello, Tom!"], "sayIt": "Grazie, Tom!"}
+   ]},
+   "aloud": [["I like bread and cheese.", "Mi piacciono il pane e il formaggio."], ["I don't like fish.", "Non mi piace il pesce."]],
+   "can": [["I like apples.", "Mi piacciono le mele."], ["I don't like fish.", "Non mi piace il pesce."], ["Do you like coffee?", "Ti piace il caffè?"], ["bread and cheese", "pane e formaggio"]]
+  },
+  {
+   "id": 8, "title": "La mia famiglia", "goals": ["presentare la tua famiglia", "presentare un amico", "dire quanti fratelli hai"],
+   "parts": [
+    [
+     {"w": "mother", "it": "madre, mamma", "s": "màdha", "ex": "my mother", "exIt": "mia madre", "tip": "dh: una d con la lingua tra i denti. La r alla fine quasi non si sente."},
+     {"w": "father", "it": "padre, papà", "s": "fàadha", "ex": "my father", "exIt": "mio padre"},
+     {"w": "This is…", "it": "questo è…, questa è…", "s": "dhìs iz", "say": "This is", "ex": "This is my mother.", "exIt": "Questa è mia madre."}
+    ],
+    [
+     {"w": "brother", "it": "fratello", "s": "bràdha", "ex": "This is my brother.", "exIt": "Questo è mio fratello."},
+     {"w": "sister", "it": "sorella", "s": "sìsta", "ex": "This is my sister.", "exIt": "Questa è mia sorella."},
+     {"w": "friend", "it": "amico, amica", "s": "frènd", "ex": "my friend Tom", "exIt": "il mio amico Tom", "tip": "La i non si sente."},
+     {"w": "I have…", "it": "ho…", "s": "ài hèv", "say": "I have", "ex": "I have a sister.", "exIt": "Ho una sorella."}
+    ]
+   ],
+   "note": {"title": "Questo e questa: una parola sola",
+    "text": "{This is} vale per un uomo, per una donna e per le cose.",
+    "rows": [["{This is} my brother.", "{Questo è} mio fratello."], ["{This is} my sister.", "{Questa è} mia sorella."], ["{This is} my house.", "{Questa è} la mia casa."]]},
+   "builds": [
+    {"en": "This is my sister.", "it": "Questa è mia sorella.", "pieces": ["This", "is", "my", "sister."], "extra": ["brother."]},
+    {"en": "I have two brothers.", "it": "Ho due fratelli.", "pieces": ["I", "have", "two", "brothers."]},
+    {"en": "This is my friend Tom.", "it": "Questo è il mio amico Tom.", "pieces": ["This is", "my", "friend", "Tom."]}
+   ],
+   "talk": {"place": "Fai vedere le tue foto a Emma.", "who": "Emma", "turns": [
+    {"en": "Is this your mother?", "it": "Questa è tua madre?", "help": 1, "say": ["Yes, this is my mother.", "I'm fine, thank you.", "A coffee, please."], "sayIt": "Sì, questa è mia madre."},
+    {"en": "Do you have brothers or sisters?", "it": "Hai fratelli o sorelle?", "help": 1, "say": ["I have two sisters.", "I'm Italian.", "I like cheese."], "sayIt": "Ho due sorelle."},
+    {"en": "And this?", "it": "E questo?", "help": 1, "say": ["This is my friend Marco.", "I don't like fish.", "Nice to meet you."], "sayIt": "Questo è il mio amico Marco."}
+   ]},
+   "aloud": [["This is my friend Tom.", "Questo è il mio amico Tom."], ["I have two brothers.", "Ho due fratelli."]],
+   "can": [["This is my mother.", "Questa è mia madre."], ["This is my father.", "Questo è mio padre."], ["This is my friend Tom.", "Questo è il mio amico Tom."], ["I have a brother and a sister.", "Ho un fratello e una sorella."]]
+  },
+  {
+   "id": 9, "title": "Che ore sono?", "goals": ["chiedere e dire l'ora", "dire oggi e domani", "dare un appuntamento"],
+   "parts": [
+    [
+     {"w": "What time is it?", "it": "che ore sono?", "s": "uòt tàim iz it"},
+     {"w": "It's … o'clock.", "it": "sono le…", "s": "its … oklòk", "say": "It's three o'clock.", "ex": "It's three o'clock.", "exIt": "Sono le tre."},
+     {"w": "at", "it": "alle", "s": "et", "ex": "at five o'clock", "exIt": "alle cinque"}
+    ],
+    [
+     {"w": "today", "it": "oggi", "s": "tudéi", "ex": "I'm tired today.", "exIt": "Oggi sono stanco."},
+     {"w": "tomorrow", "it": "domani", "s": "tumòrou", "ex": "tomorrow at ten", "exIt": "domani alle dieci"},
+     {"w": "See you tomorrow!", "it": "a domani!", "s": "sii iù tumòrou", "tip": "Parola per parola: «ti vedo domani»."}
+    ],
+    [
+     {"w": "morning", "it": "mattina", "s": "mòoning", "ex": "tomorrow morning", "exIt": "domani mattina"},
+     {"w": "evening", "it": "sera", "s": "ìivning", "ex": "Good evening!", "exIt": "Buonasera!"}
+    ]
+   ],
+   "note": {"title": "Le ore: sempre It's",
+    "text": "In italiano dici «è l'una» ma «sono le due». In inglese è sempre {It's}.",
+    "rows": [["{It's} one o'clock.", "{È} l'una."], ["{It's} two o'clock.", "{Sono} le due."], ["{It's} nine o'clock.", "{Sono} le nove."]]},
+   "builds": [
+    {"en": "What time is it?", "it": "Che ore sono?", "pieces": ["What", "time", "is", "it?"]},
+    {"en": "It's nine o'clock.", "it": "Sono le nove.", "pieces": ["It's", "nine", "o'clock."], "extra": ["five"]},
+    {"en": "See you tomorrow at ten.", "it": "Ci vediamo domani alle dieci.", "pieces": ["See you", "tomorrow", "at", "ten."]}
+   ],
+   "talk": {"place": "È sera. Sei a casa di Tom.", "who": "Tom", "turns": [
+    {"en": "What time is it?", "it": "Che ore sono?", "say": ["It's ten o'clock.", "I'm from Italy.", "I like coffee."], "sayIt": "Sono le dieci."},
+    {"en": "Ten? I'm very tired! Coffee tomorrow?", "it": "Le dieci? Sono molto stanco! Un caffè domani?", "help": 1, "say": ["Yes! Tomorrow at nine?", "No, I have two brothers.", "Yes, this is my sister."], "sayIt": "Sì! Domani alle nove?"},
+    {"en": "Yes, at nine. See you tomorrow!", "it": "Sì, alle nove. A domani!", "say": ["See you tomorrow, Tom!", "Good morning, Tom!", "Nice to meet you, Tom!"], "sayIt": "A domani, Tom!"}
+   ]},
+   "aloud": [["What time is it?", "Che ore sono?"], ["See you tomorrow at ten.", "Ci vediamo domani alle dieci."]],
+   "can": [["What time is it?", "Che ore sono?"], ["It's nine o'clock.", "Sono le nove."], ["tomorrow morning", "domani mattina"], ["Good evening!", "Buonasera!"], ["See you tomorrow!", "A domani!"]]
+  },
+  {
+   "id": 10, "title": "Dov'è…? Aiuto!", "goals": ["chiedere dov'è una cosa", "capire destra e sinistra", "dire che non hai capito"],
+   "parts": [
+    [
+     {"w": "Excuse me!", "it": "scusi!", "s": "ekskiùz mi", "tip": "Si dice per chiamare una persona. Se invece hai fatto un errore, dici I'm sorry."},
+     {"w": "Where is…?", "it": "dov'è…?", "s": "uèr iz", "say": "Where is", "ex": "Where is Anna?", "exIt": "Dov'è Anna?"},
+     {"w": "toilet", "it": "bagno", "s": "tòilet", "ex": "Where is the toilet?", "exIt": "Dov'è il bagno?", "tip": "Qui the vuol dire «il». Lo vediamo tra poco."},
+     {"w": "station", "it": "stazione", "s": "stéishon", "ex": "Where is the station?", "exIt": "Dov'è la stazione?"}
+    ],
+    [
+     {"w": "left", "it": "sinistra", "s": "lèft", "ex": "on the left", "exIt": "a sinistra", "tip": "On the left, parola per parola: «sulla sinistra»."},
+     {"w": "right", "it": "destra", "s": "ràit", "ex": "on the right", "exIt": "a destra", "tip": "Le lettere gh non si sentono, come in eight."},
+     {"w": "I don't understand.", "it": "non capisco", "s": "ài dóunt andastènd"},
+     {"w": "Can you repeat, please?", "it": "puoi ripetere, per favore?", "s": "ken iù ripìit pliiz"}
+    ]
+   ],
+   "note": {"title": "Il, lo, la, i, gli, le: basta the",
+    "text": "{The} (dhe) vale per tutti gli articoli. Non cambia mai.",
+    "rows": [["{the} station", "{la} stazione"], ["{the} toilet", "{il} bagno"], ["{the} friends", "{gli} amici"]]},
+   "builds": [
+    {"en": "Where is the station?", "it": "Dov'è la stazione?", "pieces": ["Where", "is", "the", "station?"], "extra": ["toilet?"]},
+    {"en": "Excuse me, where is the toilet?", "it": "Scusi, dov'è il bagno?", "pieces": ["Excuse me,", "where", "is", "the toilet?"]},
+    {"en": "I'm sorry, I don't understand.", "it": "Mi dispiace, non capisco.", "pieces": ["I'm sorry,", "I", "don't", "understand."]}
+   ],
+   "talk": {"place": "Cerchi la stazione e fermi una signora.", "who": "Emma", "turns": [
+    {"task": "Cominci tu: chiedi dov'è la stazione.", "say": ["Excuse me, where is the station?", "Nice to meet you.", "What time is it?"], "sayIt": "Scusi, dov'è la stazione?"},
+    {"en": "Go down this road and take the second on the left after the bridge.", "it": "Vada giù per questa strada e prenda la seconda a sinistra dopo il ponte.", "hard": "È difficile apposta. Che cosa dici quando non capisci?", "say": ["I'm sorry, I don't understand. Can you repeat, please?", "I like bread and cheese.", "Here you are."], "sayIt": "Mi dispiace, non capisco. Puoi ripetere, per favore?"},
+    {"en": "The station is on the left.", "it": "La stazione è a sinistra.", "say": ["On the left. Thank you!", "A tea, please.", "I'm from Italy."], "sayIt": "A sinistra. Grazie!"}
+   ]},
+   "aloud": [["Excuse me, where is the toilet?", "Scusi, dov'è il bagno?"], ["I'm sorry, I don't understand.", "Mi dispiace, non capisco."]],
+   "can": [["Excuse me, where is the station?", "Scusi, dov'è la stazione?"], ["on the left", "a sinistra"], ["on the right", "a destra"], ["I don't understand.", "Non capisco."], ["Can you repeat, please?", "Puoi ripetere, per favore?"]]
+  }
+ ]
+}

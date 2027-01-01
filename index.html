@@ -1118,6 +1118,10 @@
   .ptools .say { width:34px; height:34px; }
   .ptools .say svg { width:18px; height:18px; }
   .ptools button.small { min-height:34px; padding:5px 12px; }
+  button.ghost.remove-lang, button.soft.remove-lang { color:var(--bad); }
+  #main > .remove-lang { margin-top:10px; }
+  .removed-lang { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  .removed-lang button { flex:0 0 auto; }
   .new-words { margin:0 0 16px; }
   .new-words .recall { gap:3px 18px; margin-top:6px; }
   .new-words .recall button { padding:3px 0; font-size:15.5px; background:none; border-color:transparent; text-align:left; }
@@ -4562,7 +4566,7 @@ function home() {
   const minutes = left.reduce((total, step) => total + (step.minutes || 0), 0);
 
   const top = el("div", "today-top");
-  const who = button(langAvatar(state), "today-av", collectionsScreen);
+  const who = button(langAvatar(state), "today-av", () => collectionsScreen());
   who.setAttribute("aria-label", "Switch or add a language");
   top.append(who, el("div", "today-hi", `<b>${HELLO[lang] || "Hello!"}</b><span>` +
     `${new Date().toLocaleDateString(APP_LANG === "it" ? "it" : "en-GB", { weekday: "long" })} · ` +
@@ -4810,7 +4814,7 @@ function moreScreen() {
     end: icon("chevron"), onTap: settingsScreen }));
   list.appendChild(listItem({ lead: icobox("globe", "var(--a-reading)"), title: "Your languages",
     detail: `${state ? esc(capital(languageName(state.language))) : ""} · switch or add one`,
-    end: icon("chevron"), onTap: collectionsScreen }));
+    end: icon("chevron"), onTap: () => collectionsScreen() }));
   list.appendChild(listItem({ lead: icobox("info", "var(--s2)"), title: "How Lessico works",
     detail: guided() ? "Every page and exercise in two sentences" : "Getting started, today's path, box dates, readings and word lists",
     end: icon("chevron"), onTap: guided() ? helpScreen : infoScreen }));
@@ -21345,14 +21349,41 @@ async function switchTo(key) {
 async function addLanguage() {
   await syncIdle();
   if (state && state.cards.length) await save();
-  // the same Supabase project usually serves every language, so its address
-  // and key come along; the collection name and the words do not
-  const prev = cloudSettings();
   cameFrom = state && state.cards.length ? stateKey(state) : "";
-  state = { language: "", language_name: "", cards: [], reviews: [],
-            cloud: { url: prev.url || connection.url || "", key: prev.key || connection.key || "",
-                     auto: prev.url ? !!prev.auto : !!connection.auto } };
+  state = { language: "", language_name: "", cards: [], reviews: [], cloud: {} };
+  if (cameFrom) startCourse(); else cloudScreen();
+}
+/* Words from the desktop: the same Supabase project usually serves every
+   language, so its address and key come along; the collection name does not. */
+async function bringLanguage() {
+  const prev = (await idbGet(cameFrom))?.cloud || {};
+  state.cloud = { url: prev.url || connection.url || "", key: prev.key || connection.key || "",
+                  auto: prev.url ? !!prev.auto : !!connection.auto };
   cloudScreen();
+}
+/* A language that was started in the app and lives only on this phone can be
+   taken off it, as long as another one stays. One that syncs cannot: it would
+   come back with the next sync, and its latest answers might be lost. */
+const canRemove = (entry, list) => list.length > 1 && !!entry.s.guide && !entry.s.cloud?.collection;
+const wordsIn = s => (s.guide?.lessons ? s.cards.filter(card => card.stage) : s.cards).length;
+async function removeLanguage(entry) {
+  const name = esc(languageName(entry.s.language, entry.s.language_name));
+  const choice = await ask(`Remove ${name}?`, `It is only on this phone: ${howMany(wordsIn(entry.s), "word", "words")} and all its progress will be deleted. Your other languages stay as they are.`,
+    [["Remove", "yes", "soft remove-lang"], ["Save a copy", "copy", "soft"], ["Cancel", "", "primary"]]);
+  if (choice === "copy") { await switchTo(entry.key); return copyScreen(); }
+  if (choice !== "yes") return;
+  // the one that is open makes room first, or its next save would bring it back
+  if (state?.cards.length && stateKey(state) === entry.key) {
+    await save();
+    const other = (await storedCollections()).find(one => one.key !== entry.key);
+    if (!other) return;
+    state = other.s;
+    await idbSet("last_open", other.key);
+    await idbSet("collection", state);
+  }
+  await idbDelete(entry.key);
+  returnTo = home;
+  collectionsScreen(entry);
 }
 
 function collectionRow(entry, current) {
@@ -21362,7 +21393,7 @@ function collectionRow(entry, current) {
     lead: langAvatar(s),
     title: esc(s.language || s.language_name ? capital(languageName(s.language, s.language_name)) : "?"),
     // of the English lessons only the words met count: the next lesson's are there already
-    detail: `${(s.guide?.lessons ? s.cards.filter(card => card.stage) : s.cards).length} words · ${due_} due` +
+    detail: `${wordsIn(s)} words · ${due_} due` +
       (s.cloud && s.cloud.collection ? ` · syncs as ${esc(s.cloud.collection)}` : ""),
     end: current ? `<span class="good">${icon("check")}</span>` : icon("chevron"),
     onTap: current ? null : () => switchTo(entry.key),
@@ -21370,14 +21401,19 @@ function collectionRow(entry, current) {
   });
 }
 
-async function collectionsScreen() {
+async function collectionsScreen(removed = null) {
   chrome(false);
   const list = await storedCollections();
   const rows = el("div", "list");
   const openKey = state && state.cards.length ? stateKey(state) : "";
   for (const entry of list) rows.appendChild(collectionRow(entry, entry.key === openKey));
+  const leave = list.filter(entry => canRemove(entry, list)).map(entry =>
+    button(`Remove ${esc(languageName(entry.s.language, entry.s.language_name))}`, "ghost wide remove-lang", () => removeLanguage(entry)));
+  // what was just removed can be put back until this page is left
+  const back = removed?.key ? el("div", "card removed-lang", `<div>${esc(capital(languageName(removed.s.language, removed.s.language_name)))} is removed.</div>`) : null;
+  back?.appendChild(button("Put it back", "soft", async () => { await idbSet(removed.key, removed.s); collectionsScreen(); }));
   show([pageHead("Your languages",
-         "Each keeps its own words, progress and sync settings. Tap one to open it."), rows], [
+         "Each keeps its own words, progress and sync settings. Tap one to open it."), back, rows, ...leave], [
     button("Back", "back", goBack),
     button("Add a language", "primary grow", addLanguage)
   ]);
@@ -21588,13 +21624,13 @@ function cloudScreen() {
     const files = el("div", "list");
     files.appendChild(action("file", "Load a file instead",
       "Exported from the desktop with \u201cExport collection for phone\u201d", () => pick(importFile)));
-    files.appendChild(action("star", "Start with the app\u2019s own words", "A new language from the first word, nothing to download", () => startCourse()));
+    if (!cameFrom) files.appendChild(action("star", "Start with the app\u2019s own words", "A new language from the first word, nothing to download", () => startCourse()));
     coll.enterKeyHint = "go";
     coll.addEventListener("keydown", e => { if (e.key === "Enter") downloadWords(); });
     show([pageHead(cameFrom ? "Add a language" : "Download your words",
                    "Enter its collection name and the words come straight from the database."),
           conn, sectionHead("No sync?"), files], [
-      button("Back", "back", () => cameFrom ? switchTo(cameFrom) : home()),
+      button("Back", "back", () => cameFrom ? startCourse() : home()),
       button(icon("download") + "Download words", "primary grow", downloadWords)
     ]);
     if (!coll.value) setTimeout(() => coll.focus(), 60);
@@ -21820,7 +21856,8 @@ function chooseApp(lang) {
 }
 const COURSES = { en: { name: "English" }, it: { name: "Italian" }, tr: { name: "Turkish" } };
 const COURSE_FLAG = { en: "EN", it: "IT", tr: "TR" };
-const coursesHere = () => Object.keys(COURSES).filter(lang => lang !== APP_LANG);
+// English is for Italian speakers whatever language the menus are in, so it is always there
+const coursesHere = () => Object.keys(COURSES).filter(lang => lang === "en" || lang !== APP_LANG);
 
 const guide = () => isRecord(state?.guide) ? state.guide : null;
 const guided = () => !!guide()?.zero && !guide().all;
@@ -21904,15 +21941,16 @@ function startHomeScreen() {
 async function startCourse() {
   const have = new Set((await storedCollections()).map(({ s }) => speechLang(s)));
   const list = coursesHere().filter(lang => !have.has(lang))
-    .sort((a, b) => (APP_LANG === "it" ? (b === "en") - (a === "en") : 0));
+    .sort((a, b) => ((b === "en") - (a === "en")) * (APP_LANG === "it" ? 1 : -1));
   const back = cameFrom;
-  startPage([el("h1", "", "What do you want to learn?"),
+  startPage([el("h1", "", list.length ? "What do you want to learn?" : "Add a language"),
+    list.length ? null : el("div", "muted", "This phone already has every language that starts in the app."),
     ...list.map(lang => startOption({ lead: `<span class="avatar flag">${COURSE_FLAG[lang]}</span>`, title: COURSES[lang].name,
       // the English lessons are for people who know none, so nothing is asked about it
-      detail: lang === "en" ? "From zero, explained in Italian" : APP_LANG === "en" ? "From the first word to B2" : "The lessons are explained in English",
+      detail: lang === "en" ? APP_LANG === "en" ? "For Italian speakers: from zero, explained in Italian" : "From zero, explained in Italian" : APP_LANG === "en" ? "From the first word to B2" : "The lessons are explained in English",
       go: () => lang === "en" ? startMinutes(lang, true) : startLevel(lang) })),
     el("div", "muted start-note", "Do you already use Lessico on another device?"),
-    button("Bring my words here", "soft wide", () => setup(startCourse))],
+    button("Bring my words here", "soft wide", back ? bringLanguage : () => setup(startCourse))],
     [button("Back", "back", () => back ? switchTo(back) : startLanguage())]);
 }
 function startLevel(lang) {
@@ -22009,7 +22047,7 @@ function guidedHome() {
   const left = steps.filter(step => step.have < step.goal), now = left[0];
   const minutes = left.reduce((total, step) => total + (step.minutes || 0), 0);
   const top = el("div", "today-top");
-  const who = button(langAvatar(state), "today-av", collectionsScreen);
+  const who = button(langAvatar(state), "today-av", () => collectionsScreen());
   who.setAttribute("aria-label", "Switch or add a language");
   top.append(who, el("div", "today-hi", `<b>${HELLO[lang] || "Hello!"}</b><span>${esc(capital(languageName(lang)))}</span>`));
   const head = el("div", "guide-head", `<div class="guide-day">Day ${n}</div><h1>${
@@ -22482,7 +22520,7 @@ function courseHome() {
   if (!course.book.texts.length) loadTexts();
   const { steps } = courseDay(), left = steps.filter(step => step.have < step.goal), now = left[0], n = guideDay(), next = nextLesson();
   const minutes = left.reduce((total, step) => total + step.minutes, 0);
-  const top = el("div", "today-top"), who = button(langAvatar(state), "today-av", collectionsScreen);
+  const top = el("div", "today-top"), who = button(langAvatar(state), "today-av", () => collectionsScreen());
   who.setAttribute("aria-label", "Switch or add a language");
   top.append(who, el("div", "today-hi", `<b>${HELLO.en}</b><span>${esc(capital(languageName("en")))}</span>`));
   const head = el("div", "guide-head", `<div class="guide-day">Day ${n}</div><h1>${

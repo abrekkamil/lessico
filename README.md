@@ -169,6 +169,14 @@ made before or brought from the computer, sees none of it.
 collection as a file and brings one back. It is for learners without a database;
 the address and key of a database never go into the file.
 
+**More than one language.** The picture at the top left of Today opens the
+languages of this phone. “Add a language” offers the ones that start in the app;
+“Bring my words here” goes to the database or a file, with the address already
+filled in. English is offered whatever language the menus are in. A language
+started in the app is kept only on the phone and can be removed there while
+another one stays; it can be put back until that page is left. One that syncs has
+no such button.
+
 ### The app in Italian
 
 `it.html` is the same app with its menus, hints and messages in Italian. It is

@@ -1055,7 +1055,7 @@ the word check after a text finds such a word inside its phrase.
 The page opens with the **Next text**: the one to read now, how much of it you
 know, and a button to read it or to meet its words first.
 
-**Longer texts.** The Italian texts are being rewritten in groups, longer and
+**Longer texts.** The Italian texts were rewritten in groups, longer and
 with better questions. The first group is texts 34 to 54: about 200 words each
 instead of 70, still with A1 grammar only (the present, no past tense and no
 object pronouns), and 8 to 10 questions. The second group is texts 55 to 75:
@@ -1088,7 +1088,15 @@ true stories (the television programme that taught Italy to read, Galileo's four
 moons, the Riace bronzes, the first espresso in space); the others are about
 Luca, Kim, Sara, Leo and their friends. The three steps are two small words
 together (*gliel'ha dato*) from 156, *pensava che fosse* from 163, and *se
-avessi un giardino, lo prenderei* from 169. A rewritten text keeps the place of the old one in the
+avessi un giardino, lo prenderei* from 169. The eighth and last group is texts
+176 to 184: about 470 to 540 words and 15 or 16 questions, the last four of them
+to write. Texts 176 to 182 are marked B1, and 183 and 184 B2. They mix true
+stories (the nanny who took 150,000 photographs, the girl with the ball in
+Palermo, the number in a Venetian pharmacy window, how sleep helps memory) with
+Marta, Kim, Elena and their neighbours. The three steps are *prima che*, *benché*
+and *purché* with the subjunctive from 176, the past tense of stories (*nacque*,
+*disse*) from 179, and *se fossi venuto ieri, avresti trovato* from 182. Texts 1
+to 33, 37 and 60 keep their first version. A rewritten text keeps the place of the old one in the
 course even when its level is higher, and the list shows the texts in the order
 they are read. **A text you have already read is
 never changed**: it stays as you read it, with its score, and only texts not

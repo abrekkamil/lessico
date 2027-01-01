@@ -904,9 +904,9 @@ that lesson chosen, and **How many sentences** offers 5 (the start each time),
 A finished lesson step offers **Build sentences on this** too, so a rule learned can be used in
 sentences straight away.
 
-Every grammar topic has at least ten sentences. 1,097 come from the published
+Every grammar topic has at least ten sentences. 1,257 come from the published
 grammar examples and 131 more were written for the topics that had too few,
-1,228 in all (488 Italian, 740 Turkish). `grammar/sentence-focus.json` is kept
+1,388 in all (648 Italian, 740 Turkish). `grammar/sentence-focus.json` is kept
 by hand: the focus of each lesson example whose focus is not its verb or case
 form, and the written sentences with theirs. A focus may name its own
 `tiles`, the one or two words that do not belong: choose words that can
@@ -1159,7 +1159,17 @@ participles and reflexive verbs; the imperfect, its uses, the two pasts side
 by side, and *da*, *per*, *fa*, *tra* with time; *lo, la, li, le*, *mi, ti,
 gli, le* and *mi è piaciuto*; comparing; the future; *vorrei, potrei,
 dovrei*; commands, with *non* and with pronouns; *che* and *cui*; and *sto
-leggendo*. Turkish has all 28 A1 topics of
+leggendo*. Italian B1 has 16 topics, lessons 49–64: two small words together
+(*me lo dai?*, *glielo dico*, *passamelo*); *ci* (*ci vado*, *ci penso*, *ci
+vuole un'ora*) and *ne* (*ne ho due*); *l'ho vista*, *li ho presi*; had done
+(*avevo già mangiato*); was doing (*stavo leggendo*) and *sto per uscire*; the
+future that guesses (*sarà a casa*); *comincio a*, *finisco di*; *prima di*,
+*dopo aver*, *senza* and *per* with a verb; the passive (*è stato scritto da*);
+*si* for people in general (*si mangia bene*, *si vendono libri*); what
+somebody said (*ha detto che veniva*, *mi ha chiesto se*); the subjunctive, its
+forms (*che sia*, *che parli*) and its uses (*penso che*, *voglio che*), and
+the imperfect subjunctive (*pensavo che fosse*, *magari avessi*); and *se
+piove* beside *se avessi tempo, verrei*. Turkish has all 28 A1 topics of
 its course plan, starting with vowels and capital
 letters (I/ı, İ/i), two-way and four-way vowel harmony, plurals, nouns after
 numbers, personal and demonstrative pronouns, nominal sentences and basic
@@ -1277,7 +1287,10 @@ questo/quello (20, 23, 24); prepositions, the time and how often (19, 25, 26); a
 “some” (19, 27, 28); the passato prossimo (30–34); the two pasts (35–38);
 pronouns (29, 39–41); the future, would and commands (43–46); comparing, *che*
 and *cui*, right now (42, 47, 48); every tense together (21, 30, 31, 33, 37,
-43, 44, 48). In Turkish vowel harmony and plurals (1–5); nominal sentences, is, is not, is
+43, 44, 48); and in B1 *glielo*, *ci* and *ne* (40, 49–51); had done and was
+doing (37, 52–54); joining verbs (54, 56, 57); it is done, people do it, he says
+that (58–60); the subjunctive (61–63); if and maybe (55, 63, 64); every
+verb form together (37, 44, 53, 54, 58, 61, 63, 64). In Turkish vowel harmony and plurals (1–5); nominal sentences, is, is not, is
 it? (6, 8, 11, 12); this and that, word order and question words (7, 9, 10,
 13); where, var and yok, and possession (14–16); the present continuous
 (17–20); the cases (14, 21–26); the definite past (27–28); objects and sound
@@ -1335,7 +1348,8 @@ kitabı) underlined. Tap any word or sentence to hear it, and again to hear
 it slower. The Grammar page (and Grammar tables under Study) opens all of them, starting with the ones at a glance
 (vowel harmony, the four cases, whose and with, verbs and the ending they
 take, person endings, the tenses, the pasts and conditions, the endings that join
-two sentences, and *beni, bana, benimle* side by side), then lesson by lesson. A lesson shows
+two sentences, and *beni, bana, benimle* side by side; for Italian also *me lo, te la,
+glielo*, joining two verbs, and the two kinds of *if*), then lesson by lesson. A lesson shows
 its tables first, each step shows the rows that step teaches above the
 explanation, and the lesson reference starts with them. A case keeps its
 colour in every table: to (-a) blue, in/at (-da) green, from (-dan) orange,
@@ -1346,9 +1360,11 @@ colour of the matching meaning: a blue, in green, da orange, di amber, con pink.
 **Conjugation** (under Study, on the Grammar page, and in every lesson that
 teaches a tense as **Practise these verb forms**) asks for one verb form at a
 time, in a sentence with its meaning: *Ieri ___ al mercato*, noi, "Yesterday
-we went to the market". Italian has 50 verbs in seven tenses (present,
+we went to the market". Italian has 50 verbs in eleven tenses (present,
 passato prossimo, imperfetto, futuro, condizionale, imperativo, stare +
-gerundio); Turkish has 40 in sixteen forms (-iyor, -di, -er/-ir, -ecek, commands,
+gerundio, stavo + gerundio, trapassato prossimo, congiuntivo and congiuntivo
+imperfetto; the last two are asked after *È possibile che tu…* and *Se io…*,
+which say whose form it is); Turkish has 40 in sixteen forms (-iyor, -di, -er/-ir, -ecek, commands,
 -elim, -ebilir, -meli, -miş, -iyordu, -mişti, -irse, -irdi, -seydi, -ecekti, -meliydi), chosen once as **Yes**, **Not** or
 **Question** for all of them; a form that has no question (commands, -miş,
 -mişti, -irse, -seydi, -ecekti, -meliydi) is left out there. A verb is not asked in a form nobody uses (*bilmek*
@@ -1398,7 +1414,7 @@ rows fit their columns, colour marks are closed and steps exist.
 The verbs and forms of Conjugation are in `grammar/conjugation.json`, made by
 `node prepare-conjugation.mjs`: the verb list, the irregular forms and the
 rules are in that script. It compares every form with those the lessons teach
-(2,085 are in both) and writes nothing when one differs; `--check` says whether the file is
+(2,343 are in both) and writes nothing when one differs; `--check` says whether the file is
 up to date. Raise `GRAMMAR_ASSET_VERSION` in `index.html` and `sw.js` after a change, to the
 same number (the validator checks it): the lessons kept for use without a
 connection are found by it.
@@ -1419,7 +1435,8 @@ or the kind of word the text glosses (`"pos": ["verb"]`,
 dictionary form plus exactly one of those endings (a final p, ç, t or k may
 soften, as in kitabı), which keeps case endings apart. A rule made of several
 words is a `chain`, one test per word in order (*ha* then a participle; little
-adverbs such as *già* may stand between them); `any` takes several rules and
+adverbs such as *già* may stand between them; `not_after` lists words that may
+not stand right before it); `any` takes several rules and
 marks what any of them finds, and `all` counts a text only when each of them
 finds something. `"imperfect": true` takes only true imperfect forms (*amava*,
 not *arriva*) and `"command": true` only a word that opens what somebody says.

@@ -44,6 +44,16 @@ const IT_IMPERATIVE = {
   andare: "vai|va' vada andate", fare: "fai|fa' faccia fate", dare: "dai|da' dia date", stare: "stai|sta' stia state",
   dire: "di' dica dite", venire: "vieni venga venite", uscire: "esci esca uscite", bere: "bevi beva bevete",
 };
+// che io, tu, lui (one form) · che noi · che voi · che loro
+const IT_SUBJUNCTIVE = {
+  essere: "sia siamo siate siano", avere: "abbia abbiamo abbiate abbiano", andare: "vada andiamo andiate vadano",
+  fare: "faccia facciamo facciate facciano", dare: "dia diamo diate diano", stare: "stia stiamo stiate stiano",
+  dire: "dica diciamo diciate dicano", bere: "beva beviamo beviate bevano", venire: "venga veniamo veniate vengano",
+  uscire: "esca usciamo usciate escano", potere: "possa possiamo possiate possano", volere: "voglia vogliamo vogliate vogliano",
+  dovere: "debba dobbiamo dobbiate debbano", sapere: "sappia sappiamo sappiate sappiano",
+  rimanere: "rimanga rimaniamo rimaniate rimangano", sedere: "sieda sediamo sediate siedano",
+};
+const IT_DOUBLE_S = { essere: "fo", stare: "ste", dare: "de" };          // fossi, stessi, dessi
 const IT_REFLEXIVE = ["mi", "ti", "si", "ci", "vi", "si"];
 const IT_ESSERE = new Set(["andare", "venire", "arrivare", "partire", "tornare", "uscire", "diventare", "essere",
   "stare", "rimanere"]);
@@ -77,6 +87,14 @@ const itGerund = lemma => {
   const v = itBase(lemma);
   return IT_LONG_STEM[v] ? IT_LONG_STEM[v] + "ndo" : v.slice(0, -3) + (v.endsWith("are") ? "ando" : "endo");
 };
+// avere or essere with the participle: ho parlato, avevo parlato, ero andato
+function itCompound(lemma, tense) {
+  const part = itParticiple(lemma), v = itBase(lemma);
+  if (!itReflexive(lemma) && !IT_ESSERE.has(v)) return itForms("avere", tense).map(form => `${form} ${part}`);
+  // with essere the ending goes with who: andato, or andata for a woman
+  return itForms("essere", tense).map((form, i) => ["o", "a", "i", "e"].slice(i < 3 ? 0 : 2, i < 3 ? 2 : 4)
+    .map(end => `${itReflexive(lemma) ? IT_REFLEXIVE[i] + " " : ""}${form} ${part.slice(0, -1)}${end}`).join("|"));
+}
 function itForms(lemma, tense) {
   const v = itBase(lemma), own = (form, i) => itReflexive(lemma) ? `${IT_REFLEXIVE[i]} ${form}` : form;
   if (tense === "present") return itPresent(lemma).map(own);
@@ -89,12 +107,17 @@ function itForms(lemma, tense) {
   if (tense === "conditional")
     return ["ei", "esti", "ebbe", "emmo", "este", "ebbero"].map(end => itFutureStem(lemma) + end).map(own);
   if (tense === "progressive") return itPresent("stare").map(form => `${form} ${itGerund(lemma)}`).map(own);
-  if (tense === "past") {
-    const part = itParticiple(lemma);
-    if (!itReflexive(lemma) && !IT_ESSERE.has(v)) return itPresent("avere").map(form => `${form} ${part}`);
-    // with essere the ending goes with who: andato, or andata for a woman
-    return itPresent("essere").map((form, i) => ["o", "a", "i", "e"].slice(i < 3 ? 0 : 2, i < 3 ? 2 : 4)
-      .map(end => own(`${form} ${part.slice(0, -1)}${end}`, i)).join("|"));
+  if (tense === "was") return itForms("stare", "imperfect").map(form => `${form} ${itGerund(lemma)}`).map(own);
+  if (tense === "past") return itCompound(lemma, "present");
+  if (tense === "had") return itCompound(lemma, "imperfect");
+  if (tense === "sub") {
+    const p = itPresent(lemma), are = v.endsWith("are"), one = are ? p[1] : p[0].slice(0, -1) + "a";
+    const [io, noi, voi, loro] = IT_SUBJUNCTIVE[v]?.split(" ") || [one, p[3], p[3].replace(/mo$/u, "te"), one + "no"];
+    return [io, io, io, noi, voi, loro].map(own);
+  }
+  if (tense === "subi") {
+    const s = IT_DOUBLE_S[v] || IT_LONG_STEM[v] || v.slice(0, -2);
+    return ["ssi", "ssi", "sse", "ssimo", "ste", "ssero"].map(end => s + end).map(own);
   }
   if (tense === "imperative") {
     const p = itPresent(lemma);
@@ -326,8 +349,11 @@ function itTip(lemma, group, tense) {
     reflexive: v === "sedere" ? "mi, ti, si, ci, vi, si in front. The e turns to ie, but not with noi and voi: si siede, ci sediamo."
       : "mi, ti, si, ci, vi, si in front, then the usual endings: mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano.",
   }[group];
-  if (tense === "past") {
+  if (tense === "past" || tense === "had") {
     const part = itParticiple(lemma), own = IT_PARTICIPLE[v] ? `The participle of ${lemma} is its own: ${part}.` : "";
+    if (tense === "had") return front ? "mi, ti, si, ci, vi, si + ero, eri, era, eravamo, eravate, erano + participle: mi ero alzato, or alzata for a woman."
+      : IT_ESSERE.has(v) ? `With ero, eri, era, eravamo, eravate, erano. The end goes with who: andato, andata, andati, andate. ${own}`.trim()
+      : `With avevo, avevi, aveva, avevamo, avevate, avevano. ${own || "-are gives -ato, -ere gives -uto, -ire gives -ito: parlato, venduto, dormito."}`;
     if (front) return "mi, ti, si, ci, vi, si + sono, sei, è, siamo, siete, sono + participle: mi sono alzato, or alzata for a woman.";
     return IT_ESSERE.has(v) ? `With sono, sei, è, siamo, siete, sono. The end goes with who: andato, andata, andati, andate. ${own}`.trim()
       : `With ho, hai, ha, abbiamo, avete, hanno. ${own || "-are gives -ato, -ere gives -uto, -ire gives -ito: parlato, venduto, dormito."}`;
@@ -339,7 +365,18 @@ function itTip(lemma, group, tense) {
     : /[cg]iare$/u.test(v) ? `The i goes: the stem is ${itFutureStem(lemma)}-, then ${itEnds[tense]}.`
     : front ? `${front}the stem ${itFutureStem(lemma)}- and ${itEnds[tense]}.` : "";
   if (tense === "imperative") return IT_IMPERATIVE[v] ? `${lemma} has commands of its own for tu and Lei. noi and voi are as in the present.` : "";
-  return IT_LONG_STEM[v] ? `stare in the present + ${itGerund(lemma)}, on the old long stem ${IT_LONG_STEM[v]}-.` : "";
+  if (tense === "sub") {
+    const forms = itForms(lemma, "sub"), io = itPresent(lemma)[0];
+    return /^(?:essere|avere|dare|stare|sapere)$/u.test(v) ? `${lemma} has its own forms: ${forms[0]}, ${forms[3]}, ${forms[4]}, ${forms[5]}.`
+      : IT_SUBJUNCTIVE[v] ? `${front}start from ${io}: ${forms[0]}, ${forms[5]}. noi and voi: ${forms[3]}, ${forms[4]}.`.replace(/^s/u, "S")
+      : /[cg]are$/u.test(v) ? `An h before i keeps the hard sound: ${forms[0]}, ${forms[3]}, ${forms[4]}, ${forms[5]}.`
+      : group === "isc" ? `-isc- goes in, but not with noi and voi: ${forms[0]}, ${forms[3]}, ${forms[4]}, ${forms[5]}.`
+      : front ? `${front}${forms[0]}, ${forms[3]}, ${forms[4]}, ${forms[5]}.` : "";
+  }
+  if (tense === "subi") return IT_DOUBLE_S[v] ? `${lemma} has a stem of its own, ${IT_DOUBLE_S[v]}-: ${itForms(lemma, "subi").filter((form, i) => i !== 1).join(", ")}.`
+    : IT_LONG_STEM[v] ? `The stem is ${IT_LONG_STEM[v]}-, as in the imperfect: ${itForms(lemma, "subi")[0]}.` : front ? `${front}take off -re, add -ssi, -ssi, -sse, -ssimo, -ste, -ssero: mi alzassi.` : "";
+  return IT_LONG_STEM[v] && tense === "was" ? `stare in the imperfect + ${itGerund(lemma)}, on the old long stem ${IT_LONG_STEM[v]}-.`
+    : IT_LONG_STEM[v] ? `stare in the present + ${itGerund(lemma)}, on the old long stem ${IT_LONG_STEM[v]}-.` : "";
 }
 function trTip(lemma, group, tense) {
   const stem = lemma.split(" ").at(-1).replace(/m[ae]k$/u, "");
@@ -374,7 +411,9 @@ const LANGUAGES = {
       "it.a2.past.irregular_participles": ["past", "fare,dire,bere,prendere,leggere,scrivere,vedere,aprire,chiudere,rispondere,mettere,perdere"],
       "it.a2.past.reflexives": ["past", "reflexive"], "it.a2.imperfetto.forms": ["imperfect", ""], "it.a2.future.forms_uses": ["future", ""],
       "it.a2.conditional.polite": ["conditional", ""], "it.a2.imperative.basic": ["imperative", ""],
-      "it.a2.progressive.stare_gerund": ["progressive", ""] },
+      "it.a2.progressive.stare_gerund": ["progressive", ""],
+      "it.b1.trapassato": ["had", ""], "it.b1.gerund.stavo_per": ["was", ""],
+      "it.b1.subjunctive.present_forms": ["sub", ""], "it.b1.subjunctive.imperfect": ["subi", ""] },
     tenses: [
       { id: "present", name: "Present", target: "presente", en: "present", tip: "One ending for each person: parlo, parli, parla, parliamo, parlate, parlano." },
       { id: "past", name: "Past", target: "passato prossimo", en: "past", when: ["Ieri", "Yesterday"],
@@ -390,6 +429,17 @@ const LANGUAGES = {
         tip: "tu: parla!, prendi!, dormi! With Lei the vowel swaps: parli!, prenda!, dorma! noi and voi are as in the present." },
       { id: "progressive", name: "Right now", target: "stare + gerundio", en: "ing", when: ["Adesso", "Now"],
         tip: "stare in the present, then -ando for -are verbs and -endo for the others: sto parlando, sto leggendo." },
+      { id: "was", name: "Was doing", target: "stavo + gerundio", en: "was", when: ["Alle otto", "At eight"],
+        tip: "stare in the imperfect, then -ando for -are verbs and -endo for the others: stavo parlando, stavo leggendo." },
+      { id: "had", name: "Had done", target: "trapassato prossimo", en: "had", when: ["Prima", "Before that"],
+        tip: "avere or essere in the imperfect, then the participle: avevo parlato, ero andato. After essere its ending goes with who: andato, andata, andati, andate." },
+      // one form for io, tu and lui, so the sentence says who
+      { id: "sub", name: "Subjunctive", target: "congiuntivo", en: "present", when: ["È possibile che", "It's possible that"],
+        lead: ["io", "tu", "lui", "noi", "voi", "loro"].map(who => `È possibile che ${who}`),
+        tip: "-are verbs take -i, -i, -i, -iamo, -iate, -ino; the others take -a, -a, -a, -iamo, -iate, -ano: parli, legga, dorma." },
+      { id: "subi", name: "If I did", target: "congiuntivo imperfetto", en: "ifdid",
+        lead: ["io", "tu", "lui", "noi", "voi", "loro"].map(who => `Se ${who}`),
+        tip: "Take parlavo, leggevo, dormivo and put -ssi, -ssi, -sse, -ssimo, -ste, -ssero in place of -vo: parlassi, leggessi, dormissi." },
     ],
   },
   tr: {
@@ -466,12 +516,15 @@ const LANGUAGES = {
 
 // had gone: the English form where it isn't the one of the past (went)
 const HAD = { go: "gone", come: "come", drink: "drunk", write: "written", speak: "spoken", give: "given", see: "seen", know: "known",
+  take: "taken", be: "been", "be able to": "been able to", "come back": "come back", "wake up": "woken up",
   swim: "swum", run: "run", "go out": "gone out", sing: "sung", eat: "eaten" };
 function build() {
   const languages = {};
   for (const [language, set] of Object.entries(LANGUAGES)) {
     const verbs = (language === "it" ? IT_VERBS : TR_VERBS).map(([lemma, en, rest, restEn, group, not = "", state = ""]) => {
       const skip = new Set(not.split(" "));
+      if (language === "it" && skip.has("progressive")) skip.add("was");
+      if (language === "it" && skip.has("past")) skip.add("had");
       const forms = {}, tips = {};
       for (const tense of set.tenses) {
         if (skip.has(tense.id) || skip.has(tense.of)) continue;
@@ -479,7 +532,7 @@ function build() {
         const tip = tense.kind ? "" : (language === "it" ? itTip : trTip)(lemma, group, tense.id);
         if (tip) tips[tense.id] = tip;
       }
-      const had = language === "tr" && HAD[en.split("/")[0]];
+      const had = HAD[en.split("/")[0]];
       return { lemma, gloss: GLOSS[lemma] || "to " + en.split("/")[0], en: en.split("/"), ...(had ? { had } : {}), rest, rest_en: restEn, group, ...(state ? { state: true } : {}), forms, tips };
     });
     languages[language] = { ...set, persons: set.persons.map(([target, english], i) => ({ key: PERSONS[i], target, en: english })), verbs };
@@ -491,7 +544,8 @@ function build() {
 const LESSON_TENSE = {
   it: { "indicative.present": "present", "indicative.passato_prossimo": "past", "indicative.imperfect": "imperfect",
     "indicative.future": "future", "conditional.present": "conditional", "imperative.present": "imperative",
-    "indicative.present_progressive": "progressive" },
+    "indicative.present_progressive": "progressive", "indicative.past_progressive": "was",
+    "indicative.trapassato_prossimo": "had", "subjunctive.present": "sub", "subjunctive.imperfect": "subi" },
   tr: { "indicative.present_continuous": "present", "indicative.past_definite": "past", "indicative.aorist": "aorist",
     "indicative.future": "future", "imperative.present": "command", "optative.present": "let", "potential.aorist": "can",
     "necessitative.present": "must", "indicative.evidential_past": "heard", "conditional.aorist": "if",

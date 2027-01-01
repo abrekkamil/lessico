@@ -11644,7 +11644,7 @@ function sentenceKit(lang, book, verbs, cards) {
     lemmas.get(surface).add(lemma);
   };
   const dict = book?.dict || {};
-  if (lang === "it") learnText("né sé dà dì là lì sì tè può più già giù ciò così cioè perché poiché affinché benché ed ad");
+  if (lang === "it") learnText("né sé dà dì là lì sì tè può più già giù ciò così cioè perché poiché affinché benché ed ad glielo gliela glieli gliele gliene gliel");
   for (const lemma of Object.keys(dict)) { learnText(lemma); link(low(lemma), lemma); }
   for (const t of book?.texts || []) {
     for (const [surface, lemma] of Object.entries(t.words || {})) { learnText(surface); link(low(surface), lemma); }
@@ -11657,7 +11657,9 @@ function sentenceKit(lang, book, verbs, cards) {
   for (const verb of verbs || []) for (const [tense, forms] of Object.entries(verb.forms)) forms.forEach((form, who) => {
     const last = low(form).split(" ");
     last.forEach(learn);
-    if (!form || last.length > 1 || tense === "imperative") return;
+    if (lang === "it" && tense === "past") for (const v of "aie") learn(last.at(-1).replace(/o$/, v));     // le ho fatte, sono fatti
+    // sia, parli, avesse stand after che or se, which the checks leave alone: io parli stays a mistake
+    if (!form || last.length > 1 || tense === "imperative" || (lang === "it" && /^subi?$/.test(tense))) return;
     if (!tenses.has(last[0])) tenses.set(last[0], []);
     tenses.get(last[0]).push({ verb, tense, who });
   });
@@ -11673,8 +11675,10 @@ function sentenceKit(lang, book, verbs, cards) {
       const f = a === "a" ? si.replace(/([cg])$/, stem.endsWith("i") ? "$1" : "$1h") + "er" : stem + a + "r";
       for (const x of ["o", a === "a" ? "a" : "e", a === "a" ? "ano" : "ono", a + "te", a + "vo", a + "vi", a + "va", a + "vamo", a + "vate", a + "vano",
         a === "a" ? "ando" : "endo", a + "re", ...["o", "a", "i", "e"].map(v => (a === "e" ? "ut" : a + "t") + v),
-        ...(a === "i" ? ["isco", "isci", "isce", "iscono"] : [])]) learn(stem + x);
-      for (const x of ["i", "iamo", "ino"]) learn(s2.replace(/i$/, "") + x);
+        ...(a === "i" ? ["isco", "isci", "isce", "iscono", "isca", "iscano"] : []), ...(a === "a" ? [] : ["a", "ano"]),
+        ...["ssi", "sse", "ssimo", "ste", "ssero"].map(x => a + x),                   // se parlassi, che legga
+        ...["mi", "ci", "lo", "la", "li", "le", "gli", "melo", "mela", "meli", "mele"].map(x => (a === "a" ? a : "i") + x)]) learn(stem + x);     // chiamami, passamelo
+      for (const x of ["i", "iamo", "iate", "ino"]) learn(s2.replace(/i$/, "") + x);
       if (a === "a") [stem + "o", s2.replace(/i$/, "") + "i", stem + "a", s2.replace(/i$/, "") + "iamo", stem + "ate", stem + "ano"]
         .forEach((form, who, present) => { if (!verbForms.has(form)) verbForms.set(form, { lemma, who, present }); });
       else for (const x of ["o", "i", "e", "iamo", a + "te", "ono", ...(a === "i" ? ["isco", "isci", "isce", "iscono"] : [])])
@@ -11933,7 +11937,9 @@ function italianNotes(kit, text, t, { fix, look, next }) {
   }
   // no verb at all: e for è, or one left out
   if (t.length > 2 && t.length < 12 && !/[!?:]/.test(text) && t.every((x, i) => kit.lemmas.has(x.w) || italianArticle(x.w) || /^\p{Lu}/u.test(x.raw)) &&
-      !t.some(x => kit.tenses.has(x.w) || kit.verbForms.has(x.w) || [...kit.lemmas.get(x.w) || []].some(l => /(?:^|[^d])verb$/.test(kit.pos(l))) || /^(?:è|c'|ecco)$/.test(x.w))) {
+      !t.some(x => kit.tenses.has(x.w) || kit.verbForms.has(x.w) || [...kit.lemmas.get(x.w) || []].some(l => /(?:^|[^d])verb$/.test(kit.pos(l))) || /^(?:è|c'|ecco)$/.test(x.w) ||
+        // Passamelo!, Chiamami!: a command with its small words
+        (kit.lang === "it" && x.first && !kit.lemmas.has(x.w) && /[ai](?:mi|ci|lo|la|li|le|gli|ne|me(?:lo|la|li|le|ne)|glie(?:lo|la|li|le))$/.test(x.w)))) {
     const like = k => t[k] && /^(?:molto|troppo|così|più|davvero|sempre|abbastanza)$/.test(t[k].w) ? like(k + 1) : t[k];
     const e = t.findIndex((x, i) => x.w === "e" && i && like(i + 1) && /^adjective$/.test(kit.pos([...kit.lemmas.get(like(i + 1).w) || []][0] || "")) && !/^adjective$/.test(kit.pos([...kit.lemmas.get(t[i - 1].w) || []][0] || "")));
     if (e > 0) fix(t[e].raw, "è", "with the accent it means <b>is</b>; e means and");
@@ -12032,7 +12038,7 @@ function wordsToUse(n = USE_WORDS) {
    everyday ones written for this), the grammar exercises and the texts. */
 const SAY_BEYOND = 99;                     // a form no lesson teaches
 // by the number of words: the lesson from which a sentence is not too long
-const SAY_LENGTH = { tr: [1, 1, 1, 4, 12, 22, 29, 33, 38, 40, 50, 57, 64], it: [1, 1, 1, 1, 5, 12, 22, 30, 42, 54] };
+const SAY_LENGTH = { tr: [1, 1, 1, 4, 12, 22, 29, 33, 38, 40, 50, 57, 64], it: [1, 1, 1, 1, 5, 12, 22, 30, 42, 49, 54, 60] };
 const sayLong = (lang, n) => SAY_LENGTH[lang]?.[n] || SAY_BEYOND;
 /* The learner's level as a lesson's number: the last one learned. Without
    lessons (or with few, as when Grammar is removed) the words met say it. */
@@ -12134,15 +12140,16 @@ function trWordNeed(kit, x) {
   return /^\p{Lu}/u.test(x.raw) ? { need: 1, lemma: "" } : { need: SAY_BEYOND, lemma: best?.lemma || w };
 }
 /* ---- Italian: each lesson says how its grammar shows in a text */
-const IT_VERB_LESSONS = new Set([8, 10, 13, 14, 15, 16, 17, 18, 21, 22, 23, 29, 30, 31, 33, 34, 35, 43, 44, 45, 46, 48]);
+const IT_VERB_LESSONS = new Set([8, 10, 13, 14, 15, 16, 17, 18, 21, 22, 23, 29, 30, 31, 33, 34, 35, 43, 44, 45, 46, 48,
+  52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63]);
 function itNeed(kit, text, words) {
   const book = books.it, t = { p: [[[text, ""]]], words };
   if (!book) return SAY_BEYOND;
   let need = 1;
   const seen = [];
   for (const entry of (grammarData.index?.topics || [])) {
-    // often and politeness are words, not forms; 32, 36 and 37 repeat others
-    if (entry.language !== "it" || !entry.reading || entry.reading.first || [9, 26, 32, 36, 37].includes(entry.sequence)) continue;
+    // often and politeness are words, not forms; 32, 36, 37 and 64 repeat others
+    if (entry.language !== "it" || !entry.reading || entry.reading.first || [9, 26, 32, 36, 37, 64].includes(entry.sequence)) continue;
     const hits = grammarHits(book, t, entry.reading).filter(([, , from]) => !(entry.sequence === 19 && /^per (?:favore|esempio)/.test(kit.low(text.slice(from)))));
     if (!hits.length) continue;
     need = Math.max(need, entry.sequence);
@@ -15557,7 +15564,7 @@ function settingsScreen() {
    Lessons are immutable JSON files. Progress belongs to the open collection,
    alongside its word and reading progress, so Italian and Turkish can never
    overwrite one another. */
-const GRAMMAR_ASSET_VERSION = 27;
+const GRAMMAR_ASSET_VERSION = 28;
 const grammarAsset = file => `grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const grammarData = { index: null, steps: null, builds: null, charts: null, topics: new Map() };
 let grammarRun = null;
@@ -15924,6 +15931,21 @@ const GRAMMAR_UNITS = {
     ["all-tenses", "All the tenses together", ["it.a1.present.irregular_common", "it.a2.past.avere_regular",
       "it.a2.past.essere", "it.a2.past.irregular_participles", "it.a2.past.contrast", "it.a2.future.forms_uses",
       "it.a2.conditional.polite", "it.a2.progressive.stare_gerund"]],
+    ["two-pronouns", "Glielo, ci and ne", ["it.a2.objects.indirect_clitics", "it.b1.clitics.combined", "it.b1.ci.basic",
+      "it.b1.ne.basic"]],
+    ["before-during", "Before and during: avevo mangiato, stavo mangiando", ["it.a2.past.contrast",
+      "it.b1.past.object_agreement", "it.b1.trapassato", "it.b1.gerund.stavo_per"]],
+    ["joining", "Joining verbs: a, di, prima di, dopo, senza", ["it.b1.gerund.stavo_per", "it.b1.infinitive.a_di",
+      "it.b1.infinitive.clauses"]],
+    ["it-is-done", "It is done, people do it, he says that", ["it.b1.passive.basic", "it.b1.si.impersonal_passive",
+      "it.b1.reported_speech.basic"]],
+    ["subjunctive", "The subjunctive: che sia, che avesse", ["it.b1.subjunctive.present_forms",
+      "it.b1.subjunctive.present_uses", "it.b1.subjunctive.imperfect"]],
+    ["if-maybe", "If and maybe: se vieni, se avessi, sarà", ["it.b1.future.probability", "it.b1.subjunctive.imperfect",
+      "it.b1.conditionals.real_possible"]],
+    ["all-forms", "Every verb form together", ["it.a2.past.contrast", "it.a2.conditional.polite", "it.b1.trapassato",
+      "it.b1.gerund.stavo_per", "it.b1.passive.basic", "it.b1.subjunctive.present_forms", "it.b1.subjunctive.imperfect",
+      "it.b1.conditionals.real_possible"]],
   ],
   tr: [
     ["harmony", "Vowel harmony and plurals", ["tr.a1.sounds.vowels", "tr.a1.harmony.major", "tr.a1.harmony.minor",
@@ -16467,6 +16489,10 @@ function grammarHits(book, t, spec) {
       toks.forEach((tok, k) => {
         const found = grammarChainAt(book, t, spec.chain, toks, k, sentence);
         if (!found) return;
+        // sto leggendo is not a leggendo on its own, nor is si era fatto a passive
+        let b = k - 1;
+        while (spec.not_after && IT_AUX_ADVERBS.has(toks[b]?.low)) b--;
+        if (spec.not_after?.includes(toks[b]?.low)) return;
         const next = toks.find(other => other.at >= found[1]);
         if (!spec.not_next?.includes(next?.low)) hits.push([i, j, ...found]);
       });
@@ -17109,8 +17135,8 @@ const GRAMMAR_ENGLISH_LABELS = new Set(["the", "and", "or", "is", "are", "it", "
   "masculine", "feminine", "gender", "word", "words", "label", "dictionary", "count", "syllables", "read",
   "choose", "because", "not", "of", "to", "with", "for", "s", "some", "this", "bread", "she", "did", "now",
   "usually", "tomorrow", "something", "once", "drink", "reading", "working"]);
-// the Italian names of the tenses, which the A2 lessons give in brackets
-const GRAMMAR_TENSE_NAMES = ["passato", "prossimo", "imperfetto", "futuro", "condizionale"];
+// the Italian names of the tenses, which the A2 and B1 lessons give in brackets
+const GRAMMAR_TENSE_NAMES = ["passato", "prossimo", "imperfetto", "futuro", "condizionale", "trapassato", "congiuntivo"];
 const GRAMMAR_LETTERS = { tr: /[çğıöşüâîûÇĞİÖŞÜ]/u, it: /[àèéìòùÀÈÉÌÒÙ]/u };
 const GRAMMAR_TOKEN = /-[\p{L}\p{M}()]+|[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*['’]?/gu;
 const grammarLexicons = new WeakMap();
@@ -17152,10 +17178,12 @@ function grammarLexicon(topic) {
   for (const table of topic.lesson?.form_tables || [])
     for (const row of table.rows || []) for (const column of table.speak_columns || []) add(row[column], true);
   // an option counts when most of its words are already known, or when it
-  // has no English in it: bu, şu, contente count, “It is masculine.” does not
+  // has no English in it: bu, şu, contente count, “It is masculine.” does not;
+  // an English meaning in “quotes” never counts: “We had dinner.”
   for (const exercise of topic.exercises || []) {
     if (exercise.type !== "multiple_choice") continue;
     for (const option of exercise.options || []) {
+      if (lang === "it" && /^“[^”]*”$/u.test(option.text.trim())) continue;
       const list = split(option.text);
       if (list.length && (list.filter(word => words.has(word)).length * 2 >= list.length ||
         !list.some(word => GRAMMAR_ENGLISH_LABELS.has(word)))) add(option.text, true);
@@ -17209,6 +17237,10 @@ function grammarMarkWords(text, lexicon, { bad = false, pattern = false, keys = 
     if (/['’]$/u.test(word) && !(lexicon.lang === "it" && grammarWordKind(lexicon, word) === 2)) word = word.slice(0, -1);
     if (/['’]s$/u.test(word) && grammarWordKind(lexicon, word.slice(0, -2))) word = word.slice(0, -2);
     return { word, at, end: at + word.length, kind: grammarWordKind(lexicon, word) };
+  });
+  // me lo, me la: before these small words me is Italian
+  if (lexicon.lang === "it") tokens.forEach((token, i) => {
+    if (token.kind === 1 && /^me$/iu.test(token.word) && /^(?:l[oaie]|ne)$/u.test(tokens[i + 1]?.word || "") && text.slice(token.end, tokens[i + 1].at) === " ") token.kind = 2;
   });
   // a Turkish word shown in its parts (aç-ıl-dı, bekle-t) is one word; first-person is English
   for (let i = 0; lexicon.lang === "tr" && i < tokens.length; i++) {
@@ -19614,7 +19646,7 @@ const conjPeople = (set, tense, i) => tense.people ? tense.people[i] : [set.pers
 // the rule for this verb, or else the tense's
 const conjTip = ({ verb, tense }) => verb.tips[tense.id] || tense.tip;
 // the time word of the tense; know, want and the like go without
-const conjWhen = ({ verb, tense }) => !verb.state && tense.when || null;
+const conjWhen = ({ verb, tense }) => (tense.lead || !verb.state) && tense.when || null;
 function conjFold(text, lang) {
   return String(text || "").normalize("NFC").replace(/[‘’ʼ`´]/gu, "'").toLocaleLowerCase(lang === "tr" ? "tr-TR" : "it-IT")
     .replace(/[.!?…]+/gu, " ").trim().replace(/\s+/gu, " ");
@@ -19655,6 +19687,7 @@ function conjEnglish(set, { verb, tense, i }) {
   const kind = tense.en === "ing" && verb.state ? "present" : tense.en;
   if (kind === "command") return no ? `don't ${base}` : i === 3 ? `let's ${base}` : base;
   if (kind === "let") return yes || no ? `${i ? "let's" : "let me"} ${no ? "not " : ""}${base}` : `shall ${who} ${base}`;
+  if (kind === "ifdid") return `if ${who} ${isBe ? "were" + tail : past}`;
   if (kind === "if") return `if ${who} ${no ? `${does} not ${base}` : he ? third : base}`;
   if (kind === "used") return `${who} used to ${base}`;
   // -ecekti, -meliydi, -mişti, -seydi, -iyordu
@@ -19681,7 +19714,8 @@ function conjEnglishLine(set, item) {
 const conjEnd = tense => tense.en === "command" ? "!" : /^if/u.test(tense.en) ? "…" : tense.kind === "question" ? "?" : ".";
 // the sentence around the form: Italian puts the rest after the verb, Turkish before it
 function conjAround(lang, item) {
-  const { verb, tense } = item, when = conjWhen(item)?.[0] || "";
+  // "È possibile che tu …": a lead has its person, for forms that three people share
+  const { verb, tense } = item, when = tense.lead?.[item.i] || conjWhen(item)?.[0] || "";
   const rest = lang === "tr" ? [when, verb.rest] : [when];
   return { before: rest.filter(Boolean).map(part => part + " ").join(""),
     after: (lang === "tr" || !verb.rest ? "" : " " + verb.rest) + conjEnd(tense) };

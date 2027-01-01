@@ -1,0 +1,2695 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": true,
+    "required_form_keys": [
+      "indicative.future.3sg.affirmative",
+      "indicative.future.3pl.affirmative",
+      "indicative.present.3pl.affirmative",
+      "indicative.future.2pl.affirmative"
+    ],
+    "verbs": [
+      {
+        "id": "it:essere",
+        "lemma": "essere",
+        "meaning_en": "to be",
+        "regularity": "checked",
+        "auxiliary": "essere",
+        "governed_cases_or_prepositions": [],
+        "forms": [
+          {
+            "form_key": "indicative.future.1sg.affirmative",
+            "surface": "sarò",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 1,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.future.2sg.affirmative",
+            "surface": "sarai",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 2,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.future.3sg.affirmative",
+            "surface": "sarà",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 3,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.future.1pl.affirmative",
+            "surface": "saremo",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 1,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.future.2pl.affirmative",
+            "surface": "sarete",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 2,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.future.3pl.affirmative",
+            "surface": "saranno",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 3,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          }
+        ]
+      },
+      {
+        "id": "it:avere",
+        "lemma": "avere",
+        "meaning_en": "to have",
+        "regularity": "checked",
+        "auxiliary": "avere",
+        "governed_cases_or_prepositions": [],
+        "forms": [
+          {
+            "form_key": "indicative.future.1sg.affirmative",
+            "surface": "avrò",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 1,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.future.2sg.affirmative",
+            "surface": "avrai",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 2,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.future.3sg.affirmative",
+            "surface": "avrà",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 3,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.future.1pl.affirmative",
+            "surface": "avremo",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 1,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.future.2pl.affirmative",
+            "surface": "avrete",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 2,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.future.3pl.affirmative",
+            "surface": "avranno",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "future",
+              "person": 3,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.b1.future.probability",
+    "cefr": "B1",
+    "sequence": 55,
+    "module_id": "it.b1.future_conditional",
+    "title_target": "Sarà stanco, saranno le otto",
+    "title_en": "He must be tired: the future for a guess",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.a2.future.forms_uses"
+    ],
+    "learning_objectives": [
+      "Make a guess about now: sarà a casa, avrà vent'anni.",
+      "Ask yourself a question: che ore saranno?",
+      "Tell a guess from a plan: domani sarà a Roma.",
+      "Guess about what happened: avrà perso il treno."
+    ],
+    "scope_included": [
+      "the future for a guess about now",
+      "sarà, saranno, avrà, avranno, costerà, dormirà",
+      "questions: dove sarà?, chi sarà?",
+      "avrà mangiato, sarà partito"
+    ],
+    "scope_excluded": [
+      "the future perfect for a later time: quando avrò finito",
+      "dovere for a guess: deve essere stanco"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.b1.future.probability.skill.guess",
+      "description_en": "Use the future for a guess about now.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.b1.future.probability.skill.ask",
+      "description_en": "Ask yourself a question with the future.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.b1.future.probability.skill.plan",
+      "description_en": "Tell a guess from a plan or a fact.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.b1.future.probability.skill.past",
+      "description_en": "Guess about what happened with avrà and sarà + participle.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.b1.future.probability.skill.prod",
+      "description_en": "Make guesses about people and things.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.b1.future.probability.step.01",
+      "title_en": "A guess about now",
+      "explanation_en": "Sarà a casa is “he must be at home”; è a casa is “he is at home”. The future shows that you are guessing.",
+      "example_ids": [
+        "it.b1.future.probability.example.01",
+        "it.b1.future.probability.example.02",
+        "it.b1.future.probability.example.03",
+        "it.b1.future.probability.example.04"
+      ],
+      "exercise_ids": [
+        "it.b1.future.probability.exercise.01",
+        "it.b1.future.probability.exercise.02"
+      ]
+    },
+    {
+      "id": "it.b1.future.probability.step.02",
+      "title_en": "I wonder …",
+      "explanation_en": "In a question the future is “I wonder”: dove sarà Anna?, che ore saranno?",
+      "example_ids": [
+        "it.b1.future.probability.example.05",
+        "it.b1.future.probability.example.06"
+      ],
+      "exercise_ids": [
+        "it.b1.future.probability.exercise.03",
+        "it.b1.future.probability.exercise.04"
+      ]
+    },
+    {
+      "id": "it.b1.future.probability.step.03",
+      "title_en": "Guess, or plan?",
+      "explanation_en": "Domani sarà a Roma is a plan or a forecast. Adesso sarà a Roma is a guess.",
+      "example_ids": [
+        "it.b1.future.probability.example.07",
+        "it.b1.future.probability.example.08"
+      ],
+      "exercise_ids": [
+        "it.b1.future.probability.exercise.05",
+        "it.b1.future.probability.exercise.06"
+      ]
+    },
+    {
+      "id": "it.b1.future.probability.step.04",
+      "title_en": "A guess about what happened",
+      "explanation_en": "Avrà or sarà + participle: avrà dimenticato, sarà partito. “He must have forgotten, he must have left.”",
+      "example_ids": [
+        "it.b1.future.probability.example.09",
+        "it.b1.future.probability.example.10"
+      ],
+      "exercise_ids": [
+        "it.b1.future.probability.exercise.07",
+        "it.b1.future.probability.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Marco isn't here. Where is he? You don't know, but you can guess: sarà a casa, “he must be at home”, “he's probably at home”. Italian uses the future for a guess about now. The forms are the ones you know: sarà, avrà, costerà, dormirà. Words like ora or adesso show that it isn't about tomorrow. For a guess about what happened, use avrà or sarà and the participle: avrà perso il treno, “he must have missed the train”.",
+    "rule_blocks": [
+      {
+        "id": "it.b1.future.probability.rule.01",
+        "heading_en": "A guess about now",
+        "explanation_en": "English uses must, probably, I suppose. Italian only changes the verb: ha vent'anni (I know), avrà vent'anni (I guess). It goes well with hours, ages, prices: saranno le otto, costerà cento euro.",
+        "example_ids": [
+          "it.b1.future.probability.example.01",
+          "it.b1.future.probability.example.02",
+          "it.b1.future.probability.example.03",
+          "it.b1.future.probability.example.04"
+        ],
+        "pattern": "sarà, avrà, costerà … = must be, probably",
+        "usage_notes_en": [
+          "With an hour: sarà l'una, saranno le due."
+        ],
+        "common_errors_en": [
+          "Deve sarà a casa: one verb is enough: sarà a casa."
+        ]
+      },
+      {
+        "id": "it.b1.future.probability.rule.02",
+        "heading_en": "I wonder …",
+        "explanation_en": "You don't expect an answer; you ask yourself. Chi sarà? is what Italians say when the phone rings or somebody is at the door.",
+        "example_ids": [
+          "it.b1.future.probability.example.05",
+          "it.b1.future.probability.example.06"
+        ],
+        "pattern": "dove, chi, che ore + sarà, saranno …?",
+        "usage_notes_en": [
+          "Anna non risponde: dove sarà?"
+        ],
+        "common_errors_en": [
+          "Mi chiedo dove sarà? is not needed: dove sarà? already says “I wonder”."
+        ]
+      },
+      {
+        "id": "it.b1.future.probability.rule.03",
+        "heading_en": "Guess, or plan?",
+        "explanation_en": "Look for the time: domani, stasera, l'anno prossimo → the real future; ora, adesso, a quest'ora → a guess. If you know it, use the present: è a Roma.",
+        "example_ids": [
+          "it.b1.future.probability.example.07",
+          "it.b1.future.probability.example.08"
+        ],
+        "pattern": "adesso + sarà = guess · domani + sarà = future",
+        "usage_notes_en": [
+          "Forse è a casa says almost the same as sarà a casa."
+        ],
+        "common_errors_en": [
+          "Ho guardato l'orologio: saranno le otto: if you looked, you know it: sono le otto."
+        ]
+      },
+      {
+        "id": "it.b1.future.probability.rule.04",
+        "heading_en": "A guess about what happened",
+        "explanation_en": "Avere or essere as always: ha mangiato → avrà mangiato; è uscita → sarà uscita. With essere the ending goes with who.",
+        "example_ids": [
+          "it.b1.future.probability.example.09",
+          "it.b1.future.probability.example.10"
+        ],
+        "pattern": "avrà, avranno + participle · sarà, saranno + participle -o, a, i, e",
+        "usage_notes_en": [
+          "Non avrà sentito il telefono: “he probably didn't hear the phone”."
+        ],
+        "common_errors_en": [
+          "Avrà partito: partire takes essere: sarà partito."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.b1.future.probability.table.01",
+        "title_en": "I know, or I guess",
+        "columns": [
+          "I know it",
+          "I guess it",
+          "English"
+        ],
+        "rows": [
+          [
+            "È a casa.",
+            "Sarà a casa.",
+            "He must be at home."
+          ],
+          [
+            "Ha vent'anni.",
+            "Avrà vent'anni.",
+            "She's probably twenty."
+          ],
+          [
+            "Sono le otto.",
+            "Saranno le otto.",
+            "It must be eight."
+          ],
+          [
+            "Costa molto.",
+            "Costerà molto.",
+            "It probably costs a lot."
+          ],
+          [
+            "Ha perso il treno.",
+            "Avrà perso il treno.",
+            "He must have missed the train."
+          ]
+        ],
+        "speak_columns": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "it.b1.future.probability.table.02",
+        "title_en": "Sarà and avrà",
+        "columns": [
+          "Person",
+          "essere",
+          "avere"
+        ],
+        "rows": [
+          [
+            "io",
+            "sarò",
+            "avrò"
+          ],
+          [
+            "tu",
+            "sarai",
+            "avrai"
+          ],
+          [
+            "lui / lei",
+            "sarà",
+            "avrà"
+          ],
+          [
+            "noi",
+            "saremo",
+            "avremo"
+          ],
+          [
+            "voi",
+            "sarete",
+            "avrete"
+          ],
+          [
+            "loro",
+            "saranno",
+            "avranno"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.b1.future.probability.context.01",
+      "type": "dialogue",
+      "setting_en": "The doorbell rings late in the evening.",
+      "lines": [
+        {
+          "speaker": "Anna",
+          "target": "Chi sarà a quest'ora?",
+          "translation_en": "Who can that be at this hour?"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Sarà la vicina. Avrà bisogno di qualcosa.",
+          "translation_en": "It must be the neighbour. She probably needs something."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Ma che ore sono?",
+          "translation_en": "But what time is it?"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Non lo so, saranno le dieci.",
+          "translation_en": "I don't know, it must be ten."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Allora sarà Luca: avrà dimenticato le chiavi!",
+          "translation_en": "Then it must be Luca: he must have forgotten his keys!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "chi",
+          "essere",
+          "a",
+          "questo",
+          "ora",
+          "la",
+          "vicina",
+          "avere",
+          "ho bisogno di...",
+          "da",
+          "qualcosa",
+          "ma",
+          "non fa niente",
+          "lo",
+          "sapere",
+          "dieci",
+          "allora",
+          "dimenticare",
+          "chiave"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.context.02",
+      "type": "narrative",
+      "setting_en": "Giulia looks at the people on the train.",
+      "lines": [
+        {
+          "speaker": "Giulia",
+          "target": "Quella signora avrà ottant'anni, ma ha due valigie.",
+          "translation_en": "That lady must be eighty, but she has two suitcases."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Andrà a trovare i nipoti.",
+          "translation_en": "She's probably going to see her grandchildren."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Il ragazzo vicino a lei dorme: sarà molto stanco.",
+          "translation_en": "The boy next to her is asleep: he must be very tired."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Non avrà dormito stanotte!",
+          "translation_en": "He probably didn't sleep last night!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quella",
+          "signora",
+          "avere",
+          "anno",
+          "ma",
+          "due",
+          "valigia",
+          "andare",
+          "a",
+          "trovare",
+          "i",
+          "nipote",
+          "il",
+          "ragazzo",
+          "vicino",
+          "lei",
+          "dormire",
+          "essere",
+          "molto",
+          "stanco",
+          "non fa niente",
+          "stanotte"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.b1.future.probability.example.01",
+      "target": "Marco non risponde: sarà in riunione.",
+      "translation_en": "Marco isn't answering: he must be in a meeting.",
+      "note_en": "I'm guessing: sarà.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "è in riunione"
+          ],
+          "label_en": "He is in a meeting: I know it."
+        },
+        {
+          "parts": [
+            "sarà",
+            "in riunione"
+          ],
+          "label_en": "He must be in a meeting: I guess."
+        },
+        {
+          "parts": [
+            "non risponde",
+            "sarà in riunione"
+          ],
+          "label_en": "That is why he isn't answering."
+        },
+        {
+          "parts": [
+            "Marco non risponde: sarà in riunione."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "rispondere",
+          "essere",
+          "in",
+          "riunione"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.example.02",
+      "target": "Fuori è buio: saranno le otto.",
+      "translation_en": "It's dark outside: it must be eight.",
+      "note_en": "Le otto: saranno.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3pl.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "sono le otto"
+          ],
+          "label_en": "It's eight: I know it."
+        },
+        {
+          "parts": [
+            "saranno",
+            "le otto"
+          ],
+          "label_en": "It must be eight: I guess."
+        },
+        {
+          "parts": [
+            "è buio",
+            "saranno le otto"
+          ],
+          "label_en": "I see that it's dark, so I guess."
+        },
+        {
+          "parts": [
+            "Fuori è buio: saranno le otto."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "fuori",
+          "essere",
+          "lo",
+          "otto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.example.03",
+      "target": "Quel ragazzo avrà vent'anni.",
+      "translation_en": "That boy must be twenty.",
+      "note_en": "An age: avere. A guess: avrà.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:avere"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "ha vent'anni"
+          ],
+          "label_en": "He is twenty."
+        },
+        {
+          "parts": [
+            "avrà",
+            "vent'anni"
+          ],
+          "label_en": "He must be twenty."
+        },
+        {
+          "parts": [
+            "quel ragazzo",
+            "avrà vent'anni"
+          ],
+          "label_en": "That boy must be twenty."
+        },
+        {
+          "parts": [
+            "Quel ragazzo avrà vent'anni."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quello",
+          "ragazzo",
+          "avere",
+          "anno"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.example.04",
+      "target": "Questa borsa è bella, ma costerà molto.",
+      "translation_en": "This bag is beautiful, but it probably costs a lot.",
+      "note_en": "I haven't seen the price: costerà.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:costare"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "costa molto"
+          ],
+          "label_en": "It costs a lot."
+        },
+        {
+          "parts": [
+            "costerà",
+            "molto"
+          ],
+          "label_en": "It probably costs a lot."
+        },
+        {
+          "parts": [
+            "ma",
+            "costerà molto"
+          ],
+          "label_en": "But it probably costs a lot."
+        },
+        {
+          "parts": [
+            "Questa borsa è bella, ma costerà molto."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questa",
+          "borsa",
+          "essere",
+          "bello",
+          "ma",
+          "costare",
+          "molto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.example.05",
+      "target": "Non trovo gli occhiali: dove saranno?",
+      "translation_en": "I can't find my glasses: I wonder where they are.",
+      "note_en": "You ask yourself: dove saranno?",
+      "skill_ids": [
+        "it.b1.future.probability.skill.ask"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3pl.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "dove sono"
+          ],
+          "label_en": "Where are they?"
+        },
+        {
+          "parts": [
+            "dove",
+            "saranno"
+          ],
+          "label_en": "I wonder where they are."
+        },
+        {
+          "parts": [
+            "non trovo",
+            "gli occhiali"
+          ],
+          "label_en": "So I ask myself."
+        },
+        {
+          "parts": [
+            "Non trovo gli occhiali: dove saranno?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "trovare",
+          "gli",
+          "occhiali",
+          "dove",
+          "essere"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.example.06",
+      "target": "Suona il telefono: chi sarà?",
+      "translation_en": "The phone is ringing: I wonder who it is.",
+      "note_en": "Chi sarà? You don't know.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.ask"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "chi è"
+          ],
+          "label_en": "Who is it?"
+        },
+        {
+          "parts": [
+            "chi",
+            "sarà"
+          ],
+          "label_en": "I wonder who it is."
+        },
+        {
+          "parts": [
+            "suona",
+            "il telefono"
+          ],
+          "label_en": "The phone is ringing."
+        },
+        {
+          "parts": [
+            "Suona il telefono: chi sarà?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "suonare",
+          "il",
+          "telefono",
+          "chi",
+          "essere"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.example.07",
+      "target": "A quest'ora i bambini dormiranno già.",
+      "translation_en": "At this hour the children are probably asleep already.",
+      "note_en": "About now, so it's a guess.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.plan"
+      ],
+      "verb_ids": [
+        "it:dormire"
+      ],
+      "form_keys": [
+        "indicative.future.3pl.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "i bambini dormono"
+          ],
+          "label_en": "The children are asleep."
+        },
+        {
+          "parts": [
+            "i bambini",
+            "dormiranno"
+          ],
+          "label_en": "They're probably asleep."
+        },
+        {
+          "parts": [
+            "a quest'ora",
+            "dormiranno"
+          ],
+          "label_en": "At this hour: about now."
+        },
+        {
+          "parts": [
+            "A quest'ora i bambini dormiranno già."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a",
+          "questo",
+          "ora",
+          "i",
+          "bambino",
+          "dormire",
+          "già"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.example.08",
+      "target": "Domani sarà una bella giornata.",
+      "translation_en": "Tomorrow will be a beautiful day.",
+      "note_en": "Domani: the real future, not a guess about now.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.plan"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "domani"
+          ],
+          "label_en": "Tomorrow: the real future."
+        },
+        {
+          "parts": [
+            "sarà",
+            "una bella giornata"
+          ],
+          "label_en": "It will be a beautiful day."
+        },
+        {
+          "parts": [
+            "domani",
+            "sarà"
+          ],
+          "label_en": "Tomorrow it will be …"
+        },
+        {
+          "parts": [
+            "Domani sarà una bella giornata."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "domani",
+          "essere",
+          "una",
+          "bello",
+          "giornata"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.example.09",
+      "target": "Luca è in ritardo: avrà perso l'autobus.",
+      "translation_en": "Luca is late: he must have missed the bus.",
+      "note_en": "A guess about before: avrà + perso.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "ha perso l'autobus"
+          ],
+          "label_en": "He missed the bus."
+        },
+        {
+          "parts": [
+            "avrà",
+            "perso"
+          ],
+          "label_en": "He must have missed it."
+        },
+        {
+          "parts": [
+            "è in ritardo",
+            "avrà perso l'autobus"
+          ],
+          "label_en": "That is why he's late."
+        },
+        {
+          "parts": [
+            "Luca è in ritardo: avrà perso l'autobus."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "in",
+          "il treno è in ritardo",
+          "avere",
+          "perdere",
+          "l'",
+          "autobus"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.example.10",
+      "target": "Anna non è in ufficio: sarà già uscita.",
+      "translation_en": "Anna isn't at the office: she must have left already.",
+      "note_en": "Uscire takes essere: sarà uscita.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "è uscita"
+          ],
+          "label_en": "She went out."
+        },
+        {
+          "parts": [
+            "sarà",
+            "uscita"
+          ],
+          "label_en": "She must have gone out."
+        },
+        {
+          "parts": [
+            "sarà",
+            "già",
+            "uscita"
+          ],
+          "label_en": "She must have left already."
+        },
+        {
+          "parts": [
+            "Anna non è in ufficio: sarà già uscita."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "essere",
+          "in",
+          "ufficio",
+          "già",
+          "uscita"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.b1.future.probability.exercise.01",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "You are guessing. Complete “Sara must be tired.” with essere in the future.",
+      "context_target": "essere · Sara",
+      "prompt_target": "Sara ha lavorato molto: ___ stanca.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "sarà"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the future, for lei.",
+        "Essere makes sar-."
+      ],
+      "feedback_correct_en": "A guess: sarà stanca.",
+      "feedback_wrong_en": "Look again at the form. A guess: sarà stanca.",
+      "explanation_en": "A guess: sarà stanca.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "avere",
+          "lavorare",
+          "molto",
+          "essere",
+          "stanco"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "You are guessing. Complete “That car must cost thirty thousand euros.”",
+      "context_target": "costare",
+      "prompt_target": "Quella macchina ___ trentamila euro.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b1.future.probability.exercise.02.option.01",
+          "text": "costerà",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "A guess about now: the future."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.02.option.02",
+          "text": "costava",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is the past."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.02.option.03",
+          "text": "costerebbe",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “it would cost”."
+        }
+      ],
+      "accepted_answers": [
+        "costerà"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A guess about now.",
+        "The future of costare."
+      ],
+      "feedback_correct_en": "A guess: costerà.",
+      "feedback_wrong_en": "Look again at the form. A guess: costerà.",
+      "explanation_en": "A guess: costerà.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:costare"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "quella",
+          "macchina",
+          "costare",
+          "euro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.03",
+      "type": "conjugate",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "You ask yourself. Complete “I wonder what time it is.” with essere in the future.",
+      "context_target": "essere · le ore",
+      "prompt_target": "Che ore ___?",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "saranno"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Le ore: more than one.",
+        "Essere makes sar- in the future."
+      ],
+      "feedback_correct_en": "You ask yourself: che ore saranno?",
+      "feedback_wrong_en": "Look again at the form. You ask yourself: che ore saranno?",
+      "explanation_en": "You ask yourself: che ore saranno?",
+      "skill_ids": [
+        "it.b1.future.probability.skill.ask"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "chi",
+          "ora",
+          "essere",
+          "lo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "What does this question mean?",
+      "context_target": "",
+      "prompt_target": "Dove sarà Paolo adesso?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b1.future.probability.exercise.04.option.01",
+          "text": "“Where will Paolo go?”",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Adesso is now."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.04.option.02",
+          "text": "“Where was Paolo?”",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Sarà isn't the past."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.04.option.03",
+          "text": "“I wonder where Paolo is.”",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "About now: a guess."
+        }
+      ],
+      "accepted_answers": [
+        "“I wonder where Paolo is.”"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at adesso.",
+        "Is it about tomorrow?"
+      ],
+      "feedback_correct_en": "About now: I wonder where he is.",
+      "feedback_wrong_en": "Look again at the form. About now: I wonder where he is.",
+      "explanation_en": "About now: I wonder where he is.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.ask"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "dove",
+          "essere",
+          "adesso"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.05",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Which sentence is a guess?",
+      "context_target": "",
+      "prompt_target": "Giulia è partita stamattina.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b1.future.probability.exercise.05.option.01",
+          "text": "Domani sarà a Parigi.",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Domani: that is the real future."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.05.option.02",
+          "text": "È a Parigi: l'ho chiamata.",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "You know it."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.05.option.03",
+          "text": "A quest'ora sarà a Parigi.",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "About now: a guess."
+        }
+      ],
+      "accepted_answers": [
+        "A quest'ora sarà a Parigi."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A guess is about now.",
+        "Look at the time words."
+      ],
+      "feedback_correct_en": "A quest'ora + the future: a guess.",
+      "feedback_wrong_en": "Look again at the form. A quest'ora + the future: a guess.",
+      "explanation_en": "A quest'ora + the future: a guess.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.plan"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "partire",
+          "stamattina"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "You have just looked at your watch. What do you say?",
+      "context_target": "",
+      "prompt_target": "Che ore sono? – ___ le nove.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b1.future.probability.exercise.06.option.01",
+          "text": "Saranno",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "You looked: you needn't guess."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.06.option.02",
+          "text": "Sono",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "You know it: the present."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.06.option.03",
+          "text": "Sarà",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Le nove: more than one."
+        }
+      ],
+      "accepted_answers": [
+        "Sono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Do you know it, or do you guess?",
+        "You looked at your watch."
+      ],
+      "feedback_correct_en": "You know it: sono le nove.",
+      "feedback_wrong_en": "Look again at the form. You know it: sono le nove.",
+      "explanation_en": "You know it: sono le nove.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.plan"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "chi",
+          "ora",
+          "essere",
+          "lo",
+          "nove"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "You are guessing about what happened. Complete “Marco must have forgotten.” with avere in the future.",
+      "context_target": "ha dimenticato → …",
+      "prompt_target": "Marco non è qui: ___ dimenticato.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "avrà"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Change ha to the future.",
+        "Avere makes avr-."
+      ],
+      "feedback_correct_en": "Ha → avrà dimenticato.",
+      "feedback_wrong_en": "Look again at the form. Ha → avrà dimenticato.",
+      "explanation_en": "Ha → avrà dimenticato.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.past"
+      ],
+      "verb_ids": [
+        "it:avere"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "essere",
+          "qui",
+          "avere",
+          "dimenticare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My parents aren't answering: they must have gone to bed.”",
+      "context_target": "andare · i miei genitori",
+      "prompt_target": "I miei genitori non rispondono: ___ a letto.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b1.future.probability.exercise.08.option.01",
+          "text": "saranno andati",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Essere, and -i."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.08.option.02",
+          "text": "avranno andato",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Andare takes essere."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.08.option.03",
+          "text": "saranno andato",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "More than one person: -i."
+        }
+      ],
+      "accepted_answers": [
+        "saranno andati"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Andare takes essere.",
+        "More than one person: which ending?"
+      ],
+      "feedback_correct_en": "Andare: saranno andati.",
+      "feedback_wrong_en": "Look again at the form. Andare: saranno andati.",
+      "explanation_en": "Andare: saranno andati.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "mio",
+          "genitore",
+          "non fa niente",
+          "rispondere",
+          "essere",
+          "andare",
+          "a",
+          "letto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.09",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "You are guessing. Complete “Your grandparents must be eighty.” with avere in the future.",
+      "context_target": "avere · i tuoi nonni",
+      "prompt_target": "I tuoi nonni ___ ottant'anni.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "avranno"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the future, for loro.",
+        "Avere makes avr-."
+      ],
+      "feedback_correct_en": "An age, a guess: avranno.",
+      "feedback_wrong_en": "Look again at the form. An age, a guess: avranno.",
+      "explanation_en": "An age, a guess: avranno.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:avere"
+      ],
+      "form_keys": [
+        "indicative.future.3pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "tuo",
+          "nonno",
+          "avere",
+          "anno"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "You are guessing. Complete “There must be a hundred people here!”",
+      "context_target": "ci sono → …",
+      "prompt_target": "Quanta gente! ___ cento persone!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b1.future.probability.exercise.10.option.01",
+          "text": "Ci sarà",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "A hundred people are more than one."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.10.option.02",
+          "text": "Ci saranno",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Ci sono becomes ci saranno."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.10.option.03",
+          "text": "Ci sarebbero",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “there would be”."
+        }
+      ],
+      "accepted_answers": [
+        "Ci saranno"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Ci sono, in the future.",
+        "A hundred: more than one."
+      ],
+      "feedback_correct_en": "Ci sono → ci saranno.",
+      "feedback_wrong_en": "Look again at the form. Ci sono → ci saranno.",
+      "explanation_en": "Ci sono → ci saranno.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3pl.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "gente",
+          "ci",
+          "essere",
+          "cento",
+          "persona"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.11",
+      "type": "conjugate",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "You ask yourself. Complete “I wonder what Anna is doing.” with fare in the future.",
+      "context_target": "fare · Anna",
+      "prompt_target": "Che cosa ___ Anna adesso?",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "farà"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the future, for lei.",
+        "Fare makes far-."
+      ],
+      "feedback_correct_en": "You ask yourself: farà.",
+      "feedback_wrong_en": "Look again at the form. You ask yourself: farà.",
+      "explanation_en": "You ask yourself: farà.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.ask"
+      ],
+      "verb_ids": [
+        "it:fare"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "chi",
+          "cosa",
+          "fare",
+          "adesso"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Is it a plan or a guess?",
+      "context_target": "",
+      "prompt_target": "L'anno prossimo avremo una casa nuova.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b1.future.probability.exercise.12.option.01",
+          "text": "“a guess about now”",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "L'anno prossimo isn't now."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.12.option.02",
+          "text": "“a guess about the past”",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "There is no participle."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.12.option.03",
+          "text": "“a plan”",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Next year: the real future."
+        }
+      ],
+      "accepted_answers": [
+        "“a plan”"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the time words.",
+        "L'anno prossimo."
+      ],
+      "feedback_correct_en": "Next year: the real future.",
+      "feedback_wrong_en": "Look again at the form. Next year: the real future.",
+      "explanation_en": "Next year: the real future.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.plan"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "l'",
+          "anno",
+          "prossimo",
+          "avere",
+          "una",
+          "casa",
+          "nuovo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.13",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "You aren't sure. Change the verb to the future and write the whole sentence.",
+      "context_target": "è → …",
+      "prompt_target": "La chiave è in macchina.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "La chiave sarà in macchina."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Only the verb changes.",
+        "The future of essere, for one thing."
+      ],
+      "feedback_correct_en": "A guess: sarà in macchina.",
+      "feedback_wrong_en": "Look again at the form. A guess: sarà in macchina.",
+      "explanation_en": "A guess: sarà in macchina.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "chiave",
+          "essere",
+          "in",
+          "macchina"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.14",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "You aren't sure. Change avere to the future and write the whole sentence.",
+      "context_target": "hanno → …",
+      "prompt_target": "I ragazzi hanno preso il treno.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "I ragazzi avranno preso il treno."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Only hanno changes.",
+        "The future of avere, for loro."
+      ],
+      "feedback_correct_en": "A guess: avranno preso.",
+      "feedback_wrong_en": "Look again at the form. A guess: avranno preso.",
+      "explanation_en": "A guess: avranno preso.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.past"
+      ],
+      "verb_ids": [
+        "it:avere"
+      ],
+      "form_keys": [
+        "indicative.future.3pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "ragazzo",
+          "avere",
+          "prendere",
+          "il",
+          "treno"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.15",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "You are guessing about what happened. Complete “Anna must have left at six.” with essere in the future.",
+      "context_target": "è partita → …",
+      "prompt_target": "Anna ___ partita alle sei.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "sarà"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Change è to the future.",
+        "Essere makes sar-."
+      ],
+      "feedback_correct_en": "È → sarà partita.",
+      "feedback_wrong_en": "Look again at the form. È → sarà partita.",
+      "explanation_en": "È → sarà partita.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.past"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "partire",
+          "allo",
+          "sei"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.16",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “Giulia must have arrived.”",
+      "context_target": "arrivare · Giulia",
+      "prompt_target": "Giulia avrà arrivata.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Giulia sarà arrivata."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Arrivare doesn't take avere.",
+        "Use the future of essere."
+      ],
+      "feedback_correct_en": "Arrivare takes essere: sarà arrivata.",
+      "feedback_wrong_en": "Look again at the form. Arrivare takes essere: sarà arrivata.",
+      "explanation_en": "Arrivare takes essere: sarà arrivata.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "arrivare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "You are guessing. Complete “It must be one o'clock.”",
+      "context_target": "l'una",
+      "prompt_target": "Ho fame: ___ l'una.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b1.future.probability.exercise.17.option.01",
+          "text": "sarà",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "L'una is one: sarà."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.17.option.02",
+          "text": "saranno",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "L'una is one."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.17.option.03",
+          "text": "è stata",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is the past."
+        }
+      ],
+      "accepted_answers": [
+        "sarà"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "L'una: one or more?",
+        "The future of essere."
+      ],
+      "feedback_correct_en": "L'una: sarà l'una.",
+      "feedback_wrong_en": "Look again at the form. L'una: sarà l'una.",
+      "explanation_en": "L'una: sarà l'una.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "avere",
+          "fame",
+          "essere",
+          "l'",
+          "una"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.18",
+      "type": "conjugate",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "You are guessing. Complete “You must be hungry, children!” with avere in the future.",
+      "context_target": "avere · voi",
+      "prompt_target": "Bambini, ___ fame!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "avrete"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Use the future, for voi.",
+        "Avere makes avr-."
+      ],
+      "feedback_correct_en": "Voi: avrete fame.",
+      "feedback_wrong_en": "Look again at the form. Voi: avrete fame.",
+      "explanation_en": "Voi: avrete fame.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [
+        "it:avere"
+      ],
+      "form_keys": [
+        "indicative.future.2pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the verb form",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bambino",
+          "avere",
+          "fame",
+          "voi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.19",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "The bell rings and you don't know who it is. What do you say?",
+      "context_target": "",
+      "prompt_target": "Suonano alla porta …",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b1.future.probability.exercise.19.option.01",
+          "text": "Chi era?",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “who was it?”"
+        },
+        {
+          "id": "it.b1.future.probability.exercise.19.option.02",
+          "text": "Chi sarà?",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "I wonder who it is."
+        },
+        {
+          "id": "it.b1.future.probability.exercise.19.option.03",
+          "text": "Chi è stato?",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “who did it?”"
+        }
+      ],
+      "accepted_answers": [
+        "Chi sarà?"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You wonder.",
+        "It is happening now."
+      ],
+      "feedback_correct_en": "You wonder: chi sarà?",
+      "feedback_wrong_en": "Look again at the form. You wonder: chi sarà?",
+      "explanation_en": "You wonder: chi sarà?",
+      "skill_ids": [
+        "it.b1.future.probability.skill.ask"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "suonare",
+          "alla",
+          "porta"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.20",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "You are guessing. Complete “Luca isn't at school: he must be ill.” with essere in the future.",
+      "context_target": "è malato → …",
+      "prompt_target": "Luca non è a scuola: ___ malato.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "sarà"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "You don't know it, you guess it.",
+        "Essere makes sar-."
+      ],
+      "feedback_correct_en": "A guess: sarà malato.",
+      "feedback_wrong_en": "Look again at the form. A guess: sarà malato.",
+      "explanation_en": "A guess: sarà malato.",
+      "skill_ids": [
+        "it.b1.future.probability.skill.plan"
+      ],
+      "verb_ids": [
+        "it:essere"
+      ],
+      "form_keys": [
+        "indicative.future.3sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "essere",
+          "a",
+          "scuola",
+          "malato"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "A friend is late and doesn't answer the phone. Make two guesses.",
+      "context_target": "",
+      "prompt_target": "Il mio amico non risponde. ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Sarà in metropolitana, avrà molto lavoro …",
+        "Avrà dimenticato, sarà uscito …"
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Il mio amico non risponde. Sarà in metropolitana, o avrà dimenticato il telefono a casa.",
+      "rubric": {
+        "criteria_en": [
+          "The verbs are in the future.",
+          "For what happened: avrà or sarà and a participle."
+        ]
+      },
+      "skill_ids": [
+        "it.b1.future.probability.skill.prod",
+        "it.b1.future.probability.skill.guess",
+        "it.b1.future.probability.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "mio",
+          "amico",
+          "non fa niente",
+          "rispondere",
+          "essere",
+          "in",
+          "metropolitana",
+          "o",
+          "avere",
+          "dimenticare",
+          "telefono",
+          "a",
+          "casa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b1.future.probability.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Think of a person you see often but don't know. How old are they? What do they do?",
+      "context_target": "",
+      "prompt_target": "La signora del bar ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Avrà quarant'anni, abiterà qui vicino …",
+        "You are guessing: use the future."
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "La signora del bar avrà quarant'anni. Abiterà qui vicino, perché arriva sempre a piedi.",
+      "rubric": {
+        "criteria_en": [
+          "Every guess has a verb in the future.",
+          "What you know is in the present."
+        ]
+      },
+      "skill_ids": [
+        "it.b1.future.probability.skill.prod",
+        "it.b1.future.probability.skill.guess"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "signora",
+          "del",
+          "bar",
+          "avere",
+          "anno",
+          "abitare",
+          "qui",
+          "vicino",
+          "perché",
+          "arrivare",
+          "sempre",
+          "a",
+          "piede"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "a",
+      "abitare",
+      "adesso",
+      "alla",
+      "allo",
+      "allora",
+      "amico",
+      "andare",
+      "anno",
+      "arrivare",
+      "autobus",
+      "avere",
+      "bambino",
+      "bar",
+      "bello",
+      "borsa",
+      "casa",
+      "cento",
+      "chi",
+      "chiave",
+      "ci",
+      "cosa",
+      "costare",
+      "da",
+      "del",
+      "dieci",
+      "dimenticare",
+      "domani",
+      "dormire",
+      "dove",
+      "due",
+      "essere",
+      "euro",
+      "fame",
+      "fare",
+      "fuori",
+      "genitore",
+      "gente",
+      "già",
+      "giornata",
+      "gli",
+      "ho bisogno di...",
+      "i",
+      "il",
+      "il treno è in ritardo",
+      "in",
+      "la",
+      "lavorare",
+      "lei",
+      "letto",
+      "lo",
+      "ma",
+      "macchina",
+      "malato",
+      "metropolitana",
+      "mio",
+      "molto",
+      "nipote",
+      "non fa niente",
+      "nonno",
+      "nove",
+      "nuovo",
+      "o",
+      "occhiali",
+      "ora",
+      "otto",
+      "partire",
+      "perché",
+      "perdere",
+      "persona",
+      "piede",
+      "porta",
+      "prendere",
+      "prossimo",
+      "qualcosa",
+      "quella",
+      "quello",
+      "questa",
+      "questo",
+      "qui",
+      "ragazzo",
+      "rispondere",
+      "riunione",
+      "sapere",
+      "scuola",
+      "sei",
+      "sempre",
+      "signora",
+      "stamattina",
+      "stanco",
+      "stanotte",
+      "suonare",
+      "telefono",
+      "treno",
+      "trovare",
+      "tuo",
+      "ufficio",
+      "una",
+      "uscita",
+      "valigia",
+      "vicina",
+      "vicino",
+      "voi"
+    ],
+    "target_headwords": [
+      "essere",
+      "avere"
+    ],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Anna",
+      "Giulia",
+      "Luca",
+      "Marco",
+      "Paolo",
+      "Sara"
+    ],
+    "grammar_only_tokens": [
+      "buio",
+      "vent'",
+      "ottant'",
+      "quarant'",
+      "trentamila",
+      "quanta"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "B1",
+    "maximum_sentence_length_observed": 9,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 2,
+      "checked_verb_forms": 12
+    },
+    "method_en": "Every verb form in an answer was compared by script with a conjugator written apart from the lesson; every word was matched to the reviewed A1 and A2 vocabulary list, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

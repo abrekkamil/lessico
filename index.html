@@ -880,7 +880,36 @@
   .map-dots i svg { width:60%; height:60%; }
   .map-dots i.done { background:var(--good-soft); color:var(--good); }
   .map-dots i.next { background:var(--a-new); color:#14121c; }
+  .map-dots.wide { grid-template-columns:repeat(12, 1fr); gap:4px; }
+  .map-title small { display:block; margin-top:2px; font-size:14px; font-weight:600; color:var(--muted); }
+  .map-dots i.rule { border-radius:32%; }
   .item.later { opacity:.55; }
+  .gap-face .prompt { line-height:1.35; }
+  .gap-face .sub { margin-top:8px; font-size:17px; color:var(--muted); }
+  .gap-slot { display:inline-block; min-width:2.6em; border-bottom:3px solid var(--primary); color:var(--primary-text); text-align:center; line-height:1.15; }
+  .gap-slot.right { border-color:var(--good); color:var(--good); }
+  .gap-ask-for { margin:0 4px 10px; font-size:16px; line-height:1.4; }
+  .gap-ask-for b { color:var(--primary-text); }
+  /* over a phone keyboard the sentence, what to write, the box and the answer fit together */
+  body.typing #main .gap-face { padding:8px 12px 9px; margin-bottom:0; }
+  body.typing #main .gap-face .prompt { font-size:20px; line-height:1.25; }
+  body.typing #main .gap-face .sub { margin-top:3px; font-size:14px; }
+  body.typing #main .gap-ask-for { margin:5px 4px 6px; font-size:14.5px; line-height:1.3; }
+  body.typing #main .letters-left { margin:3px 0 6px; line-height:1.2; }
+  body.typing #main .course-told { margin-top:5px; line-height:1.35; }
+  body.typing #main .course-told br { display:none; }
+  body.typing #main .course-told .wrote-try::after { content:" ·"; font-weight:400; }
+  .letters-left { margin:12px 0 0; font-size:22px; font-weight:700; letter-spacing:.04em; color:var(--primary-text); }
+  .old-miss { padding:11px 0; border-top:1px solid var(--border); font-size:16.5px; line-height:1.42; }
+  .old-miss:first-child { border-top:none; padding-top:2px; }
+  .old-miss:last-child { padding-bottom:2px; }
+  .old-miss u { text-decoration:none; color:var(--good); }
+  .old-miss span { display:block; font-size:15px; color:var(--muted); }
+  .note-row small { margin-left:4px; font-size:15px; color:var(--primary-text); }
+  #main[data-fit] .course-note { padding:13px 15px; }
+  #main[data-fit="2"] .course-note .note-row, #main[data-fit="3"] .course-note .note-row { padding:5px 0; }
+  #main[data-fit="2"] .course-note .note-row > div, #main[data-fit="3"] .course-note .note-row > div { font-size:16.5px; line-height:1.32; }
+  #main[data-fit="2"] .course-note .note-row span, #main[data-fit="3"] .course-note .note-row span { font-size:15px; }
   .lesson-n { background:var(--primary-soft); color:var(--primary-text); }
   .sound-list .title { font-size:17.5px; }
   .sound-of { display:block; margin-top:2px; font-size:14px; color:var(--primary-text); }
@@ -1888,7 +1917,7 @@
     input:not([type=checkbox]), textarea, select { font-size:16px; }
   }
   body.typing #top { padding-top:4px; padding-bottom:2px; }
-  body.typing #quit, body.typing #sound { width:34px; height:34px; border-radius:11px; }
+  body.typing #quit, body.typing #sound, body.typing #help { width:34px; height:34px; border-radius:11px; }
   body.typing #sound svg { width:18px; height:18px; }
   body.typing #main { padding-top:4px; padding-bottom:10px; }
   body.typing #main .eyebrow { display:none; }
@@ -15732,7 +15761,7 @@ function settingsScreen() {
   const nodes = [pageHead("Settings", onCourse() ? "" : "Your day, your studies and the words in a session go to your other devices with each sync. The rest stays on this one.")];
   nodes.push(appLanguageCard());
   if (guide()) nodes.push(sectionHead("Help for new learners"), guideCard());
-  if (onCourse()) nodes.push(sectionHead("Your day"), courseDayCard());
+  if (onCourse()) nodes.push(sectionHead("Your day"), courseDayCard(), courseWritingCard());
   // the English lessons have no sessions, studies, AI or songs to set
   const full = onCourse() ? [] : nodes;
 
@@ -22109,7 +22138,8 @@ const DEMO = {
   tr: { word: "lütfen", means: "please", no: ["hello", "water"], words: ["merhaba", "su"], gap: ["Bir çay, ", "."], gapped: "lütfen", gapEn: "A tea, please.",
     pieces: ["lütfen.", "Bir", "çay,"], whole: "Bir çay, lütfen.", wholeEn: "A tea, please.", own: "Çay güzel." },
   en: { word: "goodbye", sound: "gudbài", means: "arrivederci", no: ["buongiorno", "acqua"], words: ["yes", "coffee"], pieces: ["Anna.", "My name", "is"], wholeEn: "Mi chiamo Anna.",
-    line: "How are you?", reply: "I'm fine.", replies: ["Goodbye!", "Yes, please."] }
+    line: "How are you?", reply: "I'm fine.", replies: ["Goodbye!", "Yes, please."],
+    hole: ["I ", " tired."], holed: "am", holes: ["is", "are"], holeIt: "Sono stanca." }
 };
 const demoFace = text => `<div class="demo-face">${text}</div>`;
 const demoOpts = (right, wrong) => `<div class="demo-opts"><span>${wrong[0]}</span><span class="right">${icon("check")}${right}</span><span>${wrong[1]}</span></div>`;
@@ -22160,10 +22190,17 @@ const COACH = {
     demo: d => demoFace(d.wholeEn) + `<div class="demo-pieces">${d.pieces.map(x => `<span>${x}</span>`).join("")}</div>` },
   talk: { icon: "mic", title: "A short conversation", text: "Somebody says something to you. Listen, then tap the answer that fits. If you do not understand, tap “In Italian”.",
     demo: d => demoFace(d.line) + demoOpts(d.reply, d.replies) },
-  aloud: { icon: "mic", title: "Say it aloud", text: "Listen and repeat with your own voice. Nothing is recorded and nobody hears you: it is only to get used to speaking.", demo: null }
+  aloud: { icon: "mic", title: "Say it aloud", text: "Listen and repeat with your own voice. Nothing is recorded and nobody hears you: it is only to get used to speaking.", demo: null },
+  rule: { icon: "grammar", title: "A small rule", text: "Some lessons explain how English works, one little thing at a time. Look at the coloured parts and tap the loudspeaker to hear a sentence. Then you try it at once.", demo: null },
+  gap: { icon: "gaps", title: "Choose the missing word", text: "One word is missing from the English sentence. Under it you read what the sentence means. Tap the word that fits.",
+    demo: d => demoFace(`${d.hole[0]}<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>${d.hole[1]}<small>${d.holeIt}</small>`) + demoOpts(d.holed, d.holes) },
+  gapwrite: { icon: "write", title: "Write the missing word", text: "Now you write the missing word yourself. Above the box you always read what to write. Capital letters do not matter, and you have two tries.",
+    demo: d => demoFace(`${d.hole[0]}<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>${d.hole[1]}<small>${d.holeIt}</small>`) + demoType(d.holed) },
+  spell: { icon: "write", title: "Write the word", text: "You know this word by ear: now you write it. The lines show how many letters it has. Tap “Show a letter” when you need one.",
+    demo: d => demoFace(d.means) + demoType(d.word) }
 };
-const ONLY_LESSONS = ["lessons", "newword", "listen", "build", "talk", "aloud"];
-const LESSON_HELP = ["today", "lessons", "progress", "more", "newword", "pick", "pickword", "listen", "build", "talk", "aloud"];
+const ONLY_LESSONS = ["lessons", "newword", "listen", "build", "talk", "aloud", "rule", "gap", "gapwrite", "spell"];
+const LESSON_HELP = ["today", "lessons", "progress", "more", "newword", "pick", "pickword", "listen", "build", "talk", "aloud", "rule", "gap", "gapwrite", "spell"];
 let helpNow = "";                         // the explanation that belongs to the open page
 function coachNodes(key) {
   const { title, text, demo, icon: sign } = COACH[key], lang = speechLang();
@@ -22275,22 +22312,25 @@ function guideCard() {
 }
 
 /* ------------------------------------------------------------ English from zero
-   Ten small lessons for Italian speakers who know no English at all, kept in
-   vocabulary/english-lessons.json and explained in Italian. Everything is a
-   tap, nothing is typed. A lesson shows each word with its sound written as
+   Eighty small lessons for Italian speakers who know no English at all, kept in
+   vocabulary/english-lessons.json and explained in Italian, in eight stages
+   (course.units). The first ten are words only, and everything in them is a
+   tap. From lesson 11 on some lessons are a rule instead of words (lesson.rule),
+   and a few answers are written, always after the ones to tap. A lesson shows each word with its sound written as
    in Italian, asks it back, then builds sentences and plays a short talk.
    The words of a lesson come back from the next day on, by tapping too: they
    climb the flashcard boxes and stay in the last one. The guide keeps the
    lessons done: { lessons: { 3: { at, right, asked } }, place: where an
-   unfinished lesson stopped }. */
+   unfinished lesson stopped, rules: { 11: { box, due, wrong: [the last
+   mistakes] } }, ruled: the last day rules were reviewed }. */
 let course = null;
 const onCourse = () => isRecord(guide()?.lessons);
 async function loadCourse() {
   if (!course) {
-    const response = await fetch("vocabulary/english-lessons.json?v=1");
+    const response = await fetch("vocabulary/english-lessons.json?v=2");
     if (!response.ok) throw new Error("The lessons could not be loaded.");
     const data = await response.json();
-    for (const lesson of data.lessons) lesson.parts.forEach((part, i) => part.forEach(item => { item.lesson = lesson.id; item.part = i; }));
+    for (const lesson of data.lessons) (lesson.parts ||= []).forEach((part, i) => part.forEach(item => { item.lesson = lesson.id; item.part = i; }));
     course = data;
   }
   return course;
@@ -22299,7 +22339,16 @@ const lessonItems = lesson => lesson.parts.flat();
 const lessonDone = lesson => guide().lessons[lesson.id];
 const nextLesson = () => course.lessons.find(lesson => !lessonDone(lesson));
 const lessonsPerDay = () => dayMinutes() >= 20 ? 2 : 1;
-const courseReviews = () => dayMinutes() >= 20 ? 30 : 20;
+const courseReviews = () => dayMinutes() >= 20 ? 45 : 30;
+/* Days until a word comes back, by the box it has reached. Longer waits than
+   a flashcard has: the sentences of the later lessons use the words too. */
+const COURSE_DAYS = [0, 1, 3, 8, 20, 45, 90, 90], RULE_DAYS = [0, 2, 6, 16, 40, 90];
+const FIRST_LESSONS = 10;                 // only taps up to here
+const unitOf = lesson => course.units.find(unit => lesson.id >= unit.from && lesson.id <= unit.to);
+const unitLessons = unit => course.lessons.filter(lesson => lesson.id >= unit.from && lesson.id <= unit.to);
+const writesWords = () => !guide().noWriting;
+// short enough to be written by someone who has just met it
+const canSpell = item => /^[a-z-]+( [a-z-]+)?$/i.test(item.w) && item.w.length <= 12;
 const courseSays = item => item.say || item.w.replace(/…/g, "").trim();
 const canHear = () => !!speech && !(voices.length && !voiceFor("en"));
 const markSame = text => esc(text).replace(/\{([^}]*)\}/g, '<mark class="same t-pink">$1</mark>');
@@ -22321,23 +22370,30 @@ function feedCourse() {
 function courseDue(met = sortedToday(), reviewed = reviewedToday(met)) {
   return state.cards.filter(card => card.stage && due(card) && !met.has(wordKey(card.w)) && !reviewed.has(wordKey(card.w)));
 }
+/* How late a word is, measured by how long it was meant to wait: one day is
+   much for a new word and little for one that waited a month. */
+const lateness = card => (grammarDays(card.due, todayStr()) + 1) / Math.max(1, COURSE_DAYS[card.box]);
 function courseDay() {
   const steps = [];
   if (!course) return { steps, extras: [] };
   const today = todayStr(), on = lesson => localDayFromStamp(lessonDone(lesson).at);
   const met = sortedToday(), reviewed = reviewedToday(met);
   const goal = Math.min(courseReviews(), reviewed.size + courseDue(met, reviewed).length);
-  if (goal) steps.push({ id: "again", kind: "Words", icon: "words", colour: "var(--a-words)", title: "The words from the days before", detail: "Tap the right answer. Two sentences at the end.",
+  if (goal) steps.push({ id: "again", kind: "Words", icon: "words", colour: "var(--a-words)", title: "The words from the days before",
+    detail: !writesWords() || (nextLesson()?.id || 99) <= FIRST_LESSONS ? "Tap the right answer. Two sentences at the end." : "First the answers to tap, then two sentences and sometimes a few words to write.",
     have: Math.min(reviewed.size, goal), goal, minutes: Math.ceil(goal / 8), go: playReview });
+  const ruled = guide().ruled === today, rules = ruled ? [] : rulesDue();
+  if (ruled || rules.length) steps.push({ id: "rules", kind: "Rules", icon: "grammar", colour: "var(--a-use)", title: "The rules from the days before",
+    detail: rules.map(lesson => lesson.title).join(" · "), have: ruled ? 1 : 0, goal: 1, minutes: 2, go: playRules });
   const before = course.lessons.filter(lesson => lessonDone(lesson) && on(lesson) < today);
   const now = course.lessons.filter(lesson => lessonDone(lesson) && on(lesson) === today);
   const coming = course.lessons.filter(lesson => !lessonDone(lesson)).slice(0, Math.max(0, lessonsPerDay() - now.length));
   for (const lesson of [...now, ...coming]) steps.push({ id: "lesson", kind: "Lesson", icon: "study", colour: "var(--a-new)",
-    title: `Lesson ${lesson.id}: ${lesson.title}`, detail: capital(lesson.goals.join(", ")) + ".", have: lessonDone(lesson) ? 1 : 0, goal: 1, minutes: 5,
+    title: `Lesson ${lesson.id}: ${esc(lesson.title)}`, detail: capital(lesson.goals.join(", ")) + ".", have: lessonDone(lesson) ? 1 : 0, goal: 1, minutes: lesson.rule ? 4 : lesson.id > FIRST_LESSONS ? 6 : 5,
     start: lessonPlace(lesson) ? "Go on" : "", go: () => playLesson(lesson) });
   // the lessons are finished: one conversation a day keeps the sentences alive
   if (before.length === course.lessons.length) {
-    const lesson = before[grammarDays("2026-01-01", today) % before.length];
+    const talks = before.filter(lesson => lesson.talk), lesson = talks[grammarDays("2026-01-01", today) % talks.length];
     steps.push({ id: "talk", kind: "Conversation", icon: "mic", colour: "var(--a-use)", title: "A short conversation", detail: lesson.talk.place,
       have: guide().talked === today ? 1 : 0, goal: 1, minutes: 2, go: () => playTalk(lesson, true) });
   }
@@ -22366,36 +22422,54 @@ function courseHome() {
   const path = el("div", "guide-path");
   steps.forEach(step => path.appendChild(guideStep(step, step === now)));
   const soon = el("div", "list");
-  if (!next) soon.appendChild(listItem({ lead: icobox("trophy", "var(--a-new)"), title: "You have finished the first ten lessons", detail: "New ones are on their way. Until then the words keep coming back, so that they stay." }));
+  if (!next) soon.appendChild(listItem({ lead: icobox("trophy", "var(--a-new)"), title: "You have finished all the lessons", detail: "You have finished level A1. New lessons are on their way: until then the words, the rules and the conversations keep coming back." }));
   if (n > 3 && !prefs.copiedAt)
     soon.appendChild(listItem({ lead: icobox("file", "var(--s1)"), title: "Save a copy of your progress", detail: "In case you change or lose your phone", end: icon("chevron"), onTap: copyScreen }));
   show([top, head, path, !now && next ? button(`One more lesson: ${esc(next.title)}`, "soft wide", () => playLesson(next)) : null,
     lessonMap(), soon.children.length ? soon : null], tabBar("home"));
   homeVersion = screenVersion;
 }
-/* The ten lessons at a glance. */
+/* The lessons of the stage one is in, at a glance. */
 function lessonMap() {
-  const done = course.lessons.filter(lessonDone).length, next = nextLesson();
-  const map = button(`<span class="map-title">${done ? `${done} of ${course.lessons.length} lessons done` : `${course.lessons.length} small lessons`}</span><span class="map-dots">` +
-    course.lessons.map(lesson => `<i class="${lessonDone(lesson) ? "done" : lesson === next ? "next" : ""}">${lessonDone(lesson) ? icon("check") : lesson.id}</i>`).join("") + "</span>", "lesson-map", lessonsScreen);
-  return map;
+  const done = course.lessons.filter(lessonDone).length, next = nextLesson(), unit = unitOf(next || course.lessons.at(-1)), here = unitLessons(unit);
+  return button(`<span class="map-title">Stage ${course.units.indexOf(unit) + 1} · ${esc(unit.title)}<small>${done} of ${course.lessons.length} lessons done</small></span>` +
+    `<span class="map-dots${here.length > 10 ? " wide" : ""}">` + here.map(lesson =>
+      `<i class="${lessonDone(lesson) ? "done" : lesson === next ? "next" : ""}${lesson.rule ? " rule" : ""}">${lessonDone(lesson) ? icon("check") : lesson.id}</i>`).join("") + "</span>", "lesson-map", lessonsScreen);
 }
 
-/* ---- the lessons and their words */
+/* ---- the lessons, their words and their rules */
+function lessonRows(lessons) {
+  const list = el("div", "list"), next = nextLesson();
+  for (const lesson of lessons) {
+    const done = lessonDone(lesson), open = done || lesson === next;
+    list.appendChild(listItem({ lead: done ? icobox("check", "var(--good)") : lesson.rule ? icobox("grammar", "var(--a-use)") : `<span class="avatar flag lesson-n">${lesson.id}</span>`, title: `${lesson.id} · ${esc(lesson.title)}`,
+      detail: open ? esc(capital(lesson.goals.join(", "))) : `Opens after lesson ${lesson.id - 1}`, end: icon(open ? "chevron" : "lock"), cls: open ? "" : "later",
+      onTap: done ? () => lessonPage(lesson) : open ? () => playLesson(lesson) : null }));
+  }
+  return list;
+}
 function lessonsScreen() {
   chrome(false); setProgress("", 0);
   returnTo = lessonsScreen; helpNow = "lessons";
   if (!course) return home();
-  const list = el("div", "list"), next = nextLesson();
-  for (const lesson of course.lessons) {
-    const done = lessonDone(lesson), open = done || lesson === next;
-    list.appendChild(listItem({ lead: done ? icobox("check", "var(--good)") : `<span class="avatar flag lesson-n">${lesson.id}</span>`, title: `${lesson.id} · ${esc(lesson.title)}`,
-      detail: open ? esc(capital(lesson.goals.join(", "))) : `Opens after lesson ${lesson.id - 1}`, end: icon(open ? "chevron" : "lock"), cls: open ? "" : "later",
-      onTap: done ? () => lessonPage(lesson) : open ? () => playLesson(lesson) : null }));
-  }
-  const words = el("div", "list"), met = state.cards.filter(card => card.stage).length;
-  if (met) words.appendChild(listItem({ lead: icobox("words", "var(--a-words)"), title: "Your words", detail: `${howMany(met, "word", "words")} so far. Tap one to hear it.`, end: icon("chevron"), onTap: courseWords }));
-  show([pageHead("The lessons", "Each one takes about five minutes. You can do a finished lesson again whenever you like."), met ? words : null, list], tabBar("study"));
+  const now = unitOf(nextLesson() || course.lessons.at(-1)), at = course.units.indexOf(now);
+  const mine = el("div", "list"), met = state.cards.filter(card => card.stage).length, rules = course.lessons.filter(lesson => lesson.rule && lessonDone(lesson));
+  if (met) mine.appendChild(listItem({ lead: icobox("words", "var(--a-words)"), title: "Your words", detail: `${howMany(met, "word", "words")} so far. Tap one to hear it.`, end: icon("chevron"), onTap: courseWords }));
+  if (rules.length) mine.appendChild(listItem({ lead: icobox("grammar", "var(--a-use)"), title: "Your rules", detail: `${howMany(rules.length, "rule", "rules")} so far, with your mistakes`, end: icon("chevron"), onTap: courseRules }));
+  const units = el("div", "list");
+  course.units.forEach((unit, i) => {
+    if (unit === now) return;
+    const open = i < at, rows = unitLessons(unit);
+    units.appendChild(listItem({ lead: open ? icobox("check", "var(--good)") : `<span class="avatar flag lesson-n">${i + 1}</span>`, title: `Stage ${i + 1} · ${esc(unit.title)}`,
+      detail: `Lessons ${unit.from} to ${unit.to}`, end: icon("chevron"), cls: open ? "" : "later", onTap: () => unitScreen(unit, rows) }));
+  });
+  show([pageHead("The lessons", "Each one takes about five minutes. You can do a finished lesson again whenever you like."), met ? mine : null,
+    sectionHead(`Stage ${at + 1} · ${esc(now.title)}`), lessonRows(unitLessons(now)), sectionHead("The other stages"), units], tabBar("study"));
+}
+function unitScreen(unit, lessons) {
+  chrome(false); helpNow = "";
+  returnTo = () => unitScreen(unit, lessons);
+  show([pageHead(`Stage ${course.units.indexOf(unit) + 1} · ${esc(unit.title)}`), lessonRows(lessons)], [button("Back", "back", lessonsScreen)]);
 }
 function soundRows(items) {
   const list = el("div", "list sound-list");
@@ -22408,15 +22482,47 @@ function soundRows(items) {
 }
 function lessonPage(lesson) {
   chrome(false); helpNow = "";
-  show([pageHead(`Lesson ${lesson.id}: ${esc(lesson.title)}`, "Tap a word or a sentence to hear it."), sectionHead("The words"), soundRows(lessonItems(lesson)),
-    sectionHead("Good to know"), courseNote(lesson.note), sectionHead("The conversation"), talkBubbles(lesson.talk, lesson.talk.turns.length)],
-    [button("Back", "back", lessonsScreen), button("Do it again", "primary grow", () => playLesson(lesson, true))]);
+  const nodes = [pageHead(`Lesson ${lesson.id}: ${esc(lesson.title)}`, "Tap a word or a sentence to hear it.")];
+  if (lesson.rule) {
+    const wrong = guide().rules?.[lesson.id]?.wrong || [];
+    lesson.rule.forEach(rule => nodes.push(courseNote(rule)));
+    if (wrong.length) nodes.push(sectionHead("Your mistakes"), missCard(wrong));
+  } else nodes.push(sectionHead("The words"), soundRows(lessonItems(lesson)));
+  if (lesson.note) nodes.push(sectionHead("Good to know"), courseNote(lesson.note));
+  if (lesson.talk) nodes.push(sectionHead("The conversation"), talkBubbles(lesson.talk, lesson.talk.turns.length));
+  const back = returnTo;
+  show(nodes, [button("Back", "back", () => back ? back() : lessonsScreen()), button("Do it again", "primary grow", () => playLesson(lesson, true))]);
+}
+/* The last mistakes with a rule: what was answered and what is right. */
+function missCard(wrong) {
+  return el("div", "card", [...wrong].reverse().map(one => `<div class="old-miss"><b>${esc(one.a)}<u>${esc(one.right)}</u>${esc(one.z)}</b><span>${esc(one.it)}</span>` +
+    `<span>${one.said ? `You answered: <b class="wrote-try">${esc(one.said)}</b>` : "You did not know it"}${one.ok ? " · right the next time" : ""}</span></div>`).join(""));
+}
+function courseRules() {
+  chrome(false); helpNow = "";
+  returnTo = courseRules;
+  const list = el("div", "list");
+  for (const lesson of course.lessons.filter(one => one.rule && lessonDone(one)).reverse()) {
+    const open = (guide().rules?.[lesson.id]?.wrong || []).filter(one => !one.ok).length;
+    list.appendChild(listItem({ lead: icobox("grammar", "var(--a-use)"), title: esc(lesson.title), detail: esc(capital(lesson.goals.join(", "))) + (open ? `<small class="sound-of">${howMany(open, "mistake", "mistakes")} to look at</small>` : ""),
+      end: icon("chevron"), onTap: () => lessonPage(lesson) }));
+  }
+  show([pageHead("Your rules", "Tap one to read it again and to see your mistakes."), list], [button("Back", "back", lessonsScreen)]);
 }
 function courseWords() {
   chrome(false); helpNow = "";
   const nodes = [pageHead("Your words", "Tap one to hear it. The app asks for them again by itself, just before you would forget them.")];
-  for (const lesson of course.lessons.filter(lessonDone).reverse()) nodes.push(sectionHead(`${lesson.id} · ${esc(lesson.title)}`), soundRows(lessonItems(lesson)));
-  show(nodes, [button("Back", "back", goBack), button("How to read the sounds", "soft grow", soundSheet)]);
+  returnTo = courseWords;
+  // the last two lessons are open, the words of the others one tap away
+  const done = course.lessons.filter(one => one.parts.length && lessonDone(one)).reverse();
+  for (const lesson of done.slice(0, 2)) nodes.push(sectionHead(`${lesson.id} · ${esc(lesson.title)}`), soundRows(lessonItems(lesson)));
+  if (done.length > 2) {
+    const list = el("div", "list");
+    for (const lesson of done.slice(2)) list.appendChild(listItem({ lead: `<span class="avatar flag lesson-n">${lesson.id}</span>`, title: esc(lesson.title),
+      detail: esc(lessonItems(lesson).map(item => item.w).join(", ")), end: icon("chevron"), onTap: () => lessonPage(lesson) }));
+    nodes.push(sectionHead("The lessons before"), list);
+  }
+  show(nodes, [button("Back", "back", lessonsScreen), button("How to read the sounds", "soft grow", soundSheet)]);
 }
 function courseProgress() {
   chrome(false); helpNow = "progress";
@@ -22425,7 +22531,7 @@ function courseProgress() {
   const stats = el("div", "stats"), seconds = [...timeDays().values()].reduce((sum, time) => sum + secondsOf(time), 0);
   for (const [name, value, label, colour] of [
     ["words", state.cards.filter(card => card.stage).length, "words met", "var(--a-words)"],
-    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 10}`, "lessons done", "var(--a-new)"],
+    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 80}`, "lessons done", "var(--a-new)"],
     ["flame", streak(days), "day streak", "var(--warn)"],
     ["bolt", timeText(seconds), "studied", "var(--s1)"]])
     stats.appendChild(el("div", "stat", `${icobox(name, colour)}<b>${value}</b><span>${label}</span>`));
@@ -22442,7 +22548,7 @@ function soundSheet() {
 
 /* ---- playing: a lesson, a review or a conversation is a list of steps */
 let playing = null;
-const COURSE_COACH = { meet: "newword", means: "pick", word: "pickword", listen: "listen", build: "build", talk: "talk", aloud: "aloud" };
+const COURSE_COACH = { meet: "newword", means: "pick", word: "pickword", listen: "listen", build: "build", talk: "talk", aloud: "aloud", rule: "rule", gap: "gap", write: "gapwrite", spell: "spell" };
 function lessonSteps(lesson) {
   const steps = [{ kind: "intro" }];
   lesson.parts.forEach((part, p) => {
@@ -22450,8 +22556,13 @@ function lessonSteps(lesson) {
     [...part.slice(1), part[0]].forEach(item => steps.push({ kind: "means", item }));
     [...part].reverse().forEach((item, i) => steps.push({ kind: (i + p) % 2 ? "word" : "listen", item }));
   });
-  steps.push({ kind: "note" }, ...lesson.builds.map(build => ({ kind: "build", build })), ...lesson.talk.turns.map((_, turn) => ({ kind: "talk", turn })),
-    ...lesson.aloud.map(line => ({ kind: "aloud", line })));
+  for (const rule of lesson.rule || []) steps.push({ kind: "rule", rule }, ...rule.gaps.map(gap => ({ kind: "gap", gap })));
+  if (lesson.note) steps.push({ kind: "note" });
+  steps.push(...lesson.builds.map(build => ({ kind: "build", build })), ...(lesson.talk?.turns || []).map((_, turn) => ({ kind: "talk", turn })));
+  // everything to write comes together, after everything to tap
+  steps.push(...(lesson.write || []).map(gap => ({ kind: "write", gap })));
+  if (lesson.id > FIRST_LESSONS && writesWords()) steps.push(...lesson.parts.map(part => part.find(canSpell)).filter(Boolean).slice(0, 3).map(item => ({ kind: "spell", item, first: true })));
+  steps.push(...lesson.aloud.map(line => ({ kind: "aloud", line })));
   return steps.map((step, base) => ({ ...step, lesson, base }));
 }
 function playLesson(lesson, again = false) {
@@ -22465,19 +22576,52 @@ function playTalk(lesson, daily) {
   playCourse({ steps: lessonSteps(lesson).filter(step => step.kind === "talk" || step.kind === "aloud"), title: "A conversation", back: home,
     end: () => { if (daily) guide().talked = todayStr(); playedWell("You said everything in English."); } });
 }
+/* The rules come back too: two at a time, a few questions each, first the ones
+   that went wrong. What is tapped comes before what is written. */
+function rulesDue() {
+  const kept = guide().rules || {}, today = todayStr();
+  return course.lessons.filter(lesson => lesson.rule && lessonDone(lesson) && kept[lesson.id] && kept[lesson.id].due <= today)
+    .sort((a, b) => kept[a.id].due.localeCompare(kept[b.id].due)).slice(0, 2);
+}
+function playRules() {
+  const rules = rulesDue(), each = rules.length > 1 ? [3, 2] : [4, 3];
+  if (!rules.length) return home();
+  const pick = (lesson, kind, list, n) => {
+    const wrong = (guide().rules[lesson.id].wrong || []).filter(one => !one.ok).map(one => one.a + one.z);
+    return shuffle(list).sort((a, b) => wrong.includes(b.a + b.z) - wrong.includes(a.a + a.z)).slice(0, n).map(gap => ({ kind, gap, lesson }));
+  };
+  const taps = rules.flatMap(lesson => pick(lesson, "gap", lesson.rule.flatMap(rule => rule.gaps), each[0]));
+  const writes = rules.flatMap(lesson => pick(lesson, "write", lesson.write, each[1]));
+  studying("grammar");
+  playCourse({ steps: [...shuffle(taps), ...writes], title: "Your rules", back: home, end: () => {
+    const kept = guide().rules, asked = [...taps, ...writes];
+    for (const lesson of rules) {
+      const mine = asked.filter(step => step.lesson === lesson), lost = mine.filter(step => step.missed).length, one = kept[lesson.id];
+      one.box = lost * 3 <= mine.length ? Math.min((one.box || 1) + 1, RULE_DAYS.length - 1) : 1;
+      one.due = plusDays(RULE_DAYS[one.box]);
+    }
+    guide().ruled = todayStr();
+    const lost = asked.filter(step => step.missed).length;
+    playedWell(lost ? `${howMany(lost, "answer was", "answers were")} not right yet. These questions come first the next time.` : "You remembered the rules.");
+  } });
+}
 function playReview() {
   const { steps } = courseDay(), today = steps.find(step => step.id === "again"), card = courseCards();
-  const open = courseDue().sort((a, b) => a.due.localeCompare(b.due) || a.box - b.box).slice(0, today ? today.goal - today.have : 0);
+  const open = courseDue().sort((a, b) => lateness(b) - lateness(a)).slice(0, today ? today.goal - today.have : 0);
   if (!open.length) return home();
   const items = course.lessons.flatMap(lessonItems);
   const list = shuffle(open).map(one => ({ card: one, item: items.find(item => card(item) === one) })).filter(step => step.item)
     .map(step => ({ ...step, kind: step.card.flags & 1 ? "word" : step.card.box % 4 === 3 ? "listen" : "means" }));
+  // a word that has come back a few times is written, six a day at most and at the end
+  if (writesWords() && course.lessons.slice(0, FIRST_LESSONS).every(lessonDone))
+    list.filter(step => step.card.box >= 4 && canSpell(step.item)).slice(0, 6).forEach(step => { step.kind = "spell"; });
+  const written = list.filter(step => step.kind === "spell"), tapped = list.filter(step => step.kind !== "spell");
   // and two sentences from the lessons of these words
   const from = course.lessons.filter(lesson => lessonDone(lesson) && list.some(step => step.item.lesson === lesson.id));
   const day = grammarDays("2026-01-01", todayStr());
   const builds = shuffle(from).slice(0, 2).map(lesson => ({ kind: "build", lesson, build: lesson.builds[day % lesson.builds.length] }));
   studying("words");
-  playCourse({ steps: [...list, ...builds], title: "Your words", back: home, end: () => {
+  playCourse({ steps: [...tapped, ...builds, ...written], title: "Your words", back: home, end: () => {
     const lost = list.filter(step => step.missed).length;
     playedWell(lost ? `${howMany(lost, "word was", "words were")} difficult today. They come back soon.` : "You remembered them all.");
   } });
@@ -22500,7 +22644,8 @@ function courseStep() {
   setProgress(playing.title, playing.at / playing.steps.length);
   helpNow = "";
   if (COURSE_COACH[step.kind] && coachFirst(COURSE_COACH[step.kind], courseStep)) return;
-  ({ intro: courseIntro, meet: courseMeet, means: courseAsk, word: courseAsk, listen: courseAsk, note: courseNoteStep, build: courseBuild, talk: courseTalk, aloud: courseAloud })[step.kind](step);
+  ({ intro: courseIntro, meet: courseMeet, means: courseAsk, word: courseAsk, listen: courseAsk, note: courseNoteStep, build: courseBuild, talk: courseTalk, aloud: courseAloud,
+    rule: courseRule, gap: courseGap, write: courseWrite, spell: courseSpell })[step.kind](step);
 }
 function courseNext() { playing.at++; courseStep(); }
 const nextStep = () => button("Next", "primary grow", courseNext);
@@ -22509,7 +22654,7 @@ function settled(button_) { foot.replaceChildren(button_); primaryButton = butto
 function courseIntro({ lesson }) {
   const list = el("div", "intro-goals", lesson.goals.map(goal => `<div><i></i><span>${esc(capital(goal))}</span></div>`).join(""));
   const wrap = el("div", "coach");
-  wrap.append(el("div", "coach-mark lesson-mark", String(lesson.id)), el("h1", "", esc(lesson.title)), el("div", "coach-text", "In five minutes you learn to:"), list);
+  wrap.append(el("div", "coach-mark lesson-mark", String(lesson.id)), el("h1", "", esc(lesson.title)), el("div", "coach-text", "In a few minutes you learn to:"), list);
   show([wrap], [button("Start", "primary grow", courseNext)]);
   fitPage();
 }
@@ -22536,8 +22681,10 @@ function courseMeet({ item }) {
 function courseOthers(item) {
   const met = new Set(playing.steps.slice(0, playing.at).filter(step => step.kind === "meet").map(step => step.item));
   const phrase = one => /[\s…]/.test(one.w), inLesson = !!playing.steps[playing.at].lesson;
+  // not “make” beside “do”, nor “well” beside “fine”: in Italian they are one word
+  const senses = one => one.it.replace(/\([^)]*\)/g, "").split(/[,;]/).map(text => text.trim().toLowerCase()).filter(Boolean), mine = new Set(senses(item));
   const known = course.lessons.filter(lesson => inLesson ? lesson.id <= item.lesson : lessonDone(lesson)).flatMap(lessonItems)
-    .filter(one => one !== item && (!inLesson || one.lesson < item.lesson || met.has(one)));
+    .filter(one => one !== item && !senses(one).some(text => mine.has(text)) && (!inLesson || one.lesson < item.lesson || met.has(one)));
   return known.map(one => [(phrase(one) === phrase(item) ? 0 : 1.5) + (one.lesson !== item.lesson ? 1 : one.part !== item.part ? .5 : 0) + Math.random(), one])
     .sort((a, b) => a[0] - b[0]).slice(0, 3).map(pair => pair[1]);
 }
@@ -22563,9 +22710,7 @@ function courseAsk(step) {
     for (const b of opts.children) { b.disabled = true; if (b.item === item) b.classList.add("right"); else if (b === chosen) b.classList.add("wrong"); }
     let note = "";
     if (card && !step.again) {                     // a review: it counts as a word of the day
-      gradeFlash(card, right);
-      // no typing in these lessons: the last box is the end of the climb
-      if (card.stage > 1) Object.assign(card, { stage: 1, box: 7, flags: 0, due: plusDays(INTERVALS[INTERVALS.length - 1]) });
+      courseGrade(card, right);
       if (right) note = `You see it again ${inDays(Math.max(1, grammarDays(todayStr(), card.due)))}.`;
       save();
     } else { playing.asked++; if (right) playing.right++; }
@@ -22592,11 +22737,140 @@ function courseAsk(step) {
   fitPage();
   if (hear || toMeaning) { if (autoSay) say(courseSays(item), face.querySelector(hear ? ".say" : ".sound"), { auto: true }); }
 }
+/* A word remembered or not. The last box is the end of the climb here. */
+function courseGrade(card, right) {
+  gradeFlash(card, right);
+  if (card.stage > 1) Object.assign(card, { stage: 1, box: 7, flags: 0 });
+  if (right) card.due = plusDays(COURSE_DAYS[card.box]);
+}
+/* What was missed is asked once more, a little later and among its like. */
+function askAgain(step) {
+  const end = playing.steps.findIndex((one, i) => i > playing.at && one.kind !== step.kind);
+  playing.steps.splice(Math.min(playing.at + 3, end < 0 ? playing.steps.length : end), 0, { ...step, again: 1, first: false, base: undefined });
+}
+function courseRule({ rule }) {
+  show([metaLine("The rule"), courseNote(rule)], [nextStep()]);
+  fitPage();
+}
+/* ---- a sentence with a gap: first tapped, then written */
+function gapFace(gap) {
+  const face = faceCard([el("div", "prompt long", `${esc(gap.a)}<span class="gap-slot">&nbsp;</span>${esc(gap.z)}`), el("div", "sub", esc(gap.it))], "compact gap-face");
+  const slot = face.querySelector(".gap-slot");
+  // as wide as the longest answer, so that the sentence does not grow when it is filled
+  if (gap.o) slot.style.minWidth = `${Math.max(3, ...gap.o.map(text => text.length)) * .92 + .6}ch`;
+  return { face, fill: (text, right) => { slot.textContent = text; slot.classList.toggle("right", right); } };
+}
+/* An answer to a rule is kept with its question, so that it can be read again. */
+function keepRule(step, right, said, answer) {
+  const { lesson, gap } = step, rules = guide().rules ||= {}, one = rules[lesson.id] ||= { box: 1, due: plusDays(RULE_DAYS[1]), wrong: [] };
+  const old = one.wrong.find(miss => miss.a === gap.a && miss.z === gap.z);
+  if (right) { if (old) old.ok = 1; }
+  else one.wrong = [...one.wrong.filter(miss => miss !== old), { a: gap.a, z: gap.z, it: gap.it, right: answer, said: said || "" }].slice(-12);
+  save();
+}
+function courseGap(step) {
+  const { gap } = step, answer = gap.o[0], whole = gap.a + answer + gap.z, { face, fill } = gapFace(gap);
+  const opts = el("div", "opts"), after = el("div", "reveal course-after waiting");
+  const tell = right => {
+    after.innerHTML = `<div><span class="${right ? "good" : ""}"><b>${right ? "Right!" : "It is this one:"}</b> ${esc(whole)}</span>${gap.why ? `<div class="muted">${esc(gap.why)}</div>` : ""}</div>`;
+    const play = sayButton(whole);
+    if (play) after.appendChild(play);
+  };
+  tell(false);
+  let done = false;
+  const settle = (right, chosen) => {
+    if (done) return;
+    done = true;
+    for (const b of opts.children) { b.disabled = true; if (b.said === answer) b.classList.add("right"); else if (b === chosen) b.classList.add("wrong"); }
+    playing.asked++; if (right) playing.right++;
+    if (!step.again) { keepRule(step, right, chosen?.said, answer); if (!right) { step.missed = true; askAgain(step); } }
+    fill(answer, true);
+    tell(right);
+    after.classList.remove("waiting");
+    settled(nextStep());
+    fitPage(after);
+    hearCourse(whole);
+  };
+  for (const text of shuffle(gap.o)) {
+    const b = button(esc(text), "", () => settle(text === answer, b));
+    b.said = text;
+    opts.appendChild(b);
+  }
+  show([metaLine("Choose the missing word"), face, opts, after], [button("I do not know", "ghost", () => settle(false, null))]);
+  fitPage();
+}
+/* Two ways of writing the same thing are equal: capitals, the short forms
+   (isn’t, is not) and a forgotten apostrophe. */
+const courseKey = text => String(text).toLowerCase().replace(/[‘’ʼ`´]/g, "'").replace(/[.,!?]/g, "").replace(/\bcan't\b|\bcannot\b/g, "can not").replace(/n't\b/g, " not")
+  .replace(/'m\b/g, " am").replace(/'re\b/g, " are").replace(/'s\b/g, " is").replace(/-/g, " ").replace(/\s+/g, " ").trim();
+const sameWriting = (typed, answer) => courseKey(typed) === courseKey(answer) || typed.replace(/['’\s-]/g, "").toLowerCase() === answer.replace(/['\s-]/g, "").toLowerCase();
+/* A box to write in: two tries, with what was written shown after each. */
+function courseField({ answers, label, ask, face, end, hint }) {
+  const input = el("input"), feedback = el("div", "feedback course-told"), pattern = hint ? el("div", "letters-left center", hint.pattern()) : null;
+  input.placeholder = "write here";
+  input.autocapitalize = "none"; input.autocomplete = "off"; input.autocorrect = "off"; input.spellcheck = false;
+  input.enterKeyHint = "go";
+  let tries = 0, done = false, first = "";
+  const settle = (right, said) => {
+    if (done) return;
+    done = true;
+    input.disabled = true; pattern?.remove();
+    const missing = right && !tries && /['-]/.test(answers[0]) && courseKey(said) !== courseKey(answers[0]) ? ` Write it like this: <b>${esc(answers[0])}</b>.` : "";
+    feedback.innerHTML = (right ? `<b class="good">Right!</b>${missing}` : `${first || said ? wroteLine(said || first, answers, { set value(_) {}, select() {} }) : ""}<b>It is ${esc(answers[0])}.</b>`) + end(right && !tries && !(hint && hint.helped), first || said);
+    settled(nextStep());
+    fitPage(feedback);
+  };
+  const check = () => {
+    const typed = input.value.trim();
+    if (!typed || done) return;
+    if (answers.some(answer => sameWriting(typed, answer))) return settle(true, typed);
+    first ||= typed;
+    if (++tries > 1) return settle(false, typed);
+    input.value = "";
+    feedback.innerHTML = `${wroteLine(typed, answers, input)} Not yet. Try once more.`;
+  };
+  input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  show([metaLine(label), face, pattern, ask ? el("div", "gap-ask-for", ask) : null, input, feedback], [
+    hint ? button("Show a letter", "", () => { if (!done && hint.more()) { hint.helped = true; pattern.textContent = hint.pattern(); input.focus(); } }) : null,
+    button("I do not know", "ghost", () => settle(false, input.value.trim())), button("Check", "primary grow", check)]);
+  fitPage();
+  setTimeout(() => input.focus(), 60);
+}
+function courseWrite(step) {
+  const { gap } = step, answer = gap.w[0], { face, fill } = gapFace(gap);
+  courseField({ answers: gap.w, label: "Write the missing word", ask: `To write: <b>${esc(gap.ask)}</b>`, face, end: (right, said) => {
+    playing.asked++; if (right) playing.right++;
+    if (!step.again) { keepRule(step, right, said, answer); if (!right) { step.missed = true; askAgain(step); } }
+    fill(answer, true);
+    hearCourse(gap.a + answer + gap.z);
+    return "";
+  } });
+}
+/* A word written by someone who has met it: its letters are counted, and in
+   its own lesson the first one is there already. */
+function courseSpell(step) {
+  const { item, card } = step, hint = makeHint(item.w);
+  if (step.first) hint.more();
+  courseField({ answers: [item.w], label: "Write it in English", hint, face: faceCard([el("div", "prompt" + (item.it.length > 14 ? " long" : ""), esc(item.it)), el("div", "sound-row")], "compact course-ask"), end: right => {
+    playing.asked++; if (right) playing.right++;
+    let note = "";
+    if (card && !step.again) {
+      courseGrade(card, right);
+      if (right) note = ` You see it again ${inDays(Math.max(1, grammarDays(todayStr(), card.due)))}.`;
+      playing.asked--; if (right) playing.right--;          // counted as a word
+      save();
+    }
+    if (!right && !step.again) { step.missed = true; askAgain(step); }
+    main.querySelector(".sound-row").replaceWith(soundRow(item));
+    hearCourse(courseSays(item));
+    return note;
+  } });
+}
 function courseNote(note) {
   const box = el("div", "card course-note");
   box.append(el("h2", "", esc(note.title)), el("p", "", markSame(note.text)));
-  for (const [en, it] of note.rows) {
-    const row = el("div", "note-row", `<div><b>${markSame(en)}</b><span>${markSame(it)}</span></div>`), play = sayButton(en.replace(/[{}]/g, ""));
+  for (const [en, it, sound] of note.rows) {
+    const row = el("div", "note-row", `<div><b>${markSame(en)}</b>${sound ? ` <small>${esc(sound)}</small>` : ""}<span>${markSame(it)}</span></div>`), play = sayButton(en.replace(/[{}]/g, ""));
     if (play) row.appendChild(play);
     box.appendChild(row);
   }
@@ -22710,19 +22984,21 @@ function lessonEnd(lesson, again) {
   if (first) {
     const card = courseCards();
     for (const item of lessonItems(lesson)) { const one = card(item); if (one && !one.stage) { gradeTriage(one, "new"); one.due = plusDays(1); } }
+    if (lesson.rule) { const rules = g.rules ||= {}, one = rules[lesson.id] ||= { wrong: [] }; one.box = 1; one.due = plusDays(RULE_DAYS[1]); }
     g.lessons[lesson.id] = { at: nowStr(), right: playing.right, asked: playing.asked };
     delete g.place;
     feedCourse();
   }
-  const last = first && !nextLesson();
+  const unit = unitOf(lesson), last = first && lesson.id === unit.to, all = last && !nextLesson();
   const list = el("div", "list sound-list");
   for (const [en, it] of lesson.can) {
     const row = listItem({ title: esc(en), detail: esc(it), end: speech ? `<span class="say">${icon("speaker")}</span>` : "", onTap: () => say(en, row.querySelector(".say")) });
     list.appendChild(row);
   }
   const head = el("div", "center lesson-end");
-  head.append(el("div", "done-mark", icon(last ? "trophy" : "check")), el("h1", "", last ? "Ten lessons done!" : `Lesson ${lesson.id} done!`),
-    el("div", "muted", last ? "You started from zero, and now you can greet, order, ask the way and say who you are." : "Now you can say these things. Tap one to hear it again."));
+  head.append(el("div", "done-mark", icon(last ? "trophy" : "check")), el("h1", "", all ? "You did it!" : last ? `Stage ${course.units.indexOf(unit) + 1} done!` : `Lesson ${lesson.id} done!`),
+    el("div", "muted", all ? "You started from zero, and now you have finished level A1." : lesson.id === FIRST_LESSONS && last ? "You started from zero, and now you can greet, order, ask the way and say who you are. From the next lesson on you also learn small rules and write a few words." :
+      last ? `Next comes “${esc(course.units[course.units.indexOf(unit) + 1].title)}”.` : "Now you can say these things. Tap one to hear it again."));
   courseEnd([head, list], again ? () => lessonPage(lesson) : home);
 }
 function playedWell(text) {
@@ -22750,6 +23026,14 @@ function courseDayCard() {
   const paint = () => ways.forEach(([b, minutes]) => b.classList.toggle("on", (minutes >= 20 ? 2 : 1) === lessonsPerDay()));
   paint();
   card.appendChild(row);
+  return card;
+}
+function courseWritingCard() {
+  const card = el("div", "card"), row = el("label", "switch"), box = el("input");
+  box.type = "checkbox"; box.checked = writesWords();
+  box.addEventListener("change", () => { guide().noWriting = box.checked ? undefined : 1; save(); });
+  row.append(el("span", "", "Ask me to write a few words"), box);
+  card.append(row, el("div", "muted", "From lesson 11 on, always after the questions to tap. The rules keep their few written answers."));
   return card;
 }
 

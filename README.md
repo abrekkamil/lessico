@@ -211,9 +211,10 @@ build and gaps to write; the line over the box says what to write. A question
 answered wrongly comes back a little later in the same lesson.
 
 A day is the words of the days before, thirty at most, two rules to review when
-they are due, and one lesson. With twenty minutes a day it is forty-five words and
-two lessons. When more words wait than a day holds, the shakiest come first. Once
-all lessons are done, a conversation takes the place of the lesson. A word comes
+they are due, and one lesson or text. With twenty minutes a day it is forty-five
+words and two lessons or texts. When more words wait than a day holds, the
+shakiest come first. Once all lessons and texts are done, a conversation takes
+the place of the lesson. A word comes
 back after 1, 3, 8, 20, 45 and 90 days (`COURSE_DAYS`), a rule after 2, 6, 16, 40
 and 90 (`RULE_DAYS`). A word that has come back a few times is written, six a day
 at most; Settings → Your day turns the writing of words off. The last mistakes
@@ -230,9 +231,27 @@ answer in `w` and, in `ask`, what to write. Use a word in a sentence only after 
 lesson that teaches it. When the file changes, raise its `?v=` in `index.html` and
 in `sw.js`.
 
+Every two or three lessons, from lesson 12 on, a text to read takes the place of
+the lesson: thirty in `reading/english-from-zero.json`, from 90 words and five
+questions to 400 and thirteen. A text that is too much for one day with its
+questions is read one day and asked about the next. Its page has the new words on
+top and every word can be tapped. The questions are those of the other readings,
+the written ones last; they can be left in the middle, and the last mistakes stay
+under the text. Settings → Your day turns the texts off; they are still found
+among the lessons. Which lessons and texts make up a day follows only from what
+was done before that day, so the list stays the same while it is being done.
+
+In that file a text opens after the lesson `after` and uses only words known by
+then or listed in `new` (word, meaning, sound). `p` holds its parts as pairs of an
+English sentence and the Italian one, `q` the questions as in `reading/it.json`,
+with Italian in `en`. `words` gives for every form in the text its entry in
+`dict` (meaning, sound, the word it comes from), `forms` what the form is, such as
+“al passato”, and `names` the words that are a name in this text (Mr Green).
+
 `state.guide.lessons` keeps what was done, `state.guide.rules` the reviews and
-mistakes of the rules. The first one makes a collection one of these.
-Readings, grammar, songs and the other studies are not there for English yet.
+mistakes of the rules, `state.guide.texts` when a text was read and done and its
+last mistakes. The first one makes a collection one of these. Grammar, songs and
+the other studies are not there for English yet.
 
 ## Sorting and adding words
 

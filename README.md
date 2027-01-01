@@ -204,9 +204,10 @@ English. English is explained in Italian.
 
 ### English for Italian speakers
 
-For someone who knows no English at all: eighty lessons of about five minutes in
-`vocabulary/english-lessons.json`, 516 words and phrases and 24 rules, level A1,
-in eight stages (`units`). The first ten are words only and everything in them is
+For someone who knows no English at all: ninety lessons of about five minutes in
+`vocabulary/english-lessons.json`, 573 words and phrases and 26 rules, in nine
+stages (`units`). The first eight are level A1, the ninth tells what happened
+yesterday: thirty irregular verbs, a few at a time, grouped by how they sound. The first ten are words only and everything in them is
 a tap. From lesson 11 on, lessons of words and lessons of one rule take turns,
 and a few answers are written, always at the end, after the ones to tap.
 
@@ -260,6 +261,31 @@ with Italian in `en`. `words` gives for every form in the text its entry in
 mistakes of the rules, `state.guide.texts` when a text was read and done and its
 last mistakes. The first one makes a collection one of these. Grammar, songs and
 the other studies are not there for English yet.
+
+**Saying it and writing it.** Every five lessons, from lesson 10 on, a short round
+takes the place of a lesson (`uses` in the lessons file, seventeen of them): a few
+Italian sentences to say in English, then, from lesson 15 on, questions about the
+learner with the first words given. Nothing is asked that the lessons before did not
+teach. The voice is recorded to compare, or checked by the phone, or neither, as in
+*Say it and write it*; *I cannot speak now* turns a round silent. What was written is
+kept on **Your sentences** (Study). Settings → Your day turns the rounds off, or
+only the writing.
+
+**The sentence check** (`englishNotes`) needs no key and no connection. It knows
+about sixty mistakes Italian speakers make (*I have 20 years*, *she work*, *I am
+agree*, *the people is*) and explains each in Italian. It is no teacher: on lists
+of wrong sentences it had not been tuned on, it found about six mistakes in ten, and
+the page says that it knows the most common ones, not all. It stays silent on every
+sentence of the course; in about 6,600 harder ones it spoke up wrongly in five. Its
+word lists are `check` in the lessons file. *What does it say in Italian?* and
+looking up a word the course does not have ask MyMemory, when tapped.
+
+**Your verbs** (Study, from lesson 70 on) lists the irregular verbs met so far
+(`verbs`: base, past, meaning, both sounds, the lesson, an example). *Practise* asks
+eight, the shakiest first: to tap, and to write once a verb went well.
+
+`state.guide.rounds` keeps the rounds and what was written, `state.guide.verbs` how
+often in a row a verb was right.
 
 ## Sorting and adding words
 

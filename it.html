@@ -853,6 +853,17 @@
     border-radius:50%; border:none; background:var(--surface2); color:var(--primary-text); font-size:19px; font-weight:800; }
   .meet-means { margin-top:10px; font-size:22px; font-weight:650; color:var(--primary-text); }
   .meet-example { margin-top:20px; }
+  .past-of { margin-top:8px; font-size:16px; color:var(--muted); }
+  .past-of b { color:var(--text); }
+  .own-start { margin:0 4px 8px; font-size:16px; line-height:1.45; color:var(--muted); }
+  .own-start b { color:var(--primary-text); }
+  .own-tools { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; }
+  .own-model { margin:0 4px 10px; font-size:16px; line-height:1.4; }
+  .own-model .muted { font-size:14.5px; }
+  .verb-row { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 9px; }
+  .verb-row i { font-style:normal; color:var(--muted); }
+  .verb-row b { color:var(--primary-text); }
+  .saying-quiet { display:block; margin:10px auto 0; }
   .coach { padding-top:26px; text-align:center; }
   .coach.in-sheet { padding-top:0; }
   .coach-mark { width:72px; height:72px; margin:0 auto 14px; border-radius:24px; display:grid; place-items:center;
@@ -7632,10 +7643,10 @@ function plainEntities(text) {
   box.innerHTML = text;
   return box.value;
 }
-async function myMemory(text, lang) {
+async function myMemory(text, lang, into = "en") {
   let response;
   try {
-    response = await fetch(`${MYMEMORY}?langpair=${encodeURIComponent(lang)}|en&q=${encodeURIComponent(text)}` +
+    response = await fetch(`${MYMEMORY}?langpair=${encodeURIComponent(lang)}|${into}&q=${encodeURIComponent(text)}` +
       (translateMail ? `&de=${encodeURIComponent(translateMail)}` : ""));
   } catch { throw new Error(`Il servizio di traduzione non risponde. Hai internet?`); }
   const data = await response.json().catch(() => null);
@@ -12567,7 +12578,7 @@ function letGo(ear) {
 }
 function hearSpeech(language, onText, onStart) {
   const ear = new Recogniser();
-  ear.lang = { it: "it-IT", tr: "tr-TR" }[language] || language;
+  ear.lang = { it: "it-IT", tr: "tr-TR", en: "en-GB" }[language] || language;
   ear.interimResults = true; ear.continuous = false; ear.maxAlternatives = 3;
   let heard = [], error = "", started = false, over = false, quiet = 0, giveUp = 0, stop;
   const done = new Promise(resolve => {
@@ -12636,13 +12647,23 @@ async function recordSpeech() {
   }
 }
 const SPOKEN_NUMBERS = {
+  en: (() => {
+    const one = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" "), ten = "twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+    return Array.from({ length: 100 }, (_, n) => n < 20 ? one[n] : ten[Math.floor(n / 10) - 2] + (n % 10 ? ` ${one[n % 10]}` : ""));
+  })(),
   it: "zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove venti".split(" "),
   tr: "sıfır bir iki üç dört beş altı yedi sekiz dokuz on".split(" ")
 };
+// in English the long and the short forms are the same words: I am, I'm
+const ONE_FORM = { en: { am: "m", is: "s", are: "re", have: "ve", will: "ll", not: "t", don: "do", didn: "did", doesn: "does", isn: "s", aren: "re", couldn: "could", wasn: "was", weren: "were", haven: "ve" } };
 /* The words of the sentence, each with how it came through: 2 heard, 1 nearly, 0 not. */
 function heardWords(sentence, heard, language) {
-  const words = text => [...text.replace(/\d+/g, n => SPOKEN_NUMBERS[language]?.[+n] || n).matchAll(/[\p{L}\d]+/gu)].map(m => foldLetters(m[0].toLocaleLowerCase(language)));
-  const want = [...sentence.matchAll(/[\p{L}\d]+/gu)], keys = want.map(m => words(m[0])[0] || "");
+  const same = ONE_FORM[language] || {};
+  const words = text => [...(language === "en" ? text.replace(/\bcannot\b/gi, "can not") : text).replace(/\d+/g, n => SPOKEN_NUMBERS[language]?.[+n] || n).matchAll(/[\p{L}\d]+/gu)]
+    .map(m => foldLetters(m[0].toLocaleLowerCase(language))).map(w => same[w] || w);
+  // a word with an apostrophe is shown as one and heard as two
+  const want = [...sentence.matchAll(language === "en" ? /[\p{L}\d]+(?:['’]\p{L}+)?/gu : /[\p{L}\d]+/gu)], parts = want.map(m => words(m[0]).slice(0, language === "en" ? 2 : 1));
+  const keys = parts.map(part => part.length ? part : [""]).flat();
   let best = null;
   for (const said of heard.length ? heard : [""]) {
     const got = words(said), like = keys.map(a => got.map(b => a === b ? 1 : a.length > 3 && b.length > 3 && ratio(a, b) >= 0.6 ? 0.5 : 0));
@@ -12657,13 +12678,14 @@ function heardWords(sentence, heard, language) {
     }
     best = { score: table[0][0], marks };
   }
-  let html = "", at = 0;
+  let html = "", at = 0, k = 0;
+  const marks = parts.map(part => { const n = Math.max(1, part.length); k += n; return Math.min(...best.marks.slice(k - n, k)); });
   want.forEach((m, i) => {
-    html += esc(sentence.slice(at, m.index)) + `<span class="said-${best.marks[i]}">${esc(m[0])}</span>`;
+    html += esc(sentence.slice(at, m.index)) + `<span class="said-${marks[i]}">${esc(m[0])}</span>`;
     at = m.index + m[0].length;
   });
   return { html: html + esc(sentence.slice(at)), share: keys.length ? best.score / keys.length : 0,
-    missed: want.filter((m, i) => !best.marks[i]).map(m => m[0]) };
+    missed: want.filter((m, i) => !marks[i]).map(m => m[0]) };
 }
 
 /* ---- feedback on a sentence of one's own */
@@ -12788,6 +12810,25 @@ function mergeOwn(mine, theirs) {
 }
 
 /* ---- the screens */
+// how to speak: heard, recorded or without the microphone
+function voiceChoice() {
+  const ways = el("div", "segment"), wayNote = el("div", "muted use-way");
+  const paint = () => {
+    const way = voiceWay();
+    [...ways.children].forEach(b => b.classList.toggle("on", b.dataset.way === way));
+    wayNote.textContent = way === "hear" ? `Il telefono scrive quello che sente, come nella dettatura, e mostra quali parole si sono capite. Per questo la tua voce passa dal servizio vocale del telefono.${appleTouch() ? ` Su alcuni iPhone poi il microfono resta acceso. Se il pallino arancione non va via, chiudi l’app e scegli “Registrami”.` : ""}`
+      : way === "record" ? `Ascolti la tua voce accanto a quella dell’app, e giudichi tu. La registrazione resta sul telefono e sparisce con la pagina. Il microfono si spegne appena hai finito.`
+      : `Lo dici ad alta voce, poi confronti con la voce dell’app.`;
+  };
+  for (const [way, label] of VOICE_WAYS) {
+    if ((way === "hear" && !Recogniser) || (way === "record" && !canRecord())) continue;
+    const b = button(label, "", () => { prefs.voiceWay = way; if (way === "hear") prefs.hearAnyway = true; savePrefs(); paint(); });
+    b.dataset.way = way;
+    ways.appendChild(b);
+  }
+  paint();
+  return [el("div", "label use-label", `Quando parli`), ways, wayNote];
+}
 let useRun = null;
 async function sayWriteScreen(options = {}) {
   if (coachFirst("say", () => sayWriteScreen(options))) return;
@@ -12814,21 +12855,6 @@ async function sayWriteScreen(options = {}) {
     end: `<small class="muted">${card.stage === 3 && due(card) ? `da ripassare nella Scrittura` : card.stage === 2 ? `Livello 2 · casella ${mbox(card)}` : card.stage === 3 ? `Scrittura` : `imparata`}</small>`,
     onTap: () => wordSheet(card) }));
   const early = picks.filter(card => !usedWell(card)).length;
-  const ways = el("div", "segment"), wayNote = el("div", "muted use-way");
-  const paint = () => {
-    const way = voiceWay();
-    [...ways.children].forEach(b => b.classList.toggle("on", b.dataset.way === way));
-    wayNote.textContent = way === "hear" ? `Il telefono scrive quello che sente, come nella dettatura, e mostra quali parole si sono capite. Per questo la tua voce passa dal servizio vocale del telefono.${appleTouch() ? ` Su alcuni iPhone poi il microfono resta acceso. Se il pallino arancione non va via, chiudi l’app e scegli “Registrami”.` : ""}`
-      : way === "record" ? `Ascolti la tua voce accanto a quella dell’app, e giudichi tu. La registrazione resta sul telefono e sparisce con la pagina. Il microfono si spegne appena hai finito.`
-      : `Lo dici ad alta voce, poi confronti con la voce dell’app.`;
-  };
-  for (const [way, label] of VOICE_WAYS) {
-    if ((way === "hear" && !Recogniser) || (way === "record" && !canRecord())) continue;
-    const b = button(label, "", () => { prefs.voiceWay = way; if (way === "hear") prefs.hearAnyway = true; savePrefs(); paint(); });
-    b.dataset.way = way;
-    ways.appendChild(b);
-  }
-  paint();
   const run = part => {
     const book = books[speechLang()];
     const start = picks.filter(card => part !== "say" || !doneToday(ownRecord(card)?.said));
@@ -12841,7 +12867,7 @@ async function sayWriteScreen(options = {}) {
   show([head, el("div", "label use-label", again ? `Altre ${picks.length}` : `${picks.length === 1 ? `La parola` : `Le parole`} adesso`), list,
     saidAll || !ownKit?.kit ? null : el("div", "muted use-way", sayLevelNote()),
     early ? el("div", "muted use-way", `${early === 1 ? `Una è` : `${early} sono`} ancora tra le parole mancanti: dalla casella 5 in poi altre tue parole sono pronte.`) : null,
-    ...(saidAll ? [] : [el("div", "label use-label", `Quando parli`), ways, wayNote]), kept],
+    ...(saidAll ? [] : voiceChoice()), kept],
   [back, saidAll ? null : button(`Solo scrivere`, "soft", () => run("write")),
     button(saidAll ? `Adesso scrivi` : `${icon("mic")}Inizia`, "primary grow", () => run(saidAll ? "write" : "say"))]);
 }
@@ -12860,31 +12886,15 @@ function useHead(card, step, of, name) {
   const top = el("div", "use-word", `<b>${withArticle(card)}</b><span class="muted">${esc(card.en)}</span>`);
   return [metaLine(`${name} · ${step} di ${of}`), top];
 }
-function sayStep({ card, row }) {
-  const run = useRun, lang = speechLang();
-  const [meta, top] = useHead(card, run.at + 1, run.say.length, `Dillo`);
-  // without a translation, or above the learner's level, the sentence is read aloud
-  const reading = !row?.en || !row.fits, text = row?.it || wordText(card);
-  const ask = el("div", "sentence", esc(reading ? text : row.en) + (reading && row?.en ? `<div class="muted say-means" lang="en">${esc(row.en)}</div>` : ""));
-  if (reading) ask.lang = lang;
-  // the one word of it not met yet is given
-  const fresh = !reading && row.extra?.[0], meaning = fresh && shortMeaning((books[lang]?.dict[fresh]?.[0] || "").split(/[;,]/)[0], 30);
-  if (meaning) ask.appendChild(el("div", "muted say-means", `<b lang="${lang}">${esc(fresh)}</b> ${esc(meaning)}`));
-  const task = el("div", "instruction", reading ? row?.en ? `Leggi ad alta voce. È più difficile delle tue lezioni, quindi la vedi tutta.` : `Leggi ad alta voce.` : `Dillo in ${esc(languageName(lang))}, usando <b>${esc(card.w)}</b>.`);
+/* One sentence said aloud, the way the learner has chosen: the phone writes
+   down what it hears, records it for a moment, or leaves the microphone off.
+   `alive` says whether the page is still about this sentence, `end(good)` goes
+   on. Silent: the sentence is only thought, then looked at. */
+function voiceTurn({ text, lang, reading = false, silent = false, alive: here, end }) {
   const status = el("div", "say-status"), result = el("div", "say-result");
   let busy = false, tries = 0, best = 0, link = "";
-  const alive = () => result.isConnected && useRun === run;
-  const over = good => {
-    const rec = ownRecordFor(card);
-    rec.said = nowStr();
-    if (!rec.at) rec.at = rec.said;
-    run.said.push({ card, good });
-    logStudy("speaking", 1, good ? 1 : 0);
-    save();
-    if (link) URL.revokeObjectURL(link);
-    run.at++;
-    useNext();
-  };
+  const alive = () => result.isConnected && here();
+  const over = good => { if (link) URL.revokeObjectURL(link); end(good); };
   const again = () => button(icon("mic") + (tries ? `Di nuovo` : `Dillo`), tries ? "soft grow" : "primary grow", speak);
   const next = (label = `Avanti`, good = true, cls = "primary grow") => button(label, cls, () => over(good));
   const answer = html => {
@@ -12903,7 +12913,7 @@ function sayStep({ card, row }) {
     // no check by the phone: the learner compares
     result.replaceChildren(...first, answer(esc(text)));
     status.textContent = `${note}Confronta: hai detto lo stesso, o qualcosa che va bene uguale?`;
-    buttons(button(`Non proprio`, "soft", () => over(false)), again(), next(`L’ho detto`));
+    buttons(button(`Non proprio`, "soft", () => over(false)), silent ? null : again(), next(silent ? `Lo sapevo` : `L’ho detto`));
   }
   function changeWay(why) {
     prefs.voiceWay = canRecord() && why !== "denied" ? "record" : "aloud"; savePrefs();
@@ -12960,7 +12970,31 @@ function sayStep({ card, row }) {
     const player = new Audio(link);
     judge([button(`${icon("start")}Riascoltati`, "soft small", () => { speechSynthesis?.cancel?.(); player.currentTime = 0; player.play().catch(() => {}); })]);
   }
-  show([meta, faceCard([top, ask], "text"), task, status, result], [reading ? null : reveal, again()]);
+  const look = silent ? button(`Guardala`, "primary grow", () => judge([])) : null;
+  return { status, result, buttons: [reading || silent ? null : reveal, look || again()] };
+}
+function sayStep({ card, row }) {
+  const run = useRun, lang = speechLang();
+  const [meta, top] = useHead(card, run.at + 1, run.say.length, `Dillo`);
+  // without a translation, or above the learner's level, the sentence is read aloud
+  const reading = !row?.en || !row.fits, text = row?.it || wordText(card);
+  const ask = el("div", "sentence", esc(reading ? text : row.en) + (reading && row?.en ? `<div class="muted say-means" lang="en">${esc(row.en)}</div>` : ""));
+  if (reading) ask.lang = lang;
+  // the one word of it not met yet is given
+  const fresh = !reading && row.extra?.[0], meaning = fresh && shortMeaning((books[lang]?.dict[fresh]?.[0] || "").split(/[;,]/)[0], 30);
+  if (meaning) ask.appendChild(el("div", "muted say-means", `<b lang="${lang}">${esc(fresh)}</b> ${esc(meaning)}`));
+  const task = el("div", "instruction", reading ? row?.en ? `Leggi ad alta voce. È più difficile delle tue lezioni, quindi la vedi tutta.` : `Leggi ad alta voce.` : `Dillo in ${esc(languageName(lang))}, usando <b>${esc(card.w)}</b>.`);
+  const turn = voiceTurn({ text, lang, reading, alive: () => useRun === run, end: good => {
+    const rec = ownRecordFor(card);
+    rec.said = nowStr();
+    if (!rec.at) rec.at = rec.said;
+    run.said.push({ card, good });
+    logStudy("speaking", 1, good ? 1 : 0);
+    save();
+    run.at++;
+    useNext();
+  } });
+  show([meta, faceCard([top, ask], "text"), task, turn.status, turn.result], turn.buttons);
 }
 function writeStep(card) {
   const run = useRun, step = run.at - run.say.length + 1;
@@ -13607,6 +13641,12 @@ function learnerLevel() {
    lessons: a correction may need grammar nobody has shown them yet (the past,
    for one), and then the AI gives a second version without it. */
 function grammarKnownText(lang) {
+  if (lang === "en" && onCourse() && course) {
+    const rules = course.lessons.filter(lesson => lesson.rule), names = list => list.map(lesson => lesson.goals.join(", ")).join("; ");
+    const learned = rules.filter(lessonDone), later = rules.filter(lesson => !lessonDone(lesson));
+    return `The student is a beginner. What they have learned to do (in Italian): ${learned.length ? names(learned) : "only greetings, ordering and a few phrases"}.\n` +
+      `What they have NOT learned yet: ${later.length ? names(later) + "; " : ""}and everything harder than these.\n`;
+  }
   const topics = (grammarData.index?.topics || []).filter(topic => topic.language === lang && topic.status === "ready").sort((a, b) => a.sequence - b.sequence);
   if (!topics.length) return "";
   const learned = topics.filter(topic => grammarProgressOf(topic.id)?.completed_at), later = topics.filter(topic => !learned.includes(topic));
@@ -15714,7 +15754,7 @@ function settingsScreen() {
   const nodes = [pageHead(`Impostazioni`, onCourse() ? "" : `La tua giornata, le tue attività e le parole a sessione arrivano sugli altri tuoi dispositivi a ogni sincronizzazione. Il resto rimane su questo.`)];
   nodes.push(appLanguageCard());
   if (guide()) nodes.push(sectionHead(`Aiuto per chi comincia`), guideCard());
-  if (onCourse()) nodes.push(sectionHead(`La tua giornata`), courseDayCard(), courseTextsCard(), courseWritingCard());
+  if (onCourse()) nodes.push(sectionHead(`La tua giornata`), courseDayCard(), ...courseSwitches());
   // the English lessons have no sessions, studies, AI or songs to set
   const full = onCourse() ? [] : nodes;
 
@@ -22046,7 +22086,7 @@ const DEMO = {
     pieces: ["per favore.", "Un", "caffè,"], whole: "Un caffè, per favore.", wholeEn: "A coffee, please.", own: "Sono a casa." },
   tr: { word: "lütfen", means: "please", no: ["hello", "water"], words: ["merhaba", "su"], gap: ["Bir çay, ", "."], gapped: "lütfen", gapEn: "A tea, please.",
     pieces: ["lütfen.", "Bir", "çay,"], whole: "Bir çay, lütfen.", wholeEn: "A tea, please.", own: "Çay güzel." },
-  en: { word: "goodbye", sound: "gudbài", means: "arrivederci", no: ["buongiorno", "acqua"], words: ["yes", "coffee"], pieces: ["Anna.", "My name", "is"], wholeEn: "Mi chiamo Anna.",
+  en: { word: "goodbye", sound: "gudbài", means: "arrivederci", no: ["buongiorno", "acqua"], words: ["yes", "coffee"], pieces: ["Anna.", "My name", "is"], whole: "My name is Anna.", wholeEn: "Mi chiamo Anna.",
     line: "How are you?", reply: "I'm fine.", replies: ["Goodbye!", "Yes, please."],
     hole: ["I ", " tired."], holed: "am", holes: ["is", "are"], holeIt: "Sono stanca." }
 };
@@ -22100,6 +22140,9 @@ const COACH = {
   talk: { icon: "mic", title: `Una breve conversazione`, text: `Una persona ti dice qualcosa. Ascolta, poi tocca la risposta adatta. Se non capisci, tocca “In italiano”.`,
     demo: d => demoFace(d.line) + demoOpts(d.reply, d.replies) },
   aloud: { icon: "mic", title: `Dillo ad alta voce`, text: `Ascolta e ripeti con la tua voce. Niente viene registrato e nessuno ti sente: serve solo ad abituarti a parlare.`, demo: null },
+  saying: { icon: "mic", title: `Dillo in inglese`, text: `Leggi una frase in italiano e la dici ad alta voce in inglese. Poi vedi quella giusta e confronti. Se non la sai, tocca «Mostrala» e leggila ad alta voce. Se c’è gente intorno, tocca «Adesso non posso parlare».`,
+    demo: d => demoFace(d.wholeEn) + demoFace(`${icon("mic")} ${d.whole}`) },
+  ownline: { icon: "write", title: `Scrivi di te`, text: `Leggi una domanda su di te e rispondi con una frase, anche corta. Le parole per cominciare ci sono già. Se ti serve una parola, tocca «Una parola in inglese». Poi l’app cerca gli errori più tipici di chi parla italiano.`, demo: null },
   text: { icon: "read", title: `Un testo da leggere`, text: `Un testo breve con parole che conosci. Le poche nuove sono all’inizio. Tocca una parola per vedere che cosa vuol dire, e tocca “In italiano” per leggere una parte intera in italiano. Prenditi tutto il tempo che vuoi.`, demo: null },
   textask: { icon: "read", title: `Domande sul testo`, text: `Puoi tornare al testo quando vuoi: tocca “Il testo”. Tocca “In italiano” se non capisci una domanda. “Non detto” vuol dire che il testo non ne parla.`, demo: null },
   rule: { icon: "grammar", title: `Una piccola regola`, text: `Alcune lezioni spiegano come funziona l'inglese, una piccola cosa alla volta. Guarda le parti colorate e tocca l'altoparlante per sentire una frase. Poi provi subito.`, demo: null },
@@ -22110,8 +22153,8 @@ const COACH = {
   spell: { icon: "write", title: `Scrivi la parola`, text: `Questa parola la conosci già: adesso la scrivi. Le lineette dicono quante lettere ha. Se ti serve aiuto, tocca «Mostra una lettera».`,
     demo: d => demoFace(d.means) + demoType(d.word) }
 };
-const ONLY_LESSONS = ["lessons", "newword", "listen", "build", "talk", "aloud", "rule", "gap", "gapwrite", "spell", "text", "textask"];
-const LESSON_HELP = ["today", "lessons", "progress", "more", "newword", "pick", "pickword", "listen", "build", "talk", "aloud", "rule", "gap", "gapwrite", "spell", "text", "textask"];
+const ONLY_LESSONS = ["lessons", "newword", "listen", "build", "talk", "aloud", "rule", "gap", "gapwrite", "spell", "text", "textask", "saying", "ownline"];
+const LESSON_HELP = ["today", "lessons", "progress", "more", "newword", "pick", "pickword", "listen", "build", "talk", "aloud", "rule", "gap", "gapwrite", "spell", "text", "textask", "saying", "ownline"];
 let helpNow = "";                         // the explanation that belongs to the open page
 function coachNodes(key) {
   const { title, text, demo, icon: sign } = COACH[key], lang = speechLang();
@@ -22258,10 +22301,11 @@ async function loadTexts() {
     t.long = t.size / 60 + t.q.length / 2.2 > 7.5;   // in minutes: with its questions too much for one day
   }
   Object.assign(course.book, data);
+  englishKit = null;                       // it knows the words of the texts too
 }
 async function loadCourse() {
   if (!course) {
-    const data = await courseFile("vocabulary/english-lessons.json?v=2");
+    const data = await courseFile("vocabulary/english-lessons.json?v=3");
     if (!data) throw new Error(`Non è stato possibile caricare le lezioni.`);
     for (const lesson of data.lessons) (lesson.parts ||= []).forEach((part, i) => part.forEach(item => { item.lesson = lesson.id; item.part = i; }));
     course = data;
@@ -22322,7 +22366,7 @@ function courseDay() {
   if (ruled || rules.length) steps.push({ id: "rules", kind: `Regole`, icon: "grammar", colour: "var(--a-use)", title: `Le regole dei giorni scorsi`,
     detail: rules.map(lesson => lesson.title).join(" · "), have: ruled ? 1 : 0, goal: 1, minutes: 2, go: playRules });
   const plan = coursePlan();
-  for (const { lesson, text, part } of plan) steps.push(text ? textStep(text, part) : { id: "lesson", kind: `Lezione`, icon: "study", colour: "var(--a-new)",
+  for (const { lesson, text, part, round } of plan) steps.push(round ? roundStep(round) : text ? textStep(text, part) : { id: "lesson", kind: `Lezione`, icon: "study", colour: "var(--a-new)",
     title: `Lezione ${lesson.id}: ${esc(lesson.title)}`, detail: capital(lesson.goals.join(", ")) + ".", have: lessonDone(lesson) ? 1 : 0, goal: 1, minutes: lesson.rule ? 4 : lesson.id > FIRST_LESSONS ? 6 : 5,
     start: lessonPlace(lesson) ? `Continua` : "", go: () => playLesson(lesson) });
   // lessons and texts are finished: one conversation a day keeps the sentences alive
@@ -22333,7 +22377,7 @@ function courseDay() {
   }
   return { steps, extras: [] };
 }
-/* The lessons and texts of today, one place a day or two. They follow from what
+/* The lessons, texts and rounds of speaking and writing of today, one place a day or two. They follow from what
    was done before today, so the list stays the same while it is being done;
    what was done today besides comes after it. */
 function coursePlan() {
@@ -22341,13 +22385,19 @@ function coursePlan() {
   const had = course.lessons.filter(lesson => lessonDone(lesson) && early(lessonDone(lesson).at));
   const read = new Set(texts.filter(t => early(textKept(t)?.read))), done = new Set(texts.filter(t => early(textKept(t)?.done)));
   const coming = course.lessons.filter(lesson => !had.includes(lesson));
-  // one lesson at least between two texts, as long as there are lessons
-  const lastText = [...done].map(t => textKept(t).done).sort().at(-1) || "";
-  let last = had.at(-1)?.id || 0, lessonSince = had.some(lesson => lessonDone(lesson).at > lastText);
+  const spoken = new Set(course.uses.filter(u => early(roundKept(u)?.done)));
+  // one lesson at least between two of them, as long as there are lessons
+  const lastOther = [...[...done].map(t => textKept(t).done), ...[...spoken].map(u => roundKept(u).done)].sort().at(-1) || "";
+  let last = had.at(-1)?.id || 0, lessonSince = had.some(lesson => lessonDone(lesson).at > lastOther);
   for (let places = lessonsPerDay(); places > 0; places--) {
     const half = !guide().noTexts && texts.find(t => read.has(t) && !done.has(t));
-    const text = half || !guide().noTexts && (lessonSince || !coming.length) && texts.find(t => !done.has(t) && t.after <= last);
-    if (text) {
+    const open = lessonSince || !coming.length, text = half || !guide().noTexts && open && texts.find(t => !done.has(t) && t.after <= last);
+    // only the newest round: the ones before it wait among the lessons
+    const round = !half && !guide().noRounds && open && course.uses.filter(u => u.after <= last).at(-1);
+    if (round && !spoken.has(round) && !(text && text.after < round.after)) {
+      plan.push({ round });
+      spoken.add(round); lessonSince = false;
+    } else if (text) {
       plan.push({ text, part: half ? "ask" : text.long ? "read" : "all" });
       read.add(text);
       if (half || !text.long) { done.add(text); lessonSince = false; }
@@ -22355,6 +22405,7 @@ function coursePlan() {
   }
   for (const lesson of coming) if (lessonDone(lesson)) plan.push({ lesson });
   for (const text of texts) { const kept = textKept(text); if (kept?.read && !early(kept.done || kept.read) && !plan.some(one => one.text === text)) plan.push({ text, part: kept.done ? "all" : "read" }); }
+  for (const round of course.uses) { const at = roundKept(round)?.done; if (at && !early(at) && !plan.some(one => one.round === round)) plan.push({ round }); }
   return plan;
 }
 const textKept = t => guide().texts?.[t.id];
@@ -22368,6 +22419,18 @@ function textStep(t, part) {
     have: (part === "read" ? kept?.read : kept?.done) ? 1 : 0, goal: 1, minutes: part === "ask" ? asks : Math.round(t.size / 60) + (part === "all" ? asks : 1),
     start: guide().textPlace?.id === t.id ? `Continua` : "", go: () => part === "ask" || guide().textPlace?.id === t.id ? courseQuestions(t) : courseText(t) };
 }
+/* ---- the rounds of speaking and writing, one every five lessons */
+const roundKept = u => guide().rounds?.[u.id];
+const canSpeak = u => roundKept(u)?.done || u.after < (nextLesson()?.id || Infinity);
+const roundsSaid = () => course.uses.filter(u => roundKept(u)?.lines?.length);
+const roundWrites = u => writesWords() ? u.write : [];
+function roundStep(u) {
+  const writes = roundWrites(u).length;
+  return { id: "round", kind: writes ? `Parlare e scrivere` : `Parlare`, icon: "mic", colour: "var(--a-use)", title: `Tocca a te: ${esc(u.title)}`,
+    detail: writes ? `${u.say.length} frasi da dire, poi ${writes} da scrivere su di te.` : `${u.say.length} frasi da dire in inglese.`,
+    have: roundKept(u)?.done ? 1 : 0, goal: 1, minutes: Math.round(u.say.length / 2 + writes), start: roundPlace(u) ? `Continua` : "", go: () => playRound(u) };
+}
+const roundPlace = u => { const place = guide().roundPlace; return place?.id === u.id && place.day === todayStr() ? place.at : 0; };
 const lessonPlace = lesson => { const place = guide().place; return place?.id === lesson.id && place.day === todayStr() ? place.at : 0; };
 
 function courseHome() {
@@ -22414,6 +22477,7 @@ function lessonRows(lessons) {
       detail: open ? esc(capital(lesson.goals.join(", "))) : `Si apre dopo la lezione ${lesson.id - 1}`, end: icon(open ? "chevron" : "lock"), cls: open ? "" : "later",
       onTap: done ? () => lessonPage(lesson) : open ? () => playLesson(lesson) : null }));
     for (const t of course.book.texts) if (t.after === lesson.id) list.appendChild(textRow(t));
+    for (const u of course.uses) if (u.after === lesson.id) list.appendChild(roundRow(u));
   }
   return list;
 }
@@ -22422,6 +22486,12 @@ function textRow(t) {
   return listItem({ lead: icobox(kept?.done ? "check" : "read", kept?.done ? "var(--good)" : "var(--a-reading)"), title: esc(t.title),
     detail: kept?.done ? `Testo · ${kept.right} risposte giuste su ${kept.asked}` : kept?.read ? `Testo · mancano ancora le domande` : open ? `Testo · ${esc(t.title_en)}` : `Testo · si apre dopo la lezione ${t.after}`,
     end: icon(open ? "chevron" : "lock"), cls: open ? "" : "later", onTap: open ? () => courseText(t) : null });
+}
+function roundRow(u) {
+  const kept = roundKept(u), open = canSpeak(u);
+  return listItem({ lead: icobox(kept?.done ? "check" : "mic", kept?.done ? "var(--good)" : "var(--a-use)"), title: `Tocca a te: ${esc(u.title)}`,
+    detail: kept?.done ? kept.lines?.length ? howMany(kept.lines.length, `frase tua`, `frasi tue`) : `Detto ad alta voce` : open ? esc(capital(u.goal)) : `Si apre dopo la lezione ${u.after}`,
+    end: icon(open ? "chevron" : "lock"), cls: open ? "" : "later", onTap: kept?.done ? () => roundPage(u) : open ? () => playRound(u) : null });
 }
 function lessonsScreen() {
   chrome(false); setProgress("", 0);
@@ -22433,6 +22503,9 @@ function lessonsScreen() {
   if (rules.length) mine.appendChild(listItem({ lead: icobox("grammar", "var(--a-use)"), title: `Le tue regole`, detail: `${howMany(rules.length, `regola`, `regole`)} finora, con i tuoi errori`, end: icon("chevron"), onTap: courseRules }));
   const texts = course.book.texts.filter(canRead), read = textsRead().length;
   if (texts.length) mine.appendChild(listItem({ lead: icobox("read", "var(--a-reading)"), title: `I tuoi testi`, detail: read < texts.length ? `Letti: ${read} · da leggere: ${texts.length - read}` : `Tutti letti. Ci sono anche i tuoi errori.`, end: icon("chevron"), onTap: courseTexts }));
+  const verbs = course.verbs.filter(verbOpen), own = roundsSaid().reduce((n, u) => n + roundKept(u).lines.length, 0);
+  if (verbs.length > 1) mine.appendChild(listItem({ lead: icobox("verbs", "var(--a-words)"), title: `I tuoi verbi`, detail: `${verbs.length} su ${course.verbs.length} con un passato tutto loro`, end: icon("chevron"), onTap: courseVerbs }));
+  if (own) mine.appendChild(listItem({ lead: icobox("write", "var(--a-use)"), title: `Le tue frasi`, detail: `${howMany(own, `frase`, `frasi`)} su di te`, end: icon("chevron"), onTap: courseSentences }));
   const units = el("div", "list");
   course.units.forEach((unit, i) => {
     if (unit === now) return;
@@ -22508,7 +22581,7 @@ function courseProgress() {
   const stats = el("div", "stats"), seconds = [...timeDays().values()].reduce((sum, time) => sum + secondsOf(time), 0);
   for (const [name, value, label, colour] of [
     ["words", state.cards.filter(card => card.stage).length, `parole incontrate`, "var(--a-words)"],
-    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 80}`, `lezioni fatte`, "var(--a-new)"],
+    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 90}`, `lezioni fatte`, "var(--a-new)"],
     ["grammar", Object.keys(guide().rules || {}).length, `regole viste`, "var(--a-use)"],
     ["read", Object.values(guide().texts || {}).filter(one => one.done).length, `testi letti`, "var(--a-reading)"],
     ["flame", streak(days), `giorni di fila`, "var(--warn)"],
@@ -22527,7 +22600,7 @@ function soundSheet() {
 
 /* ---- playing: a lesson, a review or a conversation is a list of steps */
 let playing = null;
-const COURSE_COACH = { meet: "newword", means: "pick", word: "pickword", listen: "listen", build: "build", talk: "talk", aloud: "aloud", rule: "rule", gap: "gap", write: "gapwrite", spell: "spell" };
+const COURSE_COACH = { meet: "newword", means: "pick", word: "pickword", listen: "listen", build: "build", talk: "talk", aloud: "aloud", rule: "rule", gap: "gap", write: "gapwrite", spell: "spell", saying: "saying", own: "ownline" };
 function lessonSteps(lesson) {
   const steps = [{ kind: "intro" }];
   lesson.parts.forEach((part, p) => {
@@ -22537,6 +22610,7 @@ function lessonSteps(lesson) {
   });
   for (const rule of lesson.rule || []) steps.push({ kind: "rule", rule }, ...rule.gaps.map(gap => ({ kind: "gap", gap })));
   if (lesson.note) steps.push({ kind: "note" });
+  for (const gap of lesson.gaps || []) steps.push({ kind: "gap", gap });
   steps.push(...lesson.builds.map(build => ({ kind: "build", build })), ...(lesson.talk?.turns || []).map((_, turn) => ({ kind: "talk", turn })));
   // everything to write comes together, after everything to tap
   steps.push(...(lesson.write || []).map(gap => ({ kind: "write", gap })));
@@ -22619,12 +22693,13 @@ function courseLog() {
 function courseStep() {
   const step = playing.steps[playing.at];
   if (!step) { courseLog(); return playing.end(); }
+  if (playing.round && step.base !== undefined) { guide().roundPlace = { id: playing.round.id, at: step.base, day: todayStr() }; save(); }
   if (playing.lesson && step.base !== undefined) { guide().place = { id: playing.lesson.id, at: step.base, day: todayStr() }; save(); }
   setProgress(playing.title, playing.at / playing.steps.length);
   helpNow = "";
   if (COURSE_COACH[step.kind] && coachFirst(COURSE_COACH[step.kind], courseStep)) return;
   ({ intro: courseIntro, meet: courseMeet, means: courseAsk, word: courseAsk, listen: courseAsk, note: courseNoteStep, build: courseBuild, talk: courseTalk, aloud: courseAloud,
-    rule: courseRule, gap: courseGap, write: courseWrite, spell: courseSpell })[step.kind](step);
+    rule: courseRule, gap: courseGap, write: courseWrite, spell: courseSpell, opening: roundOpening, saying: courseSaying, own: courseOwn })[step.kind](step);
 }
 function courseNext() { playing.at++; courseStep(); }
 const nextStep = () => button(`Avanti`, "primary grow", courseNext);
@@ -22647,10 +22722,13 @@ function soundRow(item) {
   return row;
 }
 const hearCourse = text => { if (autoSay) say(text, main.querySelector(".sound"), { auto: true }); };
+// the verb that a past form belongs to
+const verbOf = item => item.from && course.verbs.find(([base]) => base === item.from);
+const pastOf = item => { const verb = verbOf(item); return verb ? el("div", "past-of", `Il passato di <b lang="en">${esc(verb[0])}</b> · ${esc(verb[2])}`) : null; };
 function courseMeet({ item }) {
-  const face = faceCard([el("div", "prompt" + (item.w.length > 14 ? " long" : ""), esc(item.w)), soundRow(item), el("div", "meet-means", esc(item.it)),
+  const face = faceCard([el("div", "prompt" + (item.w.length > 14 ? " long" : ""), esc(item.w)), soundRow(item), el("div", "meet-means", esc(item.it)), pastOf(item),
     item.ex ? el("div", "course-ex", `<b>${esc(item.ex)}</b><span>${esc(item.exIt)}</span>`) : null], "meet");
-  show([metaLine(/\s/.test(item.w) ? `Una frase nuova` : `Una parola nuova`), face, item.tip ? el("div", "course-tip", `${icon("info")}<span>${esc(item.tip)}</span>`) : null],
+  show([metaLine(item.from ? `Un nuovo passato` : /\s/.test(item.w) ? `Una frase nuova` : `Una parola nuova`), face, item.tip ? el("div", "course-tip", `${icon("info")}<span>${esc(item.tip)}</span>`) : null],
     [button(`I suoni`, "ghost", soundSheet), nextStep()]);
   fitPage();
   hearCourse(courseSays(item));
@@ -22741,6 +22819,7 @@ function gapFace(gap) {
 }
 /* An answer to a rule is kept with its question, so that it can be read again. */
 function keepRule(step, right, said, answer) {
+  if (!step.lesson?.rule) return;          // the verbs are kept in another way
   const { lesson, gap } = step, rules = guide().rules ||= {}, one = rules[lesson.id] ||= { box: 1, due: plusDays(RULE_DAYS[1]), wrong: [] };
   const old = one.wrong.find(miss => miss.a === gap.a && miss.z === gap.z);
   if (right) { if (old) old.ok = 1; }
@@ -22762,7 +22841,7 @@ function courseGap(step) {
     done = true;
     for (const b of opts.children) { b.disabled = true; if (b.said === answer) b.classList.add("right"); else if (b === chosen) b.classList.add("wrong"); }
     playing.asked++; if (right) playing.right++;
-    if (!step.again) { keepRule(step, right, chosen?.said, answer); if (!right) { step.missed = true; askAgain(step); } }
+    if (!step.again) { step.mark?.(right); keepRule(step, right, chosen?.said, answer); if (!right) { step.missed = true; askAgain(step); } }
     fill(answer, true);
     tell(right);
     after.classList.remove("waiting");
@@ -22819,7 +22898,7 @@ function courseWrite(step) {
   const { gap } = step, answer = gap.w[0], { face, fill } = gapFace(gap);
   courseField({ answers: gap.w, label: `Scrivi la parola che manca`, ask: `Da scrivere: <b>${esc(gap.ask)}</b>`, face, end: (right, said) => {
     playing.asked++; if (right) playing.right++;
-    if (!step.again) { keepRule(step, right, said, answer); if (!right) { step.missed = true; askAgain(step); } }
+    if (!step.again) { step.mark?.(right); keepRule(step, right, said, answer); if (!right) { step.missed = true; askAgain(step); } }
     fill(answer, true);
     hearCourse(gap.a + answer + gap.z);
     return "";
@@ -22830,7 +22909,7 @@ function courseWrite(step) {
 function courseSpell(step) {
   const { item, card } = step, hint = makeHint(item.w);
   if (step.first) hint.more();
-  courseField({ answers: [item.w], label: `Scrivila in inglese`, hint, face: faceCard([el("div", "prompt" + (item.it.length > 14 ? " long" : ""), esc(item.it)), el("div", "sound-row")], "compact course-ask"), end: right => {
+  courseField({ answers: [item.w], label: `Scrivila in inglese`, hint, face: faceCard([el("div", "prompt" + (item.it.length > 14 ? " long" : ""), esc(item.it)), pastOf(item), el("div", "sound-row")], "compact course-ask"), end: right => {
     playing.asked++; if (right) playing.right++;
     let note = "";
     if (card && !step.again) {
@@ -22957,6 +23036,454 @@ function courseAloud({ line: [en, it] }) {
   fitPage();
   hearCourse(en);
 }
+/* ---- a round of speaking and writing: sentences to say in English, then
+   sentences about oneself, which the app reads for the usual mistakes */
+function playRound(u, again = false) {
+  const steps = [{ kind: "opening", round: u }, ...u.say.map(line => ({ kind: "saying", line })), ...roundWrites(u).map(task => ({ kind: "own", task }))].map((step, base) => ({ ...step, base }));
+  studying("use");
+  playCourse({ steps, at: again ? 0 : Math.min(roundPlace(u), steps.length - 1), title: roundWrites(u).length ? `Dillo e scrivilo` : `Dillo`, round: u,
+    back: again ? () => roundPage(u) : home, end: () => roundEnd(u, again) });
+}
+const keptRound = u => (guide().rounds ||= {})[u.id] ||= {};
+function roundOpening({ round }) {
+  const wrap = el("div", "coach"), writes = roundWrites(round).length;
+  wrap.append(el("div", "coach-mark", icon("mic")), el("h1", "", esc(round.title)), el("div", "intro-goals", [`${round.say.length} frasi da dire in inglese`, writes ? `${writes} da scrivere, su di te` : ""]
+    .filter(Boolean).map(text => `<div><i></i><span>${text}</span></div>`).join("")));
+  show([wrap, ...voiceChoice()], [button(`Inizia`, "primary grow", courseNext)]);
+  fitPage();
+}
+/* A sentence read in Italian and said in English. What did not come out comes
+   back once, a little later. */
+function courseSaying(step) {
+  const { line: [en, it] } = step, run = playing;
+  const turn = voiceTurn({ text: en, lang: "en", silent: run.silent, alive: () => playing === run, end: good => {
+    run.asked++; if (good) run.right++;
+    if (!good && !step.again) { step.missed = true; askAgain(step); }
+    courseNext();
+  } });
+  const quiet = run.silent ? null : button(`Adesso non posso parlare`, "ghost small saying-quiet", () => { run.silent = true; courseStep(); });
+  show([metaLine(`Dillo in inglese`), faceCard([el("div", "prompt long", esc(it))], "compact"),
+    el("div", "instruction", run.silent ? `Dilla in inglese nella tua testa. Poi guardala.` : `Dilla ad alta voce. Se non la sai, tocca «Mostrala».`), turn.status, turn.result, quiet], turn.buttons);
+  fitPage();
+}
+// whether an answer uses what the task is about; a word or two may stand between
+function usesTask(need, text) {
+  const line = ` ${text.toLowerCase().replace(/[‘’ʼ`´]/g, "'").replace(/\s+/g, " ")} `;
+  if (need === "past") { const kit = readEnglishKit(); return (line.match(/[a-z']+/g) || []).some(w => kit.base.has(w) || kit.regular.has(w) || /^(was|were|put|cost|hurt|read)$/.test(w)); }
+  return new RegExp(`[^a-z'](?:${/[([]/.test(need) ? need : need.replace(/ /g, "(?: [a-z']+){0,2} ")})`).test(line);
+}
+/* A sentence of one's own, as an answer to a question. The app says what it
+   sees in it, an example stands beside it, and the learner decides. */
+function courseOwn(step) {
+  const { task } = step, run = playing, u = run.round, old = roundKept(u)?.lines?.find(line => line.q === task.q)?.text || "";
+  const field = el("textarea"), report = el("div", "own-report");
+  field.rows = 2; field.placeholder = `la tua frase in inglese`; field.lang = "en"; field.maxLength = 400;
+  field.autocomplete = "off"; field.spellcheck = false; field.value = old;
+  const row = (kind, html) => el("div", `own-note ${kind}`, `${icon({ good: "check", fix: "write", look: "search" }[kind])}<div>${html}</div>`);
+  const model = () => {
+    const box = el("div", "own-example", `<div><div lang="en">${esc(task.en)}</div><div class="muted">${esc(task.it)}</div></div>`), voice = sayButton(task.en);
+    if (voice) box.appendChild(voice);
+    return box;
+  };
+  const tools = el("div", "own-tools"), example = el("div");
+  const show1 = button(`Un esempio`, "soft small", () => { show1.remove(); example.replaceChildren(model()); field.focus({ preventScroll: true }); });
+  tools.append(button(`Una parola in inglese`, "soft small", () => wordFinder(field)), show1);
+  let seen = null, fixed = false;
+  const write = () => { foot.replaceChildren(button(`Salta`, "back", courseNext), button(`Controlla`, "primary grow", check)); primaryButton = foot.lastChild; };
+  field.addEventListener("input", () => {
+    if (seen === null || field.value.trim() === seen) return;
+    seen = null; report.classList.add("old"); write();
+  });
+  function check() {
+    const text = field.value.trim();
+    if (!text) return field.focus({ preventScroll: true });
+    field.blur();
+    seen = text;
+    const { notes, unknown } = englishNotes(text), guesses = unknown.filter(one => one.near.length), strange = unknown.filter(one => !one.near.length), wrong = notes.some(note => note.kind === "fix");
+    report.className = "own-report";
+    report.replaceChildren(...notes.map(note => row(note.kind, note.say)));
+    if (guesses.length) report.appendChild(row("look", `Guarda le lettere: ${guesses.map(one => `<b lang="en">${esc(one.w)}</b> (${one.near.map(esc).join(` o `)}?)`).join(", ")}.`));
+    if (strange.length) report.appendChild(row("look", `L’app non conosce ${strange.map(one => `<b>${esc(one.w)}</b>`).join(", ")}. Se è italiano, cerca la parola con «Una parola in inglese».`));
+    if (!notes.length && !unknown.length) report.appendChild(row("good", `${fixed ? `<b>Corretta!</b> ` : ""}L’app non vede errori. Conosce quelli più comuni, non tutti.`));
+    if (!usesTask(task.need || "", text) && !notes.some(note => /^(past|wrongpast|third|noto|plain)$/.test(note.id))) report.appendChild(row("look", `Prova anche con ${task.use.split(" / ").map(one => `<b lang="en">${esc(one)}</b>`).join(` o `)}: l’hai appena imparato.`));
+    if (!/^[\p{Lu}\d"“]/u.test(text) || !/[.!?…"”]$/.test(text)) report.appendChild(el("div", "muted own-small", `Manca solo la maiuscola all’inizio e il punto alla fine.`));
+    const italian = button(`Che cosa vuol dire in italiano?`, "ghost small", async () => {
+      italian.disabled = true; italian.textContent = `Chiedo…`;
+      let said;
+      try { said = `Dice: <b>${esc(await myMemory(text, "en", "it"))}</b><br><span class="muted">È quello che volevi dire? Traduzione di una macchina (MyMemory), quindi solo un’idea.</span>`; }
+      catch (error) { said = `<span class="muted">${esc(error.message)}</span>`; }
+      italian.isConnected && italian.replaceWith(row("look", said));
+    });
+    report.appendChild(italian);
+    if (aiKey) {
+      const teacher = button(`${icon("star")}Controllala con ${aiName()}`, "soft small", async () => {
+        teacher.disabled = true; teacher.textContent = `${aiName()} sta leggendo la tua frase…`;
+        try { const ai = await askTeacher({ lang: "en", text, words: [], ask: task.q }); teacher.isConnected && teacher.replaceWith(...teacherSays(ai, text, "en", true)); }
+        catch (error) { teacher.isConnected && teacher.replaceWith(row("look", esc(error.message))); }
+      });
+      report.appendChild(teacher);
+    }
+    show1.remove(); example.remove();
+    report.append(el("div", "label own-with", `Un esempio`), model());
+    if (wrong) fixed = true;
+    foot.replaceChildren(button(`Cambiala`, wrong ? "primary grow" : "soft", () => { write(); field.focus({ preventScroll: true }); }), button(`Tienila`, wrong ? "soft" : "primary grow", () => {
+      const kept = keptRound(u);
+      kept.lines = [...(kept.lines || []).filter(line => line.q !== task.q), { q: task.q, text: seen, ...(wrong ? { off: 1 } : {}) }];
+      run.asked++; if (!wrong) run.right++;
+      save();
+      courseNext();
+    }));
+    primaryButton = foot.querySelector("button.primary");
+    requestAnimationFrame(() => field.scrollIntoView({ block: "start", behavior: "smooth" }));
+  }
+  show([metaLine(`Scrivi di te`), faceCard([el("div", "prompt long", esc(task.q))], "compact"), el("div", "own-start", `Comincia così: <b lang="en">${esc(task.begin)}</b>`), field, tools, example, report], []);
+  write();
+  field.focus({ preventScroll: true });
+}
+/* A word one needs for a sentence: first from the lessons and texts, then, with
+   a tap, from the translation service. Only that word is sent. */
+function wordFinder(field) {
+  const input = el("input"), found = el("div", "list sound-list"), s = openSheet([el("h2", "", `Una parola in inglese`), input, found]);
+  input.placeholder = `la parola in italiano`; input.autocapitalize = "none"; input.autocomplete = "off"; input.spellcheck = false; input.lang = "it"; input.enterKeyHint = "search";
+  const plain = text => foldLetters(text.toLowerCase().trim());
+  const words = [...course.lessons.flatMap(lessonItems).map(item => [item.w, item.it, item.s]), ...course.verbs.map(([w, , it, sound]) => [w, it, sound]),
+    ...Object.entries(course.book.dict).filter(([w]) => !course.lessons.some(lesson => lessonItems(lesson).some(item => item.w === w))).map(([w, [it, sound]]) => [w, it, sound])];
+  const line = (w, it, sound) => { const item = listItem({ title: esc(w), detail: `${esc(it)}${sound ? `<small class="sound-of">${esc(sound)}</small>` : ""}`, end: speech ? `<span class="say">${icon("speaker")}</span>` : "", onTap: () => say(w, item.querySelector(".say")) }); return item; };
+  let asked = "";
+  const find = () => {
+    const want = plain(input.value), senses = it => it.replace(/\([^)]*\)/g, "").split(/[,;]/).map(plain), seen = new Set();
+    found.replaceChildren();
+    if (want.length < 2) return;
+    const hits = [...words.filter(([, it]) => senses(it).includes(want)), ...words.filter(([, it]) => !senses(it).includes(want) && senses(it).some(one => one.startsWith(want) && want.length > 2))]
+      .filter(([w]) => !seen.has(w) && seen.add(w)).slice(0, 4);
+    hits.forEach(hit => found.appendChild(line(...hit)));
+    const more = button(`Chiedi al servizio di traduzione`, "soft small", async () => {
+      const text = asked = input.value.trim();
+      more.disabled = true; more.textContent = `Chiedo…`;
+      let answer;
+      try { const en = (await myMemory(text, "it", "en")).replace(/[.!]$/, "").toLowerCase(); answer = line(en, `${text} · traduzione automatica (MyMemory)`, ""); }
+      catch (error) { answer = el("div", "muted", esc(error.message)); }
+      if (asked === text && more.isConnected) more.replaceWith(answer);
+    });
+    if (!hits.some(([, it]) => senses(it).includes(want))) found.appendChild(more);
+  };
+  input.addEventListener("input", find);
+  const ok = button(`Torna alla frase`, "primary", () => { s.close(); field.focus({ preventScroll: true }); });
+  s.actions.appendChild(ok);
+  s.primary(ok);
+  setTimeout(() => input.focus(), 60);
+}
+function ownLines(u) {
+  const list = el("div", "list sound-list");
+  for (const { q, text, off } of roundKept(u)?.lines || []) {
+    const row = listItem({ title: esc(text), detail: esc(q) + (off ? `<small class="sound-of">C’era qualcosa da correggere</small>` : ""), end: speech ? `<span class="say">${icon("speaker")}</span>` : "", onTap: () => say(text, row.querySelector(".say")) });
+    list.appendChild(row);
+  }
+  return list;
+}
+function roundEnd(u, again) {
+  const kept = keptRound(u);
+  kept.done ||= nowStr();
+  delete guide().roundPlace;
+  const mine = kept.lines?.length, head = el("div", "center");
+  head.append(el("div", "done-mark", icon("check")), el("h1", "", `Ben fatto!`), el("div", "muted", mine ? `Queste sono frasi tue. Dille ancora una volta ad alta voce.` : `Hai detto frasi intere in inglese.`));
+  courseEnd([head, mine ? ownLines(u) : null], again ? () => roundPage(u) : home);
+}
+function roundPage(u) {
+  chrome(false); helpNow = "";
+  const back = returnTo, mine = roundKept(u)?.lines?.length, list = el("div", "list sound-list");
+  for (const [en, it] of u.say) { const row = listItem({ title: esc(en), detail: esc(it), end: speech ? `<span class="say">${icon("speaker")}</span>` : "", onTap: () => say(en, row.querySelector(".say")) }); list.appendChild(row); }
+  show([pageHead(esc(u.title), `Tocca una frase per ascoltarla.`), mine ? sectionHead(`Le tue frasi`) : null, mine ? ownLines(u) : null, sectionHead(`Le frasi da dire`), list],
+    [button(`Indietro`, "back", () => back ? back() : lessonsScreen()), button(`Rifalle`, "primary grow", () => playRound(u, true))]);
+}
+function courseSentences() {
+  chrome(false); helpNow = "";
+  returnTo = courseSentences;
+  show([pageHead(`Le tue frasi`, `Quello che hai scritto di te. Tocca una frase per ascoltarla.`), ...roundsSaid().reverse().flatMap(u => [sectionHead(esc(u.title)), ownLines(u)])], [button(`Indietro`, "back", lessonsScreen)]);
+}
+
+/* ---- the verbs with a past of their own: met one group at a time, practised
+   whenever one likes. guide.verbs counts how often in a row each was right. */
+const verbOpen = ([, , , , , lesson]) => !!guide().lessons[lesson];
+function courseVerbs() {
+  chrome(false); helpNow = "";
+  returnTo = courseVerbs;
+  const open = course.verbs.filter(verbOpen), later = course.verbs.filter(verb => !verbOpen(verb)), known = guide().verbs || {}, sure = open.filter(([base]) => known[base] >= 2).length;
+  const list = el("div", "list sound-list"), next = el("div", "list");
+  for (const [base, past, it, sound, pastSound] of open) {
+    const row = listItem({ title: `<span class="verb-row" lang="en">${esc(base)} <i>→</i> <b>${esc(past)}</b></span>`, detail: `${esc(it)}<small class="sound-of">${esc(sound)} → ${esc(pastSound)}</small>`,
+      end: (known[base] >= 2 ? `<span class="verb-sure">${icon("check")}</span>` : "") + (speech ? `<span class="say">${icon("speaker")}</span>` : ""), onTap: () => say(`${base}, ${past}`, row.querySelector(".say")) });
+    list.appendChild(row);
+  }
+  for (const [base, , it, , , lesson] of later) next.appendChild(listItem({ title: esc(base), detail: `${esc(it)} · lezione ${lesson}`, end: icon("lock"), cls: "later" }));
+  show([pageHead(`I tuoi verbi`, `Questi verbi non prendono -ed: il loro passato è una parola a sé, uguale per tutte le persone. Toccane uno per ascoltarlo.`),
+    sure ? el("div", "muted use-way", `Quelli con la spunta li hai indovinati due volte di fila: ${sure} su ${open.length}.`) : null, list, later.length ? sectionHead(`I prossimi`) : null, later.length ? next : null],
+    [button(`Indietro`, "back", lessonsScreen), button(`Esercitati`, "primary grow", playVerbs)]);
+}
+/* Eight verbs, the weak ones first: the past to tap in a sentence, then three to write. */
+function playVerbs() {
+  const known = guide().verbs || {}, open = course.verbs.filter(verbOpen), kit = readEnglishKit();
+  const pick = shuffle(open).sort((a, b) => (known[a[0]] || 0) - (known[b[0]] || 0)).slice(0, 8);
+  const gapOf = ([base, past, , , , , ex, exIt]) => {
+    const at = ex.search(new RegExp(`\\b(${past.split(", ").join("|")})\\b`)), form = ex.slice(at).match(/^(was|were)\b/)?.[0] || past;
+    return { base, form, gap: { a: ex.slice(0, at), z: ex.slice(at + form.length), it: exIt } };
+  };
+  const mark = (base, right) => { const all = guide().verbs ||= {}; all[base] = right ? Math.min(3, (all[base] || 0) + 1) : 0; };
+  const taps = shuffle(pick).map(verb => {
+    const { base, form, gap } = gapOf(verb), end = base.replace(/^\S+/, ""), first = base.split(" ")[0], same = form === base;
+    const like = open.filter(one => one !== verb && one[1] !== form && !one[1].includes(",") && one[1].includes(" ") === form.includes(" ")).sort((a, b) => ratio(form, b[1]) - ratio(form, a[1]))[0]?.[1];
+    const wrong = base === "be" ? [form === "was" ? "were" : "was", "am", "be"] : base === "can" ? ["can", "canned", "coulded"] : [kit.ed(first) + end, same ? kit.s(first) + end : base, same ? kit.ing(first) + end : like || kit.s(first) + end];
+    return { kind: "gap", gap: { ...gap, o: [form, ...wrong] }, mark: right => mark(base, right) };
+  });
+  const writes = writesWords() ? shuffle(pick.filter(([base]) => !["be", "can"].includes(base))).slice(0, 3).map(verb => { const { base, form, gap } = gapOf(verb); return { kind: "write", gap: { ...gap, w: [form], ask: `${base}, al passato` }, mark: right => mark(base, right) }; }) : [];
+  studying("grammar");
+  playCourse({ steps: [...taps, ...writes], title: `I tuoi verbi`, back: courseVerbs, end: () => {
+    const lost = [...taps, ...writes].filter(step => step.missed).length;
+    playedWell(lost ? `${howMany(lost, `passato è ancora da ripassare`, `passati sono ancora da ripassare`)}. La prossima volta si comincia da lì.` : `Li sapevi tutti.`, courseVerbs);
+  } });
+}
+
+/* ---- a sentence of one's own, read by the app itself: the mistakes Italian
+   speakers make most, each with the sentence put right. A list of rules, not a
+   full grammar checker, so it rather says nothing than something wrong: on the
+   correct sentences of the texts it stays silent (README). The word lists are
+   in course.check, the irregular verbs in course.verbs. */
+let englishKit = null;
+function readEnglishKit() {
+  if (englishKit) return englishKit;
+  const set = name => new Set((course.check[name] || "").split(" ")), verbs = set("verbs"), known = new Set();
+  for (const name of Object.keys(course.check)) for (const w of set(name)) known.add(w);
+  for (const item of course.lessons.flatMap(lessonItems)) for (const w of item.w.toLowerCase().match(/[a-z']+/g) || []) known.add(w);
+  for (const t of course.book.texts) for (const w of Object.keys(t.words || {})) for (const part of w.split(" ")) known.add(part);
+  const past = new Map(), base = new Map();
+  for (const [verb, form] of course.verbs) if (!/[ ,]/.test(verb + form)) { past.set(verb, form); if (form !== verb) base.set(form, verb); known.add(form); }
+  for (const [form, verb] of Object.entries({ was: "be", were: "be", flew: "fly", chose: "choose", won: "win", taught: "teach", caught: "catch", began: "begin", built: "build", kept: "keep", sat: "sit", stood: "stand", rode: "ride", rang: "ring", woke: "wake", stole: "steal", got: "get", drew: "draw", meant: "mean" })) {
+    base.set(form, verb); known.add(form); if (verb !== "be") past.set(verb, form);
+  }
+  const s = verb => ({ have: "has", do: "does", go: "goes", be: "is" })[verb] || (/(s|sh|ch|x|z|o)$/.test(verb) ? verb + "es" : /[^aeiou]y$/.test(verb) ? verb.slice(0, -1) + "ies" : verb + "s");
+  const third = new Map([...verbs].map(verb => [s(verb), verb])), double = /^(stop|run|swim|get|put|sit|cut|shop|forget|begin|plan|win)$/;
+  const ing = verb => double.test(verb) ? verb + verb.at(-1) + "ing" : /ie$/.test(verb) ? verb.slice(0, -2) + "ying" : /[^e]e$/.test(verb) && verb !== "be" ? verb.slice(0, -1) + "ing" : verb + "ing";
+  const going = new Map([...verbs].map(verb => [ing(verb), verb])), ed = verb => /e$/.test(verb) ? verb + "d" : /[^aeiou]y$/.test(verb) ? verb.slice(0, -1) + "ied" : double.test(verb) ? verb + verb.at(-1) + "ed" : verb + "ed";
+  // goed, buyed, runned: what an irregular verb would be if it were not one
+  const wrongPast = new Map(), regular = new Map();
+  for (const verb of verbs) if (past.has(verb)) for (const form of [ed(verb), verb + "ed", verb.replace(/e$/, "") + "ed", verb + verb.at(-1) + "ed", verb.replace(/ell$/, "el") + "led"]) { if (form !== past.get(verb) && !/^(red|bed|need|speed)$/.test(form) && !known.has(form)) wrongPast.set(form, verb); }
+  else if (verb !== "be") regular.set(ed(verb), verb);
+  return englishKit = { verbs, known, past, base, third, going, regular, wrongPast, s, ing, ed, pure: set("pure"), adjectives: set("adjectives"), jobs: set("jobs"), things: set("things"), people: set("people"), mass: set("mass") };
+}
+const SUBJECTS = { i: "I", you: "you", he: "he", she: "she", it: "it", we: "we", they: "they" };
+function englishNotes(text) {
+  const kit = readEnglishKit(), notes = [], had = new Set();
+  const note = (id, say, kind = "fix") => { if (!had.has(id)) { had.add(id); notes.push({ id, kind, say }); } };
+  const b = value => `<b lang="en">${esc(value)}</b>`;
+  const plain = text.replace(/[‘’ʼ`´]/g, "'").replace(/\s+/g, " ").trim();
+  const isBase = w => kit.verbs.has(w), formOf = w => kit.base.get(w) || kit.third.get(w) || kit.going.get(w) || kit.regular.get(w);
+  const before = /^(always|usually|often|sometimes|never|also|really|only|then|still|just|already|ever|soon|even|now|finally|suddenly|almost)$/;
+  const aux = /^(do|does|did|can|could|will|would|must|should|don't|doesn't|didn't|can't|cannot|couldn't|won't|wouldn't|shouldn't|mustn't|shall|may|might)$/, modal = /^(shall|may|might|can|could|will|would|must|should|can't|cannot|couldn't|won't|wouldn't|shouldn't|mustn't)$/;
+  const isBe = /^(am|is|are|was|were|isn't|aren't|wasn't|weren't)$/, det = /^(my|your|his|her|our|their|the|this|that)$/, ask = /^(where|when|what|why|how|who|which)$/;
+  const join = /^(and|but|because|so|when|if|or|that|where|while|then|until|before|after|as|than|who|which|what|why|how|yesterday|today|tomorrow|tonight|now|sometimes|finally|suddenly|monday|tuesday|wednesday|thursday|friday|saturday|sunday|morning|afternoon|evening|night|week|weekend|month|year|summer|winter|spring|autumn|day|ago)$/;
+  for (const part of plain.match(/[^.!?]+[.!?]*/g) || []) {
+    const raw = part.match(/[\p{L}]+(?:'[\p{L}]+)*'?|\d+(?:[:.]\d+)?|[,:;()"“”«»–—]/gu) || [], words = [], commas = new Set();
+    for (const w of raw) if (/^[^\p{L}\d]$/u.test(w)) commas.add(words.length); else words.push(w);
+    const t = words.map(w => w.toLowerCase()), line = part.toLowerCase(), question = /\?\s*$/.test(part), n = t.length;
+    if (!n) continue;
+    const has = re => re.test(line), at = re => line.match(re);
+    const longAgo = /\b(yesterday(?!')|ago|last (night|week|weekend|month|year|summer|winter|spring|autumn|monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/;
+    const inPast = t.some(w => kit.base.has(w) || kit.regular.has(w) || /^(was|were|did|could|didn't|wasn't|weren't|couldn't|put|cost|hurt|read|cut|let)$/.test(w));
+    // what follows an auxiliary is the plain verb
+    const afterAux = (word, k, subject) => {
+      while (k < n && (before.test(t[k]) || t[k] === "not")) k++;
+      if (commas.has(k)) return;
+      const v = t[k], lead = subject ? `${word} ${subject}` : word;
+      if (!v || (/^(do|does|did)$/.test(word) && !subject && t[k - 1] !== "not")) return;
+      if (v === "to" && modal.test(word) && isBase(t[k + 1] || "")) return note("noto", `Dopo ${b(word)} non si mette «to»: ${b(`${lead} ${t[k + 1]}`)}.`);
+      if (isBase(v) || kit.adjectives.has(v)) return;
+      const verb = /^(am|is|are|was|were)$/.test(v) ? "be" : kit.wrongPast.get(v) || formOf(v);
+      if (verb) note("plain", `Dopo ${b(word)} il verbo resta semplice: ${b(`${lead} ${verb}`)}.`);
+    };
+    for (let i = 0; i < n; i++) {
+      const w = t[i], prev = t[i - 1] || "", next = t[i + 1] || "", opens = !i || commas.has(i) || join.test(prev);
+      if (w === next && !commas.has(i + 1) && /^(the|a|an|i|to|is|in|my|and|he|she|we|you|it|of|at|on)$/.test(w)) note("twice", `C’è due volte ${b(w)}.`);
+      // the subject: a pronoun, one person, several people
+      let sub = "", one = false, name = false, end = i;
+      if (/^(i|he|she|we|they)$/.test(w) && !(w === "i" && /^(and|or|,)$/.test(next))) { sub = SUBJECTS[w]; one = /^(he|she)$/.test(w); }
+      else if (/^(you|it)$/.test(w) && (opens || aux.test(prev)) && !/^(before|after|than|as|until|or)$/.test(prev)) { sub = w; one = w === "it"; }
+      else if (det.test(w) && (!i || commas.has(i) || /^(because|but|when|if)$/.test(prev) || /^(does|do|did)$/.test(prev) || (i === 1 && /^(yesterday|today|now)$/.test(prev)))) {
+        let k = i + 1;
+        while (kit.adjectives.has(t[k])) k++;
+        if (kit.people.has(t[k]) || kit.things.has(t[k])) { one = true; end = k; }
+        else if (/^(parents|children|friends|brothers|sisters|sons|daughters|people|cousins|colleagues|men|women|boys|girls|students)$/.test(t[k] || "")) end = k;
+        if (end > i) sub = words.slice(i, end + 1).map((x, j) => j ? x : x.toLowerCase()).join(" ");
+      } else if (w === "people" && (!i || opens) && !/^(a|the|some|many|lot|of)$/.test(prev)) sub = "people";
+      else if (!i && /^\p{Lu}/u.test(words[0]) && !kit.known.has(w) && !/['s]$|'/.test(w) && !/^(and|or)$/.test(next)) { sub = words[0]; one = name = true; }
+      if (!sub || (prev === "and" && /^(he|she|it)$/.test(w) === false && one) || /^(and|or)$/.test(t[end + 1] || "")) continue;
+      // it stands after an auxiliary: a question
+      const lead = t[i - 2] || "", turned = aux.test(prev) && !commas.has(i) && (i === 1 || commas.has(i - 1) || ask.test(lead) || join.test(lead)
+        || (ask.test(t[0]) && i < 6 && !SUBJECTS[lead] && !before.test(lead))) ? prev : "";
+      if (!turned && aux.test(prev) && !commas.has(i)) continue;
+      if (turned) {
+        if (one && /^(do|don't)$/.test(turned)) note("does", `Con ${b(sub)} la domanda comincia con ${b("does")}.`);
+        if (!one && turned === "does") note("does", `Con ${b(sub)} la domanda comincia con ${b("do")}.`);
+        afterAux(turned, end + 1, sub);
+        continue;
+      }
+      if (isBe.test(prev)) continue;                                     // is he…? and what comes after it
+      let k = end + 1;
+      while (before.test(t[k] || "")) k++;
+      const v = t[k] || "", say = form => b([sub, ...t.slice(end + 1, k), form].join(" ")), after = t[k + 1] || "";
+      if (commas.has(k) || !v || isBe.test(after) && isBase(v)) continue;     // the phone call is…
+      const two = /^(you|we|they)$/.test(sub) || (!one && sub !== "I");
+      if (/^(am|is|are|isn't|aren't)$/.test(v)) {
+        const right = (sub === "I" ? "am" : one ? "is" : "are"), no = /n't$/.test(v);
+        if (v.replace(/n't$/, "") !== right && !(prev === "and" && /^are/.test(v))) note("be", `Il verbo «to be» cambia con la persona: ${say(no ? (sub === "I" ? "am not" : right + "n't") : right)}.`);
+      } else if (/^(was|were|wasn't|weren't)$/.test(v)) {
+        const right = two ? "were" : "was";
+        if (v.replace(/n't$/, "") !== right && !/^(if|wish)$/.test(prev) && !(prev === "and" && /^were/.test(v))) note("be", `Il verbo «to be» cambia con la persona: ${say(right + (/n't$/.test(v) ? "n't" : ""))}.`);
+      } else if (one && /^(don't|do)$/.test(v) && (v === "don't" || after === "not")) note("third", `Con ${b(sub)} si usa ${b("doesn't")}: ${say("doesn't " + (v === "do" ? t[k + 2] || "" : after))}.`);
+      else if (!one && /^(doesn't|does)$/.test(v) && (v === "doesn't" || after === "not")) note("third", `Con ${b(sub)} si usa ${b("don't")}: ${say("don't " + (v === "does" ? t[k + 2] || "" : after))}.`);
+      else if (/^(no|not)$/.test(v) && (isBase(after) || kit.third.has(after)) && !isBe.test(after)) note("no", `Per dire di no con un verbo serve ${b(one ? "doesn't" : "don't")}: ${say((one ? "doesn't " : "don't ") + (kit.third.get(after) || after))}.`);
+      else if (longAgo.test(line) && !inPast && !question && (isBase(v) || kit.third.has(v)) && !aux.test(v) && !/^(hope|think|know|remember|want|like|love|have)$/.test(kit.third.get(v) || v)) {
+        const verb = kit.third.get(v) || v;
+        note("past", `Qui siamo nel passato: ${say(kit.past.get(verb) || kit.ed(verb))}.`);
+      } else if (one && isBase(v) && !/^(put|read|cost|hurt|cut|let|do|be)$/.test(v) && !(kit.adjectives.has(v) && v !== "open")) note("third", `Con he, she, it o una persona sola il verbo finisce in s: ${say(kit.s(v))}.`);
+      else if (!one && kit.third.has(v) && !isBase(v) && v !== "does") note("third", `La s va solo con he, she, it e una persona sola: ${say(kit.third.get(v))}.`);
+      else if (!one && v === "does" && after !== "not") note("third", `La s va solo con he, she, it e una persona sola: ${say("do")}.`);
+      else if (kit.going.has(v) && !isBase(v) && !name && sub !== "people") note("ing", `Con -ing serve ${b("am, is, are")}: ${say((sub === "I" ? "am " : one ? "is " : "are ") + v)}.`);
+      else if (v === "born") note("born", `«Nascere» si dice ${b(two ? "were born" : "was born")}: ${say((two ? "were" : "was") + " born")}.`);
+      else if (v === "agree" && isBe.test(prev)) continue;
+      else if ((v === "from" || (kit.adjectives.has(v) && !isBase(v) && !kit.past.has(v) && !kit.base.has(v) && !kit.regular.has(v)) || ((/^\d+$/.test(v) || /^(twenty|thirty|forty|fifty|sixty|seventy|eighty)$/.test(v)) && has(/\byears? old\b/))) && /^(i|he|she|we|they)$/i.test(sub)) note("nobe", `Manca il verbo: ${say((sub === "I" ? "am " : one ? "is " : "are ") + v)}.`);
+      // an auxiliary and then the verb
+      if (aux.test(v)) afterAux(v, k + 1, "");
+      // am, is, are and a second verb
+      if (isBe.test(v) && kit.pure.has(after) && !kit.adjectives.has(after) && !/^(become|come|put|read|run|work|play|drink|drive|study|travel|stay|wait|wash|visit)$/.test(after)) {
+        if (!/^(i|he|she|we|they)$/i.test(sub) || after === "like") continue;
+        note("two", `Basta un verbo: ${b(`${sub} ${one ? kit.s(after) : after}`)} (ogni giorno) oppure ${b(`${sub} ${v.replace(/n't$/, "")} ${kit.ing(after)}`)} (adesso).`);
+      } else if (/^(am|is|are)$/.test(v) && /^(work|play|study|wait|stay|drive|come)$/.test(after) && /^(i|he|she|we|they)$/i.test(sub) && !(after === "work" && /^(it|he)$/.test(sub))) note("two", `Basta un verbo: ${b(`${sub} ${one ? kit.s(after) : after}`)} (ogni giorno) oppure ${b(`${sub} ${v} ${kit.ing(after)}`)} (adesso).`);
+    }
+    // I'm, he's, they're with a second verb
+    const short = at(/\b(i'm|he's|she's|we're|they're|you're) (?:not )?([a-z]+)\b/);
+    if (short && kit.pure.has(short[2]) && !kit.adjectives.has(short[2]) && !/^(become|come|put|run|read|like)$/.test(short[2])) {
+      const who = SUBJECTS[short[1].split("'")[0]], one = /^(he|she)'s/.test(short[1]);
+      note("two", `Basta un verbo: ${b(`${who} ${one ? kit.s(short[2]) : short[2]}`)} (ogni giorno) oppure ${b(`${who}'${short[1].split("'")[1]} ${kit.ing(short[2])}`)} (adesso).`);
+    }
+    let m;
+    const am = said => /\bhas\b/.test(said) ? "is" : /\b(you|we|they)\b/.test(said) ? "are" : /\bi\b|^\s*have\b/.test(said) ? "I'm" : "is";
+    // ---- to be and to have
+    if ((m = at(/\b(i|you|we|they|he|she|have|has|'ve)\b(?: have| has| got)*\s(\d+|[a-z]+(?:[ -](?:one|two|three|four|five|six|seven|eight|nine))?) years\b(?! (ago|of experience|later|in))/)) && /\b(have|has|'ve)\b/.test(m[0]) && !/\b(for|a few|many|two hundred)\b/.test(m[0]))
+      note("age", `L’età si dice con il verbo «to be»: ${b(`${am(m[0])} ${m[2] === "got" ? "thirty" : m[2]} years old`)}.`);
+    if (has(/\bhow many years (do|have|has|does)\b/)) note("age", `Per chiedere l’età: ${b("How old are you?")}`);
+    if ((m = at(/\b(have|has|had) (?:a lot of |much |very |a )?(hungry|thirsty|hunger|thirst|afraid|fear|sleepy|cold|hot|right|reason|hurry)\b(?! (water|drinks?|drink|coffee|tea|food|chocolate|milk|meal|dog|dogs|shower|bath|day|weather|now))/)) && !/\ba (cold|hurry|reason|right)\b/.test(m[0]))
+      note("feel", `Fame, freddo e paura si dicono con il verbo «to be»: ${b(am(line.slice(0, line.indexOf(m[0]) + m[0].length)) + " " + ({ hunger: "hungry", thirst: "thirsty", fear: "afraid", reason: "right", hurry: "in a hurry" }[m[2]] || m[2]))}.`);
+    if (has(/\b(am|'m|are|'re|is|'s) (not )?agree\b/)) note("agree", `«Agree» è già un verbo: ${b("I agree")}, ${b("I don't agree")}.`);
+    if ((m = at(/\b(am|'m|is|'s|are|'re) born\b/))) note("born", `«Essere nato» in inglese è sempre al passato: ${b("I was born")}.`);
+    if (!question && (m = at(/^\s*(is|are|was|were|isn't|aren't|wasn't)\b/))) note("nosub", `Il soggetto non si può togliere: ${b({ is: "It is…", was: "It was…", are: "They are…", were: "They were…", "isn't": "It isn't…", "aren't": "They aren't…", "wasn't": "It wasn't…" }[m[1]])}`);
+    else if (!question && (m = at(/^\s*(am|live|like|want|don't like|don't have|need|went|had|have (?:a|an|two|three|four|one|to|brown|blue|black|many)(?! (?:nice|good|great|look|lovely|safe)))\b/))) note("nosub", `Il soggetto non si può togliere: ${b(`I ${m[1]}…`)}`);
+    if ((m = at(/\b(because|but|and|when) (is|are|was|were|isn't|aren't|wasn't) (?!(he|she|it|you|they|we|i|the|my|your|his|her|their|our|there|this|that|these|those)\b)/)) && !question && (m[1] === "because" || (m[1] === "when" && !has(/^\s*when/)))) note("nosub", `Il soggetto non si può togliere: ${b(`${m[1]} ${/^(are|were|aren't)$/.test(m[2]) ? "they" : "it"} ${m[2]}…`)}`);
+    // ---- articles and nouns
+    if ((m = at(/\b(?:i'm|i am|he's|he is|she's|she is|(?:is|was|am)(?! the| a)) (?:not )?((?:very |good |new |english |young |old )*)([a-z]+)\b(?= *(?:[.,!?]|$|\b(?:in|at|and|but|from|for)\b))/)) && kit.jobs.has(m[2]) && !/^(model|guide|mother|coach)$/.test(m[2]) && /\b(i|he|she|i'm|he's|she's|mother|father|sister|brother|husband|wife|son|daughter|friend|uncle|aunt|cousin)\b/.test(line))
+      note("job", `Davanti a un mestiere serve a o an: ${b(`${/^[aeiou]/.test(m[1] || m[2]) ? "an" : "a"} ${m[1]}${m[2]}`)}.`);
+    if ((m = at(/\ba ([aeio][a-z]+|hour|u(?:mbrella|ncle|gly|nhappy|nusual)[a-z]*)\b/)) && !/^(one|once|eu[a-z]+|on|and|in|is|as|are|or|of|at|if|it|all|am|an|i)$/.test(m[1]) && line[line.indexOf(m[0]) - 1] !== "'") note("an", `Davanti al suono di una vocale a diventa an: ${b("an " + m[1])}.`);
+    if ((m = at(/\ban ([bcdfgjklmnpqrstvwxyz][a-z]+|h(?!our|onest|eir)[a-z]+|university|uniform|european|useful|euro|one)\b/))) note("an", `An si usa solo davanti al suono di una vocale: ${b("a " + m[1])}.`);
+    if ((m = at(/\bthe (my|your|his|her|our|their)\b (?!and\b|is\b)/))) note("themy", `Davanti a ${b(m[1])} niente articolo: ${b(`${m[1]} ${line.slice(line.indexOf(m[0]) + m[0].length).split(/[^a-z]/)[0]}`)}.`);
+    if ((m = at(/\b(bigs|smalls|(?<!-)olds|youngs|beautifuls|nices|bads|talls|happys|happies|reds|blacks|whites|yellows|greys|browns|importants|differents|expensives|cheaps|interestings|news (?=shoes|cars|friends|books|clothes)|longs|funnys|tireds|dirtys|famouses|others (?=[a-z]+s\b))/)) ) note("adj", `L’aggettivo non cambia mai: ${b(m[1].trim().replace(/ies$/, "y").replace(/s$/, ""))}, anche al plurale.`);
+    if ((m = at(/\b(?:a|an) ([a-z]+) (big|small|red|blue|green|black|white|yellow|brown|beautiful|old|new|nice|expensive|cheap|young|important|interesting|famous|strange|italian|english|favourite|different|difficult|boring|funny)\b(?= (?:near|in|with|for|but|because|from|next|on|at)\b| and [a-z]+\b(?! [a-z])| *[.,!]|$)/)) && !kit.adjectives.has(m[1]) && !question && !/^(hundred|thousand|million|rather|couple|lot|little|bit|very|really|quite|few|year|years|so|too|more|number|light|dark|pretty|nice)$/.test(m[1]) && kit.known.has(m[1]) && !isBase(m[1]))
+      note("order", `L’aggettivo va prima: ${b(`a${/^[aeiou]/.test(m[2]) ? "n" : ""} ${m[2].replace(/^(italian|english)/, capital)} ${m[1]}`)}.`);
+    if ((m = at(/\b(informations|advices|furnitures|homeworks|moneys|childs|childrens|mans|womans|womens|mens|peoples|foots|tooths|feets|luggages|breads)\b(?!')/)))
+      note("plural", ({ childs: 1, childrens: 1, mans: 1, womans: 1, womens: 1, mens: 1, peoples: 1, foots: 1, tooths: 1, feets: 1 })[m[1]] ? `Il plurale è particolare: ${b({ childs: "children", childrens: "children", mans: "men", womans: "women", womens: "women", mens: "men", peoples: "people", foots: "feet", feets: "feet", tooths: "teeth" }[m[1]])}.` : `In inglese questa parola non ha plurale: ${b(m[1].slice(0, -1))}.`);
+    if ((m = at(/\b(two|three|four|five|six|seven|eight|nine|ten|many|some|these|those|(?!1 )\d\d?) (brother|sister|friend|book|car|dog|cat|room|apple|egg|son|daughter|chair|table|house|window|year|day|hour|week|month|bag|shoe|photo|film|song|child|man|woman|person|student|teacher|cousin|uncle|aunt|key|pen|thing|city|street|shop|flower|tree|language|minute|bedroom|bathroom|colleague|boy|girl|baby|coffee|pound|euro)\b(?! (?:[a-z]+s|old|number)\b)/)) && !(/^(some)$/.test(m[1]) && /^(room|day|coffee|thing|time|man|woman|person|student|boy|girl)$/.test(m[2])) && !(m[2] === "coffee"))
+      note("many", `Sono più di uno: ${b(`${m[1]} ${{ child: "children", man: "men", woman: "women", person: "people", city: "cities", baby: "babies" }[m[2]] || m[2] + "s"}`)}.`);
+    if ((m = at(/\b(much) (friends|people|books|things|cars|shops|children|hours|days|photos|songs|films|apples|eggs|brothers|sisters|languages|clothes|shoes|tourists|flowers)\b/))) note("much", `Con le cose che si contano si dice ${b(`many ${m[2]}`)}.`);
+    if ((m = at(/\b(many|a few) (money|water|time|milk|bread|sugar|work|homework|information|wine|coffee|tea|rice|meat|music|traffic|luggage)\b(?! [a-z]+s\b)/))) note("much", `Con le cose che non si contano si dice ${b(`much ${m[2]}`)} o ${b(`a lot of ${m[2]}`)}.`);
+    if ((m = at(/(?:^|[,;:]|\b(?:and|but|because|so|that|if|when|where|many|some|young|old|italian|english|the) )\s*people (is|was|has|likes|goes|wants|works|speaks|lives|isn't|wasn't|doesn't|comes|knows|thinks|eats|drinks)\b/))) note("people", `«People» è plurale: ${b(`people ${{ is: "are", was: "were", has: "have", "isn't": "aren't", "wasn't": "weren't", "doesn't": "don't", goes: "go" }[m[1]] || m[1].slice(0, -1)}`)}.`);
+    if ((m = at(/\bthere(?:'s| is| was| isn't| wasn't) (two|three|four|five|six|seven|eight|nine|ten|many|some [a-z]+s\b(?<!ss|us)|a lot of [a-z]+s\b(?<!ss|us)|a lot of people|lots)\b/))) note("there", `Sono più di uno: ${b(/was/.test(m[0]) ? "there were" : "there are")}.`);
+    if ((m = at(/\bthere (are|were|aren't|weren't) (a|an|one) (?!lot|few|couple|hundred|thousand|million|group|number|dozen|great many|good)([a-z]+)\b(?!.*(?:,| and ))/))) note("there", `È uno solo: ${b(`${/were/.test(m[1]) ? "there was" : "there is"} ${m[2]} ${m[3]}`)}.`);
+    if ((m = at(/(\bthis|^\s*that) (children|people|men|women|shoes|jeans|trousers|glasses|books|things|clothes|chairs|flowers|apples|keys|photos|days|friends|houses|cars)\b/))) note("these", `Sono più di uno: ${b(`${m[1].trim() === "this" ? "these" : "those"} ${m[2]}`)}.`);
+    // ---- verbs and little words
+    if ((m = at(/\b(like|likes|love|loves|liked|loved|enjoy) (very much|a lot) (?=(?:the |my |to |a |an |this |your |his |her )?[a-z]+)(?!and\b|but\b|because\b|when\b|in\b|at\b|too\b|for\b|with\b|so\b)/))) note("much2", `${b(capital(m[2]))} va in fondo: ${b(`I like pizza ${m[2]}`)}.`);
+    if ((m = at(/\bvery (like|love|want|work|need)\b/))) note("much2", `${b("Very much")} va in fondo: ${b("I like it very much")}.`);
+    if ((m = at(/\bmore (big|small|old|young|tall|short|cheap|nice|good|bad|hot|cold|easy|happy|long|new|clean|early|late|fast|rich|strong|sunny|warm)\b(?! [a-z]+s\b)/))) note("more", `Le parole corte non prendono more: ${b({ good: "better", bad: "worse", big: "bigger", hot: "hotter", easy: "easier", happy: "happier", early: "earlier", sunny: "sunnier", nice: "nicer", late: "later" }[m[1]] || m[1] + "er")}.`);
+    if ((m = at(/\b(listen|listens|listening|listened) (?!to\b|carefully\b|again\b|and\b|for\b|very\b|with\b|in\b|at\b|now\b|but\b|when\b|then\b|because\b|every\b|or\b|well\b|once\b|first\b|closely\b|practice\b|[a-z]+ly\b|from\b|outside\b|out\b)([a-z]+)/)) && !/^\s*listen,/.test(line)) note("listen", `«Listen» vuole sempre to: ${b(`${m[1]} to ${m[2]}`)}.`);
+    if ((m = at(/\b(go|goes|went|going|come|comes|came) (?:to|at|in) home\b/))) note("home", `Davanti a home non si mette niente: ${b(`${m[1]} home`)}.`);
+    if ((m = at(/\b(go|goes|went) (?:in |at )?(school|work|bed|cinema|supermarket|sea|beach|restaurant|station|market|museum|airport|bank|hospital|park|hotel|bar|church|office|party|doctor|(?:the )(?:cinema|supermarket|sea|beach|restaurant|station|museum|airport|bank|park|party|doctor|office|market))\b/)) && !/ to /.test(m[0])) note("goto", `Per andare in un posto si usa to: ${b(`${m[1]} to ${/^(school|work|bed|church)$|^the/.test(m[2]) ? "" : "the "}${m[2]}`)}.`);
+    if ((m = at(/\b(go|goes|went|going|came|come) in (rome|milan|london|paris|naples|florence|venice|turin|italy|england|france|spain|germany|america|sicily|sardinia)\b/))) note("goto", `Per andare in un posto si usa to: ${b(`${m[1]} to ${capital(m[2])}`)}.`);
+    if ((m = at(/\b(arrive|arrives|arrived|arriving) to ([a-z]+)/)) && !isBase(m[2].replace(/^work$/, ""))) note("arrive", `Si dice ${b(`${m[1]} at`)} con un luogo, ${b(`${m[1]} in`)} con una città. Mai to.`);
+    if ((m = at(/\b(want|wants|wanted|need|needs|'d like|would like|have got|has got|going) (go|buy|eat|see|learn|speak|come|be|have|make|do|take|visit|meet|find|give|tell|know|send|pay|leave|become|write|read|live|stay|travel|play)\b/)) && !(m[1] === "going" && !has(/\b(am|'m|is|'s|are|'re) going /))) note("to", `Fra i due verbi ci vuole to: ${b(`${m[1]} to ${m[2]}`)}.`);
+    if ((m = at(/\b(?:going|want|wants|need|needs|like|have|has) to ([a-z]+(?:s|ed|ing))\b/)) && formOf(m[1]) && !isBase(m[1]) && !kit.adjectives.has(m[1]) && !/^(things|shopping|swimming|dancing|running|drinks|plans|visits|walks|meetings|evenings|paintings)$/.test(m[1])) note("to2", `Dopo to il verbo resta semplice: ${b("to " + formOf(m[1]))}.`);
+    else if ((m = at(/\b(?:going|want|wants|wanted|need|needs|like|have|has|had) to (went|bought|ate|saw|had|came|took|did|made|became|got|slept|met|gave|found|spoke|wrote|was)\b/))) note("to2", `Dopo to il verbo resta semplice: ${b("to " + (m[1] === "was" ? "be" : kit.base.get(m[1])))}.`);
+    if ((m = at(/\b(?:in|at|the) (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b(?! (?:before|after|morning market))/)) && !/\bthe\b/.test(m[0])) note("day", `Con i giorni si usa on: ${b("on " + capital(m[1]))}.`);
+    if ((m = at(/\b(?:on|at) (january|february|march|april|may|june|july|august|september|october|november|december|summer|winter|spring|autumn)\b(?! \d| (?:nights?|days?|mornings?|evenings?|afternoons?))/))) note("month", `Con i mesi e le stagioni si usa in: ${b(`in ${/^(summer|winter|spring|autumn)$/.test(m[1]) ? m[1] : capital(m[1])}`)}.`);
+    if ((m = at(/\b(?:on|at) the (morning|afternoon|evening)\b(?! (?:of|train|news|bus|market|show|class|flight)\b)/)) && !/^[^,]*\b(?:on|at) the \w+ (they|we|he|she|i|you)\b.*,/.test(line)) note("partday", `Si dice ${b(`in the ${m[1]}`)}. Solo la notte è diversa: ${b("at night")}.`);
+    if ((m = at(/\b(?:in|on|to) (?:the )?((?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half past [a-z]+|\d\d?(?::\d\d)?) o'clock|half past [a-z]+)\b/)) && !/\bto\b/.test(m[0])) note("clock", `Con l’ora si usa at: ${b(`at ${m[1]}`)}.`);
+    if (question && ask.test(t[0]) && t[0] !== "who") {
+      let k = 1;
+      while (k < n && k < 3 && !SUBJECTS[t[k]] && !aux.test(t[k]) && !isBe.test(t[k])) k++;
+      if (SUBJECTS[t[k]] && !/'/.test(t[0]) && (isBase(t[k + 1] || "") || kit.third.has(t[k + 1]) || kit.base.has(t[k + 1])) && !(k > 1 && /^(that|if)$/.test(t[k - 1]))) {
+        const verb = kit.base.get(t[k + 1]) || kit.third.get(t[k + 1]) || t[k + 1], helper = kit.base.has(t[k + 1]) ? "did" : /^(he|she|it)$/.test(t[k]) ? "does" : "do";
+        note("question", `Nella domanda serve ${b(helper)}: ${b(capital([...t.slice(0, k), helper, SUBJECTS[t[k]], verb].join(" ")) + "…?")}`);
+      }
+    }
+    if ((m = at(/\bto me (?:like|likes|pleases)\b|^\s*me (?:like|likes)\b|\bit likes me\b/))) note("melike", `In inglese il soggetto sono io: ${b("I like…")}`);
+    if (has(/\bi have to do (\d+|[a-z]+) years\b/)) note("age", `L’età si dice con il verbo «to be»: ${b("I'm thirty years old")}.`);
+    if ((m = at(/\b(?:i'm|i am|he's|she's|is|are|am|come|comes) from (italian|english|french|spanish|german)\b(?! [a-z]+)/))) note("country", `Il paese è ${b({ italian: "Italy", english: "England", french: "France", spanish: "Spain", german: "Germany" }[m[1]])}, la lingua e le persone sono ${b(capital(m[1]))}.`);
+    if ((m = at(/\b(speak|speaks|study|studies|learn|learning|speaking) (italy|england|france|spain|germany)\b/))) note("country", `La lingua si chiama ${b({ italy: "Italian", england: "English", france: "French", spain: "Spanish", germany: "German" }[m[2]])}.`);
+    if ((m = at(/\b(have|has|had|'ve got) (headache|temperature|car|dog|cat|brother|sister|house|job|boyfriend|girlfriend|problem|question)\b/))) note("article", `Davanti a una cosa sola serve a: ${b(`${m[1]} a ${m[2]}`)}.`);
+    if ((m = at(/\b(i|you|we|they|he|she) ([a-z]+)(?: up)? (always|never|usually) [a-z]+/)) && !isBe.test(m[2]) && !aux.test(m[2]) && !/^(have|has|had)$/.test(m[2]) && (isBase(m[2]) || kit.third.has(m[2]))) note("often", `${b(capital(m[3]))} va prima del verbo: ${b(`${SUBJECTS[m[1]]} ${m[3]} ${m[2]}`)}.`);
+    if ((m = at(/\b(?:a|an) ([a-z]+) (very|really|so) ([a-z]+)\b/)) && !kit.adjectives.has(m[1]) && kit.adjectives.has(m[3]) && !question) note("order", `L’aggettivo va prima: ${b(`a ${m[2]} ${m[3]} ${m[1]}`)}.`);
+    if (question && n > 2 && !commas.size && /^(you|he|she|they)$/.test(t[0]) && /^(like|want|live|work|speak|know|go|eat|drink|need|come|study|play|prefer|love)(e?s)?$/.test(t[1] || "")) note("question", `Nella domanda serve ${b(/^(he|she)$/.test(t[0]) ? "does" : "do")}: ${b(`${/^(he|she)$/.test(t[0]) ? "Does" : "Do"} ${t[0]} ${kit.third.get(t[1]) || t[1]}…?`)}`);
+    if (has(/\bhow much (cost|costs)\b/)) note("question", `Nella domanda serve ${b("does")}: ${b("How much does it cost?")}`);
+    if ((m = at(/\b(like|likes|love|loves|hate|hates) (swim|cook|run|read|sing|eat|write|speak|learn|listen|go|watch|play|buy|live|stay|meet|ride|paint|draw|stand|sit|make)\b/))) note("liking", `Dopo like, love e hate il verbo prende -ing oppure to: ${b(`${m[1]} ${kit.ing(m[2])}`)}, ${b(`${m[1]} to ${m[2]}`)}.`);
+    if ((m = at(/\b(have|has|had) the (hair|eyes)\b/))) note("hair", `Con capelli e occhi niente articolo, e il colore va prima: ${b("I have brown hair")}.`);
+    if (has(/\bthere (are|were|aren't) (much|no (?:milk|bread|money|water|time))\b/)) note("there", `Con le cose che non si contano si dice ${b("there is")}: ${b("There is a lot of traffic")}.`);
+    if ((m = at(/\bmy (mother|father|sister|brother|husband|wife|son|daughter|friend|parents|children|friends) (he|she|they) (is|are|has|have|was|were|works|lives|likes)\b/))) note("twosub", `Basta un soggetto: ${b(`my ${m[1]} ${m[3]}`)}.`);
+    if ((m = at(/\b(want|wants|wanted) that (i|you|he|she|we|they)\b/))) note("wantthat", `Dopo want non si mette «that»: ${b(`I ${m[1] === "wanted" ? m[1] : "want"} ${{ i: "me", he: "him", she: "her", we: "us", they: "them" }[m[2]] || m[2]} to…`)}`);
+    if (has(/(?<!\b(?:is|are|was|were|be|been) )\btold (that|to)\b/)) note("told", `Con told ci vuole la persona, senza to: ${b("She told me that…")} Se la persona non c’è, si usa said: ${b("She said that…")}`);
+    if ((m = at(/\b(?:go|goes|went|come|comes|came|travel|travels|travelled|arrive|arrived|going)\b[^,]* with (?:the |my )?(bus|train|plane|metro|underground|taxi|tram|bike)\b/))) note("bybus", `Senza articolo e con by: ${b(`by ${m[1]}`)}.`);
+    if ((m = at(/\b(was|were) (go|live|sleep|work|play|study|wait|stay|eat|watch|think|know|want|buy|see)\b/)) && !question && !/\bthere (was|were)\b/.test(line)) note("two", `Basta un verbo: ${b(kit.past.get(m[2]) || kit.ed(m[2]))}.`);
+    if (has(/\b(am|'m|is|'s|are|'re|get|got|was) (not )?marry\b/)) note("marry", `L’aggettivo è ${b("married")}: ${b("I'm married")}.`);
+    if ((m = at(/\b(i|we|they|you|he|she) (have|has) (go|see|eat|buy|speak|write|take|make|find|forget|lose|meet|arrive|finish|bring|give)\b/))) note("haveverb", `Per raccontare ieri basta una parola, senza have: ${b(`${SUBJECTS[m[1]]} ${kit.past.get(m[3]) || kit.ed(m[3])}`)}.`);
+    if ((m = at(/\b(i|we|they|you|he|she) (have|has) (been|gone|seen|eaten|bought|went|saw|ate|[a-z]+ed) [^.]*\b(yesterday|ago|last (?:night|week|month|year|summer|saturday|sunday|weekend))\b/)) && (kit.base.has(m[3]) || kit.regular.has(m[3]) || /^(been|gone|seen|eaten)$/.test(m[3]))) note("haveverb", `Per raccontare ieri basta una parola, senza have: ${b(`${SUBJECTS[m[1]]} ${{ been: "was", gone: "went", seen: "saw", eaten: "ate" }[m[3]] || m[3]}`)}.`);
+    if (!has(/\b(yesterday|ago|last \w+)\b.*\b(before|already)\b/) && (m = at(/\b(?:yesterday|last (?:night|week|month|year|summer|saturday|sunday|weekend)|ago),? (i|we|they|you|he|she) (?:have|has) ([a-z]+)\b/)) && (kit.base.has(m[2]) || kit.regular.has(m[2]) || /^(been|gone|seen|eaten)$/.test(m[2])) && m[2] !== "had") note("haveverb", `Per raccontare ieri basta una parola, senza have: ${b(`${SUBJECTS[m[1]]} ${{ been: "was", gone: "went", seen: "saw", eaten: "ate" }[m[2]] || m[2]}`)}.`);
+    if ((m = at(/(?:^|[,;:] ?|\b(?:and|but|because|where|what|who|when|how) )\s*(this|that|these|those)(?: (shoes|jeans|trousers|glasses|books|clothes|chairs|flowers|apples|keys|photos|children|people|houses|cars|things))? (is|are|isn't|aren't)\b/)) && !(m[2] && /^th(is|at)$/.test(m[1])) && /^these|^those/.test(m[1]) !== /^are/.test(m[3])) note("be", `This e that vanno con ${b("is")}, these e those con ${b("are")}: ${b([m[1], m[2], /^these|^those/.test(m[1]) ? "are" : "is"].filter(Boolean).join(" "))}.`);
+    if (question && (m = at(/^\s*(where|when|what|why|how|who) (i|you|he|she|it|we|they) (am|is|are|was|were|can|will|would)\b/))) note("question", `Nella domanda il verbo va prima: ${b(`${capital(m[1])} ${m[3]} ${SUBJECTS[m[2]]}…?`)}`);
+    if (question && (m = at(/\b(is|am) (you|we|they)\b/))) note("be", `Il verbo «to be» cambia con la persona: ${b(`are ${m[2]}`)}.`);
+    if ((m = at(/\b(?:(do|does|did) (i|you|he|she|it|we|they)|(i|you|he|she|it|we|they) (?:don't|doesn't|didn't)) (can|must)\b/))) note("docan", `${b(capital(m[4]))} fa tutto da solo, senza do: ${b(m[1] ? `${capital(m[4])} ${SUBJECTS[m[2]]}…?` : `${SUBJECTS[m[3]]} ${m[4] === "can" ? "can't" : "mustn't"}`)}`);
+    if (has(/\b(go|goes|went|going) to shopping\b/)) note("goshop", `Senza to: ${b("go shopping")}.`);
+    if ((m = at(/\b(go|goes|going) at (work|school|the [a-z]+)\b/)) && !has(/\bgoing at (the|a) (same|speed)\b/)) note("goto", `Per andare in un posto si usa to: ${b(`${m[1]} to ${m[2]}`)}.`);
+    if ((m = at(/\b(?:my|his|her|our|their) ([a-z]+) is (work|live|speak|go|eat|study|play|want|know|sleep|like) (in|at|to|with|a|the|very|italian|english|football)\b/)) && !(m[2] === "like" && /^(a|the)$/.test(m[3]))) note("two", `Basta un verbo: ${b(kit.s(m[2]))} (ogni giorno) oppure ${b(`is ${kit.ing(m[2])}`)} (adesso).`);
+    if (!had.has("age") && (m = at(/\b(i'm|i am|he's|he is|she's|she is) (\d\d?|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty)(?:[ -][a-z]+)?) years\b(?! old)/))) note("age", `Manca la parola old: ${b(`${m[1].replace(/^i/, "I")} ${m[2]} years old`)}.`);
+    if ((m = at(/\bat the (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b(?! [a-z]+s\b)/))) note("clock", `Con l’ora niente articolo: ${b(`at ${m[1]}`)}.`);
+    if (has(/\b(in|on) the weekend\b/)) note("partday", `Si dice ${b("at the weekend")}.`);
+    if ((m = at(/\b(do|does|did|doing) (a|an|the|my) (shower|cake|dinner|lunch|breakfast|photo|coffee|mistake|party)\b/))) { const verb = { shower: "have", party: "have", photo: "take" }[m[3]] || "make"; note("make", `Qui «fare» non è do: ${b(`${m[1] === "did" ? kit.past.get(verb) : m[1] === "does" ? kit.s(verb) : m[1] === "doing" ? kit.ing(verb) : verb} ${m[2]} ${m[3]}`)}.`); }
+    if ((m = at(/\b(live|lives|lived) to ([a-z]+)\b/))) note("livein", `Per dire dove abiti si usa in: ${b(`${m[1]} in ${capital(m[2])}`)}.`);
+    if (!question && !has(/n't\b|\bnot\b|\bnever\b|\bhow much\b|\bso much\b|\btoo much\b/) && (m = at(/\b(have|has|had|drink|drinks|eat|eats|there is|there's) much ([a-z]+)\b/)) && kit.mass.has(m[2])) note("much", `In una frase affermativa si dice ${b(`a lot of ${m[2]}`)}.`);
+    if ((m = at(/\b(we are|we're) (two|three|four|five|six|seven|eight) (?:persons|people)\b/))) note("weare", `Dillo con there are: ${b(`There are ${m[2]} people`)}, ${b(`There are ${m[2]} of us`)}.`);
+    if (has(/\b(i'm|i am) (boring|interesting in|interested to)\b/)) note("bored", has(/boring/) ? `«I'm boring» vuol dire «sono noioso». Se ti annoi: ${b("I'm bored")}.` : `Si dice ${b("I'm interested in…")}`);
+    if ((m = at(/\b(am|'m|is|'s|are|'re) [^.]*\b(since|from) (one|two|three|four|five|six|ten|\d+|a|many) (years?|months?|weeks?|days?|hours?)\b/))) note("since", `Per dire da quanto tempo, l’inglese usa ${b(`for ${m[3]} ${m[4]}`)}, con have: ${b(`I have lived here for ${m[3]} ${m[4]}`)}. Lo imparerai più avanti.`);
+    // ---- writing
+    for (const w of t) {
+      const verb = w === "seed" && !/(?:\ba|\bthe|each|one|every) seed\b/.test(line) ? "see" : w === "seed" ? "" : kit.wrongPast.get(w);
+      if (verb) note("wrongpast", `Il passato di ${b(verb)} ha una forma tutta sua: ${b(kit.past.get(verb))}.`);
+    }
+    if ((m = at(/\b(dont|doesnt|didnt|isnt|arent|wasnt|werent|cant|couldnt|wont|im|ive|whats|thats|theres|hes|shes|youre|theyre|lets(?= (?:go|eat|see|buy|have|play)))\b/)))
+      note("mark", `Qui manca un apostrofo: ${b(m[1] === "im" ? "I'm" : m[1] === "ive" ? "I've" : m[1].replace(/nt$/, "n't").replace(/(what|that|there|he|she|let)s$/, "$1's").replace(/re$/, "'re"))}.`, "look");
+    if (words.includes("i") || /(^|\s)i'(m|d|ll|ve)\b/.test(part)) note("bigi", `«I» (io) si scrive sempre maiuscolo: ${b("I")}.`, "look");
+    const lowName = words.find(w => /^(mondays?|tuesday|wednesday|thursday|friday|saturdays?|sundays?|january|february|april|june|july|august|september|october|november|december|italian|english|italy|england|london|rome|milan|naples|paris|french|spanish|german|france|spain)$/.test(w));
+    if (lowName) note("bigname", `Giorni, mesi, paesi e lingue vogliono la maiuscola: ${b(capital(lowName))}.`, "look");
+  }
+  // words the app does not know: names stand with a capital letter
+  const unknown = [];
+  for (const [w] of plain.matchAll(/\p{L}+(?:'\p{L}+)*/gu)) {
+    const low = w.toLowerCase();
+    if (/^\p{Lu}/u.test(w) && !/^(I|A)$/.test(w) && !/\p{Ll}[.!?]\s*$/u.test(plain.slice(0, plain.indexOf(w))) && plain.indexOf(w) > 0) continue;
+    const roots = [low, low.replace(/'s?$|'(m|re|ll|ve|d)$|n't$/, ""), low.replace(/s$/, ""), low.replace(/es$/, ""), low.replace(/ies$/, "y"), low.replace(/ly$/, ""), low.replace(/er$/, ""), low.replace(/r$/, ""), low.replace(/(.)\1er$/, "$1"), low.replace(/ier$/, "y")];
+    if (roots.some(x => kit.known.has(x)) || formOf(low) || kit.wrongPast.has(low) || unknown.some(x => x.w === w) || had.has("plural") || had.has("mark") && /^(dont|doesnt|didnt|isnt|arent|wasnt|werent|cant|couldnt|wont|im|ive|whats|thats|theres|hes|shes|youre|theyre|lets)$/.test(low)) continue;
+    const near = low.length < 4 ? [] : [...kit.known].filter(x => x.length > 2 && Math.abs(x.length - low.length) < 3 && ratio(low, x) >= .74).sort((a, c) => ratio(low, c) - ratio(low, a)).slice(0, 2);
+    if (!/^\p{Lu}/u.test(w) || near.length) unknown.push({ w, near });
+  }
+  // one thing at a time: what the bigger note puts right is not said twice
+  const covers = { age: "third", feel: "third", question: "third", to: "liking", people: "be", haveverb: "third" };
+  return { notes: notes.filter(x => !notes.some(y => covers[y.id] === x.id)).slice(0, 4), unknown };
+}
+
 /* ---- a text: its new words, the parts to read and hear, then the questions */
 function courseTexts() {
   chrome(false); helpNow = "";
@@ -23093,22 +23620,22 @@ function lessonEnd(lesson, again) {
     delete g.place;
     feedCourse();
   }
-  const unit = unitOf(lesson), last = first && lesson.id === unit.to, all = last && !nextLesson();
+  const unit = unitOf(lesson), last = first && lesson.id === unit.to, all = last && !nextLesson(), level = last && !!unit.level;
   const list = el("div", "list sound-list");
   for (const [en, it] of lesson.can) {
     const row = listItem({ title: esc(en), detail: esc(it), end: speech ? `<span class="say">${icon("speaker")}</span>` : "", onTap: () => say(en, row.querySelector(".say")) });
     list.appendChild(row);
   }
   const head = el("div", "center lesson-end");
-  head.append(el("div", "done-mark", icon(last ? "trophy" : "check")), el("h1", "", all ? `Ce l'hai fatta!` : last ? `Tappa ${course.units.indexOf(unit) + 1} finita!` : `Lezione ${lesson.id} finita!`),
-    el("div", "muted", all ? `Hai cominciato da zero, e adesso hai finito il livello A1.` : lesson.id === FIRST_LESSONS && last ? `Hai cominciato da zero, e adesso sai salutare, ordinare, chiedere la strada e dire chi sei. Dalla prossima lezione impari anche piccole regole e scrivi qualche parola.` :
+  head.append(el("div", "done-mark", icon(last ? "trophy" : "check")), el("h1", "", all || level ? `Ce l'hai fatta!` : last ? `Tappa ${course.units.indexOf(unit) + 1} finita!` : `Lezione ${lesson.id} finita!`),
+    el("div", "muted", level ? `Hai cominciato da zero, e adesso hai finito il livello A1. Ora viene «${esc(course.units[course.units.indexOf(unit) + 1].title)}».` : all ? `Hai cominciato da zero, e adesso sai raccontare una storia in inglese.` : lesson.id === FIRST_LESSONS && last ? `Hai cominciato da zero, e adesso sai salutare, ordinare, chiedere la strada e dire chi sei. Dalla prossima lezione impari anche piccole regole e scrivi qualche parola.` :
       last ? `Adesso arriva «${esc(course.units[course.units.indexOf(unit) + 1].title)}».` : `Adesso sai dire queste cose. Toccane una per risentirla.`));
   courseEnd([head, list], again ? () => lessonPage(lesson) : home);
 }
-function playedWell(text) {
+function playedWell(text, go = home) {
   const head = el("div", "center");
   head.append(el("div", "done-mark", icon("check")), el("h1", "", `Ben fatto!`), el("div", "muted", text));
-  courseEnd([head], home);
+  courseEnd([head], go);
 }
 function courseEnd(nodes, go) {
   playing = null; quitTo = null;
@@ -23132,22 +23659,18 @@ function courseDayCard() {
   card.appendChild(row);
   return card;
 }
-function courseTextsCard() {
+function courseSwitch(title, text, off) {
   const card = el("div", "card"), row = el("label", "switch"), box = el("input");
-  box.type = "checkbox"; box.checked = !guide().noTexts;
-  box.addEventListener("change", () => { guide().noTexts = box.checked ? undefined : 1; save(); });
-  row.append(el("span", "", `Dammi testi da leggere`), box);
-  card.append(row, el("div", "muted", `Arrivano ogni due o tre lezioni, al posto di una lezione. Anche se li spegni, li trovi tra le lezioni.`));
+  box.type = "checkbox"; box.checked = !guide()[off];
+  box.addEventListener("change", () => { guide()[off] = box.checked ? undefined : 1; save(); });
+  row.append(el("span", "", title), box);
+  card.append(row, el("div", "muted", text));
   return card;
 }
-function courseWritingCard() {
-  const card = el("div", "card"), row = el("label", "switch"), box = el("input");
-  box.type = "checkbox"; box.checked = writesWords();
-  box.addEventListener("change", () => { guide().noWriting = box.checked ? undefined : 1; save(); });
-  row.append(el("span", "", `Fammi scrivere qualche parola`), box);
-  card.append(row, el("div", "muted", `Dalla lezione 11, sempre dopo le domande da toccare. Nelle regole qualche risposta da scrivere rimane.`));
-  return card;
-}
+const courseSwitches = () => [
+  courseSwitch(`Dammi testi da leggere`, `Arrivano ogni due o tre lezioni, al posto di una lezione. Anche se li spegni, li trovi tra le lezioni.`, "noTexts"),
+  courseSwitch(`Dammi frasi da dire e da scrivere`, `Ogni cinque lezioni, al posto di una lezione: alcune frasi da dire ad alta voce, poi alcune su di te.`, "noRounds"),
+  courseSwitch(`Fammi scrivere`, `Dalla lezione 11 in poi, sempre dopo le domande da toccare. Se è spento, tocchi e parli soltanto. Le regole mantengono le loro poche risposte scritte.`, "noWriting")];
 
 /* ------------------------------------------------------------------ setup
    Bringing words from the desktop, by the database or a file. */

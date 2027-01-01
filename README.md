@@ -1082,7 +1082,13 @@ painting hung upside down for 75 years); the others are invented (a stolen cake,
 an advice page, a cardboard tram). The three steps are *aveva già mangiato* from 136, the passive
 (*è stato costruito*, *viene lavorata*) with *si* from 143, and the first
 subjunctive (*spero che piova*) from 150. Texts 136 to 142 are marked A2 and
-those from 143 on B1. A rewritten text keeps the place of the old one in the
+those from 143 on B1. The seventh group is texts 156 to 175, all B1: about 430
+to 490 words and 15 questions, eleven to tap and then four to write. Eleven are
+true stories (the television programme that taught Italy to read, Galileo's four
+moons, the Riace bronzes, the first espresso in space); the others are about
+Luca, Kim, Sara, Leo and their friends. The three steps are two small words
+together (*gliel'ha dato*) from 156, *pensava che fosse* from 163, and *se
+avessi un giardino, lo prenderei* from 169. A rewritten text keeps the place of the old one in the
 course even when its level is higher, and the list shows the texts in the order
 they are read. **A text you have already read is
 never changed**: it stays as you read it, with its score, and only texts not

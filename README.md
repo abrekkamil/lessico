@@ -1,11 +1,12 @@
 # Lessico Drill on your phone
 
-Four files that together are a complete offline study app. No server, no
+A few files that together are a complete offline study app. No server, no
 account, no build step: put them on any static host and open the URL.
 
 ```
 index.html            the whole app
 sw.js                 service worker, so it opens with no signal
+it.html               the same app in Italian, made by prepare-italian.mjs from app-it.json
 manifest.webmanifest  makes it installable to the home screen
 icon.svg
 ```
@@ -131,6 +132,67 @@ the activity chart is the same on both.
 
 Skipping a sync is not a disaster either. The two copies simply diverge until
 the next one, and then each card takes whichever answer was later.
+
+## For a new learner
+
+A phone that has no words yet starts with three questions: the language of the
+app, what to learn, and how many minutes a day. On an iPhone in the browser a
+page first shows how to put the app on the Home Screen, because the app there
+keeps its own words.
+
+**From zero.** The first 20 words (hello, yes, please, thank you…) come from
+`vocabulary/start.json`, in four groups of five. Today shows one thing at a time
+with one Start button. A new word is shown and said first, then tapped among
+four answers, the other way round from box 3 on, and typed only much later. The
+other studies open one by one:
+
+| Day | What opens |
+| --- | --- |
+| 1 | words |
+| 3 | small grammar lessons, one every few days |
+| 4 | building sentences, from the day after the first lesson |
+| 5 | the first text, as soon as its words have been met |
+| 8 | songs and videos |
+| 10 | own sentences |
+| 14 | writing, and everything else |
+
+What opens, opens with a new day, so the quests of a day do not change. “Show me
+everything now” on Today opens the full app at once, and Settings → Help for new
+learners brings the simple page back. The first time an exercise comes, a page
+explains it with an example, and the “?” on every page says what to do there.
+“Yes, a little or more” at the start gives the full app with the words to sort.
+
+All of this hangs on `state.guide`. A collection without it, which is every one
+made before or brought from the computer, sees none of it.
+
+**A copy of the progress.** More → A copy of your progress saves the open
+collection as a file and brings one back. It is for learners without a database;
+the address and key of a database never go into the file.
+
+### The app in Italian
+
+`it.html` is the same app with its menus, hints and messages in Italian. It is
+made from `index.html`, never edited by hand:
+
+```
+node --expose-internals prepare-italian.mjs            # writes it.html
+node --expose-internals prepare-italian.mjs --check    # is it.html up to date?
+node --expose-internals prepare-italian.mjs --missing  # texts without Italian, as JSON lines
+```
+
+**Run it after every change of `index.html`**, and put the Italian of a new text
+in `app-it.json` first. A key there is the English text with its values as
+`{0}`, `{1}`…; `"function: text"` is for a text that reads otherwise in one
+place, and `"n: text"` for the noun after a number. `{0|parola|parole}` chooses
+by the number, and `null` keeps a text as it is. Texts that are compared or used
+as names in the code stay English, so never compare a shown text: ask for the
+date or the state behind it.
+
+The choice is kept on the device (`lessico-app` in its local storage) and
+changes in Settings → Language of the app. Words and progress are the same in
+both. Only a phone that uses the Italian page keeps it for offline use. The
+lessons, texts and meanings of Italian and Turkish are still explained in
+English; English itself is marked “Coming soon”.
 
 ## Sorting and adding words
 

@@ -1,19 +1,26 @@
 // Cache the shell so the app opens with no signal. The collection itself
 // lives in IndexedDB, not here.
-const CACHE = 'lessico-v118';
+const CACHE = 'lessico-v119';
 const GRAMMAR_ASSET_VERSION = 29;
 const grammarAsset = file => `./grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg',
                './reading/it.json', './reading/tr.json', grammarAsset('index.json'),
                grammarAsset('learning-steps.json'), grammarAsset('example-builds.json'),
                grammarAsset('sentence-practice.json'), grammarAsset('charts.json'), grammarAsset('conjugation.json'),
-               './vocabulary/discovery.json?v=1', './vocabulary/say.json?v=1'];
+               './vocabulary/discovery.json?v=1', './vocabulary/say.json?v=1', './vocabulary/start.json?v=1'];
+// the app in Italian: kept only on a phone that uses it
+const ITALIAN = ['./it.html', './manifest-it.webmanifest'];
 
 // every grammar lesson the index lists comes too, so a lesson opens offline
 // even before it was first opened; one that fails to load does not stop the rest
 async function precache() {
   const cache = await caches.open(CACHE);
   await cache.addAll(SHELL.map(file => new Request(file, { cache: 'reload' })));
+  try {
+    const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (await caches.match('./it.html') || open.some(page => new URL(page.url).pathname.endsWith('/it.html')))
+      await cache.addAll(ITALIAN.map(file => new Request(file, { cache: 'reload' })));
+  } catch (e) { /* kept when it is next opened */ }
   try {
     const index = await (await cache.match(grammarAsset('index.json'))).json();
     await Promise.all((index.topics || [])

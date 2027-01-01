@@ -963,6 +963,7 @@
   .course-note .note-row > div { flex:1; font-size:18px; line-height:1.4; }
   .course-note .note-row span { display:block; font-size:16px; }
   mark.same { background:none; color:var(--tc); font-weight:800; }
+  mark.tight { white-space:nowrap; }
   .demo-face svg { width:22px; height:22px; vertical-align:-3px; }
   .course-word { min-height:24px; margin:6px 4px; font-size:16.5px; line-height:1.45; }
   .course-word.good { color:var(--good); }
@@ -22582,9 +22583,9 @@ function guideCard() {
 }
 
 /* ------------------------------------------------------------ English from zero
-   Eighty small lessons for Italian speakers who know no English at all, kept in
-   vocabulary/english-lessons.json and explained in Italian, in eight stages
-   (course.units). The first ten are words only, and everything in them is a
+   Small lessons for Italian speakers who know no English at all, kept in
+   vocabulary/english-lessons.json and explained in Italian, in stages
+   (course.units): eight for level A1, the others for A2. The first ten are words only, and everything in them is a
    tap. From lesson 11 on some lessons are a rule instead of words (lesson.rule),
    and a few answers are written, always after the ones to tap. A lesson shows each word with its sound written as
    in Italian, asks it back, then builds sentences and plays a short talk.
@@ -22609,7 +22610,7 @@ async function courseFile(file) {
   }
 }
 async function loadTexts() {
-  const data = await courseFile("reading/english-from-zero.json?v=1");
+  const data = await courseFile("reading/english-from-zero.json?v=2");
   if (!data) return;
   for (const t of data.texts) {
     t.size = t.p.flat().reduce((n, [line]) => n + (line.match(WORD_RE) || []).length, 0);
@@ -22622,7 +22623,7 @@ async function loadTexts() {
 }
 async function loadCourse() {
   if (!course) {
-    const data = await courseFile("vocabulary/english-lessons.json?v=3");
+    const data = await courseFile("vocabulary/english-lessons.json?v=4");
     if (!data) throw new Error(`Non è stato possibile caricare le lezioni.`);
     for (const lesson of data.lessons) (lesson.parts ||= []).forEach((part, i) => part.forEach(item => { item.lesson = lesson.id; item.part = i; }));
     course = data;
@@ -22641,6 +22642,8 @@ const courseReviews = () => dayMinutes() >= 20 ? 45 : 30;
    a flashcard has: the sentences of the later lessons use the words too. */
 const COURSE_DAYS = [0, 1, 3, 8, 20, 45, 90, 90], RULE_DAYS = [0, 2, 6, 16, 40, 90];
 const FIRST_LESSONS = 10;                 // only taps up to here
+/* The stage with a `level` is the last one of that level. */
+const stageLevel = unit => course.units.findIndex(one => one.level === "A1") < course.units.indexOf(unit) ? "A2" : "A1";
 const unitOf = lesson => course.units.find(unit => lesson.id >= unit.from && lesson.id <= unit.to);
 const unitLessons = unit => course.lessons.filter(lesson => lesson.id >= unit.from && lesson.id <= unit.to);
 const writesWords = () => !guide().noWriting;
@@ -22648,7 +22651,7 @@ const writesWords = () => !guide().noWriting;
 const canSpell = item => /^[a-z-]+( [a-z-]+)?$/i.test(item.w) && item.w.length <= 12;
 const courseSays = item => item.say || item.w.replace(/…/g, "").trim();
 const canHear = () => !!speech && !(voices.length && !voiceFor("en"));
-const markSame = text => esc(text).replace(/\{([^}]*)\}/g, '<mark class="same t-pink">$1</mark>');
+const markSame = text => esc(text).replace(/\{([^}]*)\}/g, (_, part) => `<mark class="same t-pink${/^-/.test(part) ? " tight" : ""}">${part}</mark>`);
 function courseCards() {
   const cards = new Map(state.cards.map(card => [wordKey(card.w), card]));
   return item => cards.get(wordKey(item.w));
@@ -22658,7 +22661,7 @@ function courseCards() {
 function feedCourse() {
   const card = courseCards(), next = nextLesson();
   for (const lesson of course.lessons) if (lessonDone(lesson) || lesson === next) for (const item of lessonItems(lesson)) if (!card(item))
-    state.cards.push({ w: item.w, en: item.it, pos: "", spos: "", art: "", coll: "", ex: item.ex || "", topic: "general", cefr: "A1", explain: "", explain_native: "",
+    state.cards.push({ w: item.w, en: item.it, pos: "", spos: "", art: "", coll: "", ex: item.ex || "", topic: "general", cefr: stageLevel(unitOf(lesson)), explain: "", explain_native: "",
       stage: 0, box: 1, mbox: 1, marks: 0, flags: 0, due: "", reviews: 0, correct: 0, lapses: 0, manual: 1, lead: state.cards.length + 1, updated_at: nowStr(), senses: [],
       sentences: item.ex ? [{ it: item.ex, en: item.exIt }] : [] });
 }
@@ -22770,8 +22773,8 @@ function courseHome() {
   const path = el("div", "guide-path");
   steps.forEach(step => path.appendChild(guideStep(step, step === now)));
   const soon = el("div", "list");
-  if (!next) soon.appendChild(listItem({ lead: icobox("trophy", "var(--a-new)"), title: `Hai finito tutte le lezioni`, detail: textsRead().length < course.book.texts.length && !guide().noTexts ? `Hai finito il livello A1. Adesso arrivano gli ultimi testi da leggere, uno dopo l’altro.`
-    : `Hai finito il livello A1. Arriveranno altre lezioni: intanto le parole, le regole e le conversazioni continuano a tornare.` }));
+  if (!next) soon.appendChild(listItem({ lead: icobox("trophy", "var(--a-new)"), title: `Hai finito tutte le lezioni`, detail: textsRead().length < course.book.texts.length && !guide().noTexts ? `Adesso arrivano gli ultimi testi da leggere, uno dopo l’altro.`
+    : `Arriveranno altre lezioni: intanto le parole, le regole e le conversazioni continuano a tornare.` }));
   const safe = state.safe;
   if (safe?.code ? !safe.kept || safeDays() > 7 : n > 3 && friendsPlace)
     soon.appendChild(listItem({ lead: icobox("lock", "var(--s1)"), title: !safe?.code ? `Metti al sicuro i tuoi progressi` : safe.kept ? `La copia online è ferma` : `Salva il tuo codice`,
@@ -22835,7 +22838,7 @@ function lessonsScreen() {
     if (unit === now) return;
     const open = i < at, rows = unitLessons(unit);
     units.appendChild(listItem({ lead: open ? icobox("check", "var(--good)") : `<span class="avatar flag lesson-n">${i + 1}</span>`, title: `Tappa ${i + 1} · ${esc(unit.title)}`,
-      detail: `Lezioni da ${unit.from} a ${unit.to}`, end: icon("chevron"), cls: open ? "" : "later", onTap: () => unitScreen(unit, rows) }));
+      detail: `Lezioni da ${unit.from} a ${unit.to} · Livello ${stageLevel(unit)}`, end: icon("chevron"), cls: open ? "" : "later", onTap: () => unitScreen(unit, rows) }));
   });
   show([pageHead(`Le lezioni`, `Ognuna dura circa cinque minuti. Puoi rifare una lezione finita quando vuoi.`), met ? mine : null,
     sectionHead(`Tappa ${at + 1} · ${esc(now.title)}`), lessonRows(unitLessons(now)), sectionHead(`Le altre tappe`), units], tabBar("study"));
@@ -22905,7 +22908,7 @@ function courseProgress() {
   const stats = el("div", "stats"), seconds = [...timeDays().values()].reduce((sum, time) => sum + secondsOf(time), 0);
   for (const [name, value, label, colour] of [
     ["words", state.cards.filter(card => card.stage).length, `parole incontrate`, "var(--a-words)"],
-    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 90}`, `lezioni fatte`, "var(--a-new)"],
+    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 110}`, `lezioni fatte`, "var(--a-new)"],
     ["grammar", Object.keys(guide().rules || {}).length, `regole viste`, "var(--a-use)"],
     ["read", Object.values(guide().texts || {}).filter(one => one.done).length, `testi letti`, "var(--a-reading)"],
     ["flame", streak(days), `giorni di fila`, "var(--warn)"],
@@ -23595,7 +23598,17 @@ function readEnglishKit() {
   const wrongPast = new Map(), regular = new Map();
   for (const verb of verbs) if (past.has(verb)) for (const form of [ed(verb), verb + "ed", verb.replace(/e$/, "") + "ed", verb + verb.at(-1) + "ed", verb.replace(/ell$/, "el") + "led"]) { if (form !== past.get(verb) && !/^(red|bed|need|speed)$/.test(form) && !known.has(form)) wrongPast.set(form, verb); }
   else if (verb !== "be") regular.set(ed(verb), verb);
-  return englishKit = { verbs, known, past, base, third, going, regular, wrongPast, s, ing, ed, pure: set("pure"), adjectives: set("adjectives"), jobs: set("jobs"), things: set("things"), people: set("people"), mass: set("mass") };
+  // bigger and biggest, from the short adjectives
+  const more = new Map(), most = new Map(), grown = {}, doubled = /^(big|hot|sad|fat|thin|wet|slim|red)$/;
+  for (const w of set("adjectives")) {
+    const sounds = w.replace(/[^l]e$/, "").match(/[aeiouy]+/g) || [];
+    if (!(sounds.length < 2 || /[^aeiou]y$/.test(w) && sounds.length < 3 || /^(quiet|clever|polite|simple)$/.test(w)) || /^(ill|right|wrong|better|same|pink|orange|sorry|scared|tired|good|bad|little|fine)$/.test(w)) continue;
+    const stem = doubled.test(w) ? w + w.at(-1) : /[^aeiou]y$/.test(w) && w !== "shy" ? w.slice(0, -1) + "i" : w.replace(/e$/, "");
+    more.set(stem + "er", w); most.set(stem + "est", w); grown[w] = [stem + "er", stem + "est"];
+  }
+  for (const [w, a, z] of [["good", "better", "best"], ["bad", "worse", "worst"]]) { more.set(a, w); most.set(z, w); grown[w] = [a, z]; }
+  for (const w of [...more.keys(), ...most.keys()]) known.add(w);
+  return englishKit = { more, most, grown, verbs, known, past, base, third, going, regular, wrongPast, s, ing, ed, pure: set("pure"), adjectives: set("adjectives"), jobs: set("jobs"), things: set("things"), people: set("people"), mass: set("mass") };
 }
 const SUBJECTS = { i: "I", you: "you", he: "he", she: "she", it: "it", we: "we", they: "they" };
 function englishNotes(text) {
@@ -23653,7 +23666,7 @@ function englishNotes(text) {
         afterAux(turned, end + 1, sub);
         continue;
       }
-      if (isBe.test(prev)) continue;                                     // is he…? and what comes after it
+      if (isBe.test(prev) || /^(what|who|where|how)'s$/.test(prev)) continue;   // is he…? what's she like?
       let k = end + 1;
       while (before.test(t[k] || "")) k++;
       const v = t[k] || "", say = form => b([sub, ...t.slice(end + 1, k), form].join(" ")), after = t[k + 1] || "";
@@ -23720,14 +23733,57 @@ function englishNotes(text) {
       note("many", `Sono più di uno: ${b(`${m[1]} ${{ child: "children", man: "men", woman: "women", person: "people", city: "cities", baby: "babies" }[m[2]] || m[2] + "s"}`)}.`);
     if ((m = at(/\b(much) (friends|people|books|things|cars|shops|children|hours|days|photos|songs|films|apples|eggs|brothers|sisters|languages|clothes|shoes|tourists|flowers)\b/))) note("much", `Con le cose che si contano si dice ${b(`many ${m[2]}`)}.`);
     if ((m = at(/\b(many|a few) (money|water|time|milk|bread|sugar|work|homework|information|wine|coffee|tea|rice|meat|music|traffic|luggage)\b(?! [a-z]+s\b)/))) note("much", `Con le cose che non si contano si dice ${b(`much ${m[2]}`)} o ${b(`a lot of ${m[2]}`)}.`);
-    if ((m = at(/(?:^|[,;:]|\b(?:and|but|because|so|that|if|when|where|many|some|young|old|italian|english|the) )\s*people (is|was|has|likes|goes|wants|works|speaks|lives|isn't|wasn't|doesn't|comes|knows|thinks|eats|drinks)\b/))) note("people", `«People» è plurale: ${b(`people ${{ is: "are", was: "were", has: "have", "isn't": "aren't", "wasn't": "weren't", "doesn't": "don't", goes: "go" }[m[1]] || m[1].slice(0, -1)}`)}.`);
+    if ((m = at(/(?:^|[,;:]|\b(?:and|but|because|so|that|if|when|where|many|some|young|old|italian|english|the|in [a-z]+) )\s*people (is|was|has|likes|goes|wants|works|speaks|lives|isn't|wasn't|doesn't|comes|knows|thinks|eats|drinks)\b/))) note("people", `«People» è plurale: ${b(`people ${{ is: "are", was: "were", has: "have", "isn't": "aren't", "wasn't": "weren't", "doesn't": "don't", goes: "go" }[m[1]] || m[1].slice(0, -1)}`)}.`);
     if ((m = at(/\bthere(?:'s| is| was| isn't| wasn't) (two|three|four|five|six|seven|eight|nine|ten|many|some [a-z]+s\b(?<!ss|us)|a lot of [a-z]+s\b(?<!ss|us)|a lot of people|lots)\b/))) note("there", `Sono più di uno: ${b(/was/.test(m[0]) ? "there were" : "there are")}.`);
     if ((m = at(/\bthere (are|were|aren't|weren't) (a|an|one) (?!lot|few|couple|hundred|thousand|million|group|number|dozen|great many|good)([a-z]+)\b(?!.*(?:,| and ))/))) note("there", `È uno solo: ${b(`${/were/.test(m[1]) ? "there was" : "there is"} ${m[2]} ${m[3]}`)}.`);
     if ((m = at(/(\bthis|^\s*that) (children|people|men|women|shoes|jeans|trousers|glasses|books|things|clothes|chairs|flowers|apples|keys|photos|days|friends|houses|cars)\b/))) note("these", `Sono più di uno: ${b(`${m[1].trim() === "this" ? "these" : "those"} ${m[2]}`)}.`);
     // ---- verbs and little words
     if ((m = at(/\b(like|likes|love|loves|liked|loved|enjoy) (very much|a lot) (?=(?:the |my |to |a |an |this |your |his |her )?[a-z]+)(?!and\b|but\b|because\b|when\b|in\b|at\b|too\b|for\b|with\b|so\b)/))) note("much2", `${b(capital(m[2]))} va in fondo: ${b(`I like pizza ${m[2]}`)}.`);
     if ((m = at(/\bvery (like|love|want|work|need)\b/))) note("much2", `${b("Very much")} va in fondo: ${b("I like it very much")}.`);
-    if ((m = at(/\bmore (big|small|old|young|tall|short|cheap|nice|good|bad|hot|cold|easy|happy|long|new|clean|early|late|fast|rich|strong|sunny|warm)\b(?! [a-z]+s\b)/))) note("more", `Le parole corte non prendono more: ${b({ good: "better", bad: "worse", big: "bigger", hot: "hotter", easy: "easier", happy: "happier", early: "earlier", sunny: "sunnier", nice: "nicer", late: "later" }[m[1]] || m[1] + "er")}.`);
+    if ((m = at(/\b(?:more|most) (better|best|worse|worst|[a-z]+er|[a-z]+est)\b/)) && (kit.more.has(m[1]) || kit.most.has(m[1]))) note("more", `Basta una delle due cose, «more» oppure la fine in -er: ${b(m[1])}.`);
+    if ((m = at(/\bmore ([a-z]+)\b(?= (?:than|of|that|then|and|but|in|for|today|now|here|because)\b| *(?:[.,!?]|$))/)) && kit.grown[m[1]] && !/^(light|cold|free|sweet|fat)$/.test(m[1])) note("more", `Le parole corte non prendono more: ${b(kit.grown[m[1]][0])}.`);
+    if ((m = at(/\b(?:the|my|your) most ([a-z]+)\b/)) && kit.grown[m[1]]) note("more", `Le parole corte non prendono most: ${b("the " + kit.grown[m[1]][1])}.`);
+    if ((m = at(/\b(gooder|badder|goodest|baddest|worser|bader|bigest|biger|hoter|hotest)\b/))) note("more", `Questo aggettivo ha una forma tutta sua: ${b({ gooder: "better", goodest: "the best", baddest: "the worst", bigest: "the biggest", biger: "bigger", hoter: "hotter", hotest: "the hottest" }[m[1]] || "worse")}.`);
+    if ((m = at(/\b([a-z]+|more [a-z]+) (of(?! (?:the (?:two|three|four)|all|these|them both)\b)|then|as|from) (me|you|him|her|us|them|yesterday|last (?:year|week|month|time)|(?:my|your|his|our|their|the|this) [a-z]+)\b/)) && (/^more /.test(m[1]) ? kit.adjectives.has(m[1].slice(5)) : kit.more.has(m[1])) && !(m[1] === "later" && m[2] === "then") && !/\bas [a-z]+ as\b/.test(line)) note("than", `Quando confronti due cose, «di» è ${b("than")}: ${b(`${m[1]} than ${m[3]}`)}.`);
+    else if ((m = at(/\b([a-z]+|more [a-z]+) that (me|him|us|them|yesterday|last (?:year|week|month)|(?:my|your|his|our|their) (?:house|flat|car|room|bag|brother|sister|mother|father|city|job|phone|book)(?= *[.!?]))\b/)) && (/^more /.test(m[1]) ? kit.adjectives.has(m[1].slice(5)) : kit.more.has(m[1]))) note("than", `Quando confronti due cose, «di» è ${b("than")}: ${b(`${m[1]} than ${m[2]}`)}.`);
+    if ((m = at(/\b(?:is|are|was|were|'s|'re) the (more [a-z]+|[a-z]+er|better|worse) (?:[a-z]+ )?(?:in|of) (?:the (?:world|city|class|family|school|office|country|year|town|village)|my (?:life|family|city|class|town)|italy|england|rome|milan|london|naples|all)\b/)) && !/\bthan\b/.test(line)) {
+      const w = m[1].replace(/^more /, ""), top = /^more /.test(m[1]) ? !kit.grown[w] && kit.adjectives.has(w) && "most " + w : kit.more.has(w) && !/^(older|younger)$/.test(w) && kit.grown[kit.more.get(w)][1];
+      if (top) note("most", `Per dire «il più di tutti» serve l’altra forma: ${b("the " + top)}.`);
+    }
+    if ((m = at(/\b(?:the (?:most [a-z]+|[a-z]+est|best|worst)) (?:[a-z]+ )?of (?:the (?:world|city|country|town|village|office)|italy|england|europe|rome|milan|london|naples)\b/))) note("inworld", `Dopo the best, the biggest… con un posto si usa in, non of: ${b(m[0].replace(/ of (the )?(\w+)$/, (_, the, place) => ` in ${the || ""}${the ? place : capital(place)}`))}.`);
+    if ((m = at(/\b(?:as|so) (more )?([a-z]+) (as|like|than|how)\b(?! (?:if|soon|much|many|well))/)) && (m[1] || m[3] !== "as" || kit.more.has(m[2])) && (kit.adjectives.has(m[2]) || kit.more.has(m[2]))) note("asas", `Per dire che due cose sono uguali: ${b(`as ${kit.more.get(m[2]) || m[2]} as`)}.`);
+    if (has(/\bthe same (?:of|than)\b|\bsame that (?:me|you|him|her|us|them)\b/)) note("sameas", `Si dice ${b("the same as")}.`);
+    if ((m = at(/\bdifferent (of|by)\b/))) note("sameas", `Si dice ${b("different from")}.`);
+    if ((m = at(/\btoo (much|many) ([a-z]+)\b(?= *(?:[.,!?]|$)| (?:to|for|and|but|today|now|here|because|in)\b)/)) && kit.adjectives.has(m[2]) && !/^(light|cold|good|fat|sweet|orange|better)$/.test(m[2])) note("too", `Davanti a un aggettivo basta too: ${b("too " + m[2])}.`);
+    if ((m = at(/\benough ([a-z]+)\b(?= *(?:[.,!?]|$)| (?:to|for|and|but)\b)/)) && kit.adjectives.has(m[1]) && !/^(light|cold|fat|sweet|orange|better)$/.test(m[1])) note("enough", `Enough va dopo l’aggettivo: ${b(m[1] + " enough")}.`);
+    if ((m = at(/\benough of ([a-z]+)\b(?<!\b(?:the|this|that|it|them|these|those|my|your|his|her|our|their|you|us|me|him|a))/))) note("enough", `Dopo enough non c’è of: ${b("enough " + m[1])}.`);
+    if ((m = at(/\bdepends? (from|of|by|to)\b/))) note("depends", `Si dice ${b("it depends on")}: ${b("It depends on the weather")}.`);
+    if (has(/\b(?:long|short|black|blond|brown|curly|dark) hairs\b|\b(?:my|your|his|her) hairs (?:is|are)\b/)) note("hair", `I capelli, tutti insieme, non hanno la s: ${b("She has long hair")}.`);
+    // ---- what will happen
+    if ((m = at(/(?:^|\b(?:and|but|so|because),? )\s*(if|when) (i|you|he|she|it|we|they|(?:my|your|the|our) [a-z]+)(?:'ll| will| won't| will not) (?:not )?([a-z]+)/)) && isBase(m[3]) && !question) {
+      const one = !/^(i|you|we|they)$/.test(m[2]), who = SUBJECTS[m[2]] || m[2], no = /won't|not /.test(m[0]);
+      note("ifwill", `Dopo ${b(m[1])} il verbo resta al presente, anche se parli del futuro: ${b(`${m[1]} ${who} ${no ? (one ? "doesn't " : "don't ") + m[3] : one ? kit.s(m[3]) : m[3] === "be" ? (m[2] === "i" ? "am" : "are") : m[3]}`)}.`);
+    } else if ((m = at(/(?:'ll|\bwill|\bwon't) (?!(?:know|see|tell|ask|say|remember|understand|check)\b)[a-z]+[^.?!]*\b(if|when) (i|you|he|she|it|we|they)(?:'ll| will| won't) ([a-z]+)/)) && isBase(m[3]) && !has(/\b(?:know|tell|ask|sure|wonder|see|check)\b/)) {
+      const one = /^(he|she|it)$/.test(m[2]);
+      note("ifwill", `Dopo ${b(m[1])} il verbo resta al presente, anche se parli del futuro: ${b(`${m[1]} ${SUBJECTS[m[2]]} ${/won't/.test(m[0].slice(-12)) ? (one ? "doesn't " : "don't ") + m[3] : one ? kit.s(m[3]) : m[3] === "be" ? (m[2] === "i" ? "am" : "are") : m[3]}`)}.`);
+    }
+    if ((m = at(/\b(i|you|he|she|it|we|they)'ll (?:(?:probably|never|always|also|not) )?(to )?([a-z]+)\b/))) {
+      const verb = /^(am|is|are|was|were|been|being)$/.test(m[3]) ? "be" : isBase(m[3]) ? "" : kit.wrongPast.get(m[3]) || formOf(m[3]), lead = SUBJECTS[m[1]] + "'ll";
+      if (m[2] && isBase(m[3])) note("noto", `Dopo ${b(lead)} non si mette «to»: ${b(`${lead} ${m[3]}`)}.`);
+      else if (verb) note("plain", `Dopo ${b(lead)} il verbo resta semplice: ${b(`${lead} ${verb}`)}.`);
+      else if (!isBase(m[3]) && !formOf(m[3]) && kit.adjectives.has(m[3])) note("willbe", `Manca il verbo: ${b(`${lead} be ${m[3]}`)}.`);
+    }
+    if ((m = at(/\b(?:will|won't) ([a-z]+)\b(?= *(?:[.,!?]|$)| (?:tomorrow|today|tonight|soon|for|in|and|but)\b)/)) && kit.adjectives.has(m[1]) && !isBase(m[1]) && !question && !/^(better|well)$/.test(m[1])) note("willbe", `Manca il verbo: ${b(m[0].replace(/ /, " be "))}.`);
+    if (has(/\b(willn't|don't will|doesn't will|will don't|don't 'll)\b/)) note("willno", `Per dire di no al futuro: ${b("won't")}, e poi il verbo.`);
+    if ((m = at(/\bborrow(?:ed)? (me|him|her|us|them) (?:a|an|the|your|my|some|ten|five|twenty|that|this)\b/))) note("lend", `Chi dà usa lend, chi prende usa borrow: ${b(`lend ${m[1]}`)}.`);
+    else if ((m = at(/\bcan i lend (your|an?|the|some)\b/)) && !has(/\bto (you|him|her|them)\b/)) note("lend", `Chi dà usa lend, chi prende usa borrow: ${b(`Can I borrow ${m[1]}…?`)}`);
+    if ((m = at(/\bhow about (?:to )?(go|meet|have|eat|see|watch|play|take|come|cook|buy|make|drink|visit|stay)\b/))) note("howabout", `Dopo how about il verbo prende -ing: ${b(`How about ${kit.ing(m[1])}…?`)}`);
+    if ((m = at(/\bhow (do|does|did) ([a-z]+|(?:your|his|her|the) [a-z]+) look like\b/))) note("whatlike", `La domanda è ${b(`What ${m[1]} ${SUBJECTS[m[2]] || m[2]} look like?`)}`);
+    else if ((m = at(/\bhow(?: is|'s| are| was| were) ([a-z]+|(?:your|his|her|the) [a-z]+) like\b/))) note("whatlike", `La domanda è ${b(`What ${/are/.test(m[0]) ? "are" : /were/.test(m[0]) ? "were" : /was/.test(m[0]) ? "was" : "is"} ${SUBJECTS[m[1]] || m[1]} like?`)}`);
+    // ---- how something is done
+    if ((m = at(/\b(speak|speaks|spoke|drive|drives|drove|sing|sings|sang|play|plays|played|dance|dances|danced|run|runs|ran|cook|cooks|cooked|work|works|worked|swim|swims|swam|write|writes|sleep|sleeps|slept)((?: (?:english|italian|football|the guitar|the piano|music|tennis))?(?: (?:very|too|so|really))*) (good|slow|bad|quiet|careful)\b(?= *(?:[.,!?]|$)| (?:and|but|because|in|at)\b)/))) note("adverb", `Per dire come si fa una cosa: ${b(`${m[1]}${m[2].replace(/english|italian/, capital)} ${{ good: "well", slow: "slowly", bad: "badly", quiet: "quietly", careful: "carefully" }[m[3]]}`)}.`);
+    if (has(/\bfastly\b/)) note("adverb", `Fast non cambia mai: ${b("He drives fast")}.`);
+    if ((m = at(/\b(work|works|worked|working|study|studies|studied|studying) (?:very )?hardly\b(?! (?:any|ever))/))) note("adverb", `Hard non cambia: ${b(`${m[1]} hard`)}. Hardly vuol dire «quasi per niente».`);
     if ((m = at(/\b(listen|listens|listening|listened) (?!to\b|carefully\b|again\b|and\b|for\b|very\b|with\b|in\b|at\b|now\b|but\b|when\b|then\b|because\b|every\b|or\b|well\b|once\b|first\b|closely\b|practice\b|[a-z]+ly\b|from\b|outside\b|out\b)([a-z]+)/)) && !/^\s*listen,/.test(line)) note("listen", `«Listen» vuole sempre to: ${b(`${m[1]} to ${m[2]}`)}.`);
     if ((m = at(/\b(go|goes|went|going|come|comes|came) (?:to|at|in) home\b/))) note("home", `Davanti a home non si mette niente: ${b(`${m[1]} home`)}.`);
     if ((m = at(/\b(go|goes|went) (?:in |at )?(school|work|bed|cinema|supermarket|sea|beach|restaurant|station|market|museum|airport|bank|hospital|park|hotel|bar|church|office|party|doctor|(?:the )(?:cinema|supermarket|sea|beach|restaurant|station|museum|airport|bank|park|party|doctor|office|market))\b/)) && !/ to /.test(m[0])) note("goto", `Per andare in un posto si usa to: ${b(`${m[1]} to ${/^(school|work|bed|church)$|^the/.test(m[2]) ? "" : "the "}${m[2]}`)}.`);
@@ -23955,7 +24011,7 @@ function lessonEnd(lesson, again) {
   }
   const head = el("div", "center lesson-end");
   head.append(el("div", "done-mark", icon(last ? "trophy" : "check")), el("h1", "", all || level ? `Ce l'hai fatta!` : last ? `Tappa ${course.units.indexOf(unit) + 1} finita!` : `Lezione ${lesson.id} finita!`),
-    el("div", "muted", level ? `Hai cominciato da zero, e adesso hai finito il livello A1. Ora viene «${esc(course.units[course.units.indexOf(unit) + 1].title)}».` : all ? `Hai cominciato da zero, e adesso sai raccontare una storia in inglese.` : lesson.id === FIRST_LESSONS && last ? `Hai cominciato da zero, e adesso sai salutare, ordinare, chiedere la strada e dire chi sei. Dalla prossima lezione impari anche piccole regole e scrivi qualche parola.` :
+    el("div", "muted", level ? `Hai cominciato da zero, e adesso hai finito il livello A1. Ora viene «${esc(course.units[course.units.indexOf(unit) + 1].title)}».` : all ? `Hai fatto tutte le ${course.lessons.length} lezioni. Ne arriveranno altre: intanto le tue parole, le regole e i testi continuano a tornare.` : lesson.id === FIRST_LESSONS && last ? `Hai cominciato da zero, e adesso sai salutare, ordinare, chiedere la strada e dire chi sei. Dalla prossima lezione impari anche piccole regole e scrivi qualche parola.` :
       last ? `Adesso arriva «${esc(course.units[course.units.indexOf(unit) + 1].title)}».` : `Adesso sai dire queste cose. Toccane una per risentirla.`));
   courseEnd([head, list], again ? () => lessonPage(lesson) : home);
 }

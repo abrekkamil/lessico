@@ -1,6 +1,6 @@
 // Cache the shell so the app opens with no signal. The collection itself
 // lives in IndexedDB, not here.
-const CACHE = 'lessico-v127';
+const CACHE = 'lessico-v128';
 const GRAMMAR_ASSET_VERSION = 29;
 const grammarAsset = file => `./grammar/${file}?v=${GRAMMAR_ASSET_VERSION}`;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg',
@@ -9,7 +9,7 @@ const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg',
                grammarAsset('sentence-practice.json'), grammarAsset('charts.json'), grammarAsset('conjugation.json'),
                './vocabulary/discovery.json?v=1', './vocabulary/say.json?v=1', './vocabulary/start.json?v=1'];
 // the app in Italian, with its English lessons: kept only on a phone that uses it
-const ITALIAN = ['./it.html', './manifest-it.webmanifest', './vocabulary/english-lessons.json?v=3', './reading/english-from-zero.json?v=1'];
+const ITALIAN = ['./it.html', './manifest-it.webmanifest', './vocabulary/english-lessons.json?v=4', './reading/english-from-zero.json?v=2'];
 
 // every grammar lesson the index lists comes too, so a lesson opens offline
 // even before it was first opened; one that fails to load does not stop the rest

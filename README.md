@@ -36,7 +36,10 @@ Open the URL on the phone.
   browser chrome and keeps working in aeroplane mode. When the keyboard opens,
   iOS slides the page up under the clock; Lessico moves it back down by as
   much, so the word asked about stays at the top and the buttons sit just
-  above the keyboard. The Home Screen app and Safari keep separate storage, so
+  above the keyboard. A grammar question keeps what it asks, in English on its
+  first line, in view while you type: a page that is too full is set tighter,
+  and in Chrome on an iPhone, where there is less room, the bar at the top goes
+  until the keyboard does. The Home Screen app and Safari keep separate storage, so
   they count as two devices: use one, or sync both.
 * **Android**: the three-dot menu → Install app, or the prompt Chrome offers.
 

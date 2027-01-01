@@ -1795,6 +1795,32 @@
   body.typing #main .grammar-question .accent-keys button { flex:1 1 0; min-width:0; min-height:34px; padding:4px 0; }
   body.typing #main .grammar-question .accent-keys button.accent-shift { flex:0 0 auto; padding:4px 7px; }
   body.typing #main .grammar-feedback { margin-top:6px; padding:7px 11px; font-size:13.5px; line-height:1.35; }
+  /* too full for what is left over the keyboard (keepQuestionInView): less
+     space between the parts, then smaller letters, then no bar at the top, and at last
+     what to type on one line */
+  body.typing.no-bar:has(#main > .grammar-question) #top { display:none; }
+  body.typing.tight #main:has(> .grammar-question) { padding-top:3px; padding-bottom:3px; }
+  body.typing.tight:has(#main > .grammar-question) #foot { padding-top:4px; padding-bottom:4px; }
+  body.typing.tight:has(#main > .grammar-question) #foot button { min-height:42px; padding-block:7px; }
+  body.typing.tight #main > .grammar-question { padding:6px 11px; }
+  body.typing.tight #main .grammar-answer { margin-top:3px; }
+  body.typing.tight #main .type-ask { margin-bottom:3px; }
+  body.typing.tight #main .grammar-answer input { min-height:40px; padding-block:6px; }
+  body.typing.tight #main .grammar-question .accent-keys { margin-top:4px; }
+  body.typing.tight #main .grammar-question .accent-keys button { min-height:31px; padding-block:2px; }
+  body.typing.tight #main .grammar-feedback { margin-top:4px; padding:4px 9px; line-height:1.3; }
+  body.typing.tighter #main .grammar-question :is(.instruction,.grammar-ask,.context) { font-size:13px; line-height:1.25; }
+  body.typing.tighter #main .grammar-question .prompt { margin:1px 0; font-size:18px; line-height:1.2; }
+  body.typing.tighter #main .grammar-question :is(.type-ask,.grammar-feedback) { font-size:13px; line-height:1.25; }
+  /* the tense and the person on one line: the person is never the one cut */
+  body.typing.tighter #main .conj-top { flex-wrap:nowrap; }
+  body.typing.tighter #main .conj-top > :first-child { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  body.typing.tighter #main .conj-top > :last-child { flex:none; }
+  body.typing.tighter #main .conj-verb { margin-top:2px; font-size:13px; line-height:1.25; }
+  body.typing.tighter #main .conj-verb b { font-size:16px; }
+  body.typing.tighter #main .conj-line { margin-top:1px; font-size:16.5px; line-height:1.25; }
+  body.typing.tighter #main .conj-en { font-size:13px; line-height:1.25; }
+  body.typing.tightest #main .type-ask > :last-child { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
   body.typing #main .conj-top { gap:4px 8px; }
   body.typing #main .conj-verb { margin-top:4px; font-size:14px; }
   body.typing #main .conj-verb b { font-size:18px; }
@@ -3293,8 +3319,16 @@ function keepInView() {
 
 /* A grammar question: from its first line when it all fits. Else down to the
    letters, or to what the app has just said, as far as the sentence with its
-   gap stays in sight; and always the box itself. */
+   gap stays in sight; and always the box itself.
+   What is asked, in English on its first line, must not be the part that goes:
+   a page that is too full is set tighter first, step by step. A short one,
+   as in Chrome on an iPhone, goes without the bar at the top from the start, so
+   that nothing moves for it when the app answers. */
 function keepQuestionInView(card, field) {
+  const room = parseFloat(document.documentElement.style.getPropertyValue("--app-h")) || innerHeight;
+  const body = document.body.classList;
+  body.remove("tight", "tighter", "tightest"); body.toggle("no-bar", room < 420);
+  for (const step of ["tight", "tighter", "no-bar", "tightest"]) if (main.scrollHeight > main.clientHeight + 1) body.add(step);
   const view = main.getBoundingClientRect(), top = node => node.getBoundingClientRect().top - view.top + main.scrollTop;
   const entry = field.closest(".answer-entry") || field, said = card.querySelector(".grammar-feedback:not(.hidden)");
   const last = said && said.textContent.trim() ? said : entry;

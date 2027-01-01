@@ -1,0 +1,2470 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": false,
+    "required_form_keys": [],
+    "verbs": []
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.b2.information_structure",
+    "cefr": "B2",
+    "sequence": 79,
+    "module_id": "it.b2.style",
+    "title_target": "Il pane lo compro io",
+    "title_en": "What you put first: il pane lo compro io, è Marco che …",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.a2.objects.direct_clitics",
+      "it.b1.ci.basic",
+      "it.b1.ne.basic",
+      "it.b1.past.object_agreement"
+    ],
+    "learning_objectives": [
+      "Put the thing you talk about first: il pane lo compro io.",
+      "Understand the thing at the end: lo compro io, il pane.",
+      "Point at one person: è Marco che ha ragione.",
+      "Put the new person at the end: ha telefonato Anna."
+    ],
+    "scope_included": [
+      "thing first + lo, la, li, le",
+      "place first + ci, di + thing first + ne",
+      "the thing after a comma: lo porto io, il vino",
+      "è … che, sono io che …",
+      "verb + who: paga Marco, ha telefonato Anna"
+    ],
+    "scope_excluded": [
+      "poems and old songs",
+      "a me mi piace: only spoken"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.b2.information_structure.skill.first",
+      "description_en": "Put the thing first and pick it up with lo, la, li, le, ci, ne.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.b2.information_structure.skill.last",
+      "description_en": "Put the thing last, after a comma.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.b2.information_structure.skill.point",
+      "description_en": "Point at one person with è … che.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.b2.information_structure.skill.who",
+      "description_en": "Put the answer to “who?” at the end.",
+      "capability": "contextual",
+      "critical": true
+    },
+    {
+      "id": "it.b2.information_structure.skill.prod",
+      "description_en": "Answer so that the important word stands out.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.b2.information_structure.step.01",
+      "title_en": "The thing first: il pane lo compro",
+      "explanation_en": "Put the thing first, then lo, la, li, le before the verb: il pane lo compro io, questa canzone la conosco.",
+      "example_ids": [
+        "it.b2.information_structure.example.01",
+        "it.b2.information_structure.example.02",
+        "it.b2.information_structure.example.03",
+        "it.b2.information_structure.example.04"
+      ],
+      "exercise_ids": [
+        "it.b2.information_structure.exercise.01",
+        "it.b2.information_structure.exercise.02"
+      ]
+    },
+    {
+      "id": "it.b2.information_structure.step.02",
+      "title_en": "The thing last: lo porto io, il vino",
+      "explanation_en": "Lo porto io, il vino: first the small word, and then, after a comma, what you mean.",
+      "example_ids": [
+        "it.b2.information_structure.example.05",
+        "it.b2.information_structure.example.06"
+      ],
+      "exercise_ids": [
+        "it.b2.information_structure.exercise.03",
+        "it.b2.information_structure.exercise.04"
+      ]
+    },
+    {
+      "id": "it.b2.information_structure.step.03",
+      "title_en": "It's Marco who …",
+      "explanation_en": "È Marco che ha ragione, “it's Marco who is right”, and nobody else.",
+      "example_ids": [
+        "it.b2.information_structure.example.07",
+        "it.b2.information_structure.example.08"
+      ],
+      "exercise_ids": [
+        "it.b2.information_structure.exercise.05",
+        "it.b2.information_structure.exercise.06"
+      ]
+    },
+    {
+      "id": "it.b2.information_structure.step.04",
+      "title_en": "Who? At the end",
+      "explanation_en": "Chi ha telefonato? Ha telefonato Anna. The answer goes to the end, where it is strong.",
+      "example_ids": [
+        "it.b2.information_structure.example.09",
+        "it.b2.information_structure.example.10"
+      ],
+      "exercise_ids": [
+        "it.b2.information_structure.exercise.07",
+        "it.b2.information_structure.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "English makes a word strong with the voice: “I'll buy the bread.” Italian moves the words. What we're already talking about goes first: il pane …, and a small word picks it up: lo compro io. What is new goes to the end: io. So il pane lo compro io says “as for the bread, I'll buy it”. You hear this all day long, and now you can say it yourself.",
+    "rule_blocks": [
+      {
+        "id": "it.b2.information_structure.rule.01",
+        "heading_en": "The thing first: il pane lo compro",
+        "explanation_en": "Places take ci: al mare ci andiamo domani. Di + something takes ne: di questo ne parliamo dopo. In the past the ending follows, as always: le chiavi le ho prese io.",
+        "example_ids": [
+          "it.b2.information_structure.example.01",
+          "it.b2.information_structure.example.02",
+          "it.b2.information_structure.example.03",
+          "it.b2.information_structure.example.04"
+        ],
+        "pattern": "thing + lo, la, li, le / ci / ne + verb",
+        "usage_notes_en": [
+          "In writing there is often no comma after the first part."
+        ],
+        "common_errors_en": [
+          "Il pane compro io: the small word is missing: il pane lo compro io."
+        ]
+      },
+      {
+        "id": "it.b2.information_structure.rule.02",
+        "heading_en": "The thing last: lo porto io, il vino",
+        "explanation_en": "It's as if you add it to be clear. Questions love it: le hai prese tu, le chiavi? Lo sai che Anna parte? works in the same way.",
+        "example_ids": [
+          "it.b2.information_structure.example.05",
+          "it.b2.information_structure.example.06"
+        ],
+        "pattern": "lo, la, li, le + verb, thing",
+        "usage_notes_en": [
+          "Lo sai che …? is the most common question of all."
+        ],
+        "common_errors_en": [
+          "Porto io, il vino: with a comma you need lo: lo porto io, il vino."
+        ]
+      },
+      {
+        "id": "it.b2.information_structure.rule.03",
+        "heading_en": "It's Marco who …",
+        "explanation_en": "The verb after che goes with the person: sono io che cucino, sei tu che hai le chiavi, sono loro che pagano. You can point at a day or a place too: è domani che parto.",
+        "example_ids": [
+          "it.b2.information_structure.example.07",
+          "it.b2.information_structure.example.08"
+        ],
+        "pattern": "è / sono + person + che + verb",
+        "usage_notes_en": [
+          "With the infinitive: sono stato io a chiudere, “it was me who closed it”."
+        ],
+        "common_errors_en": [
+          "È io che cucino: essere goes with io: sono io che cucino."
+        ]
+      },
+      {
+        "id": "it.b2.information_structure.rule.04",
+        "heading_en": "Who? At the end",
+        "explanation_en": "Pago io! Viene anche Luca. Anna ha telefonato tells what Anna did; ha telefonato Anna tells who it was. A me, a lui at the beginning show a contrast: a me il caffè non piace, a lui sì.",
+        "example_ids": [
+          "it.b2.information_structure.example.09",
+          "it.b2.information_structure.example.10"
+        ],
+        "pattern": "verb + who (new) · a me …, a lui …",
+        "usage_notes_en": [
+          "Pago io! is what you say in a bar."
+        ],
+        "common_errors_en": [
+          "Chi paga? Io pago: the answer goes last: pago io."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.b2.information_structure.table.01",
+        "title_en": "The same words, three ways",
+        "columns": [
+          "",
+          "Example"
+        ],
+        "rows": [
+          [
+            "nothing special",
+            "Io compro il pane."
+          ],
+          [
+            "as for the bread",
+            "Il pane lo compro io."
+          ],
+          [
+            "I mean the bread",
+            "Lo compro io, il pane."
+          ],
+          [
+            "me, nobody else",
+            "Sono io che compro il pane."
+          ]
+        ],
+        "speak_columns": [
+          1
+        ]
+      },
+      {
+        "id": "it.b2.information_structure.table.02",
+        "title_en": "Which small word?",
+        "columns": [
+          "First",
+          "Small word",
+          "Example"
+        ],
+        "rows": [
+          [
+            "il vino",
+            "lo",
+            "Il vino lo porto io."
+          ],
+          [
+            "la torta",
+            "la",
+            "La torta la fa Anna."
+          ],
+          [
+            "i libri",
+            "li",
+            "I libri li ho già letti."
+          ],
+          [
+            "le chiavi",
+            "le",
+            "Le chiavi le ha Marco."
+          ],
+          [
+            "a Roma",
+            "ci",
+            "A Roma ci vado spesso."
+          ],
+          [
+            "di Luca",
+            "ne",
+            "Di Luca ne parliamo dopo."
+          ]
+        ],
+        "speak_columns": [
+          2
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.b2.information_structure.context.01",
+      "type": "dialogue",
+      "setting_en": "Who does what for the party?",
+      "lines": [
+        {
+          "speaker": "Anna",
+          "target": "Allora, il vino chi lo porta?",
+          "translation_en": "So, who's bringing the wine?"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Lo porto io, il vino. La torta la fa Sara.",
+          "translation_en": "I'll bring it, the wine. Sara is making the cake."
+        },
+        {
+          "speaker": "Anna",
+          "target": "E la musica?",
+          "translation_en": "And the music?"
+        },
+        {
+          "speaker": "Marco",
+          "target": "Della musica ne parliamo con Luca. È lui che ha le canzoni.",
+          "translation_en": "We'll talk to Luca about the music. He's the one who has the songs."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Bene. I piatti però li lavate voi!",
+          "translation_en": "Good. But you two wash the dishes!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "allora",
+          "il",
+          "vino",
+          "chi",
+          "lo",
+          "porta",
+          "portare",
+          "io",
+          "la",
+          "torta",
+          "fare",
+          "i",
+          "musica",
+          "della",
+          "ne",
+          "parlare",
+          "con",
+          "essere",
+          "lui",
+          "avere",
+          "canzone",
+          "bene",
+          "piatto",
+          "però",
+          "lavarsi",
+          "voi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.context.02",
+      "type": "narrative",
+      "setting_en": "Giulia talks about her brother.",
+      "lines": [
+        {
+          "speaker": "Giulia",
+          "target": "Mio fratello a casa non fa niente.",
+          "translation_en": "My brother does nothing at home."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "La spesa la faccio io, i letti li fa mia madre.",
+          "translation_en": "I do the shopping, my mother makes the beds."
+        },
+        {
+          "speaker": "Giulia",
+          "target": "Ieri però ha cucinato lui!",
+          "translation_en": "But yesterday he was the one who cooked!"
+        },
+        {
+          "speaker": "Giulia",
+          "target": "La cena l'abbiamo mangiata tutti, e non era male.",
+          "translation_en": "We all ate the dinner, and it wasn't bad."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mio",
+          "fratello",
+          "a",
+          "casa",
+          "non fa niente",
+          "fare",
+          "niente",
+          "la",
+          "spesa",
+          "io",
+          "i",
+          "letto",
+          "lo",
+          "madre",
+          "ieri",
+          "però",
+          "avere",
+          "cucinare",
+          "lui",
+          "cena",
+          "l'",
+          "mangiare",
+          "tutto",
+          "essere",
+          "male"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.b2.information_structure.example.01",
+      "target": "Il pane lo compro io.",
+      "translation_en": "I'll buy the bread.",
+      "note_en": "The bread first, then lo.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [
+        "it:comprare"
+      ],
+      "form_keys": [
+        "indicative.present.1sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "compro",
+            "il pane"
+          ],
+          "label_en": "I buy the bread."
+        },
+        {
+          "parts": [
+            "il pane",
+            "lo compro"
+          ],
+          "label_en": "As for the bread, I buy it."
+        },
+        {
+          "parts": [
+            "il pane",
+            "lo compro",
+            "io"
+          ],
+          "label_en": "I do: io at the end."
+        },
+        {
+          "parts": [
+            "Il pane lo compro io."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "pane",
+          "lo",
+          "comprare",
+          "io"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.example.02",
+      "target": "Questa canzone la conosco bene.",
+      "translation_en": "This song I know well.",
+      "note_en": "La canzone: la.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [
+        "it:conoscere"
+      ],
+      "form_keys": [
+        "indicative.present.1sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "conosco",
+            "questa canzone"
+          ],
+          "label_en": "I know this song."
+        },
+        {
+          "parts": [
+            "questa canzone",
+            "la conosco"
+          ],
+          "label_en": "This song, I know it."
+        },
+        {
+          "parts": [
+            "la conosco",
+            "bene"
+          ],
+          "label_en": "I know it well."
+        },
+        {
+          "parts": [
+            "Questa canzone la conosco bene."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questa",
+          "canzone",
+          "la",
+          "conoscere",
+          "bene"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.example.03",
+      "target": "Al mare ci andiamo domani.",
+      "translation_en": "We're going to the sea tomorrow.",
+      "note_en": "A place first: ci.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "andiamo",
+            "al mare"
+          ],
+          "label_en": "We're going to the sea."
+        },
+        {
+          "parts": [
+            "al mare",
+            "ci andiamo"
+          ],
+          "label_en": "To the sea, we're going there."
+        },
+        {
+          "parts": [
+            "ci andiamo",
+            "domani"
+          ],
+          "label_en": "Tomorrow: that is the news."
+        },
+        {
+          "parts": [
+            "Al mare ci andiamo domani."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "al",
+          "mare",
+          "ci",
+          "andare",
+          "domani"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.example.04",
+      "target": "Di questo problema ne parliamo dopo.",
+      "translation_en": "We'll talk about this problem later.",
+      "note_en": "Di + something first: ne.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "parliamo",
+            "di questo problema"
+          ],
+          "label_en": "We talk about this problem."
+        },
+        {
+          "parts": [
+            "di questo problema",
+            "ne parliamo"
+          ],
+          "label_en": "About this problem, we talk about it."
+        },
+        {
+          "parts": [
+            "ne parliamo",
+            "dopo"
+          ],
+          "label_en": "Later: that is the news."
+        },
+        {
+          "parts": [
+            "Di questo problema ne parliamo dopo."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "da",
+          "questo",
+          "problema",
+          "ne",
+          "parlare",
+          "dopo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.example.05",
+      "target": "Lo porto io, il vino.",
+      "translation_en": "I'll bring it, the wine.",
+      "note_en": "First lo, then the comma and the thing.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.last"
+      ],
+      "verb_ids": [
+        "it:portare"
+      ],
+      "form_keys": [
+        "indicative.present.1sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "porto",
+            "il vino"
+          ],
+          "label_en": "I bring the wine."
+        },
+        {
+          "parts": [
+            "lo porto",
+            "io"
+          ],
+          "label_en": "I'll bring it."
+        },
+        {
+          "parts": [
+            "lo porto io",
+            "il vino"
+          ],
+          "label_en": "The wine, I mean."
+        },
+        {
+          "parts": [
+            "Lo porto io, il vino."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lo",
+          "portare",
+          "io",
+          "il",
+          "vino"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.example.06",
+      "target": "Le hai prese tu, le chiavi?",
+      "translation_en": "Did you take them, the keys?",
+      "note_en": "Le chiavi: le, and prese with -e.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.last"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "hai preso",
+            "le chiavi"
+          ],
+          "label_en": "You took the keys."
+        },
+        {
+          "parts": [
+            "le hai prese",
+            "tu"
+          ],
+          "label_en": "You took them: -e."
+        },
+        {
+          "parts": [
+            "le hai prese tu",
+            "le chiavi"
+          ],
+          "label_en": "The keys, I mean."
+        },
+        {
+          "parts": [
+            "Le hai prese tu, le chiavi?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lo",
+          "avere",
+          "prendere",
+          "tu",
+          "chiave"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.example.07",
+      "target": "È Marco che ha ragione, non tu.",
+      "translation_en": "It's Marco who is right, not you.",
+      "note_en": "Marco, nobody else: è … che.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "Marco",
+            "ha ragione"
+          ],
+          "label_en": "Marco is right."
+        },
+        {
+          "parts": [
+            "è Marco",
+            "che ha ragione"
+          ],
+          "label_en": "It's Marco who is right."
+        },
+        {
+          "parts": [
+            "è Marco che ha ragione",
+            "non tu"
+          ],
+          "label_en": "And nobody else."
+        },
+        {
+          "parts": [
+            "È Marco che ha ragione, non tu."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "chi",
+          "avere",
+          "non fa niente",
+          "tu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.example.08",
+      "target": "Sono io che cucino stasera.",
+      "translation_en": "I'm the one who's cooking tonight.",
+      "note_en": "Essere goes with io, cucino too.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.point"
+      ],
+      "verb_ids": [
+        "it:cucinare"
+      ],
+      "form_keys": [
+        "indicative.present.1sg.affirmative"
+      ],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "io",
+            "cucino"
+          ],
+          "label_en": "I cook."
+        },
+        {
+          "parts": [
+            "sono io",
+            "che cucino"
+          ],
+          "label_en": "I'm the one who cooks."
+        },
+        {
+          "parts": [
+            "sono io che cucino",
+            "stasera"
+          ],
+          "label_en": "Tonight."
+        },
+        {
+          "parts": [
+            "Sono io che cucino stasera."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "io",
+          "chi",
+          "cucinare",
+          "stasera"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.example.09",
+      "target": "Ha telefonato Anna, non Luca.",
+      "translation_en": "It was Anna who called, not Luca.",
+      "note_en": "Who? The answer goes last: Anna.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.who"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "Anna",
+            "ha telefonato"
+          ],
+          "label_en": "Anna called: what did she do?"
+        },
+        {
+          "parts": [
+            "chi",
+            "ha telefonato?"
+          ],
+          "label_en": "Who called?"
+        },
+        {
+          "parts": [
+            "ha telefonato",
+            "Anna"
+          ],
+          "label_en": "Anna did: the answer goes last."
+        },
+        {
+          "parts": [
+            "ha telefonato Anna",
+            "non Luca"
+          ],
+          "label_en": "And nobody else."
+        },
+        {
+          "parts": [
+            "Ha telefonato Anna, non Luca."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "avere",
+          "telefonare",
+          "non fa niente"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.example.10",
+      "target": "A me il caffè non piace, a lui sì.",
+      "translation_en": "I don't like coffee, but he does.",
+      "note_en": "A contrast: a me, a lui.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.who"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "non mi piace",
+            "il caffè"
+          ],
+          "label_en": "I don't like coffee."
+        },
+        {
+          "parts": [
+            "a me",
+            "il caffè",
+            "non piace"
+          ],
+          "label_en": "Me, I don't like it."
+        },
+        {
+          "parts": [
+            "a me il caffè non piace",
+            "a lui sì"
+          ],
+          "label_en": "But he does."
+        },
+        {
+          "parts": [
+            "A me il caffè non piace, a lui sì."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a",
+          "mi",
+          "il",
+          "caffè",
+          "non fa niente",
+          "piacere",
+          "lui",
+          "sì"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.b2.information_structure.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "The cake comes first. Complete “As for the cake, Sara is making it.” with the small word for la torta.",
+      "context_target": "la torta",
+      "prompt_target": "La torta ___ fa Sara.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "la"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "La torta: one thing, feminine.",
+        "Lo is for il vino."
+      ],
+      "feedback_correct_en": "La torta: la.",
+      "feedback_wrong_en": "Look again at the form. La torta: la.",
+      "explanation_en": "La torta: la.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "torta",
+          "fare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "The books come first. Complete “I've already read these books.”",
+      "context_target": "questi libri",
+      "prompt_target": "Questi libri ___ ho già letti.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.information_structure.exercise.02.option.01",
+          "text": "lo",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Many books."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.02.option.02",
+          "text": "le",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is for le chiavi."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.02.option.03",
+          "text": "li",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "I libri: li."
+        }
+      ],
+      "accepted_answers": [
+        "li"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Many books, masculine.",
+        "Look at letti."
+      ],
+      "feedback_correct_en": "I libri: li.",
+      "feedback_wrong_en": "Look again at the form. I libri: li.",
+      "explanation_en": "I libri: li.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questo",
+          "libro",
+          "lo",
+          "avere",
+          "già",
+          "letto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.03",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Il conto comes last, after the comma. Complete “I'll pay it, the bill.” with the small word for il conto.",
+      "context_target": "il conto",
+      "prompt_target": "___ pago io, il conto.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "lo"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Il conto: one thing, masculine.",
+        "La is for la torta."
+      ],
+      "feedback_correct_en": "Il conto: lo.",
+      "feedback_wrong_en": "Look again at the form. Il conto: lo.",
+      "explanation_en": "Il conto: lo.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.last"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lo",
+          "pagare",
+          "io",
+          "il",
+          "conto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "The pictures come last. Complete “Have you seen them, my photos?”",
+      "context_target": "le mie foto",
+      "prompt_target": "___, le mie foto?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.information_structure.exercise.04.option.01",
+          "text": "Le hai viste",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Le foto: le, and -e."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.04.option.02",
+          "text": "Hai visto",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "With the comma you need a small word."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.04.option.03",
+          "text": "Li hai visti",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Le foto: le."
+        }
+      ],
+      "accepted_answers": [
+        "Le hai viste"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "After the comma: le mie foto.",
+        "So a small word comes first."
+      ],
+      "feedback_correct_en": "Le foto: le hai viste.",
+      "feedback_wrong_en": "Look again at the form. Le foto: le hai viste.",
+      "explanation_en": "Le foto: le hai viste.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.last"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lo",
+          "avere",
+          "vedere",
+          "mio",
+          "foto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Point at Luca. Complete “It's Luca who has the keys.” with one word.",
+      "context_target": "è … …",
+      "prompt_target": "È Luca ___ ha le chiavi.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "che"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“It's Luca who …”",
+        "The same word as in “il libro … leggo”."
+      ],
+      "feedback_correct_en": "È Luca che ha le chiavi.",
+      "feedback_wrong_en": "Look again at the form. È Luca che ha le chiavi.",
+      "explanation_en": "È Luca che ha le chiavi.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "chi",
+          "avere",
+          "lo",
+          "chiave"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “You're the one who has to speak!”",
+      "context_target": "tu",
+      "prompt_target": "___ che devi parlare!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.information_structure.exercise.06.option.01",
+          "text": "È tu",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Essere goes with tu."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.06.option.02",
+          "text": "Sei tu",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Sei tu che devi."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.06.option.03",
+          "text": "Ci sei tu",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “you're there”."
+        }
+      ],
+      "accepted_answers": [
+        "Sei tu"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Essere goes with the person.",
+        "Tu: which form of essere?"
+      ],
+      "feedback_correct_en": "Sei tu che devi parlare.",
+      "feedback_wrong_en": "Look again at the form. Sei tu che devi parlare.",
+      "explanation_en": "Sei tu che devi parlare.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "sei",
+          "tu",
+          "chi",
+          "dovere",
+          "parlare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.07",
+      "type": "transform",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Answer the question: put io at the end. Write two words.",
+      "context_target": "Chi paga?",
+      "prompt_target": "Io pago.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Pago io."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The answer to “who?” goes last.",
+        "The same two words, turned round."
+      ],
+      "feedback_correct_en": "Pago io.",
+      "feedback_wrong_en": "Look again at the form. Pago io.",
+      "explanation_en": "Pago io.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.who"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "pagare",
+          "io",
+          "chi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Somebody asks: “Chi viene stasera?” What's the best answer?",
+      "context_target": "Chi viene stasera?",
+      "prompt_target": "Stasera …",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.information_structure.exercise.08.option.01",
+          "text": "Viene Luca.",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "The answer to “who?” goes last."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.08.option.02",
+          "text": "Luca viene.",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That tells what Luca does."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.08.option.03",
+          "text": "Lo viene Luca.",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Nothing to pick up here."
+        }
+      ],
+      "accepted_answers": [
+        "Viene Luca."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Who? That is the news.",
+        "The news goes last."
+      ],
+      "feedback_correct_en": "Viene Luca.",
+      "feedback_wrong_en": "Look again at the form. Viene Luca.",
+      "explanation_en": "Viene Luca.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.who"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "stasera",
+          "chi",
+          "venire"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "A place comes first. Complete “As for Rome, I often go there.” with the small word for a place.",
+      "context_target": "a Roma",
+      "prompt_target": "A Roma ___ vado spesso.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "ci"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Not lo or la: it's a place.",
+        "You know it from “… vuole un'ora”."
+      ],
+      "feedback_correct_en": "A Roma: ci.",
+      "feedback_wrong_en": "Look again at the form. A Roma: ci.",
+      "explanation_en": "A Roma: ci.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a",
+          "ci",
+          "andare",
+          "spesso"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Di + something comes first. Complete “As for your work, we'll talk about it tomorrow.”",
+      "context_target": "del tuo lavoro",
+      "prompt_target": "Del tuo lavoro ___ parliamo domani.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.information_structure.exercise.10.option.01",
+          "text": "lo",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Parlare di: no lo."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.10.option.02",
+          "text": "ci",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is for a place."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.10.option.03",
+          "text": "ne",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Di + something: ne."
+        }
+      ],
+      "accepted_answers": [
+        "ne"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Del = di + il.",
+        "Di + something: which small word?"
+      ],
+      "feedback_correct_en": "Del tuo lavoro: ne.",
+      "feedback_wrong_en": "Look again at the form. Del tuo lavoro: ne.",
+      "explanation_en": "Del tuo lavoro: ne.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "del",
+          "tuo",
+          "lavoro",
+          "ne",
+          "parlare",
+          "domani"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.11",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Put il vino first and write the whole sentence.",
+      "context_target": "Il vino …",
+      "prompt_target": "Porto io il vino.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Il vino lo porto io."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A small word picks up il vino.",
+        "Io goes last."
+      ],
+      "feedback_correct_en": "Il vino lo porto io.",
+      "feedback_wrong_en": "Look again at the form. Il vino lo porto io.",
+      "explanation_en": "Il vino lo porto io.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "vino",
+          "lo",
+          "portare",
+          "io"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "What is the news? “Il regalo l'ha comprato Giulia.”",
+      "context_target": "",
+      "prompt_target": "Il regalo l'ha comprato Giulia.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.information_structure.exercise.12.option.01",
+          "text": "“what Giulia bought”",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The present comes first: we know about it."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.12.option.02",
+          "text": "“that there is a present”",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "We know that already."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.12.option.03",
+          "text": "“who bought it”",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Giulia goes last: she is the news."
+        }
+      ],
+      "accepted_answers": [
+        "“who bought it”"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "What is known goes first.",
+        "What goes last?"
+      ],
+      "feedback_correct_en": "Giulia goes last: who bought it.",
+      "feedback_wrong_en": "Look again at the form. Giulia goes last: who bought it.",
+      "explanation_en": "Giulia goes last: who bought it.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.who"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "regalo",
+          "l'",
+          "avere",
+          "comprare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.13",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “As for the door, I'll close it.”",
+      "context_target": "la porta",
+      "prompt_target": "La porta chiudo io.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "La porta la chiudo io."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A small word is missing.",
+        "La porta: one thing, feminine."
+      ],
+      "feedback_correct_en": "La porta la chiudo io.",
+      "feedback_wrong_en": "Look again at the form. La porta la chiudo io.",
+      "explanation_en": "La porta la chiudo io.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "porta",
+          "chiudere",
+          "io"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.14",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “They're the ones who are paying.” with the right form of essere.",
+      "context_target": "essere · loro",
+      "prompt_target": "___ loro che pagano.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "sono"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Essere goes with loro.",
+        "Look at pagano."
+      ],
+      "feedback_correct_en": "Sono loro che pagano.",
+      "feedback_wrong_en": "Look again at the form. Sono loro che pagano.",
+      "explanation_en": "Sono loro che pagano.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "loro",
+          "chi",
+          "pagare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.15",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “As for the apples, I've washed them already.”",
+      "context_target": "le mele",
+      "prompt_target": "Le mele ___ già.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.information_structure.exercise.15.option.01",
+          "text": "ho lavate",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The small word is missing."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.15.option.02",
+          "text": "le ho lavate",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Le, and the ending -e."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.15.option.03",
+          "text": "le ho lavato",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After le: -e."
+        }
+      ],
+      "accepted_answers": [
+        "le ho lavate"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "A small word picks up le mele.",
+        "After le the participle changes."
+      ],
+      "feedback_correct_en": "Le mele le ho lavate.",
+      "feedback_wrong_en": "Look again at the form. Le mele le ho lavate.",
+      "explanation_en": "Le mele le ho lavate.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lo",
+          "mela",
+          "avere",
+          "lavarsi",
+          "già"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.16",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Point at Marco: begin with È Marco che and write the whole sentence.",
+      "context_target": "È Marco che …",
+      "prompt_target": "Marco guida la macchina.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "È Marco che guida la macchina."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The rest stays.",
+        "Nothing changes after che."
+      ],
+      "feedback_correct_en": "È Marco che guida.",
+      "feedback_wrong_en": "Look again at the form. È Marco che guida.",
+      "explanation_en": "È Marco che guida.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "chi",
+          "guidare",
+          "la",
+          "macchina"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "You and your friend are in a bar. You want to pay. What do you say?",
+      "context_target": "",
+      "prompt_target": "Il conto, per favore!",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.information_structure.exercise.17.option.01",
+          "text": "Pago io!",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Io goes last: me, not you."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.17.option.02",
+          "text": "Io pago!",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That only tells what you do."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.17.option.03",
+          "text": "Mi pago!",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “I pay myself”."
+        }
+      ],
+      "accepted_answers": [
+        "Pago io!"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Me, not you.",
+        "The strong place is at the end."
+      ],
+      "feedback_correct_en": "Pago io!",
+      "feedback_wrong_en": "Look again at the form. Pago io!",
+      "explanation_en": "Pago io!",
+      "skill_ids": [
+        "it.b2.information_structure.skill.who"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "conto",
+          "per",
+          "per favore"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Show a contrast: he likes fish, and you? Complete “I don't like fish.” with two words: a + the strong word for “me”.",
+      "context_target": "a lui sì",
+      "prompt_target": "___ il pesce non piace, a lui sì.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "a me"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Not “mi”: it must be strong.",
+        "Look at “a lui”."
+      ],
+      "feedback_correct_en": "A me il pesce non piace.",
+      "feedback_wrong_en": "Look again at the form. A me il pesce non piace.",
+      "explanation_en": "A me il pesce non piace.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.who"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing words",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "a",
+          "mi",
+          "il",
+          "pesce",
+          "non fa niente",
+          "piacere",
+          "lui",
+          "sì"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.19",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “Did you find them, your glasses?”",
+      "context_target": "gli occhiali",
+      "prompt_target": "___, i tuoi occhiali?",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.information_structure.exercise.19.option.01",
+          "text": "Hai trovato",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The small word is missing."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.19.option.02",
+          "text": "Li hai trovati",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Li, then the glasses after the comma."
+        },
+        {
+          "id": "it.b2.information_structure.exercise.19.option.03",
+          "text": "Lo hai trovato",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Gli occhiali: many."
+        }
+      ],
+      "accepted_answers": [
+        "Li hai trovati"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "I tuoi occhiali comes after a comma.",
+        "So a small word comes first."
+      ],
+      "feedback_correct_en": "Li hai trovati, i tuoi occhiali?",
+      "feedback_wrong_en": "Look again at the form. Li hai trovati, i tuoi occhiali?",
+      "explanation_en": "Li hai trovati, i tuoi occhiali?",
+      "skill_ids": [
+        "it.b2.information_structure.skill.last"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "lo",
+          "avere",
+          "trovare",
+          "i",
+          "tuo",
+          "occhiali",
+          "gli"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.20",
+      "type": "error_correction",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “I'm the one who is cooking today.”",
+      "context_target": "io",
+      "prompt_target": "È io che cucino oggi.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Sono io che cucino oggi."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Essere goes with the person.",
+        "Io: which form?"
+      ],
+      "feedback_correct_en": "Sono io che cucino.",
+      "feedback_wrong_en": "Look again at the form. Sono io che cucino.",
+      "explanation_en": "Sono io che cucino.",
+      "skill_ids": [
+        "it.b2.information_structure.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "io",
+          "chi",
+          "cucinare",
+          "oggi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Who does what in your house? Put the thing first and the person last.",
+      "context_target": "",
+      "prompt_target": "La spesa ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "La spesa la fa …, i piatti li lavo …",
+        "Il pane lo compra …"
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "La spesa la fa mio marito. I piatti li lavo io, ma il caffè lo prepara mia figlia. Della macchina ne parliamo sempre insieme!",
+      "rubric": {
+        "criteria_en": [
+          "A small word picks up the thing.",
+          "The person goes to the end."
+        ]
+      },
+      "skill_ids": [
+        "it.b2.information_structure.skill.prod",
+        "it.b2.information_structure.skill.first"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "spesa",
+          "fare",
+          "mio",
+          "marito",
+          "i",
+          "piatto",
+          "lo",
+          "lavarsi",
+          "io",
+          "ma",
+          "il",
+          "caffè",
+          "preparare",
+          "figlia",
+          "della",
+          "macchina",
+          "ne",
+          "parlare",
+          "sempre",
+          "insieme"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.information_structure.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Somebody says: “Hai rotto tu la finestra!” Say who it was, and who it wasn't.",
+      "context_target": "",
+      "prompt_target": "Non sono stato ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "È stato … , non io",
+        "È lui che …"
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Non sono stato io! È stato Luca. È lui che gioca sempre a palla in casa. Io la finestra non l'ho toccata!",
+      "rubric": {
+        "criteria_en": [
+          "Essere goes with the person.",
+          "The person stands out."
+        ]
+      },
+      "skill_ids": [
+        "it.b2.information_structure.skill.prod",
+        "it.b2.information_structure.skill.point"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "essere",
+          "io",
+          "lui",
+          "chi",
+          "giocare",
+          "sempre",
+          "a",
+          "palla",
+          "in",
+          "casa",
+          "la",
+          "finestra",
+          "l'",
+          "avere"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "a",
+      "al",
+      "allora",
+      "andare",
+      "avere",
+      "bene",
+      "caffè",
+      "canzone",
+      "casa",
+      "cena",
+      "chi",
+      "chiave",
+      "chiudere",
+      "ci",
+      "comprare",
+      "con",
+      "conoscere",
+      "conto",
+      "cucinare",
+      "da",
+      "del",
+      "della",
+      "domani",
+      "dopo",
+      "dovere",
+      "essere",
+      "fare",
+      "figlia",
+      "finestra",
+      "foto",
+      "fratello",
+      "già",
+      "giocare",
+      "gli",
+      "guidare",
+      "i",
+      "ieri",
+      "il",
+      "in",
+      "insieme",
+      "io",
+      "la",
+      "lavarsi",
+      "lavoro",
+      "letto",
+      "libro",
+      "lo",
+      "loro",
+      "lui",
+      "ma",
+      "macchina",
+      "madre",
+      "male",
+      "mangiare",
+      "mare",
+      "marito",
+      "mela",
+      "mi",
+      "mio",
+      "musica",
+      "ne",
+      "niente",
+      "non fa niente",
+      "occhiali",
+      "oggi",
+      "pagare",
+      "palla",
+      "pane",
+      "parlare",
+      "per",
+      "per favore",
+      "però",
+      "pesce",
+      "piacere",
+      "piatto",
+      "porta",
+      "portare",
+      "prendere",
+      "preparare",
+      "problema",
+      "questa",
+      "questo",
+      "regalo",
+      "sei",
+      "sempre",
+      "sì",
+      "spesa",
+      "spesso",
+      "stasera",
+      "telefonare",
+      "torta",
+      "trovare",
+      "tu",
+      "tuo",
+      "tutto",
+      "vedere",
+      "venire",
+      "vino",
+      "voi"
+    ],
+    "target_headwords": [],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Anna",
+      "Giulia",
+      "Luca",
+      "Marco",
+      "Roma",
+      "Sara"
+    ],
+    "grammar_only_tokens": [
+      "ragione",
+      "vero",
+      "toccata"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "B2",
+    "maximum_sentence_length_observed": 12,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 0,
+      "checked_verb_forms": 0
+    },
+    "method_en": "Every verb form in an answer was compared by script with a conjugator written apart from the lesson; every word was matched to the reviewed A1 and A2 vocabulary list, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

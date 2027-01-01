@@ -1,0 +1,2703 @@
+{
+  "schema_version": "lessico-grammar-v1",
+  "content_version": "1.0.1",
+  "status": "ready",
+  "mode": "topic_pack",
+  "language": "it",
+  "explanation_language": "en",
+  "vocabulary_manifest_id": "it-reviewed-9d35be468e23",
+  "answer_normalization": {
+    "locale": "it-IT",
+    "unicode": "NFC",
+    "case_sensitive": false,
+    "accent_sensitive": true
+  },
+  "verb_application": {
+    "applicable": true,
+    "required_form_keys": [
+      "indicative.present.1sg.affirmative",
+      "indicative.present.3sg.affirmative",
+      "indicative.present.2sg.affirmative",
+      "indicative.present.1pl.affirmative",
+      "indicative.passato_prossimo.1pl.affirmative",
+      "indicative.passato_prossimo.3pl.affirmative",
+      "indicative.present.2pl.affirmative",
+      "indicative.present.3pl.affirmative"
+    ],
+    "verbs": [
+      {
+        "id": "it:andare",
+        "lemma": "andare",
+        "meaning_en": "to go",
+        "regularity": "checked",
+        "auxiliary": "essere",
+        "governed_cases_or_prepositions": [],
+        "forms": [
+          {
+            "form_key": "indicative.present.1sg.affirmative",
+            "surface": "vado",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 1,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present.2sg.affirmative",
+            "surface": "vai",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 2,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present.3sg.affirmative",
+            "surface": "va",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 3,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present.1pl.affirmative",
+            "surface": "andiamo",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 1,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present.2pl.affirmative",
+            "surface": "andate",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 2,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present.3pl.affirmative",
+            "surface": "vanno",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 3,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          }
+        ]
+      },
+      {
+        "id": "it:fare",
+        "lemma": "fare",
+        "meaning_en": "to do",
+        "regularity": "checked",
+        "auxiliary": "avere",
+        "governed_cases_or_prepositions": [],
+        "forms": [
+          {
+            "form_key": "indicative.present.1sg.affirmative",
+            "surface": "faccio",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 1,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present.2sg.affirmative",
+            "surface": "fai",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 2,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present.3sg.affirmative",
+            "surface": "fa",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 3,
+              "number": "singular",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present.1pl.affirmative",
+            "surface": "facciamo",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 1,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present.2pl.affirmative",
+            "surface": "fate",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 2,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          },
+          {
+            "form_key": "indicative.present.3pl.affirmative",
+            "surface": "fanno",
+            "accepted_alternatives": [],
+            "features": {
+              "mood": "indicative",
+              "tense_or_aspect": "present",
+              "person": 3,
+              "number": "plural",
+              "polarity": "affirmative"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "mastery": {
+    "required_score": 0.8,
+    "minimum_production_score": 0.7,
+    "minimum_unaided_production_items": 2,
+    "required_stages": [
+      "controlled",
+      "review",
+      "transfer",
+      "production"
+    ],
+    "review_intervals_days": [
+      1,
+      3,
+      7,
+      14,
+      30,
+      60
+    ]
+  },
+  "topic": {
+    "id": "it.b2.pronominal_verbs",
+    "cefr": "B2",
+    "sequence": 76,
+    "module_id": "it.b2.verbs",
+    "title_target": "Me ne vado, ce la faccio",
+    "title_en": "I'm off, I can do it: me ne vado, ce la faccio, me la cavo",
+    "estimated_minutes": 15,
+    "prerequisite_ids": [
+      "it.b1.clitics.combined",
+      "it.b1.ci.basic",
+      "it.b1.ne.basic"
+    ],
+    "learning_objectives": [
+      "Say you're leaving: me ne vado.",
+      "Say you can manage: ce la faccio.",
+      "Understand me la cavo and se la prende.",
+      "Use them in the past and as commands: ce l'ho fatta, smettila!"
+    ],
+    "scope_included": [
+      "andarsene: me ne vado, te ne vai, se ne va …",
+      "farcela: ce la faccio, ce la fai …",
+      "cavarsela, prendersela: me la cavo, me la prendo",
+      "me ne sono andato, ce l'ho fatta, me la sono cavata",
+      "vattene!, smettila!"
+    ],
+    "scope_excluded": [
+      "rarer ones: sentirsela, spassarsela",
+      "avercela con qualcuno"
+    ],
+    "new_terms": [],
+    "reading_links": []
+  },
+  "skills": [
+    {
+      "id": "it.b2.pronominal_verbs.skill.andarsene",
+      "description_en": "Use me ne vado, te ne vai, se ne va.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.b2.pronominal_verbs.skill.farcela",
+      "description_en": "Use ce la faccio, ce la fai.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.b2.pronominal_verbs.skill.la",
+      "description_en": "Use me la cavo, me la prendo.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.b2.pronominal_verbs.skill.past",
+      "description_en": "Use them in the past and as commands.",
+      "capability": "controlled",
+      "critical": true
+    },
+    {
+      "id": "it.b2.pronominal_verbs.skill.prod",
+      "description_en": "Tell about something difficult you managed.",
+      "capability": "production",
+      "critical": true
+    }
+  ],
+  "learning_steps": [
+    {
+      "id": "it.b2.pronominal_verbs.step.01",
+      "title_en": "Andarsene: I'm off",
+      "explanation_en": "Me ne vado, te ne vai, se ne va, ce ne andiamo, ve ne andate, se ne vanno: to go away, to leave.",
+      "example_ids": [
+        "it.b2.pronominal_verbs.example.01",
+        "it.b2.pronominal_verbs.example.02",
+        "it.b2.pronominal_verbs.example.03"
+      ],
+      "exercise_ids": [
+        "it.b2.pronominal_verbs.exercise.01",
+        "it.b2.pronominal_verbs.exercise.02"
+      ]
+    },
+    {
+      "id": "it.b2.pronominal_verbs.step.02",
+      "title_en": "Farcela: I can do it",
+      "explanation_en": "Ce la faccio, ce la fai, ce la fa …: to manage, to make it. Here ce la never changes; only fare does.",
+      "example_ids": [
+        "it.b2.pronominal_verbs.example.04",
+        "it.b2.pronominal_verbs.example.05"
+      ],
+      "exercise_ids": [
+        "it.b2.pronominal_verbs.exercise.03",
+        "it.b2.pronominal_verbs.exercise.04"
+      ]
+    },
+    {
+      "id": "it.b2.pronominal_verbs.step.03",
+      "title_en": "Me la cavo, se la prende",
+      "explanation_en": "Me la cavo, “I get by”. Se la prende, “he takes offence”. La stays, the first word changes.",
+      "example_ids": [
+        "it.b2.pronominal_verbs.example.06",
+        "it.b2.pronominal_verbs.example.07"
+      ],
+      "exercise_ids": [
+        "it.b2.pronominal_verbs.exercise.05",
+        "it.b2.pronominal_verbs.exercise.06"
+      ]
+    },
+    {
+      "id": "it.b2.pronominal_verbs.step.04",
+      "title_en": "In the past, and commands",
+      "explanation_en": "Me ne sono andato, ce l'ho fatta, me la sono cavata. Commands: vattene!, smettila!",
+      "example_ids": [
+        "it.b2.pronominal_verbs.example.08",
+        "it.b2.pronominal_verbs.example.09",
+        "it.b2.pronominal_verbs.example.10"
+      ],
+      "exercise_ids": [
+        "it.b2.pronominal_verbs.exercise.07",
+        "it.b2.pronominal_verbs.exercise.08"
+      ]
+    }
+  ],
+  "lesson": {
+    "short_explanation_en": "Some verbs travel with two small words, and together they mean something new. Vado is “I go”, me ne vado is “I'm leaving, I'm off”. Faccio is “I do”, ce la faccio is “I can manage”. Don't ask what ne or la stands for: it stands for nothing. Learn the three words as one. There are only a few that you hear every day, and here they are.",
+    "rule_blocks": [
+      {
+        "id": "it.b2.pronominal_verbs.rule.01",
+        "heading_en": "Andarsene: I'm off",
+        "explanation_en": "The first word changes with the person, like mi alzo, ti alzi; ne stays. Vado al mercato says where you go; me ne vado says you're leaving here.",
+        "example_ids": [
+          "it.b2.pronominal_verbs.example.01",
+          "it.b2.pronominal_verbs.example.02",
+          "it.b2.pronominal_verbs.example.03"
+        ],
+        "pattern": "me, te, se, ce, ve, se + ne + andare",
+        "usage_notes_en": [
+          "After a verb: voglio andarmene, “I want to leave”."
+        ],
+        "common_errors_en": [
+          "Mi ne vado: before ne, mi becomes me: me ne vado."
+        ]
+      },
+      {
+        "id": "it.b2.pronominal_verbs.rule.02",
+        "heading_en": "Farcela: I can do it",
+        "explanation_en": "Non ce la faccio, “I can't manage”. Non ce la faccio più, “I can't go on”. With another verb use a: non ce la faccio a finire oggi.",
+        "example_ids": [
+          "it.b2.pronominal_verbs.example.04",
+          "it.b2.pronominal_verbs.example.05"
+        ],
+        "pattern": "ce la + fare (+ a + infinitive)",
+        "usage_notes_en": [
+          "Ce la fai? is also an offer of help: “can you manage?”."
+        ],
+        "common_errors_en": [
+          "Me la faccio is not this verb: ce la faccio, for everybody."
+        ]
+      },
+      {
+        "id": "it.b2.pronominal_verbs.rule.03",
+        "heading_en": "Me la cavo, se la prende",
+        "explanation_en": "Cavarsela: me la cavo con l'italiano, “my Italian isn't bad”. Prendersela: non te la prendere!, “don't take it badly!”; se la prende con me, “he's angry with me”.",
+        "example_ids": [
+          "it.b2.pronominal_verbs.example.06",
+          "it.b2.pronominal_verbs.example.07"
+        ],
+        "pattern": "me, te, se, ce, ve, se + la + cavare / prendere",
+        "usage_notes_en": [
+          "Come te la cavi? “How are you managing?”"
+        ],
+        "common_errors_en": [
+          "Mi la cavo: before la, mi becomes me: me la cavo."
+        ]
+      },
+      {
+        "id": "it.b2.pronominal_verbs.rule.04",
+        "heading_en": "In the past, and commands",
+        "explanation_en": "Farcela takes avere: ce l'ho fatta, always with -a. The others take essere: se n'è andata, where -a is for her; me la sono cavata, where -a is for la. Smettila di … is “stop …!”.",
+        "example_ids": [
+          "it.b2.pronominal_verbs.example.08",
+          "it.b2.pronominal_verbs.example.09",
+          "it.b2.pronominal_verbs.example.10"
+        ],
+        "pattern": "me ne sono andato · ce l'ho fatta · me la sono cavata",
+        "usage_notes_en": [
+          "Ce l'abbiamo fatta! is what you shout at the end of a climb."
+        ],
+        "common_errors_en": [
+          "Ce l'ho fatto is “I have done it there”: “I made it” is ce l'ho fatta."
+        ]
+      }
+    ],
+    "form_tables": [
+      {
+        "id": "it.b2.pronominal_verbs.table.01",
+        "title_en": "All the persons",
+        "columns": [
+          "",
+          "andarsene",
+          "farcela",
+          "cavarsela"
+        ],
+        "rows": [
+          [
+            "io",
+            "me ne vado",
+            "ce la faccio",
+            "me la cavo"
+          ],
+          [
+            "tu",
+            "te ne vai",
+            "ce la fai",
+            "te la cavi"
+          ],
+          [
+            "lui, lei",
+            "se ne va",
+            "ce la fa",
+            "se la cava"
+          ],
+          [
+            "noi",
+            "ce ne andiamo",
+            "ce la facciamo",
+            "ce la caviamo"
+          ],
+          [
+            "voi",
+            "ve ne andate",
+            "ce la fate",
+            "ve la cavate"
+          ],
+          [
+            "loro",
+            "se ne vanno",
+            "ce la fanno",
+            "se la cavano"
+          ]
+        ],
+        "speak_columns": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "it.b2.pronominal_verbs.table.02",
+        "title_en": "Alone, and with two small words",
+        "columns": [
+          "Alone",
+          "English",
+          "With two",
+          "English"
+        ],
+        "rows": [
+          [
+            "vado",
+            "I go",
+            "me ne vado",
+            "I'm off"
+          ],
+          [
+            "faccio",
+            "I do",
+            "ce la faccio",
+            "I can manage"
+          ],
+          [
+            "prendo",
+            "I take",
+            "me la prendo",
+            "I take offence"
+          ],
+          [
+            "smetti",
+            "you stop",
+            "smettila!",
+            "stop it!"
+          ]
+        ],
+        "speak_columns": [
+          0,
+          2
+        ]
+      }
+    ]
+  },
+  "contexts": [
+    {
+      "id": "it.b2.pronominal_verbs.context.01",
+      "type": "dialogue",
+      "setting_en": "Paolo and Sara move a wardrobe.",
+      "lines": [
+        {
+          "speaker": "Sara",
+          "target": "Ce la fai da solo?",
+          "translation_en": "Can you manage on your own?"
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Sì, me la cavo. È solo un armadio!",
+          "translation_en": "Yes, I'll get by. It's only a wardrobe!"
+        },
+        {
+          "speaker": "Sara",
+          "target": "Sono già dieci minuti che non si muove.",
+          "translation_en": "It hasn't moved for ten minutes."
+        },
+        {
+          "speaker": "Paolo",
+          "target": "Va bene, non ce la faccio. Ma smettila di ridere!",
+          "translation_en": "All right, I can't manage. But stop laughing!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ce",
+          "la",
+          "fare",
+          "da",
+          "solo",
+          "sì",
+          "mi",
+          "essere",
+          "un",
+          "armadio",
+          "già",
+          "dieci",
+          "minuto",
+          "chi",
+          "non fa niente",
+          "su",
+          "muovere",
+          "andare",
+          "bene",
+          "ma",
+          "ridere"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.context.02",
+      "type": "narrative",
+      "setting_en": "Luca writes after his first week in Italy.",
+      "lines": [
+        {
+          "speaker": "Luca",
+          "target": "Il primo giorno volevo andarmene subito.",
+          "translation_en": "On the first day I wanted to leave at once."
+        },
+        {
+          "speaker": "Luca",
+          "target": "Tutti parlavano veloce e io non ce la facevo.",
+          "translation_en": "Everybody spoke fast and I couldn't manage."
+        },
+        {
+          "speaker": "Luca",
+          "target": "Adesso con l'italiano me la cavo.",
+          "translation_en": "Now I get by in Italian."
+        },
+        {
+          "speaker": "Luca",
+          "target": "Ieri ho chiamato il medico da solo: ce l'ho fatta!",
+          "translation_en": "Yesterday I called the doctor on my own: I made it!"
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "primo",
+          "giorno",
+          "volere",
+          "subito",
+          "tutto",
+          "parlare",
+          "veloce",
+          "i",
+          "io",
+          "non fa niente",
+          "ce",
+          "la",
+          "fare",
+          "adesso",
+          "con",
+          "l'",
+          "italiano",
+          "mi",
+          "ieri",
+          "avere",
+          "chiamarsi",
+          "medico",
+          "da",
+          "solo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "it.b2.pronominal_verbs.example.01",
+      "target": "È tardi: me ne vado.",
+      "translation_en": "It's late: I'm off.",
+      "note_en": "I'm leaving: me ne vado.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.andarsene"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "vado",
+            "a casa"
+          ],
+          "label_en": "I'm going home."
+        },
+        {
+          "parts": [
+            "me ne",
+            "vado"
+          ],
+          "label_en": "I'm leaving here."
+        },
+        {
+          "parts": [
+            "è tardi",
+            "me ne vado"
+          ],
+          "label_en": "It's late: I'm off."
+        },
+        {
+          "parts": [
+            "È tardi: me ne vado."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "tardi",
+          "mi",
+          "ne",
+          "andare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.example.02",
+      "target": "Perché te ne vai così presto?",
+      "translation_en": "Why are you leaving so early?",
+      "note_en": "Tu: te ne vai.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.andarsene"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "vai"
+          ],
+          "label_en": "You go."
+        },
+        {
+          "parts": [
+            "te ne",
+            "vai"
+          ],
+          "label_en": "You're leaving."
+        },
+        {
+          "parts": [
+            "perché",
+            "te ne vai",
+            "così presto"
+          ],
+          "label_en": "Why so early?"
+        },
+        {
+          "parts": [
+            "Perché te ne vai così presto?"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "perché",
+          "tu",
+          "ne",
+          "andare",
+          "così così",
+          "presto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.example.03",
+      "target": "I vicini se ne vanno a settembre.",
+      "translation_en": "The neighbours are leaving in September.",
+      "note_en": "Loro: se ne vanno.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.andarsene"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "i vicini",
+            "vanno"
+          ],
+          "label_en": "The neighbours go."
+        },
+        {
+          "parts": [
+            "i vicini",
+            "se ne vanno"
+          ],
+          "label_en": "They're leaving for good."
+        },
+        {
+          "parts": [
+            "se ne vanno",
+            "a settembre"
+          ],
+          "label_en": "In September."
+        },
+        {
+          "parts": [
+            "I vicini se ne vanno a settembre."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "vicino",
+          "su",
+          "ne",
+          "andare",
+          "a",
+          "settembre"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.example.04",
+      "target": "Grazie, ce la faccio da solo.",
+      "translation_en": "Thanks, I can manage on my own.",
+      "note_en": "I can manage: ce la faccio.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.farcela"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "faccio"
+          ],
+          "label_en": "I do."
+        },
+        {
+          "parts": [
+            "ce la",
+            "faccio"
+          ],
+          "label_en": "I can manage."
+        },
+        {
+          "parts": [
+            "ce la faccio",
+            "da solo"
+          ],
+          "label_en": "On my own."
+        },
+        {
+          "parts": [
+            "Grazie, ce la faccio da solo."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "grazie",
+          "ce",
+          "la",
+          "fare",
+          "da",
+          "solo"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.example.05",
+      "target": "Sono stanco, non ce la faccio più.",
+      "translation_en": "I'm tired, I can't go on.",
+      "note_en": "Non ce la faccio più: I've had enough.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.farcela"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "ce la faccio"
+          ],
+          "label_en": "I can manage."
+        },
+        {
+          "parts": [
+            "non",
+            "ce la faccio"
+          ],
+          "label_en": "I can't manage."
+        },
+        {
+          "parts": [
+            "non ce la faccio",
+            "più"
+          ],
+          "label_en": "I can't go on."
+        },
+        {
+          "parts": [
+            "Sono stanco, non ce la faccio più."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "stanco",
+          "non fa niente",
+          "ce",
+          "la",
+          "fare",
+          "più"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.example.06",
+      "target": "Paolo se la prende per ogni cosa.",
+      "translation_en": "Paolo takes offence at everything.",
+      "note_en": "Prendersela: se la prende.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.la"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "Paolo",
+            "prende"
+          ],
+          "label_en": "Paolo takes."
+        },
+        {
+          "parts": [
+            "Paolo",
+            "se la prende"
+          ],
+          "label_en": "Paolo takes offence."
+        },
+        {
+          "parts": [
+            "se la prende",
+            "per ogni cosa"
+          ],
+          "label_en": "At everything."
+        },
+        {
+          "parts": [
+            "Paolo se la prende per ogni cosa."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "su",
+          "la",
+          "prendere",
+          "per",
+          "ogni",
+          "cosa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.example.07",
+      "target": "Parlo poco, ma me la cavo.",
+      "translation_en": "I don't speak much, but I get by.",
+      "note_en": "Cavarsela: me la cavo.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.la"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "parlo",
+            "poco"
+          ],
+          "label_en": "I speak little."
+        },
+        {
+          "parts": [
+            "me la",
+            "cavo"
+          ],
+          "label_en": "I get by."
+        },
+        {
+          "parts": [
+            "parlo poco",
+            "ma",
+            "me la cavo"
+          ],
+          "label_en": "But I get by."
+        },
+        {
+          "parts": [
+            "Parlo poco, ma me la cavo."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "parlare",
+          "poco",
+          "ma",
+          "mi",
+          "la"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.example.08",
+      "target": "Anna se n'è andata senza salutare.",
+      "translation_en": "Anna left without saying goodbye.",
+      "note_en": "With essere; Anna: andata.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "Anna",
+            "se ne va"
+          ],
+          "label_en": "Anna is leaving."
+        },
+        {
+          "parts": [
+            "Anna",
+            "se n'è andata"
+          ],
+          "label_en": "Anna left: essere, and -a for her."
+        },
+        {
+          "parts": [
+            "se n'è andata",
+            "senza salutare"
+          ],
+          "label_en": "Without saying goodbye."
+        },
+        {
+          "parts": [
+            "Anna se n'è andata senza salutare."
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "su",
+          "essere",
+          "andare",
+          "senza",
+          "salutare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.example.09",
+      "target": "L'esame era difficile, ma ce l'ho fatta!",
+      "translation_en": "The exam was difficult, but I made it!",
+      "note_en": "I made it: ce l'ho fatta, always -a.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "ce la faccio"
+          ],
+          "label_en": "I can manage."
+        },
+        {
+          "parts": [
+            "ce l'ho",
+            "fatta"
+          ],
+          "label_en": "I made it: avere, always -a."
+        },
+        {
+          "parts": [
+            "l'esame era difficile",
+            "ma",
+            "ce l'ho fatta"
+          ],
+          "label_en": "But I made it!"
+        },
+        {
+          "parts": [
+            "L'esame era difficile, ma ce l'ho fatta!"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "l'",
+          "esame",
+          "essere",
+          "difficile",
+          "ma",
+          "ce",
+          "avere",
+          "fare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.example.10",
+      "target": "Smettila di fumare in casa!",
+      "translation_en": "Stop smoking in the house!",
+      "note_en": "A command: smettila di.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "register": "neutral",
+      "build_steps": [
+        {
+          "parts": [
+            "smetti",
+            "di fumare"
+          ],
+          "label_en": "Stop smoking."
+        },
+        {
+          "parts": [
+            "smetti",
+            "la",
+            "smettila"
+          ],
+          "label_en": "Stronger: stop it!"
+        },
+        {
+          "parts": [
+            "smettila",
+            "di fumare",
+            "in casa"
+          ],
+          "label_en": "In the house."
+        },
+        {
+          "parts": [
+            "Smettila di fumare in casa!"
+          ],
+          "label_en": "The whole sentence."
+        }
+      ],
+      "translation_hidden_by_default": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "da",
+          "fumare",
+          "in",
+          "casa"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "it.b2.pronominal_verbs.exercise.01",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “I'm bored: I'm leaving.” with three words: the two small words and the verb. Use andarsene, for io.",
+      "context_target": "andarsene · io",
+      "prompt_target": "Questa festa è noiosa: ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "me ne vado"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Before ne, “mi” changes its vowel.",
+        "Andare, for io."
+      ],
+      "feedback_correct_en": "Me ne vado.",
+      "feedback_wrong_en": "Look again at the form. Me ne vado.",
+      "explanation_en": "Me ne vado.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.andarsene"
+      ],
+      "verb_ids": [
+        "it:andare"
+      ],
+      "form_keys": [
+        "indicative.present.1sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing words",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "questa",
+          "festa",
+          "essere",
+          "noioso",
+          "mi",
+          "ne",
+          "andare",
+          "io"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.02",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “Marco is leaving at ten.”",
+      "context_target": "andarsene · Marco",
+      "prompt_target": "Marco ___ alle dieci.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.pronominal_verbs.exercise.02.option.01",
+          "text": "si ne va",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Before ne, si becomes se."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.02.option.02",
+          "text": "se ne va",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Marco: se ne va."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.02.option.03",
+          "text": "ce ne va",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Ce is for noi."
+        }
+      ],
+      "accepted_answers": [
+        "se ne va"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Marco: lui.",
+        "Before ne: me, te, se …"
+      ],
+      "feedback_correct_en": "Marco se ne va.",
+      "feedback_wrong_en": "Look again at the form. Marco se ne va.",
+      "explanation_en": "Marco se ne va.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.andarsene"
+      ],
+      "verb_ids": [
+        "it:andare"
+      ],
+      "form_keys": [
+        "indicative.present.3sg.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "su",
+          "ne",
+          "andare",
+          "allo",
+          "dieci"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.03",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “It's a heavy bag: can you manage?” with three words. Use farcela, for tu.",
+      "context_target": "farcela · tu",
+      "prompt_target": "La borsa è pesante: ___?",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "ce la fai"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The two small words are the same for everybody.",
+        "Fare, for tu."
+      ],
+      "feedback_correct_en": "Ce la fai?",
+      "feedback_wrong_en": "Look again at the form. Ce la fai?",
+      "explanation_en": "Ce la fai?",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.farcela"
+      ],
+      "verb_ids": [
+        "it:fare"
+      ],
+      "form_keys": [
+        "indicative.present.2sg.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing words",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "la",
+          "borsa",
+          "essere",
+          "pesante",
+          "ce",
+          "fare",
+          "tu"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.04",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “We can't manage without you.”",
+      "context_target": "farcela · noi",
+      "prompt_target": "Senza di te non ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.pronominal_verbs.exercise.04.option.01",
+          "text": "ce la facciamo",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Ce la + facciamo."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.04.option.02",
+          "text": "ci la facciamo",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Before la, ci becomes ce."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.04.option.03",
+          "text": "ce la fanno",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “they”."
+        }
+      ],
+      "accepted_answers": [
+        "ce la facciamo"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Noi: which form of fare?",
+        "Before la, ci changes its vowel."
+      ],
+      "feedback_correct_en": "Non ce la facciamo.",
+      "feedback_wrong_en": "Look again at the form. Non ce la facciamo.",
+      "explanation_en": "Non ce la facciamo.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.farcela"
+      ],
+      "verb_ids": [
+        "it:fare"
+      ],
+      "form_keys": [
+        "indicative.present.1pl.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "senza",
+          "da",
+          "tu",
+          "non fa niente",
+          "ce",
+          "la",
+          "fare",
+          "noi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.05",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “My English is so-so, but I get by.” with three words. Use cavarsela, for io.",
+      "context_target": "cavarsela · io",
+      "prompt_target": "Il mio inglese è così così, ma ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "me la cavo"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The first small word goes with io.",
+        "Cavare is a regular -are verb."
+      ],
+      "feedback_correct_en": "Me la cavo.",
+      "feedback_wrong_en": "Look again at the form. Me la cavo.",
+      "explanation_en": "Me la cavo.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.la"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing words",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "il",
+          "mio",
+          "inglese",
+          "essere",
+          "così così",
+          "ma",
+          "mi",
+          "la",
+          "io"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.06",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "What does it mean? “Luca se la prende con me.”",
+      "context_target": "",
+      "prompt_target": "Luca se la prende con me.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.pronominal_verbs.exercise.06.option.01",
+          "text": "“Luca takes it with me.”",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "La stands for nothing here."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.06.option.02",
+          "text": "“Luca is angry with me.”",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Prendersela con: be angry with."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.06.option.03",
+          "text": "“Luca comes with me.”",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is viene con me."
+        }
+      ],
+      "accepted_answers": [
+        "“Luca is angry with me.”"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Don't ask what la is.",
+        "Three words, one meaning."
+      ],
+      "feedback_correct_en": "He's angry with me.",
+      "feedback_wrong_en": "Look again at the form. He's angry with me.",
+      "explanation_en": "He's angry with me.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.la"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "su",
+          "la",
+          "prendere",
+          "con",
+          "mi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.07",
+      "type": "fill_gap",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "The climb is over. Complete “We made it!” with three words. Use farcela, for noi, in the past.",
+      "context_target": "farcela · noi",
+      "prompt_target": "___!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "ce l'abbiamo fatta"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "La loses its vowel before avere.",
+        "The participle always ends in -a."
+      ],
+      "feedback_correct_en": "Ce l'abbiamo fatta!",
+      "feedback_wrong_en": "Look again at the form. Ce l'abbiamo fatta!",
+      "explanation_en": "Ce l'abbiamo fatta!",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.past"
+      ],
+      "verb_ids": [
+        "it:fare"
+      ],
+      "form_keys": [
+        "indicative.passato_prossimo.1pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing words",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ce",
+          "l'",
+          "avere",
+          "fare",
+          "noi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.08",
+      "type": "multiple_choice",
+      "stage": "controlled",
+      "difficulty": 1,
+      "instruction_en": "Complete “The boys left at midnight.”",
+      "context_target": "andarsene · i ragazzi",
+      "prompt_target": "I ragazzi ___ a mezzanotte.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.pronominal_verbs.exercise.08.option.01",
+          "text": "se ne hanno andato",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Andarsene takes essere."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.08.option.02",
+          "text": "se ne sono andato",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Many boys: -i."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.08.option.03",
+          "text": "se ne sono andati",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Essere, and -i for the boys."
+        }
+      ],
+      "accepted_answers": [
+        "se ne sono andati"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Avere or essere?",
+        "Many boys: which ending?"
+      ],
+      "feedback_correct_en": "Se ne sono andati.",
+      "feedback_wrong_en": "Look again at the form. Se ne sono andati.",
+      "explanation_en": "Se ne sono andati.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.past"
+      ],
+      "verb_ids": [
+        "it:andare"
+      ],
+      "form_keys": [
+        "indicative.passato_prossimo.3pl.affirmative"
+      ],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "ragazzo",
+          "su",
+          "ne",
+          "essere",
+          "andare",
+          "a",
+          "mezzanotte"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.09",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Girls, are you leaving already?” with three words. Use andarsene, for voi.",
+      "context_target": "andarsene · voi",
+      "prompt_target": "Ragazze, ___ già?",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "ve ne andate"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Before ne, “vi” changes its vowel.",
+        "Andare, for voi."
+      ],
+      "feedback_correct_en": "Ve ne andate.",
+      "feedback_wrong_en": "Look again at the form. Ve ne andate.",
+      "explanation_en": "Ve ne andate.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.andarsene"
+      ],
+      "verb_ids": [
+        "it:andare"
+      ],
+      "form_keys": [
+        "indicative.present.2pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing words",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "ragazzo",
+          "vi",
+          "ne",
+          "andare",
+          "già",
+          "voi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.10",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "What's the difference? You are at a friend's house. Which sentence says you're leaving?",
+      "context_target": "",
+      "prompt_target": "Sono le undici …",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.pronominal_verbs.exercise.10.option.01",
+          "text": "Me ne vado.",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "I'm off."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.10.option.02",
+          "text": "Ci vado.",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “I'm going there”."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.10.option.03",
+          "text": "Ne vado.",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Two small words are needed."
+        }
+      ],
+      "accepted_answers": [
+        "Me ne vado."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Leaving here, not going somewhere.",
+        "Two small words."
+      ],
+      "feedback_correct_en": "Me ne vado: I'm off.",
+      "feedback_wrong_en": "Look again at the form. Me ne vado: I'm off.",
+      "explanation_en": "Me ne vado: I'm off.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.andarsene"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "lo",
+          "undici"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.11",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Say it in the past. Anna speaks. Write the whole sentence.",
+      "context_target": "Me ne sono …",
+      "prompt_target": "Me ne vado presto.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Me ne sono andata presto."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Andarsene takes essere.",
+        "Anna is a woman."
+      ],
+      "feedback_correct_en": "Me ne sono andata.",
+      "feedback_wrong_en": "Look again at the form. Me ne sono andata.",
+      "explanation_en": "Me ne sono andata.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mi",
+          "ne",
+          "essere",
+          "andare",
+          "presto"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.12",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “I can't manage to finish today.”",
+      "context_target": "farcela · finire",
+      "prompt_target": "Non ce la faccio ___ oggi.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.pronominal_verbs.exercise.12.option.01",
+          "text": "di finire",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "After ce la faccio comes a."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.12.option.02",
+          "text": "a finire",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Farcela a + infinitive."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.12.option.03",
+          "text": "finire",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "A small word is missing."
+        }
+      ],
+      "accepted_answers": [
+        "a finire"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Which small word joins them?",
+        "Like riuscire."
+      ],
+      "feedback_correct_en": "Farcela a finire.",
+      "feedback_wrong_en": "Look again at the form. Farcela a finire.",
+      "explanation_en": "Farcela a finire.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.farcela"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "ce",
+          "la",
+          "fare",
+          "a",
+          "finire",
+          "oggi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.13",
+      "type": "error_correction",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “I got the job: I made it!”",
+      "context_target": "farcela",
+      "prompt_target": "Ho avuto il lavoro: ce l'ho fatto!",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Ho avuto il lavoro: ce l'ho fatta!"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the last word.",
+        "It goes with la, not with you."
+      ],
+      "feedback_correct_en": "Ce l'ho fatta: always -a.",
+      "feedback_wrong_en": "Look again at the form. Ce l'ho fatta: always -a.",
+      "explanation_en": "Ce l'ho fatta: always -a.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "avere",
+          "il",
+          "lavoro",
+          "ce",
+          "l'",
+          "fare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.14",
+      "type": "fill_gap",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Complete “Don't worry about them: they get by.” with three words. Use cavarsela, for loro.",
+      "context_target": "cavarsela · loro",
+      "prompt_target": "I miei figli vivono da soli e ___ bene.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "se la cavano"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The first small word is the one for loro.",
+        "Cavare is a regular -are verb."
+      ],
+      "feedback_correct_en": "Se la cavano.",
+      "feedback_wrong_en": "Look again at the form. Se la cavano.",
+      "explanation_en": "Se la cavano.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.la"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing words",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "mio",
+          "figlio",
+          "vivere",
+          "da",
+          "sole",
+          "su",
+          "la",
+          "bene",
+          "loro"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.15",
+      "type": "multiple_choice",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Your friend is sad about a small mistake. What do you say?",
+      "context_target": "",
+      "prompt_target": "È solo un piccolo errore …",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.pronominal_verbs.exercise.15.option.01",
+          "text": "Non te la prendere!",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Prendersela: take it badly."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.15.option.02",
+          "text": "Non prendere!",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “don't take!”."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.15.option.03",
+          "text": "Non te ne andare!",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is “don't leave!”."
+        }
+      ],
+      "accepted_answers": [
+        "Non te la prendere!"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "“Don't take it badly!”",
+        "Which verb is “take”?"
+      ],
+      "feedback_correct_en": "Non te la prendere!",
+      "feedback_wrong_en": "Look again at the form. Non te la prendere!",
+      "explanation_en": "Non te la prendere!",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.la"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "essere",
+          "solo",
+          "un",
+          "piccolo",
+          "errore"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.16",
+      "type": "transform",
+      "stage": "review",
+      "difficulty": 2,
+      "instruction_en": "Many people now: change Giulia to Giulia e Sara and write the whole sentence.",
+      "context_target": "Giulia e Sara …",
+      "prompt_target": "Giulia non ce la fa più.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Giulia e Sara non ce la fanno più."
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Ce la stays.",
+        "Only fare changes."
+      ],
+      "feedback_correct_en": "Ce la fa → ce la fanno.",
+      "feedback_wrong_en": "Look again at the form. Ce la fa → ce la fanno.",
+      "explanation_en": "Ce la fa → ce la fanno.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.farcela"
+      ],
+      "verb_ids": [
+        "it:fare"
+      ],
+      "form_keys": [
+        "indicative.present.3pl.affirmative"
+      ],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the complete sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "i",
+          "non fa niente",
+          "ce",
+          "la",
+          "fare",
+          "più"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.17",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "The children make a lot of noise. What do you say to them?",
+      "context_target": "voi",
+      "prompt_target": "Bambini, …",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.pronominal_verbs.exercise.17.option.01",
+          "text": "smettila!",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "That is for one child."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.17.option.02",
+          "text": "smettere!",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "You need a command for voi."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.17.option.03",
+          "text": "smettetela!",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Smettete + la."
+        }
+      ],
+      "accepted_answers": [
+        "smettetela!"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "More than one child: voi.",
+        "The command, with la at the end."
+      ],
+      "feedback_correct_en": "Smettetela!",
+      "feedback_wrong_en": "Look again at the form. Smettetela!",
+      "explanation_en": "Smettetela!",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "bambino",
+          "voi"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.18",
+      "type": "fill_gap",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “I don't want to leave.” with one long word: andare + mi + ne.",
+      "context_target": "andarsene · io",
+      "prompt_target": "Non voglio ___.",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "andarmene"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "The small words hang on the infinitive.",
+        "Before ne, mi becomes me."
+      ],
+      "feedback_correct_en": "Non voglio andarmene.",
+      "feedback_wrong_en": "Look again at the form. Non voglio andarmene.",
+      "explanation_en": "Non voglio andarmene.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.andarsene"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the missing word",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "non fa niente",
+          "volere",
+          "io"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.19",
+      "type": "multiple_choice",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Complete “The exam was hard, but Marco got by.”",
+      "context_target": "cavarsela · Marco",
+      "prompt_target": "L'esame era difficile, ma Marco ___.",
+      "prompt_en": "",
+      "options": [
+        {
+          "id": "it.b2.pronominal_verbs.exercise.19.option.01",
+          "text": "se l'ha cavata",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "Cavarsela takes essere."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.19.option.02",
+          "text": "se l'è cavato",
+          "correct": false,
+          "error_type": "wrong_form",
+          "explanation_en": "The participle goes with la: -a."
+        },
+        {
+          "id": "it.b2.pronominal_verbs.exercise.19.option.03",
+          "text": "se l'è cavata",
+          "correct": true,
+          "error_type": "",
+          "explanation_en": "Essere, and always -a."
+        }
+      ],
+      "accepted_answers": [
+        "se l'è cavata"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Avere or essere?",
+        "The participle goes with la."
+      ],
+      "feedback_correct_en": "Se l'è cavata.",
+      "feedback_wrong_en": "Look again at the form. Se l'è cavata.",
+      "explanation_en": "Se l'è cavata.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "choice",
+      "scored": true,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "l'",
+          "esame",
+          "essere",
+          "difficile",
+          "ma",
+          "su"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.20",
+      "type": "error_correction",
+      "stage": "transfer",
+      "difficulty": 2,
+      "instruction_en": "Correct the mistake and write the whole sentence: “Why are you leaving?”",
+      "context_target": "andarsene · tu",
+      "prompt_target": "Perché ti ne vai?",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [
+        "Perché te ne vai?"
+      ],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Look at the first small word.",
+        "Before ne, mi becomes me; and ti?"
+      ],
+      "feedback_correct_en": "Before ne: te.",
+      "feedback_wrong_en": "Look again at the form. Before ne: te.",
+      "explanation_en": "Before ne: te.",
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.andarsene"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "exact",
+      "scored": true,
+      "answer_placeholder_en": "Type the corrected sentence",
+      "vocabulary": {
+        "vocab_lemmas": [
+          "perché",
+          "tu",
+          "ne",
+          "andare"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.21",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "Tell about something difficult you managed to do. Use ce la faccio or ce l'ho fatta.",
+      "context_target": "",
+      "prompt_target": "All'inizio non ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Non ce la facevo, me la cavavo …",
+        "Alla fine ce l'ho fatta!"
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "All'inizio non ce la facevo a guidare in centro. Poi ho provato ogni giorno. Adesso me la cavo bene, e ieri ho parcheggiato in piazza: ce l'ho fatta!",
+      "rubric": {
+        "criteria_en": [
+          "Ce la stays the same for everybody.",
+          "In the past: ce l'ho fatta, with -a."
+        ]
+      },
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.prod",
+        "it.b2.pronominal_verbs.skill.farcela"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "all'",
+          "iniziare",
+          "non fa niente",
+          "ce",
+          "la",
+          "fare",
+          "a",
+          "guidare",
+          "in",
+          "centro",
+          "poi",
+          "avere",
+          "provare",
+          "ogni",
+          "giorno",
+          "adesso",
+          "mi",
+          "bene",
+          "i",
+          "ieri",
+          "parcheggiare",
+          "piazza",
+          "l'"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    },
+    {
+      "id": "it.b2.pronominal_verbs.exercise.22",
+      "type": "guided_production",
+      "stage": "production",
+      "difficulty": 2,
+      "instruction_en": "You were at a boring party. When did you leave, and who else left?",
+      "context_target": "",
+      "prompt_target": "Me ne sono ___",
+      "prompt_en": "",
+      "options": [],
+      "accepted_answers": [],
+      "normalization": {
+        "trim": true,
+        "locale": "it-IT",
+        "unicode": "NFC",
+        "case_sensitive": false,
+        "accent_sensitive": true,
+        "ignore_terminal_punctuation": true
+      },
+      "hint_steps": [
+        "Me ne sono andato, andata …",
+        "Se n'è andato, se ne sono andati …"
+      ],
+      "feedback_correct_en": "Compare your sentences with the criteria and the model.",
+      "feedback_wrong_en": "Check each form and read your sentences aloud.",
+      "explanation_en": "Use the model and the criteria to check your own sentences.",
+      "model_answer_target": "Me ne sono andata alle undici, perché la musica era troppo forte. Dopo dieci minuti se ne sono andati anche Marco e Paolo.",
+      "rubric": {
+        "criteria_en": [
+          "Andarsene takes essere.",
+          "The ending goes with who."
+        ]
+      },
+      "skill_ids": [
+        "it.b2.pronominal_verbs.skill.prod",
+        "it.b2.pronominal_verbs.skill.past"
+      ],
+      "verb_ids": [],
+      "form_keys": [],
+      "scoring_mode": "self_check",
+      "scored": false,
+      "vocabulary": {
+        "vocab_lemmas": [
+          "mi",
+          "ne",
+          "essere",
+          "andare",
+          "allo",
+          "undici",
+          "perché",
+          "la",
+          "musica",
+          "troppo",
+          "forte",
+          "dopo",
+          "dieci",
+          "minuto",
+          "su",
+          "anche",
+          "i"
+        ],
+        "out_of_list_lemmas": [],
+        "grammar_only_tokens": [],
+        "cefr_ceiling": "A2"
+      }
+    }
+  ],
+  "vocabulary_audit": {
+    "status": "pass",
+    "manifest_id": "it-reviewed-9d35be468e23",
+    "allowed_cefr": [
+      "A1",
+      "A2"
+    ],
+    "used_headwords": [
+      "a",
+      "adesso",
+      "allo",
+      "anche",
+      "andare",
+      "armadio",
+      "avere",
+      "bambino",
+      "bene",
+      "borsa",
+      "casa",
+      "ce",
+      "centro",
+      "chi",
+      "chiamarsi",
+      "con",
+      "cosa",
+      "così così",
+      "da",
+      "dieci",
+      "difficile",
+      "dopo",
+      "errore",
+      "esame",
+      "essere",
+      "fare",
+      "festa",
+      "figlio",
+      "finire",
+      "forte",
+      "fumare",
+      "già",
+      "giorno",
+      "grazie",
+      "guidare",
+      "i",
+      "ieri",
+      "il",
+      "in",
+      "inglese",
+      "iniziare",
+      "io",
+      "italiano",
+      "la",
+      "lavoro",
+      "lo",
+      "loro",
+      "ma",
+      "medico",
+      "mezzanotte",
+      "mi",
+      "minuto",
+      "mio",
+      "muovere",
+      "musica",
+      "ne",
+      "noi",
+      "noioso",
+      "non fa niente",
+      "oggi",
+      "ogni",
+      "parcheggiare",
+      "parlare",
+      "per",
+      "perché",
+      "pesante",
+      "piazza",
+      "piccolo",
+      "più",
+      "poco",
+      "poi",
+      "prendere",
+      "presto",
+      "primo",
+      "provare",
+      "questa",
+      "ragazzo",
+      "ridere",
+      "salutare",
+      "senza",
+      "settembre",
+      "sì",
+      "sole",
+      "solo",
+      "stanco",
+      "su",
+      "subito",
+      "tardi",
+      "troppo",
+      "tu",
+      "tutto",
+      "un",
+      "undici",
+      "veloce",
+      "vi",
+      "vicino",
+      "vivere",
+      "voi",
+      "volere"
+    ],
+    "target_headwords": [
+      "andare",
+      "fare"
+    ],
+    "outside_allowlist_words": [],
+    "introduced_terms": [],
+    "proper_names": [
+      "Anna",
+      "Giulia",
+      "Luca",
+      "Marco",
+      "Paolo",
+      "Sara"
+    ],
+    "grammar_only_tokens": [
+      "vattene",
+      "andarsene",
+      "andarmene",
+      "andartene",
+      "farcela",
+      "smettila",
+      "smettetela",
+      "n'",
+      "cavarsela",
+      "prendersela"
+    ],
+    "above_level_words": [],
+    "tests_with_unknown_vocabulary": []
+  },
+  "level_audit": {
+    "status": "pass",
+    "target_cefr": "B2",
+    "maximum_sentence_length_observed": 11,
+    "unapproved_grammar_features": [],
+    "unmet_prerequisites": [],
+    "scope_violations": []
+  },
+  "quality_audit": {
+    "status": "pass",
+    "unique_id_check": "pass",
+    "cross_reference_check": "pass",
+    "prerequisite_check": "pass",
+    "scope_check": "pass",
+    "answer_check": "pass",
+    "single_best_answer_check": "pass",
+    "agreement_check": "pass",
+    "irregular_form_check": "pass",
+    "animation_frame_check": "pass",
+    "naturalness_and_translation_check": "pass",
+    "requested_count_check": "pass",
+    "counts": {
+      "contexts": 2,
+      "teaching_examples": 10,
+      "guided_practice_questions": 8,
+      "final_test_questions": 12,
+      "scored_exercises": 20,
+      "transfer_exercises": 4,
+      "unaided_production_self_checks": 2,
+      "tracked_verbs": 2,
+      "checked_verb_forms": 12
+    },
+    "method_en": "Every verb form in an answer was compared by script with a conjugator written apart from the lesson; every word was matched to the reviewed A1 and A2 vocabulary list, and no lesson uses grammar taught later.",
+    "requires_human_review": [
+      "A native speaker should read the sentences once for naturalness."
+    ]
+  }
+}

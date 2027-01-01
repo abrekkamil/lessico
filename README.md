@@ -167,7 +167,8 @@ made before or brought from the computer, sees none of it.
 
 **A copy of the progress.** More → A copy of your progress saves the open
 collection as a file and brings one back. It is for learners without a database;
-the address and key of a database never go into the file.
+the address and key of a database never go into the file, nor does the code of an
+online copy (see *An online copy for learners of English*).
 
 **More than one language.** The picture at the top left of Today opens the
 languages of this phone. “Add a language” offers the ones that start in the app;
@@ -286,6 +287,52 @@ eight, the shakiest first: to tap, and to write once a verb went well.
 
 `state.guide.rounds` keeps the rounds and what was written, `state.guide.verbs` how
 often in a row a verb was right.
+
+### An online copy for learners of English
+
+An English learner has no account. From the fourth day on, Today offers to keep
+the progress safe: one tap makes a code of sixteen signs, and from then on the
+progress saves itself online each time something is finished. On a new phone the
+code brings it back (“What do you want to learn?” → *I have a code*), and with the
+same code two devices can be used side by side. There is no email, no password and
+no name. Whoever loses both the phone and the code loses the copy.
+
+**Setting it up.** The copies live in a Supabase project of their own, never in the
+one that holds your words. That one has no login, so its key opens everything in it.
+
+1. Make a new, free project on supabase.com.
+2. Open its **SQL Editor**, paste all of `friends-setup.sql` and press **Run**. The
+   file checks itself at the end and answers “Lessico is ready”. It can be run
+   again at any time and keeps the copies that are there.
+3. Put the project's address (`https://….supabase.co`) and its **publishable** key
+   (**Settings → API Keys**, it begins with `sb_publishable_`) into `friends.json`
+   and publish it. This key may be public. A secret key may not, and the app takes
+   no other key than a publishable one or the older `anon` one.
+
+While `friends.json` is empty the app offers only the copy as a file.
+
+**What is kept.** One table, `lessico_copies`, one row for each code and language.
+Nobody can read or change the table through the address, only call three functions:
+`lessico_load`, `lessico_save` and `lessico_delete`, each of which needs the right
+code. Supabase's adviser lists them as functions that anybody may call; that is
+meant to be so. From the code the phone makes two things (HKDF): a name for the
+copy, which it sends, and a key, which it does not. The database keeps only a hash
+of the name, and the copy is locked with the key (AES-GCM) before it leaves the
+phone, so the owner of the project cannot read it either. The code has a check
+sign, so a slip in typing it is noticed at once.
+
+**Two devices.** A save names the save it started from. If another device has saved
+in between, the phone gets that copy, puts the two together (`joinCopy`: of each
+lesson, word and rule the newer state, all answers of both) and saves again.
+Nothing new is brought in while an exercise is open. Whether to speak, the rounds
+and the other switches stay as they are on each device.
+
+**Limits.** A copy may have 400,000 characters. A finished course with years of
+answers needs about a quarter of that; the oldest answers are left out before a
+copy gets longer. There can be 500 copies in all and 30 new ones an hour. A free
+project is paused after a week in which nobody uses it, and is started again on
+its page at supabase.com; until then the phones keep everything and save it later.
+After a week without a save, Today says that the copy is waiting.
 
 ## Sorting and adding words
 

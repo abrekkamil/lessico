@@ -855,6 +855,11 @@
   .meet-example { margin-top:20px; }
   .past-of { margin-top:8px; font-size:16px; color:var(--muted); }
   .past-of b { color:var(--text); }
+  .code-big { margin:18px 0 14px; padding:20px 6px; border-radius:20px; background:var(--surface); text-align:center; font:700 clamp(19px,6.1vw,27px)/1.3 ui-monospace,Menlo,Consolas,monospace; white-space:nowrap; user-select:text; -webkit-user-select:text; }
+  .code-ways { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px; }
+  .code-ways button { flex:1 1 150px; }
+  .code-in { font:600 clamp(17px,5.2vw,23px)/1.3 ui-monospace,Menlo,Consolas,monospace; text-align:center; text-transform:uppercase; }
+  .code-note { min-height:48px; margin:12px 4px; font-size:16px; line-height:1.45; }
   .own-start { margin:0 4px 8px; font-size:16px; line-height:1.45; color:var(--muted); }
   .own-start b { color:var(--primary-text); }
   .own-tools { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; }
@@ -2292,6 +2297,7 @@ async function save(s, { fromSync = false } = {}) {
     if (hasWords) s.id = key;
   }
   s.saved_at = nowStr();
+  if (s.safe?.code && !fromSync) s.safe.dirty = (s.safe.dirty || 0) + 1;
   // the sync's own saves are not news; anything else waits to go up
   if (s === state && !fromSync) noteChange();
   await idbSet(key, s);
@@ -4795,7 +4801,7 @@ function moreScreen() {
   const list = el("div", "list");
   // a start made here has no desktop and no database: its copy is a file
   if (guide() && !cfg.url) list.appendChild(listItem({ lead: icobox("file", "var(--s1)"), title: `Una copia dei tuoi progressi`,
-    detail: prefs.copiedAt ? `Ultima copia: ${since(prefs.copiedAt)}` : `Salvala, o riporta una copia qui`, end: icon("chevron"), onTap: copyScreen }));
+    detail: state.safe?.code ? state.safe.at ? `Online, salvata ${since(state.safe.at)}` : `Online, non ancora salvata` : prefs.copiedAt ? `Ultima copia: ${since(prefs.copiedAt)}` : `Salvala, o riporta una copia qui`, end: icon("chevron"), onTap: copyScreen }));
   else
   list.appendChild(listItem({ lead: icobox("cloud", "var(--s1)"), title: `Sincronizzazione`,
     detail: cfg.url ? (cfg.last ? `Sincronizzato ${since(cfg.last)} · ` : `Non ancora sincronizzato · `) +
@@ -14931,6 +14937,7 @@ function choicesComing() {
   return prefs.dayMinutes === undefined && !!(cfg.auto && cfg.url && cfg.key) && !lastSync && !autoFailedAt && navigator.onLine !== false;
 }
 async function autoSync(reason, quietly) {
+  if (state?.safe?.code) return safeAuto();
   const cfg = cloudSettings();
   if (!cfg.auto || !cfg.url || !cfg.key) return;
   const target = state;
@@ -21288,7 +21295,7 @@ const canRemove = (entry, list) => list.length > 1 && !!entry.s.guide && !entry.
 const wordsIn = s => (s.guide?.lessons ? s.cards.filter(card => card.stage) : s.cards).length;
 async function removeLanguage(entry) {
   const name = esc(languageName(entry.s.language, entry.s.language_name));
-  const choice = await ask(`Togliere ${name}?`, `È solo su questo telefono: ${howMany(wordsIn(entry.s), `parola`, `parole`)} e tutti i progressi verranno cancellati. Le altre lingue restano come sono.`,
+  const choice = await ask(`Togliere ${name}?`, `${entry.s.safe?.code ? `Da questo telefono: ` : `È solo su questo telefono: `}${howMany(wordsIn(entry.s), `parola`, `parole`)} e tutti i progressi saranno cancellati. Le altre lingue restano come sono.${entry.s.safe?.code ? ` La copia online resta: questo codice la riporta: <b>${codeText(entry.s.safe.code)}</b>` : ""}`,
     [[`Togli`, "yes", "soft remove-lang"], [`Salva una copia`, "copy", "soft"], [`Annulla`, "", "primary"]]);
   if (choice === "copy") { await switchTo(entry.key); return copyScreen(); }
   if (choice !== "yes") return;
@@ -21858,6 +21865,8 @@ async function startCourse() {
     el("div", "muted start-note", `Usi già Lessico su un altro dispositivo?`),
     button(`Porta qui le mie parole`, "soft wide", back ? bringLanguage : () => setup(startCourse))],
     [button(`Indietro`, "back", () => back ? switchTo(back) : startLanguage())]);
+  const view = screenVersion, note = main.querySelector(".start-note");
+  if (await safePlace() && view === screenVersion && !have.has("en")) note?.after(button(`Ho un codice`, "soft wide", () => codeEntry(startCourse)));
 }
 function startLevel(lang) {
   const name = languageName(lang);
@@ -22204,8 +22213,316 @@ function placeHelp() {
   main.prepend(dot);
 }
 
+/* ------------------------------------------- a copy online, with a code
+   For somebody who learns without a desktop: the progress of the English
+   lessons, kept in a database that is used for nothing else (friends.json says
+   where, friends-setup.sql makes it). There is no account. A personal code finds
+   the copy and locks it on the phone, so nobody can read it without the code.
+   Two devices with the same code put their progress together. `state.safe` is
+   { code, rev: the last save known here, dirty: changes not sent yet, at: the
+   last time all was well, kept: the code was written down }. */
+const CODE_SIGNS = "23456789ABCDEFGHJKMNPQRSTVWXYZ", CODE_LONG = 16;      // no 0 1 I L O U: they look like others
+// the last sign follows from the others, so a slip is noticed at once (Luhn's way)
+function codeSign(signs) {
+  const n = CODE_SIGNS.length;
+  const sum = [...signs].reverse().reduce((all, sign, i) => { const v = CODE_SIGNS.indexOf(sign) * (i % 2 ? 1 : 2); return all + Math.floor(v / n) + v % n; }, 0);
+  return CODE_SIGNS[(n - sum % n) % n];
+}
+function makeCode() {
+  let signs = "";
+  while (signs.length < CODE_LONG - 1)
+    for (const byte of crypto.getRandomValues(new Uint8Array(32)))
+      if (byte < 240 && signs.length < CODE_LONG - 1) signs += CODE_SIGNS[byte % CODE_SIGNS.length];
+  return signs + codeSign(signs);
+}
+const bareCode = text => String(text || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+const okCode = code => code.length === CODE_LONG && [...code].every(sign => CODE_SIGNS.includes(sign)) && codeSign(code.slice(0, -1)) === code.at(-1);
+const codeText = code => (code.match(/.{1,4}/g) || []).join("-");
+
+/* Where the copies are kept: null when nobody has set it up. Only the key that
+   may be public is taken, never a secret one that was pasted by mistake. */
+let friendsPlace;
+function okPlace(place) {
+  const url = /^https:\/\/[\w.-]+/.exec(String(place?.url || "").trim())?.[0], key = String(place?.key || "").trim();
+  let role = /^sb_publishable_[\w-]+$/.test(key) ? "anon" : "";
+  if (!role && key.split(".").length === 3) try { role = JSON.parse(atob(key.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role; } catch { /* no key */ }
+  return url && role === "anon" ? { url, key } : null;
+}
+async function safePlace() {
+  if (friendsPlace) return friendsPlace;
+  try {
+    const response = await fetch("friends.json", { cache: "no-store" });
+    if (response.ok) friendsPlace = okPlace(await response.json());
+  } catch { /* asked again the next time */ }
+  return friendsPlace || null;
+}
+async function safeCall(name, body) {
+  const place = await safePlace(), fail = extra => Object.assign(new Error(`Le copie online non rispondono.`), extra);
+  if (!place) throw fail({ offline: true });
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+  try {
+    const response = await fetch(`${place.url}/rest/v1/rpc/${name}`, { method: "POST", signal: stop.signal,
+      headers: { apikey: place.key, "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+    if (!response.ok) throw fail({ status: response.status });
+    return await response.json();
+  } catch (error) { throw error.status ? error : fail({ offline: true }); } finally { clearTimeout(timer); }
+}
+
+/* The lock. From the code come a name for the copy, which the database gets,
+   and a key, which never leaves the phone. */
+const bytesOf = text => new TextEncoder().encode(text);
+async function codeKeys(code) {
+  const raw = await crypto.subtle.importKey("raw", bytesOf(code), "HKDF", false, ["deriveBits", "deriveKey"]);
+  const way = use => ({ name: "HKDF", hash: "SHA-256", salt: bytesOf("lessico"), info: bytesOf(use) });
+  const name = new Uint8Array(await crypto.subtle.deriveBits(way("name"), raw, 256));
+  return { id: [...name].map(byte => byte.toString(16).padStart(2, "0")).join(""),
+    key: await crypto.subtle.deriveKey(way("lock"), raw, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]) };
+}
+const through = async (bytes, way) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(way)).arrayBuffer());
+async function lockCopy(data, key) {
+  let bytes = bytesOf(JSON.stringify(data)), small = 0;
+  if (self.CompressionStream) { bytes = await through(bytes, new CompressionStream("gzip")); small = 1; }
+  const iv = crypto.getRandomValues(new Uint8Array(12)), locked = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, bytes));
+  const all = new Uint8Array(13 + locked.length);
+  all[0] = small; all.set(iv, 1); all.set(locked, 13);
+  let text = "";
+  for (let i = 0; i < all.length; i += 8192) text += String.fromCharCode(...all.subarray(i, i + 8192));
+  return btoa(text);
+}
+async function openCopy(text, key) {
+  const all = Uint8Array.from(atob(text), sign => sign.charCodeAt(0));
+  let bytes = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.subarray(1, 13) }, key, all.subarray(13)));
+  if (all[0]) bytes = await through(bytes, new DecompressionStream("gzip"));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+/* What a copy holds: the progress. The words themselves come with the app. */
+function copyData(reviews = 5000) {
+  const cards = {};
+  for (const card of state.cards) if (card.stage || card.reviews) cards[card.w] = Object.fromEntries(PROGRESS.filter(key => card[key] !== undefined).map(key => [key, card[key]]));
+  return { v: 1, minutes: prefs.dayMinutes, cards, guide: guide(), studies: state.studies || {}, reviews: reviews ? state.reviews.slice(-reviews) : [] };
+}
+// the database takes copies up to this size; the oldest answers are left out of a longer one
+const COPY_MOST = 400000;
+async function copyLocked(key) {
+  for (const reviews of [5000, 1500, 0]) { const text = await lockCopy(copyData(reviews), key); if (text.length <= COPY_MOST || !reviews) return text; }
+}
+/* Another device's progress joins what is here. Nothing done is ever lost: a
+   lesson done on one is done, and of a word or a rule the later answer counts.
+   What is switched on or off stays as it is on each device. */
+function joinCopy(them) {
+  const g = guide(), other = isRecord(them.guide) ? them.guide : {}, both = (a, b) => [...new Set([...(a || []), ...(b || [])])];
+  const each = (name, join) => {
+    if (!isRecord(other[name])) return;
+    const mine = g[name] ||= {};
+    for (const [id, one] of Object.entries(other[name])) mine[id] = id in mine ? join(mine[id], one) : one;
+  };
+  const first = (a, b) => !a || (b && b < a) ? b : a, last = (a, b) => (b || "") > (a || "") ? b : a;
+  g.from = first(g.from, other.from);
+  g.met = both(g.met, other.met); g.open = both(g.open, other.open);
+  for (const key of ["ruled", "talked"]) if (last(g[key], other[key])) g[key] = last(g[key], other[key]);
+  each("lessons", (a, b) => b.at < a.at ? b : a);
+  // a rule from before the time of its last answer was kept has only its next day
+  each("rules", (a, b) => ((b.at || "") === (a.at || "") ? (b.due || "") > (a.due || "") : (b.at || "") > (a.at || "")) ? b : a);
+  each("texts", (a, b) => { const one = (b.done || "") > (a.done || "") ? b : a; return { ...one, read: first(a.read, b.read) }; });
+  each("rounds", (a, b) => {
+    const more = (b.lines?.length || 0) > (a.lines?.length || 0) || (b.lines?.length || 0) === (a.lines?.length || 0) && (b.done || "") > (a.done || "") ? b : a;
+    return { ...more, ...(a.done || b.done ? { done: first(a.done, b.done) } : {}) };
+  });
+  each("verbs", Math.max);
+  // a lesson, a round or a text left in the middle goes on from where more was done
+  const further = (name, over, far) => {
+    const a = over(g[name]) ? null : g[name], b = over(other[name]) ? null : other[name];
+    const one = !a ? b : !b || far(b).localeCompare(far(a)) <= 0 ? a : b;
+    if (one) g[name] = one; else delete g[name];
+  };
+  const spot = place => (place.day || "") + String(place.at || 0).padStart(4, "0");
+  further("place", place => !place || !!g.lessons[place.id], spot);
+  further("roundPlace", place => !place || !!g.rounds?.[place.id]?.done, spot);
+  further("textPlace", place => !place || !!g.texts?.[place.id]?.done, place => String(place.answers?.length || 0).padStart(4, "0"));
+  feedCourse();
+  const card = courseCards();
+  for (const [w, progress] of Object.entries(isRecord(them.cards) ? them.cards : {})) {
+    const mine = card({ w });
+    if (mine && (!mine.stage && progress.stage || (progress.updated_at || "") > (mine.updated_at || "") && !(mine.stage && !progress.stage)))
+      for (const key of PROGRESS) if (progress[key] !== undefined) mine[key] = progress[key];
+  }
+  const key = row => row[0] + "\n" + row[1], have = new Set(state.reviews.map(key));
+  const more = (Array.isArray(them.reviews) ? them.reviews : []).filter(row => Array.isArray(row) && !have.has(key(row)));
+  if (more.length) state.reviews = [...state.reviews, ...more].sort((a, b) => String(a[1]).localeCompare(String(b[1])));
+  if (!isRecord(state.studies)) state.studies = {};
+  for (const [device, days] of Object.entries(isRecord(them.studies) ? them.studies : {})) if (okDevice(device) && isRecord(days)) {
+    const mine = state.studies[device] ||= {};
+    for (const [day, rec] of Object.entries(days)) if (okDay(day)) mine[day] = mergeStudyDay(mine[day], rec);
+  }
+}
+
+/* First what another device has done comes in, then what is new here goes up.
+   Nothing comes in while an exercise is open: it waits for the next page. */
+function safeSync() {
+  return exclusive(async () => {
+    const target = state, mine = target?.safe;
+    if (!mine?.code || !onCourse()) return {};
+    if (!course) await loadCourse();
+    const { id, key } = await codeKeys(mine.code), busy = () => document.body.classList.contains("session");
+    let took = false;
+    const gone = async () => { target.safe = { gone: 1 }; await save(target, { fromSync: true }); return { gone: true }; };
+    const take = async there => {
+      const them = await openCopy(there.data, key);
+      if (state !== target || busy()) return false;
+      joinCopy(them); mine.rev = there.rev; return took = true;
+    };
+    if (!busy()) {
+      const there = await safeCall("lessico_load", { p_id: id, p_lang: "en", p_known: mine.rev || 0 });
+      if (state !== target) return {};
+      if (!there.found && mine.rev) return gone();
+      if (there.found && !there.same) await take(there);
+    }
+    for (let i = 0; i < 5 && mine.dirty && state === target; i++) {
+      const sent = mine.dirty, answer = await safeCall("lessico_save", { p_id: id, p_lang: "en", p_base: mine.rev || 0, p_data: await copyLocked(key) });
+      if (answer.gone) return gone();
+      if (answer.full) return { full: true };
+      if (answer.saved) { mine.rev = answer.rev; if (mine.dirty === sent) mine.dirty = 0; }
+      else if (!await take(answer)) break;
+    }
+    if (!mine.dirty) { mine.at = nowStr(); if (state === target) pendingSync = false; }
+    await save(target, { fromSync: true });
+    return { took, ok: !mine.dirty };
+  });
+}
+let safeJob = null;
+function safeAuto() {
+  return safeJob ||= safeSync().then(({ took, gone }) => {
+    autoFailedAt = 0;
+    if (screenVersion === homeVersion && (took || gone)) { home(); if (took) flash(`Quello che hai fatto sull’altro dispositivo adesso è anche qui.`); }
+  }).catch(() => { autoFailedAt = Date.now(); }).finally(() => { safeJob = null; });
+}
+const safeDays = () => state.safe?.code && state.safe.at ? grammarDays(localDayFromStamp(state.safe.at), todayStr()) : 0;
+const safeTrouble = error => notify(error?.status ? `Le copie online non rispondono come dovrebbero. I tuoi progressi sono ancora su questo telefono. Riprova più tardi, o salva una copia come file.`
+  : `Adesso le copie online non rispondono. Controlla la connessione. I tuoi progressi sono ancora su questo telefono.`);
+
+/* ---- the pages */
+function fileRows() {
+  const list = el("div", "list");
+  list.append(listItem({ lead: icobox("upload", "var(--s1)"), title: `Salva una copia`, detail: prefs.copiedAt ? `Ultima copia: ${since(prefs.copiedAt)}` : `Ancora nessuna copia`, end: icon("chevron"), onTap: saveCopy }),
+    listItem({ lead: icobox("file", "var(--s1)"), title: `Riporta qui una copia`, detail: `Su un telefono nuovo, o se qualcosa è andato storto`, end: icon("chevron"), onTap: () => pick(importFile) }));
+  return list;
+}
+function safeScreen() {
+  chrome(false); helpNow = "";
+  const mine = state.safe || {}, list = el("div", "list");
+  const row = (name, title, detail, onTap) => list.appendChild(listItem({ lead: icobox(name, "var(--s1)"), title, detail, end: onTap ? icon("chevron") : "", onTap }));
+  if (!mine.code) {
+    row("sync", `Si salva da sola`, `Le tue parole, le lezioni e le frasi che hai scritto, ogni volta che finisci qualcosa.`);
+    row("lock", `La apri solo tu`, `Viene chiusa con il tuo codice prima di lasciare il telefono. Senza il codice nessuno può leggerla.`);
+    row("home", `Anche su due dispositivi`, `Con lo stesso codice continui da dove eri, su un altro telefono o su un computer.`);
+    const on = button(`Attiva`, "primary grow", async () => { on.disabled = true; on.textContent = `Un momento…`; await safeBegin(); });
+    return show([pageHead(`Metti al sicuro i tuoi progressi`, `Se cambi o perdi il telefono, un codice segreto riporta tutto. Senza email e senza password.`),
+      mine.gone ? el("div", "card", `La copia online è stata cancellata da un altro dispositivo. I tuoi progressi sono ancora qui, e puoi fare una nuova copia.`) : null, list,
+      button(`Ho già un codice`, "soft wide", () => codeEntry(safeScreen)), sectionHead(`Oppure come file`), fileRows()], [button(`Indietro`, "back", goBack), on]);
+  }
+  row("lock", `Il tuo codice`, mine.kept ? `Ti serve su un telefono nuovo` : `Non l’hai ancora salvato`, () => codePage());
+  row("sync", `Salva adesso`, mine.at ? `Salvata ${since(mine.at)}${mine.dirty ? ` · c’è qualcosa di nuovo da salvare` : ""}` : `Non ancora salvata`, async () => {
+    try { const done = await safeSync(); if (done.ok) flash(`Salvato.`); } catch (error) { safeTrouble(error); }
+    safeScreen();
+  });
+  show([pageHead(`I tuoi progressi sono al sicuro`, `La copia online si salva da sola ogni volta che finisci qualcosa.`),
+    safeDays() > 7 ? el("div", "card", `Da qualche giorno le copie online non rispondono. I tuoi progressi sono su questo telefono. Salva anche una copia come file.`) : null, list,
+    sectionHead(`Oppure come file`), fileRows(), button(`Cancella la copia online`, "ghost wide remove-lang", safeDelete)], [button(`Indietro`, "back", goBack)]);
+}
+// the code is shown only once the first copy has arrived
+async function safeBegin() {
+  const target = state, before = target.safe;
+  target.safe = { code: makeCode(), rev: 0, dirty: 1 };
+  let error = null, done = {};
+  try { done = await safeSync(); } catch (e) { error = e; }
+  if (state !== target) return;
+  if (done.ok) return codePage(true);
+  if (before) target.safe = before; else delete target.safe;
+  await save(target, { fromSync: true });
+  safeScreen();
+  if (done.full) notify(`In questo momento non si possono fare nuove copie online. Salva una copia come file e riprova più tardi.`); else safeTrouble(error);
+}
+function codePage(first = false) {
+  chrome(false); helpNow = "";
+  const { code } = state.safe, text = codeText(code), to = first ? home : safeScreen, where = location.origin + location.pathname;
+  const kept = async () => { if (!state.safe?.code || state.safe.kept) return; state.safe.kept = 1; await save(state, { fromSync: true }); };
+  const box = el("div", "code-big", text), ways = el("div", "code-ways");
+  if (navigator.share) ways.appendChild(button(`${icon("share")} Mandalo a te`, "soft", async () => {
+    try { await navigator.share({ text: `Il mio codice Lessico: ${text}
+${where}` }); await kept(); } catch { /* changed their mind */ }
+  }));
+  ways.appendChild(button(`${icon("copy")} Copialo`, "soft", async () => {
+    try { await navigator.clipboard.writeText(text); flash(`Copiato.`); } catch { getSelection().selectAllChildren(box); }
+  }));
+  show([pageHead(`Il tuo codice`, `Salvalo adesso, per esempio in un messaggio a te. Se perdi il telefono e anche il codice, nessuno può riportare i tuoi progressi.`), box, ways,
+    el("div", "card", `Su un telefono nuovo: apri Lessico e, nella pagina «Che cosa vuoi imparare?», tocca «Ho un codice».`)],
+    [first ? null : button(`Indietro`, "back", to), button(`L’ho salvato`, "primary grow", async () => { await kept(); to(); })].filter(Boolean));
+}
+async function safeDelete() {
+  if (await ask(`Cancellare la copia online?`, `La cancelli per sempre, per tutti i tuoi dispositivi. I progressi restano su questo telefono.`,
+    [[`Cancella`, "yes", "soft remove-lang"], [`Annulla`, "", "primary"]]) !== "yes") return;
+  const target = state;
+  try {
+    await exclusive(async () => { await safeCall("lessico_delete", { p_id: (await codeKeys(target.safe.code)).id, p_lang: "en" }); delete target.safe; await save(target, { fromSync: true }); });
+  } catch (error) { return safeTrouble(error); }
+  safeScreen(); flash(`La copia online è cancellata.`);
+}
+/* A code from another device: everything done there comes here. */
+function codeEntry(back) {
+  chrome(false); helpNow = "";
+  const input = el("input", "code-in"), note = el("div", "code-note");
+  Object.assign(input, { type: "text", placeholder: "XXXX-XXXX-XXXX-XXXX", autocomplete: "off", spellcheck: false, autocapitalize: "characters", enterKeyHint: "go" });
+  input.setAttribute("autocorrect", "off"); input.setAttribute("aria-label", `Il tuo codice`);
+  input.addEventListener("input", () => {
+    const at = input.selectionStart === input.value.length, tidy = codeText(bareCode(input.value).slice(0, CODE_LONG));
+    if (at && input.value !== tidy && input.value !== tidy + "-") input.value = tidy;
+    note.textContent = "";
+  });
+  const say_ = text => { note.textContent = text; go.disabled = false; };
+  const go = button(`Riporta tutto`, "primary grow", async () => {
+    const code = bareCode(input.value);
+    if (code.length !== CODE_LONG) return say_(`Il codice ha 16 lettere e numeri. Qui sono ${code.length}.`);
+    if (!okCode(code)) return say_(`C’è qualcosa di sbagliato in questo codice. Controllalo ancora. Non ci sono mai 0, 1, I, L, O, U.`);
+    go.disabled = true; note.textContent = `Lo cerco…`;
+    try {
+      const keys = await codeKeys(code), there = await safeCall("lessico_load", { p_id: keys.id, p_lang: "en", p_known: 0 });
+      if (!there.found) return say_(`Non c’è nessuna copia con questo codice. Forse è stata cancellata.`);
+      const them = await openCopy(there.data, keys.key);
+      if (document.contains(input)) await codeOpen(code, there.rev, them);
+      go.disabled = false; note.textContent = "";
+    } catch (error) { say_(""); safeTrouble(error); }
+  });
+  input.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); go.click(); } });
+  show([pageHead(`Il tuo codice`, `È quello che hai salvato sull’altro telefono.`), input, note], [button(`Indietro`, "back", () => back()), go]);
+}
+async function codeOpen(code, rev, them) {
+  await loadCourse();
+  const here = (await storedCollections()).find(({ s }) => isRecord(s.guide?.lessons)), words = Object.values(them.cards || {}).filter(card => card.stage).length;
+  if (here) {
+    if (here.s.safe?.code === code) return notify(`Questo telefono usa già questo codice.`);
+    if (await ask(`Unire le due?`, `La copia ha ${howMany(words, `parola`, `parole`)}, e su questo telefono c’è già l’inglese. Non si perde niente: resta quello che hai fatto qui e lì, e da adesso questo telefono usa questo codice.`,
+      [[`Unisci`, "yes", "primary"], [`Annulla`, "", "ghost"]]) !== "yes") return;
+  }
+  await syncIdle();
+  if (state?.cards.length) await save();
+  state = here ? here.s : { language: "en", language_name: inEnglish("en"), cards: [], reviews: [], cloud: {}, guide: { from: todayStr(), zero: 1, met: [], open: [], lessons: {} } };
+  // a new phone takes the switches too
+  if (!here) for (const key of ["noTexts", "noWriting", "noRounds", "quiet"]) if (them.guide?.[key]) state.guide[key] = them.guide[key];
+  joinCopy(them);
+  state.safe = { code, rev, dirty: here ? 1 : 0, at: nowStr(), kept: 1 };
+  if (prefs.dayMinutes === undefined) chooseShared("dayMinutes", them.minutes || 10);
+  cameFrom = "";
+  await save(state, { fromSync: !here });
+  await idbSet("last_open", stateKey(state));
+  try { navigator.storage?.persist?.(); } catch {}
+  home();
+  flash(`Eccoti di nuovo! ${howMany(words, `parola è`, `parole sono`)} tornate qui.`);
+}
+
 /* ---- the progress of a phone without a database, as a file */
 function copyScreen() {
+  if (onCourse() && (state.safe || friendsPlace)) return safeScreen();
   chrome(false); helpNow = "";
   const list = el("div", "list");
   const row = (name, title, detail, fn) => list.appendChild(listItem({ lead: icobox(name, "var(--s1)"), title, detail, end: icon("chevron"), onTap: fn }));
@@ -22218,7 +22535,7 @@ function copyScreen() {
 }
 async function saveCopy() {
   await save();
-  const { cloud, ...rest } = state;        // the key of a database never goes into a file
+  const { cloud, safe, ...rest } = state;  // neither the key of a database nor the personal code goes into a file
   const name = `lessico-${state.language}-${todayStr()}.json`, text = JSON.stringify({ kind: "copy", format: 1, saved_at: nowStr(), state: rest });
   const done = () => { prefs.copiedAt = nowStr(); savePrefs(); copyScreen(); flash(`Copia salvata.`); };
   try {
@@ -22236,7 +22553,7 @@ async function bringCopy(payload) {
     const choice = await ask(`Sostituire quello che c’è su questo telefono?`, `Questo telefono ha ${there.s.cards.length} parole in ${esc(languageName(there.s.language, there.s.language_name))}. La copia ne ha ${saved.cards.length}, del ${esc((payload.saved_at || "?").slice(0, 10))}.`, [[`Usa la copia`, "yes", "primary"], [`Tieni quello che c’è`, "", "ghost"]]);
     if (choice !== "yes") return;
   }
-  state = { ...saved, reviews: Array.isArray(saved.reviews) ? saved.reviews : [], cloud: there?.s.cloud || {}, id: there?.s.id };
+  state = { ...saved, reviews: Array.isArray(saved.reviews) ? saved.reviews : [], cloud: there?.s.cloud || {}, safe: there?.s.safe, id: there?.s.id };
   await save();
   notify(`${state.cards.length} parole sono tornate.`);
   home();
@@ -22455,11 +22772,18 @@ function courseHome() {
   const soon = el("div", "list");
   if (!next) soon.appendChild(listItem({ lead: icobox("trophy", "var(--a-new)"), title: `Hai finito tutte le lezioni`, detail: textsRead().length < course.book.texts.length && !guide().noTexts ? `Hai finito il livello A1. Adesso arrivano gli ultimi testi da leggere, uno dopo l’altro.`
     : `Hai finito il livello A1. Arriveranno altre lezioni: intanto le parole, le regole e le conversazioni continuano a tornare.` }));
-  if (n > 3 && !prefs.copiedAt)
+  const safe = state.safe;
+  if (safe?.code ? !safe.kept || safeDays() > 7 : n > 3 && friendsPlace)
+    soon.appendChild(listItem({ lead: icobox("lock", "var(--s1)"), title: !safe?.code ? `Metti al sicuro i tuoi progressi` : safe.kept ? `La copia online è ferma` : `Salva il tuo codice`,
+      detail: !safe?.code ? `Un codice segreto li riporta su un telefono nuovo` : safe.kept ? `Da qualche giorno non risponde` : `Ti serve per riavere i tuoi progressi`, end: icon("chevron"), onTap: () => safe?.code && !safe.kept ? codePage() : safeScreen() }));
+  else if (!safe?.code && n > 3 && !prefs.copiedAt)
     soon.appendChild(listItem({ lead: icobox("file", "var(--s1)"), title: `Salva una copia dei tuoi progressi`, detail: `Se cambi o perdi il telefono`, end: icon("chevron"), onTap: copyScreen }));
   show([top, head, path, !now && next ? button(`Un'altra lezione: ${esc(next.title)}`, "soft wide", () => playLesson(next)) : null,
     lessonMap(), soon.children.length ? soon : null], tabBar("home"));
   homeVersion = screenVersion;
+  // the first time it is not known yet whether copies can be kept online
+  if (friendsPlace === undefined) safePlace().then(place => { friendsPlace ||= null; if (place && n > 3 && !state?.safe && homeVersion === screenVersion) home(); });
+  syncIfPending("home");
 }
 /* The lessons of the stage one is in, at a glance. */
 function lessonMap() {
@@ -22651,7 +22975,7 @@ function playRules() {
     for (const lesson of rules) {
       const mine = asked.filter(step => step.lesson === lesson), lost = mine.filter(step => step.missed).length, one = kept[lesson.id];
       one.box = lost * 3 <= mine.length ? Math.min((one.box || 1) + 1, RULE_DAYS.length - 1) : 1;
-      one.due = plusDays(RULE_DAYS[one.box]);
+      one.due = plusDays(RULE_DAYS[one.box]); one.at = nowStr();
     }
     guide().ruled = todayStr();
     const lost = asked.filter(step => step.missed).length;
@@ -22824,6 +23148,7 @@ function keepRule(step, right, said, answer) {
   const old = one.wrong.find(miss => miss.a === gap.a && miss.z === gap.z);
   if (right) { if (old) old.ok = 1; }
   else one.wrong = [...one.wrong.filter(miss => miss !== old), { a: gap.a, z: gap.z, it: gap.it, right: answer, said: said || "" }].slice(-12);
+  one.at = nowStr();
   save();
 }
 function courseGap(step) {

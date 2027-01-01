@@ -12615,31 +12615,61 @@ function useIdeas() {
 
 /* ---- the phone listening: it writes down what it hears where the browser
    can (the same service as dictation), else it records, and the learner
-   compares. A Home Screen app on iPhone may have only the second. */
+   compares. A Home Screen app on iPhone may have only the second.
+
+   On an iPhone the microphone was seen to stay on after the first until the app
+   was closed. A page can only ask the recogniser to stop, and it has open faults
+   there (bugs.webkit.org 321436: it answers no more until the app is closed). So
+   there the app records, unless the learner chooses "Check me" after reading
+   that. A recording's microphone is in the app's own hands. */
+const appleTouch = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const Recogniser = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 const VOICE_WAYS = [["hear", "Check me"], ["record", "Record me"], ["aloud", "No mic"]];
 function voiceWay() {
   const can = { hear: !!Recogniser, record: canRecord(), aloud: true };
+  if (appleTouch() && can.record && !prefs.hearAnyway) can.hear = false;
   const mine = prefs.voiceWay;
   return can[mine] ? mine : can.hear ? "hear" : can.record ? "record" : "aloud";
 }
 let voiceOff = null;                       // stops the microphone when the page changes
 function stopVoice() { const off = voiceOff; voiceOff = null; if (off) try { off(); } catch { /* already off */ } }
 document.addEventListener("visibilitychange", () => { if (document.hidden) stopVoice(); });
+addEventListener("pagehide", stopVoice);
+/* A recogniser that did not say it has ended may still be listening: it is told
+   to stop until it says so, also when it begins only now, after the question
+   for permission. On an iPhone that never answers, the app records from then on. */
+function letGo(ear) {
+  let ended = false;
+  const off = () => { if (!ended) try { ear.abort(); } catch { /* it had not begun */ } };
+  ear.onresult = ear.onerror = null;
+  ear.onend = () => { ended = true; };
+  ear.onstart = ear.onaudiostart = () => { ended = false; off(); };
+  off();
+  [600, 2000].forEach(ms => setTimeout(off, ms));
+  setTimeout(() => {
+    if (ended || !appleTouch() || !prefs.hearAnyway) return;
+    delete prefs.hearAnyway;
+    savePrefs();
+    notify("This iPhone did not say that it stopped listening. If the orange dot is still there, close the app once and open it again. From now on the app records you instead.", "Is the microphone still on?");
+  }, 4000);
+}
 function hearSpeech(language, onText, onStart) {
   const ear = new Recogniser();
   ear.lang = { it: "it-IT", tr: "tr-TR" }[language] || language;
   ear.interimResults = true; ear.continuous = false; ear.maxAlternatives = 3;
-  let heard = [], error = "", started = false, over = false, quiet = 0, giveUp = 0;
+  let heard = [], error = "", started = false, over = false, quiet = 0, giveUp = 0, stop;
   const done = new Promise(resolve => {
-    const end = () => {
+    const leave = () => { error = "aborted"; end(); };
+    const end = told => {
       if (over) return;
-      over = true; clearTimeout(quiet); clearTimeout(giveUp); voiceOff = null;
-      ear.onresult = ear.onerror = ear.onend = ear.onstart = ear.onaudiostart = null;
+      over = true; clearTimeout(quiet); clearTimeout(giveUp);
+      if (voiceOff === leave) voiceOff = null;
+      if (told?.type === "end") ear.onresult = ear.onerror = ear.onend = ear.onstart = ear.onaudiostart = null;
+      else letGo(ear);
       resolve({ heard, error: heard.length ? "" : error || "no-speech" });
     };
-    const stop = () => { try { ear.stop(); } catch { /* it had not begun */ } setTimeout(end, 1500); };
+    stop = () => { try { ear.stop(); } catch { /* it had not begun */ } setTimeout(end, 1500); };
     ear.onstart = ear.onaudiostart = () => {
       if (!started) onStart();
       started = true;
@@ -12655,26 +12685,44 @@ function hearSpeech(language, onText, onStart) {
     };
     ear.onerror = event => { error = event.error || "failed"; if (error !== "no-speech") end(); };
     ear.onend = end;
-    voiceOff = () => { error = "aborted"; try { ear.abort(); } catch { /* it had not begun */ } end(); };
-    giveUp = setTimeout(() => { if (!started) { error = "service-not-allowed"; try { ear.abort(); } catch { /* it had not begun */ } end(); }
+    voiceOff = leave;
+    giveUp = setTimeout(() => { if (!started) { error = "service-not-allowed"; end(); }
       else giveUp = setTimeout(stop, 12000); }, prefs.heardOnce ? 5000 : 12000);     // the first time the phone asks for permission
-    hearSpeech.stop = stop;
     try { ear.start(); } catch { error = "service-not-allowed"; end(); }
   });
-  return { done, stop: () => hearSpeech.stop() };
+  return { done, stop };
 }
 async function recordSpeech() {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  const tape = new MediaRecorder(stream), chunks = [];
-  tape.ondataavailable = event => { if (event.data && event.data.size) chunks.push(event.data); };
+  let stream = null, left = false, stop;
   // the microphone is let go before anything is played: an iPhone keeps the sound low while it is open
-  const free = () => stream.getTracks().forEach(track => track.stop());
-  const done = new Promise(resolve => { tape.onstop = () => { free(); voiceOff = null; resolve(new Blob(chunks, { type: tape.mimeType || "audio/mp4" })); }; });
-  tape.start();
-  const stop = () => { if (tape.state !== "inactive") tape.stop(); };
-  const limit = setTimeout(stop, 20000);
-  voiceOff = () => { clearTimeout(limit); free(); stop(); };
-  return { done, stop: () => { clearTimeout(limit); stop(); } };
+  const free = () => stream?.getTracks().forEach(track => track.stop());
+  const leave = () => { left = true; stop?.(); free(); };
+  voiceOff = leave;                        // from here on: the page can be left while the phone still asks
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    if (left || document.hidden) throw new DOMException("The page was left", "AbortError");
+    const tape = new MediaRecorder(stream), chunks = [];
+    tape.ondataavailable = event => { if (event.data && event.data.size) chunks.push(event.data); };
+    const done = new Promise(resolve => {
+      let over = false, late = 0;
+      const end = () => {
+        if (over) return;
+        over = true; clearTimeout(limit); clearTimeout(late); free();
+        if (voiceOff === leave) voiceOff = null;
+        resolve(new Blob(chunks, { type: tape.mimeType || "audio/mp4" }));
+      };
+      // the microphone goes off also when the phone never says that the recording has stopped
+      stop = () => { try { if (tape.state !== "inactive") tape.stop(); } catch { /* it had stopped */ } late ||= setTimeout(end, 1500); };
+      const limit = setTimeout(stop, 20000);
+      tape.onstop = tape.onerror = end;
+    });
+    tape.start();
+    return { done, stop };
+  } catch (error) {
+    free();
+    if (voiceOff === leave) voiceOff = null;
+    throw error;
+  }
 }
 const SPOKEN_NUMBERS = {
   it: "zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove venti".split(" "),
@@ -12862,13 +12910,15 @@ async function sayWriteScreen(options = {}) {
   const paint = () => {
     const way = voiceWay();
     [...ways.children].forEach(b => b.classList.toggle("on", b.dataset.way === way));
-    wayNote.textContent = way === "hear" ? "The phone writes down what it hears, as in dictation, and shows which words came through. Your voice goes to the phone's speech service for that."
-      : way === "record" ? "You hear yourself next to the app's voice, and judge. The recording stays on the phone and is gone after the page."
+    wayNote.textContent = way === "hear" ? "The phone writes down what it hears, as in dictation, and shows which words came through. Your voice goes to the phone's speech service for that." +
+        (appleTouch() ? " On some iPhones the microphone stays on after that. If the orange dot does not go away, close the app and choose “Record me”." : "")
+      : way === "record" ? "You hear yourself next to the app's voice, and judge. The recording stays on the phone and is gone after the page." +
+        " The microphone goes off as soon as you are done."
       : "You say it aloud, then compare with the app's voice.";
   };
   for (const [way, label] of VOICE_WAYS) {
     if ((way === "hear" && !Recogniser) || (way === "record" && !canRecord())) continue;
-    const b = button(label, "", () => { prefs.voiceWay = way; savePrefs(); paint(); });
+    const b = button(label, "", () => { prefs.voiceWay = way; if (way === "hear") prefs.hearAnyway = true; savePrefs(); paint(); });
     b.dataset.way = way;
     ways.appendChild(b);
   }
@@ -12985,8 +13035,14 @@ function sayStep({ card, row }) {
     }
     let tape;
     try { tape = await recordSpeech(); }
-    catch { busy = false; stopVoice(); return alive() && changeWay("denied"); }       // no microphone, or not allowed
-    if (!alive()) return stopVoice();
+    catch (error) {
+      busy = false;
+      if (!alive()) return;
+      if (error?.name !== "AbortError") return changeWay("denied");       // no microphone, or not allowed
+      status.textContent = "";
+      return buttons(reveal, again());
+    }
+    if (!alive()) { busy = false; return stopVoice(); }
     live();
     buttons(button("I'm done", "primary grow", tape.stop));
     const sound = await tape.done;
@@ -21894,9 +21950,7 @@ const guideWhen = id => guideDay() < GUIDE_OPENS[id] ? `Opens on day ${GUIDE_OPE
   : id === "reading" ? guide().textDay ? "Opens tomorrow" : "Opens when you have met its words" : "Opens soon";
 
 /* ---- the first questions, one page each */
-const onIphoneBrowser = () => (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
-  (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) &&
-  !(navigator.standalone || matchMedia("(display-mode: standalone)").matches);
+const onIphoneBrowser = () => appleTouch() && !(navigator.standalone || matchMedia("(display-mode: standalone)").matches);
 let homeScreenSeen = false;
 function startPage(nodes, buttons) {
   chrome(false); setProgress("", 0); queue = []; helpNow = "";

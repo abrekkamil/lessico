@@ -1063,10 +1063,17 @@ the keyboard, then all three written.
   recognition (`SpeechRecognition`): it writes down what it hears, and each word
   of the sentence turns green, yellow (nearly) or red. 70% through counts as
   clear. That shows whether a listener would understand, not the accent, and a
-  sentence said in other words can be right too. An app on the iPhone's Home
-  Screen may not be given speech recognition; the app then turns to *Record me*
-  (you hear yourself next to the device's voice and judge; the recording is never
-  kept or sent) or, without a microphone, to saying it and comparing.
+  sentence said in other words can be right too. *Record me* lets you hear
+  yourself next to the device's voice and judge; the recording is never kept or
+  sent. Without a microphone you say it and compare. On an iPhone or iPad the app
+  begins with *Record me*: there the microphone was seen to stay on after *Check
+  me* until the app was closed. A page can only ask the phone's speech recognition
+  to stop, and it has open faults on the iPhone
+  ([WebKit bug 321436](https://bugs.webkit.org/show_bug.cgi?id=321436)) or may be
+  missing. *Check me* can still be chosen; if the phone then does not say that it
+  has stopped listening, the app goes back to *Record me*.
+  The microphone goes off when you are done, when you leave the page, and when the
+  phone is locked or the app is put away.
 - **Write it** asks for a sentence of your own with the word in any form, with an
   idea to begin with. **Check** says whether the word is in it and, for Italian
   and Turkish, looks at the letters, the endings, the verb with its pronoun and

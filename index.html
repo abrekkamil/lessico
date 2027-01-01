@@ -23300,7 +23300,9 @@ function courseOwn(step) {
     if (strange.length) report.appendChild(row("look", `The app does not know ${strange.map(one => `<b>${esc(one.w)}</b>`).join(", ")}. If it is Italian, look for the word with “A word in English”.`));
     if (!notes.length && !unknown.length) report.appendChild(row("good", (fixed ? "<b>Put right!</b> " : "") + "The app sees nothing wrong. It knows the most usual mistakes, not all of them."));
     if (!usesTask(task.need || "", text) && !notes.some(note => /^(past|wrongpast|third|noto|plain)$/.test(note.id))) report.appendChild(row("look", `Try it with ${task.use.split(" / ").map(one => `<b lang="en">${esc(one)}</b>`).join(" or ")} too: you have just learned it.`));
-    if (!/^[\p{Lu}\d"“]/u.test(text) || !/[.!?…"”]$/.test(text)) report.appendChild(el("div", "muted own-small", "A capital letter at the start and a full stop at the end finish it."));
+    // only what is really missing is named
+    const small = !/^[\p{Lu}\d"“]/u.test(text), open = !/[.!?…"”]$/.test(text);
+    if (small || open) report.appendChild(el("div", "muted own-small", small && open ? "A sentence begins with a capital letter and ends with a full stop." : small ? "A sentence begins with a capital letter." : "A sentence ends with a full stop."));
     const italian = button("What does it say in Italian?", "ghost small", async () => {
       italian.disabled = true; italian.textContent = "Asking…";
       let said;

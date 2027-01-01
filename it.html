@@ -23106,7 +23106,9 @@ function courseOwn(step) {
     if (strange.length) report.appendChild(row("look", `L’app non conosce ${strange.map(one => `<b>${esc(one.w)}</b>`).join(", ")}. Se è italiano, cerca la parola con «Una parola in inglese».`));
     if (!notes.length && !unknown.length) report.appendChild(row("good", `${fixed ? `<b>Corretta!</b> ` : ""}L’app non vede errori. Conosce quelli più comuni, non tutti.`));
     if (!usesTask(task.need || "", text) && !notes.some(note => /^(past|wrongpast|third|noto|plain)$/.test(note.id))) report.appendChild(row("look", `Prova anche con ${task.use.split(" / ").map(one => `<b lang="en">${esc(one)}</b>`).join(` o `)}: l’hai appena imparato.`));
-    if (!/^[\p{Lu}\d"“]/u.test(text) || !/[.!?…"”]$/.test(text)) report.appendChild(el("div", "muted own-small", `Manca solo la maiuscola all’inizio e il punto alla fine.`));
+    // only what is really missing is named
+    const small = !/^[\p{Lu}\d"“]/u.test(text), open = !/[.!?…"”]$/.test(text);
+    if (small || open) report.appendChild(el("div", "muted own-small", small && open ? `La frase comincia con la maiuscola e finisce con il punto.` : small ? `La frase comincia con la maiuscola.` : `La frase finisce con il punto.`));
     const italian = button(`Che cosa vuol dire in italiano?`, "ghost small", async () => {
       italian.disabled = true; italian.textContent = `Chiedo…`;
       let said;

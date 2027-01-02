@@ -42,6 +42,10 @@ Open the URL on the phone.
   and in Chrome on an iPhone, where there is less room, the bar at the top goes
   until the keyboard does. The Home Screen app and Safari keep separate storage, so
   they count as two devices: use one, or sync both.
+* **Older iPhones**: made for iOS 15 and newer. Before iOS 16.2 some background
+  tints are plainer. A browser too old to read the app gets a line that says so
+  instead of an empty page. iOS 15 was imitated in tests (what it lacks was taken
+  away from a newer browser), not tried on a phone.
 * **Android**: the three-dot menu → Install app, or the prompt Chrome offers.
 
 Everything lives in the phone's own storage after that, so a walk with no
@@ -188,6 +192,9 @@ node --expose-internals prepare-italian.mjs            # writes it.html
 node --expose-internals prepare-italian.mjs --check    # is it.html up to date?
 node --expose-internals prepare-italian.mjs --missing  # texts without Italian, as JSON lines
 ```
+
+It refuses code that an iPhone with iOS 15 cannot read: JavaScript newer than
+2021, and patterns that look back (`(?<=` and `(?<!`).
 
 **Run it after every change of `index.html`**, and put the Italian of a new text
 in `app-it.json` first. A key there is the English text with its values as

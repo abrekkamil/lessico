@@ -100,6 +100,11 @@ function applied(text, list, offset) {
 for (const node of tree.body) walk(node, null, "");
 const made = applied(src, edits, 0);
 acorn.parse(made, { ecmaVersion: "latest", sourceType: "script", allowAwaitOutsideFunction: true });
+/* Lessico runs on iOS 15 and newer: no newer JavaScript than 2021, and no
+   pattern that looks back, which stops the whole page before iOS 16.4. */
+acorn.parse(src, { ecmaVersion: 2021, sourceType: "script" });
+const back = /\(\?<[=!]/.exec(html);
+if (back) throw new Error(`A pattern that looks back, on line ${html.slice(0, back.index).split("\n").length} of index.html: iPhones before iOS 16.4 cannot open the page with it. See splitAfter and atAfter.`);
 
 let page = html.slice(0, from) + made + html.slice(to);
 const swap = (a, b) => { if (page.split(a).length !== 2) throw new Error(`Not found once: ${a}`); page = page.replace(a, () => b); };
@@ -107,6 +112,8 @@ swap('<html lang="en">', '<html lang="it">\n<!-- made by prepare-italian.mjs fro
 swap('if (localStorage.getItem("lessico-app") === "it" && !/\\/it\\.html$/.test(location.pathname)) location.replace("it.html");',
   'const app = localStorage.getItem("lessico-app"); if (app === "en") location.replace("./"); else if (!app) localStorage.setItem("lessico-app", "it");');
 swap('href="manifest.webmanifest"', 'href="manifest-it.webmanifest"');
+swap('This browser is too old for Lessico. Update it (on an iPhone: Settings, General, Software Update) or open Lessico on another device.',
+  'Questo browser è troppo vecchio per Lessico. Aggiornalo (su iPhone: Impostazioni, Generali, Aggiornamento software) o apri Lessico su un altro dispositivo.');
 swap('const APP_LANG = "en";', 'const APP_LANG = "it";');
 swap('aria-label="End the session"', 'aria-label="Chiudi la sessione"');
 swap('class="hidden" aria-label="What do I do here?"', 'class="hidden" aria-label="Che cosa faccio qui?"');

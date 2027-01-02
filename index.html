@@ -8,6 +8,12 @@
 <script id="app-language">
   // the app in Italian is a page of its own, made from this one
   try { if (localStorage.getItem("lessico-app") === "it" && !/\/it\.html$/.test(location.pathname)) location.replace("it.html"); } catch (e) {}
+  // a browser too old to read the app would show an empty page: it gets a message (written for old browsers on purpose)
+  window.addEventListener("load", function () {
+    if (typeof openDB === "function") return;
+    document.getElementById("top").style.display = "none";
+    document.getElementById("too-old").style.display = "block";
+  });
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -2184,6 +2190,18 @@
   /* Next stays inside the dock, so nothing scrolls into view around it */
   #foot.tabs .tab.tab-next { flex:1.25; margin:0 3px; border-radius:20px; color:#14121c; background:var(--c); }
   #foot.tabs .tab.tab-next svg { width:26px; height:26px; }
+  /* ------------------------------------------------------------ iPhones before iOS 16.2
+     They cannot mix colours: plain ones stand in for the tints above. */
+  @supports not (color:color-mix(in srgb, red 50%, blue)) {
+    #foot { background:var(--bg); }
+    .icobox, .badge, .day-tag, .grammar-rule-n, .g-tw, .guide-step-row .sic, .lvl, .k-old, .k-due, .step.now, .step-news.done, .step-news.won,
+    .song-cup, .line-points, .song-word-progress, .story-chip.used, .story-fixed b, .xtile.done, .sortmark, .course-tip { background:var(--surface2); }
+    .item.check-row, .gc-chip, .stile { background:var(--surface); }
+    .avatar { background:var(--c, var(--primary)); }
+    .quest.done { background:var(--c); opacity:.6; }
+    .day-tag { color:var(--c); }
+    .g-key { text-decoration-color:var(--gk); }
+  }
 </style>
 </head>
 <body>
@@ -2196,12 +2214,30 @@
   <button id="sound" type="button"></button>
 </div>
 
+<p id="too-old" style="display:none; margin:auto; padding:24px; max-width:420px; text-align:center">This browser is too old for Lessico. Update it (on an iPhone: Settings, General, Software Update) or open Lessico on another device.</p>
+
 <div id="main"></div>
 
 <div id="foot"></div>
 
 <script>
 "use strict";
+
+/* Lessico runs on iOS 15 and newer. Three things Safari has only since 15.4
+   are added here; patterns that look back (lookbehind) are never used, because
+   before iOS 16.4 a single one stops the whole page. */
+if (![].at) for (const kind of [Array, String, Object.getPrototypeOf(Uint8Array)])
+  Object.defineProperty(kind.prototype, "at", { configurable: true, writable: true, value(n) { const i = Math.trunc(n) || 0; return this[i < 0 ? this.length + i : i]; } });
+if (![].findLastIndex) Object.defineProperty(Array.prototype, "findLastIndex", { configurable: true, writable: true,
+  value(test) { for (let i = this.length - 1; i >= 0; i--) if (test(this[i], i, this)) return i; return -1; } });
+if (!Object.hasOwn) Object.hasOwn = (thing, key) => Object.prototype.hasOwnProperty.call(thing, key);
+/* The parts of a text, divided at `gap` where the text before it ends with `end`. */
+function splitAfter(text, end, gap = /\s+/gu) {
+  const parts = [];
+  let from = 0;
+  for (const m of text.matchAll(gap)) if (end.test(text.slice(from, m.index))) { parts.push(text.slice(from, m.index)); from = m.index + m[0].length; }
+  return [...parts, text.slice(from)];
+}
 
 const APP_LANG = "en";                     // the language the app itself speaks; "it" in the Italian page
 const DATE_LANG = APP_LANG === "en" ? undefined : APP_LANG;   // in English, dates as the phone writes them
@@ -6502,8 +6538,10 @@ function phrasesIn(text, lang) {
   if (!PHRASES[lang]) return [];
   const list = phraseList(lang), found = [];
   // "un po'" keeps its apostrophe; a closing quote after a longer word is not part of it
-  const words = [...text.matchAll(/\p{L}+(?:['’]\p{L}+)*(?:(?<=\b(?:po|be|va|di|fa|sta|da))['’])?/giu)].map(m => ({ at: m.index, end: m.index + m[0].length,
-    w: m[0].replace(/’/g, "'").toLocaleLowerCase(lang) }));
+  const words = [...text.matchAll(/\p{L}+(?:['’]\p{L}+)*['’]?/gu)].map(m => {
+    const open = /['’]$/.test(m[0]) && !/\b(?:po|be|va|di|fa|sta|da)$/iu.test(text.slice(0, m.index + m[0].length - 1)), w = open ? m[0].slice(0, -1) : m[0];
+    return { at: m.index, end: m.index + w.length, w: w.replace(/’/g, "'").toLocaleLowerCase(lang) };
+  });
   for (let i = 0; i < words.length; i++) for (const entry of [...(list.first.get(words[i].w) || []), ...list.begins]) {
     if (entry.unless?.has(words[i - 1]?.w)) continue;
     let k = i;
@@ -7870,7 +7908,7 @@ const NEAR_NOT_BEFORE = {
   run: /\bthe\s+$/i, second_: /./, play: /./, few: /\ba\s+$/i, may: /./, march: /\b(?:the|a|to)\s+$/i, first: NEAR_BARE, last: NEAR_BARE, smile: NEAR_THING, cry: NEAR_THING, laugh: NEAR_THING, good: /\bas\s+$/i, best: /\b(?:do|my|your|his|her|their|our)\s+$/i, better: /\b(?:get|feel|even)\s+$/i, find: /^$/, book: /\bto\s+$/i, head: /\bthe\s+$/i, hands: /./, hand: /./, years: /\b\w+\s+$/i, end: /./, middle: /./, beginning: /./, place: /\btak\w+\s+$/i,
   watch: /./, live: /^$/, time: /./, room: /\bliving\s+$/i, story: /^$/, walked: /^$/, mix: /\ba\s+$/i, cut: /\ba\s+$/i, wash: /\bthe\s+$/i, visit: /\b(?:a|the|to)\s+$/i, think: /\b(?:n't|not|do you)\s+$/i, know: /\b(?:n't|not|to|you|let me)\s+$/i, live_: /./,
 };
-const NEAR_NUMBERS = /(?<![\d:.,])\b(\d{1,4})\b(?![\d:.,]*\d|%|°|(?:st|nd|rd|th)\b|\s*[ap]\.?m\b|[–-])/g;
+const NEAR_NUMBERS = /\b(\d{1,4})\b(?![\d:.,]*\d|%|°|(?:st|nd|rd|th)\b|\s*[ap]\.?m\b|[–-])/g;
 // verbs whose plain form shows that I, you, we, they do something now
 const NEAR_VERBS = new Set(("be have do say go get make know think take see come want look use find give tell work call try ask need feel become leave put mean keep let begin help talk turn start show hear play run move like live believe hold bring " +
   "happen write sit stand lose pay meet learn understand watch follow stop speak read spend open walk buy win teach remember love wait send stay fall cut reach eat drink cook sleep arrive finish visit travel prefer hope hate wash clean close study listen sing dance swim drive wear wake enjoy miss forget choose add mix prepare order celebrate").split(" "));
@@ -7903,13 +7941,13 @@ function nearNot(text) {
    He and she are left alone, as Italian and Turkish often leave them open. */
 function nearWho(text) {
   const t = text.replace(/’/g, "'");
-  const m = /(?<![\w'])(I|we|they)('m|'re|'ll|'ve| am| are| was| were)?(?= [a-z]|,)/.exec(t.replace(/^(We|They)\b/, x => x.toLowerCase()));
+  const m = /(^|[^\w'])((I|we|they)('m|'re|'ll|'ve| am| are| was| were)?)(?= [a-z]|,)/.exec(t.replace(/^(We|They)\b/, x => x.toLowerCase()));
   if (!m || /\b(?:myself|ourselves|themselves|each other|let's)\b/i.test(t)) return null;
-  const [all, who, end = ""] = m, others = ["I", "we", "they"].filter(other => other !== who);
+  const [, before, all, who, end = ""] = m, others = ["I", "we", "they"].filter(other => other !== who);
   const be = { I: { "'m": "'m", "'re": "'m", " am": " am", " are": " am", " was": " was", " were": " was" },
     we: { "'m": "'re", "'re": "'re", " am": " are", " are": " are", " was": " were", " were": " were" } };
   be.they = be.we;
-  return { at: m.index, size: all.length, kind: "who", alts: others.map(other => other + (be[other][end] ?? end)) };
+  return { at: m.index + before.length, size: all.length, kind: "who", alts: others.map(other => other + (be[other][end] ?? end)) };
 }
 function nearSpots(text, things = []) {
   const index = nearWords(), spots = [], taken = [];
@@ -7943,6 +7981,7 @@ function nearSpots(text, things = []) {
     put({ at: m.index, size: m[0].length, kind: hit.kind, alts: hit.alts, opposite: hit.opposite });
   }
   for (const m of plain.matchAll(NEAR_NUMBERS)) {
+    if (/[\d:.,]/.test(plain[m.index - 1] || "")) continue;     // part of a price, a date or an hour
     const n = +m[1];
     if (n < 2 || (n > 200 && (n < 1000 || n > 2100))) continue;
     put({ at: m.index, size: m[1].length, kind: "number", alts: n > 1500 ? [n + 10, n - 10, n + 20] .map(String) : n > 20 ? [n + 10, n - 10, n + 20].map(String) : [n + 2, n + 5, Math.max(1, n - 1)].map(String) });
@@ -12581,7 +12620,7 @@ function sentencesWith(card, book, most = 4) {
     if (!forms.size) continue;
     for (const para of t.p) for (const [text, en] of para) {
       // several sentences kept as one: each on its own, when the English divides the same way
-      const parts = s => (s || "").split(/(?<=[.!?…]["”’»]?)\s+(?=[\p{Lu}"“‘«])/u), mine = parts(text), theirs = parts(en), apart = mine.length === theirs.length;
+      const parts = s => splitAfter(s || "", /[.!?…]["”’»]?$/, /\s+(?=[\p{Lu}"“‘«])/gu), mine = parts(text), theirs = parts(en), apart = mine.length === theirs.length;
       for (const [k, part] of (apart ? mine : [text]).entries()) {
         if (!(part.toLocaleLowerCase(book.lang).match(/\p{L}+(?:['’]\p{L}+)?/gu) || []).some(w => forms.has(w) || forms.has(w.replace(/^.*['’]/, "")))) continue;
         add({ it: part, en: apart ? theirs[k] : en, from: 3 }); found++;
@@ -13553,7 +13592,7 @@ function writeStory(story) {
 function ownNotes(kit, text) {
   if (!kit) return { notes: [], guesses: [] };
   const notes = [], guesses = new Map();
-  for (const sentence of text.replace(/\[[^\]]*\]/g, " ").split(/(?<=[.!?…]["”»]?)\s+|\n+/u).filter(s => s.trim())) {
+  for (const sentence of splitAfter(text.replace(/\[[^\]]*\]/g, " "), /[.!?…]["”»]?$/).flatMap(s => s.split(/\n+/)).filter(s => s.trim())) {
     const seen = sentenceNotes(kit, sentence);
     for (const note of seen.notes) if (!notes.some(other => other.say === note.say)) notes.push({ ...note, sentence });
     for (const word of seen.unknown) if (word.near.length) guesses.set(word.w, word.near);
@@ -17654,21 +17693,28 @@ function grammarWordKind(lexicon, word) {
    book is present" is here, not the present; a question mark is punctuation. */
 const GRAMMAR_KEYS = [
   ["part", String.raw`(?:past |present )?participles?|gerunds?|infinitives?|(?:(?:direct|indirect|reflexive|relative)[- ](?:object )?)?pronouns?`],
-  ["time", String.raw`(?<!\b(?:is|are|be|not|was|were) )present(?:[- ](?:continuous|progressive|indicative|tense|perfect))?(?:[- ]indicative)?|` +
-    String.raw`(?<!(?:half|quarter|minutes?|five|ten|twenty) )past(?![- ](?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|midnight|noon|\d))(?:[- ]tense)?|` +
+  ["time", String.raw`present(?:[- ](?:continuous|progressive|indicative|tense|perfect))?(?:[- ]indicative)?|` +
+    String.raw`past(?![- ](?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|midnight|noon|\d))(?:[- ]tense)?|` +
     String.raw`future(?:[- ]tense)?|aorist|imperfect|conditional|imperative|subjunctive|commands?`],
   ["neg", "negative|negation|negated"],
   ["aff", "affirmative|positive"],
   ["q", String.raw`(?:yes\/no |direct )?questions?(?: words?| particle)?(?! marks?\b)|interrogative`],
   ["person", String.raw`(?:first|second|third|1st|2nd|3rd)[- ]person(?:[- ](?:singular|plural))?|[123](?:sg|pl)|singular|plural|polite|formal|informal`]
 ];
-const GRAMMAR_KEY = new RegExp(String.raw`(?<![\p{L}\p{N}-])(?:` +
+const GRAMMAR_KEY = new RegExp("(?:" +
   GRAMMAR_KEYS.map(([kind, words]) => `(?<${kind}>${words})`).join("|") + String.raw`)(?![\p{L}\p{N}])`, "giu");
+// not inside a word; "is present" and "half past" are no times of a verb
+const grammarKeyFits = (before, { time }) => !/[\p{L}\p{N}-]$/u.test(before) &&
+  !(/^present/i.test(time) && /\b(?:is|are|be|not|was|were) $/iu.test(before)) && !(/^past/i.test(time) && /(?:half|quarter|minutes?|five|ten|twenty) $/iu.test(before));
 function grammarKeys(html) {
-  return html.replace(GRAMMAR_KEY, (match, ...rest) => {
-    const groups = rest.at(-1);
-    return `<span class="g-key k-${Object.keys(groups).find(kind => groups[kind] !== undefined)}">${match}</span>`;
-  });
+  let out = "", from = 0;
+  GRAMMAR_KEY.lastIndex = 0;
+  for (let m; (m = GRAMMAR_KEY.exec(html));) {
+    if (!grammarKeyFits(html.slice(0, m.index), m.groups)) { GRAMMAR_KEY.lastIndex = m.index + 1; continue; }
+    out += `${html.slice(from, m.index)}<span class="g-key k-${Object.keys(m.groups).find(kind => m.groups[kind] !== undefined)}">${m[0]}</span>`;
+    from = GRAMMAR_KEY.lastIndex;
+  }
+  return out + html.slice(from);
 }
 function grammarMarkWords(text, lexicon, { bad = false, pattern = false, keys = false } = {}) {
   const tokens = [...text.matchAll(GRAMMAR_TOKEN)].map(match => {
@@ -21053,7 +21099,7 @@ function exampleIn(t, lemma, lang) {
   const forms = Object.entries(t.words || {}).filter(([, l]) => l === lemma).map(([form]) => form)
     .sort((a, b) => b.length - a.length);
   for (const [text, en] of (t.p || []).flat()) {
-    const parts = String(text || "").split(/(?<=[.!?…])\s+/u);
+    const parts = splitAfter(String(text || ""), /[.!?…]$/);
     for (const part of parts) {
       const low = part.toLocaleLowerCase(lang || undefined);
       for (const form of forms) {
@@ -22485,10 +22531,47 @@ async function lockCopy(data, key) {
   for (let i = 0; i < all.length; i += 8192) text += String.fromCharCode(...all.subarray(i, i + 8192));
   return btoa(text);
 }
+/* The same as DecompressionStream("gzip"), for phones before iOS 16.4 (RFC 1951). */
+function unpack(zip) {
+  let at = 10, spare = 0, left = 0, out = new Uint8Array(zip.length * 6), size = 0;
+  if (zip[3] & 4) at += 2 + zip[at] + 256 * zip[at + 1];
+  for (const flag of [8, 16]) if (zip[3] & flag) while (zip[at++]);
+  if (zip[3] & 2) at += 2;
+  const bits = n => { while (left < n) { spare |= zip[at++] << left; left += 8; } const value = spare & ((1 << n) - 1); spare >>>= n; left -= n; return value; };
+  const put = (from, n) => { if (size + n > out.length) { const more = new Uint8Array((size + n) * 2); more.set(out); out = more; } for (let i = 0; i < n; i++) out[size++] = typeof from === "number" ? out[size - 1 - from] : from[i]; };
+  // a table of code lengths becomes counts per length and the signs in order
+  const table = lengths => { const count = new Uint16Array(16), next = new Uint16Array(17), signs = []; for (const n of lengths) count[n]++; count[0] = 0; for (let n = 1; n < 16; n++) next[n + 1] = next[n] + count[n]; lengths.forEach((n, sign) => { if (n) signs[next[n]++] = sign; }); return { count, signs }; };
+  const sign = ({ count, signs }) => { let code = 0, first = 0, index = 0; for (let n = 1; n < 16; n++) { code |= bits(1); if (code - count[n] < first) return signs[index + code - first]; index += count[n]; first = (first + count[n]) << 1; code <<= 1; } throw new Error("A damaged copy."); };
+  const LENGTH = [], FAR = [];
+  for (let i = 0, base = 3; i < 28; i++) { const extra = i < 8 ? 0 : (i >> 2) - 1; LENGTH.push([base, extra]); base += 1 << extra; }
+  LENGTH.push([258, 0]);
+  for (let i = 0, base = 1; i < 30; i++) { const extra = i < 4 ? 0 : (i >> 1) - 1; FAR.push([base, extra]); base += 1 << extra; }
+  for (let last = 0; !last;) {
+    last = bits(1);
+    const kind = bits(2);
+    if (!kind) { spare = left = 0; const n = zip[at] + 256 * zip[at + 1]; at += 4; put(zip.subarray(at, at + n), n); at += n; continue; }
+    if (kind === 3) throw new Error("A damaged copy.");
+    let words, far;
+    if (kind === 1) { words = table(Array.from({ length: 288 }, (_, i) => i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8)); far = table(Array(30).fill(5)); }
+    else {
+      const all = bits(5) + 257, fars = bits(5) + 1, n = bits(4) + 4, short = Array(19).fill(0), lengths = [];
+      for (let i = 0; i < n; i++) short[[16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15][i]] = bits(3);
+      const codes = table(short);
+      while (lengths.length < all + fars) { const one = sign(codes); if (one < 16) lengths.push(one); else { const same = one === 16 ? lengths[lengths.length - 1] : 0; for (let k = one === 16 ? 3 + bits(2) : one === 17 ? 3 + bits(3) : 11 + bits(7); k--;) lengths.push(same); } }
+      words = table(lengths.slice(0, all)); far = table(lengths.slice(all));
+    }
+    for (let one; (one = sign(words)) !== 256;) {
+      if (one < 256) { put([one], 1); continue; }
+      const [base, extra] = LENGTH[one - 257], n = base + bits(extra), [start, more] = FAR[sign(far)];
+      put(start + bits(more), n);
+    }
+  }
+  return out.subarray(0, size);
+}
 async function openCopy(text, key) {
   const all = Uint8Array.from(atob(text), sign => sign.charCodeAt(0));
   let bytes = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.subarray(1, 13) }, key, all.subarray(13)));
-  if (all[0]) bytes = await through(bytes, new DecompressionStream("gzip"));
+  if (all[0]) bytes = self.DecompressionStream ? await through(bytes, new DecompressionStream("gzip")) : unpack(bytes);
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
@@ -23846,6 +23929,8 @@ function englishNotes(text) {
     const t = words.map(w => w.toLowerCase()), line = part.toLowerCase(), question = /\?\s*$/.test(part), n = t.length;
     if (!n) continue;
     const has = re => re.test(line), at = re => line.match(re);
+    // the first place where the pattern fits and what stands before it is right too
+    const atAfter = (re, fits) => { const all = new RegExp(re.source, "g"); let m; while ((m = all.exec(line)) && !fits(line.slice(0, m.index), m)) all.lastIndex = m.index + 1; return m; };
     const longAgo = /\b(yesterday(?!')|ago|last (night|week|weekend|month|year|summer|winter|spring|autumn|monday|tuesday|wednesday|thursday|friday|saturday|sunday))\b/;
     const inPast = t.some(w => kit.base.has(w) || kit.regular.has(w) || /^(was|were|did|could|didn't|wasn't|weren't|couldn't|put|cost|hurt|read|cut|let)$/.test(w));
     // what follows an auxiliary is the plain verb
@@ -23943,7 +24028,7 @@ function englishNotes(text) {
     if ((m = at(/\ba ([aeio][a-z]+|hour|u(?:mbrella|ncle|gly|nhappy|nusual)[a-z]*)\b/)) && !/^(one|once|eu[a-z]+|on|and|in|is|as|are|or|of|at|if|it|all|am|an|i)$/.test(m[1]) && line[line.indexOf(m[0]) - 1] !== "'") note("an", `Before the sound of a vowel a becomes an: ${b("an " + m[1])}.`);
     if ((m = at(/\ban ([bcdfgjklmnpqrstvwxyz][a-z]+|h(?!our|onest|eir)[a-z]+|university|uniform|european|useful|euro|one)\b/))) note("an", `An is only before the sound of a vowel: ${b("a " + m[1])}.`);
     if ((m = at(/\bthe (my|your|his|her|our|their)\b (?!and\b|is\b)/))) note("themy", `No article before ${b(m[1])}: ${b(`${m[1]} ${line.slice(line.indexOf(m[0]) + m[0].length).split(/[^a-z]/)[0]}`)}.`);
-    if ((m = at(/\b(bigs|smalls|(?<!-)olds|youngs|beautifuls|nices|bads|talls|happys|happies|reds|blacks|whites|yellows|greys|browns|importants|differents|expensives|cheaps|interestings|news (?=shoes|cars|friends|books|clothes)|longs|funnys|tireds|dirtys|famouses|others (?=[a-z]+s\b))/)) ) note("adj", `An adjective never changes: ${b(m[1].trim().replace(/ies$/, "y").replace(/s$/, ""))}, also with many things.`);
+    if ((m = atAfter(/\b(bigs|smalls|olds|youngs|beautifuls|nices|bads|talls|happys|happies|reds|blacks|whites|yellows|greys|browns|importants|differents|expensives|cheaps|interestings|news (?=shoes|cars|friends|books|clothes)|longs|funnys|tireds|dirtys|famouses|others (?=[a-z]+s\b))/, (before, m) => m[1] !== "olds" || !/-$/.test(before)))) note("adj", `An adjective never changes: ${b(m[1].trim().replace(/ies$/, "y").replace(/s$/, ""))}, also with many things.`);
     if ((m = at(/\b(?:a|an) ([a-z]+) (big|small|red|blue|green|black|white|yellow|brown|beautiful|old|new|nice|expensive|cheap|young|important|interesting|famous|strange|italian|english|favourite|different|difficult|boring|funny)\b(?= (?:near|in|with|for|but|because|from|next|on|at)\b| and [a-z]+\b(?! [a-z])| *[.,!]|$)/)) && !kit.adjectives.has(m[1]) && !question && !/^(hundred|thousand|million|rather|couple|lot|little|bit|very|really|quite|few|year|years|so|too|more|number|light|dark|pretty|nice)$/.test(m[1]) && kit.known.has(m[1]) && !isBase(m[1]))
       note("order", `The adjective comes first: ${b(`a${/^[aeiou]/.test(m[2]) ? "n" : ""} ${m[2].replace(/^(italian|english)/, capital)} ${m[1]}`)}.`);
     if ((m = at(/\b(informations|advices|furnitures|homeworks|moneys|childs|childrens|mans|womans|womens|mens|peoples|foots|tooths|feets|luggages|breads)\b(?!')/)))
@@ -23953,7 +24038,7 @@ function englishNotes(text) {
     if ((m = at(/\b(much) (friends|people|books|things|cars|shops|children|hours|days|photos|songs|films|apples|eggs|brothers|sisters|languages|clothes|shoes|tourists|flowers)\b/))) note("much", `With things you can count it is ${b(`many ${m[2]}`)}.`);
     if ((m = at(/\b(many|a few) (money|water|time|milk|bread|sugar|work|homework|information|wine|coffee|tea|rice|meat|music|traffic|luggage)\b(?! [a-z]+s\b)/))) note("much", `With things you cannot count it is ${b(`much ${m[2]}`)} or ${b(`a lot of ${m[2]}`)}.`);
     if ((m = at(/(?:^|[,;:]|\b(?:and|but|because|so|that|if|when|where|many|some|young|old|italian|english|the|in [a-z]+) )\s*people (is|was|has|likes|goes|wants|works|speaks|lives|isn't|wasn't|doesn't|comes|knows|thinks|eats|drinks)\b/))) note("people", `People is more than one: ${b(`people ${{ is: "are", was: "were", has: "have", "isn't": "aren't", "wasn't": "weren't", "doesn't": "don't", goes: "go" }[m[1]] || m[1].slice(0, -1)}`)}.`);
-    if ((m = at(/\bthere(?:'s| is| was| isn't| wasn't) (two|three|four|five|six|seven|eight|nine|ten|many|some [a-z]+s\b(?<!ss|us)|a lot of [a-z]+s\b(?<!ss|us)|a lot of people|lots)\b/))) note("there", `More than one: ${b(/was/.test(m[0]) ? "there were" : "there are")}.`);
+    if ((m = at(/\bthere(?:'s| is| was| isn't| wasn't) (two|three|four|five|six|seven|eight|nine|ten|many|some (?![a-z]*(?:ss|us)\b)[a-z]+s\b|a lot of (?![a-z]*(?:ss|us)\b)[a-z]+s\b|a lot of people|lots)\b/))) note("there", `More than one: ${b(/was/.test(m[0]) ? "there were" : "there are")}.`);
     if ((m = at(/\bthere (are|were|aren't|weren't) (a|an|one) (?!lot|few|couple|hundred|thousand|million|group|number|dozen|great many|good)([a-z]+)\b(?!.*(?:,| and ))/))) note("there", `Only one: ${b(`${/were/.test(m[1]) ? "there was" : "there is"} ${m[2]} ${m[3]}`)}.`);
     if ((m = at(/(\bthis|^\s*that) (children|people|men|women|shoes|jeans|trousers|glasses|books|things|clothes|chairs|flowers|apples|keys|photos|days|friends|houses|cars)\b/))) note("these", `More than one: ${b(`${m[1].trim() === "this" ? "these" : "those"} ${m[2]}`)}.`);
     // ---- verbs and little words
@@ -23975,7 +24060,7 @@ function englishNotes(text) {
     if ((m = at(/\bdifferent (of|by)\b/))) note("sameas", `It is ${b("different from")}.`);
     if ((m = at(/\btoo (much|many) ([a-z]+)\b(?= *(?:[.,!?]|$)| (?:to|for|and|but|today|now|here|because|in)\b)/)) && kit.adjectives.has(m[2]) && !/^(light|cold|good|fat|sweet|orange|better)$/.test(m[2])) note("too", `Before an adjective too is enough: ${b("too " + m[2])}.`);
     if ((m = at(/\benough ([a-z]+)\b(?= *(?:[.,!?]|$)| (?:to|for|and|but)\b)/)) && kit.adjectives.has(m[1]) && !/^(light|cold|fat|sweet|orange|better)$/.test(m[1])) note("enough", `Enough comes after the adjective: ${b(m[1] + " enough")}.`);
-    if ((m = at(/\benough of ([a-z]+)\b(?<!\b(?:the|this|that|it|them|these|those|my|your|his|her|our|their|you|us|me|him|a))/))) note("enough", `After enough there is no of: ${b("enough " + m[1])}.`);
+    if ((m = at(/\benough of (?!(?:the|this|that|it|them|these|those|my|your|his|her|our|their|you|us|me|him|a)\b)([a-z]+)\b/))) note("enough", `After enough there is no of: ${b("enough " + m[1])}.`);
     if ((m = at(/\bdepends? (from|of|by|to)\b/))) note("depends", `It is ${b("it depends on")}: ${b("It depends on the weather")}.`);
     if (has(/\b(?:long|short|black|blond|brown|curly|dark) hairs\b|\b(?:my|your|his|her) hairs (?:is|are)\b/)) note("hair", `All the hair together has no s: ${b("She has long hair")}.`);
     // ---- what will happen
@@ -24052,7 +24137,7 @@ function englishNotes(text) {
     if ((m = at(/\bpolice (is|was|has|comes|isn't|wasn't|doesn't)\b/))) note("police", `The police are more than one: ${b(`the police ${{ is: "are", was: "were", has: "have", comes: "come", "isn't": "aren't", "wasn't": "weren't", "doesn't": "don't" }[m[1]]}`)}.`);
     if ((m = at(/\b(?:an|a|one|two|three) (?:good |useful |big |heavy |small |important |new )?(advice|luggage|information)\b(?= *(?:[.,!?]|$)| (?:for|about|to|and|from|that|in|on|because|but)\b)/))) note("mass", `${b(capital(m[1]))} cannot be counted: ${b("some " + m[1])}.`);
     if ((m = at(/\b(i'm|i am|i was|he's|he is|she's|she is) (?:a |the )?(headache|sore throat|stomach ache|toothache|temperature|cough)\b/)) || (m = at(/\b(i'm|i am|i was|he's|he is|she's|she is) a (cold)\b(?= *(?:[.,!?]|$)| (?:and|but|because|so|today)\b)/))) note("haveill", `What hurts goes with the verb to have: ${b(`${SUBJECTS[m[1].match(/^[a-z]+/)[0]]} ${/was/.test(m[1]) ? "had" : /^i/.test(m[1]) ? "have" : "has"} a ${m[2]}`)}.`);
-    if (has(/(?<!\b(?:i|we|they|you|he|she)) (?:is|are|was|were) broke\b(?! (?:down|and)\b)/)) note("broken", `The adjective is ${b("broken")}: ${b("My phone is broken")}.`);
+    if (atAfter(/ (?:is|are|was|were) broke\b(?! (?:down|and)\b)/, before => !/\b(?:i|we|they|you|he|she)$/.test(before))) note("broken", `The adjective is ${b("broken")}: ${b("My phone is broken")}.`);
     if ((m = at(/\b(say|says|said) (me|him|us|them) (?!(?:and|or)\b)/))) note("told", `With a person it is tell: ${b(`${{ say: "tell", says: "tells", said: "told" }[m[1]]} ${m[2]}…`)}`);
     if ((m = at(/\b(listen|listens|listening|listened) (?!to\b|carefully\b|again\b|and\b|for\b|very\b|with\b|in\b|at\b|now\b|but\b|when\b|then\b|because\b|every\b|or\b|well\b|once\b|first\b|closely\b|practice\b|[a-z]+ly\b|from\b|outside\b|out\b)([a-z]+)/)) && !/^\s*listen,/.test(line)) note("listen", `Listen always takes to: ${b(`${m[1]} to ${m[2]}`)}.`);
     if ((m = at(/\b(go|goes|went|going|come|comes|came) (?:to|at|in) home\b/))) note("home", `Before home there is nothing: ${b(`${m[1]} home`)}.`);
@@ -24091,7 +24176,7 @@ function englishNotes(text) {
     if (has(/\bthere (are|were|aren't) (much|no (?:milk|bread|money|water|time))\b/)) note("there", `With things you cannot count it is ${b("there is")}: ${b("There is a lot of traffic")}.`);
     if ((m = at(/\bmy (mother|father|sister|brother|husband|wife|son|daughter|friend|parents|children|friends) (he|she|they) (is|are|has|have|was|were|works|lives|likes)\b/))) note("twosub", `One subject is enough: ${b(`my ${m[1]} ${m[3]}`)}.`);
     if ((m = at(/\b(want|wants|wanted) that (i|you|he|she|we|they)\b/))) note("wantthat", `After want there is no “that”: ${b(`${m[1]} ${{ i: "me", he: "him", she: "her", we: "us", they: "them" }[m[2]] || m[2]} to…`)}`);
-    if (has(/(?<!\b(?:is|are|was|were|be|been) )\btold (that|to)\b/)) note("told", `Told takes the person, without to: ${b("She told me that…")} Without the person it is said: ${b("She said that…")}`);
+    if (atAfter(/\btold (that|to)\b/, before => !/\b(?:is|are|was|were|be|been) $/.test(before))) note("told", `Told takes the person, without to: ${b("She told me that…")} Without the person it is said: ${b("She said that…")}`);
     if ((m = at(/\b(?:go|goes|went|come|comes|came|travel|travels|travelled|arrive|arrived|going)\b[^,]* with (?:the |my )?(bus|train|plane|metro|underground|taxi|tram|bike)\b/))) note("bybus", `Without the article and with by: ${b(`by ${m[1]}`)}.`);
     if ((m = at(/\b(was|were) (go|live|sleep|work|play|study|wait|stay|eat|watch|think|know|want|buy|see|talk|walk|drive|listen|wash|speak|write|dance|call|run|cook|drink|rain|snow)\b(?! (?:who|in the restaurant))/)) && !question && !/\bthere (was|were)\b/.test(line)) note("two", /^(know|want|see)$/.test(m[2]) ? `One verb is enough: ${b(kit.past.get(m[2]) || kit.ed(m[2]))}.` : `Say ${b(kit.past.get(m[2]) || kit.ed(m[2]))}, or ${b(`${m[1]} ${kit.ing(m[2])}`)} if it was going on at that moment.`);
     // ---- I have seen: the third form, and always with have
@@ -24240,7 +24325,7 @@ function englishNotes(text) {
     else if ((m = at(/\b(i|you|we|they|he|she) (?:really )?(enjoy|enjoyed) (?:a lot|very much|so much)\b *(?=[.,!?]|$|(?:at|in|with|yesterday|last|there|here)\b)/))) note("self", `Divertirsi is ${b("enjoy yourself")}: ${b(`${SUBJECTS[m[1]]} ${m[2]} ${SELF[m[1]]}`)}.`);
     if ((m = at(/\b(live|lives|lived|living|do it|did it|do that|did that|make it|made it|travel|travels|travelled|go|goes|went|come|came|eat|eats|ate) by (me|you|him|her|us|them)\b *(?=[.,!?]|$|(?:and|but|because)\b)/))) note("self", `Da solo is ${b("by myself")}: ${b(`by ${SELF[m[2]]}`)}.`);
     if ((m = at(/\b(my|your|her|him|his|our|them|their) sel(?:f|ves|fs)\b/)) || (m = at(/\b(his)self\b/)) || (m = at(/\b(their)sel(?:f|ves)\b/)) || (m = at(/\b(them)self\b/)) || (m = at(/\b(our)self\b/))) note("selfword", `Written as one word: ${b(SELF[m[1]])}.`);
-    if ((m = at(/\b(get|gets|got|wake|wakes|woke) (?:up )?(?:myself|me|himself|herself|ourselves|us|themselves) ?(?:up)?\b(?! (?:a|an|the|some|something)\b)/)) && /\bup\b/.test(m[0]) && !/^(wake|wakes|woke) (?:me|us) up/.test(m[0]) || (m = at(/\b(remember|remembers|relax|relaxed|(?<!the )rest|rested|wake|woke) (?:up )?(?:myself|himself|herself|ourselves|themselves|yourself)\b/))) note("noself", `Here English has no myself: ${b(/^(get|gets|got|wake|wakes|woke)/.test(m[1]) ? `I ${m[1].replace(/s$/, "")} up` : m[1])}.`);
+    if ((m = at(/\b(get|gets|got|wake|wakes|woke) (?:up )?(?:myself|me|himself|herself|ourselves|us|themselves) ?(?:up)?\b(?! (?:a|an|the|some|something)\b)/)) && /\bup\b/.test(m[0]) && !/^(wake|wakes|woke) (?:me|us) up/.test(m[0]) || (m = atAfter(/\b(remember|remembers|relax|relaxed|rest|rested|wake|woke) (?:up )?(?:myself|himself|herself|ourselves|themselves|yourself)\b/, (before, m) => m[1] !== "rest" || !/the $/.test(before)))) note("noself", `Here English has no myself: ${b(/^(get|gets|got|wake|wakes|woke)/.test(m[1]) ? `I ${m[1].replace(/s$/, "")} up` : m[1])}.`);
     // ---- my head hurts
     const BODY = "head|knee|knees|leg|legs|arm|arms|hand|hands|foot|feet|finger|fingers|neck|shoulder|shoulders|back|stomach|tooth|teeth|eye|eyes|ear|ears|nose|throat|heart|hair|face|skin";
     if ((m = at(new RegExp(`\\b(?:it )?hurts? (?:me|to me) (?:the|my|a) (${BODY})\\b`))) || (m = at(new RegExp(`\\bme hurts? (?:the|my) (${BODY})\\b`))) || (m = at(new RegExp(`\\bto me hurts? (?:the|my) (${BODY})\\b`)))) note("hurts", `The part of the body comes first: ${b(`my ${m[1]} ${/^(feet|teeth|hair)$|[^s]s$/.test(m[1]) && m[1] !== "hair" ? "hurt" : "hurts"}`)}.`);

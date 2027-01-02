@@ -868,6 +868,7 @@
   .verb-row { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 9px; }
   .verb-row i { font-style:normal; color:var(--muted); }
   .verb-row b { color:var(--primary-text); }
+  .past-of .verb-row { justify-content:center; margin-top:6px; color:var(--text); }
   .saying-quiet { display:block; margin:10px auto 0; }
   .coach { padding-top:26px; text-align:center; }
   .coach.in-sheet { padding-top:0; }
@@ -22610,7 +22611,7 @@ async function courseFile(file) {
   }
 }
 async function loadTexts() {
-  const data = await courseFile("reading/english-from-zero.json?v=3");
+  const data = await courseFile("reading/english-from-zero.json?v=4");
   if (!data) return;
   for (const t of data.texts) {
     t.size = t.p.flat().reduce((n, [line]) => n + (line.match(WORD_RE) || []).length, 0);
@@ -22623,7 +22624,7 @@ async function loadTexts() {
 }
 async function loadCourse() {
   if (!course) {
-    const data = await courseFile("vocabulary/english-lessons.json?v=5");
+    const data = await courseFile("vocabulary/english-lessons.json?v=6");
     if (!data) throw new Error(`Non è stato possibile caricare le lezioni.`);
     for (const lesson of data.lessons) (lesson.parts ||= []).forEach((part, i) => part.forEach(item => { item.lesson = lesson.id; item.part = i; }));
     course = data;
@@ -22908,7 +22909,7 @@ function courseProgress() {
   const stats = el("div", "stats"), seconds = [...timeDays().values()].reduce((sum, time) => sum + secondsOf(time), 0);
   for (const [name, value, label, colour] of [
     ["words", state.cards.filter(card => card.stage).length, `parole incontrate`, "var(--a-words)"],
-    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 130}`, `lezioni fatte`, "var(--a-new)"],
+    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 150}`, `lezioni fatte`, "var(--a-new)"],
     ["grammar", Object.keys(guide().rules || {}).length, `regole viste`, "var(--a-use)"],
     ["read", Object.values(guide().texts || {}).filter(one => one.done).length, `testi letti`, "var(--a-reading)"],
     ["flame", streak(days), `giorni di fila`, "var(--warn)"],
@@ -23049,13 +23050,16 @@ function soundRow(item) {
   return row;
 }
 const hearCourse = text => { if (autoSay) say(text, main.querySelector(".sound"), { auto: true }); };
-// the verb that a past form belongs to
+// the verb that a past form or a third form belongs to; asked for, the form itself stays hidden
 const verbOf = item => item.from && course.verbs.find(([base]) => base === item.from);
-const pastOf = item => { const verb = verbOf(item); return verb ? el("div", "past-of", `Il passato di <b lang="en">${esc(verb[0])}</b> · ${esc(verb[2])}`) : null; };
+const pastOf = (item, asked) => {
+  const verb = verbOf(item), base = verb ? `<b lang="en">${esc(verb[0])}</b> · ${esc(verb[2])}` : "";
+  return !verb ? null : el("div", "past-of", item.third ? `La terza forma di ${base}<div class="verb-row" lang="en">${esc(verb[0])} <i>→</i> ${esc(verb[1])} <i>→</i> <b>${asked ? "…" : esc(item.w)}</b></div>` : `Il passato di ${base}`);
+};
 function courseMeet({ item }) {
   const face = faceCard([el("div", "prompt" + (item.w.length > 14 ? " long" : ""), esc(item.w)), soundRow(item), el("div", "meet-means", esc(item.it)), pastOf(item),
     item.ex ? el("div", "course-ex", `<b>${esc(item.ex)}</b><span>${esc(item.exIt)}</span>`) : null], "meet");
-  show([metaLine(item.from ? `Un nuovo passato` : /\s/.test(item.w) ? `Una frase nuova` : `Una parola nuova`), face, item.tip ? el("div", "course-tip", `${icon("info")}<span>${esc(item.tip)}</span>`) : null],
+  show([metaLine(item.third ? `Una nuova terza forma` : item.from ? `Un nuovo passato` : /\s/.test(item.w) ? `Una frase nuova` : `Una parola nuova`), face, item.tip ? el("div", "course-tip", `${icon("info")}<span>${esc(item.tip)}</span>`) : null],
     [button(`I suoni`, "ghost", soundSheet), nextStep()]);
   fitPage();
   hearCourse(courseSays(item));
@@ -23237,7 +23241,7 @@ function courseWrite(step) {
 function courseSpell(step) {
   const { item, card } = step, hint = makeHint(item.w);
   if (step.first) hint.more();
-  courseField({ answers: [item.w], label: `Scrivila in inglese`, hint, face: faceCard([el("div", "prompt" + (item.it.length > 14 ? " long" : ""), esc(item.it)), pastOf(item), el("div", "sound-row")], "compact course-ask"), end: right => {
+  courseField({ answers: [item.w], label: `Scrivila in inglese`, hint, face: faceCard([el("div", "prompt" + (item.it.length > 14 ? " long" : ""), esc(item.it)), pastOf(item, true), el("div", "sound-row")], "compact course-ask"), end: right => {
     playing.asked++; if (right) playing.right++;
     let note = "";
     if (card && !step.again) {
@@ -23533,43 +23537,51 @@ function courseSentences() {
 }
 
 /* ---- the verbs with a past of their own: met one group at a time, practised
-   whenever one likes. guide.verbs counts how often in a row each was right. */
-const verbOpen = ([, , , , , lesson]) => !!guide().lessons[lesson];
+   whenever one likes. guide.verbs counts how often in a row each was right,
+   the third form (see, saw, seen) under "see 3", where it is not the past. */
+const verbOpen = ([, , , , , lesson]) => !!guide().lessons[lesson], thirdOpen = verb => verbOpen(verb) && !!guide().lessons[verb[10]];
+const thirdOwn = verb => thirdOpen(verb) && verb[8] !== verb[1];
+const verbSure = verb => { const known = guide().verbs || {}; return known[verb[0]] >= 2 && (!thirdOwn(verb) || known[`${verb[0]} 3`] >= 2); };
 function courseVerbs() {
   chrome(false); helpNow = "";
   returnTo = courseVerbs;
-  const open = course.verbs.filter(verbOpen), later = course.verbs.filter(verb => !verbOpen(verb)), known = guide().verbs || {}, sure = open.filter(([base]) => known[base] >= 2).length;
+  const open = course.verbs.filter(verbOpen), later = course.verbs.filter(verb => !verbOpen(verb)), sure = open.filter(verbSure).length, three = open.some(thirdOpen);
   const list = el("div", "list sound-list"), next = el("div", "list");
-  for (const [base, past, it, sound, pastSound] of open) {
-    const row = listItem({ title: `<span class="verb-row" lang="en">${esc(base)} <i>→</i> <b>${esc(past)}</b></span>`, detail: `${esc(it)}<small class="sound-of">${esc(sound)} → ${esc(pastSound)}</small>`,
-      end: (known[base] >= 2 ? `<span class="verb-sure">${icon("check")}</span>` : "") + (speech ? `<span class="say">${icon("speaker")}</span>` : ""), onTap: () => say(`${base}, ${past}`, row.querySelector(".say")) });
+  for (const verb of open) {
+    const [base, past, it, sound, pastSound] = verb, forms = [past, ...(thirdOpen(verb) ? [verb[8]] : [])], sounds = [sound, pastSound, ...(thirdOpen(verb) ? [verb[9]] : [])];
+    const row = listItem({ title: `<span class="verb-row" lang="en">${esc(base)}${forms.map(form => ` <i>→</i> <b>${esc(form)}</b>`).join("")}</span>`, detail: `${esc(it)}<small class="sound-of">${sounds.map(esc).join(" → ")}</small>`,
+      end: (verbSure(verb) ? `<span class="verb-sure">${icon("check")}</span>` : "") + (speech ? `<span class="say">${icon("speaker")}</span>` : ""), onTap: () => say([base, ...forms].join(", "), row.querySelector(".say")) });
     list.appendChild(row);
   }
   for (const [base, , it, , , lesson] of later) next.appendChild(listItem({ title: esc(base), detail: `${esc(it)} · lezione ${lesson}`, end: icon("lock"), cls: "later" }));
-  show([pageHead(`I tuoi verbi`, `Questi verbi non prendono -ed: il loro passato è una parola a sé, uguale per tutte le persone. Toccane uno per ascoltarlo.`),
+  show([pageHead(`I tuoi verbi`, three ? `Questi verbi non prendono -ed. La seconda forma è il passato: I saw. La terza va con have: I have seen. Tocca un verbo per sentirlo.` : `Questi verbi non prendono -ed: il loro passato è una parola a sé, uguale per tutte le persone. Toccane uno per ascoltarlo.`),
     sure ? el("div", "muted use-way", `Quelli con la spunta li hai indovinati due volte di fila: ${sure} su ${open.length}.`) : null, list, later.length ? sectionHead(`I prossimi`) : null, later.length ? next : null],
     [button(`Indietro`, "back", lessonsScreen), button(`Esercitati`, "primary grow", playVerbs)]);
 }
-/* Eight verbs, the weak ones first: the past to tap in a sentence, then three to write. */
+/* Eight verbs, the weak ones first: the past or the third form to tap in a
+   sentence, then three to write. A verb comes once, with its weaker form. */
 function playVerbs() {
   const known = guide().verbs || {}, open = course.verbs.filter(verbOpen), kit = readEnglishKit();
-  const pick = shuffle(open).sort((a, b) => (known[a[0]] || 0) - (known[b[0]] || 0)).slice(0, 8);
-  const gapOf = ([base, past, , , , , ex, exIt]) => {
-    const at = ex.search(new RegExp(`\\b(${past.split(", ").join("|")})\\b`)), form = ex.slice(at).match(/^(was|were)\b/)?.[0] || past;
+  const all = open.flatMap(verb => [{ verb, key: verb[0] }, ...(thirdOwn(verb) ? [{ verb, key: `${verb[0]} 3`, third: true }] : [])]), pick = [];
+  for (const one of shuffle(all).sort((a, b) => (known[a.key] || 0) - (known[b.key] || 0))) if (pick.length < 8 && !pick.some(x => x.verb === one.verb)) pick.push(one);
+  const gapOf = ({ verb, third }) => {
+    const [base, past] = verb, [ex, exIt] = third ? verb.slice(11) : verb.slice(6);
+    const at = ex.search(new RegExp(`\\b(${(third ? verb[8] : past).split(", ").join("|")})\\b`)), form = third ? verb[8] : ex.slice(at).match(/^(was|were)\b/)?.[0] || past;
     return { base, form, gap: { a: ex.slice(0, at), z: ex.slice(at + form.length), it: exIt } };
   };
   const mark = (base, right) => { const all = guide().verbs ||= {}; all[base] = right ? Math.min(3, (all[base] || 0) + 1) : 0; };
-  const taps = shuffle(pick).map(verb => {
-    const { base, form, gap } = gapOf(verb), end = base.replace(/^\S+/, ""), first = base.split(" ")[0], same = form === base;
-    const like = open.filter(one => one !== verb && one[1] !== form && !one[1].includes(",") && one[1].includes(" ") === form.includes(" ")).sort((a, b) => ratio(form, b[1]) - ratio(form, a[1]))[0]?.[1];
-    const wrong = base === "be" ? [form === "was" ? "were" : "was", "am", "be"] : base === "can" ? ["can", "canned", "coulded"] : [kit.ed(first) + end, same ? kit.s(first) + end : base, same ? kit.ing(first) + end : like || kit.s(first) + end];
-    return { kind: "gap", gap: { ...gap, o: [form, ...wrong] }, mark: right => mark(base, right) };
+  const taps = shuffle(pick).map(one => {
+    const { base, form, gap } = gapOf(one), { verb, key, third } = one, end = base.replace(/^\S+/, ""), first = base.split(" ")[0], same = form === base;
+    const other = third ? verb[1] : thirdOwn(verb) ? verb[8] : "";
+    const like = other && other !== base ? other : open.filter(one => one !== verb && one[1] !== form && !one[1].includes(",") && one[1].includes(" ") === form.includes(" ")).sort((a, b) => ratio(form, b[1]) - ratio(form, a[1]))[0]?.[1];
+    const wrong = third ? [...new Set([...(base === "be" ? ["was", "be", "being"] : []), verb[1], base, kit.ed(first) + end, kit.ing(first) + end, kit.s(first) + end])].filter(word => word !== form).slice(0, 3) : base === "be" ? [form === "was" ? "were" : "was", "am", "be"] : base === "can" ? ["can", "canned", "coulded"] : [kit.ed(first) + end, same ? kit.s(first) + end : base, same ? kit.ing(first) + end : like || kit.s(first) + end];
+    return { kind: "gap", gap: { ...gap, o: [form, ...wrong] }, mark: right => mark(key, right) };
   });
-  const writes = writesWords() ? shuffle(pick.filter(([base]) => !["be", "can"].includes(base))).slice(0, 3).map(verb => { const { base, form, gap } = gapOf(verb); return { kind: "write", gap: { ...gap, w: [form], ask: `${base}, al passato` }, mark: right => mark(base, right) }; }) : [];
+  const writes = writesWords() ? shuffle(pick.filter(({ key }) => !["be", "can"].includes(key))).slice(0, 3).map(one => { const { base, form, gap } = gapOf(one); return { kind: "write", gap: { ...gap, w: [form], ask: one.third ? `${base}, la terza forma` : `${base}, al passato` }, mark: right => mark(one.key, right) }; }) : [];
   studying("grammar");
   playCourse({ steps: [...taps, ...writes], title: `I tuoi verbi`, back: courseVerbs, end: () => {
     const lost = [...taps, ...writes].filter(step => step.missed).length;
-    playedWell(lost ? `${howMany(lost, `passato è ancora da ripassare`, `passati sono ancora da ripassare`)}. La prossima volta si comincia da lì.` : `Li sapevi tutti.`, courseVerbs);
+    playedWell(lost ? `${howMany(lost, `verbo è ancora da ripassare`, `verbi sono ancora da ripassare`)}. La prossima volta si comincia da lì.` : `Li sapevi tutti.`, courseVerbs);
   } });
 }
 
@@ -23590,6 +23602,11 @@ function readEnglishKit() {
   for (const [form, verb] of Object.entries({ was: "be", were: "be", flew: "fly", chose: "choose", won: "win", taught: "teach", caught: "catch", began: "begin", built: "build", kept: "keep", sat: "sit", stood: "stand", rode: "ride", rang: "ring", woke: "wake", stole: "steal", got: "get", drew: "draw", meant: "mean" })) {
     base.set(form, verb); known.add(form); if (verb !== "be") past.set(verb, form);
   }
+  // seen, and the verb it belongs to
+  const part = new Map(course.verbs.filter(verb => verb[8] && !/[ ,]/.test(verb[0] + verb[8])).map(verb => [verb[0], verb[8]]));
+  for (const [verb, form] of Object.entries({ ride: "ridden", get: "got", draw: "drawn", wake: "woken" })) part.set(verb, form);
+  const partOf = new Map([...part].map(([verb, form]) => [form, verb]));
+  for (const form of partOf.keys()) known.add(form);
   const s = verb => ({ have: "has", do: "does", go: "goes", be: "is" })[verb] || (/(s|sh|ch|x|z|o)$/.test(verb) ? verb + "es" : /[^aeiou]y$/.test(verb) ? verb.slice(0, -1) + "ies" : verb + "s");
   const third = new Map([...verbs].map(verb => [s(verb), verb])), double = /^(stop|slip|run|swim|get|put|sit|cut|shop|forget|begin|plan|win)$/;
   const ing = verb => double.test(verb) ? verb + verb.at(-1) + "ing" : /ie$/.test(verb) ? verb.slice(0, -2) + "ying" : /[^e]e$/.test(verb) && verb !== "be" ? verb.slice(0, -1) + "ing" : verb + "ing";
@@ -23608,7 +23625,7 @@ function readEnglishKit() {
   }
   for (const [w, a, z] of [["good", "better", "best"], ["bad", "worse", "worst"]]) { more.set(a, w); most.set(z, w); grown[w] = [a, z]; }
   for (const w of [...more.keys(), ...most.keys()]) known.add(w);
-  return englishKit = { more, most, grown, verbs, known, past, base, third, going, regular, wrongPast, s, ing, ed, pure: set("pure"), adjectives: set("adjectives"), jobs: set("jobs"), things: set("things"), people: set("people"), mass: set("mass") };
+  return englishKit = { part, partOf, more, most, grown, verbs, known, past, base, third, going, regular, wrongPast, s, ing, ed, pure: set("pure"), adjectives: set("adjectives"), jobs: set("jobs"), things: set("things"), people: set("people"), mass: set("mass") };
 }
 const SUBJECTS = { i: "I", you: "you", he: "he", she: "she", it: "it", we: "we", they: "they" };
 function englishNotes(text) {
@@ -23616,7 +23633,11 @@ function englishNotes(text) {
   const note = (id, say, kind = "fix") => { if (!had.has(id)) { had.add(id); notes.push({ id, kind, say }); } };
   const b = value => `<b lang="en">${esc(value)}</b>`;
   const plain = text.replace(/[‘’ʼ`´]/g, "'").replace(/\s+/g, " ").trim();
-  const isBase = w => kit.verbs.has(w), formOf = w => kit.base.get(w) || kit.third.get(w) || kit.going.get(w) || kit.regular.get(w);
+  const isBase = w => kit.verbs.has(w), formOf = w => kit.base.get(w) || kit.third.get(w) || kit.going.get(w) || kit.regular.get(w) || kit.partOf.get(w);
+  // seen, lived; and whether a word is one
+  const partFor = verb => kit.part.get(verb) || kit.past.get(verb) || kit.ed(verb), isPart = w => kit.partOf.has(w) || kit.regular.has(w) || kit.base.has(w) && partFor(kit.base.get(w)) === w;
+  const metPerfect = !!guide().lessons[131], adverbs = "(?:(?:never|ever|just|already|always|also|only|not|really|probably|finally) )*";
+  const haveOf = who => /^(i|you|we|they)$/i.test(who) ? "have" : "has", nameOf = who => SUBJECTS[who] || who;
   const before = /^(always|usually|often|sometimes|never|also|really|only|then|still|just|already|ever|soon|even|now|finally|suddenly|almost)$/;
   const aux = /^(do|does|did|can|could|will|would|must|should|don't|doesn't|didn't|can't|cannot|couldn't|won't|wouldn't|shouldn't|mustn't|shall|may|might)$/, modal = /^(shall|may|might|can|could|will|would|must|should|can't|cannot|couldn't|won't|wouldn't|shouldn't|mustn't)$/;
   const isBe = /^(am|is|are|was|were|isn't|aren't|wasn't|weren't)$/, det = /^(my|your|his|her|our|their|the|this|that)$/, ask = /^(where|when|what|why|how|who|which)$/;
@@ -23841,7 +23862,7 @@ function englishNotes(text) {
     if ((m = at(/\b(go|goes|went|going|came|come) in (rome|milan|london|paris|naples|florence|venice|turin|italy|england|france|spain|germany|america|sicily|sardinia)\b/))) note("goto", `Per andare in un posto si usa to: ${b(`${m[1]} to ${capital(m[2])}`)}.`);
     if ((m = at(/\b(arrive|arrives|arrived|arriving) to ([a-z]+)/)) && !isBase(m[2].replace(/^work$/, ""))) note("arrive", `Si dice ${b(`${m[1]} at`)} con un luogo, ${b(`${m[1]} in`)} con una città. Mai to.`);
     if ((m = at(/\b(want|wants|wanted|need|needs|'d like|would like|have got|has got|going) (go|buy|eat|see|learn|speak|come|be|have|make|do|take|visit|meet|find|give|tell|know|send|pay|leave|become|write|read|live|stay|travel|play)\b/)) && !(m[1] === "going" && !has(/\b(am|'m|is|'s|are|'re) going /))) note("to", `Fra i due verbi ci vuole to: ${b(`${m[1]} to ${m[2]}`)}.`);
-    if ((m = at(/\b(?:going|want|wants|need|needs|like|have|has) to ([a-z]+(?:s|ed|ing))\b/)) && formOf(m[1]) && !isBase(m[1]) && !kit.adjectives.has(m[1]) && !/^(things|shopping|swimming|dancing|running|drinks|plans|visits|walks|meetings|evenings|paintings)$/.test(m[1])) note("to2", `Dopo to il verbo resta semplice: ${b("to " + formOf(m[1]))}.`);
+    if ((m = at(/\b(?:going|want|wants|need|needs|like|have|has|had) to ([a-z]+(?:s|ed|ing))\b/)) && formOf(m[1]) && !isBase(m[1]) && !kit.adjectives.has(m[1]) && !/^(things|shopping|swimming|dancing|running|drinks|plans|visits|walks|meetings|evenings|paintings)$/.test(m[1])) note("to2", `Dopo to il verbo resta semplice: ${b("to " + formOf(m[1]))}.`);
     else if ((m = at(/\b(?:going|want|wants|wanted|need|needs|like|have|has|had) to (went|bought|ate|saw|had|came|took|did|made|became|got|slept|met|gave|found|spoke|wrote|was)\b/))) note("to2", `Dopo to il verbo resta semplice: ${b("to " + (m[1] === "was" ? "be" : kit.base.get(m[1])))}.`);
     if ((m = at(/\b(?:in|at|the) (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b(?! (?:before|after|morning market))/)) && !/\bthe\b/.test(m[0])) note("day", `Con i giorni si usa on: ${b("on " + capital(m[1]))}.`);
     if ((m = at(/\b(?:on|at) (january|february|march|april|may|june|july|august|september|october|november|december|summer|winter|spring|autumn)\b(?! \d| (?:nights?|days?|mornings?|evenings?|afternoons?))/))) note("month", `Con i mesi e le stagioni si usa in: ${b(`in ${/^(summer|winter|spring|autumn)$/.test(m[1]) ? m[1] : capital(m[1])}`)}.`);
@@ -23849,9 +23870,12 @@ function englishNotes(text) {
     if ((m = at(/\b(?:in|on|to) (?:the )?((?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half past [a-z]+|\d\d?(?::\d\d)?) o'clock|half past [a-z]+)\b/)) && !/\bto\b/.test(m[0])) note("clock", `Con l’ora si usa at: ${b(`at ${m[1]}`)}.`);
     if (question && ask.test(t[0]) && t[0] !== "who") {
       let k = 1;
-      while (k < n && k < 3 && !SUBJECTS[t[k]] && !aux.test(t[k]) && !isBe.test(t[k])) k++;
+      while (k < n && k < 3 && !SUBJECTS[t[k]] && !aux.test(t[k]) && !isBe.test(t[k]) && !/^(have|has|haven't|hasn't)$/.test(t[k])) k++;
       if (SUBJECTS[t[k]] && !/'/.test(t[0]) && (isBase(t[k + 1] || "") || kit.third.has(t[k + 1]) || kit.base.has(t[k + 1])) && !(k > 1 && /^(that|if)$/.test(t[k - 1]))) {
-        const verb = kit.base.get(t[k + 1]) || kit.third.get(t[k + 1]) || t[k + 1], be = verb === "be", helper = kit.base.has(t[k + 1]) ? "did" : /^(he|she|it)$/.test(t[k]) ? "does" : "do";
+        const then = t.slice(k + 2).find(x => !before.test(x) && x !== "not");
+        const done = /^(have|has)$/.test(t[k + 1]) && isPart(then || "");
+        if (done) note("question", `Nella domanda il verbo va prima: ${b(`${capital([...t.slice(0, k), t[k + 1], SUBJECTS[t[k]], then].join(" "))}…?`)}`);
+        const verb = kit.base.get(t[k + 1]) || kit.third.get(t[k + 1]) || t[k + 1], be = done || verb === "be", helper = kit.base.has(t[k + 1]) ? "did" : /^(he|she|it)$/.test(t[k]) ? "does" : "do";
         if (!be) note("question", `Nella domanda serve ${b(helper)}: ${b(capital([...t.slice(0, k), helper, SUBJECTS[t[k]], verb].join(" ")) + "…?")}`);
       }
     }
@@ -23861,7 +23885,7 @@ function englishNotes(text) {
     if ((m = at(/\b(speak|speaks|study|studies|learn|learning|speaking) (italy|england|france|spain|germany)\b/))) note("country", `La lingua si chiama ${b({ italy: "Italian", england: "English", france: "French", spain: "Spanish", germany: "German" }[m[2]])}.`);
     if ((m = at(/\b(have|has|had|'ve got) (headache|temperature|car|dog|cat|brother|sister|house|job|boyfriend|girlfriend|problem|question)\b/))) note("article", `Davanti a una cosa sola serve a: ${b(`${m[1]} a ${m[2]}`)}.`);
     if ((m = at(/\b(i|you|we|they|he|she) ([a-z]+)(?: up)? (always|never|usually) [a-z]+/)) && !isBe.test(m[2]) && !aux.test(m[2]) && !/^(have|has|had)$/.test(m[2]) && (isBase(m[2]) || kit.third.has(m[2]))) note("often", `${b(capital(m[3]))} va prima del verbo: ${b(`${SUBJECTS[m[1]]} ${m[3]} ${m[2]}`)}.`);
-    if ((m = at(/\b(?:a|an) ([a-z]+) (very|really|so) ([a-z]+)\b/)) && !kit.adjectives.has(m[1]) && kit.adjectives.has(m[3]) && !question) note("order", `L’aggettivo va prima: ${b(`a ${m[2]} ${m[3]} ${m[1]}`)}.`);
+    if ((m = at(/\b(?:a|an) ([a-z]+) (very|really|so) ([a-z]+)\b/)) && !kit.adjectives.has(m[1]) && kit.adjectives.has(m[3]) && !question && !(m[2] === "so" && /\b(never|ever)\b/.test(line))) note("order", `L’aggettivo va prima: ${b(m[2] === "so" ? `such ${/^[aeiou]/.test(m[3]) ? "an" : "a"} ${m[3]} ${m[1]}` : `a ${m[2]} ${m[3]} ${m[1]}`)}.`);
     if (question && n > 2 && !commas.size && /^(you|he|she|they)$/.test(t[0]) && /^(like|want|live|work|speak|know|go|eat|drink|need|come|study|play|prefer|love)(e?s)?$/.test(t[1] || "")) note("question", `Nella domanda serve ${b(/^(he|she)$/.test(t[0]) ? "does" : "do")}: ${b(`${/^(he|she)$/.test(t[0]) ? "Does" : "Do"} ${t[0]} ${kit.third.get(t[1]) || t[1]}…?`)}`);
     if (has(/\bhow much (cost|costs)\b/)) note("question", `Nella domanda serve ${b("does")}: ${b("How much does it cost?")}`);
     if ((m = at(/\b(like|likes|love|loves|hate|hates) (swim|cook|run|read|sing|eat|write|speak|learn|listen|go|watch|play|buy|live|stay|meet|ride|paint|draw|stand|sit|make)\b/))) note("liking", `Dopo like, love e hate il verbo prende -ing oppure to: ${b(`${m[1]} ${kit.ing(m[2])}`)}, ${b(`${m[1]} to ${m[2]}`)}.`);
@@ -23872,10 +23896,99 @@ function englishNotes(text) {
     if (has(/(?<!\b(?:is|are|was|were|be|been) )\btold (that|to)\b/)) note("told", `Con told ci vuole la persona, senza to: ${b("She told me that…")} Se la persona non c’è, si usa said: ${b("She said that…")}`);
     if ((m = at(/\b(?:go|goes|went|come|comes|came|travel|travels|travelled|arrive|arrived|going)\b[^,]* with (?:the |my )?(bus|train|plane|metro|underground|taxi|tram|bike)\b/))) note("bybus", `Senza articolo e con by: ${b(`by ${m[1]}`)}.`);
     if ((m = at(/\b(was|were) (go|live|sleep|work|play|study|wait|stay|eat|watch|think|know|want|buy|see|talk|walk|drive|listen|wash|speak|write|dance|call|run|cook|drink|rain|snow)\b(?! (?:who|in the restaurant))/)) && !question && !/\bthere (was|were)\b/.test(line)) note("two", /^(know|want|see)$/.test(m[2]) ? `Basta un verbo: ${b(kit.past.get(m[2]) || kit.ed(m[2]))}.` : `Si dice ${b(kit.past.get(m[2]) || kit.ed(m[2]))}, oppure ${b(`${m[1]} ${kit.ing(m[2])}`)} se stava succedendo in quel momento.`);
+    // ---- I have seen: the third form, and always with have
+    const perfect = said => note("perfect", `La terza forma va con have: ${b(said)}.`);
+    if ((m = at(new RegExp(`\\b(i|you|we|they|he|she|it|who|(?:my|your|his|her|our|their) [a-z]+)(?: (have|has|haven't|hasn't)|('ve)) (${adverbs})([a-z]+)\\b`))) || question && (m = at(new RegExp(`^\\s*(?:[a-z]+ )?(have|has) (?:(i|you|we|they|he|she|it)|(?:my|your|his|her|our|their) [a-z]+) (${adverbs})()()([a-z]+)\\b`)))) {
+      const asked = m.length > 6, v = asked ? m[6] : m[5], adv = (asked ? m[3] : m[4]).trim(), no = /n't$/.test(m[2] || "");
+      const verb = kit.base.has(v) && !isPart(v) ? kit.base.get(v) : /^(was|were)$/.test(v) ? "be" : isBase(v) && partFor(v) !== v ? v : kit.third.get(v) || "";
+      // I have work, I have dinner: a thing one has
+      const after = line.slice(line.indexOf(m[0]) + m[0].length), thing = isBase(v) && !/^(go|see|eat|buy|speak|write|take|make|find|forget|lose|meet|arrive|finish|bring|give|be|know|learn|leave|say|tell|wear|choose|become|begin|grow|throw|sing|spend|feel|think|understand|hear|sell|send|pay|live|break|fall|steal|drive|eat|happen|discover|decide|climb|invite|travel)$/.test(v) && !(adv && !/^(also|only|always|really|not|probably)$/.test(adv)) && !(/^(work|live|study|stay|wait|play|visit)$/.test(v) && /^ (?:here|there|there|english|italian|for|rome|london|paris|milan)\b|^ (?:in|at|with) [^.?!]*\b(?:for|since)\b/.test(after));
+      if (verb && !thing && !/\b(?:do|does|did) (?:i|you|he|she|it|we|they) have\b/.test(line) && !kit.adjectives.has(v) && !(v === "to") && !(asked && !adv && m[2] === undefined && /^(work|plans?|help|dreams?)$/.test(v))) {
+        const lead = asked ? [capital(m[1]), nameOf(m[2] || "…"), adv] : [nameOf(m[1]), no ? m[2] : haveOf(m[1]), adv];
+        if (metPerfect || adv || asked || kit.base.has(v)) note("thirdform", `Dopo have ci vuole la terza forma: ${b([...lead, verb === "go" && /\b(?:once|twice|times?|ever|never)\b/.test(line) ? "been" : partFor(verb)].filter(Boolean).join(" "))}.`);
+      }
+    }
+    // he's went, she's saw
+    if ((m = at(/\b(i|you|he|she|it|we|they)'(?:s|ve|d)? (just |already |never )?(went|saw|ate|took|wrote|drove|gave|spoke|forgot|chose|fell|grew|flew|drank|sang|swam|began|wore|came|became|ran|did)\b/))) note("thirdform", `Dopo have ci vuole la terza forma: ${b(`${SUBJECTS[m[1]]} ${haveOf(m[1])} ${m[2] || ""}${partFor(kit.base.get(m[3]))}`)}.`);
+    // in English never to be: I have arrived
+    if ((m = at(new RegExp(`\\b((?:(?:my|your|his|her|our|their|the) )?[a-z]+?)(?:'(m|s|re)| (am|is|are|was|were|isn't|aren't|wasn't|weren't)) (${adverbs})(been|arrived|happened|disappeared|become|died|went|(?:gone|come) (?:to|in|out|from|back|home))\\b`))) && m[2] !== "s" && m[1] !== "that") {
+      const verb = formOf(m[5].split(" ")[0]) || m[5].split(" ")[0], rest = m[5].split(" ").slice(1).join(" ").replace(/^(to|in|out|from)$/, "$1…"), who = nameOf(m[1]), many = /^(are|were|aren't|weren't)$/.test(m[3] || "");
+      if (/^(was|were|wasn't|weren't)$/.test(m[3] || "")) note("behave", `Basta un verbo: ${b([who, kit.past.get(verb) || kit.ed(verb), rest].filter(Boolean).join(" "))}.`);
+      else note("behave", `In inglese si usa sempre have, mai «essere»: ${b([who, many || haveOf(m[1]) === "have" ? "have" : "has", m[4].trim(), partFor(verb), rest].filter(Boolean).join(" "))}.`);
+    } else if ((m = at(new RegExp(`\\b(?:(i)(?:'m| am)|(he|she) is|(we|they)(?:'re| are)) (${adverbs})(left|come|fallen|grown|gone|seen|eaten|slept|bought|lost|met|visited|worked|lived|travelled|forgotten)\\b(?! (?:by|[a-z]+ing|in the (?:wall|garden)))`)))) {
+      const who = m[1] || m[2] || m[3];
+      if (!(m[5] === "gone" && !m[1]) && !(m[5] === "lost")) note("behave", `In inglese si usa sempre have, mai «essere»: ${b([SUBJECTS[who], haveOf(who), m[4].trim(), m[5]].filter(Boolean).join(" "))}.`);
+    }
+    if ((m = at(/\b(he|she|it|(?:my|your|his|her|our|their) (?:brother|sister|mother|father|friend|son|daughter|husband|wife|boss|cousin|uncle|aunt|grandmother|grandfather)) haven't\b/))) note("hashave", `Con ${b(nameOf(m[1]))} si usa ${b("hasn't")}.`);
+    else if ((m = at(/\b(i|you|we|they) hasn't\b/))) note("hashave", `Con ${b(nameOf(m[1]))} si usa ${b("haven't")}.`);
+    if (question && (m = at(/^\s*(?:[a-z]+ )?(?:(have) (he|she|it)|(has) (i|you|we|they)) /))) note("hashave", `Con ${b(nameOf(m[2] || m[4]))} si usa ${b(m[1] ? "has" : "have")}.`);
+    if ((m = at(/\b(?:do|does|did) (i|you|he|she|it|we|they) (?:have )?(?:ever |never |already |just )?(been|seen|gone|eaten|done|taken|written|spoken|given|known|driven)\b/))) perfect(`${capital(haveOf(m[1]))} ${nameOf(m[1])} ever ${m[2]}…?`);
+    else if ((m = at(/\b(i|you|he|she|it|we|they) (?:don't|doesn't|didn't) (?:never |ever )?(been)\b/))) perfect(`${nameOf(m[1])} ${haveOf(m[1])}n't ${m[2]}`);
+    else if ((m = at(/(?:^|[,;] ?|\b(?:and|but|because) )\s*(i|you|he|she|it|we|they) (never |just |already )?(been|seen|gone|eaten|done|taken|written|spoken|given|known|driven)\b/)) && !question) perfect(`${nameOf(m[1])} ${haveOf(m[1])} ${m[2] || ""}${m[3]}`);
+    // ever, never, just, yet: which word, and where
+    if (!question && !/\b(?:first|second|last|only|that|best|worst|most|[a-z]+est|nobody|nothing|no one|if|n't|not)\b/.test(line) && (m = at(/\b(i|you|we|they|he|she)(?: have| has|'ve|'s) ever\b/))) note("ever", `In una risposta «mai» è never: ${b(`${SUBJECTS[m[1]]} ${haveOf(m[1])} never…`)}`);
+    if (question && (m = at(/^\s*(you|he|she|they|we) (have|has) (ever|already) ([a-z]+)\b/)) && isPart(m[4])) note("question", `Nella domanda il verbo va prima: ${b(`${capital(m[2])} ${m[1]} ${m[3]} ${m[4]}…?`)}`);
+    if (has(/\b(?:haven't|hasn't|have not|has not|don't|doesn't|didn't|isn't|can't|wasn't) (?:[a-z]+ )?never\b/)) note("twono", `In inglese basta un solo no: dopo not si usa ${b("ever")}.`);
+    if ((m = at(/\b(i|you|we|they|he|she|it) (never|just|already) (have|has) ([a-z]+)\b/)) && (isPart(m[4]) && !isBase(m[4]))) note("advplace", `${b(capital(m[2]))} va dopo have: ${b(`${SUBJECTS[m[1]]} ${m[3]} ${m[2]} ${m[4]}`)}.`);
+    else if ((m = at(/\b(i|you|we|they|he|she|it)(?: (?:have|has)|'ve) ([a-z]+) (never|ever|just(?! (?:one|a|the|two|for|in|at|like)\b))\b/)) && isPart(m[2])) note("advplace", `${b(capital(m[3]))} va dopo have: ${b(`${SUBJECTS[m[1]]} ${haveOf(m[1])} ${m[3]} ${m[2]}`)}.`);
+    if ((m = at(/\b(haven't|hasn't|have not|has not|didn't|isn't|aren't) (?:[a-z]+ )?already ([a-z]+)\b/)) && !question || (m = at(/\b(haven't|hasn't) (?:yet|still) ([a-z]+)\b/)) && isPart(m[2]) || (m = at(/\b(haven't|hasn't) ([a-z]+)\b[^.?!]* (?:already|still) *[.!?]*$/)) && isPart(m[2])) note("yet", `Con not si usa yet, alla fine: ${b("I haven't finished yet")}.`);
+    else if ((m = at(/\b(i|you|we|they|he|she|it)(?: (?:have|has)|'ve) yet ([a-z]+)\b/)) && isPart(m[2])) note("yet", `In una frase con il sì, «già» è already: ${b(`${SUBJECTS[m[1]]} ${haveOf(m[1])} already ${m[2]}`)}.`);
+    if ((m = at(/\b(am|'m|is|'s|are|'re|live|lives|work|works) yet (?=(?:in|at|with|here|there|a|the|my|very|too|[a-z]+ing)\b)/)) && !has(/n't|\bnot\b/)) note("still", `Se la cosa continua, «ancora» è still: ${b(/^(live|work)/.test(m[1]) ? `still ${m[1]}` : `${({ "'m": "I'm", "'s": "she's", "'re": "they're" })[m[1]] || m[1]} still`)}.`);
+    else if ((m = at(/\b(i|you|we|they|he|she) (live|lives|work|works|study|studies|play|plays|have|has|love|loves|want|wants) still\b/)) && !/^(have|has)$/.test(m[2])) note("still", `${b("Still")} va prima del verbo: ${b(`${SUBJECTS[m[1]]} still ${m[2]}`)}.`);
+    if ((m = at(/\b(?:i|you|we|they|he|she|it|[a-z]+) (?:don't|doesn't|didn't|do not|does not) (live|work|smoke|play|love|speak|study|go|come)(?: (?!any|once|no|some|one|two|three|much|many|than|and|but|because)[a-z]+){0,4} more *[.!?]*$/)) || (m = at(/\b(?:i|you|we|they|he|she) (?:don't|doesn't) more ([a-z]+)\b/)) || (m = at(/\b(?:don't|doesn't) (have) more (?:a|an|the|my)\b/)) || (m = at(/\b(?:don't|doesn't) (live|work|smoke|play|speak|study|go|come) more (?:in|at|with|here|there|to)\b/)) || (m = at(/\b(?:i|you|we|they|he|she) no more (live|work|smoke|play|love|speak|study|go|eat|drink|have)s?\b/))) note("anymore", `«Non… più» è not… any more, alla fine: ${b("I don't smoke any more")}.`);
+    // it's the first time I've seen it
+    if ((m = at(/\b(?:it's|it is|this is) (?:only |not )?(?:the|my) (first|second|third|last) time (?:that )?(i|you|we|they|he|she) (?:am |is |are |'m )?([a-z]+)\b/)) && (isBase(m[3]) || kit.third.has(m[3]) || kit.going.has(m[3])) && !/^(have|has|had)$/.test(m[3])) { const verb = kit.third.get(m[3]) || kit.going.get(m[3]) || m[3]; note("firsttime", `Dopo «è la prima volta che» ci vuole have: ${b(`the ${m[1]} time ${SUBJECTS[m[2]]} ${haveOf(m[2])} ${partFor(verb)}`)}.`); }
+    // ---- for ten years, since 2015
+    const LENGTH = "(?:(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|a|an|many|some|a few|\\d{1,2}) )+(?:years?|months?|weeks?|days?|hours?|minutes?)|a long time|a lot of time|years|months";
+    const FROM = "(?:19|20)\\d\\d|(?:last )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|january|february|march|april|may|june|july|august|september|october|november|december|yesterday|christmas|easter|then|last (?:year|month|week|summer|winter|spring|autumn|night)|(?:i|he|she|we|they) (?:was|were)";
+    const LASTING = "live|work|study|know|have|love|teach|learn|play|speak|like|want|am|is|are|be";
+    const now = at(new RegExp(`(?:^|[,;] ?|\\b(?:and|but|because|so) )\\s*(i|you|he|she|it|we|they|(?:my|your|his|her|our|their) [a-z]+)(?:'(m|re)|'(s)(?= (?:here|in|ill|married|my|a|an|at|sick|tired|[a-z]+ing)\\b)| (?:always |also |still )?(don't |doesn't )?(${LASTING}|lives|works|studies|knows|has|loves|teaches|learns|plays|speaks|likes|wants)) (?!to\\b)([^.?!,"“”]*?)\\b(since|from|for) (${LENGTH}|${FROM})\\b`));
+    if (now && !had.has("thirdform") && !/\b(?:every|each|usually|normally|often|sometimes|will|going|want to|have to|has to)\b/.test(line) && !(now[5] && /^(have|has)$/.test(now[5]) && isPart(now[6].trim().split(" ").find(w => !before.test(w)) || ""))) {
+      const [, who, , , , verbSaid, , word, time] = now, end = now.index + now[0].length - `${word} ${time}`.length, middle = part.slice(end - now[6].length, end), length = new RegExp(`^(?:${LENGTH})$`).test(time), being = !verbSaid || /^(am|is|are|be)$/.test(verbSaid);
+      const going = middle.trim().split(" ")[0], verb = being ? kit.going.get(going) || "be" : kit.third.get(verbSaid) || verbSaid, until = new RegExp(`from ${time}[^.?!]* (?:to|until|till)\\b`).test(line);
+      const long = /years?|months?|long time|lot of time/.test(time), rest = being && kit.going.has(going) ? "" : middle.trim().split(" ").slice(0, 2).join(" ");
+      if (!until && !(word === "from" && !length && !/^(?:19|20)/.test(time)) && (word !== "for" || !length && /^(?:19|20)/.test(time) || length && long && !/^(?:years|months)$/.test(time) && !(verb === "live" && !middle.trim()) && !(being && kit.going.has(going) && /^(?:a|one) /.test(time)) && !(being && verb === "be" && !/\b(?:married|friends|together|ill|an? [a-z]+)\b/.test(middle)))) note("lasting", `Per una cosa cominciata prima e che continua ci vuole have: ${b([nameOf(who), haveOf(who), partFor(verb), rest ? rest + (middle.trim().split(" ").length > 2 ? "…" : "") : "", length ? "for" : "since", (/\b(?:was|were)$/.test(time) ? time + "…" : time).replace(/^i\b/, "I").replace(/^(?:last )?[a-z]+day$|^[a-z]+$/, x => /day$|ary$|ber$|^(march|april|may|june|july|august)$/.test(x) && x !== "yesterday" ? x.replace(/[a-z]+$/, capital) : x)].filter(Boolean).join(" "))}.`);
+    }
+    if ((m = at(new RegExp(`\\b(i|you|he|she|it|we|they) (?:don't|doesn't|didn't) ([a-z]+) [^.?!,"“”]*?\\bsince (?:${LENGTH}|${FROM})\\b`))) && isBase(m[2])) note("lasting", `Per una cosa cominciata prima e che continua ci vuole have: ${b(`${SUBJECTS[m[1]]} ${haveOf(m[1])}n't ${partFor(m[2])}…`)}.`);
+    if (!had.has("lasting")) {
+      if ((m = at(new RegExp(`\\b(?:since|from) (${LENGTH})\\b(?! (?:ago|old|later|to|until)\\b)`))) && !/^(?:a|one) (?:day|minute)$/.test(m[1]) && !has(/\baway\b/)) note("forsince", `For dice quanto tempo, since dice da quando: ${b("for " + m[1])}.`);
+      else if ((m = at(new RegExp(`\\b(?:have|has|haven't|hasn't|'ve|'s) (?:been|lived|worked|known|had|studied|loved|learned|played) [^.?!]*\\bfor (${FROM})\\b`))) && !/^(?:may|last|yesterday|[a-z]+day)/.test(m[1]) && !has(/\bticket|party|appointment|plans?\b/)) note("forsince", `For dice quanto tempo, since dice da quando: ${b("since " + m[1].replace(/^i\b/, "I").replace(/^[a-z]+$/, capital))}.`);
+      else if ((m = at(/\b(?:have|has|'ve) (?:been|lived|worked|known|had|studied|loved|learned|played) [^.?!]*\bfrom ((?:19|20)\d\d|(?:january|february|march|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|i was)\b(?![^.?!]* (?:to|until)\b)/))) note("forsince", `For dice quanto tempo, since dice da quando: ${b("since " + m[1].replace(/^i\b/, "I").replace(/^[a-z]+$/, capital))}.`);
+    }
+    if ((m = at(/\b(?:from|since) how (?:long|much)(?: time)?\b|\bhow much time (?=(?:have|has|do|does|are|is) (?:you|he|she|they|we) (?:been|live|lived|work|worked|study|studied|know|known|here|in)\b)/))) note("howlong", `La domanda è ${b("How long have you lived here?")}`);
+    else if ((m = at(/\bhow long (?:do|does|are|is) (you|he|she|they|we|(?:your|his|her) [a-z]+) (live|living|work|working|study|studying|know|learn|learning|teach|married|been)\b/))) note("howlong", `La domanda è ${b(`How long ${haveOf(m[1])} ${nameOf(m[1])} ${m[2] === "married" ? "been married" : partFor(kit.going.get(m[2]) || (m[2] === "been" ? "be" : m[2]))}…?`)}`);
+    // been to London, gone home
+    if (!has(/\b(?:for|since|born|how long|interested|ill)\b/) && (m = at(/\b(?:have|has|haven't|hasn't|'ve)(?: (?:you|he|she|they|we|i|your [a-z]+))?(?: (?:never|ever|always|already|just))* been (?:in|at) (rome|milan|london|paris|naples|florence|venice|turin|italy|england|france|spain|germany|america|sicily|sardinia|scotland|new york|egypt|japan|greece)\b/))) note("beento", `Con i posti si dice been to: ${b(`I have been to ${m[1].replace(/\b[a-z]/g, x => x.toUpperCase())}`)}.`);
+    else if ((m = at(/\b(?:have you ever|i have never|i've never|we've never|we have never|i haven't) gone (to|in) ([a-z]+)\b/)) || (m = at(/\b(?:i|we)(?: have|'ve) gone (to|in) ([a-z]+)[^.?!]*\b(?:once|twice|times)\b/))) note("beento", `Se sei già tornato, si dice been: ${b("I have been to London twice")}.`);
+    // ---- what one had to do, and me too
+    if ((m = at(/\b(have|has|had) (?:must|musted)(?: to)? ([a-z]+)\b/)) && isBase(m[2])) note("haveto", `Si dice ${b(`${m[1]} to ${m[2]}`)}.`);
+    if ((m = at(/^\s*had (i|you|he|she|it|we|they) to ([a-z]+)\b/)) && isBase(m[2])) note("haveto", `Si dice ${b(`Did ${SUBJECTS[m[1]]} have to ${m[2]}…?`)}.`);
+    if ((m = at(/\b(i|you|he|she|it|we|they) had (go|wait|leave|take|pay|buy|call|wear|get|study|sell|change|choose|clean|cook|do|find|give|learn|make|speak|stay|stop|write)\b(?! (?:up )?(?:costs?|times?|stops?)\b)/))) note("to", `Fra i due verbi ci vuole to: ${b(`had to ${m[2]}`)}.`);
+    if ((m = at(/^\s*(?:and |yes,? |oh,? )?(?:also (?:me|i)|(?:me|i) also|i too)\b *(?=[.,!?]|$)/))) note("metoo", `«Anch’io» si dice ${b("Me too")}, e dopo una frase con il no ${b("Me neither")}.`);
+    else if (/^\s*me too\b *[.,!]/.test(line) && /(?:n't|\b(?:not|never|nobody))\b(?![^.?!]*\bbut\b)[^.?!]*[.!]["”»]?\s*$/.test(plain.slice(0, plain.indexOf(part)))) note("metoo", `«Neanch’io» si dice ${b("Me neither")}.`);
+    else if ((m = at(/^\s*(?:and |no,? )?(?:neither (?:me|i)|nor me|not (?:me|i) too|me not|me too not|also me (?:no|not)|(?:me|i) neither not)\b *(?=[.,!?]|$)/))) note("metoo", `«Neanch’io» si dice ${b("Me neither")}.`);
+    else if ((m = at(/\b(so|neither) (i|he|she|we|they) (do|does|did|am|is|are|have|has|can|was|were)\b *(?=[.,!?]|$)/))) note("metoo", `Dopo so e neither il verbo va davanti: ${b(`${capital(m[1])} ${m[3]} ${SUBJECTS[m[2]]}`)}.`);
+    // ---- friends and love, news and trips
+    if ((m = at(/\bwe (?:always |have |'ve |don't |never |often |still |all )*(love|help|know|known|knew|meet|see|saw|call|write to|understand|trust|hug|kiss|kissed|loved|helped|hate) us\b/))) note("eachother", `«Ci», cioè l’un l’altro, è each other: ${b(`we ${/known/.test(m[1]) ? "have " : ""}${m[1]} each other`)}.`);
+    if ((m = at(/\b(married|marry|marries) with (?!two|three|four|five|no|children|kids|one|an? (?:child|son|daughter|baby|kid|dog))([a-z]+)\b/))) note("marryto", `Si dice ${b(m[1] === "married" ? "married to" : m[1])}, senza with: ${b(m[1] === "married" ? `married to ${/^(me|him|her|an?|my|your|his)$/.test(m[2]) ? m[2] : capital(m[2])}` : `${m[1]} ${/^(me|him|her|an?|my|your|his)$/.test(m[2]) ? m[2] : capital(m[2])}`)}.`);
+    if (has(/\bin love (?:of|to|for|at)\b/)) note("inlove", `Si dice ${b("in love with")}: ${b("She fell in love with him")}.`);
+    if ((m = at(/\btrust (?:in|of|to|on) (me|you|him|her|us|them)\b/))) note("trust", `Trust non vuole nessuna parolina dopo: ${b(`trust ${m[1]}`)}.`);
+    if (has(/\b(?:make|makes|made|making|do|did) (?:a |an |the )?(?:friendship|amity)\b/)) note("makefriends", `«Fare amicizia» si dice ${b("make friends")}.`);
+    if ((m = at(/\b(?:make|makes|made|do|did|done) (?:a |an |the |this |many |some )?(?:[a-z]+ )?experiences?\b/))) note("experience", `Un’esperienza in inglese si «ha», non si «fa»: ${b("have an experience")}.`);
+    if (has(/\b(?:the|this|these|those|all) news (?:are|were|aren't|weren't)\b/) || has(/\ba (?:great |good |bad |big |beautiful |nice |new |terrible )?news\b(?! (?:paper|site|website|story|channel|program|programme|agency)\b)/) || has(/\b(?:two|three|many) news\b/)) note("news", `News finisce in -s, ma vuole is: ${b("The news is good")}, ${b("some news")}.`);
+    if ((m = at(/\b(apply|applies|applied|applying) (?:to|at|in) (?=(?:a|an|the|this|that|many|three|two|ten|some) (?:[a-z]+ )?(?:job|jobs|work|position|positions)\b)/))) note("applyfor", `Si dice ${b("apply for")}: ${b(`${m[1]} for a job`)}.`);
+    if ((m = at(/\b(go|goes|went|gone|going) (?:in|to|on) (?:the )?(?:pension|retirement)\b/))) note("retire", `«Andare in pensione» è un verbo solo: ${b("retire")}.`);
+    if ((m = at(/\b(lost) (?:myself|me|ourselves|us|himself|herself|themselves)\b/))) note("getlost", `«Perdersi» si dice ${b("get lost")}: ${b("We got lost")}.`);
+    if ((m = at(/\b(make|makes|made|making|prepare|prepared|do|did) (?:the |my |our |your |a )?(?:suitcases?|luggage|baggage|bags)\b/)) && !/^(prepare|prepared)/.test(m[1])) note("pack", `«Fare la valigia» è un verbo solo: ${b("pack")}.`);
+    if ((m = at(/\b(two|three|four|five|six|seven|ten|many|how many) time\b(?! (?:zones?|tables?|slots?)\b)/))) note("many", `Sono più di uno: ${b(`${m[1]} times`)}.`);
+    else if (has(/\bhow much times\b/)) note("much", `Con le cose che si contano si dice ${b("many times")}.`);
+    if ((m = at(/\b(when|since) (i|he|she) was (child|kid|boy|girl|baby|student|teenager|little child|young girl|young boy)\b/))) note("achild", `Per una persona ci vuole a: ${b(`${m[1]} ${SUBJECTS[m[2]]} was a ${m[3]}`)}.`);
     if (has(/\b(am|'m|is|'s|are|'re|get|got|was) (not )?marry\b/)) note("marry", `L’aggettivo è ${b("married")}: ${b("I'm married")}.`);
-    if ((m = at(/\b(i|we|they|you|he|she) (have|has) (go|see|eat|buy|speak|write|take|make|find|forget|lose|meet|arrive|finish|bring|give)\b/))) note("haveverb", `Per raccontare ieri basta una parola, senza have: ${b(`${SUBJECTS[m[1]]} ${kit.past.get(m[3]) || kit.ed(m[3])}`)}.`);
-    if ((m = at(/\b(i|we|they|you|he|she) (have|has) (been|gone|seen|eaten|bought|went|saw|ate|[a-z]+ed) [^.]*\b(yesterday|ago|last (?:night|week|month|year|summer|saturday|sunday|weekend))\b/)) && (kit.base.has(m[3]) || kit.regular.has(m[3]) || /^(been|gone|seen|eaten)$/.test(m[3]))) note("haveverb", `Per raccontare ieri basta una parola, senza have: ${b(`${SUBJECTS[m[1]]} ${{ been: "was", gone: "went", seen: "saw", eaten: "ate" }[m[3]] || m[3]}`)}.`);
-    if (!has(/\b(yesterday|ago|last \w+)\b.*\b(before|already)\b/) && (m = at(/\b(?:yesterday|last (?:night|week|month|year|summer|saturday|sunday|weekend)|ago),? (i|we|they|you|he|she) (?:have|has) ([a-z]+)\b/)) && (kit.base.has(m[2]) || kit.regular.has(m[2]) || /^(been|gone|seen|eaten)$/.test(m[2])) && m[2] !== "had") note("haveverb", `Per raccontare ieri basta una parola, senza have: ${b(`${SUBJECTS[m[1]]} ${{ been: "was", gone: "went", seen: "saw", eaten: "ate" }[m[2]] || m[2]}`)}.`);
+    if ((m = at(/\b(i|we|they|you|he|she) (have|has) (go|see|eat|buy|speak|write|take|make|find|forget|lose|meet|arrive|finish|bring|give)\b/)) && !metPerfect) note("haveverb", `Per raccontare ieri basta una parola, senza have: ${b(`${SUBJECTS[m[1]]} ${kit.past.get(m[3]) || kit.ed(m[3])}`)}.`);
+    const inPastOf = (w, who) => w === "been" ? /^(you|we|they)$/.test(who) ? "were" : "was" : kit.partOf.has(w) ? kit.past.get(kit.partOf.get(w)) || w : w;
+    if ((m = at(/\b(i|we|they|you|he|she)(?: (?:have|has|haven't|hasn't)|'ve|'s)(?: (?:just|already|also|always))? ([a-z]+)\b(?![^.]*\b(?:since|from|until|before|best|first)\b)[^.,"“”]*?\b(yesterday|ago|last (?:night|week|month|year|summer|winter|spring|autumn|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend)|in (?:19|20)\d\d|when i was)\b/)) && (kit.partOf.has(m[2]) || kit.base.has(m[2]) || kit.regular.has(m[2])) && !(/'s /.test(m[0]) && /^(tired|interested|married|bored|worried|excited|surprised|closed|broken)$/.test(m[2])) && !(m[2] === "had" && / had to /.test(m[0]))) note("haveverb", /n't/.test(m[0]) ? `Per raccontare ieri si usa did, senza have: ${b(`${SUBJECTS[m[1]]} didn't ${kit.partOf.get(m[2]) || formOf(m[2])}`)}.` : `Per raccontare ieri basta una parola, senza have: ${b(`${SUBJECTS[m[1]]} ${inPastOf(m[2], m[1])}`)}.`);
+    if (!has(/\b(yesterday|ago|last \w+)\b.*\b(before|already)\b/) && (m = at(/\b(?:yesterday|last (?:night|week|month|year|summer|saturday|sunday|weekend)|ago),? (i|we|they|you|he|she) (?:have|has) ([a-z]+)\b/)) && (kit.base.has(m[2]) || kit.regular.has(m[2]) || kit.partOf.has(m[2])) && m[2] !== "had") note("haveverb", `Per raccontare ieri basta una parola, senza have: ${b(`${SUBJECTS[m[1]]} ${inPastOf(m[2], m[1])}`)}.`);
+    if (question && (m = at(/^\s*(when|what time|yesterday)(?: have| has) (you|he|she|they|we|it) ([a-z]+)\b/)) && isPart(m[3])) note("whendid", `When chiede un momento preciso del passato: ${b(`When did ${SUBJECTS[m[2]]} ${kit.partOf.get(m[3]) || formOf(m[3])}…?`)}`);
     if ((m = at(/(?:^|[,;:] ?|\b(?:and|but|because|where|what|who|when|how) )\s*(this|that|these|those)(?: (shoes|jeans|trousers|glasses|books|clothes|chairs|flowers|apples|keys|photos|children|people|houses|cars|things))? (is|are|isn't|aren't)\b/)) && !(m[2] && /^th(is|at)$/.test(m[1])) && /^these|^those/.test(m[1]) !== /^are/.test(m[3])) note("be", `This e that vanno con ${b("is")}, these e those con ${b("are")}: ${b([m[1], m[2], /^these|^those/.test(m[1]) ? "are" : "is"].filter(Boolean).join(" "))}.`);
     if (question && (m = at(/^\s*(where|when|what|why|how|who) (i|you|he|she|it|we|they) (am|is|are|was|were|can|will|would|should|must|didn't|don't|doesn't|can't)\b/))) note("question", `Nella domanda il verbo va prima: ${b(`${capital(m[1])} ${m[3]} ${SUBJECTS[m[2]]}…?`)}`);
     if (question && (m = at(/\b(is|am) (you|we|they)\b/))) note("be", `Il verbo «to be» cambia con la persona: ${b(`are ${m[2]}`)}.`);
@@ -23891,11 +24004,11 @@ function englishNotes(text) {
     if (!question && !has(/n't\b|\bnot\b|\bnever\b|\bhow much\b|\bso much\b|\btoo much\b/) && (m = at(/\b(have|has|had|drink|drinks|eat|eats|there is|there's) much ([a-z]+)\b/)) && kit.mass.has(m[2])) note("much", `In una frase affermativa si dice ${b(`a lot of ${m[2]}`)}.`);
     if ((m = at(/\b(we are|we're) (two|three|four|five|six|seven|eight) (?:persons|people)\b/))) note("weare", `Dillo con there are: ${b(`There are ${m[2]} people`)}, ${b(`There are ${m[2]} of us`)}.`);
     if (has(/\b(i'm|i am) (boring|interesting in|interested to(?! (?:hear|know|see|learn|read|find|be)))\b/)) note("bored", has(/boring/) ? `«I'm boring» vuol dire «sono noioso». Se ti annoi: ${b("I'm bored")}.` : `Si dice ${b("I'm interested in…")}`);
-    if ((m = at(/\b(am|'m|is|'s|are|'re) [^.]*\b(since|from) (one|two|three|four|five|six|ten|\d+|a|many) (years?|months?|weeks?|days?|hours?)\b/))) note("since", `Per dire da quanto tempo, l’inglese usa ${b(`for ${m[3]} ${m[4]}`)}, con have: ${b(`I have lived here for ${m[3]} ${m[4]}`)}. Lo imparerai più avanti.`);
     // ---- writing
     for (const w of t) {
       const verb = w === "seed" && !/(?:\ba|\bthe|each|one|every) seed\b/.test(line) ? "see" : w === "seed" ? "" : kit.wrongPast.get(w);
-      if (verb) note("wrongpast", `Il passato di ${b(verb)} ha una forma tutta sua: ${b(kit.past.get(verb))}.`);
+      if (verb && /(?:\b(?:have|has|haven't|hasn't)|'ve)(?: (?:i|you|he|she|it|we|they))?(?: (?:never|ever|just|already|always))* $/.test(line.slice(0, line.indexOf(w)))) note("wrongpast", `Dopo have ci vuole la terza forma: ${b(partFor(verb))}.`);
+      else if (verb) note("wrongpast", `Il passato di ${b(verb)} ha una forma tutta sua: ${b(kit.past.get(verb))}.`);
     }
     if ((m = at(/\b(dont|doesnt|didnt|isnt|arent|wasnt|werent|cant|couldnt|wont|im|ive|whats|thats|theres|hes|shes|youre|theyre|lets(?= (?:go|eat|see|buy|have|play)))\b/)))
       note("mark", `Qui manca un apostrofo: ${b(m[1] === "im" ? "I'm" : m[1] === "ive" ? "I've" : m[1].replace(/nt$/, "n't").replace(/(what|that|there|he|she|let)s$/, "$1's").replace(/re$/, "'re"))}.`, "look");
@@ -23914,7 +24027,7 @@ function englishNotes(text) {
     if (!/^\p{Lu}/u.test(w) || near.length) unknown.push({ w, near });
   }
   // one thing at a time: what the bigger note puts right is not said twice
-  const covers = { age: "third", feel: "third", question: "third", to: "liking", people: "be", haveverb: "third" };
+  const covers = { age: "third", feel: "third", question: "third", to: "liking", people: "be", haveverb: "third", thirdform: "third", lasting: "third", howlong: "question", behave: "two", haveto: "nosub", whendid: "question", perfect: "plain", retire: "behave" };
   return { notes: notes.filter(x => !notes.some(y => covers[y.id] === x.id)).slice(0, 4), unknown };
 }
 

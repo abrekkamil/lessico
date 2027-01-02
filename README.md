@@ -205,13 +205,14 @@ English. English is explained in Italian.
 
 ### English for Italian speakers
 
-For someone who knows no English at all: 110 lessons of about five minutes in
-`vocabulary/english-lessons.json`, 660 words and phrases and 36 rules, in eleven
+For someone who knows no English at all: 130 lessons of about five minutes in
+`vocabulary/english-lessons.json`, 747 words and phrases and 46 rules, in thirteen
 stages (`units`). The first eight are level A1 (the last one has `"level": "A1"`),
 the others A2, which is still growing: what happened yesterday, with thirty
 irregular verbs grouped by how they sound (81 to 90), comparing and describing
-(91 to 100), what will happen (101 to 110). The first ten lessons are words only and everything in them is
-a tap. From lesson 11 on, lessons of words and lessons of one rule take turns,
+(91 to 100), what will happen (101 to 110), advice and rules (111 to 120), what was
+happening when something else happened (121 to 130). The first ten lessons are words
+only and everything in them is a tap. From lesson 11 on, lessons of words and lessons of one rule take turns,
 and a few answers are written, always at the end, after the ones to tap.
 
 A lesson of words shows what you will be able to say, then a few words at a time:
@@ -244,8 +245,8 @@ lesson that teaches it. When the file changes, raise its `?v=` in `index.html` a
 in `sw.js`.
 
 Every two or three lessons, from lesson 12 on, a text to read takes the place of
-the lesson: thirty-eight in `reading/english-from-zero.json`, from 90 words and five
-questions to about 450 and fourteen. A text that is too much for one day with its
+the lesson: forty-six in `reading/english-from-zero.json`, from 90 words and five
+questions to about 490 and fifteen. A text that is too much for one day with its
 questions is read one day and asked about the next. Its page has the new words on
 top and every word can be tapped. The questions are those of the other readings,
 the written ones last; they can be left in the middle, and the last mistakes stay
@@ -266,7 +267,7 @@ last mistakes. The first one makes a collection one of these. Grammar, songs and
 the other studies are not there for English yet.
 
 **Saying it and writing it.** Every five lessons, from lesson 10 on, a short round
-takes the place of a lesson (`uses` in the lessons file, twenty-one of them): a few
+takes the place of a lesson (`uses` in the lessons file, twenty-five of them): a few
 Italian sentences to say in English, then, from lesson 15 on, questions about the
 learner with the first words given. Nothing is asked that the lessons before did not
 teach. The voice is recorded to compare, or checked by the phone, or neither, as in
@@ -275,9 +276,9 @@ kept on **Your sentences** (Study). Settings → Your day turns the rounds off, 
 only the writing.
 
 **The sentence check** (`englishNotes`) needs no key and no connection. It knows
-about eighty mistakes Italian speakers make (*I have 20 years*, *she work*, *I am
-agree*, *more big*, *if it will rain*) and explains each in Italian. It is no teacher: on lists
-of wrong sentences it had not been tuned on, it found about six mistakes in ten, and
+about a hundred mistakes Italian speakers make (*I have 20 years*, *she work*, *I am
+agree*, *more big*, *if it will rain*, *I lost the train*) and explains each in Italian. It is no teacher: on lists
+of wrong sentences it had not been tuned on, it found six or seven mistakes in ten, and
 the page says that it knows the most common ones, not all. It stays silent on every
 sentence of the course; in about 6,600 harder ones it spoke up wrongly in five. Its
 word lists are `check` in the lessons file. *What does it say in Italian?* and

@@ -1272,7 +1272,7 @@ easy to hard. They are original texts written for the app (in
 They start with a few sentences about one person and work up to ads, menus,
 timetables, messages, a diary, short biographies and a survey with
 percentages. Someone who starts now meets 184 Italian texts (60 A1, 82 A2, 40
-B1, 2 B2) and 164 Turkish ones (100 A1, 60 A2, 2 B1, 2 B2). The same people come back from text to text, so their words do
+B1, 2 B2) and 184 Turkish ones (100 A1, 80 A2, 2 B1, 2 B2). The same people come back from text to text, so their words do
 too. A phrase the text explains as one, such as *öğleden sonra* or *fare la
 spesa*, is tapped and added as one. Its sheet also lists the words inside it
 that the text explains on their own (*öğle*, *sonra*), each ready to add, and
@@ -1328,18 +1328,23 @@ never changed**: it stays as you read it, with its score, and only texts not
 read yet come in their new form. In `reading/it.json` the new text stands right
 after the old one and names it in `was`.
 
-**Turkish A2.** Texts 101 to 120 are new and stand between the A1 texts and the
+**Turkish A2.** Texts 101 to 140 are new and stand between the A1 texts and the
 40 older A2 ones, which are about 108 words and already use grammar of B1. The
-new ones have about 175 to 255 words and 11 or 12 questions, the last two to
-write, and at least 80% of their words come from earlier texts. Their grammar
+new ones have about 175 to 270 words (230 to 270 from 121 on) and 11 or 12
+questions, the last two to write, and at least 80% of their words come from
+earlier texts. Their grammar
 goes up with the lessons of Turkish A2, one or two lessons to a text: the past
 and object pronouns, *-er* and *-mez* (from 104), *-ecek* (107), *beni, bana,
 benimle* (110), commands (111), *yapalım* (112), *vardı, yoktu* (113), *istemek*
 and *sevmek* (115), *-ebilir* (116), *-meli* and *lazım* (118), *daha* and *en*
-(119). They tell what happens to Elif, her cat Pamuk, the neighbours in her
+(119), *için, sonra, hakkında* (121), *annemin evi* (124), *gelmiş* (127),
+*gelirsen* (131), *gitmeden önce* and *geldikten sonra* (134), *kendim* and
+*birbirimiz* (137), *evdeki* and *benimki* (139). They tell what happens to Elif, her cat Pamuk, the neighbours in her
 building and Ayşe Hanım's class, between true ones: the people on the
 banknotes, the fish of Lake Van that swims against the river, the vote about
-onions in menemen, the village that whistles.
+onions in menemen, the village that whistles, the statue of the cat Tombili, the
+streets of the Grand Bazaar, the first Turk in space, the chess machine of 1770,
+the year 2000 as painters saw it in 1899.
 
 A sentence of a text is a pair, Turkish or Italian and English. A third part,
 `1`, puts it on a line of its own: chats, notices, recipes and lists.

@@ -1141,6 +1141,7 @@
     display:grid; place-items:center; font-size:11.5px; font-weight:800; color:var(--muted);
     background:var(--surface2); }
   .ptext { font-size:18.5px; line-height:1.75; overflow-wrap:break-word; }
+  .line-start { display:block; height:5px; }
   .ptools { display:flex; gap:8px; margin-top:6px; align-items:center; }
   .ptools .say { width:34px; height:34px; }
   .ptools .say svg { width:18px; height:18px; }
@@ -6675,6 +6676,10 @@ function learnFirst(book, t, words, options) {
   ]);
 }
 
+/* A line of a chat, a notice or a list stands on a line of its own where its
+   row has a third part; the sentences of a story follow one another. */
+const linesHtml = (para, side) => para.map((row, j) => (!j ? "" : row[2] ? '<span class="line-start"></span>' : " ") + esc(row[side])).join("");
+
 /* The list of texts in parts of one level each. A first version kept because
    it was read stays in the part around it. `again`: a part whose level came
    before. */
@@ -6847,7 +6852,8 @@ function readText(book, t, { grammarTopic } = {}) {
     const block = el("div", "para");
     block.appendChild(el("span", "pnum", String(i + 1)));
     const text = el("div", "ptext");
-    para.forEach(([sentence, english], j) => {
+    para.forEach(([sentence, english, newLine], j) => {
+      if (newLine && j) text.appendChild(el("span", "line-start"));
       const node = el("span");
       const passage = { node, sentence, english, i, j, tokens: pieces(book, t, sentence) };
       passages.set(`${i}:${j}`, passage);
@@ -6859,7 +6865,7 @@ function readText(book, t, { grammarTopic } = {}) {
     const said = para.map(([s]) => s).join(" ");
     const play = sayButton(said);
     if (play) tools.append(play, sayButton(said, true));
-    const english = el("div", "ptrans hidden", esc(para.map(([, en]) => en).join(" ")));
+    const english = el("div", "ptrans hidden", linesHtml(para, 1));
     tools.appendChild(button("English", "small soft", () => english.classList.toggle("hidden")));
     block.append(tools, english);
     body.appendChild(block);
@@ -10668,12 +10674,12 @@ async function videoScreen() {
    what a word refers to, a meaning guessed from context and the main idea.
    The longer texts also have a word to find, a table to fill in, steps to put
    in order and, last, answers to write: the taps come before the typing.
-   After the other texts come up to three words, only ones that belong to the
+   After the other texts, with nothing to write, come up to three words, only ones that belong to the
    text's own topic: a word that many texts explain is not asked about, nor
    one that is the same in English (il video). */
 const SPECIAL_WORD = 3;                // explained in no more texts than this
 function vocabQuestions(book, t) {
-  if (t.was) return [];
+  if (t.q.some(q => q.t === "write")) return [];   // the longer texts ask about their own words
   const special = lemmas => shuffle(lemmas.filter(l =>
     CONTENT_POS.includes((book.dict[l] || [])[1]) && book.uses[l] <= SPECIAL_WORD &&
     !foldText(book.dict[l][0]).split(" ").includes(foldText(l))));
@@ -10954,7 +10960,7 @@ function textSheet(t) {
   const s = openSheet([el("h2", "", esc(t.title)), ...t.p.map((para, i) => {
     const block = el("div", "para");
     block.appendChild(el("span", "pnum", String(i + 1)));
-    block.appendChild(el("div", "ptext", esc(para.map(([s_]) => s_).join(" "))));
+    block.appendChild(el("div", "ptext", linesHtml(para, 0)));
     return block;
   })]);
   const back = button("Back to the question", "primary", s.close);

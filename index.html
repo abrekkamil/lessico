@@ -867,6 +867,9 @@
   .verb-row { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 9px; }
   .verb-row i { font-style:normal; color:var(--muted); }
   .verb-row b { color:var(--primary-text); }
+  .course-sum { display:flex; justify-content:center; gap:26px; margin:16px 0 12px; }
+  .course-sum span { display:flex; flex-direction:column; align-items:center; color:var(--muted); font-size:13px; }
+  .course-sum b { color:var(--text); font-size:22px; }
   .past-of .verb-row { justify-content:center; margin-top:6px; color:var(--text); }
   .saying-quiet { display:block; margin:10px auto 0; }
   .coach { padding-top:26px; text-align:center; }
@@ -22802,7 +22805,7 @@ async function courseFile(file) {
   }
 }
 async function loadTexts() {
-  const data = await courseFile("reading/english-from-zero.json?v=4");
+  const data = await courseFile("reading/english-from-zero.json?v=5");
   if (!data) return;
   for (const t of data.texts) {
     t.size = t.p.flat().reduce((n, [line]) => n + (line.match(WORD_RE) || []).length, 0);
@@ -22815,7 +22818,7 @@ async function loadTexts() {
 }
 async function loadCourse() {
   if (!course) {
-    const data = await courseFile("vocabulary/english-lessons.json?v=6");
+    const data = await courseFile("vocabulary/english-lessons.json?v=7");
     if (!data) throw new Error("The lessons could not be loaded.");
     for (const lesson of data.lessons) (lesson.parts ||= []).forEach((part, i) => part.forEach(item => { item.lesson = lesson.id; item.part = i; }));
     course = data;
@@ -22968,7 +22971,7 @@ function courseHome() {
   steps.forEach(step => path.appendChild(guideStep(step, step === now)));
   const soon = el("div", "list");
   if (!next) soon.appendChild(listItem({ lead: icobox("trophy", "var(--a-new)"), title: "You have finished all the lessons", detail: textsRead().length < course.book.texts.length && !guide().noTexts ? "Now come the last texts to read, one after the other."
-    : "New lessons are on their way: until then the words, the rules and the conversations keep coming back." }));
+    : "The words, the rules and the conversations go on coming back, a little every day." }));
   const safe = state.safe;
   if (safe?.code ? !safe.kept || safeDays() > 7 : n > 3 && friendsPlace)
     soon.appendChild(listItem({ lead: icobox("lock", "var(--s1)"), title: !safe?.code ? "Keep your progress safe" : safe.kept ? "The online copy is waiting" : "Save your code",
@@ -23103,7 +23106,7 @@ function courseProgress() {
   const stats = el("div", "stats"), seconds = [...timeDays().values()].reduce((sum, time) => sum + secondsOf(time), 0);
   for (const [name, value, label, colour] of [
     ["words", state.cards.filter(card => card.stage).length, "words met", "var(--a-words)"],
-    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 150}`, "lessons done", "var(--a-new)"],
+    ["study", `${Object.keys(guide().lessons).length}/${course ? course.lessons.length : 170}`, "lessons done", "var(--a-new)"],
     ["grammar", Object.keys(guide().rules || {}).length, "rules met", "var(--a-use)"],
     ["read", Object.values(guide().texts || {}).filter(one => one.done).length, "texts read", "var(--a-reading)"],
     ["flame", streak(days), "day streak", "var(--warn)"],
@@ -23790,7 +23793,7 @@ function readEnglishKit() {
   const set = name => new Set((course.check[name] || "").split(" ")), verbs = set("verbs"), known = new Set();
   for (const name of Object.keys(course.check)) for (const w of set(name)) known.add(w);
   for (const item of course.lessons.flatMap(lessonItems)) for (const w of item.w.toLowerCase().match(/[a-z']+/g) || []) known.add(w);
-  for (const t of course.book.texts) for (const w of Object.keys(t.words || {})) for (const part of w.split(" ")) known.add(part);
+  for (const t of course.book.texts) for (const w of Object.keys(t.words || {})) if (w !== "goed") for (const part of w.split(" ")) known.add(part);
   const past = new Map(), base = new Map();
   for (const [verb, form] of course.verbs) if (!/[ ,]/.test(verb + form)) { past.set(verb, form); if (form !== verb) base.set(form, verb); known.add(form); }
   for (const [form, verb] of Object.entries({ was: "be", were: "be", flew: "fly", chose: "choose", won: "win", taught: "teach", caught: "catch", began: "begin", built: "build", kept: "keep", sat: "sit", stood: "stand", rode: "ride", rang: "ring", woke: "wake", stole: "steal", got: "get", drew: "draw", meant: "mean" })) {
@@ -23801,6 +23804,7 @@ function readEnglishKit() {
   for (const [verb, form] of Object.entries({ ride: "ridden", get: "got", draw: "drawn", wake: "woken" })) part.set(verb, form);
   const partOf = new Map([...part].map(([verb, form]) => [form, verb]));
   for (const form of partOf.keys()) known.add(form);
+  for (const w of ["yourself", "himself", "herself", "itself", "ourselves", "yourselves", "themselves", "matter", "theirs", "ours"]) known.add(w);
   const s = verb => ({ have: "has", do: "does", go: "goes", be: "is" })[verb] || (/(s|sh|ch|x|z|o)$/.test(verb) ? verb + "es" : /[^aeiou]y$/.test(verb) ? verb.slice(0, -1) + "ies" : verb + "s");
   const third = new Map([...verbs].map(verb => [s(verb), verb])), double = /^(stop|slip|run|swim|get|put|sit|cut|shop|forget|begin|plan|win)$/;
   const ing = verb => double.test(verb) ? verb + verb.at(-1) + "ing" : /ie$/.test(verb) ? verb.slice(0, -2) + "ying" : /[^e]e$/.test(verb) && verb !== "be" ? verb.slice(0, -1) + "ing" : verb + "ing";
@@ -24086,7 +24090,7 @@ function englishNotes(text) {
     if ((m = at(/\b(have|has|had) the (hair|eyes)\b/))) note("hair", `No article with hair and eyes, and the colour comes first: ${b("I have brown hair")}.`);
     if (has(/\bthere (are|were|aren't) (much|no (?:milk|bread|money|water|time))\b/)) note("there", `With things you cannot count it is ${b("there is")}: ${b("There is a lot of traffic")}.`);
     if ((m = at(/\bmy (mother|father|sister|brother|husband|wife|son|daughter|friend|parents|children|friends) (he|she|they) (is|are|has|have|was|were|works|lives|likes)\b/))) note("twosub", `One subject is enough: ${b(`my ${m[1]} ${m[3]}`)}.`);
-    if ((m = at(/\b(want|wants|wanted) that (i|you|he|she|we|they)\b/))) note("wantthat", `After want there is no “that”: ${b(`I ${m[1] === "wanted" ? m[1] : "want"} ${{ i: "me", he: "him", she: "her", we: "us", they: "them" }[m[2]] || m[2]} to…`)}`);
+    if ((m = at(/\b(want|wants|wanted) that (i|you|he|she|we|they)\b/))) note("wantthat", `After want there is no “that”: ${b(`${m[1]} ${{ i: "me", he: "him", she: "her", we: "us", they: "them" }[m[2]] || m[2]} to…`)}`);
     if (has(/(?<!\b(?:is|are|was|were|be|been) )\btold (that|to)\b/)) note("told", `Told takes the person, without to: ${b("She told me that…")} Without the person it is said: ${b("She said that…")}`);
     if ((m = at(/\b(?:go|goes|went|come|comes|came|travel|travels|travelled|arrive|arrived|going)\b[^,]* with (?:the |my )?(bus|train|plane|metro|underground|taxi|tram|bike)\b/))) note("bybus", `Without the article and with by: ${b(`by ${m[1]}`)}.`);
     if ((m = at(/\b(was|were) (go|live|sleep|work|play|study|wait|stay|eat|watch|think|know|want|buy|see|talk|walk|drive|listen|wash|speak|write|dance|call|run|cook|drink|rain|snow)\b(?! (?:who|in the restaurant))/)) && !question && !/\bthere (was|were)\b/.test(line)) note("two", /^(know|want|see)$/.test(m[2]) ? `One verb is enough: ${b(kit.past.get(m[2]) || kit.ed(m[2]))}.` : `Say ${b(kit.past.get(m[2]) || kit.ed(m[2]))}, or ${b(`${m[1]} ${kit.ing(m[2])}`)} if it was going on at that moment.`);
@@ -24107,7 +24111,7 @@ function englishNotes(text) {
     // in English never to be: I have arrived
     if ((m = at(new RegExp(`\\b((?:(?:my|your|his|her|our|their|the) )?[a-z]+?)(?:'(m|s|re)| (am|is|are|was|were|isn't|aren't|wasn't|weren't)) (${adverbs})(been|arrived|happened|disappeared|become|died|went|(?:gone|come) (?:to|in|out|from|back|home))\\b`))) && m[2] !== "s" && m[1] !== "that") {
       const verb = formOf(m[5].split(" ")[0]) || m[5].split(" ")[0], rest = m[5].split(" ").slice(1).join(" ").replace(/^(to|in|out|from)$/, "$1…"), who = nameOf(m[1]), many = /^(are|were|aren't|weren't)$/.test(m[3] || "");
-      if (/^(was|were|wasn't|weren't)$/.test(m[3] || "")) note("behave", `One verb is enough: ${b([who, kit.past.get(verb) || kit.ed(verb), rest].filter(Boolean).join(" "))}.`);
+      if (/^(was|were|wasn't|weren't)$/.test(m[3] || "")) note("behave", `One verb is enough: ${b([who, verb === "be" ? m[3] : kit.past.get(verb) || kit.ed(verb), verb === "be" ? line.slice(m.index + m[0].length).match(/^ [a-z]+/)?.[0].trim() : rest].filter(Boolean).join(" "))}.`);
       else note("behave", `In English it is always have, never to be: ${b([who, many || haveOf(m[1]) === "have" ? "have" : "has", m[4].trim(), partFor(verb), rest].filter(Boolean).join(" "))}.`);
     } else if ((m = at(new RegExp(`\\b(?:(i)(?:'m| am)|(he|she) is|(we|they)(?:'re| are)) (${adverbs})(left|come|fallen|grown|gone|seen|eaten|slept|bought|lost|met|visited|worked|lived|travelled|forgotten)\\b(?! (?:by|[a-z]+ing|in the (?:wall|garden)))`)))) {
       const who = m[1] || m[2] || m[3];
@@ -24177,6 +24181,93 @@ function englishNotes(text) {
     if ((m = at(/\b(two|three|four|five|six|seven|ten|many|how many) time\b(?! (?:zones?|tables?|slots?)\b)/))) note("many", `More than one: ${b(`${m[1]} times`)}.`);
     else if (has(/\bhow much times\b/)) note("much", `With things you can count it is ${b("many times")}.`);
     if ((m = at(/\b(when|since) (i|he|she) was (child|kid|boy|girl|baby|student|teenager|little child|young girl|young boy)\b/))) note("achild", `One person needs a: ${b(`${m[1]} ${SUBJECTS[m[2]]} was a ${m[3]}`)}.`);
+    // ---- who, which, that: describing people and things
+    const PERSON = "man|woman|boy|girl|person|friend|teacher|doctor|neighbour|brother|sister|colleague|student|child|boss|actor|nurse|waiter|aunt|uncle|cousin|guide|thief|journalist|flatmate|classmate|son|daughter|manager|father|mother", MANY = "people|friends|children|men|women|boys|girls|students|neighbours|colleagues|teachers|brothers|sisters|cousins|doctors|flatmates|classmates|someone|everyone|somebody|everybody|anyone|nobody";
+    const THING = "films?|books?|things?|houses?|cars?|cakes?|songs?|photos?|city|town|village|place|shops?|restaurants?|hotels?|bags?|phones?|dress|shoes|letters?|emails?|story|stories|presents?|trains?|bus|tables?|food|wine|pictures?|museum|bridge|church|words?|keys?|ring|watch|computers?|games?|job|flat|school|coat|jacket|shirts?|umbrellas?|plates?|shop|country|lesson|something|everything|bikes?|glasses|jeans|trousers|suitcases?|room|blankets?|knife|pens?";
+    // words that are a thing as well as a verb: after work, for help
+    const noun = w => /^(work|love|change|help|rain|snow|sleep|fish|show|dance|drink|drinks|travel|play|talk|plan|visit|cook|paint|call|water|dream|rest|smoke|walk|answer|open|clean|dry|close|light|start|stop|ring|ride|wash|share|cost|order|fix|move|look|phone|photo|plans|study|land|hope|search|download|charge|click|joke|try|turn|worry|shop|guess|cry|break|cut)$/.test(w);
+    const verbAfter = w => isBase(w) && !noun(w), doing = w => kit.ing(w), OWN = { me: "mine", my: "mine", you: "yours", your: "yours", him: "his", her: "hers", us: "ours", our: "ours", them: "theirs", their: "theirs" };
+    const SELF = { i: "myself", me: "myself", my: "myself", you: "yourself", your: "yourself", he: "himself", him: "himself", his: "himself", she: "herself", her: "herself", we: "ourselves", us: "ourselves", our: "ourselves", they: "themselves", them: "themselves", their: "themselves" };
+    const told = /\b(?:ask|asks|asked|tell|tells|told|show|shows|showed|teach|taught|explain|explained|say|says|said|know|knows|knew|think|thinks|thought|believe|hope|sure|true|understand|understood|see|saw|remember|forgot|promised)\b/;
+    const early = m => line.slice(0, m.index), finite = "is|are|was|were|has|have|had|can|can't|don't|doesn't|didn't|will|could|should";
+    if ((m = at(new RegExp(`\\b(${PERSON}|${MANY}) which ([a-z]+)\\b`))) && (isBase(m[2]) || kit.third.has(m[2]) || kit.base.has(m[2]) || kit.regular.has(m[2]) || new RegExp(`^(?:${finite}|i|you|we|they|he|she)$`).test(m[2])) && !/\b(?:ask|asks|asked|tell|tells|told|show|showed)\b/.test(early(m))) note("whowhich", `For people it is who: ${b(`${m[1]} who ${m[2]}…`)}`);
+    else if ((m = at(new RegExp(`\\b(?:the|a|an|this|these|my|some) (?:[a-z]+ )?(${THING}) who\\b`))) && !told.test(early(m))) note("whowhich", `For things it is that: ${b(`${m[1]} that…`)}`);
+    else if ((m = at(new RegExp(`\\b(${PERSON}|${MANY}|${THING}|all) what (?=(?:i|you|he|she|we|they|it|${finite}|[a-z]+) )`))) && !told.test(early(m)) && !question) note("whowhich", `After a noun there is no what: ${b(`${m[1]} ${new RegExp(`^(?:${PERSON}|${MANY})$`).test(m[1]) ? "who" : "that"}…`)}`);
+    // the man who he sold me the car, the film that I saw it
+    if ((m = at(new RegExp(`\\b(${PERSON}|${MANY}|${THING}) (who|that|which) (he|she|it|they) (is|are|was|were|lives?|works?|speaks?|comes?|goes|go|has|have|can|sold|sells?|knows?|teach|teaches|taught|plays?|likes?|wants?|helps?|helped|gave|lived|worked|came|went) (?:very |always |really )?([a-z]+|\\d+)\\b`))) && !told.test(early(m)) && !(/^(has|have|sold|likes?|wants?|knows?)$/.test(m[4]) && /^(?:in|at|on|from|with|to|for)$/.test(m[5])) && !(/^(?:is|are|was|were)$/.test(m[4]) && /^(?:with|for|going|[a-z]+ing)$/.test(m[5])) && !/\b(?:with|for|to|at|of|about|in|from)(?= (?:is|was|are|were|has|lives|works)\b|\s*[.,!?]|$)/.test(line.slice(m.index)) && (/^(?:in|at|from|to|on|with|me|us|you|a|an|the|my|his|her|old|two|three|four|five|six|many|everything|well|everyone|here|there)$/.test(m[5]) || kit.adjectives.has(m[5]) || kit.people.has(m[5]))) note("whotwice", `${b(capital(m[2]))} is already the subject, without ${b(m[3])}: ${b(`${m[1]} ${m[2]} ${m[4]}…`)}`);
+    if ((m = at(new RegExp(`\\b(${THING}) (?:that|which) (i|you|he|she|we|they) (?:have |has |had |never |always )?([a-z]+) (it|them)\\b`))) && !told.test(early(m)) && (isBase(m[3]) || formOf(m[3])) || (m = at(new RegExp(`^\\s*(?:the|this|these) (?:[a-z]+ )?(${THING}) (i|you|he|she|we|they) ([a-z]+) (it|them) (?=(?:${finite}|[a-z]+s)\\b)`))) && formOf(m[3])) note("whotwice", `The thing is already there, without ${b(m[4])}: ${b(`the ${m[1]} ${SUBJECTS[m[2]]} ${m[3]}`)}.`);
+    if ((m = at(/\b(people|children|men|women|friends|boys|girls|students|neighbours|colleagues) (who|that) ([a-z]+)\b/)) && (kit.third.has(m[3]) && !isBase(m[3]) || /^(is|was|has|does|doesn't)$/.test(m[3])) && !told.test(early(m))) note("third", `Only he, she, it and one person take the s: ${b(`${m[1]} ${m[2]} ${{ is: "are", was: "were", has: "have", "doesn't": "don't", does: "do" }[m[3]] || kit.third.get(m[3])}`)}.`);
+    else if ((m = at(new RegExp(`\\b(?:the|a|an|one|my|this|that) (?:[a-z]+ )?(${PERSON}) (who|that) ([a-z]+)\\b`))) && (isBase(m[3]) && !/^(put|read|cost|hurt|cut|let|be)$/.test(m[3]) || /^(are|were|don't)$/.test(m[3])) && !kit.adjectives.has(m[3]) && !told.test(early(m))) note("third", `With he, she, it or one person the verb ends in s: ${b(`${m[1]} ${m[2]} ${{ are: "is", were: "was", "don't": "doesn't" }[m[3]] || kit.s(m[3])}`)}.`);
+    if (!question && has(/\b(?:in|at|to) where\b/)) note("wherein", `${b("Where")} is enough on its own: ${b("the town where I was born")}.`);
+    if (!question && (m = at(/\b(with|for|to|about|from) (?:who|whom|which) (i|you|he|she|we|they) ([a-z]+)\b/))) note("wherein", `The small word goes to the end: ${b(`${m[1] === "with" ? "the people" : "the thing"} ${SUBJECTS[m[2]]} ${m[3]} ${m[1]}`)}.`);
+    // ---- whose is it? mine
+    if ((m = at(/\bthe (mine|yours|hers|ours|theirs)\b/)) || (m = at(/\bthe (his)\b *(?=[.,!?]|$|(?:is|are|and|but)\b)/))) note("mine", `It stands alone, without the: ${b(m[1])}.`);
+    if ((m = at(/\b(?:is|are|isn't|aren't|was|were) (?:not )?(my|your|our|their) *(?=[.,!?]|$|(?:and|but)\b)/)) || (m = at(new RegExp(`\\b(?:${THING}) (?:is|are) (her) *(?=[.,!?]|$)`)))) note("mine", `When nothing follows it is ${b(OWN[m[1]])}.`);
+    if ((m = at(/\b(your|her|our|their|hers|yours|ours|theirs|mine)'s?(?= |[.,!?]|$)/))) note("mine", `Written without an apostrophe: ${b(OWN[m[1]] || m[1])}.`);
+    if (question && ((m = at(new RegExp(`^\\s*(?:and )?who (is|are) (this|that|these|those) (${THING})\\b`))) || (m = at(new RegExp(`^\\s*(?:and )?of who(?:m|se)? (is|are) (this|that|these|those|the) (${THING})\\b`))) )) note("whose", `Di chi is ${b("whose")}: ${b(`Whose ${m[3]} ${m[1]} ${m[2] === "the" ? "this" : m[2]}?`)}`);
+    else if (question && ((m = at(new RegExp(`\\bwho's (?:[a-z]+ )?(${THING}) (is|are)\\b`))) || (m = at(/^\s*(?:and )?of who()()\b/)))) note("whose", `Di chi is ${b("whose")}: ${b(`Whose ${m[1] || "bag"} ${m[2] || "is"} ${m[2] === "are" ? "these" : "this"}?`)}`);
+    if ((m = at(/\b(friends?|colleagues?|cousins?|neighbours?) of (me|you|him|us|them)\b/)) || (m = at(/\b(friends?|colleagues?|cousins?|neighbours?) of (her)\b *(?=[.,!?]|$|(?:is|was|has|lives|works|called|came|who|that|and|told|said)\b)/))) note("offriend", `Un mio amico is ${b("a friend of mine")}: ${b([m[1], "of", OWN[m[2]]].join(" "))}.`);
+    if (!has(/\b(?:photos?|pictures?|film|story|part|all|some|book about) (?:is|are) of\b/) && (m = at(/\b(?:is|are|was|were) of (my|your|his|her|our|their) ([a-z]+)\b/)) && (kit.people.has(m[2]) || new RegExp(`^(?:${PERSON}|parents)$`).test(m[2]))) note("ofmy", `Whose it is goes with ’s: ${b(`${m[1]} ${m[2]}'s`)}.`);
+    // ---- pick it up
+    if ((m = at(/\b(pick|picked|throw|threw|turn|turned|put|try|tried|take|took|find|found|give|gave|switch|switched|bring|brought|wake|woke) (up|away|on|off|out|back|down) (it|them)\b(?! (?:is|was|are|were)\b)/)) || (m = at(/\b(pick|picked|throw|take|took|wake|woke|bring|brought) (up|out|back) (me|him|us)\b/))) note("middle", `It, them and the like go in the middle: ${b(`${m[1]} ${m[3]} ${m[2]}`)}.`);
+    if ((m = at(/\b(look|looks|looked|looking) after (?:to|of|at) ([a-z]+)\b/))) note("goshop", `Without to: ${b(`${m[1]} after ${m[2]}${/^(my|the|your|his|her|our|their|a)$/.test(m[2]) ? "…" : ""}`)}.`);
+    if ((m = at(/\b(fit|fits|fitted|suit|suits|suited) (?:to|for|at) (me|you|him|her|us|them)\b/))) note("goshop", `Without to: ${b(`${m[1]} ${m[2]}`)}.`);
+    if ((m = at(/\b(give|gives|gave|given|giving) up (?:to|of|with) ([a-z]+)\b/)) && (isBase(m[2]) || kit.going.has(m[2]))) note("ingafter", `After ${b(m[1] + " up")} the verb takes -ing: ${b(`${m[1]} up ${kit.going.has(m[2]) ? m[2] : doing(m[2])}`)}.`);
+    // ---- -ing or to
+    if ((m = at(/^\s*(?:please,? |oh,? )?(stop) to ([a-z]+)\b/)) && isBase(m[2]) || (m = at(/\b(stop|stops|stopped) to (smoke|shout|cry|worry|argue|complain|laugh|rain|snow|bark)\b(?! (?:a|his|her|my|one|some|with)\b)/)) || (m = at(/\b(mind|keep|keeps|kept) to ([a-z]+)\b/)) && isBase(m[2]) && (/^k/.test(m[1]) || has(/\b(?:don't|doesn't|didn't|do|does|would|did) (?:i |you |he |she |we |they )?mind\b/))) note("ingafter", `After ${b(m[1])} the verb takes -ing: ${b(`${m[1]} ${doing(m[2])}`)}.`);
+    if ((m = at(/\b(want|wants|wanted|decide|decides|decided|hope|hopes|hoped|promise|promises|promised) ([a-z]+ing)\b/)) && kit.going.has(m[2]) && !/\b(?:i've|i|you|we|they|he|she) (?:[a-z]+ )?(?:decided|promised)\b.*\bthat\b/.test(line)) note("toafter", `After ${b(m[1])} it is to and the simple verb: ${b(`${m[1]} to ${kit.going.get(m[2])}`)}.`);
+    else if ((m = at(/\b(?:i|you|we|they|he|she) (?:don't |doesn't |didn't |also |really )?(need|needs|needed) (going|buying|seeing|speaking|talking|working|studying|finding|taking|making|getting|sleeping|eating|learning|calling|doing)\b/))) note("toafter", `After ${b(m[1])} it is to and the simple verb: ${b(`${m[1]} to ${kit.going.get(m[2]) || "go"}`)}.`);
+    else if ((m = at(/\b(decide|decides|decided|hope|hopes|hoped|promise|promised|try|tries|tried|forgot|forget|want|wants|need|needs|plan|planned) (?:of|for) (?:to )?([a-z]+)\b/)) && (verbAfter(m[2]) || kit.going.has(m[2]))) note("toafter", `After ${b(m[1])} it is to and the simple verb: ${b(`${m[1]} to ${kit.going.get(m[2]) || m[2]}`)}.`);
+    if ((m = at(/\b(?:i'm|i am|he's|he is|she's|she is|you're|you are|they're|they are|we're|we are|are you|is he|is she) (?:very |really |not |so |quite )*(good|bad|great|terrible) (?:in|to|on) (maths|english|italian|history|science|sport|sports|football|tennis|music|languages|school|cook|draw|sing|dance|swim|play|write|speak|paint|ski|run|drive|cooking|drawing|singing|dancing|swimming|playing|writing|speaking|painting|skiing|running|driving)\b/))) { if (isBase(m[2]) && m[2] !== "sport" || kit.going.has(m[2])) note("goodat", `It is good at, and the verb takes -ing: ${b(`${m[1]} at ${kit.going.has(m[2]) ? m[2] : doing(m[2])}`)}.`); else note("goodat", `Bravo in is ${b("good at")}: ${b(`${m[1]} at ${/^(english|italian)$/.test(m[2]) ? capital(m[2]) : m[2]}`)}.`); }
+    if ((m = at(/\b(afraid|tired|proud|thinking|think|thought|dream|dreaming|idea|instead) of (?:to )?([a-z]+)\b/)) && (verbAfter(m[2]) || /^(smoke|work|cook|travel|study|open|change|play|walk|move|stop)$/.test(m[2]) && new RegExp(`of (?:to ${m[2]}|${m[2]} (?:the|a|my|to|in|for|with|english|italian)\\b)`).test(line)) || (m = at(/\b(interested) in ([a-z]+)\b/)) && (verbAfter(m[2]) || /^(study|work|open|cook|travel)$/.test(m[2]) && new RegExp(`in ${m[2]} (?:the|a|my|to|for|with|english|italian)\\b`).test(line))) note("ingafter", `After ${b(m[1] === "interested" ? "in" : "of")} the verb takes -ing: ${b(`${m[1]} ${m[1] === "interested" ? "in" : "of"} ${doing(m[2])}`)}.`);
+    if ((m = at(/\b(go|goes|went|gone|going) to (swimming|fishing|running|dancing|walking|skiing|camping|climbing)\b(?! (?:pool|lessons?|class|classes|course|school)\b)/))) note("goshop", `Without to: ${b(`${m[1]} ${m[2]}`)}.`);
+    // ---- used to
+    const THEY = "i|you|we|they|he|she|it|people|there|(?:my|your|his|her|our|their) [a-z]+";
+    if (!question && (m = at(new RegExp(`(?:^|[,;:] ?|\\b(?:and|but|because|when|where|now|so|before) )\\s*(${THEY}) uses? to ([a-z]+)\\b`))) && isBase(m[2])) {
+      if (has(/\b(?:now|every|always|usually|today|these days|on [a-z]+days)\b/) && !has(/\b(?:when i was|ago|before|then|as a child|but now)\b/)) note("usedto", `A habit of today is usually: ${b(`${nameOf(m[1])} usually ${/^(he|she|it|my|your|his|her|our|their)/.test(m[1]) ? kit.s(m[2]) : m[2]}`)}.`);
+      else note("usedto", `Una volta… is used to, with a d: ${b(`${nameOf(m[1])} used to ${m[2]}`)}.`);
+    } else if ((m = at(new RegExp(`\\b(${THEY}) (?:was|were) (?:not )?used? to ([a-z]+)\\b`))) && isBase(m[2]) && !/^(?:it|there)$/.test(m[1]) && (!/ /.test(m[1]) || kit.people.has(m[1].split(" ")[1]))) note("usedto", `Una volta… is used to, without to be: ${b(`${nameOf(m[1])} used to ${m[2]}`)}.`);
+    else if ((m = at(/\b(?:(?:am|is|are|was|were|'m|'s|'re|get|got|getting) )?(?:not )?used to ([a-z]+)\b/)) && !/^(?:am|is|are|was|were|'m|'s|'re|get|got|getting|not) /.test(m[0]) && !/(?:'m|'s|'re) $/.test(early(m)) && !isBase(m[1]) && formOf(m[1])) note("usedto", `After used to the verb stays simple: ${b(`used to ${formOf(m[1])}`)}.`);
+    if ((m = at(/\b(i|you|we|they|he|she|it) used to ([a-z]+)\b[^.,]*\b(?:yesterday|last (?:night|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|this morning)\b/)) && isBase(m[2])) note("usedto", `It happened only once, so the past is enough: ${b(`${SUBJECTS[m[1]]} ${kit.past.get(m[2]) || kit.ed(m[2])}`)}.`);
+    // ---- school
+    if ((m = at(/\b(make|makes|made|making) (?:(?:the|my|your|his|her|our|their|some|a lot of) )?homeworks?\b/))) note("dohome", `Homework goes with do: ${b(`${{ make: "do", makes: "does", made: "did", making: "doing" }[m[1]]} my homework`)}.`);
+    if (has(/\b(?:my |your |the )?homeworks? are\b/) || has(/\bmaths are\b/)) note("mathsis", `One thing in English, with is: ${b(has(/\bmaths are\b/) ? "maths is" : "the homework is")}.`);
+    if (has(/\b(?:favourite|school|best|difficult) matters?\b/) || has(/\bmatters? (?:is|are) (?:maths|history|english|science|italian|music|art)\b/)) note("subject", `La materia is ${b("the subject")}: ${b("my favourite subject")}.`);
+    // ---- myself
+    if ((m = at(/\b(i|we)(?:'ve| have| always| just| must| can)? (hurt|cut|burn|burnt|burned|wash|washed|enjoy|enjoyed|introduce|teach|taught|see|saw|look at|looked at|ask|asked|buy|bought) (me|us)\b/)) && (m[1] === "i") === (m[3] === "me")) note("self", `When it is the same person: ${b(`${m[2]} ${SELF[m[3]]}`)}.`);
+    else if ((m = at(/\b(he|she|they)(?:'s|'ve| has| have)? (hurt|cut|burnt?|burned) (him|her|them)\b(?! (?!with\b|when\b|while\b|and\b|in\b|playing\b|yesterday\b)[a-z])/)) && SELF[m[1]] === SELF[m[3]]) note("self", `If it is the same person: ${b(`${m[1]} ${m[2]} ${SELF[m[3]]}`)}.`, "look");
+    if ((m = at(/\b(enjoy) (you|yourselfs?|your self)\b *(?=[.,!?]|$)/)) && m[2] !== "yourself" || (m = at(/\b(enjoy|enjoyed) (us|me)\b/))) note("self", `Divertirsi is ${b("enjoy yourself")}: ${b(`${m[1]} ${SELF[m[2]] || "yourself"}`)}.`);
+    else if ((m = at(/\b(i|you|we|they|he|she) (?:really )?(enjoy|enjoyed) (?:a lot|very much|so much)\b *(?=[.,!?]|$|(?:at|in|with|yesterday|last|there|here)\b)/))) note("self", `Divertirsi is ${b("enjoy yourself")}: ${b(`${SUBJECTS[m[1]]} ${m[2]} ${SELF[m[1]]}`)}.`);
+    if ((m = at(/\b(live|lives|lived|living|do it|did it|do that|did that|make it|made it|travel|travels|travelled|go|goes|went|come|came|eat|eats|ate) by (me|you|him|her|us|them)\b *(?=[.,!?]|$|(?:and|but|because)\b)/))) note("self", `Da solo is ${b("by myself")}: ${b(`by ${SELF[m[2]]}`)}.`);
+    if ((m = at(/\b(my|your|her|him|his|our|them|their) sel(?:f|ves|fs)\b/)) || (m = at(/\b(his)self\b/)) || (m = at(/\b(their)sel(?:f|ves)\b/)) || (m = at(/\b(them)self\b/)) || (m = at(/\b(our)self\b/))) note("selfword", `Written as one word: ${b(SELF[m[1]])}.`);
+    if ((m = at(/\b(get|gets|got|wake|wakes|woke) (?:up )?(?:myself|me|himself|herself|ourselves|us|themselves) ?(?:up)?\b(?! (?:a|an|the|some|something)\b)/)) && /\bup\b/.test(m[0]) && !/^(wake|wakes|woke) (?:me|us) up/.test(m[0]) || (m = at(/\b(remember|remembers|relax|relaxed|(?<!the )rest|rested|wake|woke) (?:up )?(?:myself|himself|herself|ourselves|themselves|yourself)\b/))) note("noself", `Here English has no myself: ${b(/^(get|gets|got|wake|wakes|woke)/.test(m[1]) ? `I ${m[1].replace(/s$/, "")} up` : m[1])}.`);
+    // ---- my head hurts
+    const BODY = "head|knee|knees|leg|legs|arm|arms|hand|hands|foot|feet|finger|fingers|neck|shoulder|shoulders|back|stomach|tooth|teeth|eye|eyes|ear|ears|nose|throat|heart|hair|face|skin";
+    if ((m = at(new RegExp(`\\b(?:it )?hurts? (?:me|to me) (?:the|my|a) (${BODY})\\b`))) || (m = at(new RegExp(`\\bme hurts? (?:the|my) (${BODY})\\b`))) || (m = at(new RegExp(`\\bto me hurts? (?:the|my) (${BODY})\\b`)))) note("hurts", `The part of the body comes first: ${b(`my ${m[1]} ${/^(feet|teeth|hair)$|[^s]s$/.test(m[1]) && m[1] !== "hair" ? "hurt" : "hurts"}`)}.`);
+    else if ((m = at(new RegExp(`\\b(i|you|he|she|we|they)(?:'ve|'s| have| has| always| must| can)? (wash|washes|washed|brush|brushes|brushed|cut|broke|broken|hurt) (?:(?:me|myself|him|her) )?the (${BODY})\\b(?! of)`)))) note("hurts", `With the body it is my, your, his: ${b(`${m[2]} ${{ i: "my", you: "your", he: "his", she: "her", we: "our", they: "their" }[m[1]]} ${m[3]}`)}.`);
+    // ---- is made, was built
+    const WHERE = "(?= (?:in|by|from|on|at|here|there|of|last|yesterday|every|with|a long|two|three|for)\\b|\\s*[.,!?]|$)", MADE = "make|build|write|speak|steal|eat|sell|send|sing|take|give|find|do|buy|break|drive|wear|throw|teach|draw|invent|grow|choose|hide|bring|forget|catch";
+    if (!has(/\ball (?:i|you|he|she|we|they)\b/) && ((m = at(new RegExp(`\\b((?:the|this|that|these|those|my|your|his|her|our|their) [a-z]+|it|english|italian) (is|are|was|were|isn't|aren't|wasn't|weren't) (?:not |also |only |usually |always |often )?(${MADE})${WHERE}`))) || (m = at(/\b((?:the|this|that|these|those|my|your|his|her|our|their) [a-z]+|it|they|he|she|english|italian|i|we) (is|are|was|were|isn't|aren't|wasn't|weren't) (?:not |also |only |usually |always |often )?([a-z]+)\b/)) && kit.base.has(m[3]) && m[3] !== "be" && !isPart(m[3]) && !/^(was|were|felt|left|met)$/.test(m[3]) && !(m[3] === "broke" && /^(?:i|you|he|she|we|they)$/.test(m[1])))) { const verb = kit.base.get(m[3]) || m[3]; if (partFor(verb) !== m[3]) note("passive", `After to be comes the third form: ${b(`${nameOf(m[1]).replace(/^(english|italian)/, capital)} ${m[2]} ${partFor(verb)}`)}.`); }
+    if ((m = at(/\b(?:is|are|was|were|been) (?:[a-z]+ly )?(written|built|painted|invented|made|sung|discovered|drawn|cooked|eaten|broken|opened|found|decorated|bought|chosen|taken) (?:from|of) (me|him|her|us|them|(?:a|an|the|my|your|his|her|our|their) (?:[a-z]+ )?([a-z]+))\b/)) && (!m[3] || kit.people.has(m[3]) || new RegExp(`^(?:${PERSON}|${MANY}|king|queen|painter|writer|artist|dog|parents|company)$`).test(m[3]))) note("byone", `Who did it comes after by: ${b(`${m[1]} by ${m[2]}`)}.`);
+    if (!question && (m = at(/^\s*((?:this|the|our|my|that|these) (?:old |big |small |beautiful |new )?([a-z]+)) (built|written|made|invented|stolen|painted|spoken|sung) (in|by|from|of)\b/)) && !kit.people.has(m[2]) && !new RegExp(`\\b(?:${finite})\\b`).test(line) && !/^(people|company|men|women|children|workers)$/.test(m[2]) && !t.slice(4).some(w => kit.third.has(w) || kit.base.has(w) && !kit.partOf.has(w))) note("passive", `The verb to be is missing: ${b(`${m[1]} ${/^these/.test(m[1]) ? "were" : /^(made|spoken)$/.test(m[3]) ? "is" : "was"} ${m[3]}`)}.`);
+    if (question && (m = at(/^\s*(where|when|how|why) (is|are|was|were) ([a-z]+) ((?:this|the|your|that|these|those|his|her|my) [a-z]+|it|they|he|she)\b/)) && (kit.partOf.has(m[3]) || kit.regular.has(m[3]) || /^(built|made|born|found|sold)$/.test(m[3])) && !kit.adjectives.has(m[3])) note("question", `In a question the third form goes to the end: ${b(`${capital(m[1])} ${m[2]} ${m[4]} ${m[3]}?`)}`);
+    if ((m = at(/\b(stole|stolen|steal) (?:to )?(me|him|us|them|her) (?:the|my|a|his|our|their) ([a-z]+)\b/))) note("stolen", `In English the thing was stolen: ${b(`${{ me: "my", him: "his", us: "our", them: "their", her: "her" }[m[2]]} ${m[3]} was stolen`)}.`);
+    const STUFF = "wood|metal|plastic|stone|paper|gold|silver|wool|cotton|leather|glass";
+    if ((m = at(new RegExp(`\\bmade (?:in|by|on|to) (${STUFF})\\b`))) || (m = at(new RegExp(`\\b(?:is|are|was|were) (?:all )?(?:of|in) (${STUFF})\\b(?! (?:shoes|paper|bags?))`)))) note("madeof", `Di legno is ${b("made of wood")}: ${b(`made of ${m[1]}`)}.`);
+    else if ((m = at(new RegExp(`\\b(bags?|bottles?|tables?|rings?|watch|chairs?|jackets?|jumpers?|shoes|spoons?|doors?|houses?|cups?|plates?|belts?|hats?|socks|bridge|toys?) (?:of|in) (${STUFF})\\b`)))) note("madeof", `What it is made of comes first: ${b(`${m[2]} ${m[1]}`)}.`);
+    // ---- what to say, easy to do, want you to
+    if ((m = at(/\b(?:know|knows|knew|tell|tells|told|show|shows|showed|ask|asked|learn|learned|learning|teach|taught|explain|explained|remember|remembers|forgot|forget|understand|idea|decide|decided)(?: (?:me|you|him|her|us|them|my [a-z]+))? (what|where|how|when|which) (?:to )?([a-z]+)\b(?! (?:i|you|we|they|he|she|is|are|does)\b)/)) && !/ to [a-z]+$/.test(m[0]) && (verbAfter(m[2]) || /^(cook|open|start|play|clean|change|help|dance|turn|wash|stop|move|look)$/.test(m[2]) && new RegExp(`${m[2]}(?: (?:the|a|my|this|it|them|for|at|with)\\b|\\s*[.!?]*$)`).test(line))) note("howto", `After ${b(m[1])} it is to and the simple verb: ${b(`${m[1]} to ${m[2]}`)}.`);
+    if ((m = at(/\b(?:it's|it is|is it|isn't it|it isn't|it's not|it was|it wasn't|is|isn't|was) (?:not |very |really |too |so |more |always |sometimes |often )*(easy|difficult|hard|important|dangerous|nice|impossible|possible|better|useful|interesting|easier|expensive|cheaper|fun) (?:for )?([a-z]+)\b/)) && (verbAfter(m[2]) || /^(study|travel|open|drive|change|stop|cook|play|rest|walk|visit)$/.test(m[2]) && new RegExp(`${m[2]}(?: (?:the|a|my|to|in|for|with|at|every|here|english|italian|by|alone)\\b|\\s*[.!?]*$)`).test(line) && !/ (?:is|are|was)\b/.test(line.slice(m.index + m[0].length)))) note("howto", `After ${b(m[1])} it is to and the simple verb: ${b(`${m[1]} to ${m[2]}`)}.`);
+    if ((m = at(/(?:\b(want|wants|wanted|need|needs|needed|would like)|'d (like)) (me|you|him|her|us|them|my [a-z]+|your [a-z]+|his [a-z]+) ([a-z]+)\b/)) && verbAfter(m[4]) || (m = at(/\b(ask|asks|asked|tell|told|tells)() (me|you|him|her|us|them|my [a-z]+|your [a-z]+|his [a-z]+) ([a-z]+)\b/)) && (verbAfter(m[4]) || /^(help|open|close|clean|stop|call|cook|study|rest|start|wash|play)$/.test(m[4]) && new RegExp(`${m[4]}(?: (?:the|a|my|me|her|him|it|them|you|us|to|for|in|at)\\b|\\s*[.!?]*$)`).test(line)) && !(m[3] === "her" && noun(m[4])))
+      note("wantyou", `First the person, then to: ${b(`${m[1] || "'d like"} ${m[3]} to ${m[4]}`)}.`);
+    if ((m = at(/\b(want|wants|wanted) that ((?:my|your|his|her|our|their) [a-z]+) (?!is\b|was\b)[a-z]+\b/))) note("wantyou", `First the person, then to: ${b(`${m[1]} ${m[2]} to…`)}`);
+    if ((m = at(/(?:\bwould|'d) like that (i|you|he|she|we|they)\b/)) || (m = at(/\b(?:ask|asked|told|tell|tells) (?:me|you|him|her|us|them) that (i|you|he|she|we|they) (?:go|come|help|wait|stay|do|bring|call|buy)\b/)) && !has(/\bthat (?:i|you|we|they) (?:always|usually|often)\b/) && /\bask/.test(m[0])) note("wantyou", `First the person, then to: ${b(`'d like ${{ i: "me", he: "him", she: "her", we: "us", they: "them" }[m[1]] || m[1]} to…`)}`);
+    if ((m = at(/\b(ask|asks|asked|asking) (?:to|at) (me|you|him|her|us|them|my [a-z]+|the (?:teacher|doctor|waiter|driver|guide|manager|boss|police))\b/))) note("goshop", `Without to: ${b(`${m[1]} ${m[2]}`)}.`);
+    if ((m = at(/\b(search|searched|searching|searches) (a|an|some) ([a-z]+)\b/))) note("searchfor", `Cercare is ${b("search for")} or ${b("look for")}: ${b(`${m[1]} for ${m[2]} ${m[3]}`)}.`);
+    // ---- in my opinion
+    if (has(/\baccording to (?:me|my opinion)\b/) || has(/\b(?:to|for|by|on|at) my opinion\b/)) note("opinion", `Secondo me is ${b("in my opinion")}.`);
+    else if (has(/\bin my opinion,? i think\b/) || has(/\bi think that in my opinion\b/)) note("opinion", `One of the two is enough: ${b("In my opinion…")} or ${b("I think…")}`);
+    if ((m = at(/^\s*(?:(?:and|but|yes|no),? )?(?:in my opinion|for me|according to me|by the way),? (is|was|isn't|wasn't) /)) && !question) note("nosub", `The subject cannot be left out: ${b(`it ${m[1]}…`)}`);
     if (has(/\b(am|'m|is|'s|are|'re|get|got|was) (not )?marry\b/)) note("marry", `The adjective is ${b("married")}: ${b("I'm married")}.`);
     if ((m = at(/\b(i|we|they|you|he|she) (have|has) (go|see|eat|buy|speak|write|take|make|find|forget|lose|meet|arrive|finish|bring|give)\b/)) && !metPerfect) note("haveverb", `For yesterday one word is enough, without have: ${b(`${SUBJECTS[m[1]]} ${kit.past.get(m[3]) || kit.ed(m[3])}`)}.`);
     const inPastOf = (w, who) => w === "been" ? /^(you|we|they)$/.test(who) ? "were" : "was" : kit.partOf.has(w) ? kit.past.get(kit.partOf.get(w)) || w : w;
@@ -24221,7 +24312,7 @@ function englishNotes(text) {
     if (!/^\p{Lu}/u.test(w) || near.length) unknown.push({ w, near });
   }
   // one thing at a time: what the bigger note puts right is not said twice
-  const covers = { age: "third", feel: "third", question: "third", to: "liking", people: "be", haveverb: "third", thirdform: "third", lasting: "third", howlong: "question", behave: "two", haveto: "nosub", whendid: "question", perfect: "plain", retire: "behave" };
+  const covers = { age: "third", feel: "third", question: "third", to: "liking", people: "be", haveverb: "third", thirdform: "third", lasting: "third", howlong: "question", behave: "two", haveto: "nosub", whendid: "question", perfect: "plain", retire: "behave", howto: "does", usedto: "third", hurts: "self", whose: "question", passive: "two", whotwice: "third", byone: "passive", broken: "passive" };
   return { notes: notes.filter(x => !notes.some(y => covers[y.id] === x.id)).slice(0, 4), unknown };
 }
 
@@ -24370,8 +24461,9 @@ function lessonEnd(lesson, again) {
   }
   const head = el("div", "center lesson-end");
   head.append(el("div", "done-mark", icon(last ? "trophy" : "check")), el("h1", "", all || level ? "You did it!" : last ? `Stage ${course.units.indexOf(unit) + 1} done!` : `Lesson ${lesson.id} done!`),
-    el("div", "muted", level ? `You started from zero, and now you have finished level A1. Next comes “${esc(course.units[course.units.indexOf(unit) + 1].title)}”.` : all ? `You have done all ${course.lessons.length} lessons. New ones are on their way: until then your words, rules and texts keep coming back.` : lesson.id === FIRST_LESSONS && last ? "You started from zero, and now you can greet, order, ask the way and say who you are. From the next lesson on you also learn small rules and write a few words." :
+    el("div", "muted", all ? `You started from zero, and now you have finished all ${course.lessons.length} lessons, up to level A2. You can tell what happened, make plans and say what you think.` : level ? `You started from zero, and now you have finished level A1. Next comes “${esc(course.units[course.units.indexOf(unit) + 1].title)}”.` : lesson.id === FIRST_LESSONS && last ? "You started from zero, and now you can greet, order, ask the way and say who you are. From the next lesson on you also learn small rules and write a few words." :
       last ? `Next comes “${esc(course.units[course.units.indexOf(unit) + 1].title)}”.` : "Now you can say these things. Tap one to hear it again."));
+  if (all) head.append(el("div", "course-sum", `<span><b>${new Set(course.lessons.flatMap(lessonItems).map(item => item.w)).size}</b>words</span><span><b>${course.lessons.filter(one => one.rule).length}</b>rules</span><span><b>${textsRead().length}</b>texts read</span>`), el("div", "muted", "A few minutes a day keep them alive: words, rules and conversations go on coming back."));
   courseEnd([head, list], again ? () => lessonPage(lesson) : home);
 }
 function playedWell(text, go = home) {
